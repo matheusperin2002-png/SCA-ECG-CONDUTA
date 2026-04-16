@@ -1,0 +1,187 @@
+<style>
+  .sca-section { padding: 1rem 0; margin-bottom: 2rem; }
+  .sca-section h3 { font-size: 16px; font-weight: 500; margin: 0 0 12px; color: var(--color-text-primary); }
+  .sca-help { font-size: 13px; color: var(--color-text-secondary); margin: 0 0 1rem; }
+  .btn-grid { display: grid; gap: 8px; margin-bottom: 1rem; }
+  .btn-grid.cols-4 { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+  .btn-grid.cols-3 { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .opt-btn { padding: 10px 12px; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); cursor: pointer; font-size: 13px; text-align: center; transition: all 0.15s; color: var(--color-text-primary); font-family: var(--font-sans); }
+  .opt-btn:hover { background: var(--color-background-primary); border-color: var(--color-border-secondary); }
+  .opt-btn.active { background: var(--color-background-info); color: var(--color-text-info); border-color: var(--color-border-info); }
+  .opt-btn.killip-1.active { background: var(--color-background-success); color: var(--color-text-success); border-color: var(--color-border-success); }
+  .opt-btn.killip-2.active { background: #FAEEDA; color: #854F0B; border-color: #BA7517; }
+  .opt-btn.killip-3.active { background: #FAECE7; color: #993C1D; border-color: #D85A30; }
+  .opt-btn.killip-4.active { background: var(--color-background-danger); color: var(--color-text-danger); border-color: var(--color-border-danger); }
+  .info-panel { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; min-height: 140px; }
+  .info-row { display: flex; padding: 8px 0; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 14px; line-height: 1.5; }
+  .info-row:last-child { border-bottom: none; }
+  .info-label { width: 140px; color: var(--color-text-secondary); flex-shrink: 0; font-size: 13px; }
+  .info-value { flex: 1; color: var(--color-text-primary); }
+  .pearl { background: #FAEEDA; color: #854F0B; padding: 10px 12px; border-radius: var(--border-radius-md); font-size: 13px; margin-top: 12px; line-height: 1.5; }
+  .pearl-danger { background: var(--color-background-danger); color: var(--color-text-danger); padding: 10px 12px; border-radius: var(--border-radius-md); font-size: 13px; margin-top: 12px; line-height: 1.5; }
+  .pearl-success { background: var(--color-background-success); color: var(--color-text-success); padding: 10px 12px; border-radius: var(--border-radius-md); font-size: 13px; margin-top: 12px; line-height: 1.5; }
+  .placeholder { color: var(--color-text-tertiary); text-align: center; padding: 2rem 0; font-size: 13px; }
+  .mnemonic-row { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .mnemonic-row:last-child { border-bottom: none; }
+  .mnemonic-letter { width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; background: var(--color-background-info); color: var(--color-text-info); display: flex; align-items: center; justify-content: center; font-weight: 500; font-size: 14px; }
+  .mnemonic-content { flex: 1; font-size: 14px; line-height: 1.5; }
+  .mnemonic-title { font-weight: 500; color: var(--color-text-primary); }
+  .mnemonic-detail { color: var(--color-text-secondary); font-size: 13px; margin-top: 2px; }
+  .mnemonic-toggle { display: flex; gap: 8px; margin-bottom: 1rem; }
+  .killip-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .meta-card { background: var(--color-background-secondary); padding: 10px 12px; border-radius: var(--border-radius-md); }
+  .meta-label { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px; }
+  .meta-value { font-size: 16px; font-weight: 500; color: var(--color-text-primary); }
+</style>
+
+<h2 class="sr-only">Guia interativo de SCA — paredes e artérias no ECG, classificação de Killip, e mnemônicos MONABICHE/ADEMOCA.</h2>
+
+<section class="sca-section">
+  <h3>1. Mapeador ECG — parede, derivações e artéria</h3>
+  <p class="sca-help">Clica em uma parede para ver as derivações, a artéria culpada e o pearl de prova.</p>
+  <div class="btn-grid cols-4" id="walls">
+    <button class="opt-btn" data-wall="septal">Septal</button>
+    <button class="opt-btn" data-wall="anterior">Anterior</button>
+    <button class="opt-btn" data-wall="ant-extenso">Ant. extenso</button>
+    <button class="opt-btn" data-wall="lateral-alta">Lateral alta</button>
+    <button class="opt-btn" data-wall="lateral-baixa">Lateral baixa</button>
+    <button class="opt-btn" data-wall="inferior">Inferior</button>
+    <button class="opt-btn" data-wall="vd">VD</button>
+    <button class="opt-btn" data-wall="posterior">Posterior</button>
+  </div>
+  <div class="info-panel" id="wall-info">
+    <p class="placeholder">Selecione uma parede acima.</p>
+  </div>
+</section>
+
+<section class="sca-section">
+  <h3>2. Classificador de Killip</h3>
+  <p class="sca-help">Selecione o achado clínico predominante para ver a classe, mortalidade e conduta.</p>
+  <div class="btn-grid cols-4" id="killip">
+    <button class="opt-btn killip-1" data-killip="1">Sem sinais de IC</button>
+    <button class="opt-btn killip-2" data-killip="2">Estertores em bases + B3</button>
+    <button class="opt-btn killip-3" data-killip="3">Edema agudo de pulmão</button>
+    <button class="opt-btn killip-4" data-killip="4">Choque cardiogênico</button>
+  </div>
+  <div class="info-panel" id="killip-info">
+    <p class="placeholder">Selecione um achado clínico acima.</p>
+  </div>
+</section>
+
+<section class="sca-section">
+  <h3>3. Mnemônicos de conduta</h3>
+  <p class="sca-help">Alterne entre o protocolo do IAMCST (primeira hora) e do IAMSSST/AI.</p>
+  <div class="mnemonic-toggle">
+    <button class="opt-btn active" id="btn-mona" style="flex: 1;">MONABICHE (IAMCST)</button>
+    <button class="opt-btn" id="btn-adem" style="flex: 1;">ADEMOCA (IAMSSST/AI)</button>
+  </div>
+  <div class="info-panel" id="mnemonic-info"></div>
+</section>
+
+<script>
+const wallData = {
+  'septal': { walls: 'V1, V2', artery: 'DA (ramos septais)', pearl: 'Lesão isolada do septo é rara — geralmente vem junto com parede anterior.', type: 'normal' },
+  'anterior': { walls: 'V3, V4', artery: 'DA (descendente anterior)', pearl: 'Pode evoluir com BAV infranodal (Mobitz II ou BAVT) por necrose do feixe — indica MP definitivo.', type: 'normal' },
+  'ant-extenso': { walls: 'V1 a V6 + DI + aVL', artery: 'TCE ou DA proximal (+ Cx)', pearl: 'Pior prognóstico de todos. Maior risco de choque cardiogênico, ruptura mecânica e IC. Reperfusão urgente!', type: 'danger' },
+  'lateral-alta': { walls: 'DI, aVL', artery: 'Cx (circunflexa) ou diagonal da DA', pearl: 'Lesão isolada em DI/aVL pode ser sutil — sempre comparar com derivações inferiores (imagem espelhada).', type: 'normal' },
+  'lateral-baixa': { walls: 'V5, V6', artery: 'Cx (ramo marginal)', pearl: 'Quando "lateral" sem qualificação na prova, considera lateral baixa = V5+V6.', type: 'normal' },
+  'inferior': { walls: 'DII, DIII, aVF', artery: 'CD (85%) ou Cx (dominância esquerda)', pearl: 'SEMPRE rodar V3R/V4R + V7/V8 — 30% pega VD junto, 20% pega posterior. Cuidado com BAV nodal por hipervagotonia.', type: 'warning' },
+  'vd': { walls: 'V3R, V4R (+ supra em V1)', artery: 'CD proximal', pearl: 'NÃO dar nitrato, morfina ou diurético! VD é pré-carga-dependente. Conduta: volume EV (500–1000 mL SF) + dobutamina se sem resposta.', type: 'danger' },
+  'posterior': { walls: 'V7, V8, V9 (imagem espelhada em V1–V3: infra ST + onda R alta)', artery: 'CD ou Cx', pearl: 'Infra ST em V1–V3 + R alta em V1 = supra ST em V7–V9 — é IAMCST disfarçado. Reperfusão obrigatória.', type: 'danger' }
+};
+
+const killipData = {
+  '1': { class: 'Killip I', mortality: '2–3%', uti: 'Internação em unidade coronariana padrão', mgmt: 'Conduta padrão (MONABICHE/ADEMOCA + reperfusão se IAMCST). Pode ter alta precoce se sem complicações.', type: 'success' },
+  '2': { class: 'Killip II', mortality: '8–10%', uti: 'UTI coronariana obrigatória', mgmt: 'Diurético EV (furosemida), IECA precoce, oxigênio se SatO₂ < 90%. Cuidado com betabloqueador inicial.', type: 'warning' },
+  '3': { class: 'Killip III', mortality: '20–25%', uti: 'UTI coronariana + considerar VNI/IOT', mgmt: 'Diurético EV agressivo, vasodilatador (NTG EV se PA permite), VNI ou IOT se necessário. Reperfusão urgente.', type: 'warning' },
+  '4': { class: 'Killip IV', mortality: '45–70%', uti: 'UTI coronariana + suporte circulatório', mgmt: 'Vasopressor (noradrenalina), inotrópico (dobutamina), considerar BIA/ECMO. ATC primária até 48h. Revascularização completa, não só lesão-alvo.', type: 'danger' }
+};
+
+const mnemonics = {
+  'mona': [
+    { letter: 'M', title: 'Morfina', detail: 'Apenas se dor intensa refratária — pode atrasar absorção do P2Y12.' },
+    { letter: 'O', title: 'Oxigênio', detail: 'Apenas se SatO₂ < 90%. Hiperóxia pode piorar reperfusão.' },
+    { letter: 'N', title: 'Nitrato', detail: 'SL inicial; EV se dor persistente. Contraindicado em IAM de VD, hipotensão, uso de iPDE5.' },
+    { letter: 'A', title: 'AAS', detail: '200–300 mg VO mastigado, imediatamente.' },
+    { letter: 'B', title: 'Betabloqueador', detail: 'VO ou IV. Evitar se IC descompensada, BAV, bradicardia, hipotensão (Killip II–IV).' },
+    { letter: 'I', title: 'Inibidor P2Y12', detail: 'Ticagrelor (preferido), prasugrel ou clopidogrel — junto com AAS = DAPT.' },
+    { letter: 'C', title: 'Colesterol (estatina)', detail: 'Atorvastatina 80 mg ou rosuvastatina 20–40 mg, ainda no PS.' },
+    { letter: 'H', title: 'Heparina', detail: 'HNF (se ATC) ou enoxaparina (se fibrinólise) — anticoagulação parenteral.' },
+    { letter: 'E', title: 'ECG', detail: 'Em até 10 min da chegada, monitorização contínua. Repetir se inicial inconclusivo.' }
+  ],
+  'adem': [
+    { letter: 'A', title: 'Antianginoso', detail: 'Nitrato (SL/EV se dor) + betabloqueador VO precoce. BCC não-DHP se BB contraindicado.' },
+    { letter: 'D', title: 'Dupla antiagregação (DAPT)', detail: 'AAS 150–300 mg ataque + ticagrelor 180 mg ataque (90 mg 12/12h manutenção).' },
+    { letter: 'E', title: 'Estatina alta potência', detail: 'Atorvastatina 40–80 mg ou rosuvastatina 20–40 mg.' },
+    { letter: 'M', title: 'Morfina/oxigênio', detail: 'Morfina só se dor refratária; O₂ só se SatO₂ < 90%.' },
+    { letter: 'O', title: 'Outros fármacos', detail: 'IECA/BRA (disfunção VE, DM, HAS); espironolactona (FE ≤ 40% + sintomas); iSGLT2 (FE reduzida ou DM).' },
+    { letter: 'C', title: 'Controle de coagulação', detail: 'Fondaparinux 2,5 mg SC/dia (preferido) ou enoxaparina 1 mg/kg SC 12/12h.' },
+    { letter: 'A', title: 'Avaliação invasiva (CAT)', detail: 'Muito alto risco: < 2h. Alto: < 24h (GRACE ≥ 140, troponina+, ST/T dinâmico). Baixo: até 72h ou seletivo.' }
+  ]
+};
+
+function renderWall(key) {
+  const d = wallData[key];
+  const pearlClass = d.type === 'danger' ? 'pearl-danger' : d.type === 'warning' ? 'pearl' : 'pearl-success';
+  document.getElementById('wall-info').innerHTML = `
+    <div class="info-row"><div class="info-label">Derivações</div><div class="info-value">${d.walls}</div></div>
+    <div class="info-row"><div class="info-label">Artéria culpada</div><div class="info-value">${d.artery}</div></div>
+    <div class="${pearlClass}"><strong>Pearl:</strong> ${d.pearl}</div>
+  `;
+}
+
+function renderKillip(key) {
+  const d = killipData[key];
+  const pearlClass = d.type === 'success' ? 'pearl-success' : d.type === 'danger' ? 'pearl-danger' : 'pearl';
+  document.getElementById('killip-info').innerHTML = `
+    <div class="killip-meta">
+      <div class="meta-card"><div class="meta-label">Classe</div><div class="meta-value">${d.class}</div></div>
+      <div class="meta-card"><div class="meta-label">Mortalidade hospitalar</div><div class="meta-value">${d.mortality}</div></div>
+    </div>
+    <div class="info-row" style="margin-top: 12px;"><div class="info-label">Internação</div><div class="info-value">${d.uti}</div></div>
+    <div class="${pearlClass}"><strong>Conduta:</strong> ${d.mgmt}</div>
+  `;
+}
+
+function renderMnemonic(key) {
+  const items = mnemonics[key];
+  document.getElementById('mnemonic-info').innerHTML = items.map(item => `
+    <div class="mnemonic-row">
+      <div class="mnemonic-letter">${item.letter}</div>
+      <div class="mnemonic-content">
+        <div class="mnemonic-title">${item.title}</div>
+        <div class="mnemonic-detail">${item.detail}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+document.querySelectorAll('#walls .opt-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#walls .opt-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderWall(btn.dataset.wall);
+  });
+});
+
+document.querySelectorAll('#killip .opt-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#killip .opt-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderKillip(btn.dataset.killip);
+  });
+});
+
+document.getElementById('btn-mona').addEventListener('click', () => {
+  document.getElementById('btn-mona').classList.add('active');
+  document.getElementById('btn-adem').classList.remove('active');
+  renderMnemonic('mona');
+});
+document.getElementById('btn-adem').addEventListener('click', () => {
+  document.getElementById('btn-adem').classList.add('active');
+  document.getElementById('btn-mona').classList.remove('active');
+  renderMnemonic('adem');
+});
+
+renderMnemonic('mona');
+</script>
