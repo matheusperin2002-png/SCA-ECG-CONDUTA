@@ -5,7 +5,7 @@ h=open(S+'/index.html').read(); a='<script src="cartas.js"></script>'; assert h.
 h=h.replace(a,'<script src="mqtt.min.js"></script>\n<script src="rede.js"></script>\n'+a)
 m='<meta name="viewport"'; assert h.count(m)==1
 B='https://raw.githack.com/matheusperin2002-png/SCA-ECG-CONDUTA/trunfo/'
-h=h.replace(m,f'<meta property="og:title" content="TRUNHOGWARTS"><meta property="og:description" content="Jogo de trunfo com 66 bruxos. Cada um no próprio celular, com um código."><meta property="og:image" content="{B}capa.jpg"><meta property="og:type" content="website"><meta name="robots" content="noindex"><link rel="icon" href="icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icone.png">\n'+m)
+h=h.replace(m,f'<meta property="og:title" content="Trunfogwarts"><meta property="og:description" content="Jogo de trunfo com 66 bruxos. Cada um no próprio celular, com um código."><meta property="og:image" content="{B}capa.jpg"><meta property="og:type" content="website"><meta name="robots" content="noindex"><link rel="icon" href="icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icone.png">\n'+m)
 open(S+'/index.html','w').write(h)
 shutil.copy('/home/claude/capa.jpg',S); shutil.copy('/home/claude/icone.png',S)
 open(S+'/icone.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f1e2c"/><path d="M32 8l5 17 19 7-19 7-5 17-5-17-19-7 19-7z" fill="#efca6c"/></svg>')
