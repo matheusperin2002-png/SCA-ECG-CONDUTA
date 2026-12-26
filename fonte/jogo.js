@@ -169,8 +169,8 @@ $('nome').value=nome;
 $('nome').oninput=e=>{nome=e.target.value.slice(0,14);guarda.poe('trunfo-nome',nome);anuncia()};
 $('r-vai').onclick=()=>{J.tocou=true;if(!J.entrou)J.visto=J.mov.length;J.entrou=true;entrouEm=Date.now();salva();ir('jogo');anuncia();desenha()};
 $('r-copia').onclick=async()=>{
-  if(sala?.publica&&navigator.share){try{await navigator.share({text:`Vem jogar Trunfogwarts! Código da partida: ${J.cod}`,url:`${LINK}#${J.cod}`});return}catch(e){if(e.name==='AbortError')return}}
-  const t=`Vem jogar Trunfogwarts! Código da partida: ${J.cod}`+(LINK?`\n${LINK}#${J.cod}`:'');
+  if(sala?.publica&&navigator.share){try{await navigator.share({text:`Vem jogar TRUNHOGWARTS! Código da partida: ${J.cod}`,url:`${LINK}#${J.cod}`});return}catch(e){if(e.name==='AbortError')return}}
+  const t=`Vem jogar TRUNHOGWARTS! Código da partida: ${J.cod}`+(LINK?`\n${LINK}#${J.cod}`:'');
   try{await navigator.clipboard.writeText(t);$('r-copia').textContent='Convite copiado'}catch{$('r-link').hidden=false;$('r-link').textContent=t;$('r-copia').textContent='Copie o texto abaixo'}
   setTimeout(()=>$('r-copia').textContent=sala?.publica&&navigator.share?'Mandar convite':'Copiar convite',2500);
 };

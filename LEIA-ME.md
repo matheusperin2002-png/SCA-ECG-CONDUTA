@@ -1,4 +1,4 @@
-# Trunfogwarts
+# TRUNHOGWARTS
 
 Jogo de cartas para jogar com amigos, cada um no próprio celular. Uso pessoal, sem fins comerciais.
 

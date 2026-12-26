@@ -2,9 +2,9 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Trunfogwarts</title>
+<title>TRUNHOGWARTS</title>
 <meta name="claude:search" content="Jogo de cartas online no estilo trunfo, em português, com 66 personagens do mundo de Harry Potter. A pessoa joga contra o computador ou com até seis amigos, cada um no próprio celular, entrando com um código de seis letras. Cada carta tem foto e cinco atributos; o maior valor leva a rodada. Fundo com um castelo na névoa, título em letras douradas e cartas de canto cortado. Também mostra as regras e todas as cartas.">
-<meta property="og:title" content="Trunfogwarts"><meta property="og:description" content="Jogo de trunfo com 66 bruxos. Cada um no próprio celular, com um código."><meta property="og:image" content="https://raw.githack.com/matheusperin2002-png/SCA-ECG-CONDUTA/trunfo/capa.jpg"><meta property="og:type" content="website"><meta name="robots" content="noindex"><link rel="icon" href="https://cdn.jsdelivr.net/gh/matheusperin2002-png/SCA-ECG-CONDUTA@e56d987ccec3ddbef2590a9fb510e7c1a14d19c5/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/matheusperin2002-png/SCA-ECG-CONDUTA@e56d987ccec3ddbef2590a9fb510e7c1a14d19c5/icone.png">
+<meta property="og:title" content="TRUNHOGWARTS"><meta property="og:description" content="Jogo de trunfo com 66 bruxos. Cada um no próprio celular, com um código."><meta property="og:image" content="https://raw.githack.com/matheusperin2002-png/SCA-ECG-CONDUTA/trunfo/capa.jpg"><meta property="og:type" content="website"><meta name="robots" content="noindex"><link rel="icon" href="https://cdn.jsdelivr.net/gh/matheusperin2002-png/SCA-ECG-CONDUTA@e56d987ccec3ddbef2590a9fb510e7c1a14d19c5/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/matheusperin2002-png/SCA-ECG-CONDUTA@e56d987ccec3ddbef2590a9fb510e7c1a14d19c5/icone.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Kanit:ital,wght@0,400;0,500;0,700;1,600;1,700;1,800&display=swap">
@@ -31,7 +31,7 @@ button,input{font:inherit;color:inherit}
 
 <style>
 #inicio{min-height:100dvh;overflow:hidden;position:relative;display:grid;justify-items:center;align-content:space-between;text-align:center}
-#inicio h1{position:relative;font:700 clamp(30px,min(10.7vw,15dvh),96px)/1.15 "Cinzel Decorative",Cinzel,"Palatino Linotype",Georgia,serif;letter-spacing:0;white-space:nowrap;padding:16px 0 4px;background:linear-gradient(#fbecb8 18%,#dcb25a 44%,#94682a 60%,#e9cb80 82%);-webkit-background-clip:text;background-clip:text;color:#0000;filter:drop-shadow(0 1px 0 #3a2509) drop-shadow(0 3px 9px #04090ee6)}
+#inicio h1{position:relative;font:700 clamp(28px,min(10vw,15dvh),94px)/1.15 "Cinzel Decorative",Cinzel,"Palatino Linotype",Georgia,serif;letter-spacing:0;white-space:nowrap;padding:16px 0 4px;background:linear-gradient(#fbecb8 18%,#dcb25a 44%,#94682a 60%,#e9cb80 82%);-webkit-background-clip:text;background-clip:text;color:#0000;filter:drop-shadow(0 1px 0 #3a2509) drop-shadow(0 3px 9px #04090ee6)}
 .heroi{position:relative;width:clamp(186px,min(60vw,calc((100dvh - 410px)*.7)),330px);margin:14px 0 -26px;z-index:1}
 .heroi::before{content:"";position:absolute;inset:-60px;background:radial-gradient(closest-side,#ffd98a66,#ffd98a00)}
 .heroi .carta{box-shadow:0 0 0 3px #ffe891,0 14px 34px #000a;transform:rotate(-2.5deg)}
@@ -43,7 +43,7 @@ button,input{font:inherit;color:inherit}
 .bt.sec{background:#0a1520b0}#inicio nav .linha{display:flex;flex-wrap:wrap;justify-content:center;gap:0 12px}
 </style>
 <main id="inicio">
-  <h1>Trunfogwarts</h1>
+  <h1>Trunhogwarts</h1>
   <div class="heroi" id="heroi"></div>
   <nav><div>
     <button class="bt" id="continuar" hidden>Continuar a partida</button>
@@ -625,8 +625,8 @@ $('nome').value=nome;
 $('nome').oninput=e=>{nome=e.target.value.slice(0,14);guarda.poe('trunfo-nome',nome);anuncia()};
 $('r-vai').onclick=()=>{J.tocou=true;if(!J.entrou)J.visto=J.mov.length;J.entrou=true;entrouEm=Date.now();salva();ir('jogo');anuncia();desenha()};
 $('r-copia').onclick=async()=>{
-  if(sala?.publica&&navigator.share){try{await navigator.share({text:`Vem jogar Trunfogwarts! Código da partida: ${J.cod}`,url:`${LINK}#${J.cod}`});return}catch(e){if(e.name==='AbortError')return}}
-  const t=`Vem jogar Trunfogwarts! Código da partida: ${J.cod}`+(LINK?`\n${LINK}#${J.cod}`:'');
+  if(sala?.publica&&navigator.share){try{await navigator.share({text:`Vem jogar TRUNHOGWARTS! Código da partida: ${J.cod}`,url:`${LINK}#${J.cod}`});return}catch(e){if(e.name==='AbortError')return}}
+  const t=`Vem jogar TRUNHOGWARTS! Código da partida: ${J.cod}`+(LINK?`\n${LINK}#${J.cod}`:'');
   try{await navigator.clipboard.writeText(t);$('r-copia').textContent='Convite copiado'}catch{$('r-link').hidden=false;$('r-link').textContent=t;$('r-copia').textContent='Copie o texto abaixo'}
   setTimeout(()=>$('r-copia').textContent=sala?.publica&&navigator.share?'Mandar convite':'Copiar convite',2500);
 };
