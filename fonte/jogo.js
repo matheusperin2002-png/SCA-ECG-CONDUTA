@@ -186,7 +186,7 @@ $('j-sai').onclick=()=>{ir('inicio')};
 
 /* ---------- partida ---------- */
 const antesDe=k=>partida(J.cod,J.mov.slice(0,k));
-const curto=j=>{const t=chamado(j);return J.n<3?t:t.replace('Computador','PC').replace(/^Jogador (\d)$/,J.n>4?'$1':'Jog. $1')};
+const curto=j=>{const t=chamado(j);return J.n<3?t:t.replace('Computador','PC').replace(/^Jogador (\d)$/,'Jog. $1')};
 function placar(e=antesDe(J.visto)){
   const vendo=J.visto<J.mov.length;
   $('j-placar').innerHTML=e.maos.map((m,j)=>`<li class="${!vendo&&!e.fim&&e.vez===j?'vez':''}${m.length?'':' fora'}${J.modo==='amigos'&&j!==J.eu&&presente(j)?' on':''}"><span title="${esc(chamado(j))}">${esc(curto(j))}</span><b>${m.length}</b></li>`).join('');
@@ -265,7 +265,7 @@ function fim(e){
   $('mesa').className='';
   $('mesa').innerHTML=`<ol class="fimlista">${t.map(x=>`<li class="${x.n===t[0].n?'g':''}"><i style="width:${Math.round(x.n/66*100)}%"></i><span>${esc(chamado(x.j))}</span><span>${cartas(x.n)}</span></li>`).join('')}</ol>`;
   if(J.modo==='solo')guarda.poe('trunfo-partida',null);
-  pe(['b-denovo','Jogar de novo'],...(J.modo==='amigos'?[['b-outra','Mudar jogadores ou rodadas','txt'],DESFAZ,...(falado()?[CONSERTA]:[])]:[]),['b-ini','Voltar ao início','txt']);
+  pe(['b-denovo','Jogar de novo'],...(J.modo==='amigos'?[['b-outra','Mudar a partida','txt'],DESFAZ,...(falado()?[CONSERTA]:[])]:[]),['b-ini','Voltar ao início','txt']);
   $('b-denovo').onclick=()=>J.modo==='solo'?comecaSolo(J.n,leCodigo(J.cod).limite,J.nivel):revanche();
   if($('b-outra'))$('b-outra').onclick=()=>ir('amigos');
   $('b-ini').onclick=()=>ir('inicio');

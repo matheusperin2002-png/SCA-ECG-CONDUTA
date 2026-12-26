@@ -152,6 +152,7 @@ button.at{cursor:pointer;-webkit-tap-highlight-color:#0000}@media (hover:hover){
 .chega{animation:chega .28s ease-out}@keyframes chega{from{transform:translateY(22px);opacity:0}}
 @media (max-height:700px) and (max-width:700px){#mesa .foto{aspect-ratio:1.6}#mesa .at{min-height:40px}}
 @media (min-width:860px) and (min-height:521px){#jogo{display:grid;grid-template-columns:300px 1fr;align-content:start;align-items:start;gap:14px 32px;padding-top:28px}#jogo .placar{grid-auto-flow:row;grid-column:1}#jogo .placar li{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:9px 14px}#jogo .placar span{font-size:17px}#jogo .barra{grid-column:1}#jogo .aviso{grid-column:1;text-align:left;font-size:26px;min-height:96px}#mesa{grid-column:2;grid-row:1/9}#pe{grid-column:1}}
+@media (max-width:519px){.placar:has(li:nth-child(5)){grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.placar:has(li:nth-child(5)) li{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:3px 7px 2px;border-bottom-width:3px;text-align:left}.placar:has(li:nth-child(5)) b{font-size:19px}.placar:has(li:nth-child(5)) li.on span::before{width:7px;height:7px;margin-right:4px}}
 </style>
 <main id="jogo" hidden>
   <div class="barra"><span id="j-rod"></span><button class="bt txt" id="j-sai">Sair</button></div>
@@ -186,7 +187,7 @@ button.at{cursor:pointer;-webkit-tap-highlight-color:#0000}@media (hover:hover){
 .fimlista li{position:relative;overflow:hidden;background:var(--fundo);border-radius:10px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700}
 .fimlista li i{position:absolute;inset:0 auto 0 0;background:#3c458f}.fimlista li.g i{background:#a8741a}
 .fimlista li>span{position:relative}
-#pe{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;max-width:520px;margin:0 auto;justify-items:center;position:sticky;bottom:0;z-index:2;padding:8px 0 10px;background:linear-gradient(#0a0e2b00,#0a0e2bf2 14px)}#pe:empty{display:none}#pe>*{grid-column:1/-1}#pe .txt:has(+.txt),#pe .txt+.txt{grid-column:auto;font-size:15px;line-height:1.2}
+#pe{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px;max-width:520px;margin:0 auto;position:sticky;bottom:0;z-index:2;padding:8px 0 10px;background:linear-gradient(#0a0e2b00,#0a0e2bf2 14px)}#pe:empty{display:none}#pe .txt:has(+.txt),#pe .txt+.txt{font-size:15px;line-height:1.2;padding-inline:6px}#pe .bt:not(.txt){margin-bottom:2px}#jogo:has(.fimlista) #pe{position:static;background:none}
 @media (min-width:860px){#pe{position:static;background:none}}
 @media (orientation:landscape) and (max-height:520px) and (min-width:560px) and (max-width:1000px){#jogo{display:grid;grid-template-columns:minmax(200px,34%) 1fr;gap:6px 14px;align-content:start;padding-top:4px}#jogo .barra,#jogo .placar,#jogo .aviso,#pe{grid-column:1}#jogo .aviso{font-size:17px;min-height:0}#jogo .aviso small{font-size:14px}#mesa{grid-column:2;grid-row:1/9}#pe{position:static;padding:0}#mesa>.carta{max-width:none;display:grid;grid-template-columns:42% 1fr;align-items:stretch}#mesa>.carta .foto{aspect-ratio:auto;height:100%}#mesa>.carta .foto img{position:absolute;inset:0}#mesa>.carta .canto{width:76px}#mesa>.carta .painel{margin:8px}#mesa>.carta .at{min-height:40px}#mesa>.carta h3{min-height:32px}.revela{max-width:none}.revela .foto{aspect-ratio:1.9}.mini .v b{font-size:28px}.mini h3{min-height:30px}}
 </style>
@@ -643,7 +644,7 @@ $('j-sai').onclick=()=>{ir('inicio')};
 
 /* ---------- partida ---------- */
 const antesDe=k=>partida(J.cod,J.mov.slice(0,k));
-const curto=j=>{const t=chamado(j);return J.n<3?t:t.replace('Computador','PC').replace(/^Jogador (\d)$/,J.n>4?'$1':'Jog. $1')};
+const curto=j=>{const t=chamado(j);return J.n<3?t:t.replace('Computador','PC').replace(/^Jogador (\d)$/,'Jog. $1')};
 function placar(e=antesDe(J.visto)){
   const vendo=J.visto<J.mov.length;
   $('j-placar').innerHTML=e.maos.map((m,j)=>`<li class="${!vendo&&!e.fim&&e.vez===j?'vez':''}${m.length?'':' fora'}${J.modo==='amigos'&&j!==J.eu&&presente(j)?' on':''}"><span title="${esc(chamado(j))}">${esc(curto(j))}</span><b>${m.length}</b></li>`).join('');
@@ -722,7 +723,7 @@ function fim(e){
   $('mesa').className='';
   $('mesa').innerHTML=`<ol class="fimlista">${t.map(x=>`<li class="${x.n===t[0].n?'g':''}"><i style="width:${Math.round(x.n/66*100)}%"></i><span>${esc(chamado(x.j))}</span><span>${cartas(x.n)}</span></li>`).join('')}</ol>`;
   if(J.modo==='solo')guarda.poe('trunfo-partida',null);
-  pe(['b-denovo','Jogar de novo'],...(J.modo==='amigos'?[['b-outra','Mudar jogadores ou rodadas','txt'],DESFAZ,...(falado()?[CONSERTA]:[])]:[]),['b-ini','Voltar ao início','txt']);
+  pe(['b-denovo','Jogar de novo'],...(J.modo==='amigos'?[['b-outra','Mudar a partida','txt'],DESFAZ,...(falado()?[CONSERTA]:[])]:[]),['b-ini','Voltar ao início','txt']);
   $('b-denovo').onclick=()=>J.modo==='solo'?comecaSolo(J.n,leCodigo(J.cod).limite,J.nivel):revanche();
   if($('b-outra'))$('b-outra').onclick=()=>ir('amigos');
   $('b-ini').onclick=()=>ir('inicio');
