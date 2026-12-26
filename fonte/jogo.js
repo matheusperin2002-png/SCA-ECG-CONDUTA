@@ -1,5 +1,9 @@
 (()=>{
-const LINK=window.salaPublica?location.href.split('#')[0]:'https://claude.ai/artifact/Jwi7WCxKmSqBSyycz6T5Lq'; // endereco da pagina, para o convite
+// o endereco que liga os celulares sem conta; a pagina do claude.ai manda para la quem vai jogar com amigos
+const FORA='https://htmlpreview.github.io/?https://github.com/matheusperin2002-png/SCA-ECG-CONDUTA/blob/trunfo/index.html';
+const LINK=window.salaPublica?location.href.split('#')[0]:FORA;
+// o endereco acompanha a partida aberta: recarregar volta para ela, e nao para uma antiga
+const marca=cod=>{if(window.salaPublica)try{history.replaceState(null,'',location.href.split('#')[0]+(cod?'#'+cod:''))}catch{}};
 const $=i=>document.getElementById(i);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const CORES=['#a5231c,#7c1512','#1b5fa8,#0f3f77','#1d7a4c,#0f5232','#a94a0b,#743005','#0e6d78,#074a52','#a3205f,#6f113f','#4a3fa3,#2f2772','#75471f,#4c2c10','#4a5863,#2f3a43','#666514,#434209','#7b2f96,#4e1b61'].map(x=>x.split(','));
@@ -25,7 +29,7 @@ const MESA=['sala','jogo','conserta'];
 function ir(t){
   telaAtual=t;clearTimeout(relogio);document.body.dataset.t=t;
   for(const x of ['inicio','solo','amigos','sala','jogo','conserta','cartas','regras'])$(x).hidden=x!==t;
-  if(t==='inicio'){const s=guarda.le('trunfo-partida');$('continuar').hidden=!valida(s)}
+  if(t==='inicio'){marca('');const s=guarda.le('trunfo-partida');$('continuar').hidden=!valida(s)}
   if(t==='cartas')listaCartas();
   if(t==='solo')velha('s-velha');
   if(!MESA.includes(t))anuncia();
@@ -94,15 +98,17 @@ function sincroniza(){
 }
 const ligado=()=>{try{return!!sala&&sala.connected()}catch{return false}};
 const presente=j=>j===J.eu||(!semRede&&colegas().some(q=>q.s===j));
-const nomes={};
+const nomes=(n=>n&&typeof n==='object'&&!Array.isArray(n)?n:{})(guarda.le('trunfo-nomes')); // para quem recarregar nao perder os nomes
 function chamado(j){
   if(j===J.eu)return'Você';
   if(J.modo==='solo')return J.n===2?'Computador':'Computador '+j;
   const q=colegas().find(q=>q.s===j&&typeof q.nm==='string');
-  if(q)nomes[J.cod+j]=q.nm.trim().slice(0,14);          // guarda o nome de quem cair
-  return nomes[J.cod+j]||'Jogador '+(j+1);
+  const k=J.cod+j,v=q&&q.nm.trim().slice(0,14);          // guarda o nome de quem cair
+  if(q&&nomes[k]!==v){delete nomes[k];nomes[k]=v;Object.keys(nomes).slice(0,-24).forEach(x=>delete nomes[x]);guarda.poe('trunfo-nomes',nomes)}
+  return String(nomes[k]||'').slice(0,14)||'Jogador '+(j+1);
 }
-let vezVista='';
+let vezVista='',nomesVistos='';
+const nomesAgora=()=>J.modo==='amigos'?[...Array(J.n).keys()].map(chamado).join('|'):'';
 function retratoDaVez(){
   if(J.modo!=='amigos'||J.visto<J.mov.length)return'';
   const v=antesDe(J.visto).vez;return v===J.eu?'':v+'/'+presente(v)+'/'+chamado(v);
@@ -116,7 +122,7 @@ function mudouSala(){
   }
   if(telaAtual!=='jogo')return;
   // quem esta na vez entrou, caiu ou mudou de nome: a mesa muda; o resto so mexe no placar
-  if(novo||(vezVista&&vezVista!==retratoDaVez()))desenha();else if(!$('b-denovo'))placar();
+  if(novo||(vezVista&&vezVista!==retratoDaVez())||nomesVistos!==nomesAgora())desenha();else if(!$('b-denovo'))placar();
 }
 (async()=>{
   try{sala=window.salaPublica?window.salaPublica():await window.claude?.use?.('room')??null}catch{sala=null}
@@ -135,7 +141,7 @@ setTimeout(()=>{salaPronta=true;mudouSala()},8000);
 function abreSala(cod){
   const c=leCodigo(cod),s=valida(guarda.le('trunfo-partida'));
   J=s&&s.modo==='amigos'&&s.cod===c.codigo?s:{modo:'amigos',cod:c.codigo,n:c.n,eu:0,mov:'',ep:0,visto:0,nivel:0};
-  J.tocou=!!s&&s.cod===c.codigo;telaAtual='sala';ir('sala');anuncia();sincroniza();desenhaSala();
+  J.tocou=!!s&&s.cod===c.codigo;telaAtual='sala';marca(J.cod);ir('sala');anuncia();sincroniza();desenhaSala();
 }
 function desenhaSala(){
   const c=leCodigo(J.cod),outros=colegas(),cheios=new Set(outros.map(q=>q.s));
@@ -193,7 +199,7 @@ function desfaz(){if(!J.mov)return;J.mov=J.mov.slice(0,-1);J.ep++;J.visto=Math.m
 function pe(...b){$('pe').innerHTML=b.map(([id,t,c])=>`<button class="bt ${c||''}" id="${id}">${esc(t)}</button>`).join('');if($('b-desfaz'))$('b-desfaz').onclick=desfaz;if($('b-cons'))$('b-cons').onclick=abreConserto}
 
 function desenha(){
-  clearTimeout(relogio);liberado=false;vezVista=retratoDaVez();
+  clearTimeout(relogio);liberado=false;vezVista=retratoDaVez();nomesVistos=nomesAgora();
   if(J.visto<J.mov.length)return revela();
   const e=antesDe(J.visto);placar(e);
   if(e.fim||(J.modo==='solo'&&!e.maos[J.eu].length))return fim(e);
@@ -259,9 +265,16 @@ function fim(e){
   $('mesa').className='';
   $('mesa').innerHTML=`<ol class="fimlista">${t.map(x=>`<li class="${x.n===t[0].n?'g':''}"><i style="width:${Math.round(x.n/66*100)}%"></i><span>${esc(chamado(x.j))}</span><span>${cartas(x.n)}</span></li>`).join('')}</ol>`;
   if(J.modo==='solo')guarda.poe('trunfo-partida',null);
-  pe(['b-denovo',J.modo==='solo'?'Jogar de novo':'Criar outra partida'],...(J.modo==='amigos'?[DESFAZ,...(falado()?[CONSERTA]:[])]:[]),['b-ini','Voltar ao início','txt']);
-  $('b-denovo').onclick=()=>J.modo==='solo'?comecaSolo(J.n,leCodigo(J.cod).limite,J.nivel):ir('amigos');
+  pe(['b-denovo','Jogar de novo'],...(J.modo==='amigos'?[['b-outra','Mudar jogadores ou rodadas','txt'],DESFAZ,...(falado()?[CONSERTA]:[])]:[]),['b-ini','Voltar ao início','txt']);
+  $('b-denovo').onclick=()=>J.modo==='solo'?comecaSolo(J.n,leCodigo(J.cod).limite,J.nivel):revanche();
+  if($('b-outra'))$('b-outra').onclick=()=>ir('amigos');
   $('b-ini').onclick=()=>ir('inicio');
+}
+
+// o codigo da proxima sai do codigo desta: quem tocar em jogar de novo cai na mesma sala, com o mesmo numero
+function revanche(){
+  const r=sorteador('outra'+J.cod),eu=J.eu;abreSala(criaCodigo(J.n,leCodigo(J.cod).limite,[0,0,0].map(()=>Math.floor(r()*1e6))));
+  J.eu=eu;J.tocou=true;anuncia();desenhaSala();
 }
 
 /* ---------- acertar os placares ---------- */
@@ -290,9 +303,11 @@ function filtra(){const q=liso($('busca').value.trim());let n=0;[...$('grade').c
 $('busca').oninput=filtra;
 
 $('heroi').innerHTML=carta(TRUNFO);
+if(!window.salaPublica){$('a-fora').hidden=false;$('a-aqui').hidden=true;$('a-abre').href=FORA}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(b)ir(b.dataset.ir)});
 function peloEndereco(){
   const p=location.hash.slice(1).split('-'),c=p[0].length===6?leCodigo(p[0]):null;if(!c)return false;
+  if(!window.salaPublica&&valida(guarda.le('trunfo-partida'))?.cod!==c.codigo){$('a-abre').href=FORA+location.hash;$('a-abre').textContent='Entrar na partida '+c.codigo;ir('amigos');return true}
   abreSala(c.codigo);
   if(p[1]){const m=letrasEmMesa(c.codigo,p[1]);if(m!==null){J.mov=m;J.ep++;J.visto=m.length;if(J.entrou)salva();desenhaSala()}}
   return true;
