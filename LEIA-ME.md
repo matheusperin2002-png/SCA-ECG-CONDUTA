@@ -10,11 +10,11 @@ Os celulares se ligam por serviços públicos de mensagens: use só o primeiro n
 
 # Trunfo Animal
 
-Trunfo com 84 animais, de 2 a 8 jogadores, cada um no próprio celular. O leão é o trunfo. Uso pessoal, sem fins comerciais.
+Trunfo com 84 animais, de 2 a 8 jogadores, cada um no próprio celular. O trunfo é a carta Chloe, o gato da família. Uso pessoal, sem fins comerciais.
 
 Abrir: https://htmlpreview.github.io/?https://github.com/matheusperin2002-png/SCA-ECG-CONDUTA/blob/trunfo/animais/index.html
 
 Fica na pasta `animais`: `index.html` é a versão pronta, e `fonte` tem os arquivos de origem e `numeros.json`, com a fonte de cada número.
 As fotos têm licença Creative Commons ou são de domínio público; autor e licença de cada uma aparecem no jogo, em Regras, "Fotos e fontes".
-A foto da carta do gato é da Chloe, da família.
+A foto da carta Chloe é da família.
 São seis atributos; "Instinto assassino" é uma nota de 0 a 100 dada por critério, não uma medida.

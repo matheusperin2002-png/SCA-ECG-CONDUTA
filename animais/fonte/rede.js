@@ -3,7 +3,7 @@
 // se um cair, o outro segura. Tem as mesmas funcoes da "sala" que o jogo ja usa.
 (()=>{
 const SERVICOS=window.TRUNFO_SERVICOS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
-const RAIZ='trunfo-animal/v2/',eu=Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>x.toString(16).padStart(2,'0')).join('');
+const RAIZ='trunfo-animal/v3/',eu=Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>x.toString(16).padStart(2,'0')).join('');
 let meu={},canal='',n=0,ligado=false;const gente=new Map(),ouvePares=[],ouveRede=[],clientes=[];
 const pares=()=>[{peer:eu,sameTab:true,isMe:true,presence:meu},...[...gente].map(([peer,g])=>({peer,sameTab:false,isMe:false,presence:g.p}))];
 const avisa=()=>{const peers=pares();ouvePares.forEach(f=>f({peers}))};

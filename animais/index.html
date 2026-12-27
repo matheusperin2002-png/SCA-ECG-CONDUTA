@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Trunfo Animal</title>
-<meta name="claude:search" content="Jogo de cartas online no estilo trunfo, em português, com 84 animais. A pessoa joga contra o computador ou em grupo, de 2 a 8 jogadores, cada um no próprio celular, entrando com um código de seis letras. Cada carta tem foto e cinco números reais: velocidade, peso, tempo de vida, tamanho e filhotes; o maior valor leva a rodada, e o leão é o trunfo. Também mostra as regras, todas as cartas e os créditos das fotos.">
+<meta name="claude:search" content="Jogo de cartas online no estilo trunfo, em português, com 84 animais. A pessoa joga contra o computador ou em grupo, de 2 a 8 jogadores, cada um no próprio celular, entrando com um código de seis letras. Cada carta tem foto e seis números: velocidade, peso, tempo de vida, tamanho, filhotes e instinto assassino; o maior valor leva a rodada, e a carta Chloe, o gato da família, é o trunfo. Também mostra as regras, todas as cartas e os créditos das fotos.">
 <meta property="og:title" content="Trunfo Animal"><meta property="og:description" content="Jogo de trunfo com 84 animais. De 2 a 8 jogadores, cada um no próprio celular."><meta property="og:image" content="https://raw.githubusercontent.com/matheusperin2002-png/SCA-ECG-CONDUTA/trunfo/animais/capa.jpg"><meta property="og:type" content="website"><meta name="robots" content="noindex"><link rel="icon" href="https://cdn.jsdelivr.net/gh/matheusperin2002-png/SCA-ECG-CONDUTA@c4e12f7c32cbf0e6615510b602452277f874538d/animais/icone.png" type="image/png"><link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/matheusperin2002-png/SCA-ECG-CONDUTA@c4e12f7c32cbf0e6615510b602452277f874538d/animais/icone.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -227,7 +227,7 @@ button.at{cursor:pointer;-webkit-tap-highlight-color:#0000}@media (hover:hover){
 
 <main class="tela" id="creditos" hidden>
   <div class="topo"><h2>Fotos e fontes</h2><button class="bt txt" data-ir="regras">Voltar</button></div>
-  <p>As fotos têm licença livre e vieram da Wikimedia Commons. Foram cortadas para caber na carta. A foto do gato é da Chloe, da família.</p>
+  <p>As fotos têm licença livre e vieram da Wikimedia Commons. Foram cortadas para caber na carta. A foto do Chloe é da família.</p>
   <ul id="lista-cred"></ul>
   <section class="caixa"><h3>De onde vêm os números</h3><p>Tempo de vida: base científica AnAge (Tacutu e colegas, 2013). O resto: artigos de cada espécie na Wikipédia em inglês e as fontes citadas neles. Alguns números são estimativas, porque ninguém mediu.</p></section>
 </main>
@@ -235,10 +235,10 @@ button.at{cursor:pointer;-webkit-tap-highlight-color:#0000}@media (hover:hover){
 <main class="tela" id="regras" hidden>
   <div class="topo"><h2>Como se joga</h2><button class="bt txt" data-ir="inicio">Voltar</button></div>
   <ol>
-    <li><span>As 84 cartas são divididas por igual. O que sobrar fica fora, mas o leão sempre entra. Você vê só a carta de cima do seu monte.</span></li>
+    <li><span>As 84 cartas são divididas por igual. O que sobrar fica fora, mas o trunfo sempre entra. Você vê só a carta de cima do seu monte.</span></li>
     <li><span>Quem está na vez escolhe um dos cinco atributos. O maior valor leva as cartas da mesa e escolhe na rodada seguinte.</span></li>
     <li><span>No empate, vale a nota geral. Se empatar de novo, as cartas ficam na mesa para quem vencer a próxima, e a mesma pessoa escolhe outra vez.</span></li>
-    <li><span><b>O leão é o trunfo:</b> ganha de qualquer carta, em qualquer atributo.</span></li>
+    <li><span><b>Chloe é o trunfo:</b> ganha de qualquer carta, em qualquer atributo.</span></li>
     <li><span>Vence quem tiver mais cartas no fim das rodadas, ou quem ficar com todas antes. Contra o computador, a partida acaba se as suas cartas acabarem.</span></li>
   </ol>
   <section class="caixa"><h3>Os atributos</h3><dl>
@@ -275,7 +275,7 @@ safe-buffer/index.js:
 // se um cair, o outro segura. Tem as mesmas funcoes da "sala" que o jogo ja usa.
 (()=>{
 const SERVICOS=window.TRUNFO_SERVICOS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
-const RAIZ='trunfo-animal/v2/',eu=Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>x.toString(16).padStart(2,'0')).join('');
+const RAIZ='trunfo-animal/v3/',eu=Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>x.toString(16).padStart(2,'0')).join('');
 let meu={},canal='',n=0,ligado=false;const gente=new Map(),ouvePares=[],ouveRede=[],clientes=[];
 const pares=()=>[{peer:eu,sameTab:true,isMe:true,presence:meu},...[...gente].map(([peer,g])=>({peer,sameTab:false,isMe:false,presence:g.p}))];
 const avisa=()=>{const peers=pares();ouvePares.forEach(f=>f({peers}))};
@@ -347,7 +347,7 @@ const CARTAS=[["Leão",[80,250,29,3.3,6,100],"leao"],
 ["Ornitorrinco",[3.9,3,30,0.63,2,28],"ornitorrinco"],
 ["Dromedário",[65,690,28,3.4,1,5],"dromedario"],
 ["Cachorro",[69,104,29,2.1,9,58],"cachorro"],
-["Gato",[48,10,38,0.97,5,70],"gato"],
+["Chloe",[48,10,38,0.97,5,70],"gato"],
 ["Cavalo",[71,1200,62,3.7,1,4],"cavalo"],
 ["Vaca",[40,1500,48,3.4,1,5],"vaca"],
 ["Porco",[18,380,27,1.8,13,18],"porco"],
@@ -432,7 +432,7 @@ const CREDITOS=[["020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo
 ["Duck-billed_platypus_(Ornithorhynchus_anatinus)_Scottsdale_4.jpg","Charles J. Sharp","CC BY-SA 4.0"],
 ["Camelus_dromedarius_in_Nuweiba.jpg","Florian Prischl","CC BY-SA 3.0"],
 ["At_Sticker_Lumis_Golden.JPG","Marlies Kloet","CC BY-SA 3.0"],
-["","Chloe, foto da família","foto da família"],
+["","foto da família","foto da família"],
 ["Biandintz_eta_zaldiak_-_modified2.jpg","Mikel Ortega","CC BY-SA 2.0"],
 ["Cow_(Fleckvieh_breed)_Oeschinensee_Slaunger_2009-07-07.jpg","Kim Hansen","CC BY-SA 3.0"],
 ["Pig_farm_Vampula_1.jpg","kallerna","CC BY-SA 4.0"],
@@ -500,7 +500,7 @@ const valor=(c,a)=>{const v=CARTAS[c][1][a];
 const escrito=(c,a)=>valor(c,a).join(' ').trim();
 const grupo=c=>'ABCDEFGHIJKL'[Math.floor(c/7)];
 const codigoCarta=c=>(c%7+1)+grupo(c);
-const TRUNFO=CARTAS.findIndex(c=>c[0]==='Leão');
+const TRUNFO=CARTAS.findIndex(c=>c[0]==='Chloe');
 
 function sorteador(texto){
   let h=1779033703^texto.length;
@@ -515,7 +515,7 @@ function embaralha(lista,rnd){
 }
 
 // Codigo: 3 letras de sorte + 2 com jogadores e numero de rodadas + 1 que confere a digitacao
-const confere=p=>LETRAS[(p[0]+11*p[1]+13*p[2]+23*p[3]+13*p[4]+7)%24];   // um peso por letra: pega qualquer letra errada e quase toda troca de vizinhas
+const confere=p=>LETRAS[(p[0]+11*p[1]+13*p[2]+23*p[3]+13*p[4]+9)%24];   // um peso por letra: pega qualquer letra errada e quase toda troca de vizinhas
 function criaCodigo(n,rodadas,sorte){
   const p=sorte.slice(0,3).map(x=>x%24),c=(n-2)*(MAXIMO+1)+rodadas;p.push(Math.floor(c/24),c%24);
   return p.map(i=>LETRAS[i]).join('')+confere(p);
@@ -548,8 +548,8 @@ const senhaDaMesa=(codigo,jogadas)=>PALAVRAS[Math.floor(sorteador('s'+codigo+jog
 
 // Quem leva a mesa. mesa=[{j,c}], a=indice do atributo
 function julga(mesa,a){
-  const leao=mesa.find(m=>m.c===TRUNFO);
-  if(leao)return{leva:leao.j,como:'trunfo'};      // o trunfo ganha sempre
+  const dono=mesa.find(m=>m.c===TRUNFO);
+  if(dono)return{leva:dono.j,como:'trunfo'};      // o trunfo ganha sempre
   const topo=(l,f)=>{const m=Math.max(...l.map(f));return l.filter(x=>f(x)===m)};
   let g=topo(mesa,m=>CARTAS[m.c][1][a]);
   if(g.length===1)return{leva:g[0].j,como:'maior'};

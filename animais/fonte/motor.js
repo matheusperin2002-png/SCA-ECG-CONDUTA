@@ -17,7 +17,7 @@ const valor=(c,a)=>{const v=CARTAS[c][1][a];
 const escrito=(c,a)=>valor(c,a).join(' ').trim();
 const grupo=c=>'ABCDEFGHIJKL'[Math.floor(c/7)];
 const codigoCarta=c=>(c%7+1)+grupo(c);
-const TRUNFO=CARTAS.findIndex(c=>c[0]==='Leão');
+const TRUNFO=CARTAS.findIndex(c=>c[0]==='Chloe');
 
 function sorteador(texto){
   let h=1779033703^texto.length;
@@ -32,7 +32,7 @@ function embaralha(lista,rnd){
 }
 
 // Codigo: 3 letras de sorte + 2 com jogadores e numero de rodadas + 1 que confere a digitacao
-const confere=p=>LETRAS[(p[0]+11*p[1]+13*p[2]+23*p[3]+13*p[4]+7)%24];   // um peso por letra: pega qualquer letra errada e quase toda troca de vizinhas
+const confere=p=>LETRAS[(p[0]+11*p[1]+13*p[2]+23*p[3]+13*p[4]+9)%24];   // um peso por letra: pega qualquer letra errada e quase toda troca de vizinhas
 function criaCodigo(n,rodadas,sorte){
   const p=sorte.slice(0,3).map(x=>x%24),c=(n-2)*(MAXIMO+1)+rodadas;p.push(Math.floor(c/24),c%24);
   return p.map(i=>LETRAS[i]).join('')+confere(p);
@@ -65,8 +65,8 @@ const senhaDaMesa=(codigo,jogadas)=>PALAVRAS[Math.floor(sorteador('s'+codigo+jog
 
 // Quem leva a mesa. mesa=[{j,c}], a=indice do atributo
 function julga(mesa,a){
-  const leao=mesa.find(m=>m.c===TRUNFO);
-  if(leao)return{leva:leao.j,como:'trunfo'};      // o trunfo ganha sempre
+  const dono=mesa.find(m=>m.c===TRUNFO);
+  if(dono)return{leva:dono.j,como:'trunfo'};      // o trunfo ganha sempre
   const topo=(l,f)=>{const m=Math.max(...l.map(f));return l.filter(x=>f(x)===m)};
   let g=topo(mesa,m=>CARTAS[m.c][1][a]);
   if(g.length===1)return{leva:g[0].j,como:'maior'};
