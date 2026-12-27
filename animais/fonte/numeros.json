@@ -2,39 +2,46 @@
  {
   "nome": "Leão",
   "vel": {
-   "v": 74,
-   "fonte": "https://en.wikipedia.org/wiki/Lion",
-   "trecho": "One study in 2018 recorded a lion running at a top speed of 74.1",
-   "aprox": false,
-   "nota": "Medido com coleira GPS em 3 leões (Wilson et al. 2018). O comum em caçada é 48–59 km/h."
+   "v": 80,
+   "fonte": "https://www.livescience.com/27404-lion-facts.html",
+   "trecho": "Lions can run up to 50 mph (80 km/h) for short distances",
+   "aprox": true,
+   "nota": "A pedido, no teto de um macho adulto. Valor citado pelo WWF; o máximo medido com coleira GPS é 74 km/h."
   },
   "peso": {
-   "v": 225,
-   "fonte": "https://en.wikipedia.org/wiki/Lion",
-   "trecho": "186.55–225 kg (411.3–496.0 lb) in Southern Africa",
+   "v": 250,
+   "fonte": "https://nationalzoo.si.edu/animals/lion",
+   "trecho": "They weigh from 330 to 550 pounds (150 to 250 kilograms)",
    "aprox": false,
-   "nota": "Machos do sul da África."
+   "nota": "A pedido, no teto de um macho adulto. A média no sul da África vai de 187 a 225 kg."
   },
   "vida": {
-   "v": 28,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Panthera_leo",
-   "trecho": "One zoo specimen lived 28 years based on data retrieved from ZIMS",
-   "aprox": false,
-   "nota": "Qualidade \"acceptable\". A Wikipedia só cita leões de 22 anos."
+   "v": 29,
+   "fonte": "https://www.euronews.com/2023/05/15/one-of-the-worlds-oldest-lions-killed-in-africa-as-end-of-drought-increases-conflict-with-",
+   "trecho": "The oldest recorded in captivity lived to be between 26 and 29 years old",
+   "aprox": true,
+   "nota": "A pedido, no teto. O recorde bem documentado (AnAge) é 28 anos."
   },
   "tam": {
-   "v": 3.02,
-   "fonte": "https://en.wikipedia.org/wiki/Lion",
-   "trecho": "Head-and-body length … 184–208 cm … Tail length … 82.5–93.5 cm",
+   "v": 3.3,
+   "fonte": "https://animaldiversity.org/accounts/Panthera_leo/",
+   "trecho": "the longest male lion recorded was 3.3 m",
    "aprox": false,
-   "nota": "Soma do topo de corpo (2,08) e cauda (0,935), macho."
+   "nota": "A pedido, no teto: o maior macho já medido."
   },
   "fil": {
-   "v": 4,
-   "fonte": "https://en.wikipedia.org/wiki/Lion",
-   "trecho": "gives birth to a litter of between one and four cubs",
+   "v": 6,
+   "fonte": "https://ielc.libguides.com/sdzg/factsheets/lions/summary",
+   "trecho": "Most litters 1-4 cubs; range 1-6",
    "aprox": false,
-   "nota": ""
+   "nota": "A pedido, no teto: o máximo registrado. O comum é de 1 a 4."
+  },
+  "inst": {
+   "v": 100,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30). O leão fica em 100 por ser a carta trunfo."
   }
  },
  {
@@ -73,6 +80,13 @@
    "trecho": "two or three are more typical",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 97,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -111,6 +125,13 @@
    "trecho": "two or three are more typical",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 98,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -149,6 +170,13 @@
    "trecho": "Number of young at birth: 1 to 4; average is 2",
    "aprox": false,
    "nota": "O mais comum são 2; a faixa vai até 4."
+  },
+  "inst": {
+   "v": 93,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -187,6 +215,13 @@
    "trecho": "Cubs are usually born in a litter of 2–4 cubs",
    "aprox": false,
    "nota": "O zoo de San Diego diz 2 a 3 em geral."
+  },
+  "inst": {
+   "v": 90,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -225,6 +260,13 @@
    "trecho": "three to four cubs are more common",
    "aprox": false,
    "nota": "Pode chegar a 6–8, mas o normal é 3 a 4."
+  },
+  "inst": {
+   "v": 80,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -263,6 +305,13 @@
    "trecho": "Number of young at birth: 1 to 6; usually 3 or 4",
    "aprox": false,
    "nota": "A Wikipedia dá 1 a 6, \"tipicamente dois\"."
+  },
+  "inst": {
+   "v": 86,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -301,6 +350,13 @@
    "trecho": "Number of young: 1",
    "aprox": false,
    "nota": "Gêmeos são muito raros."
+  },
+  "inst": {
+   "v": 30,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -339,6 +395,13 @@
    "trecho": "a single calf is normally born, although twins occur on rare occasions",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 8,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -377,6 +440,13 @@
    "trecho": "Number of young at birth: 1",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 46,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -415,6 +485,13 @@
    "trecho": "A single calf is born and usually weighs 40–65 kg",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 23,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -453,6 +530,13 @@
    "trecho": "Mares may give birth to one foal every twelve months",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 10,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -491,6 +575,13 @@
    "trecho": "give birth within the herd to a single calf",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 36,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -529,6 +620,13 @@
    "trecho": "Females usually bear twins although 1 to 4 young are possible",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 87,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -567,6 +665,13 @@
    "trecho": "older females give birth to six to eight young (and up to 14)",
    "aprox": false,
    "nota": "Média de 6 a 7; 14 é excepcional."
+  },
+  "inst": {
+   "v": 85,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -605,6 +710,13 @@
    "trecho": "litters of one to three are more typical",
    "aprox": false,
    "nota": "Até seis é raro."
+  },
+  "inst": {
+   "v": 78,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -643,6 +755,13 @@
    "trecho": "average litter size consists of four to six kits",
    "aprox": false,
    "nota": "Até 13 já foi registrado."
+  },
+  "inst": {
+   "v": 56,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -681,6 +800,13 @@
    "trecho": "Each litter usually produces three to seven kittens",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 1,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -719,6 +845,13 @@
    "trecho": "a litter of typically two to five young is born",
    "aprox": false,
    "nota": "O Animal Diversity Web dá 3 a 7, em geral 4."
+  },
+  "inst": {
+   "v": 31,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -757,6 +890,13 @@
    "trecho": "AnAge: litter size 5",
    "aprox": false,
    "nota": "Conferência: Só a fonte muda (estava genérica). Conferido no arquivo local da AnAge: Litter/Clutch size = 5. O artigo Red squirrel baixado diz 'Each litter averages three young'; 5 fica como topo da faixa."
+  },
+  "inst": {
+   "v": 5,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -795,6 +935,13 @@
    "trecho": "Giant pandas give birth to twins in about half of pregnancies",
    "aprox": false,
    "nota": "Gêmeos são normais nesta espécie; na natureza em geral só um sobrevive."
+  },
+  "inst": {
+   "v": 6,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -833,6 +980,13 @@
    "trecho": "Females usually have one litter of four to five young per year",
    "aprox": false,
    "nota": "Pode chegar a 8."
+  },
+  "inst": {
+   "v": 2,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -871,6 +1025,13 @@
    "trecho": "ends with the birth of a single pup",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 20,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -909,6 +1070,13 @@
    "trecho": "nascendo entre de 2 e 5 filhotes, mas 7 filhotes já foram registrados",
    "aprox": false,
    "nota": "A Wikipedia em inglês dá 2 a 6; o Smithsonian e o Animal Diversity Web, 1 a 5."
+  },
+  "inst": {
+   "v": 40,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -947,6 +1115,13 @@
    "trecho": "parem apenas um filhote por vez",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 4,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -985,6 +1160,13 @@
    "trecho": "Females give birth to a single offspring once per year",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 1,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -1023,6 +1205,13 @@
    "trecho": "tamarins commonly give birth to twins",
    "aprox": false,
    "nota": "Trigêmeos e quadrigêmeos são menos comuns."
+  },
+  "inst": {
+   "v": 16,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -1061,6 +1250,13 @@
    "trecho": "it most commonly lays 22–35",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 72,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -1099,6 +1295,13 @@
    "trecho": "Female gorillas usually give birth to a single young and occasionally twins",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 15,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -1137,6 +1340,13 @@
    "trecho": "Average number of offspring 1",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 54,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -1175,6 +1385,13 @@
    "trecho": "Usually only a single infant is born; twins are a rare occurrence",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 9,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -1213,6 +1430,13 @@
    "trecho": "AnAge, Macropus rufus: Litter/Clutch size = 1",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 7,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -1251,6 +1475,13 @@
    "trecho": "a female gives birth to one joey or occasionally, twins",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 2,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -1289,6 +1520,13 @@
    "trecho": "The female normally lays two small, leathery eggs",
    "aprox": false,
    "nota": "Pode variar de 1 a 3; o normal é 2 (AnAge também dá 2)."
+  },
+  "inst": {
+   "v": 28,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -1327,6 +1565,13 @@
    "trecho": "females bear a single calf after a gestation of 15 months",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 5,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -1365,6 +1610,13 @@
    "trecho": "Average litter sizes are from 3 to 9 puppies",
    "aprox": false,
    "nota": "A média geral é 6 (AnAge e Wikipedia); 9 é o topo entre as raças."
+  },
+  "inst": {
+   "v": 58,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -1403,6 +1655,13 @@
    "trecho": "A feline litter usually consists of two to five kittens",
    "aprox": false,
    "nota": "Em gatas de rua, um estudo achou de 1 a 6, com média 3."
+  },
+  "inst": {
+   "v": 70,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -1441,6 +1700,13 @@
    "trecho": "usually results in one foal; twins are rare",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 4,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -1479,6 +1745,13 @@
    "trecho": "they give birth to one calf per year",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 5,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -1517,6 +1790,13 @@
    "trecho": "9–13 of these embryos will eventually develop into live-born piglets",
    "aprox": false,
    "nota": "Leitegada média; em granjas modernas passar de 16 já não é raro."
+  },
+  "inst": {
+   "v": 18,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -1555,6 +1835,13 @@
    "trecho": "lays a clutch of eggs (usually 8 to 13 eggs)",
    "aprox": false,
    "nota": "Ninhada natural antes de chocar, um ovo por dia."
+  },
+  "inst": {
+   "v": 12,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -1593,6 +1880,13 @@
    "trecho": "Most breeds produce single or twin lambs",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 1,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -1631,6 +1925,13 @@
    "trecho": "Litter/Clutch size: 1",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 11,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -1669,6 +1970,13 @@
    "trecho": "Gestation requires 14 to 16 months, producing a single calf",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 75,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -1707,6 +2015,13 @@
    "trecho": "Litter/Clutch size: 1",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 13,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -1745,6 +2060,13 @@
    "trecho": "Litter/Clutch size: 1",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 99,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -1783,6 +2105,13 @@
    "trecho": "females bear a single calf",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 68,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -1821,6 +2150,13 @@
    "trecho": "Average number of offspring 1",
    "aprox": false,
    "nota": "AnAge dá média de 1,2; gêmeos são raros."
+  },
+  "inst": {
+   "v": 62,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -1859,6 +2195,13 @@
    "trecho": "Females produce one calf every 3 years",
    "aprox": false,
    "nota": "AnAge também dá 1."
+  },
+  "inst": {
+   "v": 34,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -1897,6 +2240,13 @@
    "trecho": "the female gives live birth to two to ten pups",
    "aprox": false,
    "nota": "AnAge dá média de 6."
+  },
+  "inst": {
+   "v": 95,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -1935,6 +2285,13 @@
    "trecho": "Litter/Clutch size: 300",
    "aprox": false,
    "nota": "Uma única fêmea grávida examinada, em 1996; os filhotes não nascem todos juntos."
+  },
+  "inst": {
+   "v": 6,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -1973,6 +2330,13 @@
    "trecho": "this species produces up to 10 pups per litter",
    "aprox": true,
    "nota": "Estimativa: quase não há fêmeas grávidas estudadas."
+  },
+  "inst": {
+   "v": 60,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -2011,6 +2375,13 @@
    "trecho": "more eggs than any other known vertebrate, up to 300 million at a time",
    "aprox": false,
    "nota": "AnAge dá o mesmo número."
+  },
+  "inst": {
+   "v": 7,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -2049,6 +2420,13 @@
    "trecho": "transfers between 250-650 eggs to the brood pouch of the male",
    "aprox": false,
    "nota": "Quem carrega é o macho. O extremo já contado numa bolsa é 1.552 ovos."
+  },
+  "inst": {
+   "v": 21,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -2087,6 +2465,13 @@
    "trecho": "Females will lay around 5,000 eggs on newly submerged vegetation",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 74,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -2125,6 +2510,13 @@
    "trecho": "mean fecundity of 30-60 and 13-15 million eggs",
    "aprox": true,
    "nota": "Fontes discordam: Wikipedia, até 40 milhões por vez; NOAA, até 10 milhões por ano. 15 milhões (Atlântico leste) combina com a contagem por desova: 59 ovos por grama x 250 kg."
+  },
+  "inst": {
+   "v": 65,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -2163,6 +2555,13 @@
    "trecho": "Female typically lay 40 to 60 eggs",
    "aprox": false,
    "nota": "Algumas ninhadas chegam a 90."
+  },
+  "inst": {
+   "v": 96,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -2201,6 +2600,13 @@
    "trecho": "Litters usually consist of 20 to 40 children, possibly up to 100",
    "aprox": false,
    "nota": "Nascem vivos."
+  },
+  "inst": {
+   "v": 82,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -2239,6 +2645,13 @@
    "trecho": "King cobras are oviparous and lay 21 to 40 white, leathery eggs",
    "aprox": false,
    "nota": "A Wikipedia dá extremos de 7 a 43 ovos."
+  },
+  "inst": {
+   "v": 89,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -2277,6 +2690,13 @@
    "trecho": "Females lay up to thirty eggs",
    "aprox": false,
    "nota": "A média é de 20 ovos (Wikipedia)."
+  },
+  "inst": {
+   "v": 88,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -2315,6 +2735,13 @@
    "trecho": "then lays up to 16 spherical, hard-shelled eggs",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 1,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -2353,6 +2780,13 @@
    "trecho": "A female lays 8,000–25,000 eggs at once",
    "aprox": false,
    "nota": "O governo da Austrália Ocidental dá até 35.000."
+  },
+  "inst": {
+   "v": 38,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -2391,6 +2825,13 @@
    "trecho": "The number of eggs deposited at one time varies from 30 to 120",
    "aprox": false,
    "nota": "Média de 50 (Wikipedia) a 86 ovos."
+  },
+  "inst": {
+   "v": 1,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -2429,6 +2870,13 @@
    "trecho": "The female harpy eagle lays two white eggs",
    "aprox": false,
    "nota": "San Diego dá 1 a 2 ovos; quase sempre só um filhote sobrevive."
+  },
+  "inst": {
+   "v": 84,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -2467,6 +2915,13 @@
    "trecho": "Generally three to four eggs",
    "aprox": false,
    "nota": "Às vezes 5."
+  },
+  "inst": {
+   "v": 76,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -2505,6 +2960,13 @@
    "trecho": "Typical number 4-6 eggs",
    "aprox": false,
    "nota": "A faixa completa vai de 2 a 9 ovos (Wikipedia)."
+  },
+  "inst": {
+   "v": 66,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -2543,6 +3005,13 @@
    "trecho": "The clutch size is one or two eggs",
    "aprox": false,
    "nota": "Em geral só um filhote sobrevive."
+  },
+  "inst": {
+   "v": 3,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -2581,6 +3050,13 @@
    "trecho": "Females lay two to four eggs",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 24,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -2619,6 +3095,13 @@
    "trecho": "Females lay two (with a range of 1 to 3) white eggs",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 9,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -2657,6 +3140,13 @@
    "trecho": "Clutch size is generally two eggs, though this can vary from one to three",
    "aprox": false,
    "nota": "O normal é 2 (AnAge também dá 2)."
+  },
+  "inst": {
+   "v": 14,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -2695,6 +3185,13 @@
    "trecho": "typically give birth to two cubs per litter",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 94,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -2733,6 +3230,13 @@
    "trecho": "The female lays a single egg",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 44,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -2771,6 +3275,13 @@
    "trecho": "They lay one egg that is white",
    "aprox": false,
    "nota": "Um ovo a cada dois anos."
+  },
+  "inst": {
+   "v": 42,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -2809,6 +3320,13 @@
    "trecho": "this species lays a single chalky-white egg on a mud mound",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 7,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -2847,6 +3365,13 @@
    "trecho": "Number of eggs laid: 7 to 10 per female",
    "aprox": false,
    "nota": "Ovos de uma fêmea. O ninho é coletivo e costuma juntar uns 20 ovos ou mais."
+  },
+  "inst": {
+   "v": 13,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -2885,6 +3410,13 @@
    "trecho": "AnAge: litter size 1",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 48,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -2923,6 +3455,13 @@
    "trecho": "average litter size is between eight and 10 pups",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 6,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -2961,6 +3500,13 @@
    "trecho": "Number of eggs laid by queen: 2,000 per day is the high",
    "aprox": false,
    "nota": "Ovos da rainha em um dia. Fontes variam: 1.000 (Animal Diversity Web), 1.500 (American Bee Journal), mais de 2.500 no auge da estação (Wikipedia)."
+  },
+  "inst": {
+   "v": 17,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -2999,6 +3545,13 @@
    "trecho": "producing around 200–300 eggs per day",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 64,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -3037,6 +3590,13 @@
    "trecho": "females can lay upwards of 100–200 eggs",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 32,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -3075,6 +3635,13 @@
    "trecho": "laying 16 eggs per egg case",
    "aprox": false,
    "nota": "Ovos em uma ooteca; o Animal Diversity Web dá 14–16."
+  },
+  "inst": {
+   "v": 3,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -3113,6 +3680,13 @@
    "trecho": "The female lays 100 to 200 eggs",
    "aprox": false,
    "nota": ""
+  },
+  "inst": {
+   "v": 71,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -3151,6 +3725,13 @@
    "trecho": "A 9-pound female may carry more than 100,000 eggs",
    "aprox": false,
    "nota": "Fêmea de 9 libras (4,08 kg), o mesmo tamanho usado no peso. Fêmea de 0,5 kg leva cerca de 8.000."
+  },
+  "inst": {
+   "v": 27,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  },
  {
@@ -3189,6 +3770,13 @@
    "trecho": "she lays 18,000 to 74,000 eggs (occasionally up to 100,000)",
    "aprox": true,
    "nota": "Fontes discordam: pesca do Alasca e Animal Diversity Web dão até 100.000; estudo da NOAA contou 41.600–239.000 óvulos no ovário; a Wikipedia diz 120.000–400.000."
+  },
+  "inst": {
+   "v": 73,
+   "fonte": "",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
   }
  }
 ]

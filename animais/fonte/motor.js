@@ -1,7 +1,7 @@
 // Regras do trunfo. A partida inteira sai do codigo e da lista de escolhas:
 // com os mesmos dois, todo celular chega na mesma mesa, sem servidor.
-const ATRIBUTOS=['Velocidade','Peso','Tempo de vida','Tamanho','Filhotes'];
-const PESOS=[30,25,20,15,10];
+const ATRIBUTOS=['Velocidade','Peso','Tempo de vida','Tamanho','Filhotes','Instinto assassino'];
+const PESOS=[25,20,15,10,5,25];
 const JOGADORES=8,MAXIMO=80;           // ate 8 jogadores e 80 rodadas cabem no codigo; 0 = ate alguem ficar com todas
 const TETO=2000;                      // trava de seguranca da partida sem limite
 const LETRAS='ABCDEFGHJKLMNPQRSTUVWXYZ'; // sem I nem O, que confundem
@@ -13,7 +13,7 @@ const notaFinal=c=>NOTAS[c];
 const casas=(v,n)=>v.toLocaleString('pt-BR',{maximumFractionDigits:n});
 const grande=v=>v>=1e6?[casas(v/1e6,1),v>=2e6?'milhões':'milhão']:v>=1e4?[casas(v/1e3,1),'mil']:[casas(v,0),''];
 const valor=(c,a)=>{const v=CARTAS[c][1][a];
-  return a===0?[casas(v,v<.01?4:v<10?2:0),'km/h']:a===1?(v>=1?[casas(v,v<10?1:0),'kg']:v>=1e-4?[casas(v*1000,v<.01?1:0),'g']:[casas(v*1e6,1),'mg']):a===2?(v>=1?[casas(v,v<10?1:0),v>=2?'anos':'ano']:[casas(v*12,0),Math.round(v*12)>1?'meses':'mês']):a===3?(v>=1?[casas(v,2),'m']:[casas(v*100,1),'cm']):grande(v)};
+  return a===0?[casas(v,v<.01?4:v<10?2:0),'km/h']:a===1?(v>=1?[casas(v,v<10?1:0),'kg']:v>=1e-4?[casas(v*1000,v<.01?1:0),'g']:[casas(v*1e6,1),'mg']):a===2?(v>=1?[casas(v,v<10?1:0),v>=2?'anos':'ano']:[casas(v*12,0),Math.round(v*12)>1?'meses':'mês']):a===3?(v>=1?[casas(v,2),'m']:[casas(v*100,1),'cm']):a===4?grande(v):[String(v),'']};
 const escrito=(c,a)=>valor(c,a).join(' ').trim();
 const grupo=c=>'ABCDEFGHIJKL'[Math.floor(c/7)];
 const codigoCarta=c=>(c%7+1)+grupo(c);
@@ -32,7 +32,7 @@ function embaralha(lista,rnd){
 }
 
 // Codigo: 3 letras de sorte + 2 com jogadores e numero de rodadas + 1 que confere a digitacao
-const confere=p=>LETRAS[(p[0]+11*p[1]+13*p[2]+23*p[3]+13*p[4])%24];   // um peso por letra: pega qualquer letra errada e quase toda troca de vizinhas
+const confere=p=>LETRAS[(p[0]+11*p[1]+13*p[2]+23*p[3]+13*p[4]+7)%24];   // um peso por letra: pega qualquer letra errada e quase toda troca de vizinhas
 function criaCodigo(n,rodadas,sorte){
   const p=sorte.slice(0,3).map(x=>x%24),c=(n-2)*(MAXIMO+1)+rodadas;p.push(Math.floor(c/24),c%24);
   return p.map(i=>LETRAS[i]).join('')+confere(p);
@@ -45,17 +45,18 @@ function leCodigo(texto){
   return{codigo:t,n:2+Math.floor(c/(MAXIMO+1)),limite:c%(MAXIMO+1)};
 }
 
-// A partida inteira em letras, para um celular copiar do outro: as escolhas na base 5 + 2 letras de conferencia
+// A partida inteira em letras, para um celular copiar do outro: as escolhas na base 6 (uma por atributo) + 2 letras de conferencia
+const BASE=BigInt(ATRIBUTOS.length);
 const soma=t=>Math.floor(sorteador(t)()*576);
 function mesaEmLetras(codigo,jogadas){
-  let v=1n;for(const c of jogadas)v=v*5n+BigInt(c);
+  let v=1n;for(const c of jogadas)v=v*BASE+BigInt(c);
   let t='';while(v>0n){t=LETRAS[Number(v%24n)]+t;v/=24n}
   const s=soma(codigo+jogadas);return t+LETRAS[Math.floor(s/24)]+LETRAS[s%24];
 }
 function letrasEmMesa(codigo,texto){
-  const t=String(texto||'').toUpperCase().replace(/[^A-Z]/g,'');if(t.length<3||t.length>1100||/[IO]/.test(t))return null;
+  const t=String(texto||'').toUpperCase().replace(/[^A-Z]/g,'');if(t.length<3||t.length>1200||/[IO]/.test(t))return null;
   let v=0n;for(const l of t.slice(0,-2))v=v*24n+BigInt(LETRAS.indexOf(l));
-  let j='';while(v>1n){j=String(v%5n)+j;v/=5n}
+  let j='';while(v>1n){j=String(v%BASE)+j;v/=BASE}
   return v===1n&&mesaEmLetras(codigo,j)===t?j:null;
 }
 // palavra que todos os celulares mostram igual quando estao na mesma partida
@@ -99,8 +100,8 @@ function partida(codigo,jogadas){
 // Computador: olha so a propria carta e quantas do baralho ela venceria em cada atributo
 function chances(c){return ATRIBUTOS.map((_,a)=>CARTAS.filter((x,i)=>i!==c&&x[1][a]<CARTAS[c][1][a]).length)}
 function escolhaDoComputador(c,nivel,rnd=Math.random){
-  const p=chances(c),ordem=[0,1,2,3,4].sort((x,y)=>p[y]-p[x]);
+  const p=chances(c),ordem=ATRIBUTOS.map((_,i)=>i).sort((x,y)=>p[y]-p[x]);
   if(nivel===2||(nivel===1&&rnd()<.65))return ordem[0];
-  return nivel===1?ordem[Math.floor(rnd()*3)]:Math.floor(rnd()*5);
+  return nivel===1?ordem[Math.floor(rnd()*3)]:Math.floor(rnd()*ATRIBUTOS.length);
 }
 if(typeof module!=='undefined')module.exports={CARTAS,JOGADORES,valor,escrito,ATRIBUTOS,MAXIMO,LETRAS,TRUNFO,TETO,notaFinal,grupo,codigoCarta,criaCodigo,leCodigo,julga,partida,escolhaDoComputador,chances,mesaEmLetras,letrasEmMesa,senhaDaMesa};

@@ -31,7 +31,7 @@ button,input{font:inherit;color:inherit}
 <style>
 #inicio{min-height:100dvh;overflow:hidden;position:relative;display:grid;justify-items:center;align-content:space-between;text-align:center}
 #inicio h1{position:relative;font:400 clamp(42px,min(15.2vw,19dvh),118px)/1.12 "Lilita One",Kanit,"Arial Black",sans-serif;letter-spacing:0;white-space:nowrap;padding:14px 0 6px;background:linear-gradient(#fff3cf 22%,#ffd25e 50%,#f08a1d 80%);-webkit-background-clip:text;background-clip:text;color:#0000;filter:drop-shadow(0 3px 0 #4a1f07) drop-shadow(0 4px 9px #1a0a02cc)}
-.heroi{position:relative;width:clamp(186px,min(60vw,calc((100dvh - 410px)*.7)),330px);margin:14px 0 -26px;z-index:1}
+.heroi{position:relative;width:clamp(186px,min(60vw,calc((100dvh - 448px)*.7)),330px);margin:14px 0 -26px;z-index:1}
 .heroi::before{content:"";position:absolute;inset:-60px;background:radial-gradient(closest-side,#ffd98a66,#ffd98a00)}
 .heroi .carta{box-shadow:0 0 0 3px #ffe891,0 14px 34px #000a;transform:rotate(-2.5deg)}
 .heroi .at{min-height:0;padding:2px 11px;font-size:clamp(12.5px,3.4vw,16px)}.heroi .at b{font-size:1.2em}.heroi h3{font-size:clamp(17px,4.8vw,23px);min-height:32px}.heroi .nf{padding:3px 11px 4px;font-size:clamp(12.5px,3.4vw,15px)}.heroi .painel{margin:-12px 9px 9px}.heroi .selo{font-size:clamp(17px,5vw,24px);left:9px}.heroi .canto{font-size:clamp(14px,4vw,18px);padding:7px 0 0 7px}
@@ -156,6 +156,11 @@ button.at{cursor:pointer;-webkit-tap-highlight-color:#0000}@media (hover:hover){
 .at b i{font-size:.72em;font-weight:600;opacity:.88}.at{gap:10px}.at b{white-space:nowrap}
 @media (max-width:480px){.revela.c3:not(.muitos){--t:calc(52vw - 30px)}}
 @media (orientation:landscape) and (max-height:520px) and (min-width:560px) and (max-width:1000px){#jogo .placar:has(li:nth-child(5)){grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}#jogo .placar:has(li:nth-child(7)){grid-template-columns:repeat(4,minmax(0,1fr))}#jogo .placar:has(li:nth-child(5)) li{padding:3px 3px 1px}#jogo .placar:has(li:nth-child(5)) span{font-size:13px}#jogo .placar:has(li:nth-child(5)) b{font-size:18px;line-height:1}}
+/* seis atributos: em celular em pe a foto encolhe para os seis botoes aparecerem sem rolar a tela */
+@media (max-width:700px) and (orientation:portrait){body #jogo #mesa>.carta .foto{aspect-ratio:auto;height:clamp(84px,calc(100dvh - 505px),calc(min(100vw - 24px,372px)/1.264))}body #jogo:has(.placar li:nth-child(5)) #mesa>.carta .foto{aspect-ratio:auto;height:clamp(84px,calc(100dvh - 515px),calc(min(100vw - 24px,372px)/1.264))}body #jogo:has(.placar li:nth-child(7)) #mesa>.carta .foto{aspect-ratio:auto;height:clamp(84px,calc(100dvh - 522px),calc(min(100vw - 24px,372px)/1.62))}}
+@media (max-width:700px) and (orientation:portrait) and (max-height:700px){body #jogo #mesa>.carta .foto{aspect-ratio:auto;height:clamp(84px,calc(100dvh - 481px),calc(min(100vw - 24px,372px)/1.6))}body #jogo:has(.placar li:nth-child(5)) #mesa>.carta .foto{aspect-ratio:auto;height:clamp(84px,calc(100dvh - 491px),calc(min(100vw - 24px,372px)/1.6))}body #jogo:has(.placar li:nth-child(7)) #mesa>.carta .foto{aspect-ratio:auto;height:clamp(60px,calc(100dvh - 519px),calc(min(100vw - 24px,372px)/1.62))}}
+@media (max-width:700px) and (orientation:portrait) and (max-height:600px){#mesa>.carta .at{min-height:36px;font-size:16px}#mesa>.carta .at b{font-size:20px}body #jogo #mesa>.carta .foto{aspect-ratio:auto;height:clamp(84px,calc(100dvh - 457px),calc(min(100vw - 24px,372px)/1.6))}body #jogo:has(.placar li:nth-child(5)) #mesa>.carta .foto{aspect-ratio:auto;height:clamp(84px,calc(100dvh - 467px),calc(min(100vw - 24px,372px)/1.6))}body #jogo:has(.placar li:nth-child(7)) #mesa>.carta .foto{aspect-ratio:auto;height:clamp(60px,calc(100dvh - 489px),calc(min(100vw - 24px,372px)/1.62))}}
+@media (orientation:landscape) and (max-height:520px) and (min-width:560px) and (max-width:1000px){body #jogo #mesa>.carta .foto,body #jogo:has(.placar li:nth-child(7)) #mesa>.carta .foto{aspect-ratio:auto}}
 </style>
 <main id="jogo" hidden>
   <div class="barra"><span id="j-rod"></span><button class="bt txt" id="j-sai">Sair</button></div>
@@ -221,7 +226,7 @@ button.at{cursor:pointer;-webkit-tap-highlight-color:#0000}@media (hover:hover){
 
 <main class="tela" id="creditos" hidden>
   <div class="topo"><h2>Fotos e fontes</h2><button class="bt txt" data-ir="regras">Voltar</button></div>
-  <p>As fotos têm licença livre e vieram da Wikimedia Commons. Foram cortadas para caber na carta.</p>
+  <p>As fotos têm licença livre e vieram da Wikimedia Commons. Foram cortadas para caber na carta. A foto do gato é da Chloe, da família.</p>
   <ul id="lista-cred"></ul>
   <section class="caixa"><h3>De onde vêm os números</h3><p>Tempo de vida: base científica AnAge (Tacutu e colegas, 2013). O resto: artigos de cada espécie na Wikipédia em inglês e as fontes citadas neles. Alguns números são estimativas, porque ninguém mediu.</p></section>
 </main>
@@ -238,7 +243,8 @@ button.at{cursor:pointer;-webkit-tap-highlight-color:#0000}@media (hover:hover){
   <section class="caixa"><h3>Os atributos</h3><dl>
     <div><dt>Velocidade</dt><dd>A maior já medida, do jeito em que o bicho é mais rápido: correndo, nadando ou voando.</dd></div><div><dt>Peso</dt><dd>De um adulto grande da espécie.</dd></div>
     <div><dt>Tempo de vida</dt><dd>A maior idade já registrada.</dd></div><div><dt>Tamanho</dt><dd>A maior medida do corpo: comprimento com a cauda, altura ou asas abertas.</dd></div><div><dt>Filhotes</dt><dd>Quantos nascem, ou quantos ovos são postos, de uma vez. Na abelha e na vespa, os ovos da rainha em um dia.</dd></div>
-    <div><dt>Nota geral</dt><dd>Só desempata, não dá para escolher. Vai de 0 a 100 e mostra que parte do baralho a carta vence. Pesos: Velocidade 30%, Peso 25%, Tempo de vida 20%, Tamanho 15%, Filhotes 10%.</dd></div></dl></section>
+    <div><dt>Instinto assassino</dt><dd>Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar, as armas que tem (mordida, garras, veneno) e o tamanho da presa que derruba. Quem só come planta fica lá embaixo.</dd></div>
+    <div><dt>Nota geral</dt><dd>Só desempata, não dá para escolher. Vai de 0 a 100 e mostra que parte do baralho a carta vence. Pesos: Instinto assassino 25%, Velocidade 25%, Peso 20%, Tempo de vida 15%, Tamanho 10%, Filhotes 5%.</dd></div></dl></section>
   <section class="caixa"><h3>Com amigos</h3><p>Todos entram com o mesmo código, e cada um fica com um número de jogador. Quem está na vez decide o atributo. Com os celulares ligados entre si, o toque dele leva todo mundo para o resultado, e quando ele passa adiante, todos passam juntos.</p><p>Sem ligação, quem está na vez fala o atributo, e cada um confirma no próprio celular. A cada rodada aparece uma palavra que tem que ser igual em todos. Se alguém vir outra, toque em “O placar está diferente”.</p></section>
   <button class="bt txt" data-ir="creditos" style="justify-self:center">Fotos e fontes</button>
 </main>

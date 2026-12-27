@@ -36,7 +36,7 @@ function ir(t){
   if(t==='inicio'){marca('');const s=guarda.le('animais-partida');$('continuar').hidden=!valida(s)}
   if(t==='cartas')listaCartas();
   if(t==='solo')velha('s-velha');
-  if(t==='creditos'&&!$('lista-cred').childElementCount)$('lista-cred').innerHTML=CREDITOS.map((x,i)=>`<li><b>${esc(CARTAS[i]?.[0]||'Fundo')}</b>: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x[0])}" target="_blank" rel="noopener">${esc(x[1])}</a>, ${esc(x[2])}</li>`).join('');
+  if(t==='creditos'&&!$('lista-cred').childElementCount)$('lista-cred').innerHTML=CREDITOS.map((x,i)=>`<li><b>${esc(CARTAS[i]?.[0]||'Fundo')}</b>: ${x[0]?`<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x[0])}" target="_blank" rel="noopener">${esc(x[1])}</a>, ${esc(x[2])}`:esc(x[1])}</li>`).join('');
   if(!MESA.includes(t))anuncia();
   scrollTo(0,0);
 }
@@ -62,7 +62,7 @@ const sorte=()=>{const v=new Uint32Array(3);crypto.getRandomValues(v);return[...
 
 function valida(s){
   if(!s||typeof s!=='object')return null;const c=leCodigo(s.cod);
-  if(!c||!/^[0-4]{0,2000}$/.test(s.mov)||!(s.eu>=0&&s.eu<c.n)||!['solo','amigos'].includes(s.modo))return null;
+  if(!c||!/^[0-5]{0,2000}$/.test(s.mov)||!(s.eu>=0&&s.eu<c.n)||!['solo','amigos'].includes(s.modo))return null;
   const e=partida(c.codigo,s.mov),visto=Math.min(s.visto|0,e.rodadas.length);
   if(e.fim&&visto>=e.rodadas.length)return null;
   return{modo:s.modo,cod:c.codigo,n:c.n,eu:s.eu|0,mov:s.mov.slice(0,e.rodadas.length),ep:s.ep|0,visto,nivel:s.nivel|0,entrou:s.entrou===true};
@@ -82,7 +82,7 @@ function anuncia(){
 }
 function colegas(){
   if(!J||J.modo!=='amigos')return[];
-  return pares.map(p=>({...p.presence,id:String(p.peer)})).filter(q=>q.j===J.cod&&Number.isInteger(q.s)&&q.s>=0&&q.s<J.n&&Number.isInteger(q.e)&&q.e>=0&&q.e<1e6&&typeof q.m==='string'&&/^[0-4]{0,2000}$/.test(q.m));
+  return pares.map(p=>({...p.presence,id:String(p.peer)})).filter(q=>q.j===J.cod&&Number.isInteger(q.s)&&q.s>=0&&q.s<J.n&&Number.isInteger(q.e)&&q.e>=0&&q.e<1e6&&typeof q.m==='string'&&/^[0-5]{0,2000}$/.test(q.m));
 }
 function sincroniza(){
   const foto=()=>J.mov+'/'+J.ep+'/'+J.visto,antes=J&&foto();if(!J||J.modo!=='amigos')return false;
@@ -242,7 +242,7 @@ $('mesa').onclick=ev=>{
 // sem ligacao com todos: cada celular conta sozinho, entao pede confirmacao e mostra a palavra de conferir
 const falado=()=>J.modo==='amigos'&&(sala?.publica?semRede:[...Array(J.n).keys()].some(j=>!presente(j)));
 function joga(a,k){
-  if(!J||telaAtual!=='jogo'||J.mov.length!==k||J.visto!==k||!(a>=0&&a<5)||antesDe(k).fim)return;
+  if(!J||telaAtual!=='jogo'||J.mov.length!==k||J.visto!==k||!(a>=0&&a<ATRIBUTOS.length)||antesDe(k).fim)return;
   J.mov+=a;salva();anuncia();desenha();
 }
 function revela(){
@@ -254,7 +254,7 @@ function revela(){
   // com muita gente, do maior para o menor: quem levou aparece sempre primeiro
   const nm=r.mesa.length,col=nm===2?2:nm===4?2:3,ordem=nm<4?r.mesa:r.mesa.slice().sort((x,y)=>(y.j===r.leva)-(x.j===r.leva)||CARTAS[y.c][1][r.a]-CARTAS[x.c][1][r.a]||x.j-y.j);
   $('mesa').className='';
-  $('mesa').innerHTML=`<div class="revela c${col}${nm>3?' muitos':''}${nm>6?' cheia':''}${r.leva===null?'':' tem'}" style="--c:${col};--w:${nm===2?460:nm===4?420:620}px">`+ordem.map(m=>`<article class="mini${m.j===r.leva?' leva':''}" style="${estilo(m.c)}"><div class="dono">${esc(chamado(m.j))}</div>${foto(m.c)}<h3>${esc(CARTAS[m.c][0])}</h3><div class="v" style="--l:${Math.max(3,valor(m.c,r.a)[0].length)}"><span>${at}</span><b>${valor(m.c,r.a)[0]}${valor(m.c,r.a)[1]?`<i>${valor(m.c,r.a)[1]}</i>`:at===ATRIBUTOS[4]?"<i class=dv>de uma vez</i>":""}</b></div><div class="u">Nota geral ${virgula(notaFinal(m.c))}</div></article>`).join('')+'</div>';
+  $('mesa').innerHTML=`<div class="revela c${col}${nm>3?' muitos':''}${nm>6?' cheia':''}${r.leva===null?'':' tem'}" style="--c:${col};--w:${nm===2?460:nm===4?420:620}px">`+ordem.map(m=>`<article class="mini${m.j===r.leva?' leva':''}" style="${estilo(m.c)}"><div class="dono">${esc(chamado(m.j))}</div>${foto(m.c)}<h3>${esc(CARTAS[m.c][0])}</h3><div class="v" style="--l:${Math.max(3,valor(m.c,r.a)[0].length)}"><span>${at}</span><b>${valor(m.c,r.a)[0]}${valor(m.c,r.a)[1]?`<i>${valor(m.c,r.a)[1]}</i>`:at===ATRIBUTOS[4]?"<i class=dv>de uma vez</i>":at===ATRIBUTOS[5]?"<i class=dv>de 100</i>":""}</b></div><div class="u">Nota geral ${virgula(notaFinal(m.c))}</div></article>`).join('')+'</div>';
   cabe();
   const falta=J.mov.length-J.visto-1;tocaDepoisDe=performance.now()+300;
   pe(['b-segue','Continuar'],...(falta>1?[['b-pula',`Pular ${falta} rodadas e ir para agora`,'txt']]:J.modo==='amigos'&&!falta?[DESFAZ,...(falado()?[CONSERTA]:[])]:[]));
