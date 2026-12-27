@@ -62,7 +62,7 @@ const sorte=()=>{const v=new Uint32Array(3);crypto.getRandomValues(v);return[...
 
 function valida(s){
   if(!s||typeof s!=='object')return null;const c=leCodigo(s.cod);
-  if(!c||!/^[0-5]{0,2000}$/.test(s.mov)||!(s.eu>=0&&s.eu<c.n)||!['solo','amigos'].includes(s.modo))return null;
+  if(!c||!/^[0-6]{0,2000}$/.test(s.mov)||!(s.eu>=0&&s.eu<c.n)||!['solo','amigos'].includes(s.modo))return null;
   const e=partida(c.codigo,s.mov),visto=Math.min(s.visto|0,e.rodadas.length);
   if(e.fim&&visto>=e.rodadas.length)return null;
   return{modo:s.modo,cod:c.codigo,n:c.n,eu:s.eu|0,mov:s.mov.slice(0,e.rodadas.length),ep:s.ep|0,visto,nivel:s.nivel|0,entrou:s.entrou===true};
@@ -82,7 +82,7 @@ function anuncia(){
 }
 function colegas(){
   if(!J||J.modo!=='amigos')return[];
-  return pares.map(p=>({...p.presence,id:String(p.peer)})).filter(q=>q.j===J.cod&&Number.isInteger(q.s)&&q.s>=0&&q.s<J.n&&Number.isInteger(q.e)&&q.e>=0&&q.e<1e6&&typeof q.m==='string'&&/^[0-5]{0,2000}$/.test(q.m));
+  return pares.map(p=>({...p.presence,id:String(p.peer)})).filter(q=>q.j===J.cod&&Number.isInteger(q.s)&&q.s>=0&&q.s<J.n&&Number.isInteger(q.e)&&q.e>=0&&q.e<1e6&&typeof q.m==='string'&&/^[0-6]{0,2000}$/.test(q.m));
 }
 function sincroniza(){
   const foto=()=>J.mov+'/'+J.ep+'/'+J.visto,antes=J&&foto();if(!J||J.modo!=='amigos')return false;
@@ -93,7 +93,7 @@ function sincroniza(){
     let igual=0;while(igual<q.m.length&&q.m[igual]===J.mov[igual])igual++;
     J.mov=q.m.slice(0,partida(J.cod,q.m).rodadas.length);J.ep=q.e;J.visto=Math.min(J.visto,igual,J.mov.length);
     // a escolha de quem esta na vez leva todos direto para o resultado dela
-    if(aqui&&J.mov.length>tinha&&igual===tinha)J.visto=J.mov.length-1;
+    if(aqui&&J.mov.length>tinha&&igual===tinha){J.visto=J.mov.length-1;escolhendo=J.cod+'/'+J.ep+'/'+J.visto}
   }
   // e quando quem escolheu passa adiante, todos passam juntos
   const jogadas=partida(J.cod,J.mov).rodadas;
@@ -112,7 +112,23 @@ function chamado(j){
   if(q&&nomes[k]!==v){delete nomes[k];nomes[k]=v;Object.keys(nomes).slice(0,-24).forEach(x=>delete nomes[x]);guarda.poe('animais-nomes',nomes)}
   return String(nomes[k]||'').slice(0,14)||'Jogador '+(j+1);
 }
-let vezVista='',nomesVistos='';
+let vezVista='',nomesVistos='',escolhendo='',pausa={};
+// com amigos e todos ligados: a escolha fica uns segundos na carta de cada um antes de abrir a comparacao
+const ESPERA=Number.isFinite(window.TRUNFO_ESPERA)?window.TRUNFO_ESPERA:5000;
+function espera(){
+  if(J.modo!=='amigos'||J.visto!==J.mov.length-1)return false;
+  const ch=J.cod+'/'+J.ep+'/'+J.visto;
+  if(escolhendo===ch){escolhendo='';pausa=ESPERA>0&&!falado()?{ch,ate:Date.now()+ESPERA}:{}}
+  const falta=pausa.ch===ch?pausa.ate-Date.now():0;
+  if(falta<=0)return false;
+  const e=antesDe(J.visto),a=+J.mov[J.visto],at=ATRIBUTOS[a],c=e.maos[J.eu][0];placar(e);
+  avisa(e.vez===J.eu?`Você escolheu ${at}`:`${chamado(e.vez)} escolheu ${at}`,'A comparação já vai abrir.');
+  $('mesa').className='anuncio';$('mesa').dataset.quem='';delete $('mesa').dataset.so;
+  $('mesa').innerHTML=c===undefined?'<div class="caixa"><p>Suas cartas acabaram. Você acompanha a partida daqui.</p></div>':carta(c);
+  $('mesa').querySelectorAll('.at')[a]?.classList.add('marcado');
+  $('pe').innerHTML=`<div class="conta"><i style="animation-duration:${Math.round(falta)}ms"></i></div>`;
+  relogio=setTimeout(desenha,falta+30);return true;
+}
 const nomesAgora=()=>J.modo==='amigos'?[...Array(J.n).keys()].map(chamado).join('|'):'';
 function retratoDaVez(){
   if(J.modo!=='amigos'||J.visto<J.mov.length)return'';
@@ -205,7 +221,7 @@ function pe(...b){$('pe').innerHTML=b.map(([id,t,c])=>`<button class="bt ${c||''
 
 function desenha(){
   clearTimeout(relogio);liberado=false;vezVista=retratoDaVez();nomesVistos=nomesAgora();
-  if(J.visto<J.mov.length)return revela();
+  if(J.visto<J.mov.length)return espera()||revela();
   const e=antesDe(J.visto);placar(e);
   if(e.fim||(J.modo==='solo'&&!e.maos[J.eu].length))return fim(e);
   escolhe(e);
@@ -221,18 +237,27 @@ function escolhe(e){
   else avisa(`Vez de ${quem}`,sala&&semRede?`Seu celular ficou sem internet. Toque no atributo que ${quem} falar.`:sala?.publica?`${quem} está fora do ar. Esperem voltar, ou toque no atributo que ${quem} falar.`:`Toque no atributo que ${quem} falar.`);
   tocaDepoisDe=performance.now()+600;                  // toque duplo, ou a tela que avancou sozinha, nao escolhe nada
   const palpite=auto&&!liberado;
-  $('mesa').className=pode?'pode':palpite?'palpite':'';$('mesa').dataset.quem=minha?'':quem;
+  $('mesa').className=pode?'pode':palpite?'palpite':'';$('mesa').dataset.quem=minha?'':quem;delete $('mesa').dataset.so;
   if(c===undefined)$('mesa').innerHTML=`<div class="caixa"><p>Suas cartas acabaram. Você acompanha a partida daqui.</p>${pode?ATRIBUTOS.map((n,a)=>`<button class="at" data-a="${a}"><span>${n}</span></button>`).join(''):''}</div>`;
-  else $('mesa').innerHTML=carta(c,{toca:pode||palpite,classe:'chega'});
+  else $('mesa').innerHTML=carta(c,{toca:pode||palpite||(J.modo==='solo'&&!minha),classe:'chega'});
   if(outro&&Date.now()-entrouEm>8000&&!semRede&&colegas().some(q=>q.s===J.eu))avisa('Número repetido','Outro celular está com o mesmo número que você. Um dos dois precisa sair e trocar.');
   pe(...(J.modo==='amigos'&&k?[DESFAZ,...(falado()?[CONSERTA]:[])]:[]));
-  if(J.modo==='solo'&&!minha)relogio=setTimeout(()=>joga(escolhaDoComputador(e.maos[e.vez][0],J.nivel),k),1200);
+  // contra o computador: ele escolhe (sempre igual para a mesma rodada), mas a comparacao so abre quando a pessoa toca no atributo
+  if(J.modo==='solo'&&!minha){const a=escolhaDoComputador(e.maos[e.vez][0],J.nivel,sorteador('pc'+J.cod+':'+k+':'+J.nivel));relogio=setTimeout(()=>{
+    if(!J||telaAtual!=='jogo'||J.modo!=='solo'||J.mov.length!==k||J.visto!==k)return;
+    const b=$('mesa').querySelector(`button[data-a="${a}"]`);if(!b)return joga(a,k);
+    $('mesa').className='pc';$('mesa').dataset.so=a;b.classList.add('marcado');tocaDepoisDe=performance.now()+350;
+    $('mesa').querySelectorAll('button.at').forEach(x=>{if(x!==b){x.tabIndex=-1;x.setAttribute('aria-disabled','true')}});
+    avisa(`${quem} escolheu ${ATRIBUTOS[a]}`,`Toque em ${ATRIBUTOS[a]} para comparar.`+(resto?' '+resto:''));
+    b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'});
+  },1100)}
   // quem esta ligado mas sumiu nao trava a mesa
   if(auto&&!liberado)relogio=setTimeout(()=>{liberado=true;escolhe(e);avisa(`${quem} está demorando`,`Se ${quem} falou a escolha, toque nela aqui.`)},45000);
 }
 $('mesa').onclick=ev=>{
   const b=ev.target.closest('button[data-a]');if(!b||performance.now()<tocaDepoisDe)return;
   const a=+b.dataset.a,at=ATRIBUTOS[a],quem=$('mesa').dataset.quem,palpite=$('mesa').className==='palpite';
+  if(J.modo==='solo'&&quem){if($('mesa').dataset.so===String(a))joga(a,J.mov.length);return}
   if(!palpite&&!falado()&&!quem)return joga(a,J.mov.length);
   $('mesa').querySelectorAll('.at').forEach(x=>x.classList.toggle('marcado',x===b));
   if(palpite)return avisa(`Vez de ${quem}`,`Você marcou ${at}. Quem decide é ${quem}.`);
@@ -243,7 +268,7 @@ $('mesa').onclick=ev=>{
 const falado=()=>J.modo==='amigos'&&(sala?.publica?semRede:[...Array(J.n).keys()].some(j=>!presente(j)));
 function joga(a,k){
   if(!J||telaAtual!=='jogo'||J.mov.length!==k||J.visto!==k||!(a>=0&&a<ATRIBUTOS.length)||antesDe(k).fim)return;
-  J.mov+=a;salva();anuncia();desenha();
+  escolhendo=J.cod+'/'+J.ep+'/'+k;J.mov+=a;salva();anuncia();desenha();
 }
 function revela(){
   const e=antesDe(J.visto),dep=partida(J.cod,J.mov.slice(0,J.visto+1)),r=dep.rodadas[J.visto];placar(e);
@@ -254,7 +279,7 @@ function revela(){
   // com muita gente, do maior para o menor: quem levou aparece sempre primeiro
   const nm=r.mesa.length,col=nm===2?2:nm===4?2:3,ordem=nm<4?r.mesa:r.mesa.slice().sort((x,y)=>(y.j===r.leva)-(x.j===r.leva)||CARTAS[y.c][1][r.a]-CARTAS[x.c][1][r.a]||x.j-y.j);
   $('mesa').className='';
-  $('mesa').innerHTML=`<div class="revela c${col}${nm>3?' muitos':''}${nm>6?' cheia':''}${r.leva===null?'':' tem'}" style="--c:${col};--w:${nm===2?460:nm===4?420:620}px">`+ordem.map(m=>`<article class="mini${m.j===r.leva?' leva':''}" style="${estilo(m.c)}"><div class="dono">${esc(chamado(m.j))}</div>${foto(m.c)}<h3>${esc(CARTAS[m.c][0])}</h3><div class="v" style="--l:${Math.max(3,valor(m.c,r.a)[0].length)}"><span>${at}</span><b>${valor(m.c,r.a)[0]}${valor(m.c,r.a)[1]?`<i>${valor(m.c,r.a)[1]}</i>`:at===ATRIBUTOS[4]?"<i class=dv>de uma vez</i>":at===ATRIBUTOS[5]?"<i class=dv>de 100</i>":""}</b></div><div class="u">Nota geral ${virgula(notaFinal(m.c))}</div></article>`).join('')+'</div>';
+  $('mesa').innerHTML=`<div class="revela c${col}${nm>3?' muitos':''}${nm>6?' cheia':''}${r.leva===null?'':' tem'}" style="--c:${col};--w:${nm===2?460:nm===4?420:620}px">`+ordem.map(m=>`<article class="mini${m.j===r.leva?' leva':''}" style="${estilo(m.c)}"><div class="dono">${esc(chamado(m.j))}</div>${foto(m.c)}<h3>${esc(CARTAS[m.c][0])}</h3><div class="v" style="--l:${Math.max(3,valor(m.c,r.a)[0].length)}"><span>${at}</span><b>${valor(m.c,r.a)[0]}${valor(m.c,r.a)[1]?`<i>${valor(m.c,r.a)[1]}</i>`:at===ATRIBUTOS[4]?"<i class=dv>de uma vez</i>":(at===ATRIBUTOS[5]||at===ATRIBUTOS[6])?"<i class=dv>de 100</i>":""}</b></div><div class="u">Nota geral ${virgula(notaFinal(m.c))}</div></article>`).join('')+'</div>';
   cabe();
   const falta=J.mov.length-J.visto-1;tocaDepoisDe=performance.now()+300;
   pe(['b-segue','Continuar'],...(falta>1?[['b-pula',`Pular ${falta} rodadas e ir para agora`,'txt']]:J.modo==='amigos'&&!falta?[DESFAZ,...(falado()?[CONSERTA]:[])]:[]));

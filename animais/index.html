@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Trunfo Animal</title>
-<meta name="claude:search" content="Jogo de cartas online no estilo trunfo, em português, com 84 animais. A pessoa joga contra o computador ou em grupo, de 2 a 8 jogadores, cada um no próprio celular, entrando com um código de seis letras. Cada carta tem foto e seis números: velocidade, peso, tempo de vida, tamanho, filhotes e instinto assassino; o maior valor leva a rodada, e a carta Chloe, o gato da família, é o trunfo. Também mostra as regras, todas as cartas e os créditos das fotos.">
+<meta name="claude:search" content="Jogo de cartas online no estilo trunfo, em português, com 84 animais. A pessoa joga contra o computador ou em grupo, de 2 a 8 jogadores, cada um no próprio celular, entrando com um código de seis letras. Cada carta tem foto e sete números: velocidade, peso, tempo de vida, tamanho, filhotes, instinto assassino e confronto; o maior valor leva a rodada, e a carta Chloe, o gato da família, é o trunfo. Também mostra as regras, todas as cartas e os créditos das fotos.">
 <meta property="og:title" content="Trunfo Animal"><meta property="og:description" content="Jogo de trunfo com 84 animais. De 2 a 8 jogadores, cada um no próprio celular."><meta property="og:image" content="https://raw.githubusercontent.com/matheusperin2002-png/SCA-ECG-CONDUTA/trunfo/animais/capa.jpg"><meta property="og:type" content="website"><meta name="robots" content="noindex"><link rel="icon" href="https://cdn.jsdelivr.net/gh/matheusperin2002-png/SCA-ECG-CONDUTA@c4e12f7c32cbf0e6615510b602452277f874538d/animais/icone.png" type="image/png"><link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/matheusperin2002-png/SCA-ECG-CONDUTA@c4e12f7c32cbf0e6615510b602452277f874538d/animais/icone.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,7 +32,7 @@ button,input{font:inherit;color:inherit}
 <style>
 #inicio{min-height:100dvh;overflow:hidden;position:relative;display:grid;justify-items:center;align-content:space-between;text-align:center}
 #inicio h1{position:relative;font:400 clamp(42px,min(15.2vw,19dvh),118px)/1.12 "Lilita One",Kanit,"Arial Black",sans-serif;letter-spacing:0;white-space:nowrap;padding:14px 0 6px;background:linear-gradient(#fff3cf 22%,#ffd25e 50%,#f08a1d 80%);-webkit-background-clip:text;background-clip:text;color:#0000;filter:drop-shadow(0 3px 0 #4a1f07) drop-shadow(0 4px 9px #1a0a02cc)}
-.heroi{position:relative;width:clamp(186px,min(60vw,calc((100dvh - 448px)*.7)),330px);margin:14px 0 -26px;z-index:1}
+.heroi{position:relative;width:clamp(186px,min(60vw,calc((100dvh - 478px)*.7)),330px);margin:14px 0 -26px;z-index:1}
 .heroi::before{content:"";position:absolute;inset:-60px;background:radial-gradient(closest-side,#ffd98a66,#ffd98a00)}
 .heroi .carta{box-shadow:0 0 0 3px #ffe891,0 14px 34px #000a;transform:rotate(-2.5deg)}
 .heroi .at{min-height:0;padding:2px 11px;font-size:clamp(12.5px,3.4vw,16px)}.heroi .at b{font-size:1.2em}.heroi h3{font-size:clamp(17px,4.8vw,23px);min-height:32px}.heroi .nf{padding:3px 11px 4px;font-size:clamp(12.5px,3.4vw,15px)}.heroi .painel{margin:-12px 9px 9px}.heroi .selo{font-size:clamp(17px,5vw,24px);left:9px}.heroi .canto{font-size:clamp(14px,4vw,18px);padding:7px 0 0 7px}
@@ -157,11 +157,17 @@ button.at{cursor:pointer;-webkit-tap-highlight-color:#0000}@media (hover:hover){
 .at b i{font-size:.72em;font-weight:600;opacity:.88}.at{gap:10px}.at b{white-space:nowrap}
 @media (max-width:480px){.revela.c3:not(.muitos){--t:calc(52vw - 30px)}}
 @media (orientation:landscape) and (max-height:520px) and (min-width:560px) and (max-width:1000px){#jogo .placar:has(li:nth-child(5)){grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}#jogo .placar:has(li:nth-child(7)){grid-template-columns:repeat(4,minmax(0,1fr))}#jogo .placar:has(li:nth-child(5)) li{padding:3px 3px 1px}#jogo .placar:has(li:nth-child(5)) span{font-size:13px}#jogo .placar:has(li:nth-child(5)) b{font-size:18px;line-height:1}}
-/* seis atributos: em celular em pe a foto encolhe para os seis botoes aparecerem sem rolar a tela */
-@media (max-width:700px) and (orientation:portrait){body #jogo #mesa>.carta .foto{aspect-ratio:auto;height:clamp(84px,calc(100dvh - 505px),calc(min(100vw - 24px,372px)/1.264))}body #jogo:has(.placar li:nth-child(5)) #mesa>.carta .foto{aspect-ratio:auto;height:clamp(84px,calc(100dvh - 515px),calc(min(100vw - 24px,372px)/1.264))}body #jogo:has(.placar li:nth-child(7)) #mesa>.carta .foto{aspect-ratio:auto;height:clamp(84px,calc(100dvh - 522px),calc(min(100vw - 24px,372px)/1.62))}}
-@media (max-width:700px) and (orientation:portrait) and (max-height:700px){body #jogo #mesa>.carta .foto{aspect-ratio:auto;height:clamp(84px,calc(100dvh - 481px),calc(min(100vw - 24px,372px)/1.6))}body #jogo:has(.placar li:nth-child(5)) #mesa>.carta .foto{aspect-ratio:auto;height:clamp(84px,calc(100dvh - 491px),calc(min(100vw - 24px,372px)/1.6))}body #jogo:has(.placar li:nth-child(7)) #mesa>.carta .foto{aspect-ratio:auto;height:clamp(60px,calc(100dvh - 519px),calc(min(100vw - 24px,372px)/1.62))}}
-@media (max-width:700px) and (orientation:portrait) and (max-height:600px){#mesa>.carta .at{min-height:36px;font-size:16px}#mesa>.carta .at b{font-size:20px}body #jogo #mesa>.carta .foto{aspect-ratio:auto;height:clamp(84px,calc(100dvh - 457px),calc(min(100vw - 24px,372px)/1.6))}body #jogo:has(.placar li:nth-child(5)) #mesa>.carta .foto{aspect-ratio:auto;height:clamp(84px,calc(100dvh - 467px),calc(min(100vw - 24px,372px)/1.6))}body #jogo:has(.placar li:nth-child(7)) #mesa>.carta .foto{aspect-ratio:auto;height:clamp(60px,calc(100dvh - 489px),calc(min(100vw - 24px,372px)/1.62))}}
-@media (orientation:landscape) and (max-height:520px) and (min-width:560px) and (max-width:1000px){body #jogo #mesa>.carta .foto,body #jogo:has(.placar li:nth-child(7)) #mesa>.carta .foto{aspect-ratio:auto}}
+/* sete atributos: em celular em pe a foto encolhe para os sete botoes aparecerem sem rolar a tela */
+@media (max-width:700px) and (orientation:portrait){body #jogo #mesa>.carta .foto{aspect-ratio:auto;height:clamp(84px,calc(100dvh - 549px),calc(min(100vw - 24px,372px)/1.264))}body #jogo:has(.placar li:nth-child(5)) #mesa>.carta .foto{aspect-ratio:auto;height:clamp(84px,calc(100dvh - 559px),calc(min(100vw - 24px,372px)/1.264))}body #jogo:has(.placar li:nth-child(7)) #mesa>.carta .foto{aspect-ratio:auto;height:clamp(84px,calc(100dvh - 563px),calc(min(100vw - 24px,372px)/1.62))}}
+@media (max-width:700px) and (orientation:portrait) and (max-height:700px){body #jogo #mesa>.carta .foto{aspect-ratio:auto;height:clamp(84px,calc(100dvh - 521px),calc(min(100vw - 24px,372px)/1.6))}body #jogo:has(.placar li:nth-child(5)) #mesa>.carta .foto{aspect-ratio:auto;height:clamp(84px,calc(100dvh - 531px),calc(min(100vw - 24px,372px)/1.6))}body #jogo:has(.placar li:nth-child(7)) #mesa>.carta .foto{aspect-ratio:auto;height:clamp(60px,calc(100dvh - 560px),calc(min(100vw - 24px,372px)/1.62))}}
+@media (max-width:700px) and (orientation:portrait) and (max-height:600px){#mesa>.carta .at,body #jogo:has(.placar li:nth-child(7)) #mesa>.carta .at{min-height:34px;font-size:16px}#mesa>.carta .at b{font-size:19px}body #jogo #mesa>.carta .foto{aspect-ratio:auto;height:clamp(84px,calc(100dvh - 479px),calc(min(100vw - 24px,372px)/1.6))}body #jogo:has(.placar li:nth-child(5)) #mesa>.carta .foto{aspect-ratio:auto;height:clamp(84px,calc(100dvh - 489px),calc(min(100vw - 24px,372px)/1.6))}body #jogo:has(.placar li:nth-child(7)) #mesa>.carta .foto{aspect-ratio:auto;height:clamp(56px,calc(100dvh - 511px),calc(min(100vw - 24px,372px)/1.62))}}
+@media (orientation:landscape) and (max-height:520px) and (min-width:560px) and (max-width:1000px){body #jogo #mesa>.carta .foto,body #jogo:has(.placar li:nth-child(7)) #mesa>.carta .foto{aspect-ratio:auto}body #jogo #mesa>.carta .at,body #jogo:has(.placar li:nth-child(7)) #mesa>.carta .at{min-height:34px}body #jogo #mesa>.carta h3{min-height:28px}}
+#mesa.pc>.carta{box-shadow:0 0 0 3px var(--ouro),0 8px 24px #0007}
+#mesa.pc>.carta .at:not(.marcado),#mesa:not(.pode):not(.palpite):not(.pc)>.carta button.at{pointer-events:none}
+#mesa.pc>.carta .at:not(.marcado),#mesa.anuncio>.carta .at:not(.marcado){opacity:.45}
+#mesa.pc>.carta .at.marcado{animation:pulsa 1.1s ease-in-out infinite}@keyframes pulsa{50%{filter:brightness(1.2)}}
+.conta{flex:1 1 100%;height:8px;border-radius:4px;background:#ffffff2e;overflow:hidden;max-width:372px;margin:6px auto 4px}.conta i{display:block;height:100%;background:var(--ouro);transform-origin:left;animation:conta linear forwards}@keyframes conta{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){#mesa.pc>.carta .at.marcado{animation:none}}
 </style>
 <main id="jogo" hidden>
   <div class="barra"><span id="j-rod"></span><button class="bt txt" id="j-sai">Sair</button></div>
@@ -236,8 +242,9 @@ button.at{cursor:pointer;-webkit-tap-highlight-color:#0000}@media (hover:hover){
   <div class="topo"><h2>Como se joga</h2><button class="bt txt" data-ir="inicio">Voltar</button></div>
   <ol>
     <li><span>As 84 cartas são divididas por igual. O que sobrar fica fora, mas o trunfo sempre entra. Você vê só a carta de cima do seu monte.</span></li>
-    <li><span>Quem está na vez escolhe um dos cinco atributos. O maior valor leva as cartas da mesa e escolhe na rodada seguinte.</span></li>
+    <li><span>Quem está na vez escolhe um dos sete atributos. O maior valor leva as cartas da mesa e escolhe na rodada seguinte.</span></li>
     <li><span>No empate, vale a nota geral. Se empatar de novo, as cartas ficam na mesa para quem vencer a próxima, e a mesma pessoa escolhe outra vez.</span></li>
+    <li><span>Contra o computador, quando a vez é dele, o atributo que ele escolheu fica marcado na sua carta. Toque nele para ver quem ganhou.</span></li>
     <li><span><b>Chloe é o trunfo:</b> ganha de qualquer carta, em qualquer atributo.</span></li>
     <li><span>Vence quem tiver mais cartas no fim das rodadas, ou quem ficar com todas antes. Contra o computador, a partida acaba se as suas cartas acabarem.</span></li>
   </ol>
@@ -245,8 +252,9 @@ button.at{cursor:pointer;-webkit-tap-highlight-color:#0000}@media (hover:hover){
     <div><dt>Velocidade</dt><dd>A maior já medida, do jeito em que o bicho é mais rápido: correndo, nadando ou voando.</dd></div><div><dt>Peso</dt><dd>De um adulto grande da espécie.</dd></div>
     <div><dt>Tempo de vida</dt><dd>Quanto o bicho costuma viver. Só o leão está com os números no máximo da espécie.</dd></div><div><dt>Tamanho</dt><dd>A maior medida do corpo: comprimento com a cauda, altura ou asas abertas.</dd></div><div><dt>Filhotes</dt><dd>Quantos nascem, ou quantos ovos são postos, de uma vez. Na abelha e na vespa, os ovos da rainha em um dia.</dd></div>
     <div><dt>Instinto assassino</dt><dd>Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar, as armas que tem (mordida, garras, veneno) e o tamanho da presa que derruba. Quem só come planta fica lá embaixo.</dd></div>
-    <div><dt>Nota geral</dt><dd>Só desempata, não dá para escolher. Vai de 0 a 100 e mostra que parte do baralho a carta vence. Pesos: Instinto assassino 25%, Velocidade 25%, Peso 20%, Tempo de vida 15%, Tamanho 10%, Filhotes 5%.</dd></div></dl></section>
-  <section class="caixa"><h3>Com amigos</h3><p>Todos entram com o mesmo código, e cada um fica com um número de jogador. Quem está na vez decide o atributo. Com os celulares ligados entre si, o toque dele leva todo mundo para o resultado, e quando ele passa adiante, todos passam juntos.</p><p>Sem ligação, quem está na vez fala o atributo, e cada um confirma no próprio celular. A cada rodada aparece uma palavra que tem que ser igual em todos. Se alguém vir outra, toque em “O placar está diferente”.</p></section>
+    <div><dt>Confronto</dt><dd>Nota de 0 a 100 dada por critério, não é medida: como o bicho adulto costuma se sair quando enfrenta outro animal, caçando, brigando ou se defendendo. Conta quantos bichos conseguem vencê-lo e a taxa de sucesso nas caçadas, quando foi medida.</dd></div>
+    <div><dt>Nota geral</dt><dd>Só desempata, não dá para escolher. Vai de 0 a 100 e mostra que parte do baralho a carta vence. Pesos: Instinto assassino 20%, Confronto 20%, Velocidade 20%, Peso 15%, Tempo de vida 10%, Tamanho 10%, Filhotes 5%.</dd></div></dl></section>
+  <section class="caixa"><h3>Com amigos</h3><p>Todos entram com o mesmo código, e cada um fica com um número de jogador. Quem está na vez decide o atributo. Com os celulares ligados entre si, a escolha dele aparece marcada na carta de cada um e, uns segundos depois, todos vão juntos para o resultado. Quando ele passa adiante, todos passam juntos.</p><p>Sem ligação, quem está na vez fala o atributo, e cada um confirma no próprio celular. A cada rodada aparece uma palavra que tem que ser igual em todos. Se alguém vir outra, toque em “O placar está diferente”.</p></section>
   <button class="bt txt" data-ir="creditos" style="justify-self:center">Fotos e fontes</button>
 </main>
 
@@ -275,7 +283,7 @@ safe-buffer/index.js:
 // se um cair, o outro segura. Tem as mesmas funcoes da "sala" que o jogo ja usa.
 (()=>{
 const SERVICOS=window.TRUNFO_SERVICOS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
-const RAIZ='trunfo-animal/v3/',eu=Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>x.toString(16).padStart(2,'0')).join('');
+const RAIZ='trunfo-animal/v4/',eu=Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>x.toString(16).padStart(2,'0')).join('');
 let meu={},canal='',n=0,ligado=false;const gente=new Map(),ouvePares=[],ouveRede=[],clientes=[];
 const pares=()=>[{peer:eu,sameTab:true,isMe:true,presence:meu},...[...gente].map(([peer,g])=>({peer,sameTab:false,isMe:false,presence:g.p}))];
 const avisa=()=>{const peers=pares();ouvePares.forEach(f=>f({peers}))};
@@ -310,91 +318,91 @@ window.salaPublica=()=>{
     presence(p){for(const k in p){if(p[k]===null)delete meu[k];else meu[k]=p[k]}meu={...meu};entra(typeof meu.j==='string'&&/^[A-Z]{6}$/.test(meu.j)?meu.j:'');manda();return Promise.resolve()}};
 };
 })();</script>
-<script>// [nome, [km/h, kg, anos, metros, filhotes, instinto assassino de 0 a 100], foto], em 12 grupos de 7
-const CARTAS=[["Leão",[80,250,29,3.3,6,100],"leao"],
-["Tigre-siberiano",[56,306,13,3.09,3,97],"tigre-siberiano"],
-["Tigre-de-bengala",[56,261,14,3.11,3,98],"tigre-de-bengala"],
-["Onça-pintada",[80,113,11,2.6,4,93],"onca-pintada"],
-["Leopardo",[58,72,15,2.3,4,90],"leopardo"],
-["Guepardo",[104,65,12,2.3,4,80],"guepardo"],
-["Puma",[80,72,9,2.75,4,86],"puma"],
-["Elefante-africano",[25,6900,65,9,1,30],"elefante-africano"],
-["Girafa",[60,1395,25,5.7,1,8],"girafa"],
-["Hipopótamo",[30,2065,45,5.05,1,46],"hipopotamo"],
-["Rinoceronte-branco",[40,2300,45,4.7,1,23],"rinoceronte-branco"],
-["Zebra",[70,322,25,3.03,1,10],"zebra"],
-["Búfalo-africano",[60,900,12,4.2,1,36],"bufalo-africano"],
-["Hiena-malhada",[60,70,20,2,2,87],"hiena-malhada"],
-["Lobo-cinzento",[64,54,7,2.1,8,85],"lobo-cinzento"],
-["Urso-pardo",[48,600,25,3,3,78],"urso-pardo"],
-["Raposa-vermelha",[50,14,5,1.45,6,56],"raposa-vermelha"],
-["Coelho",[56,2.5,2,0.58,7,1],"coelho"],
-["Guaxinim",[24,12,2.5,0.95,5,31],"guaxinim"],
-["Esquilo",[19,0.34,3,0.43,5,5],"esquilo"],
-["Panda-gigante",[32,125,20,1.9,2,6],"panda-gigante"],
-["Capivara",[35,66,4,1.34,5,2],"capivara"],
-["Tamanduá-bandeira",[48,50,15,2.17,1,20],"tamandua-bandeira"],
-["Lobo-guará",[48,30,14,1.65,5,40],"lobo-guara"],
-["Anta",[48,300,28,2.42,1,4],"anta"],
-["Bicho-preguiça",[0.81,6.3,30,0.8,1,1],"bicho-preguica"],
-["Mico-leão-dourado",[40,0.68,8,0.68,2,16],"mico-leao-dourado"],
-["Jacaré-do-pantanal",[25,58,30,3,35,72],"jacare-do-pantanal"],
-["Gorila",[40,191,38,2.6,1,15],"gorila"],
-["Chimpanzé",[40,70,45,2.25,1,54],"chimpanze"],
-["Orangotango",[4.3,100,40,2.25,1,9],"orangotango"],
-["Canguru-vermelho",[70,90,22,2.8,1,7],"canguru-vermelho"],
-["Coala",[10,15,16,0.85,1,2],"coala"],
-["Ornitorrinco",[3.9,3,12,0.63,2,28],"ornitorrinco"],
-["Dromedário",[65,690,45,3.4,1,5],"dromedario"],
-["Cachorro",[69,104,13,2.1,9,58],"cachorro"],
-["Chloe",[48,5,13,0.76,5,70],"gato"],
-["Cavalo",[71,1200,28,3.7,1,4],"cavalo"],
-["Vaca",[40,1500,20,3.4,1,5],"vaca"],
-["Porco",[18,380,18,1.8,13,18],"porco"],
-["Galinha",[14,5.9,7.5,0.9,13,12],"galinha"],
-["Ovelha",[40,160,11,1.8,2,1],"ovelha"],
-["Baleia-azul",[27,135000,85,26.6,1,11],"baleia-azul"],
-["Cachalote",[35,57000,70,18,1,75],"cachalote"],
-["Baleia-jubarte",[30,40000,50,17,1,13],"baleia-jubarte"],
-["Orca",[56,6000,40,8,1,99],"orca"],
-["Golfinho",[30,500,50,3.5,1,68],"golfinho"],
-["Leão-marinho",[32,350,25,2.7,1,62],"leao-marinho"],
-["Morsa",[35,1700,25,3.5,1,34],"morsa"],
-["Tubarão-branco",[24,1900,70,4.9,10,95],"tubarao-branco"],
-["Tubarão-baleia",[4.6,18700,70,12.1,300,6],"tubarao-baleia"],
-["Tubarão-da-groenlândia",[2.7,1000,272,5,10,60],"tubarao-da-groenlandia"],
-["Peixe-lua",[22,1000,10,2.5,300000000,7],"peixe-lua"],
-["Cavalo-marinho",[0.0015,0.02,2.5,0.17,650,21],"cavalo-marinho"],
-["Piranha-vermelha",[13,1.8,10,0.35,5000,74],"piranha-vermelha"],
-["Atum-azul",[54,250,15,2.5,15000000,65],"atum-azul"],
-["Crocodilo-marinho",[29,1100,70,5,60,96],"crocodilo-marinho"],
-["Sucuri-verde",[16,80,10,5,40,82],"sucuri-verde"],
-["Cobra-rei",[19,10,20,4,40,89],"cobra-rei"],
-["Dragão-de-komodo",[20,91,30,3,30,88],"dragao-de-komodo"],
-["Tartaruga-de-galápagos",[0.58,317,100,1.5,16,1],"tartaruga-de-galapagos"],
-["Sapo-cururu",[14,0.3,13,0.15,25000,38],"sapo-cururu"],
-["Caracol",[0.01,0.015,2.5,0.06,120,1],"caracol"],
-["Harpia",[80,9,30,2.24,2,84],"harpia"],
-["Falcão-peregrino",[389,1.5,13,1.2,4,76],"falcao-peregrino"],
-["Coruja-das-torres",[48,0.435,4,0.95,6,66],"coruja-das-torres"],
-["Arara-azul",[56,1.7,50,1.27,2,3],"arara-azul"],
-["Tucano-toco",[64,0.86,20,0.61,4,24],"tucano-toco"],
-["Beija-flor",[72,0.006,4,0.11,2,9],"beija-flor"],
-["Urubu",[60,3,15,1.67,2,14],"urubu"],
-["Urso-polar",[40,800,20,3,2,94],"urso-polar"],
-["Pinguim-imperador",[30,45,20,1.2,1,44],"pinguim-imperador"],
-["Albatroz-errante",[135,12,50,3.5,1,42],"albatroz-errante"],
-["Flamingo",[60,4,35,1.65,1,7],"flamingo"],
-["Avestruz",[70,130,35,2.75,10,13],"avestruz"],
-["Morcego",[160,0.012,8,0.33,1,48],"morcego"],
-["Hamster",[8.75,0.15,2.3,0.18,10,6],"hamster"],
-["Abelha",[32,0.0002,0.07671232876712329,0.022,2000,17],"abelha"],
-["Vespa",[22,0.0001,0.038356164383561646,0.02,300,64],"vespa"],
-["Mosquito-da-dengue",[2.4,2.5e-06,0.057534246575342465,0.007,200,32],"mosquito-da-dengue"],
-["Barata",[5.4,0.0016,1.2,0.053,16,3],"barata"],
-["Tarântula-golias",[1.4,0.175,20,0.3,200,71],"tarantula-golias"],
-["Lagosta",[18,4.1,48,0.61,100000,27],"lagosta"],
-["Polvo-gigante",[40,50,4,4.9,100000,73],"polvo-gigante"]];
+<script>// [nome, [km/h, kg, anos, metros, filhotes, instinto assassino de 0 a 100, confronto de 0 a 100], foto], em 12 grupos de 7
+const CARTAS=[["Leão",[80,250,29,3.3,6,100,96],"leao"],
+["Tigre-siberiano",[56,306,13,3.09,3,97,94],"tigre-siberiano"],
+["Tigre-de-bengala",[56,261,14,3.11,3,98,93],"tigre-de-bengala"],
+["Onça-pintada",[80,113,11,2.6,4,93,86],"onca-pintada"],
+["Leopardo",[58,72,15,2.3,4,90,77],"leopardo"],
+["Guepardo",[104,65,12,2.3,4,80,55],"guepardo"],
+["Puma",[80,72,9,2.75,4,86,75],"puma"],
+["Elefante-africano",[25,6900,65,9,1,30,98],"elefante-africano"],
+["Girafa",[60,1395,25,5.7,1,8,62],"girafa"],
+["Hipopótamo",[30,2065,45,5.05,1,46,91],"hipopotamo"],
+["Rinoceronte-branco",[40,2300,45,4.7,1,23,90],"rinoceronte-branco"],
+["Zebra",[70,322,25,3.03,1,10,40],"zebra"],
+["Búfalo-africano",[60,900,12,4.2,1,36,82],"bufalo-africano"],
+["Hiena-malhada",[60,70,20,2,2,87,79],"hiena-malhada"],
+["Lobo-cinzento",[64,54,7,2.1,8,85,73],"lobo-cinzento"],
+["Urso-pardo",[48,600,25,3,3,78,89],"urso-pardo"],
+["Raposa-vermelha",[50,14,5,1.45,6,56,38],"raposa-vermelha"],
+["Coelho",[56,2.5,2,0.58,7,1,6],"coelho"],
+["Guaxinim",[24,12,2.5,0.95,5,31,30],"guaxinim"],
+["Esquilo",[19,0.34,3,0.43,5,5,10],"esquilo"],
+["Panda-gigante",[32,125,20,1.9,2,6,60],"panda-gigante"],
+["Capivara",[35,66,4,1.34,5,2,18],"capivara"],
+["Tamanduá-bandeira",[48,50,15,2.17,1,20,52],"tamandua-bandeira"],
+["Lobo-guará",[48,30,14,1.65,5,40,36],"lobo-guara"],
+["Anta",[48,300,28,2.42,1,4,51],"anta"],
+["Bicho-preguiça",[0.81,6.3,30,0.8,1,1,7],"bicho-preguica"],
+["Mico-leão-dourado",[40,0.68,8,0.68,2,16,9],"mico-leao-dourado"],
+["Jacaré-do-pantanal",[25,58,30,3,35,72,66],"jacare-do-pantanal"],
+["Gorila",[40,191,38,2.6,1,15,84],"gorila"],
+["Chimpanzé",[40,70,45,2.25,1,54,64],"chimpanze"],
+["Orangotango",[4.3,100,40,2.25,1,9,58],"orangotango"],
+["Canguru-vermelho",[70,90,22,2.8,1,7,45],"canguru-vermelho"],
+["Coala",[10,15,16,0.85,1,2,14],"coala"],
+["Ornitorrinco",[3.9,3,12,0.63,2,28,22],"ornitorrinco"],
+["Dromedário",[65,690,45,3.4,1,5,44],"dromedario"],
+["Cachorro",[69,104,13,2.1,9,58,50],"cachorro"],
+["Chloe",[48,5,13,0.76,5,70,35],"gato"],
+["Cavalo",[71,1200,28,3.7,1,4,48],"cavalo"],
+["Vaca",[40,1500,20,3.4,1,5,46],"vaca"],
+["Porco",[18,380,18,1.8,13,18,42],"porco"],
+["Galinha",[14,5.9,7.5,0.9,13,12,5],"galinha"],
+["Ovelha",[40,160,11,1.8,2,1,12],"ovelha"],
+["Baleia-azul",[27,135000,85,26.6,1,11,87],"baleia-azul"],
+["Cachalote",[35,57000,70,18,1,75,97],"cachalote"],
+["Baleia-jubarte",[30,40000,50,17,1,13,81],"baleia-jubarte"],
+["Orca",[56,6000,40,8,1,99,100],"orca"],
+["Golfinho",[30,500,50,3.5,1,68,70],"golfinho"],
+["Leão-marinho",[32,350,25,2.7,1,62,56],"leao-marinho"],
+["Morsa",[35,1700,25,3.5,1,34,78],"morsa"],
+["Tubarão-branco",[24,1900,70,4.9,10,95,88],"tubarao-branco"],
+["Tubarão-baleia",[4.6,18700,70,12.1,300,6,72],"tubarao-baleia"],
+["Tubarão-da-groenlândia",[2.7,1000,272,5,10,60,68],"tubarao-da-groenlandia"],
+["Peixe-lua",[22,1000,10,2.5,300000000,7,29],"peixe-lua"],
+["Cavalo-marinho",[0.0015,0.02,2.5,0.17,650,21,28],"cavalo-marinho"],
+["Piranha-vermelha",[13,1.8,10,0.35,5000,74,43],"piranha-vermelha"],
+["Atum-azul",[54,250,15,2.5,15000000,65,61],"atum-azul"],
+["Crocodilo-marinho",[29,1100,70,5,60,96,95],"crocodilo-marinho"],
+["Sucuri-verde",[16,80,10,5,40,82,80],"sucuri-verde"],
+["Cobra-rei",[19,10,20,4,40,89,76],"cobra-rei"],
+["Dragão-de-komodo",[20,91,30,3,30,88,85],"dragao-de-komodo"],
+["Tartaruga-de-galápagos",[0.58,317,100,1.5,16,1,53],"tartaruga-de-galapagos"],
+["Sapo-cururu",[14,0.3,13,0.15,25000,38,41],"sapo-cururu"],
+["Caracol",[0.01,0.015,2.5,0.06,120,1,3],"caracol"],
+["Harpia",[80,9,30,2.24,2,84,83],"harpia"],
+["Falcão-peregrino",[389,1.5,13,1.2,4,76,74],"falcao-peregrino"],
+["Coruja-das-torres",[48,0.435,4,0.95,6,66,37],"coruja-das-torres"],
+["Arara-azul",[56,1.7,50,1.27,2,3,25],"arara-azul"],
+["Tucano-toco",[64,0.86,20,0.61,4,24,24],"tucano-toco"],
+["Beija-flor",[72,0.006,4,0.11,2,9,16],"beija-flor"],
+["Urubu",[60,3,15,1.67,2,14,27],"urubu"],
+["Urso-polar",[40,800,20,3,2,94,92],"urso-polar"],
+["Pinguim-imperador",[30,45,20,1.2,1,44,26],"pinguim-imperador"],
+["Albatroz-errante",[135,12,50,3.5,1,42,33],"albatroz-errante"],
+["Flamingo",[60,4,35,1.65,1,7,13],"flamingo"],
+["Avestruz",[70,130,35,2.75,10,13,54],"avestruz"],
+["Morcego",[160,0.012,8,0.33,1,48,31],"morcego"],
+["Hamster",[8.75,0.15,2.3,0.18,10,6,4],"hamster"],
+["Abelha",[32,0.0002,0.07671232876712329,0.022,2000,17,15],"abelha"],
+["Vespa",[22,0.0001,0.038356164383561646,0.02,300,64,39],"vespa"],
+["Mosquito-da-dengue",[2.4,2.5e-06,0.057534246575342465,0.007,200,32,11],"mosquito-da-dengue"],
+["Barata",[5.4,0.0016,1.2,0.053,16,3,8],"barata"],
+["Tarântula-golias",[1.4,0.175,20,0.3,200,71,47],"tarantula-golias"],
+["Lagosta",[18,4.1,48,0.61,100000,27,32],"lagosta"],
+["Polvo-gigante",[40,50,4,4.9,100000,73,49],"polvo-gigante"]];
 // foto na Wikimedia Commons, autor, licenca; o ultimo e o fundo
 const CREDITOS=[["020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg","Giles Laurent","CC BY-SA 4.0"],
 ["P.t.altaica_Tomak_Male.jpg","Appaloosa","CC BY-SA 3.0"],
@@ -483,8 +491,8 @@ const CREDITOS=[["020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo
 ["Maasai_Mara_Game_reserve.jpg","Brian Gitonga","CC BY-SA 4.0"]];</script>
 <script>// Regras do trunfo. A partida inteira sai do codigo e da lista de escolhas:
 // com os mesmos dois, todo celular chega na mesma mesa, sem servidor.
-const ATRIBUTOS=['Velocidade','Peso','Tempo de vida','Tamanho','Filhotes','Instinto assassino'];
-const PESOS=[25,20,15,10,5,25];
+const ATRIBUTOS=['Velocidade','Peso','Tempo de vida','Tamanho','Filhotes','Instinto assassino','Confronto'];
+const PESOS=[20,15,10,10,5,20,20];
 const JOGADORES=8,MAXIMO=80;           // ate 8 jogadores e 80 rodadas cabem no codigo; 0 = ate alguem ficar com todas
 const TETO=2000;                      // trava de seguranca da partida sem limite
 const LETRAS='ABCDEFGHJKLMNPQRSTUVWXYZ'; // sem I nem O, que confundem
@@ -515,7 +523,7 @@ function embaralha(lista,rnd){
 }
 
 // Codigo: 3 letras de sorte + 2 com jogadores e numero de rodadas + 1 que confere a digitacao
-const confere=p=>LETRAS[(p[0]+11*p[1]+13*p[2]+23*p[3]+13*p[4]+9)%24];   // um peso por letra: pega qualquer letra errada e quase toda troca de vizinhas
+const confere=p=>LETRAS[(p[0]+11*p[1]+13*p[2]+23*p[3]+13*p[4]+11)%24];   // um peso por letra: pega qualquer letra errada e quase toda troca de vizinhas
 function criaCodigo(n,rodadas,sorte){
   const p=sorte.slice(0,3).map(x=>x%24),c=(n-2)*(MAXIMO+1)+rodadas;p.push(Math.floor(c/24),c%24);
   return p.map(i=>LETRAS[i]).join('')+confere(p);
@@ -528,7 +536,7 @@ function leCodigo(texto){
   return{codigo:t,n:2+Math.floor(c/(MAXIMO+1)),limite:c%(MAXIMO+1)};
 }
 
-// A partida inteira em letras, para um celular copiar do outro: as escolhas na base 6 (uma por atributo) + 2 letras de conferencia
+// A partida inteira em letras, para um celular copiar do outro: as escolhas na base 7 (uma por atributo) + 2 letras de conferencia
 const BASE=BigInt(ATRIBUTOS.length);
 const soma=t=>Math.floor(sorteador(t)()*576);
 function mesaEmLetras(codigo,jogadas){
@@ -537,7 +545,7 @@ function mesaEmLetras(codigo,jogadas){
   const s=soma(codigo+jogadas);return t+LETRAS[Math.floor(s/24)]+LETRAS[s%24];
 }
 function letrasEmMesa(codigo,texto){
-  const t=String(texto||'').toUpperCase().replace(/[^A-Z]/g,'');if(t.length<3||t.length>1200||/[IO]/.test(t))return null;
+  const t=String(texto||'').toUpperCase().replace(/[^A-Z]/g,'');if(t.length<3||t.length>1300||/[IO]/.test(t))return null;
   let v=0n;for(const l of t.slice(0,-2))v=v*24n+BigInt(LETRAS.indexOf(l));
   let j='';while(v>1n){j=String(v%BASE)+j;v/=BASE}
   return v===1n&&mesaEmLetras(codigo,j)===t?j:null;
@@ -652,7 +660,7 @@ const sorte=()=>{const v=new Uint32Array(3);crypto.getRandomValues(v);return[...
 
 function valida(s){
   if(!s||typeof s!=='object')return null;const c=leCodigo(s.cod);
-  if(!c||!/^[0-5]{0,2000}$/.test(s.mov)||!(s.eu>=0&&s.eu<c.n)||!['solo','amigos'].includes(s.modo))return null;
+  if(!c||!/^[0-6]{0,2000}$/.test(s.mov)||!(s.eu>=0&&s.eu<c.n)||!['solo','amigos'].includes(s.modo))return null;
   const e=partida(c.codigo,s.mov),visto=Math.min(s.visto|0,e.rodadas.length);
   if(e.fim&&visto>=e.rodadas.length)return null;
   return{modo:s.modo,cod:c.codigo,n:c.n,eu:s.eu|0,mov:s.mov.slice(0,e.rodadas.length),ep:s.ep|0,visto,nivel:s.nivel|0,entrou:s.entrou===true};
@@ -672,7 +680,7 @@ function anuncia(){
 }
 function colegas(){
   if(!J||J.modo!=='amigos')return[];
-  return pares.map(p=>({...p.presence,id:String(p.peer)})).filter(q=>q.j===J.cod&&Number.isInteger(q.s)&&q.s>=0&&q.s<J.n&&Number.isInteger(q.e)&&q.e>=0&&q.e<1e6&&typeof q.m==='string'&&/^[0-5]{0,2000}$/.test(q.m));
+  return pares.map(p=>({...p.presence,id:String(p.peer)})).filter(q=>q.j===J.cod&&Number.isInteger(q.s)&&q.s>=0&&q.s<J.n&&Number.isInteger(q.e)&&q.e>=0&&q.e<1e6&&typeof q.m==='string'&&/^[0-6]{0,2000}$/.test(q.m));
 }
 function sincroniza(){
   const foto=()=>J.mov+'/'+J.ep+'/'+J.visto,antes=J&&foto();if(!J||J.modo!=='amigos')return false;
@@ -683,7 +691,7 @@ function sincroniza(){
     let igual=0;while(igual<q.m.length&&q.m[igual]===J.mov[igual])igual++;
     J.mov=q.m.slice(0,partida(J.cod,q.m).rodadas.length);J.ep=q.e;J.visto=Math.min(J.visto,igual,J.mov.length);
     // a escolha de quem esta na vez leva todos direto para o resultado dela
-    if(aqui&&J.mov.length>tinha&&igual===tinha)J.visto=J.mov.length-1;
+    if(aqui&&J.mov.length>tinha&&igual===tinha){J.visto=J.mov.length-1;escolhendo=J.cod+'/'+J.ep+'/'+J.visto}
   }
   // e quando quem escolheu passa adiante, todos passam juntos
   const jogadas=partida(J.cod,J.mov).rodadas;
@@ -702,7 +710,23 @@ function chamado(j){
   if(q&&nomes[k]!==v){delete nomes[k];nomes[k]=v;Object.keys(nomes).slice(0,-24).forEach(x=>delete nomes[x]);guarda.poe('animais-nomes',nomes)}
   return String(nomes[k]||'').slice(0,14)||'Jogador '+(j+1);
 }
-let vezVista='',nomesVistos='';
+let vezVista='',nomesVistos='',escolhendo='',pausa={};
+// com amigos e todos ligados: a escolha fica uns segundos na carta de cada um antes de abrir a comparacao
+const ESPERA=Number.isFinite(window.TRUNFO_ESPERA)?window.TRUNFO_ESPERA:5000;
+function espera(){
+  if(J.modo!=='amigos'||J.visto!==J.mov.length-1)return false;
+  const ch=J.cod+'/'+J.ep+'/'+J.visto;
+  if(escolhendo===ch){escolhendo='';pausa=ESPERA>0&&!falado()?{ch,ate:Date.now()+ESPERA}:{}}
+  const falta=pausa.ch===ch?pausa.ate-Date.now():0;
+  if(falta<=0)return false;
+  const e=antesDe(J.visto),a=+J.mov[J.visto],at=ATRIBUTOS[a],c=e.maos[J.eu][0];placar(e);
+  avisa(e.vez===J.eu?`Você escolheu ${at}`:`${chamado(e.vez)} escolheu ${at}`,'A comparação já vai abrir.');
+  $('mesa').className='anuncio';$('mesa').dataset.quem='';delete $('mesa').dataset.so;
+  $('mesa').innerHTML=c===undefined?'<div class="caixa"><p>Suas cartas acabaram. Você acompanha a partida daqui.</p></div>':carta(c);
+  $('mesa').querySelectorAll('.at')[a]?.classList.add('marcado');
+  $('pe').innerHTML=`<div class="conta"><i style="animation-duration:${Math.round(falta)}ms"></i></div>`;
+  relogio=setTimeout(desenha,falta+30);return true;
+}
 const nomesAgora=()=>J.modo==='amigos'?[...Array(J.n).keys()].map(chamado).join('|'):'';
 function retratoDaVez(){
   if(J.modo!=='amigos'||J.visto<J.mov.length)return'';
@@ -795,7 +819,7 @@ function pe(...b){$('pe').innerHTML=b.map(([id,t,c])=>`<button class="bt ${c||''
 
 function desenha(){
   clearTimeout(relogio);liberado=false;vezVista=retratoDaVez();nomesVistos=nomesAgora();
-  if(J.visto<J.mov.length)return revela();
+  if(J.visto<J.mov.length)return espera()||revela();
   const e=antesDe(J.visto);placar(e);
   if(e.fim||(J.modo==='solo'&&!e.maos[J.eu].length))return fim(e);
   escolhe(e);
@@ -811,18 +835,27 @@ function escolhe(e){
   else avisa(`Vez de ${quem}`,sala&&semRede?`Seu celular ficou sem internet. Toque no atributo que ${quem} falar.`:sala?.publica?`${quem} está fora do ar. Esperem voltar, ou toque no atributo que ${quem} falar.`:`Toque no atributo que ${quem} falar.`);
   tocaDepoisDe=performance.now()+600;                  // toque duplo, ou a tela que avancou sozinha, nao escolhe nada
   const palpite=auto&&!liberado;
-  $('mesa').className=pode?'pode':palpite?'palpite':'';$('mesa').dataset.quem=minha?'':quem;
+  $('mesa').className=pode?'pode':palpite?'palpite':'';$('mesa').dataset.quem=minha?'':quem;delete $('mesa').dataset.so;
   if(c===undefined)$('mesa').innerHTML=`<div class="caixa"><p>Suas cartas acabaram. Você acompanha a partida daqui.</p>${pode?ATRIBUTOS.map((n,a)=>`<button class="at" data-a="${a}"><span>${n}</span></button>`).join(''):''}</div>`;
-  else $('mesa').innerHTML=carta(c,{toca:pode||palpite,classe:'chega'});
+  else $('mesa').innerHTML=carta(c,{toca:pode||palpite||(J.modo==='solo'&&!minha),classe:'chega'});
   if(outro&&Date.now()-entrouEm>8000&&!semRede&&colegas().some(q=>q.s===J.eu))avisa('Número repetido','Outro celular está com o mesmo número que você. Um dos dois precisa sair e trocar.');
   pe(...(J.modo==='amigos'&&k?[DESFAZ,...(falado()?[CONSERTA]:[])]:[]));
-  if(J.modo==='solo'&&!minha)relogio=setTimeout(()=>joga(escolhaDoComputador(e.maos[e.vez][0],J.nivel),k),1200);
+  // contra o computador: ele escolhe (sempre igual para a mesma rodada), mas a comparacao so abre quando a pessoa toca no atributo
+  if(J.modo==='solo'&&!minha){const a=escolhaDoComputador(e.maos[e.vez][0],J.nivel,sorteador('pc'+J.cod+':'+k+':'+J.nivel));relogio=setTimeout(()=>{
+    if(!J||telaAtual!=='jogo'||J.modo!=='solo'||J.mov.length!==k||J.visto!==k)return;
+    const b=$('mesa').querySelector(`button[data-a="${a}"]`);if(!b)return joga(a,k);
+    $('mesa').className='pc';$('mesa').dataset.so=a;b.classList.add('marcado');tocaDepoisDe=performance.now()+350;
+    $('mesa').querySelectorAll('button.at').forEach(x=>{if(x!==b){x.tabIndex=-1;x.setAttribute('aria-disabled','true')}});
+    avisa(`${quem} escolheu ${ATRIBUTOS[a]}`,`Toque em ${ATRIBUTOS[a]} para comparar.`+(resto?' '+resto:''));
+    b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'});
+  },1100)}
   // quem esta ligado mas sumiu nao trava a mesa
   if(auto&&!liberado)relogio=setTimeout(()=>{liberado=true;escolhe(e);avisa(`${quem} está demorando`,`Se ${quem} falou a escolha, toque nela aqui.`)},45000);
 }
 $('mesa').onclick=ev=>{
   const b=ev.target.closest('button[data-a]');if(!b||performance.now()<tocaDepoisDe)return;
   const a=+b.dataset.a,at=ATRIBUTOS[a],quem=$('mesa').dataset.quem,palpite=$('mesa').className==='palpite';
+  if(J.modo==='solo'&&quem){if($('mesa').dataset.so===String(a))joga(a,J.mov.length);return}
   if(!palpite&&!falado()&&!quem)return joga(a,J.mov.length);
   $('mesa').querySelectorAll('.at').forEach(x=>x.classList.toggle('marcado',x===b));
   if(palpite)return avisa(`Vez de ${quem}`,`Você marcou ${at}. Quem decide é ${quem}.`);
@@ -833,7 +866,7 @@ $('mesa').onclick=ev=>{
 const falado=()=>J.modo==='amigos'&&(sala?.publica?semRede:[...Array(J.n).keys()].some(j=>!presente(j)));
 function joga(a,k){
   if(!J||telaAtual!=='jogo'||J.mov.length!==k||J.visto!==k||!(a>=0&&a<ATRIBUTOS.length)||antesDe(k).fim)return;
-  J.mov+=a;salva();anuncia();desenha();
+  escolhendo=J.cod+'/'+J.ep+'/'+k;J.mov+=a;salva();anuncia();desenha();
 }
 function revela(){
   const e=antesDe(J.visto),dep=partida(J.cod,J.mov.slice(0,J.visto+1)),r=dep.rodadas[J.visto];placar(e);
@@ -844,7 +877,7 @@ function revela(){
   // com muita gente, do maior para o menor: quem levou aparece sempre primeiro
   const nm=r.mesa.length,col=nm===2?2:nm===4?2:3,ordem=nm<4?r.mesa:r.mesa.slice().sort((x,y)=>(y.j===r.leva)-(x.j===r.leva)||CARTAS[y.c][1][r.a]-CARTAS[x.c][1][r.a]||x.j-y.j);
   $('mesa').className='';
-  $('mesa').innerHTML=`<div class="revela c${col}${nm>3?' muitos':''}${nm>6?' cheia':''}${r.leva===null?'':' tem'}" style="--c:${col};--w:${nm===2?460:nm===4?420:620}px">`+ordem.map(m=>`<article class="mini${m.j===r.leva?' leva':''}" style="${estilo(m.c)}"><div class="dono">${esc(chamado(m.j))}</div>${foto(m.c)}<h3>${esc(CARTAS[m.c][0])}</h3><div class="v" style="--l:${Math.max(3,valor(m.c,r.a)[0].length)}"><span>${at}</span><b>${valor(m.c,r.a)[0]}${valor(m.c,r.a)[1]?`<i>${valor(m.c,r.a)[1]}</i>`:at===ATRIBUTOS[4]?"<i class=dv>de uma vez</i>":at===ATRIBUTOS[5]?"<i class=dv>de 100</i>":""}</b></div><div class="u">Nota geral ${virgula(notaFinal(m.c))}</div></article>`).join('')+'</div>';
+  $('mesa').innerHTML=`<div class="revela c${col}${nm>3?' muitos':''}${nm>6?' cheia':''}${r.leva===null?'':' tem'}" style="--c:${col};--w:${nm===2?460:nm===4?420:620}px">`+ordem.map(m=>`<article class="mini${m.j===r.leva?' leva':''}" style="${estilo(m.c)}"><div class="dono">${esc(chamado(m.j))}</div>${foto(m.c)}<h3>${esc(CARTAS[m.c][0])}</h3><div class="v" style="--l:${Math.max(3,valor(m.c,r.a)[0].length)}"><span>${at}</span><b>${valor(m.c,r.a)[0]}${valor(m.c,r.a)[1]?`<i>${valor(m.c,r.a)[1]}</i>`:at===ATRIBUTOS[4]?"<i class=dv>de uma vez</i>":(at===ATRIBUTOS[5]||at===ATRIBUTOS[6])?"<i class=dv>de 100</i>":""}</b></div><div class="u">Nota geral ${virgula(notaFinal(m.c))}</div></article>`).join('')+'</div>';
   cabe();
   const falta=J.mov.length-J.visto-1;tocaDepoisDe=performance.now()+300;
   pe(['b-segue','Continuar'],...(falta>1?[['b-pula',`Pular ${falta} rodadas e ir para agora`,'txt']]:J.modo==='amigos'&&!falta?[DESFAZ,...(falado()?[CONSERTA]:[])]:[]));

@@ -1,7 +1,7 @@
 // Regras do trunfo. A partida inteira sai do codigo e da lista de escolhas:
 // com os mesmos dois, todo celular chega na mesma mesa, sem servidor.
-const ATRIBUTOS=['Velocidade','Peso','Tempo de vida','Tamanho','Filhotes','Instinto assassino'];
-const PESOS=[25,20,15,10,5,25];
+const ATRIBUTOS=['Velocidade','Peso','Tempo de vida','Tamanho','Filhotes','Instinto assassino','Confronto'];
+const PESOS=[20,15,10,10,5,20,20];
 const JOGADORES=8,MAXIMO=80;           // ate 8 jogadores e 80 rodadas cabem no codigo; 0 = ate alguem ficar com todas
 const TETO=2000;                      // trava de seguranca da partida sem limite
 const LETRAS='ABCDEFGHJKLMNPQRSTUVWXYZ'; // sem I nem O, que confundem
@@ -32,7 +32,7 @@ function embaralha(lista,rnd){
 }
 
 // Codigo: 3 letras de sorte + 2 com jogadores e numero de rodadas + 1 que confere a digitacao
-const confere=p=>LETRAS[(p[0]+11*p[1]+13*p[2]+23*p[3]+13*p[4]+9)%24];   // um peso por letra: pega qualquer letra errada e quase toda troca de vizinhas
+const confere=p=>LETRAS[(p[0]+11*p[1]+13*p[2]+23*p[3]+13*p[4]+11)%24];   // um peso por letra: pega qualquer letra errada e quase toda troca de vizinhas
 function criaCodigo(n,rodadas,sorte){
   const p=sorte.slice(0,3).map(x=>x%24),c=(n-2)*(MAXIMO+1)+rodadas;p.push(Math.floor(c/24),c%24);
   return p.map(i=>LETRAS[i]).join('')+confere(p);
@@ -45,7 +45,7 @@ function leCodigo(texto){
   return{codigo:t,n:2+Math.floor(c/(MAXIMO+1)),limite:c%(MAXIMO+1)};
 }
 
-// A partida inteira em letras, para um celular copiar do outro: as escolhas na base 6 (uma por atributo) + 2 letras de conferencia
+// A partida inteira em letras, para um celular copiar do outro: as escolhas na base 7 (uma por atributo) + 2 letras de conferencia
 const BASE=BigInt(ATRIBUTOS.length);
 const soma=t=>Math.floor(sorteador(t)()*576);
 function mesaEmLetras(codigo,jogadas){
@@ -54,7 +54,7 @@ function mesaEmLetras(codigo,jogadas){
   const s=soma(codigo+jogadas);return t+LETRAS[Math.floor(s/24)]+LETRAS[s%24];
 }
 function letrasEmMesa(codigo,texto){
-  const t=String(texto||'').toUpperCase().replace(/[^A-Z]/g,'');if(t.length<3||t.length>1200||/[IO]/.test(t))return null;
+  const t=String(texto||'').toUpperCase().replace(/[^A-Z]/g,'');if(t.length<3||t.length>1300||/[IO]/.test(t))return null;
   let v=0n;for(const l of t.slice(0,-2))v=v*24n+BigInt(LETRAS.indexOf(l));
   let j='';while(v>1n){j=String(v%BASE)+j;v/=BASE}
   return v===1n&&mesaEmLetras(codigo,j)===t?j:null;

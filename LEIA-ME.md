@@ -17,5 +17,6 @@ Abrir: https://htmlpreview.github.io/?https://github.com/matheusperin2002-png/SC
 Fica na pasta `animais`: `index.html` é a versão pronta, e `fonte` tem os arquivos de origem e `numeros.json`, com a fonte de cada número.
 As fotos têm licença Creative Commons ou são de domínio público; autor e licença de cada uma aparecem no jogo, em Regras, "Fotos e fontes".
 A foto da carta Chloe é da família.
-São seis atributos; "Instinto assassino" é uma nota de 0 a 100 dada por critério, não uma medida.
+São sete atributos; "Instinto assassino" e "Confronto" são notas de 0 a 100 dadas por critério, não medidas.
+Contra o computador, a comparação só abre quando a pessoa toca no atributo que ele escolheu; com amigos, a escolha fica 5 segundos na tela antes.
 O tempo de vida é o normal de cada espécie; só o leão está com os números no máximo.
