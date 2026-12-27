@@ -13,7 +13,7 @@ const notaFinal=c=>NOTAS[c];
 const casas=(v,n)=>v.toLocaleString('pt-BR',{maximumFractionDigits:n});
 const grande=v=>v>=1e6?[casas(v/1e6,1),v>=2e6?'milhões':'milhão']:v>=1e4?[casas(v/1e3,1),'mil']:[casas(v,0),''];
 const valor=(c,a)=>{const v=CARTAS[c][1][a];
-  return a===0?[casas(v,v<.01?4:v<10?2:0),'km/h']:a===1?(v>=1?[casas(v,v<10?1:0),'kg']:v>=1e-4?[casas(v*1000,v<.01?1:0),'g']:[casas(v*1e6,1),'mg']):a===2?(v>=1?[casas(v,v<10?1:0),v>=2?'anos':'ano']:[casas(v*12,0),Math.round(v*12)>1?'meses':'mês']):a===3?(v>=1?[casas(v,2),'m']:[casas(v*100,1),'cm']):a===4?grande(v):[String(v),'']};
+  return a===0?[casas(v,v<.01?4:v<10?2:0),'km/h']:a===1?(v>=1?[casas(v,v<10?1:0),'kg']:v>=1e-4?[casas(v*1000,v<.01?1:0),'g']:[casas(v*1e6,1),'mg']):a===2?(v>=1?[casas(v,v<10?1:0),v>=2?'anos':'ano']:v>=.083?[casas(v*12,0),Math.round(v*12)>1?'meses':'mês']:[casas(v*365,0),Math.round(v*365)>1?'dias':'dia']):a===3?(v>=1?[casas(v,2),'m']:[casas(v*100,1),'cm']):a===4?grande(v):[String(v),'']};
 const escrito=(c,a)=>valor(c,a).join(' ').trim();
 const grupo=c=>'ABCDEFGHIJKL'[Math.floor(c/7)];
 const codigoCarta=c=>(c%7+1)+grupo(c);

@@ -18,3 +18,4 @@ Fica na pasta `animais`: `index.html` é a versão pronta, e `fonte` tem os arqu
 As fotos têm licença Creative Commons ou são de domínio público; autor e licença de cada uma aparecem no jogo, em Regras, "Fotos e fontes".
 A foto da carta Chloe é da família.
 São seis atributos; "Instinto assassino" é uma nota de 0 a 100 dada por critério, não uma medida.
+O tempo de vida é o normal de cada espécie; só o leão está com os números no máximo.

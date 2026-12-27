@@ -61,11 +61,11 @@
    "nota": "Faixa dos anos 1980; os atuais são menores, até 222 kg."
   },
   "vida": {
-   "v": 25,
+   "v": 13,
    "fonte": "https://en.wikipedia.org/wiki/Siberian_tiger",
-   "trecho": "in captivity, individuals may live up to 25 years",
+   "trecho": "Wild individuals tend to live between 10 and 15 years",
    "aprox": false,
-   "nota": ""
+   "nota": "Vida normal da espécie, não o recorde. Meio da faixa 10–15 (12,5), arredondado."
   },
   "tam": {
    "v": 3.09,
@@ -106,11 +106,11 @@
    "nota": ""
   },
   "vida": {
-   "v": 26.3,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Panthera_tigris",
-   "trecho": "One tiger lived 26.3 years at Adelaide Zoo",
+   "v": 14,
+   "fonte": "https://en.wikipedia.org/wiki/Tiger",
+   "trecho": "Wild Bengal tigers live 12–15 years.",
    "aprox": false,
-   "nota": "Recorde da espécie."
+   "nota": "Vida normal da espécie, não o recorde. Meio da faixa 12–15 (13,5), arredondado."
   },
   "tam": {
    "v": 3.11,
@@ -151,11 +151,11 @@
    "nota": "A Wikipedia dá 56–96 kg \"na maioria das regiões\", mas a média dos machos do Brasil já é 95 kg; o Animal Diversity Web dá 68–136. Recorde: 158."
   },
   "vida": {
-   "v": 28,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Panthera_onca",
-   "trecho": "One wild born female was around 28 years of age when she died",
-   "aprox": false,
-   "nota": "Qualidade \"high\". A Wikipedia cita 22 anos em cativeiro."
+   "v": 11,
+   "fonte": "https://en.wikipedia.org/wiki/Jaguar",
+   "trecho": "They appear to rarely live beyond 11 years",
+   "aprox": true,
+   "nota": "Vida normal da espécie, não o recorde. A fonte só dá o teto na natureza (raramente passa de 11), sem faixa típica."
   },
   "tam": {
    "v": 2.6,
@@ -196,11 +196,11 @@
    "nota": "A ficha do zoo de San Diego dá machos até 90 kg; o Animal Diversity Web, até 65."
   },
   "vida": {
-   "v": 27.3,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Panthera_pardus",
-   "trecho": "One specimen lived 27.3 years at Madrid Zoo",
+   "v": 15,
+   "fonte": "https://en.wikipedia.org/wiki/Leopard",
+   "trecho": "The average life span of a leopard is 12–17 years.",
    "aprox": false,
-   "nota": "Qualidade \"high\"."
+   "nota": "Vida normal da espécie, não o recorde. Meio da faixa 12–17 (14,5), arredondado. O artigo não diz se a média é só da natureza."
   },
   "tam": {
    "v": 2.3,
@@ -241,11 +241,11 @@
    "nota": ""
   },
   "vida": {
-   "v": 20.5,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Acinonyx_jubatus",
-   "trecho": "One wild born male was about 20.5 years old when he died",
-   "aprox": false,
-   "nota": "Qualidade \"high\"."
+   "v": 12,
+   "fonte": "https://en.wikipedia.org/wiki/Cheetah",
+   "trecho": "lifespan of wild cheetahs is 14 to 15 years for females",
+   "aprox": true,
+   "nota": "Vida normal da espécie, não o recorde. Média entre fêmeas (14–15) e machos (\"as long as 10 years\") na natureza; estimativa."
   },
   "tam": {
    "v": 2.3,
@@ -286,11 +286,11 @@
    "nota": "O zoo de San Diego também dá 72."
   },
   "vida": {
-   "v": 27,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Puma_concolor",
-   "trecho": "One captive specimen lived 27 years",
+   "v": 9.0,
+   "fonte": "https://en.wikipedia.org/wiki/Cougar",
+   "trecho": "Life expectancy in the wild … probably averages 8 to 10",
    "aprox": false,
-   "nota": "Qualidade \"acceptable\". A Wikipedia diz até 20 anos em cativeiro, sem citar indivíduo."
+   "nota": "Vida normal da espécie, não o recorde. Meio de 8–10; a faixa relatada na natureza vai de 8 a 13."
   },
   "tam": {
    "v": 2.75,
@@ -332,10 +332,10 @@
   },
   "vida": {
    "v": 65,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Loxodonta_africana",
-   "trecho": "More conservative estimates suggest elephants live up to 65 years in the wild",
+   "fonte": "https://en.wikipedia.org/wiki/Elephant",
+   "trecho": "Elephants have long lifespans, reaching 60–70 years of age.",
    "aprox": true,
-   "nota": "É o valor da base, mas ela mesma diz que é estimativa: o recorde documentado ali é 53–54 anos. A Wikipedia dá 70–75, também estimado."
+   "nota": "Vida normal da espécie, não o recorde. Faixa geral dos elefantes, mais teto comum que média; o artigo do elefante-africano só dá o máximo (70–75). Igual ao valor antigo, que já era estimativa de natureza, não recorde."
   },
   "tam": {
    "v": 9.0,
@@ -376,11 +376,11 @@
    "nota": "A Wikipedia só dá a média do macho (1.192 kg)."
   },
   "vida": {
-   "v": 39.5,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Giraffa_camelopardalis",
-   "trecho": "One wild born specimen was about 39.5 years when it died in captivity",
-   "aprox": false,
-   "nota": "Qualidade \"high\". A Wikipedia diz até 38."
+   "v": 25,
+   "fonte": "https://en.wikipedia.org/wiki/Thornicroft%27s_giraffe",
+   "trecho": "Its lifespan is 22 years for males and 28 years for females.",
+   "aprox": true,
+   "nota": "Vida normal da espécie, não o recorde. Média de macho e fêmea da girafa-de-thornicroft (população selvagem da Zâmbia); o artigo da girafa só dá o máximo (38)."
   },
   "tam": {
    "v": 5.7,
@@ -421,11 +421,11 @@
    "nota": "O Animal Diversity Web dá 1.300–3.200 kg, mas a Wikipedia trata 2.660 kg como macho excepcional."
   },
   "vida": {
-   "v": 65,
+   "v": 45,
    "fonte": "https://en.wikipedia.org/wiki/Hippopotamus",
-   "trecho": "Two hippos share the record for the oldest hippo ever recorded at 65 years",
+   "trecho": "A hippo's lifespan is typically 40 to 50 years.",
    "aprox": false,
-   "nota": "Bertha (Manila) e Lu (Flórida, 1960–2025). A AnAge tem 61,2, anterior a esses casos."
+   "nota": "Vida normal da espécie, não o recorde. Meio da faixa 40–50."
   },
   "tam": {
    "v": 5.05,
@@ -467,10 +467,10 @@
   },
   "vida": {
    "v": 45,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Ceratotherium_simum",
-   "trecho": "One wild born specimen was still alive in captivity at about age 45",
-   "aprox": false,
-   "nota": "Qualidade \"high\". A Wikipedia diz 40–50, com fonte fraca."
+   "fonte": "https://en.wikipedia.org/wiki/White_rhinoceros",
+   "trecho": "White rhinos can live to be up to 40–50 years old.",
+   "aprox": true,
+   "nota": "Vida normal da espécie, não o recorde. Meio de 40–50, mas a frase é de teto e a própria Wikipedia pede fonte melhor. Igual ao valor antigo."
   },
   "tam": {
    "v": 4.7,
@@ -511,11 +511,11 @@
    "nota": "A ficha do zoo de San Diego dá até 373 (machos) e 387 (fêmeas)."
   },
   "vida": {
-   "v": 38,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Equus_quagga",
-   "trecho": "was about 38 years old when it died in captivity",
+   "v": 25,
+   "fonte": "https://en.wikipedia.org/wiki/Plains_zebra",
+   "trecho": "Plains zebras have an average lifespan of 25 years in the wild.",
    "aprox": false,
-   "nota": "Qualidade \"high\". Relatos de 40 anos não foram confirmados."
+   "nota": "Vida normal da espécie, não o recorde."
   },
   "tam": {
    "v": 3.03,
@@ -556,11 +556,11 @@
    "nota": "Búfalo-do-cabo, a maior subespécie."
   },
   "vida": {
-   "v": 32.8,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Syncerus_caffer",
-   "trecho": "One captive female was 32.8 years of age when she died in 2015",
+   "v": 12,
+   "fonte": "https://en.wikipedia.org/wiki/African_buffalo",
+   "trecho": "Lifespan is about 12 years in the wild, though some individuals may reach 20.",
    "aprox": false,
-   "nota": "Zoo de Dresden, qualidade \"acceptable\". Wikipedia e Animal Diversity Web dizem quase 30."
+   "nota": "Vida normal da espécie, não o recorde."
   },
   "tam": {
    "v": 4.2,
@@ -601,11 +601,11 @@
    "nota": "Fêmea é maior. 81,7 e 90 kg são excepcionais; o Animal Diversity Web dá faixa de 45 a 80 kg."
   },
   "vida": {
-   "v": 41.1,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Crocuta_crocuta",
-   "trecho": "Maximum longevity (yrs): 41.1; captivity; Data quality: acceptable",
-   "aprox": false,
-   "nota": "A Wikipedia fala em 25 anos em zoológico; o Animal Diversity Web confirma 41 anos e 1 mês."
+   "v": 20,
+   "fonte": "https://de.wikipedia.org/wiki/T%C3%BCpfelhy%C3%A4ne",
+   "trecho": "In freier Wildbahn werden Tüpfelhyänen rund 20 Jahre alt",
+   "aprox": true,
+   "nota": "Vida normal da espécie, não o recorde. Wikipedia alemã (\"na natureza chegam a cerca de 20 anos\"). A inglesa só dá zoológico: média 12, máximo 25."
   },
   "tam": {
    "v": 2,
@@ -646,11 +646,11 @@
    "nota": "Teto normal. Recorde da espécie: 80 kg; o Animal Diversity Web dá machos de 30 a 80 kg."
   },
   "vida": {
-   "v": 20.6,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Canis_lupus",
-   "trecho": "Maximum longevity (yrs): 20.6; captivity; Data quality: high",
-   "aprox": false,
-   "nota": ""
+   "v": 7.0,
+   "fonte": "https://en.wikipedia.org/wiki/Mexican_wolf",
+   "trecho": "Mexican wolves in the wild typically live 6–8 years.",
+   "aprox": true,
+   "nota": "Vida normal da espécie, não o recorde. Meio de 6–8, do lobo-mexicano (subespécie do lobo-cinzento); o artigo da espécie não diz."
   },
   "tam": {
    "v": 2.1,
@@ -691,11 +691,11 @@
    "nota": ""
   },
   "vida": {
-   "v": 50,
+   "v": 25,
    "fonte": "https://en.wikipedia.org/wiki/Brown_bear",
-   "trecho": "He was at least 50 years old when he died in 2013",
+   "trecho": "with an average lifespan of 25 years in the wild",
    "aprox": false,
-   "nota": "Urso Andreas, santuário Arcturos, Grécia. A AnAge ainda traz 40 anos."
+   "nota": "Vida normal da espécie, não o recorde. O artigo também cita 20 a 30 anos em populações pouco caçadas."
   },
   "tam": {
    "v": 3,
@@ -736,11 +736,11 @@
    "nota": "Recorde: 17,2 kg."
   },
   "vida": {
-   "v": 21.3,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Vulpes_vulpes",
-   "trecho": "Maximum longevity (yrs): 21.3; captivity; Data quality: acceptable",
-   "aprox": false,
-   "nota": "A Wikipedia fala em até 15 anos em cativeiro; usei a AnAge."
+   "v": 5.0,
+   "fonte": "https://en.wikipedia.org/wiki/Red_fox",
+   "trecho": "in the wild they typically do not survive past 5 years",
+   "aprox": true,
+   "nota": "Vida normal da espécie, não o recorde. A fonte só dá o teto típico na natureza (até 5), sem faixa."
   },
   "tam": {
    "v": 1.45,
@@ -781,11 +781,11 @@
    "nota": "A Wikipedia dá 1,5 a 3 kg, mas diz que acima de 2,3 kg é incomum."
   },
   "vida": {
-   "v": 18.8,
-   "fonte": "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
-   "trecho": "wild rabbit named Flopsy … died 18 years and 10 months later",
-   "aprox": false,
-   "nota": "Recorde do Guinness, coelho selvagem capturado na Tasmânia. A AnAge traz 13 anos."
+   "v": 2.0,
+   "fonte": "https://fr.wikipedia.org/wiki/Lapin_de_garenne",
+   "trecho": "en moyenne, leur longévité ne dépasse guère les deux ans",
+   "aprox": true,
+   "nota": "Vida normal da espécie, não o recorde. Coelho-europeu selvagem, Wikipedia francesa: média até 2 anos, máximo 9. A inglesa não diz."
   },
   "tam": {
    "v": 0.58,
@@ -826,11 +826,11 @@
    "nota": "Extremos chegam a 26 kg; recorde de 28,4 kg."
   },
   "vida": {
-   "v": 21,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Procyon_lotor",
-   "trecho": "Maximum longevity (yrs): 21; captivity; Data quality: acceptable",
+   "v": 2.5,
+   "fonte": "https://en.wikipedia.org/wiki/Raccoon",
+   "trecho": "their life expectancy in the wild is only 1.8 to 3.1 years",
    "aprox": false,
-   "nota": ""
+   "nota": "Vida normal da espécie, não o recorde. Meio da faixa 1,8–3,1 (2,45), arredondado."
   },
   "tam": {
    "v": 0.95,
@@ -871,11 +871,11 @@
    "nota": ""
   },
   "vida": {
-   "v": 14.8,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Sciurus_vulgaris",
-   "trecho": "AnAge: 14.8",
+   "v": 3.0,
+   "fonte": "https://en.wikipedia.org/wiki/Red_squirrel",
+   "trecho": "Red squirrels that survive their first winter have a life expectancy of 3 years.",
    "aprox": false,
-   "nota": "Conferência: Só a fonte muda (estava genérica). Conferido no arquivo local da AnAge: Sciurus vulgaris, 14.8, cativeiro, qualidade 'acceptable'. A Wikipedia fala em 10 anos em cativeiro."
+   "nota": "Vida normal da espécie, não o recorde. Esquilo-vermelho (Sciurus vulgaris), a mesma espécie do valor antigo."
   },
   "tam": {
    "v": 0.43,
@@ -916,11 +916,11 @@
    "nota": "Macho selvagem. Em cativeiro 150 kg ou mais; a Wikipedia diz que machos podem chegar a 160."
   },
   "vida": {
-   "v": 38,
-   "fonte": "https://en.wikipedia.org/wiki/Giant_panda",
-   "trecho": "The oldest known giant panda was 38 years old",
-   "aprox": false,
-   "nota": "AnAge traz 36,8 (amostra pequena), já superado."
+   "v": 20,
+   "fonte": "https://de.wikipedia.org/wiki/Gro%C3%9Fer_Panda",
+   "trecho": "Die Lebenserwartung eines Pandas in freier Wildbahn liegt bei ca. 20 Jahren.",
+   "aprox": true,
+   "nota": "Vida normal da espécie, não o recorde. Wikipedia alemã (cerca de 20 na natureza). A francesa diz cerca de 15; a inglesa só dá o recorde."
   },
   "tam": {
    "v": 1.9,
@@ -961,11 +961,11 @@
    "nota": "Recorde: 91 kg."
   },
   "vida": {
-   "v": 15.1,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Hydrochoerus_hydrochaeris",
-   "trecho": "Maximum longevity (yrs): 15.1; captivity; Data quality: high",
-   "aprox": false,
-   "nota": "A Wikipedia dá 8 a 10 anos, e 12 em cativeiro; usei a AnAge, de qualidade alta."
+   "v": 4.0,
+   "fonte": "https://en.wikipedia.org/wiki/Capybara",
+   "trecho": "capybaras usually do not live longer than four years because of predation",
+   "aprox": true,
+   "nota": "Vida normal da espécie, não o recorde. A fonte só dá o teto na natureza (até 4, por predação); o máximo da espécie é 8–10."
   },
   "tam": {
    "v": 1.34,
@@ -1006,11 +1006,11 @@
    "nota": "O zoológico Smithsonian dá 27 a 45 kg."
   },
   "vida": {
-   "v": 31,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Myrmecophaga_tridactyla",
-   "trecho": "Maximum longevity (yrs): 31; captivity; Data quality: acceptable",
+   "v": 15,
+   "fonte": "https://en.wikipedia.org/wiki/Giant_anteater",
+   "trecho": "Giant anteaters may live around 15 years in the wild",
    "aprox": false,
-   "nota": ""
+   "nota": "Vida normal da espécie, não o recorde. Em cativeiro chega ao dobro."
   },
   "tam": {
    "v": 2.17,
@@ -1051,11 +1051,11 @@
    "nota": ""
   },
   "vida": {
-   "v": 22,
+   "v": 14,
    "fonte": "https://en.wikipedia.org/wiki/Maned_wolf",
-   "trecho": "an individual at the São Paulo Zoo that lived to be 22 years old",
-   "aprox": false,
-   "nota": "É um relato citado pela Wikipedia; não li o documento original. A AnAge traz 16,8 anos."
+   "trecho": "estimates in captivity are between 12 and 15 years",
+   "aprox": true,
+   "nota": "Vida normal da espécie, não o recorde. Só cativeiro: a vida na natureza é desconhecida (Wikipedia e Smithsonian). Meio da faixa 12–15 (13,5). O Smithsonian trata 12–15 como máximo e dá mediana de 6,5 anos sob cuidados humanos; a Animal Diversity Web traz médias de 13 e 15."
   },
   "tam": {
    "v": 1.65,
@@ -1096,11 +1096,11 @@
    "nota": "A Wikipedia em inglês fala em até 320 kg; o Animal Diversity Web, em até 250 kg."
   },
   "vida": {
-   "v": 39.6,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Tapirus_terrestris",
-   "trecho": "Maximum longevity (yrs): 39.6; captivity; Data quality: high",
+   "v": 28,
+   "fonte": "https://en.wikipedia.org/wiki/South_American_tapir",
+   "trecho": "It has a life span of approximately 25 to 30 years.",
    "aprox": false,
-   "nota": ""
+   "nota": "Vida normal da espécie, não o recorde. Meio da faixa 25–30 (27,5). O artigo Tapir da Wikipedia repete a faixa \"both in the wild and in zoos\"."
   },
   "tam": {
    "v": 2.42,
@@ -1141,11 +1141,11 @@
    "nota": "O Animal Diversity Web dá até 5,19 kg."
   },
   "vida": {
-   "v": 27,
-   "fonte": "https://www.slothsanctuary.com/about-us",
-   "trecho": "Buttercup died peacefully in her sleep at age 27",
-   "aprox": false,
-   "nota": "O santuário a chama de Bradypus mais velho em cativeiro. A AnAge não traz a espécie; \"30 a 40 anos\" na Wikipedia está sem fonte."
+   "v": 30,
+   "fonte": "https://animaldiversity.org/accounts/Bradypus_variegatus/",
+   "trecho": "adult brown-throated three-toed sloths is typically between 30 and 40 years",
+   "aprox": true,
+   "nota": "Vida normal da espécie, não o recorde. A fonte dá de 30 a 40 anos; fiquei com a ponta de baixo, porque a maior idade confirmada em outra base é 27."
   },
   "tam": {
    "v": 0.8,
@@ -1186,11 +1186,11 @@
    "nota": ""
   },
   "vida": {
-   "v": 31.6,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Leontopithecus_rosalia",
-   "trecho": "Maximum longevity (yrs): 31.6; captivity; Data quality: high",
+   "v": 8.0,
+   "fonte": "https://nationalzoo.si.edu/animals/golden-lion-tamarin",
+   "trecho": "The remaining individuals usually live for about eight years",
    "aprox": false,
-   "nota": ""
+   "nota": "Vida normal da espécie, não o recorde. Smithsonian: metade morre no primeiro ano; os que passam vivem uns 8 anos. Fontes divergem: Animal Diversity Web e National Geographic dão 15 anos na natureza (a média em cativeiro é 14,2)."
   },
   "tam": {
    "v": 0.68,
@@ -1231,11 +1231,11 @@
    "nota": ""
   },
   "vida": {
-   "v": 50,
+   "v": 30,
    "fonte": "https://animaldiversity.org/accounts/Caiman_yacare/",
-   "trecho": "estimated that they can live up to 50 years in captivity",
+   "trecho": "has not been extensively studied, but is estimated around 30 years",
    "aprox": true,
-   "nota": ""
+   "nota": "Vida normal da espécie, não o recorde. Estimativa; a espécie não foi estudada a fundo. Os 50 anos da carta atual são o teto estimado em cativeiro."
   },
   "tam": {
    "v": 3,
@@ -1276,11 +1276,11 @@
    "nota": "Gorila-ocidental. San Diego Zoo dá 136–181 kg; o artigo do gênero Gorilla dá até 227 kg."
   },
   "vida": {
-   "v": 69,
-   "fonte": "https://en.wikipedia.org/wiki/Fatou_(gorilla)",
-   "trecho": "World's oldest gorilla, known for her dignified manner, turns 69",
+   "v": 38,
+   "fonte": "https://en.wikipedia.org/wiki/Gorilla",
+   "trecho": "Gorillas tend to live 35–40 years in the wild.",
    "aprox": false,
-   "nota": "Fatou, Zoo de Berlim; nascimento estimado em 1957. AnAge ainda traz 60,1, superado."
+   "nota": "Vida normal da espécie, não o recorde. Meio da faixa 35–40 (37,5). O artigo Western gorilla diz \"as long as 40 years in the wild\"."
   },
   "tam": {
    "v": 2.6,
@@ -1321,11 +1321,11 @@
    "nota": "Em cativeiro chega a 80 kg; a Wikipedia só dá a média, 40 kg."
   },
   "vida": {
-   "v": 68,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Pan_troglodytes",
-   "trecho": "AnAge, Pan troglodytes: Maximum longevity (yrs) = 68",
+   "v": 45,
+   "fonte": "https://www.nationalgeographic.com/animals/mammals/facts/chimpanzee",
+   "trecho": "Average Life Span In The Wild: 45 years",
    "aprox": false,
-   "nota": "Little Mama teria 75–80 anos, mas a idade dela foi estimada, não documentada."
+   "nota": "Vida normal da espécie, não o recorde. Vida de quem chega a adulto. A Wikipedia traz a expectativa ao nascer em grupos selvagens, bem menor: 13 a 33 anos conforme o local."
   },
   "tam": {
    "v": 2.25,
@@ -1366,11 +1366,11 @@
    "nota": ""
   },
   "vida": {
-   "v": 60,
-   "fonte": "https://doi.org/10.1292/jvms.26-0270",
-   "trecho": "A female Bornean orangutan (Pongo pygmaeus) raised in a zoo died at 60",
+   "v": 40,
+   "fonte": "https://en.wikipedia.org/wiki/Bornean_orangutan",
+   "trecho": "The Bornean orangutan has a lifespan of 35–45 years in the wild",
    "aprox": false,
-   "nota": "Artigo de 2026, posterior ao AnAge (59). O orangotango-de-sumatra, outra espécie, chegou a 64 (Bella)."
+   "nota": "Vida normal da espécie, não o recorde. Meio da faixa 35–45."
   },
   "tam": {
    "v": 2.25,
@@ -1411,11 +1411,11 @@
    "nota": ""
   },
   "vida": {
-   "v": 25,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Macropus_rufus",
-   "trecho": "AnAge, Macropus rufus: Maximum longevity (yrs) = 25",
-   "aprox": false,
-   "nota": ""
+   "v": 22,
+   "fonte": "https://animaldiversity.org/accounts/Macropus_rufus/",
+   "trecho": "Red kangaroos have been recorded living up to 22 years in the wild.",
+   "aprox": true,
+   "nota": "Vida normal da espécie, não o recorde. É um \"até X na natureza\", não uma faixa típica (National Geographic: até 23). A maioria morre no primeiro ano; o artigo Kangaroo da Wikipedia fala em média de 6 anos na natureza para cangurus em geral."
   },
   "tam": {
    "v": 2.8,
@@ -1456,11 +1456,11 @@
    "nota": ""
   },
   "vida": {
-   "v": 25,
-   "fonte": "https://www.guinnessworldrecords.com/world-records/oldest-koala-ever",
-   "trecho": "at least 25 years old and lives in Awaji Farm Park England Hill",
+   "v": 16,
+   "fonte": "https://en.wikipedia.org/wiki/Koala",
+   "trecho": "Koalas live from 13 to 18 years in the wild",
    "aprox": false,
-   "nota": "Midori, Japão. AnAge traz 22,1, superado."
+   "nota": "Vida normal da espécie, não o recorde. Meio da faixa 13–18 (15,5)."
   },
   "tam": {
    "v": 0.85,
@@ -1501,11 +1501,11 @@
    "nota": "Topo da faixa dos machos; os maiores são da Tasmânia. A Wikipedia só dá a média dos machos, 1,7 kg."
   },
   "vida": {
-   "v": 30,
-   "fonte": "https://doi.org/10.1071/AM23048",
-   "trecho": "a female platypus recently reached the age of 30 years in captivity",
-   "aprox": false,
-   "nota": "Serena et al. 2024. A AnAge ainda traz 22,6 anos (anterior ao estudo). Recorde na natureza: quase 24 anos."
+   "v": 12,
+   "fonte": "https://animaldiversity.org/accounts/Ornithorhynchus_anatinus/",
+   "trecho": "They can live up to 12 years in the wild.",
+   "aprox": true,
+   "nota": "Vida normal da espécie, não o recorde. É um \"até X na natureza\", não uma faixa típica. Estudo perto de Melbourne (Australian Platypus Conservancy): 76% dos adultos foram vistos pela última vez com até 8 anos. Recorde na natureza: 24."
   },
   "tam": {
    "v": 0.63,
@@ -1546,11 +1546,11 @@
    "nota": "Macho, o sexo maior."
   },
   "vida": {
-   "v": 28.4,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Camelus_dromedarius",
-   "trecho": "Record longevity in captivity, however, is 28.4 years",
-   "aprox": false,
-   "nota": "Outras fontes falam em 40 a 50 anos (página Camel da Wikipedia, Animal Diversity Web), mas a AnAge diz que isso nunca foi verificado."
+   "v": 45,
+   "fonte": "https://animaldiversity.org/accounts/Camelus_dromedarius/",
+   "trecho": "Dromedary camels have a lifespan of about 40-50 years",
+   "aprox": true,
+   "nota": "Vida normal da espécie, não o recorde. Meio da faixa 40–50 (Animal Diversity Web; o artigo Camel da Wikipedia diz o mesmo). Fica ACIMA do valor atual da carta (28,4): a AnAge diz que 40 a 50 anos nunca foi verificado e que o maior registro confirmado é 28,4."
   },
   "tam": {
    "v": 3.4,
@@ -1591,11 +1591,11 @@
    "nota": "Mastim inglês macho: 230 lb = 104 kg. A Wikipedia dá 80–85 kg como faixa usual da raça."
   },
   "vida": {
-   "v": 29,
-   "fonte": "https://en.wikipedia.org/wiki/Bluey_(long-lived_dog)",
-   "trecho": "having lived 29 years and 5 months (1910–1939)",
+   "v": 13,
+   "fonte": "https://en.wikipedia.org/wiki/Dog",
+   "trecho": "the median longevity … is about 12.7 years",
    "aprox": false,
-   "nota": "Recorde do Guinness. AnAge traz 27; idades maiores (Bobi, Chilla) não foram validadas."
+   "nota": "Vida normal da espécie, não o recorde. Mediana de cães de estimação (12,7), arredondada. Varia muito com a raça."
   },
   "tam": {
    "v": 2.1,
@@ -1629,25 +1629,25 @@
    "nota": "30 mph = 48 km/h; tabela da Natural History Magazine (1974)."
   },
   "peso": {
-   "v": 10,
-   "fonte": "https://en.wikipedia.org/wiki/Maine_Coon",
-   "trecho": "males weigh from 8 to 10 kg",
+   "v": 5,
+   "fonte": "https://en.wikipedia.org/wiki/Cat",
+   "trecho": "Adult domestic cats typically weigh 4–5 kg",
    "aprox": false,
-   "nota": "Maine Coon, raça grande. Gato comum: 4–5 kg."
+   "nota": "Gato comum; antes era o Maine Coon, raça grande."
   },
   "vida": {
-   "v": 38,
-   "fonte": "https://en.wikipedia.org/wiki/Creme_Puff_(cat)",
-   "trecho": "she died at the age of 38 years and 3 days",
+   "v": 13,
+   "fonte": "https://en.wikipedia.org/wiki/Cat",
+   "trecho": "an average of about 13 years as of 2014 and 2023",
    "aprox": false,
-   "nota": "Recorde do Guinness. AnAge traz 30, com qualidade \"questionable\"."
+   "nota": "Vida normal da espécie, não o recorde. Média de gatos de estimação."
   },
   "tam": {
-   "v": 0.97,
-   "fonte": "https://en.wikipedia.org/wiki/Maine_Coon",
-   "trecho": "they can reach a length of up to 97 cm",
+   "v": 0.76,
+   "fonte": "https://en.wikipedia.org/wiki/Cat",
+   "trecho": "about 46 cm in head-to-body length … with about 30 cm long tails",
    "aprox": false,
-   "nota": "Maine Coon, com a cauda."
+   "nota": "Corpo mais cauda de um gato comum."
   },
   "fil": {
    "v": 5,
@@ -1662,7 +1662,8 @@
    "trecho": "",
    "aprox": true,
    "nota": "Nota de 0 a 100 dada por critério, não é medida: quanto o bicho vive de caçar presa viva (até 40), as armas que tem (até 30) e o tamanho ou perigo da presa que derruba (até 30)."
-  }
+  },
+  "nota_carta": "No jogo esta carta se chama Chloe e é o trunfo."
  },
  {
   "nome": "Cavalo",
@@ -1681,11 +1682,11 @@
    "nota": "Percheron. O Shire vai a 1.100 kg; o artigo Horse dá 700–1.000 kg para cavalos de tração."
   },
   "vida": {
-   "v": 62,
+   "v": 28,
    "fonte": "https://en.wikipedia.org/wiki/Horse",
-   "trecho": "a 19th-century horse that lived to the age of 62",
+   "trecho": "the modern domestic horse has a life expectancy of 25 to 30 years",
    "aprox": false,
-   "nota": "Old Billy (1760–1822). Fontes discordam: a Wikipedia diz verificado; o AnAge diz não verificado e traz 57."
+   "nota": "Vida normal da espécie, não o recorde. Meio da faixa 25–30 (27,5)."
   },
   "tam": {
    "v": 3.7,
@@ -1726,11 +1727,11 @@
    "nota": "Touro Chianina, a maior raça. Outras fontes: 1.280 kg (artigo Cattle), média de 1.300 (Guinness), alguns acima de 1.600."
   },
   "vida": {
-   "v": 48,
-   "fonte": "https://en.wikipedia.org/wiki/Big_Bertha_(cow)",
-   "trecho": "dying just three months short of her 49th birthday",
+   "v": 20,
+   "fonte": "https://animaldiversity.org/accounts/Bos_taurus/",
+   "trecho": "Maximum lifespan in domestic cows may exceed 20 years.",
    "aprox": false,
-   "nota": "Recorde do Guinness. AnAge traz 20, com qualidade \"questionable\"."
+   "nota": "Vida normal da espécie, não o recorde. Animal Diversity Web: vida típica de 20 anos sem abate. Fontes divergem: o artigo Cattle da Wikipedia diz \"natural life … some 25–30 years\" (daria 28)."
   },
   "tam": {
    "v": 3.4,
@@ -1771,11 +1772,11 @@
    "nota": "Macho Large White, raça grande. A Wikipedia dá 140–300 kg para porcos em geral."
   },
   "vida": {
-   "v": 27,
-   "fonte": "https://en.wikipedia.org/wiki/Pig",
-   "trecho": "Pigs have a maximum life span of about 27 years",
-   "aprox": false,
-   "nota": "AnAge: 27 para Sus scrofa (javali), qualidade alta."
+   "v": 18,
+   "fonte": "https://nationalzoo.si.edu/animals/ossabaw-island-hog",
+   "trecho": "They have a lifespan of 15 to 20 years in the wild",
+   "aprox": true,
+   "nota": "Vida normal da espécie, não o recorde. Meio da faixa 15–20 (17,5), de uma raça só: o porco de Ossabaw, porco doméstico asselvajado (Smithsonian); \"mais tempo sob cuidados humanos\". O artigo Pig da Wikipedia só traz o máximo (27); a Wikipedia alemã diz cerca de 10 anos."
   },
   "tam": {
    "v": 1.8,
@@ -1816,11 +1817,11 @@
    "nota": "Galo Jersey Giant, padrão da raça; a galinha dessa raça pesa 4,5 kg."
   },
   "vida": {
-   "v": 23,
-   "fonte": "https://www.guinnessworldrecords.com/news/2023/3/20-year-old-hen-from-usa-verified-as-worlds-oldest-chicken-739634",
-   "trecho": "who lived to the age of 23 years 152 days",
+   "v": 7.5,
+   "fonte": "https://en.wikipedia.org/wiki/Chicken",
+   "trecho": "A chicken may live for 5–10 years, depending on the breed.",
    "aprox": false,
-   "nota": "Muffy, recorde do Guinness. O próprio AnAge diz que seus 30 anos não são comprovados; a Wikipedia ainda cita 16."
+   "nota": "Vida normal da espécie, não o recorde. Meio da faixa 5–10."
   },
   "tam": {
    "v": 0.9,
@@ -1861,11 +1862,11 @@
    "nota": "Conferência: Só a fonte muda. O artigo Sheep baixado NÃO traz 'rams 45–160 kg' (só diz ovelhas de 20–41 kg na Soay a 77–113 kg na Suffolk; o artigo Suffolk dá carneiro de 125 kg). O número se confirma na raça Lincoln Longwool, a maior britânica: 'ewe weights range from about 80 to 120 kg, those for rams some 120–160 kg'. Trocar fonte e trecho, tirar o 'conferir' e pôr aprox=false."
   },
   "vida": {
-   "v": 22.8,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Ovis_aries",
-   "trecho": "AnAge: 22.8",
+   "v": 11,
+   "fonte": "https://en.wikipedia.org/wiki/Sheep",
+   "trecho": "The life expectancy of a sheep is 10 to 12 years",
    "aprox": false,
-   "nota": "Conferência: Só a fonte muda (estava genérica). Conferido no arquivo local da AnAge: Ovis aries, 22.8, cativeiro, qualidade 'high'. Pendência: vaca, gato, cachorro, cavalo e galinha usam o recorde do Guinness, a ovelha não. A página 'Oldest sheep ever' do Guinness existe (https://www.guinnessworldrecords.com/world-records/70761-oldest-sheep-ever) e, pelo que lembro, dá 28 anos e 51 semanas, mas NÃ"
+   "nota": "Vida normal da espécie, não o recorde. Meio da faixa 10–12."
   },
   "tam": {
    "v": 1.8,
@@ -1906,11 +1907,11 @@
    "nota": "Recorde medido: 190 t. A NOAA fala em até 150 t."
   },
   "vida": {
-   "v": 110,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Balaenoptera_musculus",
-   "trecho": "Maximum longevity (yrs): 110 (wild)",
+   "v": 85,
+   "fonte": "https://en.wikipedia.org/wiki/Blue_whale",
+   "trecho": "Blue whales live around 80–90 years or more.",
    "aprox": false,
-   "nota": "Wikipedia confirma 110 anos."
+   "nota": "Vida normal da espécie, não o recorde. Meio da faixa 80–90."
   },
   "tam": {
    "v": 26.6,
@@ -1951,11 +1952,11 @@
    "nota": "Conferência: 45 t é o peso MÉDIO do macho ('Average sizes'). Para o adulto grande (18 m, mesmo animal usado no tamanho) o artigo dá 57 t. O recorde (80 t) continua de fora."
   },
   "vida": {
-   "v": 77,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Physeter_macrocephalus",
-   "trecho": "Maximum longevity (yrs): 77 (wild)",
-   "aprox": false,
-   "nota": "Wikipedia: 77 a 80 anos."
+   "v": 70,
+   "fonte": "https://en.wikipedia.org/wiki/Sperm_whale",
+   "trecho": "Sperm whales can live 70 years or more.",
+   "aprox": true,
+   "nota": "Vida normal da espécie, não o recorde. A fonte dá só o teto, sem faixa típica. A NOAA diz \"up to 60 years\". O recorde é 77."
   },
   "tam": {
    "v": 18,
@@ -1996,11 +1997,11 @@
    "nota": ""
   },
   "vida": {
-   "v": 95,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Megaptera_novaeangliae",
-   "trecho": "Maximum longevity (yrs): 95 (wild)",
-   "aprox": false,
-   "nota": "Wikipedia confirma 95 anos."
+   "v": 50,
+   "fonte": "https://en.wikipedia.org/wiki/Humpback_whale",
+   "trecho": "They may live for over 50 years.",
+   "aprox": true,
+   "nota": "Vida normal da espécie, não o recorde. Sem faixa típica na fonte. A NOAA diz \"about 80 to 90 years\" (meio 85), bem perto do recorde de 95."
   },
   "tam": {
    "v": 17,
@@ -2041,11 +2042,11 @@
    "nota": "A fonte diz 'mais de 6 t' para o macho típico, sem dar o teto. Machos muito grandes passam de 10 t."
   },
   "vida": {
-   "v": 90,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Orcinus_orca",
-   "trecho": "Maximum longevity (yrs): 90 (wild)",
-   "aprox": false,
-   "nota": "Wikipedia cita Ocean Sun, com idade estimada (não comprovada) de mais de 98 anos."
+   "v": 40,
+   "fonte": "https://www.fisheries.noaa.gov/species/killer-whale",
+   "trecho": "Females typically live about 50 years in the wild",
+   "aprox": true,
+   "nota": "Vida normal da espécie, não o recorde. Média dos dois sexos: macho cerca de 30 anos, fêmea cerca de 50 (NOAA). A Wikipedia dá fêmeas de 50 a 80 e machos de 29 a 30."
   },
   "tam": {
    "v": 8,
@@ -2086,11 +2087,11 @@
    "nota": "Faixa da maior parte do mundo; o extremo da espécie é 650 kg."
   },
   "vida": {
-   "v": 67,
-   "fonte": "https://seaworld.org/animals/all-about/bottlenose-dolphin/longevity/",
-   "trecho": "Nicklo, who was 67 years old when she was last sighted in 2017",
+   "v": 50,
+   "fonte": "https://www.fisheries.noaa.gov/species/common-bottlenose-dolphin",
+   "trecho": "Lifespan 40 to 60 years",
    "aprox": false,
-   "nota": "Idade tirada de um dente. AnAge dá 51,6 (cativeiro), em conflito com a Wikipedia (até 60) e a NOAA (60 ou mais)."
+   "nota": "Vida normal da espécie, não o recorde. Meio da faixa. A Wikipedia diz o mesmo: pelo menos 40, até 60."
   },
   "tam": {
    "v": 3.5,
@@ -2131,11 +2132,11 @@
    "nota": "ADW: até 390 kg; NOAA: 318 kg. Recorde: 660 kg."
   },
   "vida": {
-   "v": 35.7,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Zalophus_californianus",
-   "trecho": "Maximum longevity (yrs): 35.7 (captivity)",
+   "v": 25,
+   "fonte": "https://www.fisheries.noaa.gov/species/california-sea-lion",
+   "trecho": "Lifespan 20 to 30 years",
    "aprox": false,
-   "nota": ""
+   "nota": "Vida normal da espécie, não o recorde. Meio da faixa. O Animal Diversity Web cita 17 anos como o mais velho registrado na natureza."
   },
   "tam": {
    "v": 2.7,
@@ -2176,11 +2177,11 @@
    "nota": "Machos do Pacífico. Os excepcionais chegam a 2.000 kg. O Animal Diversity Web dá até 1.500 kg."
   },
   "vida": {
-   "v": 49,
-   "fonte": "https://www.fox35orlando.com/news/slowpoke-oldest-walrus-seaworld-orlando-dies",
-   "trecho": "At approximately 49 years old, she was the oldest walrus in our care",
-   "aprox": true,
-   "nota": "Slowpoke, morta em janeiro de 2026; o SeaWorld diz \"aproximadamente\" 49 anos, e a Wikipedia a trata como a morsa mais velha registrada. Sem dado na AnAge; o Animal Diversity Web fala em 30 a 40 anos na natureza."
+   "v": 25,
+   "fonte": "https://en.wikipedia.org/wiki/Walrus",
+   "trecho": "Walruses live to about 20–30 years old in the wild.",
+   "aprox": false,
+   "nota": "Vida normal da espécie, não o recorde. Meio da faixa."
   },
   "tam": {
    "v": 3.5,
@@ -2221,11 +2222,11 @@
    "nota": "Fêmea é maior que o macho. Recorde medido: 2.530 kg."
   },
   "vida": {
-   "v": 73,
-   "fonte": "https://doi.org/10.1371/journal.pone.0084006",
-   "trecho": "73 years old for the largest male (FL: 493 cm)",
-   "aprox": false,
-   "nota": "Idade por radiocarbono (Hamady e col., 2014). AnAge dá 50; a Wikipedia diz mais de 70."
+   "v": 70,
+   "fonte": "https://en.wikipedia.org/wiki/Great_white_shark",
+   "trecho": "White sharks are estimated to live longer than 70 years.",
+   "aprox": true,
+   "nota": "Vida normal da espécie, não o recorde. A fonte dá só \"mais de 70\", sem faixa típica; a NOAA também (\"70 years or more\")."
   },
   "tam": {
    "v": 4.9,
@@ -2266,11 +2267,11 @@
    "nota": "Peso adulto típico, igual às 20,6 toneladas curtas da National Geographic. Um animal de 11 a 12 m pesou cerca de 15 t; o máximo é 34 t."
   },
   "vida": {
-   "v": 54,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Rhincodon_typus",
-   "trecho": "Maximum longevity (yrs): 54 (wild)",
-   "aprox": false,
-   "nota": "Radiocarbono confirmou 50 anos (2020). Os 80 a 130 anos citados são projeções, não idades registradas."
+   "v": 70,
+   "fonte": "https://www.nationalgeographic.com/animals/fish/facts/whale-shark",
+   "trecho": "Average Life Span In The Wild: 70 years",
+   "aprox": true,
+   "nota": "Vida normal da espécie, não o recorde. Maior que o valor atual (54, idade confirmada por radiocarbono); conferi. A Wikipedia estima de 80 a 130 anos (meio 105) por modelos de crescimento; fiquei com a média da National Geographic."
   },
   "tam": {
    "v": 12.1,
@@ -2311,11 +2312,11 @@
    "nota": "O maior exemplar confirmado pesou 1.023 kg, com 6,4 m."
   },
   "vida": {
-   "v": 392,
-   "fonte": "https://doi.org/10.1126/science.aaf1703",
-   "trecho": "the largest animal (502 cm) to be 392 ± 120 years old",
+   "v": 272,
+   "fonte": "https://en.wikipedia.org/wiki/Greenland_shark",
+   "trecho": "the species has a lifespan of at least 272 years",
    "aprox": true,
-   "nota": "Usei 392, o meio da estimativa por carbono 14 no olho de uma fêmea de 5 m. A margem é de 120 anos para mais ou para menos (272 a 512); o mínimo seguro é 272."
+   "nota": "Vida normal da espécie, não o recorde. É o piso da estimativa; a vida típica não é conhecida. A National Geographic dá 400 anos como média na natureza; a maior fêmea medida teria 392 ± 120."
   },
   "tam": {
    "v": 5,
@@ -2358,9 +2359,9 @@
   "vida": {
    "v": 10,
    "fonte": "https://en.wikipedia.org/wiki/Ocean_sunfish",
-   "trecho": "Ocean sunfish may live up to ten years in captivity",
+   "trecho": "around 2 to 23 years for females and 1-16 years for males",
    "aprox": true,
-   "nota": "AnAge não tem idade. O recorde documentado em aquário é de 2.993 dias (8 anos). Estimativas na natureza vão até 23 anos (fêmeas)."
+   "nota": "Vida normal da espécie, não o recorde. A vida na natureza não foi determinada. Usei o meio das faixas estimadas (fêmeas 12,5; machos 8,5), que bate com os \"up to 10 years\" de cativeiro da National Geographic. Pelo teto da natureza seriam uns 20."
   },
   "tam": {
    "v": 2.5,
@@ -2401,11 +2402,11 @@
    "nota": "Calculado: a curva dá 22 g para 17 cm. Animais de laboratório com 9,6 cm e 3 g levariam a 16 g. Arredondado para 20 g."
   },
   "vida": {
-   "v": 4.7,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Hippocampus_erectus",
-   "trecho": "Maximum longevity (yrs): 4.7 (captivity)",
+   "v": 2.5,
+   "fonte": "https://en.wikipedia.org/wiki/Lined_seahorse",
+   "trecho": "In the wild, the lined seahorse has a lifespan of one to four years",
    "aprox": false,
-   "nota": "Wikipedia: até 4 anos."
+   "nota": "Vida normal da espécie, não o recorde. Meio da faixa. Cavalo-marinho-raiado (Hippocampus erectus), a mesma espécie do valor atual."
   },
   "tam": {
    "v": 0.17,
@@ -2450,7 +2451,7 @@
    "fonte": "https://nationalzoo.si.edu/animals/red-bellied-piranha",
    "trecho": "Red-bellied piranhas have a lifespan of 10 years or more",
    "aprox": true,
-   "nota": "Não há recorde oficial (não está no AnAge). O Zoo de Los Angeles diz até 10; o Henry Vilas Zoo cita 20 na natureza."
+   "nota": "Vida normal da espécie, não o recorde. A fonte não separa natureza de cativeiro e diz \"ou mais\". Não achei faixa típica da natureza (Wikipedia e Animal Diversity Web não trazem)."
   },
   "tam": {
    "v": 0.35,
@@ -2491,11 +2492,11 @@
    "nota": "Recorde de pesca: 679 kg."
   },
   "vida": {
-   "v": 32,
-   "fonte": "https://www.fishbase.se/popdyn/PopCharList.php?ID=147&GenusName=Thunnus&SpeciesName=thynnus&fc=416",
-   "trecho": "female 297 FL 32 Canada, northwest Atlantic",
+   "v": 15,
+   "fonte": "https://animaldiversity.org/accounts/Thunnus_thynnus/",
+   "trecho": "In the wild bluefin tuna are expected to live about 15 years.",
    "aprox": false,
-   "nota": "Coluna Tmax (y). AnAge dá só 15; a Wikipedia fala em até 50 anos, sem registro."
+   "nota": "Vida normal da espécie, não o recorde. A mesma fonte dá faixa típica de 10 a 25. A NOAA diz \"up to 20 years or more\"."
   },
   "tam": {
    "v": 2.5,
@@ -2537,10 +2538,10 @@
   },
   "vida": {
    "v": 70,
-   "fonte": "https://en.wikipedia.org/wiki/Cassius_(crocodile)",
-   "trecho": "aged between 30 and 80 years old when he was captured in 1984",
+   "fonte": "https://en.wikipedia.org/wiki/Saltwater_crocodile",
+   "trecho": "with an estimated life expectancy of over 70 years",
    "aprox": true,
-   "nota": "Cassius tinha no mínimo 30 anos em 1984 e morreu em 2024: pelo menos 70 anos (talvez 120, sem prova). A AnAge dá 57 com qualidade \"questionable\"; a Wikipedia estima mais de 70 e diz que nenhum centenário foi confirmado."
+   "nota": "Vida normal da espécie, não o recorde. A fonte dá só \"mais de 70\", sem faixa típica. Igual ao valor atual."
   },
   "tam": {
    "v": 5,
@@ -2581,11 +2582,11 @@
    "nota": "A maior medida por Rivas pesou 97,5 kg."
   },
   "vida": {
-   "v": 37,
+   "v": 10,
    "fonte": "https://en.wikipedia.org/wiki/Green_anaconda",
-   "trecho": "a green anaconda aged 37 years 317 days, verified on 14 May 2021",
+   "trecho": "generally has a life expectancy of ten years in the wild",
    "aprox": false,
-   "nota": "Recorde do Guinness, em anos completos. A AnAge dá 31,8, registro mais antigo."
+   "nota": "Vida normal da espécie, não o recorde."
   },
   "tam": {
    "v": 5,
@@ -2626,11 +2627,11 @@
    "nota": "Machos de Kerala (Índia). A National Geographic dá até 9 kg."
   },
   "vida": {
-   "v": 22,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Ophiophagus_hannah",
-   "trecho": "Maximum longevity 22.5 years (captivity)",
+   "v": 20,
+   "fonte": "https://en.wikipedia.org/wiki/King_cobra",
+   "trecho": "The average lifespan of a wild king cobra is about 20 years.",
    "aprox": false,
-   "nota": "22,5 em anos completos. Na natureza, cerca de 20."
+   "nota": "Vida normal da espécie, não o recorde."
   },
   "tam": {
    "v": 4,
@@ -2675,7 +2676,7 @@
    "fonte": "https://en.wikipedia.org/wiki/Komodo_dragon",
    "trecho": "may live for up to 30 years",
    "aprox": true,
-   "nota": "Os 62 anos da AnAge (qualidade \"questionable\") são extrapolação pelo tamanho do corpo, não um animal com idade registrada; a própria AnAge só garante 25 anos em cativeiro."
+   "nota": "Vida normal da espécie, não o recorde. A fonte dá só o teto (\"up to\"), sem faixa típica. Igual ao valor atual."
   },
   "tam": {
    "v": 3,
@@ -2716,11 +2717,11 @@
    "nota": "Machos das subespécies grandes. Recorde: 417 kg."
   },
   "vida": {
-   "v": 177,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Chelonoidis_nigra",
-   "trecho": "including one record of 177 years [0543], which seems plausible",
+   "v": 100,
+   "fonte": "https://en.wikipedia.org/wiki/Gal%C3%A1pagos_tortoise",
+   "trecho": "Life expectancy in the wild is thought to be over 100 years",
    "aprox": true,
-   "nota": "A AnAge aceita (qualidade \"acceptable\"), mas chama os relatos de anedóticos. Harriet, a mais famosa, morreu com cerca de 175, também estimados."
+   "nota": "Vida normal da espécie, não o recorde. A fonte dá só \"mais de 100\", sem faixa típica."
   },
   "tam": {
    "v": 1.5,
@@ -2761,11 +2762,11 @@
    "nota": "Outro texto do mesmo grupo diz 200–400 g; os raros gigantes passam de 1 kg."
   },
   "vida": {
-   "v": 24,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Rhinella_marina",
-   "trecho": "Maximum longevity 24.8 years (captivity)",
+   "v": 13,
+   "fonte": "https://en.wikipedia.org/wiki/Cane_toad",
+   "trecho": "They have a life expectancy of 10 to 15 years in the wild",
    "aprox": false,
-   "nota": "24,8 em anos completos. A Wikipedia cita 35 anos, mas como relato (\"reportedly\"); fiquei com o registro de zoológico da AnAge."
+   "nota": "Vida normal da espécie, não o recorde. Meio da faixa é 12,5; arredondei para 13."
   },
   "tam": {
    "v": 0.15,
@@ -2806,11 +2807,11 @@
    "nota": "Helix aspersa é o nome antigo da espécie."
   },
   "vida": {
-   "v": 10,
-   "fonte": "https://www.dcceew.gov.au/sites/default/files/env/pages/d8bf16ca-362b-4e6d-9144-4b71770bd6b6/files/garden-snails-department-risk-analysis.pdf",
-   "trecho": "up to 10 years in artificial facilities",
+   "v": 2.5,
+   "fonte": "https://en.wikipedia.org/wiki/Cornu_aspersum",
+   "trecho": "The lifespan of snails in the wild is typically 2–3 years.",
    "aprox": true,
-   "nota": "Não está na AnAge e não achei recorde documentado; a própria fonte diz que a longevidade é mal documentada. Na natureza, 2–5 anos."
+   "nota": "Vida normal da espécie, não o recorde. Meio da faixa, mas a frase está sem citação na Wikipedia. A nota anterior do jogo fala em 2 a 5 anos na natureza (análise de risco australiana), que não consegui reabrir; por ela seria 3,5."
   },
   "tam": {
    "v": 0.06,
@@ -2851,11 +2852,11 @@
    "nota": "Fêmea, o sexo maior. Outra fonte citada lá fala em até 10 kg."
   },
   "vida": {
-   "v": 20,
-   "fonte": "https://peregrinefund.org/news/seventeen-years-later-what-blue-lv-reveals-about-harpy-eagle-lifespan",
-   "trecho": "At an estimated 20 years old, she gives us rare, real proof",
+   "v": 30,
+   "fonte": "https://animaldiversity.org/accounts/Harpia_harpyja/",
+   "trecho": "Harpy eagles are estimated to live 25 to 35 years",
    "aprox": true,
-   "nota": "Fêmea Blue LV: solta com cerca de 3 anos em 2009, vista viva em junho de 2026. A AnAge dá 16,8 (cativeiro). Fala-se em 25 a 35 anos na natureza, mas é estimativa sem ave comprovada."
+   "nota": "Vida normal da espécie, não o recorde. Meio da faixa, que é estimativa. Maior que o valor atual (20, a única ave de vida livre com idade comprovada); conferi."
   },
   "tam": {
    "v": 2.24,
@@ -2896,11 +2897,11 @@
    "nota": "Fêmea, o sexo maior; o topo vem da subespécie mais pesada."
   },
   "vida": {
-   "v": 25,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Falco_peregrinus",
-   "trecho": "Maximum longevity 25 years",
+   "v": 13,
+   "fonte": "https://animaldiversity.org/accounts/Falco_peregrinus/",
+   "trecho": "a healthy falcon who survives lives an average of 13 years",
    "aprox": false,
-   "nota": "Ave de cativeiro. Na natureza, 19 anos e 9 meses (Wikipedia)."
+   "nota": "Vida normal da espécie, não o recorde. Média de quem passa do primeiro ano. Recorde na natureza: 16 a 20 anos."
   },
   "tam": {
    "v": 1.2,
@@ -2941,11 +2942,11 @@
    "nota": "Topo da faixa normal (percentil 95) das fêmeas pesadas vivas no Reino Unido. O Museu de História Natural de Londres dá 250 a 350 g; os até 620 g do Animal Diversity Web incluem a coruja americana, maior."
   },
   "vida": {
-   "v": 25,
+   "v": 4.0,
    "fonte": "https://en.wikipedia.org/wiki/Western_barn_owl",
-   "trecho": "Another captive barn owl, in England lived to be over 25 years old",
+   "trecho": "the average lifespan of the barn owl is about four years",
    "aprox": false,
-   "nota": "A AnAge dá 34 anos, mas ela mesma chama esse número de questionável: entre milhares de aves aneladas reencontradas o máximo foi 21,3."
+   "nota": "Vida normal da espécie, não o recorde. Média na natureza; em cativeiro passa de 20."
   },
   "tam": {
    "v": 0.95,
@@ -2987,10 +2988,10 @@
   },
   "vida": {
    "v": 50,
-   "fonte": "https://en.wikipedia.org/wiki/Hyacinth_macaw",
-   "trecho": "It can live for over 50 years in captivity",
+   "fonte": "https://animaldiversity.org/accounts/Anodorhynchus_hyacinthinus/",
+   "trecho": "The estimate is around 50 years",
    "aprox": true,
-   "nota": "A AnAge confirma só 38,8 anos e cita um relato de 54,3 não verificado. Como a Wikipedia diz mais de 50, usei 50."
+   "nota": "Vida normal da espécie, não o recorde. Estimativa: a própria fonte diz que a vida na natureza é desconhecida. Igual ao valor antigo. Em zoológico a mediana é de uns 25 anos (San Diego)."
   },
   "tam": {
    "v": 1.27,
@@ -3031,11 +3032,11 @@
    "nota": "O Animal Diversity Web dá 592 a 760 g."
   },
   "vida": {
-   "v": 16.2,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Ramphastos_toco",
-   "trecho": "Maximum longevity 16.2 years (captivity)",
-   "aprox": false,
-   "nota": "É o maior registro da AnAge. Outras fontes falam em mais, sem ave comprovada: 26 (Animal Diversity Web) e 25 a 30 (Zoológico de Louisville)."
+   "v": 20,
+   "fonte": "https://animaldiversity.org/accounts/Ramphastos_toco/",
+   "trecho": "A lifespan of 20 years is typically seen in wild toco toucans",
+   "aprox": true,
+   "nota": "Vida normal da espécie, não o recorde. Maior que o valor antigo (16,2, recorde confirmado em cativeiro). A National Geographic diz \"até 20 anos\"; o Zoológico de San Diego diz que na natureza não há dado e que em zoológico a mediana é 8 a 9 anos."
   },
   "tam": {
    "v": 0.61,
@@ -3076,11 +3077,11 @@
    "nota": "A média é bem menor: 3,4 g no macho e 3,8 g na fêmea."
   },
   "vida": {
-   "v": 9.1,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Archilochus_colubris",
-   "trecho": "Maximum longevity 9.1 years (wild)",
+   "v": 4.0,
+   "fonte": "https://en.wikipedia.org/wiki/Hummingbird",
+   "trecho": "average lifespan of a ruby-throated hummingbird is estimated to be 3–5 years",
    "aprox": false,
-   "nota": "A Wikipedia concorda: 9 anos e 1 mês."
+   "nota": "Vida normal da espécie, não o recorde. Meio da faixa 3–5 (beija-flor-de-garganta-vermelha)."
   },
   "tam": {
    "v": 0.11,
@@ -3121,11 +3122,11 @@
    "nota": "Topo da espécie. Nas terras baixas tropicais ele é menor: 1,18 a 1,94 kg. O Animal Diversity Web dá até 2,7 kg."
   },
   "vida": {
-   "v": 25.5,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Coragyps_atratus",
-   "trecho": "Maximum longevity (yrs): 25.5; wild; acceptable",
-   "aprox": false,
-   "nota": "Ave anilhada na natureza; o Animal Diversity Web cita o mesmo registro (306 meses, Bird Banding Laboratory)."
+   "v": 15,
+   "fonte": "https://fossilrim.org/animals/black-vulture/",
+   "trecho": "Lifespan 10-20 years in the wild, Captivity 30 years",
+   "aprox": true,
+   "nota": "Vida normal da espécie, não o recorde. Meio da faixa 10–20, de um centro de vida selvagem; não achei estudo com a média. SeaWorld e Missouri falam só em \"até 25 anos\"."
   },
   "tam": {
    "v": 1.67,
@@ -3166,11 +3167,11 @@
    "nota": "Macho, o sexo maior. O recorde de 1.002 kg ficou de fora. A Polar Bears International dá 350 a 590 kg como normal."
   },
   "vida": {
-   "v": 43.8,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Ursus_maritimus",
-   "trecho": "Maximum longevity 43.8 years (captivity)",
-   "aprox": false,
-   "nota": "Fêmea do Zoológico de Detroit. Na natureza, até 30 anos."
+   "v": 20,
+   "fonte": "https://animals.sandiegozoo.org/animals/polar-bear",
+   "trecho": "On average: Females 20–25 years; males 15–18 years",
+   "aprox": true,
+   "nota": "Vida normal da espécie, não o recorde. Meio entre machos e fêmeas (15 a 25). Fontes discordam: Polar Bears International dá média de 15 a 18; National Geographic e Animal Diversity Web dão 25 a 30."
   },
   "tam": {
    "v": 3,
@@ -3211,11 +3212,11 @@
    "nota": ""
   },
   "vida": {
-   "v": 50,
+   "v": 20,
    "fonte": "https://en.wikipedia.org/wiki/Emperor_penguin",
-   "trecho": "some individuals may live as long as 50 years",
-   "aprox": true,
-   "nota": "Estimativa: a AnAge não tem recorde confirmado. O SeaWorld também fala em até 50 anos em cativeiro; o comum na natureza é cerca de 20."
+   "trecho": "lifespan of an emperor penguin is typically 20 years in the wild",
+   "aprox": false,
+   "nota": "Vida normal da espécie, não o recorde. Expectativa medida: 19,9 anos."
   },
   "tam": {
    "v": 1.2,
@@ -3256,11 +3257,11 @@
    "nota": "Alguns adultos chegam a 12,7 kg."
   },
   "vida": {
-   "v": 57,
-   "fonte": "https://acap.aq/latest-news/catching-up-with-wisdom-the-oldest-known-albatrosses-and-petrels-on-bird-island-south-atlantic-2",
-   "trecho": "Wandering Albatross Diomedea exulans Demography studies 5054645 1962 2019 57",
-   "aprox": false,
-   "nota": "Ave anelada ainda filhote em 1962 e vista em 2019, na Geórgia do Sul. A AnAge dá 50; relatos de 60 não são confirmados."
+   "v": 50,
+   "fonte": "https://en.wikipedia.org/wiki/Wandering_albatross",
+   "trecho": "They can live for over 50 years",
+   "aprox": true,
+   "nota": "Vida normal da espécie, não o recorde. Sem faixa típica nas fontes: a National Geographic também diz \"até 50 anos\" para albatrozes. Com a mortalidade adulta de 5 a 7,8% ao ano, a vida comum deve ser menor."
   },
   "tam": {
    "v": 3.5,
@@ -3301,11 +3302,11 @@
    "nota": "O artigo geral \"Flamingo\" dá até 4,1 kg; o Animal Diversity Web, até 3 kg."
   },
   "vida": {
-   "v": 83,
+   "v": 35,
    "fonte": "https://en.wikipedia.org/wiki/Greater_flamingo",
-   "trecho": "Adelaide Zoo in Australia that died at the age of at least 83 years",
-   "aprox": true,
-   "nota": "Idade mínima: a ave já era adulta ao chegar ao zoológico, em 1933, e morreu em janeiro de 2014. A AnAge dá 58,8 anos; o Animal Diversity Web, 84."
+   "trecho": "In the wild, the average lifespan is 30–40 years",
+   "aprox": false,
+   "nota": "Vida normal da espécie, não o recorde. Meio da faixa 30–40 (flamingo-comum)."
   },
   "tam": {
    "v": 1.65,
@@ -3346,11 +3347,11 @@
    "nota": "Macho, o sexo maior. Machos excepcionais passam de 150 kg."
   },
   "vida": {
-   "v": 62.6,
-   "fonte": "https://en.wikipedia.org/wiki/Common_ostrich",
-   "trecho": "Common ostriches in captivity have lived to 62 years and 7 months",
+   "v": 35,
+   "fonte": "https://www.nationalgeographic.com/animals/birds/facts/ostrich",
+   "trecho": "Average Life Span In The Wild: 30 to 40 years",
    "aprox": false,
-   "nota": "A AnAge dá 50 anos; usei o recorde citado na Wikipedia (livro do Guinness, 1983)."
+   "nota": "Vida normal da espécie, não o recorde. Meio da faixa 30–40."
   },
   "tam": {
    "v": 2.75,
@@ -3391,11 +3392,11 @@
    "nota": ""
   },
   "vida": {
-   "v": 12,
-   "fonte": "https://genomics.senescence.info/species/",
-   "trecho": "AnAge: 12",
-   "aprox": false,
-   "nota": ""
+   "v": 8.0,
+   "fonte": "https://animaldiversity.org/accounts/Tadarida_brasiliensis/",
+   "trecho": "Average lifespan Status: wild 8 years",
+   "aprox": true,
+   "nota": "Vida normal da espécie, não o recorde. Morcego-de-cauda-livre. Vem do indivíduo mais velho achado em estudo de dentes (mais de 8 anos), não de uma média; o Texas Parks & Wildlife fala em até 11 na natureza."
   },
   "tam": {
    "v": 0.33,
@@ -3436,11 +3437,11 @@
    "nota": ""
   },
   "vida": {
-   "v": 3.9,
-   "fonte": "https://genomics.senescence.info/species/",
-   "trecho": "AnAge: 3.9",
+   "v": 2.3,
+   "fonte": "https://animaldiversity.org/accounts/Mesocricetus_auratus/",
+   "trecho": "Typical lifespan Status: captivity 2 to 2.5 years",
    "aprox": false,
-   "nota": ""
+   "nota": "Vida normal da espécie, não o recorde. Hamster-sírio de estimação, meio da faixa 2–2,5. A Wikipedia dá 1,5 a 2 anos."
   },
   "tam": {
    "v": 0.18,
@@ -3481,11 +3482,11 @@
    "nota": "Peso da rainha (200 mg), a maior da colmeia; a operária pesa 100 mg (0,0001 kg)."
   },
   "vida": {
-   "v": 8,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Apis_mellifera",
-   "trecho": "Queens have been reported to live up to 8 years",
+   "v": 0.0767,
+   "fonte": "https://en.wikipedia.org/wiki/Worker_bee",
+   "trecho": "In the summertime, worker bees typically only live two to six weeks",
    "aprox": false,
-   "nota": "Idade da rainha; a operária vive semanas a meses."
+   "nota": "Vida normal da espécie, não o recorde. Operária no verão, meio da faixa: 4 semanas."
   },
   "tam": {
    "v": 0.022,
@@ -3526,11 +3527,11 @@
    "nota": "Operária: 0,1 g."
   },
   "vida": {
-   "v": 1,
+   "v": 0.0384,
    "fonte": "https://en.wikipedia.org/wiki/Vespula_vulgaris",
-   "trecho": "queens hibernate to emerge in the spring",
-   "aprox": true,
-   "nota": "Ciclo de um ano da rainha."
+   "trecho": "average life span of an adult Vespula vulgaris is around 14 days",
+   "aprox": false,
+   "nota": "Vida normal da espécie, não o recorde. Operária: 14 dias."
   },
   "tam": {
    "v": 0.02,
@@ -3571,11 +3572,11 @@
    "nota": "Conferência: Número mantido; faltava a fonte. Valor geral para mosquitos (família), não medido só no Aedes aegypti: manter aprox=true e tirar o 'conferir'. A Wikipedia em português diz o mesmo ('peso de até 2,5 mg'); a espanhola fala em cerca de 5 mg."
   },
   "vida": {
-   "v": 0.08,
+   "v": 0.0575,
    "fonte": "https://en.wikipedia.org/wiki/Aedes_aegypti",
-   "trecho": "two to four weeks depending on conditions",
+   "trecho": "The lifespan of an adult Ae. aegypti is two to four weeks",
    "aprox": false,
-   "nota": "Quatro semanas."
+   "nota": "Vida normal da espécie, não o recorde. Meio da faixa: 3 semanas."
   },
   "tam": {
    "v": 0.007,
@@ -3616,11 +3617,11 @@
    "nota": "Topo da faixa das fêmeas, em 70 baratas pesadas. Outros estudos dão médias de 0,5 a 1,2 g."
   },
   "vida": {
-   "v": 4.1,
-   "fonte": "https://archive.org/download/biostor-160619/biostor-160619.pdf",
-   "trecho": "The longest period recorded was 1,502 days for a male",
-   "aprox": false,
-   "nota": "1.502 dias do nascimento à morte, em laboratório (Pope, 1953). Não está na AnAge. A Wikipedia dá ciclo de até cerca de 700 dias."
+   "v": 1.2,
+   "fonte": "https://animaldiversity.org/accounts/Periplaneta_americana/",
+   "trecho": "Adult females live about 440 days (range 102-588; maximum 913)",
+   "aprox": true,
+   "nota": "Vida normal da espécie, não o recorde. Fêmea adulta em laboratório, a 20 °C (440 dias). No calor (29 °C) cai para uns 225 dias. A Wikipedia diz até um ano de vida adulta."
   },
   "tam": {
    "v": 0.053,
@@ -3661,11 +3662,11 @@
    "nota": ""
   },
   "vida": {
-   "v": 25,
+   "v": 20,
    "fonte": "https://en.wikipedia.org/wiki/Goliath_birdeater",
    "trecho": "have an average lifespan of 15 to 25 years",
-   "aprox": true,
-   "nota": "Fêmeas; topo da faixa, sem recorde individual documentado. Machos vivem 3–6 anos. Não está na AnAge."
+   "aprox": false,
+   "nota": "Vida normal da espécie, não o recorde. Fêmea, meio da faixa 15–25. O macho vive só 3 a 6 anos."
   },
   "tam": {
    "v": 0.3,
@@ -3706,11 +3707,11 @@
    "nota": "Recorde: 20,1 kg."
   },
   "vida": {
-   "v": 100,
-   "fonte": "https://genomics.senescence.info/species/entry.php?species=Homarus_americanus",
-   "trecho": "Maximum longevity 100 years (wild)",
+   "v": 48,
+   "fonte": "https://en.wikipedia.org/wiki/Lobster",
+   "trecho": "Lobsters live up to an estimated 45 to 50 years in the wild",
    "aprox": true,
-   "nota": "Idade estimada pelo tamanho, sem como contar com certeza: a AnAge diz \"at least 50-100 years old\" para as maiores. A Wikipedia fala em 45–50 anos na natureza; os 140 anos da lagosta George são estimativa de uma ONG."
+   "nota": "Vida normal da espécie, não o recorde. Estimativa pelo tamanho (\"até\" 45–50, meio da faixa); não há como contar a idade. A NOAA diz que algumas podem chegar a 100."
   },
   "tam": {
    "v": 0.61,
@@ -3751,11 +3752,11 @@
    "nota": "110 libras = 50 kg. A Wikipedia dá \"cerca de 15 kg\" como usual e 20–40 kg no adulto; relatos de 180–270 kg são excepcionais e não confirmados."
   },
   "vida": {
-   "v": 5,
+   "v": 4.0,
    "fonte": "https://en.wikipedia.org/wiki/Giant_Pacific_octopus",
    "trecho": "the giant Pacific octopus has a lifespan of three to five years",
    "aprox": false,
-   "nota": "Não está na AnAge."
+   "nota": "Vida normal da espécie, não o recorde. Meio da faixa 3–5."
   },
   "tam": {
    "v": 4.9,
