@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Trunfo Animal</title>
+<meta name="claude:search" content="Jogo de cartas online no estilo trunfo, em português, com 84 animais. A pessoa joga contra o computador ou em grupo, de 2 a 8 jogadores, cada um no próprio celular, entrando com um código de seis letras. Cada carta tem foto e cinco números reais: velocidade, peso, tempo de vida, tamanho e filhotes; o maior valor leva a rodada, e o leão é o trunfo. Também mostra as regras, todas as cartas e os créditos das fotos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Kanit:ital,wght@0,400;0,500;0,700;1,600;1,700;1,800&display=swap">
+<style>
+/* nascer do sol na savana, amarelo do sol para o que importa, cartas com a cor do grupo */
+:root{color-scheme:dark;--noite:#1f0f07;--fundo:#2e1609e6;--ouro:#ffc94d;--ouro2:#d08a2e;--tinta:#fff8ea;--suave:#f1dcc4;--bom:#8fe3b0}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:var(--noite) url(fundo.jpg) 50% 0/cover}body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#1f0f07d9,#1f0f07b8 45%,#1f0f07c4)}body[data-t=inicio]::after{background:linear-gradient(#2a1206e0,#2a120600 30%)}
+body{margin:0;min-height:100dvh;background:var(--noite);color:var(--tinta);font:400 17px/1.5 Kanit,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-style:italic;font-weight:800;line-height:1.05;text-wrap:balance}
+h2{font-size:32px;color:var(--ouro)}p{margin:0}
+button,input{font:inherit;color:inherit}
+.bt{display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 20px;border:0;border-radius:10px;background:var(--ouro);color:#2a1206;font-weight:700;font-size:18px;line-height:1.2;cursor:pointer;width:100%}
+.bt.sec{background:#0000;color:var(--tinta);box-shadow:inset 0 0 0 2px var(--ouro2)}
+.bt.txt{background:#0000;color:var(--suave);font-weight:500;font-size:16px;min-height:44px;text-decoration:underline;text-underline-offset:3px;width:auto}
+.bt:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.tela{max-width:560px;margin:0 auto;padding:20px 16px 40px;display:grid;gap:18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#inicio{min-height:100dvh;overflow:hidden;position:relative;display:grid;justify-items:center;align-content:space-between;text-align:center}
+#inicio h1{position:relative;font:400 clamp(42px,min(15.2vw,19dvh),118px)/1.12 "Lilita One",Kanit,"Arial Black",sans-serif;letter-spacing:0;white-space:nowrap;padding:14px 0 6px;background:linear-gradient(#fff3cf 22%,#ffd25e 50%,#f08a1d 80%);-webkit-background-clip:text;background-clip:text;color:#0000;filter:drop-shadow(0 3px 0 #4a1f07) drop-shadow(0 4px 9px #1a0a02cc)}
+.heroi{position:relative;width:clamp(186px,min(60vw,calc((100dvh - 410px)*.7)),330px);margin:14px 0 -26px;z-index:1}
+.heroi::before{content:"";position:absolute;inset:-60px;background:radial-gradient(closest-side,#ffd98a66,#ffd98a00)}
+.heroi .carta{box-shadow:0 0 0 3px #ffe891,0 14px 34px #000a;transform:rotate(-2.5deg)}
+.heroi .at{min-height:0;padding:2px 11px;font-size:clamp(12.5px,3.4vw,16px)}.heroi .at b{font-size:1.2em}.heroi h3{font-size:clamp(17px,4.8vw,23px);min-height:32px}.heroi .nf{padding:3px 11px 4px;font-size:clamp(12.5px,3.4vw,15px)}.heroi .painel{margin:-12px 9px 9px}.heroi .selo{font-size:clamp(17px,5vw,24px);left:9px}.heroi .canto{font-size:clamp(14px,4vw,18px);padding:7px 0 0 7px}
+@media (min-width:860px){.heroi .foto{aspect-ratio:1.4}}
+@media (min-aspect-ratio:1/1){body::before{background-position:50% 22%}}
+#inicio nav{position:relative;z-index:2;width:100%;display:grid;justify-items:center;background:linear-gradient(#1f0f0700,#1f0f07e6 46px,#1f0f07);padding:52px 16px 18px}
+#inicio nav div{width:100%;max-width:420px;display:grid;gap:12px}
+.bt.sec{background:#1f0f07b0}#inicio nav .linha{display:flex;flex-wrap:wrap;justify-content:center;gap:0 12px}
+</style>
+<main id="inicio">
+  <h1>Trunfo Animal</h1>
+  <div class="heroi" id="heroi"></div>
+  <nav><div>
+    <button class="bt" id="continuar" hidden>Continuar a partida</button>
+    <button class="bt" data-ir="solo">Jogar contra o computador</button>
+    <button class="bt sec" data-ir="amigos">Jogar com amigos</button>
+    <div class="linha"><button class="bt txt" data-ir="regras">Como se joga</button><button class="bt txt" data-ir="cartas">Ver as 84 cartas</button></div>
+  </div></nav>
+</main>
+
+<style>
+.topo{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.topo .bt{padding:0 4px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}legend{padding:0;margin-bottom:8px;font-weight:700}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg label{position:relative;display:grid;place-items:center;text-align:center;min-height:50px;padding:6px 4px;border-radius:9px;background:var(--fundo);line-height:1.15;font-weight:500;cursor:pointer}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg label,.passo button,.passo span{box-shadow:inset 0 0 0 1px #ffffff24}.seg label:has(:checked){background:var(--ouro);color:#2a1206;font-weight:700}
+#r-eu:has(label:nth-child(7)){grid-auto-flow:row;grid-template-columns:repeat(4,1fr)}#lista-cred{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:15px;line-height:1.35;overflow-wrap:anywhere}#lista-cred a{color:var(--ouro)}
+.seg label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.seg label.ocup{opacity:.5;text-decoration:line-through}.caixa .seg label:not(:has(:checked)){background:#ffffff17}.bt:disabled{opacity:.45;cursor:default}
+.passo{display:grid;grid-template-columns:52px minmax(64px,1fr) 52px minmax(96px,1.3fr);gap:6px}
+.passo button,.passo input[type=number],.passo span{min-height:52px;border:0;border-radius:9px;background:var(--fundo);font-size:20px;font-weight:700;text-align:center}.caixa .passo button,.caixa .passo span{background:#ffffff17}
+.passo button{font-size:28px;line-height:1;cursor:pointer}.passo input[type=number]{width:100%;font-size:26px;background:#190b04;box-shadow:inset 0 0 0 2px var(--ouro2);appearance:textfield;-moz-appearance:textfield}.passo input::-webkit-inner-spin-button{display:none}
+.passo label{position:relative}.passo label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.passo span{display:grid;place-items:center;font-size:17px;font-weight:500}.passo :checked+span{background:var(--ouro)!important;color:#2a1206;font-weight:700}.passo :focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.passo.livre button,.passo.livre input[type=number]{opacity:.35}
+.nota{color:var(--suave);font-size:16px}
+#a-aqui:not([hidden]){display:grid;gap:18px}a.bt{text-decoration:none}
+.caixa{background:var(--fundo);border-radius:14px;padding:18px 16px;display:grid;gap:14px}
+.campo{display:grid;gap:6px;font-weight:700}
+.campo input{min-height:52px;border-radius:9px;border:2px solid var(--ouro2);background:#190b04;padding:8px 14px;font-size:18px;font-weight:500;width:100%}
+#cod{font-size:30px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;text-align:center}
+.erro{color:#ffc2b0;font-weight:500}
+.codigo{font-size:clamp(46px,17vw,72px);font-weight:800;font-style:italic;letter-spacing:.1em;color:var(--ouro);line-height:1;text-align:center;margin-right:-.1em}
+.lig{display:flex;gap:10px;align-items:baseline}.lig::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;background:#b59a83}.lig.on::before{background:var(--bom)}
+</style>
+
+<main class="tela" id="solo" hidden>
+  <div class="topo"><h2>Contra o computador</h2><button class="bt txt" data-ir="inicio">Voltar</button></div>
+  <fieldset><legend>Quantos adversários</legend><div class="seg" id="s-n"></div></fieldset>
+  <fieldset><legend>Dificuldade</legend><div class="seg" id="s-niv"></div></fieldset>
+  <fieldset><legend>Quantas rodadas</legend><div class="passo" id="s-lim"><button type="button" data-d="-1" aria-label="Uma rodada a menos">−</button><input type="number" id="s-lim-n" min="1" max="80" value="20" inputmode="numeric" aria-label="Número de rodadas"><button type="button" data-d="1" aria-label="Uma rodada a mais">+</button><label><input type="checkbox" id="s-lim-f"><span>Até o fim</span></label></div></fieldset>
+  <p class="nota" id="s-lim-dica"></p>
+  <p class="erro" id="s-velha" hidden></p>
+  <button class="bt" id="s-vai">Embaralhar e jogar</button>
+</main>
+
+<main class="tela" id="amigos" hidden>
+  <div class="topo"><h2>Com amigos</h2><button class="bt txt" data-ir="inicio">Voltar</button></div>
+  <section class="caixa" id="a-fora" hidden><h3>Cada um no próprio celular</h3><p>O jogo com amigos fica em outra página, que abre sem conta. Lá os celulares se ligam: quem está na vez escolhe, e todos passam juntos.</p><a class="bt" id="a-abre" target="_blank" rel="noopener">Abrir o jogo com amigos</a></section>
+  <div id="a-aqui"><p>Cada um abre este jogo no próprio celular e usa o mesmo código. As cartas saem embaralhadas igual para todos.</p>
+  <section class="caixa"><h3>Já tenho um código</h3>
+    <label class="campo" for="cod">Código da partida<input id="cod" maxlength="400" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="6 letras"></label>
+    <p class="erro" id="cod-erro" role="alert" hidden>Esse código não existe. Confira as seis letras.</p>
+    <button class="bt" id="a-entra">Entrar na partida</button></section>
+  <section class="caixa"><h3>Criar uma partida</h3>
+    <fieldset><legend>Quantos jogadores</legend><div class="seg" id="a-n"></div></fieldset>
+    <fieldset><legend>Quantas rodadas</legend><div class="passo" id="a-lim"><button type="button" data-d="-1" aria-label="Uma rodada a menos">−</button><input type="number" id="a-lim-n" min="1" max="80" value="20" inputmode="numeric" aria-label="Número de rodadas"><button type="button" data-d="1" aria-label="Uma rodada a mais">+</button><label><input type="checkbox" id="a-lim-f"><span>Até o fim</span></label></div></fieldset>
+    <p class="nota" id="a-lim-dica"></p>
+    <button class="bt sec" id="a-cria">Criar código</button></section>
+  </div>
+</main>
+
+<main class="tela" id="sala" hidden>
+  <div class="topo"><h2>Sala da partida</h2><button class="bt txt" data-ir="amigos">Voltar</button></div>
+  <section class="caixa"><p style="text-align:center">Passe este código para todos</p><p class="codigo" id="r-cod"></p><p class="nota" id="r-conf" style="text-align:center"></p>
+    <button class="bt sec" id="r-copia">Copiar convite</button><p class="nota" id="r-link" hidden style="overflow-wrap:anywhere"></p></section>
+  <fieldset><legend>Que jogador é você? Cada um fica com um número. Os riscados já têm dono</legend><div class="seg" id="r-eu"></div></fieldset>
+  <p class="erro" id="r-dup" role="alert" hidden></p>
+  <label class="campo" for="nome">Seu nome<input id="nome" maxlength="14" autocomplete="off" placeholder="Opcional"></label>
+  <section class="caixa"><p class="lig" id="r-lig"></p><p class="nota" id="r-exp"></p></section>
+  <p class="erro" id="r-velha" hidden></p>
+  <button class="bt" id="r-vai">Começar</button>
+</main>
+
+<style>
+#jogo{max-width:980px;min-height:100dvh;margin:0 auto;padding:10px 12px 0;display:flex;flex-direction:column;gap:10px}
+#jogo>*{width:100%}
+.barra{display:flex;align-items:center;justify-content:space-between;color:var(--suave);font-size:16px}
+.barra .bt{padding:0 6px}
+.placar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;list-style:none;margin:0;padding:0}
+.placar li{background:var(--fundo);border-radius:9px;padding:6px 8px 5px;line-height:1.15;border-bottom:4px solid #0000;text-align:center}
+.placar li.vez{border-color:var(--ouro)}.placar li.fora{opacity:.5}
+.placar span{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.placar:has(li:nth-child(5)) li{padding-inline:3px}.placar b{font-size:21px;font-weight:800;font-style:italic}
+.placar li.on span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--bom);margin-right:5px}
+.aviso{text-align:center;font-size:20px;font-weight:700;line-height:1.2;min-height:26px}
+.aviso small{display:block;font-size:16px;font-weight:400;color:var(--suave);margin-top:3px}
+.carta{--a:#4a5863;--b:#2f3a43;position:relative;border-radius:12px;overflow:hidden;background:#aaa39d url(textura.jpg) 50%/cover;color:#fff;text-align:left}
+.carta.t{background:linear-gradient(135deg,#f9d65c,#c78b12 45%,#ffe891 60%,#b87c0c)}
+.foto{position:relative;aspect-ratio:1.264;background:#190b04}
+.foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.canto{position:absolute;left:0;top:0;width:25%;aspect-ratio:1;background:linear-gradient(135deg,#f5f2ef 46%,var(--a) 46% 49%,#f5f2ef 49% 50%,#0000 50%);color:var(--a);font-weight:800;font-style:italic;font-size:19px;line-height:1;padding:8px 0 0 9px}
+.carta.t .canto{background:linear-gradient(135deg,#f5f2ef 46%,#c78b12 46% 49%,#f5f2ef 49% 50%,#0000 50%)}
+.selo{position:absolute;left:12px;bottom:20px;background:linear-gradient(#ffe891,#d79a18);color:#191417;font-weight:800;font-style:italic;padding:3px 11px;border-radius:5px;transform:rotate(-5deg)}
+.painel{position:relative;margin:-12px 12px 12px;border-radius:7px;overflow:hidden;background:var(--b)}
+.painel h3{background:var(--a);min-height:38px;padding:4px 8px;display:grid;place-items:center;text-align:center;text-transform:uppercase;font-size:21px;line-height:1}
+.at{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:2px 14px;border:0;border-top:1px solid #ffffff70;background:#0000;font-style:italic;font-weight:600;font-size:18px;line-height:1.1;text-align:left}
+.at b{font-weight:800;font-size:22px}
+button.at{cursor:pointer;-webkit-tap-highlight-color:#0000}@media (hover:hover){button.at:hover{background:#ffffff24}}button.at:active{background:var(--ouro);color:#191417}button.at:focus-visible{outline-offset:-3px}
+.at.marcado,button.at.marcado:hover{background:var(--ouro);color:#2a1206;opacity:1!important}#mesa.palpite>.carta .at{opacity:1}
+.nf{display:flex;justify-content:space-between;background:var(--a);border-top:1px solid #ffffff70;padding:5px 14px 6px;font-style:italic;font-weight:600;font-size:15px}.nf b{font-weight:800}
+#mesa>.carta{max-width:372px;margin:0 auto}
+#mesa.pode>.carta{box-shadow:0 0 0 3px var(--ouro),0 8px 24px #0007}
+#mesa:not(.pode)>.carta .at{opacity:.86}
+.chega{animation:chega .28s ease-out}@keyframes chega{from{transform:translateY(22px);opacity:0}}
+@media (max-height:700px) and (max-width:700px){#mesa .foto{aspect-ratio:1.6}#mesa .at{min-height:40px}}
+@media (min-width:860px) and (min-height:521px){#jogo{display:grid;grid-template-columns:300px 1fr;align-content:start;align-items:start;gap:14px 32px;padding-top:28px}#jogo .placar{grid-auto-flow:row;grid-column:1}#jogo .placar li{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:9px 14px}#jogo .placar span{font-size:17px}#jogo .barra{grid-column:1}#jogo .aviso{grid-column:1;text-align:left;font-size:26px;min-height:96px}#mesa{grid-column:2;grid-row:1/9}#pe{grid-column:1}}
+@media (max-width:519px){.placar:has(li:nth-child(5)){grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.placar:has(li:nth-child(5)) li{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:3px 7px 2px;border-bottom-width:3px;text-align:left}.placar:has(li:nth-child(5)) b{font-size:19px}.placar:has(li:nth-child(5)) li.on span::before{width:7px;height:7px;margin-right:4px}}
+@media (max-width:519px){.placar:has(li:nth-child(7)){grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.placar:has(li:nth-child(7)) li{display:block;text-align:center;padding:3px 3px 1px}.placar:has(li:nth-child(7)) span{font-size:13px}.placar:has(li:nth-child(7)) b{font-size:18px;line-height:1}}
+@media (min-width:520px) and (max-width:859px){.placar:has(li:nth-child(7)) span{font-size:13px}}
+.at b i{font-size:.72em;font-weight:600;opacity:.88}.at{gap:10px}.at b{white-space:nowrap}
+@media (max-width:480px){.revela.c3:not(.muitos){--t:calc(52vw - 30px)}}
+@media (orientation:landscape) and (max-height:520px) and (min-width:560px) and (max-width:1000px){#jogo .placar:has(li:nth-child(5)){grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}#jogo .placar:has(li:nth-child(7)){grid-template-columns:repeat(4,minmax(0,1fr))}#jogo .placar:has(li:nth-child(5)) li{padding:3px 3px 1px}#jogo .placar:has(li:nth-child(5)) span{font-size:13px}#jogo .placar:has(li:nth-child(5)) b{font-size:18px;line-height:1}}
+</style>
+<main id="jogo" hidden>
+  <div class="barra"><span id="j-rod"></span><button class="bt txt" id="j-sai">Sair</button></div>
+  <ul class="placar" id="j-placar"></ul>
+  <p class="aviso" id="j-aviso" role="status" aria-live="polite"></p>
+  <div id="mesa"></div>
+  <div id="pe"></div>
+</main>
+
+<style>
+.revela{display:grid;gap:10px;grid-template-columns:repeat(var(--c),minmax(0,1fr));max-width:var(--w);margin:0 auto}
+.mini{--a:#4a5863;--b:#2f3a43;background:var(--b);border-radius:11px;overflow:hidden;display:flex;flex-direction:column;text-align:center;line-height:1.12;box-shadow:0 0 0 1px #ffffff40;animation:vira .34s ease-out backwards}
+.mini:nth-child(2){animation-delay:.09s}.mini:nth-child(3){animation-delay:.18s}.mini:nth-child(4){animation-delay:.27s}.mini:nth-child(5){animation-delay:.36s}.mini:nth-child(6){animation-delay:.45s}.mini:nth-child(n+7){animation-delay:.5s}
+@keyframes vira{from{transform:scaleX(0)}}
+.mini .foto img{object-position:50% 20%}.mini .canto{font-size:13px;width:34%;padding:5px 0 0 5px;text-align:left}
+.mini .dono{padding:7px 6px 6px;font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--fundo)}
+.mini h3{background:var(--a);min-height:42px;padding:5px;display:grid;place-items:center;text-transform:uppercase;font-size:clamp(13px,3.7vw,17px);overflow-wrap:break-word}
+.mini .v{padding:8px 4px 2px;font-size:14px;font-style:italic;font-weight:600}.mini .v b{display:block;font-size:min(40px,calc(var(--t,215px)/var(--l,3)));font-weight:800;line-height:1.05;white-space:nowrap}.mini .v i{display:block;font-size:14px;font-weight:600;line-height:1.1;min-height:15px}
+.mini .u{padding:0 4px 9px;font-size:14px;color:#ffffffd9;margin-top:auto}
+.mini.leva{box-shadow:0 0 0 4px var(--ouro)}.mini.leva .dono{background:var(--ouro);color:#2a1206;font-weight:700}
+.revela.tem .mini:not(.leva) .foto{filter:saturate(.5) brightness(.75)}.revela.tem .mini:not(.leva) h3{filter:brightness(.8)}
+@media (max-width:480px){.revela.c3:not(.muitos) h3{font-size:12.5px;padding:4px 2px}.revela.c3:not(.muitos) .dono{font-size:13.5px;padding-inline:2px}.revela.c3:not(.muitos) .canto{width:44%;font-size:12px}.revela.c3 .u{font-size:13px}}
+.mini .selo{font-size:13px;left:5px;bottom:5px;padding:1px 6px}@media (max-width:480px){.revela.c3 .selo{font-size:11px;left:3px;bottom:3px;padding:0 4px}}
+@media (max-width:700px){.revela.muitos{grid-template-columns:1fr;gap:6px;max-width:460px}.muitos .mini{display:grid;grid-template:"f d v" auto "f n v" auto "f n u" auto/84px minmax(0,1fr) 98px;align-items:center;text-align:left;background:var(--a);min-height:58px}
+.muitos .mini .foto{grid-area:f;width:84px;height:auto;align-self:stretch;aspect-ratio:auto}.muitos .mini .foto img{position:absolute;inset:0}.muitos .mini .canto{width:46px;font-size:12px}.muitos .mini .dono{grid-area:d;background:none;padding:5px 10px 0;font-size:14px}.muitos .mini.leva .dono{color:var(--ouro)}
+.muitos .mini h3{grid-area:n;background:none;min-height:0;padding:0 6px 5px 10px;display:block;font-size:clamp(14px,4.1vw,17px)}.muitos .mini .v{grid-area:v;padding:5px 4px 0;text-align:center;align-self:end}.muitos .mini .v span{display:none}.muitos .mini .v b{font-size:min(28px,calc(160px/var(--l,3)));line-height:1}.muitos .mini .v i{font-size:12px;min-height:0}.muitos .mini .u{grid-area:u;padding:0 2px 5px;font-size:13px;text-align:center;white-space:nowrap}
+.revela.cheia{gap:4px}.cheia .mini{min-height:46px;grid-template-columns:66px minmax(0,1fr) 112px}.cheia .mini .foto{width:66px}.cheia .mini .canto{width:40px;font-size:11px;padding:4px 0 0 4px}.cheia .mini .dono{padding-top:3px;font-size:13px}.cheia .mini h3{padding:0 4px 4px 10px;font-size:clamp(13px,3.7vw,16px)}.cheia .mini .v{padding-top:3px}.cheia .mini .v b{font-size:min(22px,calc(125px/var(--l,3)));line-height:1.05}.cheia .mini .v i{display:inline;margin-left:4px;font-size:12px}.cheia .mini .v .dv{display:none}.cheia .mini .u{padding-bottom:4px;font-size:12px}#jogo:has(.placar li:nth-child(7)) #mesa>.carta .foto{aspect-ratio:1.62}#jogo:has(.placar li:nth-child(7)) #mesa>.carta .at{min-height:41px}
+.muitos .selo{font-size:10px;left:2px;bottom:2px;padding:0 3px}.revela.muitos.tem .mini:not(.leva) h3{filter:none}.revela.muitos.tem .mini:not(.leva){background:var(--b)}}
+.senha{background:#1f0f07;border-radius:9px;padding:7px 14px;margin-bottom:6px;text-align:center;font-size:17px;width:100%}.senha b,.pal{color:var(--ouro);font-weight:800;font-style:italic;font-size:22px;text-transform:uppercase}
+#c-letras{font-size:clamp(24px,8vw,34px);font-weight:800;letter-spacing:.06em;color:var(--ouro);line-height:1.15;text-align:center;overflow-wrap:anywhere}#c-letras.longa{font-size:17px;letter-spacing:0;color:var(--tinta);font-weight:500}
+#c-cod{text-transform:uppercase;letter-spacing:.08em}#c-lista{margin:0;padding-left:34px;max-height:280px;overflow:auto}#c-lista li{padding:3px 0}#c-lista span{margin-right:10px}
+.fimlista{list-style:none;margin:0 auto;padding:0;display:grid;gap:10px;max-width:520px}
+.fimlista li{position:relative;overflow:hidden;background:var(--fundo);border-radius:10px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700}
+.fimlista li i{position:absolute;inset:0 auto 0 0;background:#8a4a1c}.fimlista li.g i{background:#a8741a}
+.fimlista li>span{position:relative}
+#pe{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px;max-width:520px;margin:0 auto;position:sticky;bottom:0;z-index:2;padding:8px 0 10px;background:linear-gradient(#1f0f0700,#1f0f07f2 14px)}#pe:empty{display:none}#pe .txt:has(+.txt),#pe .txt+.txt{font-size:15px;line-height:1.2;padding-inline:6px}#pe .bt:not(.txt){margin-bottom:2px}#jogo:has(.fimlista) #pe{position:static;background:none}
+@media (min-width:860px){#pe{position:static;background:none}}
+@media (orientation:landscape) and (max-height:520px) and (min-width:560px) and (max-width:1000px){#jogo{display:grid;grid-template-columns:minmax(200px,34%) 1fr;gap:6px 14px;align-content:start;padding-top:4px}#jogo .barra,#jogo .placar,#jogo .aviso,#pe{grid-column:1}#jogo .aviso{font-size:17px;min-height:0}#jogo .aviso small{font-size:14px}#mesa{grid-column:2;grid-row:1/9}#pe{position:static;padding:0}#mesa>.carta{max-width:none;display:grid;grid-template-columns:42% 1fr;align-items:stretch}#mesa>.carta .foto{aspect-ratio:auto;height:100%}#mesa>.carta .foto img{position:absolute;inset:0}#mesa>.carta .canto{width:76px}#mesa>.carta .painel{margin:8px}#mesa>.carta .at{min-height:40px}#mesa>.carta h3{min-height:32px}.revela{max-width:none}.revela .foto{aspect-ratio:1.9}.mini .v b{font-size:min(28px,calc(150px/var(--l,3)))}.mini h3{min-height:30px}}
+</style>
+
+<style>
+.lista{max-width:1240px;margin:0 auto;padding:20px 16px 40px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:16px;margin-top:18px}
+.grade .at{min-height:32px}
+.busca{max-width:420px;margin-top:14px}
+#regras ol{margin:0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:n}#regras ol li{counter-increment:n;display:grid;grid-template-columns:40px 1fr}#regras ol li::before{content:counter(n);font-size:32px;line-height:1;font-weight:800;font-style:italic;color:var(--ouro)}
+#regras dl{margin:0;display:grid;gap:10px}#regras dt{font-weight:700;color:var(--ouro)}#regras dd{margin:0}
+</style>
+<main class="lista" id="cartas" hidden>
+  <div class="topo"><h2>As 84 cartas</h2><button class="bt txt" data-ir="inicio">Voltar</button></div>
+  <label class="campo busca" for="busca">Procurar pelo nome<input id="busca" type="search" autocomplete="off"></label>
+  <div class="grade" id="grade"></div>
+  <p class="nota" id="nada" hidden>Nenhuma carta com esse nome.</p>
+</main>
+
+<main class="tela" id="conserta" hidden>
+  <div class="topo"><h2>Acertar os placares</h2><button class="bt txt" id="c-volta">Voltar</button></div>
+  <p>Escolham um celular que está certo. Os outros copiam a partida dele e ficam iguais.</p>
+  <section class="caixa"><h3>Este celular está certo</h3><p>Leia estas letras para quem está diferente, ou mande o link.</p><p id="c-letras"></p><button class="bt sec" id="c-copia">Copiar link desta partida</button><p class="nota" id="c-link" hidden style="overflow-wrap:anywhere"></p></section>
+  <section class="caixa"><h3>Este celular está errado</h3><label class="campo" for="c-cod">Letras do celular certo<input id="c-cod" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><p class="erro" id="c-erro" role="alert" hidden>Essas letras não batem. Confira uma por uma, e veja se é a mesma partida.</p><button class="bt" id="c-vai">Copiar a partida</button></section>
+  <section class="caixa"><h3>O que este celular tem</h3><p>Palavra de conferir: <span class="pal" id="c-pal"></span></p><ol id="c-lista"></ol></section>
+</main>
+
+<main class="tela" id="creditos" hidden>
+  <div class="topo"><h2>Fotos e fontes</h2><button class="bt txt" data-ir="regras">Voltar</button></div>
+  <p>As fotos têm licença livre e vieram da Wikimedia Commons. Foram cortadas para caber na carta.</p>
+  <ul id="lista-cred"></ul>
+  <section class="caixa"><h3>De onde vêm os números</h3><p>Tempo de vida: base científica AnAge (Tacutu e colegas, 2013). O resto: artigos de cada espécie na Wikipédia em inglês e as fontes citadas neles. Alguns números são estimativas, porque ninguém mediu.</p></section>
+</main>
+
+<main class="tela" id="regras" hidden>
+  <div class="topo"><h2>Como se joga</h2><button class="bt txt" data-ir="inicio">Voltar</button></div>
+  <ol>
+    <li><span>As 84 cartas são divididas por igual. O que sobrar fica fora, mas o leão sempre entra. Você vê só a carta de cima do seu monte.</span></li>
+    <li><span>Quem está na vez escolhe um dos cinco atributos. O maior valor leva as cartas da mesa e escolhe na rodada seguinte.</span></li>
+    <li><span>No empate, vale a nota geral. Se empatar de novo, as cartas ficam na mesa para quem vencer a próxima, e a mesma pessoa escolhe outra vez.</span></li>
+    <li><span><b>O leão é o trunfo:</b> ganha de qualquer carta, em qualquer atributo.</span></li>
+    <li><span>Vence quem tiver mais cartas no fim das rodadas, ou quem ficar com todas antes. Contra o computador, a partida acaba se as suas cartas acabarem.</span></li>
+  </ol>
+  <section class="caixa"><h3>Os atributos</h3><dl>
+    <div><dt>Velocidade</dt><dd>A maior já medida, do jeito em que o bicho é mais rápido: correndo, nadando ou voando.</dd></div><div><dt>Peso</dt><dd>De um adulto grande da espécie.</dd></div>
+    <div><dt>Tempo de vida</dt><dd>A maior idade já registrada.</dd></div><div><dt>Tamanho</dt><dd>A maior medida do corpo: comprimento com a cauda, altura ou asas abertas.</dd></div><div><dt>Filhotes</dt><dd>Quantos nascem, ou quantos ovos são postos, de uma vez. Na abelha e na vespa, os ovos da rainha em um dia.</dd></div>
+    <div><dt>Nota geral</dt><dd>Só desempata, não dá para escolher. Vai de 0 a 100 e mostra que parte do baralho a carta vence. Pesos: Velocidade 30%, Peso 25%, Tempo de vida 20%, Tamanho 15%, Filhotes 10%.</dd></div></dl></section>
+  <section class="caixa"><h3>Com amigos</h3><p>Todos entram com o mesmo código, e cada um fica com um número de jogador. Quem está na vez decide o atributo. Com os celulares ligados entre si, o toque dele leva todo mundo para o resultado, e quando ele passa adiante, todos passam juntos.</p><p>Sem ligação, quem está na vez fala o atributo, e cada um confirma no próprio celular. A cada rodada aparece uma palavra que tem que ser igual em todos. Se alguém vir outra, toque em “O placar está diferente”.</p></section>
+  <button class="bt txt" data-ir="creditos" style="justify-self:center">Fotos e fontes</button>
+</main>
+
+<script src="cartas.js"></script>
+<script src="motor.js"></script>
+<script src="jogo.js"></script>
+</body>
+</html>

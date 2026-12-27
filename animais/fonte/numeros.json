@@ -1,0 +1,3194 @@
+[
+ {
+  "nome": "Leão",
+  "vel": {
+   "v": 74,
+   "fonte": "https://en.wikipedia.org/wiki/Lion",
+   "trecho": "One study in 2018 recorded a lion running at a top speed of 74.1",
+   "aprox": false,
+   "nota": "Medido com coleira GPS em 3 leões (Wilson et al. 2018). O comum em caçada é 48–59 km/h."
+  },
+  "peso": {
+   "v": 225,
+   "fonte": "https://en.wikipedia.org/wiki/Lion",
+   "trecho": "186.55–225 kg (411.3–496.0 lb) in Southern Africa",
+   "aprox": false,
+   "nota": "Machos do sul da África."
+  },
+  "vida": {
+   "v": 28,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Panthera_leo",
+   "trecho": "One zoo specimen lived 28 years based on data retrieved from ZIMS",
+   "aprox": false,
+   "nota": "Qualidade \"acceptable\". A Wikipedia só cita leões de 22 anos."
+  },
+  "tam": {
+   "v": 3.02,
+   "fonte": "https://en.wikipedia.org/wiki/Lion",
+   "trecho": "Head-and-body length … 184–208 cm … Tail length … 82.5–93.5 cm",
+   "aprox": false,
+   "nota": "Soma do topo de corpo (2,08) e cauda (0,935), macho."
+  },
+  "fil": {
+   "v": 4,
+   "fonte": "https://en.wikipedia.org/wiki/Lion",
+   "trecho": "gives birth to a litter of between one and four cubs",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Tigre-siberiano",
+  "vel": {
+   "v": 56,
+   "fonte": "https://en.wikipedia.org/wiki/Tiger",
+   "trecho": "A tiger can sprint 56 km/h (35 mph)",
+   "aprox": false,
+   "nota": "Valor da espécie; não há medida por subespécie."
+  },
+  "peso": {
+   "v": 306,
+   "fonte": "https://en.wikipedia.org/wiki/Siberian_tiger",
+   "trecho": "typical weight range … 180 to 306 kg … for males",
+   "aprox": false,
+   "nota": "Faixa dos anos 1980; os atuais são menores, até 222 kg."
+  },
+  "vida": {
+   "v": 25,
+   "fonte": "https://en.wikipedia.org/wiki/Siberian_tiger",
+   "trecho": "in captivity, individuals may live up to 25 years",
+   "aprox": false,
+   "nota": ""
+  },
+  "tam": {
+   "v": 3.09,
+   "fonte": "https://en.wikipedia.org/wiki/Siberian_tiger",
+   "trecho": "The longest male measured 309 cm (122 in) in total length",
+   "aprox": false,
+   "nota": ""
+  },
+  "fil": {
+   "v": 3,
+   "fonte": "https://en.wikipedia.org/wiki/Tiger",
+   "trecho": "two or three are more typical",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Tigre-de-bengala",
+  "vel": {
+   "v": 56,
+   "fonte": "https://en.wikipedia.org/wiki/Tiger",
+   "trecho": "A tiger can sprint 56 km/h (35 mph)",
+   "aprox": false,
+   "nota": "Valor da espécie; não há medida por subespécie."
+  },
+  "peso": {
+   "v": 261,
+   "fonte": "https://en.wikipedia.org/wiki/Bengal_tiger",
+   "trecho": "average weight of 235 kg … ranging from 200 to 261 kg",
+   "aprox": false,
+   "nota": ""
+  },
+  "vida": {
+   "v": 26.3,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Panthera_tigris",
+   "trecho": "One tiger lived 26.3 years at Adelaide Zoo",
+   "aprox": false,
+   "nota": "Recorde da espécie."
+  },
+  "tam": {
+   "v": 3.11,
+   "fonte": "https://en.wikipedia.org/wiki/Bengal_tiger",
+   "trecho": "Total length ranges from 283 to 311 cm … for male tigers",
+   "aprox": false,
+   "nota": ""
+  },
+  "fil": {
+   "v": 3,
+   "fonte": "https://en.wikipedia.org/wiki/Tiger",
+   "trecho": "two or three are more typical",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Onça-pintada",
+  "vel": {
+   "v": 80,
+   "fonte": "https://www.discoverwildlife.com/animal-facts/mammals/10-fastest-wild-cats",
+   "trecho": "up to 50mph (80km/h) being an unverified estimate",
+   "aprox": true,
+   "nota": "Ninguém mediu com segurança. A ficha do zoo de San Diego fala em 100 km/h, valor improvável; não usei."
+  },
+  "peso": {
+   "v": 113,
+   "fonte": "https://ielc.libguides.com/sdzg/factsheets/jaguar",
+   "trecho": "Body Weight: 57-113 kg (126-249 lb)",
+   "aprox": false,
+   "nota": "A Wikipedia dá 56–96 kg \"na maioria das regiões\", mas a média dos machos do Brasil já é 95 kg; o Animal Diversity Web dá 68–136. Recorde: 158."
+  },
+  "vida": {
+   "v": 28,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Panthera_onca",
+   "trecho": "One wild born female was around 28 years of age when she died",
+   "aprox": false,
+   "nota": "Qualidade \"high\". A Wikipedia cita 22 anos em cativeiro."
+  },
+  "tam": {
+   "v": 2.6,
+   "fonte": "https://en.wikipedia.org/wiki/Jaguar",
+   "trecho": "from 1.12 to 1.85 m … The tail is 45 to 75 cm",
+   "aprox": false,
+   "nota": "Soma do topo de corpo (1,85) e cauda (0,75)."
+  },
+  "fil": {
+   "v": 4,
+   "fonte": "https://animals.sandiegozoo.org/animals/jaguar",
+   "trecho": "Number of young at birth: 1 to 4; average is 2",
+   "aprox": false,
+   "nota": "O mais comum são 2; a faixa vai até 4."
+  }
+ },
+ {
+  "nome": "Leopardo",
+  "vel": {
+   "v": 58,
+   "fonte": "https://en.wikipedia.org/wiki/Leopard",
+   "trecho": "They can run at over 58 km/h (36 mph; 16 m/s)",
+   "aprox": false,
+   "nota": "O zoo de San Diego também dá 58; o Animal Diversity Web dá 60."
+  },
+  "peso": {
+   "v": 72,
+   "fonte": "https://en.wikipedia.org/wiki/Leopard",
+   "trecho": "Males typically weigh 30.9–72 kg (68–159 lb)",
+   "aprox": false,
+   "nota": "A ficha do zoo de San Diego dá machos até 90 kg; o Animal Diversity Web, até 65."
+  },
+  "vida": {
+   "v": 27.3,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Panthera_pardus",
+   "trecho": "One specimen lived 27.3 years at Madrid Zoo",
+   "aprox": false,
+   "nota": "Qualidade \"high\"."
+  },
+  "tam": {
+   "v": 2.3,
+   "fonte": "https://animaldiversity.org/accounts/Panthera_pardus/",
+   "trecho": "Males range … in length from 1.6 to 2.3 m",
+   "aprox": false,
+   "nota": "Lido como comprimento total com cauda. Somar os máximos da Wikipedia (1,83 + 1,02 = 2,85) passaria do maior leopardo selvagem citado lá (2,62)."
+  },
+  "fil": {
+   "v": 4,
+   "fonte": "https://en.wikipedia.org/wiki/Leopard",
+   "trecho": "Cubs are usually born in a litter of 2–4 cubs",
+   "aprox": false,
+   "nota": "O zoo de San Diego diz 2 a 3 em geral."
+  }
+ },
+ {
+  "nome": "Guepardo",
+  "vel": {
+   "v": 104,
+   "fonte": "https://en.wikipedia.org/wiki/Cheetah",
+   "trecho": "The highest reliably reported running speed is 104 km/h (65 mph)",
+   "aprox": false,
+   "nota": "O número popular de 114 km/h foi desmentido (erro de medição)."
+  },
+  "peso": {
+   "v": 65,
+   "fonte": "https://en.wikipedia.org/wiki/Cheetah",
+   "trecho": "adults typically range between 21 and 65 kg (46 and 143 lb)",
+   "aprox": false,
+   "nota": ""
+  },
+  "vida": {
+   "v": 20.5,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Acinonyx_jubatus",
+   "trecho": "One wild born male was about 20.5 years old when he died",
+   "aprox": false,
+   "nota": "Qualidade \"high\"."
+  },
+  "tam": {
+   "v": 2.3,
+   "fonte": "https://en.wikipedia.org/wiki/Cheetah",
+   "trecho": "between 1.1 and 1.5 m … The long tail … measures 60–80 cm",
+   "aprox": false,
+   "nota": "Soma do topo de corpo (1,5) e cauda (0,8)."
+  },
+  "fil": {
+   "v": 4,
+   "fonte": "https://en.wikipedia.org/wiki/Cheetah",
+   "trecho": "three to four cubs are more common",
+   "aprox": false,
+   "nota": "Pode chegar a 6–8, mas o normal é 3 a 4."
+  }
+ },
+ {
+  "nome": "Puma",
+  "vel": {
+   "v": 80,
+   "fonte": "https://www.discoverwildlife.com/animal-facts/mammals/10-fastest-wild-cats",
+   "trecho": "often credited with speeds of up to 50mph (80km/h)",
+   "aprox": true,
+   "nota": "Não há medida confiável; valor aceito, citado pela BBC Wildlife."
+  },
+  "peso": {
+   "v": 72,
+   "fonte": "https://en.wikipedia.org/wiki/Cougar",
+   "trecho": "Males generally weigh 53–72 kg (117–159 lb) but up to 120 kg",
+   "aprox": false,
+   "nota": "O zoo de San Diego também dá 72."
+  },
+  "vida": {
+   "v": 27,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Puma_concolor",
+   "trecho": "One captive specimen lived 27 years",
+   "aprox": false,
+   "nota": "Qualidade \"acceptable\". A Wikipedia diz até 20 anos em cativeiro, sem citar indivíduo."
+  },
+  "tam": {
+   "v": 2.75,
+   "fonte": "https://en.wikipedia.org/wiki/Cougar",
+   "trecho": "overall ranges between 1.50 to 2.75 m … nose to tail",
+   "aprox": false,
+   "nota": "Macho médio: 2,4 m."
+  },
+  "fil": {
+   "v": 4,
+   "fonte": "https://animals.sandiegozoo.org/animals/mountain-lion-puma-cougar",
+   "trecho": "Number of young at birth: 1 to 6; usually 3 or 4",
+   "aprox": false,
+   "nota": "A Wikipedia dá 1 a 6, \"tipicamente dois\"."
+  }
+ },
+ {
+  "nome": "Elefante-africano",
+  "vel": {
+   "v": 25,
+   "fonte": "https://peerj.com/articles/17675/",
+   "trecho": "elephants are well known to not move faster than about 7 ms−1 (25 kph)",
+   "aprox": true,
+   "nota": "O máximo bem medido, 6,8 m/s (24,5 km/h), vale para elefantes em geral; no africano a Wikipedia cita 21 km/h medidos. O Animal Diversity Web dá 24 e o zoo de San Diego, 26. Texto lido na cópia do Europe PMC."
+  },
+  "peso": {
+   "v": 6900,
+   "fonte": "https://en.wikipedia.org/wiki/African_bush_elephant",
+   "trecho": "fully grown bulls reaching … a body mass of 5.2–6.9 t",
+   "aprox": false,
+   "nota": "90% dos machos adultos em boas condições. Recorde: 10,4 t."
+  },
+  "vida": {
+   "v": 65,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Loxodonta_africana",
+   "trecho": "More conservative estimates suggest elephants live up to 65 years in the wild",
+   "aprox": true,
+   "nota": "É o valor da base, mas ela mesma diz que é estimativa: o recorde documentado ali é 53–54 anos. A Wikipedia dá 70–75, também estimado."
+  },
+  "tam": {
+   "v": 9.0,
+   "fonte": "https://ielc.libguides.com/sdzg/factsheets/african_elephant/characteristics",
+   "trecho": "Head–body length (including trunk) 600–750 cm … Tail length 100–150 cm",
+   "aprox": false,
+   "nota": "Soma do topo: tromba e corpo (7,5) mais cauda (1,5), tudo esticado. Altura no ombro: até 3,36 m."
+  },
+  "fil": {
+   "v": 1,
+   "fonte": "https://animals.sandiegozoo.org/animals/elephant",
+   "trecho": "Number of young: 1",
+   "aprox": false,
+   "nota": "Gêmeos são muito raros."
+  }
+ },
+ {
+  "nome": "Girafa",
+  "vel": {
+   "v": 60,
+   "fonte": "https://en.wikipedia.org/wiki/Giraffe",
+   "trecho": "A giraffe can reach a sprint speed of up to 60 km/h (37 mph)",
+   "aprox": false,
+   "nota": ""
+  },
+  "peso": {
+   "v": 1395,
+   "fonte": "https://ielc.libguides.com/sdzg/factsheets/giraffes",
+   "trecho": "Males: 1191.8 (973-1395) kg",
+   "aprox": false,
+   "nota": "A Wikipedia só dá a média do macho (1.192 kg)."
+  },
+  "vida": {
+   "v": 39.5,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Giraffa_camelopardalis",
+   "trecho": "One wild born specimen was about 39.5 years when it died in captivity",
+   "aprox": false,
+   "nota": "Qualidade \"high\". A Wikipedia diz até 38."
+  },
+  "tam": {
+   "v": 5.7,
+   "fonte": "https://en.wikipedia.org/wiki/Giraffe",
+   "trecho": "Fully grown giraffes stand 4.3–5.7 m (14–19 ft) tall",
+   "aprox": false,
+   "nota": "Altura até o alto da cabeça. O zoo de San Diego dá machos até 5,5."
+  },
+  "fil": {
+   "v": 1,
+   "fonte": "https://en.wikipedia.org/wiki/Giraffe",
+   "trecho": "a single calf is normally born, although twins occur on rare occasions",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Hipopótamo",
+  "vel": {
+   "v": 30,
+   "fonte": "https://en.wikipedia.org/wiki/Hippopotamus",
+   "trecho": "Hippos are reported to reach 30 km/h (19 mph) but this has not been",
+   "aprox": true,
+   "nota": "Em terra. O artigo de Hutchinson e Pringle (PeerJ 2024) confirma que a máxima nunca foi medida com segurança."
+  },
+  "peso": {
+   "v": 2065,
+   "fonte": "https://ielc.libguides.com/sdzg/factsheets/hippopotamus",
+   "trecho": "males: 1,546 kg … on average (up to approximately 2,065 kg",
+   "aprox": false,
+   "nota": "O Animal Diversity Web dá 1.300–3.200 kg, mas a Wikipedia trata 2.660 kg como macho excepcional."
+  },
+  "vida": {
+   "v": 65,
+   "fonte": "https://en.wikipedia.org/wiki/Hippopotamus",
+   "trecho": "Two hippos share the record for the oldest hippo ever recorded at 65 years",
+   "aprox": false,
+   "nota": "Bertha (Manila) e Lu (Flórida, 1960–2025). A AnAge tem 61,2, anterior a esses casos."
+  },
+  "tam": {
+   "v": 5.05,
+   "fonte": "https://en.wikipedia.org/wiki/Hippopotamus",
+   "trecho": "It is 2.90–5.05 m … long, including a tail of about 35–56 cm",
+   "aprox": false,
+   "nota": "Topo da faixa em três fontes; o corpo típico, sem cauda, tem 3,3–3,45 m."
+  },
+  "fil": {
+   "v": 1,
+   "fonte": "https://animals.sandiegozoo.org/animals/hippo",
+   "trecho": "Number of young at birth: 1",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Rinoceronte-branco",
+  "vel": {
+   "v": 40,
+   "fonte": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+   "trecho": "can reach up to 40 km/hr for short periods of time",
+   "aprox": true,
+   "nota": "A ficha do zoo de San Diego também dá 40. A Wikipedia dá 64 e 50 km/h, ambos sem fonte; 64 é o valor do rinoceronte-negro. Não há medida confiável."
+  },
+  "peso": {
+   "v": 2300,
+   "fonte": "https://en.wikipedia.org/wiki/White_rhinoceros",
+   "trecho": "The bull, averaging about 2,000–2,300 kg (4,410–5,070 lb)",
+   "aprox": false,
+   "nota": "O zoo de San Diego também dá 2.300 para machos. Exemplares excepcionais: 3.600."
+  },
+  "vida": {
+   "v": 45,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Ceratotherium_simum",
+   "trecho": "One wild born specimen was still alive in captivity at about age 45",
+   "aprox": false,
+   "nota": "Qualidade \"high\". A Wikipedia diz 40–50, com fonte fraca."
+  },
+  "tam": {
+   "v": 4.7,
+   "fonte": "https://en.wikipedia.org/wiki/White_rhinoceros",
+   "trecho": "3.7–4 m … in bulls … with the tail adding another 70 cm",
+   "aprox": false,
+   "nota": "Soma de corpo (4,0) e cauda (0,7). A ficha do zoo de San Diego somaria 5,2."
+  },
+  "fil": {
+   "v": 1,
+   "fonte": "https://en.wikipedia.org/wiki/White_rhinoceros",
+   "trecho": "A single calf is born and usually weighs 40–65 kg",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Zebra",
+  "vel": {
+   "v": 70,
+   "fonte": "https://en.wikipedia.org/wiki/Plains_zebra",
+   "trecho": "an adult zebra can run at 60–70 km/h (37–43 mph)",
+   "aprox": false,
+   "nota": "Outras estimativas citadas na Wikipedia: 56 a 64 km/h."
+  },
+  "peso": {
+   "v": 322,
+   "fonte": "https://en.wikipedia.org/wiki/Plains_zebra",
+   "trecho": "Males weigh 220–322 kg (485–710 lb)",
+   "aprox": false,
+   "nota": "A ficha do zoo de San Diego dá até 373 (machos) e 387 (fêmeas)."
+  },
+  "vida": {
+   "v": 38,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Equus_quagga",
+   "trecho": "was about 38 years old when it died in captivity",
+   "aprox": false,
+   "nota": "Qualidade \"high\". Relatos de 40 anos não foram confirmados."
+  },
+  "tam": {
+   "v": 3.03,
+   "fonte": "https://en.wikipedia.org/wiki/Plains_zebra",
+   "trecho": "head-body length of 217–246 cm … and a tail length of 47–56.5 cm",
+   "aprox": false,
+   "nota": "Soma do topo de corpo (2,46) e cauda (0,565)."
+  },
+  "fil": {
+   "v": 1,
+   "fonte": "https://en.wikipedia.org/wiki/Plains_zebra",
+   "trecho": "Mares may give birth to one foal every twelve months",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Búfalo-africano",
+  "vel": {
+   "v": 60,
+   "fonte": "https://en.wikipedia.org/wiki/African_buffalo",
+   "trecho": "run at top speeds of 55 to 60 km/h (34 to 37 mph)",
+   "aprox": false,
+   "nota": "A lista \"Fastest animals\" da Wikipedia dá 50–56."
+  },
+  "peso": {
+   "v": 900,
+   "fonte": "https://en.wikipedia.org/wiki/African_buffalo",
+   "trecho": "Males weigh 650 to 900 kg (1,430 to 1,980 lb)",
+   "aprox": false,
+   "nota": "Búfalo-do-cabo, a maior subespécie."
+  },
+  "vida": {
+   "v": 32.8,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Syncerus_caffer",
+   "trecho": "One captive female was 32.8 years of age when she died in 2015",
+   "aprox": false,
+   "nota": "Zoo de Dresden, qualidade \"acceptable\". Wikipedia e Animal Diversity Web dizem quase 30."
+  },
+  "tam": {
+   "v": 4.2,
+   "fonte": "https://en.wikipedia.org/wiki/African_buffalo",
+   "trecho": "head-to-body length of 210 to 300 cm … 55 to 120 cm … long tail",
+   "aprox": false,
+   "nota": "Soma do topo de corpo (3,0, búfalo-do-cabo) e cauda (1,2, espécie toda)."
+  },
+  "fil": {
+   "v": 1,
+   "fonte": "https://en.wikipedia.org/wiki/African_buffalo",
+   "trecho": "give birth within the herd to a single calf",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Hiena-malhada",
+  "vel": {
+   "v": 60,
+   "fonte": "https://en.wikipedia.org/wiki/Spotted_hyena",
+   "trecho": "at speeds of up to 60 kilometres per hour (37 mph)",
+   "aprox": false,
+   "nota": ""
+  },
+  "peso": {
+   "v": 70,
+   "fonte": "https://en.wikipedia.org/wiki/Spotted_hyena",
+   "trecho": "females larger than males with a mean weight range of 60–70 kg",
+   "aprox": false,
+   "nota": "Fêmea é maior. 81,7 e 90 kg são excepcionais; o Animal Diversity Web dá faixa de 45 a 80 kg."
+  },
+  "vida": {
+   "v": 41.1,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Crocuta_crocuta",
+   "trecho": "Maximum longevity (yrs): 41.1; captivity; Data quality: acceptable",
+   "aprox": false,
+   "nota": "A Wikipedia fala em 25 anos em zoológico; o Animal Diversity Web confirma 41 anos e 1 mês."
+  },
+  "tam": {
+   "v": 2,
+   "fonte": "https://en.wikipedia.org/wiki/Spotted_hyena",
+   "trecho": "Adults measure 95–165.8 cm in body length … tail … 300–350 mm",
+   "aprox": false,
+   "nota": "Soma: corpo 1,658 + cauda 0,35."
+  },
+  "fil": {
+   "v": 2,
+   "fonte": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+   "trecho": "Females usually bear twins although 1 to 4 young are possible",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Lobo-cinzento",
+  "vel": {
+   "v": 64,
+   "fonte": "https://en.wikipedia.org/wiki/Wolf",
+   "trecho": "Wolves can run at 56–64 km/h (35–40 mph)",
+   "aprox": false,
+   "nota": "O Animal Diversity Web dá 55 a 70 km/h."
+  },
+  "peso": {
+   "v": 54,
+   "fonte": "https://en.wikipedia.org/wiki/Wolf",
+   "trecho": "Wolves rarely reach 54 kg (119 lb) in weight",
+   "aprox": false,
+   "nota": "Teto normal. Recorde da espécie: 80 kg; o Animal Diversity Web dá machos de 30 a 80 kg."
+  },
+  "vida": {
+   "v": 20.6,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Canis_lupus",
+   "trecho": "Maximum longevity (yrs): 20.6; captivity; Data quality: high",
+   "aprox": false,
+   "nota": ""
+  },
+  "tam": {
+   "v": 2.1,
+   "fonte": "https://en.wikipedia.org/wiki/Wolf",
+   "trecho": "105–160 cm in length … The tail measures 29–50 cm",
+   "aprox": false,
+   "nota": "Soma: corpo 1,60 + cauda 0,50. O Animal Diversity Web dá 1,30 m com a cauda."
+  },
+  "fil": {
+   "v": 8,
+   "fonte": "https://en.wikipedia.org/wiki/Wolf",
+   "trecho": "older females give birth to six to eight young (and up to 14)",
+   "aprox": false,
+   "nota": "Média de 6 a 7; 14 é excepcional."
+  }
+ },
+ {
+  "nome": "Urso-pardo",
+  "vel": {
+   "v": 48,
+   "fonte": "https://en.wikipedia.org/wiki/Grizzly_bear",
+   "trecho": "the maximum speed reliably recorded at Yellowstone is 48 km/h (30 mph)",
+   "aprox": false,
+   "nota": "56 km/h é citado com frequência, mas a fonte diz que é só relato."
+  },
+  "peso": {
+   "v": 600,
+   "fonte": "https://en.wikipedia.org/wiki/Brown_bear",
+   "trecho": "Brown bears generally weigh 80 to 600 kg (180 to 1,320 lb)",
+   "aprox": false,
+   "nota": ""
+  },
+  "vida": {
+   "v": 50,
+   "fonte": "https://en.wikipedia.org/wiki/Brown_bear",
+   "trecho": "He was at least 50 years old when he died in 2013",
+   "aprox": false,
+   "nota": "Urso Andreas, santuário Arcturos, Grécia. A AnAge ainda traz 40 anos."
+  },
+  "tam": {
+   "v": 3,
+   "fonte": "https://en.wikipedia.org/wiki/Kodiak_bear",
+   "trecho": "fully upright on its hind legs … could reach a height of 3 m",
+   "aprox": false,
+   "nota": "Altura em pé. O comprimento (2,80 + cauda 0,22) dá quase o mesmo."
+  },
+  "fil": {
+   "v": 3,
+   "fonte": "https://en.wikipedia.org/wiki/Brown_bear",
+   "trecho": "litters of one to three are more typical",
+   "aprox": false,
+   "nota": "Até seis é raro."
+  }
+ },
+ {
+  "nome": "Raposa-vermelha",
+  "vel": {
+   "v": 50,
+   "fonte": "https://en.wikipedia.org/wiki/Red_fox",
+   "trecho": "have a maximum running speed of 50 km/h (31 mph)",
+   "aprox": false,
+   "nota": "O Animal Diversity Web dá cerca de 48 km/h."
+  },
+  "peso": {
+   "v": 14,
+   "fonte": "https://en.wikipedia.org/wiki/Red_fox",
+   "trecho": "Weights range from 2.2–14 kg (4.9–30.9 lb)",
+   "aprox": false,
+   "nota": "Recorde: 17,2 kg."
+  },
+  "vida": {
+   "v": 21.3,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Vulpes_vulpes",
+   "trecho": "Maximum longevity (yrs): 21.3; captivity; Data quality: acceptable",
+   "aprox": false,
+   "nota": "A Wikipedia fala em até 15 anos em cativeiro; usei a AnAge."
+  },
+  "tam": {
+   "v": 1.45,
+   "fonte": "https://en.wikipedia.org/wiki/Red_fox",
+   "trecho": "45–90 cm in body length with tails measuring 30–55.5 cm",
+   "aprox": false,
+   "nota": "Soma: corpo 0,90 + cauda 0,555."
+  },
+  "fil": {
+   "v": 6,
+   "fonte": "https://en.wikipedia.org/wiki/Red_fox",
+   "trecho": "average litter size consists of four to six kits",
+   "aprox": false,
+   "nota": "Até 13 já foi registrado."
+  }
+ },
+ {
+  "nome": "Coelho",
+  "vel": {
+   "v": 56,
+   "fonte": "https://www.teachervision.com/science/animals/133.html",
+   "trecho": "Rabbit (domestic) 35.00",
+   "aprox": true,
+   "nota": "35 mph, tabela da Natural History Magazine (1974), medida do coelho doméstico, que é a mesma espécie. Não achei medida do selvagem; o Animal Fact Guide dá 40 km/h."
+  },
+  "peso": {
+   "v": 2.5,
+   "fonte": "https://animaldiversity.org/accounts/Oryctolagus_cuniculus/",
+   "trecho": "Range mass 1.5 to 2.5 kg",
+   "aprox": false,
+   "nota": "A Wikipedia dá 1,5 a 3 kg, mas diz que acima de 2,3 kg é incomum."
+  },
+  "vida": {
+   "v": 18.8,
+   "fonte": "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
+   "trecho": "wild rabbit named Flopsy … died 18 years and 10 months later",
+   "aprox": false,
+   "nota": "Recorde do Guinness, coelho selvagem capturado na Tasmânia. A AnAge traz 13 anos."
+  },
+  "tam": {
+   "v": 0.58,
+   "fonte": "https://www.wildlifeonline.me.uk/animals/species/european-rabbit",
+   "trecho": "Grow to 34-50cm in length, with another 4-8cm of tail",
+   "aprox": false,
+   "nota": "Soma: corpo 0,50 + cauda 0,08. A Wikipedia dá 36 a 38 cm + cauda de 7 cm."
+  },
+  "fil": {
+   "v": 7,
+   "fonte": "https://en.wikipedia.org/wiki/European_rabbit",
+   "trecho": "Each litter usually produces three to seven kittens",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Guaxinim",
+  "vel": {
+   "v": 24,
+   "fonte": "https://en.wikipedia.org/wiki/Raccoon",
+   "trecho": "Their top speed over short distances is 16 to 24 km/h",
+   "aprox": false,
+   "nota": ""
+  },
+  "peso": {
+   "v": 12,
+   "fonte": "https://en.wikipedia.org/wiki/Raccoon",
+   "trecho": "but is usually between 5 and 12 kg (11 and 26 lb)",
+   "aprox": false,
+   "nota": "Extremos chegam a 26 kg; recorde de 28,4 kg."
+  },
+  "vida": {
+   "v": 21,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Procyon_lotor",
+   "trecho": "Maximum longevity (yrs): 21; captivity; Data quality: acceptable",
+   "aprox": false,
+   "nota": ""
+  },
+  "tam": {
+   "v": 0.95,
+   "fonte": "https://animaldiversity.org/accounts/Procyon_lotor/",
+   "trecho": "Body length ranges from 603 to 950 mm",
+   "aprox": false,
+   "nota": "Com a cauda. Bate com a Wikipedia: corpo até 70 cm + cauda de uns 25 cm."
+  },
+  "fil": {
+   "v": 5,
+   "fonte": "https://en.wikipedia.org/wiki/Raccoon",
+   "trecho": "a litter of typically two to five young is born",
+   "aprox": false,
+   "nota": "O Animal Diversity Web dá 3 a 7, em geral 4."
+  }
+ },
+ {
+  "nome": "Esquilo",
+  "vel": {
+   "v": 19,
+   "fonte": "https://tpwd.texas.gov/publications/nonpwdpubs/young_naturalist/animals/animal_speeds/",
+   "trecho": "Squirrel | 10 to 12 (mph)",
+   "aprox": true,
+   "nota": "Esquilos em geral, não a espécie."
+  },
+  "peso": {
+   "v": 0.34,
+   "fonte": "https://en.wikipedia.org/wiki/Red_squirrel",
+   "trecho": "a mass of 250 to 340 g",
+   "aprox": false,
+   "nota": ""
+  },
+  "vida": {
+   "v": 14.8,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Sciurus_vulgaris",
+   "trecho": "AnAge: 14.8",
+   "aprox": false,
+   "nota": "Conferência: Só a fonte muda (estava genérica). Conferido no arquivo local da AnAge: Sciurus vulgaris, 14.8, cativeiro, qualidade 'acceptable'. A Wikipedia fala em 10 anos em cativeiro."
+  },
+  "tam": {
+   "v": 0.43,
+   "fonte": "https://en.wikipedia.org/wiki/Red_squirrel",
+   "trecho": "head-and-body length of 19 to 23 cm, a tail length of 15 to 20 cm",
+   "aprox": false,
+   "nota": ""
+  },
+  "fil": {
+   "v": 5,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Sciurus_vulgaris",
+   "trecho": "AnAge: litter size 5",
+   "aprox": false,
+   "nota": "Conferência: Só a fonte muda (estava genérica). Conferido no arquivo local da AnAge: Litter/Clutch size = 5. O artigo Red squirrel baixado diz 'Each litter averages three young'; 5 fica como topo da faixa."
+  }
+ },
+ {
+  "nome": "Panda-gigante",
+  "vel": {
+   "v": 32,
+   "fonte": "https://www.outdoorlife.com/conservation/how-fast-do-bears-run/",
+   "trecho": "giant pandas can reach speeds up to 20 mph",
+   "aprox": true,
+   "nota": "20 mph = 32 km/h. Número popular sem medição: a própria Outdoor Life diz que não achou comprovação científica."
+  },
+  "peso": {
+   "v": 125,
+   "fonte": "https://ielc.libguides.com/sdzg/factsheets/giantpanda/characteristics",
+   "trecho": "85–125 kg (190–276 lb)",
+   "aprox": false,
+   "nota": "Macho selvagem. Em cativeiro 150 kg ou mais; a Wikipedia diz que machos podem chegar a 160."
+  },
+  "vida": {
+   "v": 38,
+   "fonte": "https://en.wikipedia.org/wiki/Giant_panda",
+   "trecho": "The oldest known giant panda was 38 years old",
+   "aprox": false,
+   "nota": "AnAge traz 36,8 (amostra pequena), já superado."
+  },
+  "tam": {
+   "v": 1.9,
+   "fonte": "https://en.wikipedia.org/wiki/Giant_panda",
+   "trecho": "Adults measure around 1.2 to 1.9 m",
+   "aprox": false,
+   "nota": "Comprimento com a cauda. San Diego Zoo: até 1,80 m de cabeça e corpo."
+  },
+  "fil": {
+   "v": 2,
+   "fonte": "https://en.wikipedia.org/wiki/Giant_panda",
+   "trecho": "Giant pandas give birth to twins in about half of pregnancies",
+   "aprox": false,
+   "nota": "Gêmeos são normais nesta espécie; na natureza em geral só um sobrevive."
+  }
+ },
+ {
+  "nome": "Capivara",
+  "vel": {
+   "v": 35,
+   "fonte": "https://edinburghzoo.org.uk/animals/animal-inhabitants/capybara",
+   "trecho": "capybaras can reach running speeds of up to 22 miles per hour",
+   "aprox": false,
+   "nota": "22 mph = 35 km/h; o zoológico de Sydney dá o mesmo. Valor aceito, sem medição publicada que eu tenha achado."
+  },
+  "peso": {
+   "v": 66,
+   "fonte": "https://en.wikipedia.org/wiki/Capybara",
+   "trecho": "typically weigh 35 to 66 kg (77 to 146 lb)",
+   "aprox": false,
+   "nota": "Recorde: 91 kg."
+  },
+  "vida": {
+   "v": 15.1,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Hydrochoerus_hydrochaeris",
+   "trecho": "Maximum longevity (yrs): 15.1; captivity; Data quality: high",
+   "aprox": false,
+   "nota": "A Wikipedia dá 8 a 10 anos, e 12 em cativeiro; usei a AnAge, de qualidade alta."
+  },
+  "tam": {
+   "v": 1.34,
+   "fonte": "https://en.wikipedia.org/wiki/Capybara",
+   "trecho": "Adult capybaras grow to 106 to 134 cm in length",
+   "aprox": false,
+   "nota": ""
+  },
+  "fil": {
+   "v": 5,
+   "fonte": "https://www.nationalgeographic.com/animals/mammals/c/capybara/",
+   "trecho": "Females usually have one litter of four to five young per year",
+   "aprox": false,
+   "nota": "Pode chegar a 8."
+  }
+ },
+ {
+  "nome": "Tamanduá-bandeira",
+  "vel": {
+   "v": 48,
+   "fonte": "https://nationalzoo.si.edu/animals/giant-anteater",
+   "trecho": "can gallop at over 30 miles per hour (48 kilometers per hour)",
+   "aprox": false,
+   "nota": ""
+  },
+  "peso": {
+   "v": 50,
+   "fonte": "https://en.wikipedia.org/wiki/Giant_anteater",
+   "trecho": "Males weigh 33 to 50 kg (73 to 110 lb)",
+   "aprox": false,
+   "nota": "O zoológico Smithsonian dá 27 a 45 kg."
+  },
+  "vida": {
+   "v": 31,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Myrmecophaga_tridactyla",
+   "trecho": "Maximum longevity (yrs): 31; captivity; Data quality: acceptable",
+   "aprox": false,
+   "nota": ""
+  },
+  "tam": {
+   "v": 2.17,
+   "fonte": "https://en.wikipedia.org/wiki/Giant_anteater",
+   "trecho": "It has a total body length of 182 to 217 cm",
+   "aprox": false,
+   "nota": "O Smithsonian dá 1,8 a 2,4 m com a cauda."
+  },
+  "fil": {
+   "v": 1,
+   "fonte": "https://en.wikipedia.org/wiki/Giant_anteater",
+   "trecho": "ends with the birth of a single pup",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Lobo-guará",
+  "vel": {
+   "v": 48,
+   "fonte": "https://www.sciencefocus.com/nature/maned-wolf",
+   "trecho": "can reach speeds of up to 48km per hour … in short bursts",
+   "aprox": true,
+   "nota": "Estimativa de revista (BBC Science Focus); não achei medição. Um site sem fonte fala em 75 km/h e foi descartado."
+  },
+  "peso": {
+   "v": 30,
+   "fonte": "https://en.wikipedia.org/wiki/Maned_wolf",
+   "trecho": "largest canine in South America, weighing 20–30 kg (44–66 lb)",
+   "aprox": false,
+   "nota": ""
+  },
+  "vida": {
+   "v": 22,
+   "fonte": "https://en.wikipedia.org/wiki/Maned_wolf",
+   "trecho": "an individual at the São Paulo Zoo that lived to be 22 years old",
+   "aprox": false,
+   "nota": "É um relato citado pela Wikipedia; não li o documento original. A AnAge traz 16,8 anos."
+  },
+  "tam": {
+   "v": 1.65,
+   "fonte": "https://pt.wikipedia.org/wiki/Lobo-guar%C3%A1",
+   "trecho": "entre 95 e 115 centímetros de comprimento, com uma cauda … 38 e 50",
+   "aprox": false,
+   "nota": "Soma: corpo 1,15 + cauda 0,50. A Wikipedia em inglês dá 1,45 m para o adulto médio."
+  },
+  "fil": {
+   "v": 5,
+   "fonte": "https://pt.wikipedia.org/wiki/Lobo-guar%C3%A1",
+   "trecho": "nascendo entre de 2 e 5 filhotes, mas 7 filhotes já foram registrados",
+   "aprox": false,
+   "nota": "A Wikipedia em inglês dá 2 a 6; o Smithsonian e o Animal Diversity Web, 1 a 5."
+  }
+ },
+ {
+  "nome": "Anta",
+  "vel": {
+   "v": 48,
+   "fonte": "https://hertfordshirezoo.com/animals/large-mammals/tapir/",
+   "trecho": "Brazilian tapirs … can reach speeds of up to 30 mph",
+   "aprox": true,
+   "nota": "30 mph = 48 km/h, dito por um zoológico; não achei medição publicada."
+  },
+  "peso": {
+   "v": 300,
+   "fonte": "https://pt.wikipedia.org/wiki/Anta",
+   "trecho": "O peso está entre 180 e 300 quilos",
+   "aprox": false,
+   "nota": "A Wikipedia em inglês fala em até 320 kg; o Animal Diversity Web, em até 250 kg."
+  },
+  "vida": {
+   "v": 39.6,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Tapirus_terrestris",
+   "trecho": "Maximum longevity (yrs): 39.6; captivity; Data quality: high",
+   "aprox": false,
+   "nota": ""
+  },
+  "tam": {
+   "v": 2.42,
+   "fonte": "https://pt.wikipedia.org/wiki/Anta",
+   "trecho": "medindo entre 191 e 242 centímetros de comprimento",
+   "aprox": false,
+   "nota": "Já inclui a cauda curta. A Wikipedia em inglês dá até 2,5 m."
+  },
+  "fil": {
+   "v": 1,
+   "fonte": "https://pt.wikipedia.org/wiki/Anta",
+   "trecho": "parem apenas um filhote por vez",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Bicho-preguiça",
+  "vel": {
+   "v": 0.81,
+   "fonte": "https://en.wikipedia.org/wiki/Sloth",
+   "trecho": "strong swimmers and can reach speeds of 13.5 m (44 ft) per minute",
+   "aprox": true,
+   "nota": "Nadando: 13,5 m/min = 0,81 km/h, valor das preguiças em geral. No chão ou na árvore, uns 0,24 a 0,27 km/h."
+  },
+  "peso": {
+   "v": 6.3,
+   "fonte": "https://en.wikipedia.org/wiki/Brown-throated_sloth",
+   "trecho": "Adults weigh from 2.25 to 6.3 kg (5.0 to 13.9 lb)",
+   "aprox": false,
+   "nota": "O Animal Diversity Web dá até 5,19 kg."
+  },
+  "vida": {
+   "v": 27,
+   "fonte": "https://www.slothsanctuary.com/about-us",
+   "trecho": "Buttercup died peacefully in her sleep at age 27",
+   "aprox": false,
+   "nota": "O santuário a chama de Bradypus mais velho em cativeiro. A AnAge não traz a espécie; \"30 a 40 anos\" na Wikipedia está sem fonte."
+  },
+  "tam": {
+   "v": 0.8,
+   "fonte": "https://en.wikipedia.org/wiki/Brown-throated_sloth",
+   "trecho": "both males and females being 42 to 80 cm in total body length",
+   "aprox": false,
+   "nota": ""
+  },
+  "fil": {
+   "v": 1,
+   "fonte": "https://en.wikipedia.org/wiki/Brown-throated_sloth",
+   "trecho": "Females give birth to a single offspring once per year",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Mico-leão-dourado",
+  "vel": {
+   "v": 40,
+   "fonte": "https://www.naturalhistoryonthenet.com/Mammals/GoldenLionTamarin.htm",
+   "trecho": "Top Speed – 40km/h (24mph)",
+   "aprox": true,
+   "nota": "Número fraco: site educativo sem dizer a origem. Não achei medição da espécie; o modelo geral de Hirt e colegas (2017) daria uns 23 km/h para 0,65 kg."
+  },
+  "peso": {
+   "v": 0.68,
+   "fonte": "https://nationalzoo.si.edu/animals/golden-lion-tamarin",
+   "trecho": "weighing 17 to 24 ounces (482 to 680 grams)",
+   "aprox": false,
+   "nota": ""
+  },
+  "vida": {
+   "v": 31.6,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Leontopithecus_rosalia",
+   "trecho": "Maximum longevity (yrs): 31.6; captivity; Data quality: high",
+   "aprox": false,
+   "nota": ""
+  },
+  "tam": {
+   "v": 0.68,
+   "fonte": "http://www.denverzoo.org/wp-content/uploads/2018/09/GLT.pdf",
+   "trecho": "head and body … (22.5-28 cm), and tail measuring … (26.5-40 cm)",
+   "aprox": false,
+   "nota": "Soma: corpo 0,28 + cauda 0,40."
+  },
+  "fil": {
+   "v": 2,
+   "fonte": "https://en.wikipedia.org/wiki/Golden_lion_tamarin",
+   "trecho": "tamarins commonly give birth to twins",
+   "aprox": false,
+   "nota": "Trigêmeos e quadrigêmeos são menos comuns."
+  }
+ },
+ {
+  "nome": "Jacaré-do-pantanal",
+  "vel": {
+   "v": 25,
+   "fonte": "https://www.snappit.app/explore/yacare-caiman",
+   "trecho": "Swim Speed 25 km/h",
+   "aprox": true,
+   "nota": "Fonte fraca; o crocodilo-marinho nada a 24–29."
+  },
+  "peso": {
+   "v": 58,
+   "fonte": "https://en.wikipedia.org/wiki/Yacare_caiman",
+   "trecho": "up to 58 kg (128 lb) in weight",
+   "aprox": false,
+   "nota": ""
+  },
+  "vida": {
+   "v": 50,
+   "fonte": "https://animaldiversity.org/accounts/Caiman_yacare/",
+   "trecho": "estimated that they can live up to 50 years in captivity",
+   "aprox": true,
+   "nota": ""
+  },
+  "tam": {
+   "v": 3,
+   "fonte": "https://en.wikipedia.org/wiki/Yacare_caiman",
+   "trecho": "Male specimens grow to 2–3 m in total length",
+   "aprox": false,
+   "nota": ""
+  },
+  "fil": {
+   "v": 35,
+   "fonte": "https://en.wikipedia.org/wiki/Yacare_caiman",
+   "trecho": "it most commonly lays 22–35",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Gorila",
+  "vel": {
+   "v": 40,
+   "fonte": "https://www.ifaw.org/animals/gorillas",
+   "trecho": "they have been recorded running at speeds of 25 miles per hour",
+   "aprox": true,
+   "nota": "25 mph = 40 km/h. A IFAW diz \"recorded\", mas não achei a medição original."
+  },
+  "peso": {
+   "v": 191,
+   "fonte": "https://en.wikipedia.org/wiki/Western_gorilla",
+   "trecho": "males weighing 145–191 kg",
+   "aprox": false,
+   "nota": "Gorila-ocidental. San Diego Zoo dá 136–181 kg; o artigo do gênero Gorilla dá até 227 kg."
+  },
+  "vida": {
+   "v": 69,
+   "fonte": "https://en.wikipedia.org/wiki/Fatou_(gorilla)",
+   "trecho": "World's oldest gorilla, known for her dignified manner, turns 69",
+   "aprox": false,
+   "nota": "Fatou, Zoo de Berlim; nascimento estimado em 1957. AnAge ainda traz 60,1, superado."
+  },
+  "tam": {
+   "v": 2.6,
+   "fonte": "https://en.wikipedia.org/wiki/Gorilla",
+   "trecho": "with arm spans that range between 2.3 and 2.6 m",
+   "aprox": false,
+   "nota": "Braços abertos, macho adulto (faixa do gênero Gorilla)."
+  },
+  "fil": {
+   "v": 1,
+   "fonte": "https://en.wikipedia.org/wiki/Gorilla",
+   "trecho": "Female gorillas usually give birth to a single young and occasionally twins",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Chimpanzé",
+  "vel": {
+   "v": 40,
+   "fonte": "https://www.discoverwildlife.com/animal-facts/mammals/facts-about-chimpanzees",
+   "trecho": "They can reach speeds of 25mph (40kph) when running",
+   "aprox": true,
+   "nota": "Valor aceito (BBC Wildlife e David Shepherd Foundation); não achei medição original."
+  },
+  "peso": {
+   "v": 70,
+   "fonte": "https://animaldiversity.org/accounts/Pan_troglodytes/",
+   "trecho": "In the wild, males weigh between 34 and 70 kg",
+   "aprox": false,
+   "nota": "Em cativeiro chega a 80 kg; a Wikipedia só dá a média, 40 kg."
+  },
+  "vida": {
+   "v": 68,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Pan_troglodytes",
+   "trecho": "AnAge, Pan troglodytes: Maximum longevity (yrs) = 68",
+   "aprox": false,
+   "nota": "Little Mama teria 75–80 anos, mas a idade dela foi estimada, não documentada."
+  },
+  "tam": {
+   "v": 2.25,
+   "fonte": "https://animaldiversity.org/accounts/Pan_troglodytes/",
+   "trecho": "the spread of the arms is 1.5 times the height of an individual",
+   "aprox": true,
+   "nota": "Conta: 1,5 × altura média em pé de 1,50 m (Wikipedia). Não achei medida direta dos braços abertos."
+  },
+  "fil": {
+   "v": 1,
+   "fonte": "https://animaldiversity.org/accounts/Pan_troglodytes/",
+   "trecho": "Average number of offspring 1",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Orangotango",
+  "vel": {
+   "v": 4.3,
+   "fonte": "https://biologyinsights.com/how-fast-are-orangutans-in-trees-and-on-the-ground/",
+   "trecho": "(4.3 kilometers per hour) when moving on solid ground",
+   "aprox": true,
+   "nota": "Ninguém mediu a máxima. É velocidade de deslocamento no chão, de fonte fraca; numa corrida curta pode ser maior."
+  },
+  "peso": {
+   "v": 100,
+   "fonte": "https://en.wikipedia.org/wiki/Bornean_orangutan",
+   "trecho": "ranging from 50 to 100 kg",
+   "aprox": false,
+   "nota": ""
+  },
+  "vida": {
+   "v": 60,
+   "fonte": "https://doi.org/10.1292/jvms.26-0270",
+   "trecho": "A female Bornean orangutan (Pongo pygmaeus) raised in a zoo died at 60",
+   "aprox": false,
+   "nota": "Artigo de 2026, posterior ao AnAge (59). O orangotango-de-sumatra, outra espécie, chegou a 64 (Bella)."
+  },
+  "tam": {
+   "v": 2.25,
+   "fonte": "https://dortmund.de/dortmund/projekte/dortmund-erleben/zoo-dortmund/downloads/oran-utan.pdf",
+   "trecho": "bis zu 2,25 Metern betragen",
+   "aprox": false,
+   "nota": "Braços abertos, macho adulto. Wikipedia: cerca de 2 m; San Diego Zoo: 7 pés (2,13 m)."
+  },
+  "fil": {
+   "v": 1,
+   "fonte": "https://en.wikipedia.org/wiki/Orangutan",
+   "trecho": "Usually only a single infant is born; twins are a rare occurrence",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Canguru-vermelho",
+  "vel": {
+   "v": 70,
+   "fonte": "https://en.wikipedia.org/wiki/Kangaroo",
+   "trecho": "speeds of up to 70 km/h (43 mph) can be attained over short distances",
+   "aprox": false,
+   "nota": "Frase sobre o canguru-vermelho. O artigo da espécie diz cerca de 60; San Diego Zoo, 50–65; ADW, 64."
+  },
+  "peso": {
+   "v": 90,
+   "fonte": "https://en.wikipedia.org/wiki/Red_kangaroo",
+   "trecho": "55 to 90 kg",
+   "aprox": false,
+   "nota": ""
+  },
+  "vida": {
+   "v": 25,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Macropus_rufus",
+   "trecho": "AnAge, Macropus rufus: Maximum longevity (yrs) = 25",
+   "aprox": false,
+   "nota": ""
+  },
+  "tam": {
+   "v": 2.8,
+   "fonte": "https://en.wikipedia.org/wiki/Red_kangaroo",
+   "trecho": "with a tail that adds a further 1.2 m",
+   "aprox": false,
+   "nota": "Soma do macho grande: 1,3–1,6 m de cabeça e corpo (mesma frase) + 1,2 m de cauda."
+  },
+  "fil": {
+   "v": 1,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Macropus_rufus",
+   "trecho": "AnAge, Macropus rufus: Litter/Clutch size = 1",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Coala",
+  "vel": {
+   "v": 10,
+   "fonte": "https://doi.org/10.1242/jeb.207506",
+   "trecho": "bounding type gaits with a top speed of 2.78 m s",
+   "aprox": false,
+   "nota": "2,78 m/s = 10,0 km/h, medido em estudo (J. Exp. Biol., 2019)."
+  },
+  "peso": {
+   "v": 15,
+   "fonte": "https://en.wikipedia.org/wiki/Koala",
+   "trecho": "weighs 4–15 kg",
+   "aprox": false,
+   "nota": ""
+  },
+  "vida": {
+   "v": 25,
+   "fonte": "https://www.guinnessworldrecords.com/world-records/oldest-koala-ever",
+   "trecho": "at least 25 years old and lives in Awaji Farm Park England Hill",
+   "aprox": false,
+   "nota": "Midori, Japão. AnAge traz 22,1, superado."
+  },
+  "tam": {
+   "v": 0.85,
+   "fonte": "https://en.wikipedia.org/wiki/Koala",
+   "trecho": "The koala has a body length of 60–85 cm",
+   "aprox": false,
+   "nota": "San Diego Zoo também dá 60–85 cm; outro trecho da Wikipedia diz 60–90."
+  },
+  "fil": {
+   "v": 1,
+   "fonte": "https://en.wikipedia.org/wiki/Koala",
+   "trecho": "a female gives birth to one joey or occasionally, twins",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Ornitorrinco",
+  "vel": {
+   "v": 3.9,
+   "fonte": "https://doi.org/10.1242/jeb.204.4.797",
+   "trecho": "Platypuses walked on a treadmill at speeds of 0.19-1.08 m x s(-1)",
+   "aprox": false,
+   "nota": "1,08 m/s = 3,9 km/h, andando em esteira. Nadando, o máximo testado foi 1,0 m/s = 3,6 km/h (Fish et al. 1997), valor que o Australian Museum também dá. Não achei medição de arrancada na natureza."
+  },
+  "peso": {
+   "v": 3,
+   "fonte": "https://platypus.asn.au/platypus-vital-statistics/",
+   "trecho": "Adult weight: 0.8-3.0 kilograms (males), 0.6-1.7 kilograms (females)",
+   "aprox": false,
+   "nota": "Topo da faixa dos machos; os maiores são da Tasmânia. A Wikipedia só dá a média dos machos, 1,7 kg."
+  },
+  "vida": {
+   "v": 30,
+   "fonte": "https://doi.org/10.1071/AM23048",
+   "trecho": "a female platypus recently reached the age of 30 years in captivity",
+   "aprox": false,
+   "nota": "Serena et al. 2024. A AnAge ainda traz 22,6 anos (anterior ao estudo). Recorde na natureza: quase 24 anos."
+  },
+  "tam": {
+   "v": 0.63,
+   "fonte": "https://platypus.asn.au/platypus-vital-statistics/",
+   "trecho": "Adult length: 400-630 millimetres (males), 370-550 millimetres (females)",
+   "aprox": false,
+   "nota": "Da ponta do bico à ponta da cauda. A média dos machos na Wikipedia é 0,50 m."
+  },
+  "fil": {
+   "v": 2,
+   "fonte": "https://en.wikipedia.org/wiki/Platypus",
+   "trecho": "The female normally lays two small, leathery eggs",
+   "aprox": false,
+   "nota": "Pode variar de 1 a 3; o normal é 2 (AnAge também dá 2)."
+  }
+ },
+ {
+  "nome": "Dromedário",
+  "vel": {
+   "v": 65,
+   "fonte": "https://en.wikipedia.org/wiki/Camel",
+   "trecho": "Camels can run at up to 65 km/h",
+   "aprox": false,
+   "nota": "Tiro curto; por mais tempo, 40 km/h. O número é dado para camelos em geral."
+  },
+  "peso": {
+   "v": 690,
+   "fonte": "https://en.wikipedia.org/wiki/Dromedary",
+   "trecho": "Males typically weigh between 400 and 690 kg",
+   "aprox": false,
+   "nota": "Macho, o sexo maior."
+  },
+  "vida": {
+   "v": 28.4,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Camelus_dromedarius",
+   "trecho": "Record longevity in captivity, however, is 28.4 years",
+   "aprox": false,
+   "nota": "Outras fontes falam em 40 a 50 anos (página Camel da Wikipedia, Animal Diversity Web), mas a AnAge diz que isso nunca foi verificado."
+  },
+  "tam": {
+   "v": 3.4,
+   "fonte": "https://animals.sandiegozoo.org/animals/camel",
+   "trecho": "Dromedary: 7.2 to 11.2 feet (2.2 to 3.4 meters) long",
+   "aprox": false,
+   "nota": "Comprimento do corpo. No ombro tem até 2,4 m de altura (Wikipedia)."
+  },
+  "fil": {
+   "v": 1,
+   "fonte": "https://en.wikipedia.org/wiki/Dromedary",
+   "trecho": "females bear a single calf after a gestation of 15 months",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Cachorro",
+  "vel": {
+   "v": 69,
+   "fonte": "https://en.wikipedia.org/wiki/Greyhound",
+   "trecho": "Greyhounds can reach peak speeds of at least 69 km/h",
+   "aprox": false,
+   "nota": "Galgo inglês."
+  },
+  "peso": {
+   "v": 104,
+   "fonte": "https://www.akc.org/dog-breeds/mastiff/",
+   "trecho": "Weight: 160-230 pounds (male)",
+   "aprox": false,
+   "nota": "Mastim inglês macho: 230 lb = 104 kg. A Wikipedia dá 80–85 kg como faixa usual da raça."
+  },
+  "vida": {
+   "v": 29,
+   "fonte": "https://en.wikipedia.org/wiki/Bluey_(long-lived_dog)",
+   "trecho": "having lived 29 years and 5 months (1910–1939)",
+   "aprox": false,
+   "nota": "Recorde do Guinness. AnAge traz 27; idades maiores (Bobi, Chilla) não foram validadas."
+  },
+  "tam": {
+   "v": 2.1,
+   "fonte": "https://www.petful.com/dog-breeds/great-dane-size/",
+   "trecho": "On their hind legs, most adult Great Danes reach 6 to 7 feet",
+   "aprox": true,
+   "nota": "Dogue alemão: 7 pés = 2,13 m em pé nas patas de trás, que a fonte diz equivaler ao focinho-cauda. Site de pets, sem medida científica."
+  },
+  "fil": {
+   "v": 9,
+   "fonte": "https://animaldiversity.org/accounts/Canis_lupus_familiaris/",
+   "trecho": "Average litter sizes are from 3 to 9 puppies",
+   "aprox": false,
+   "nota": "A média geral é 6 (AnAge e Wikipedia); 9 é o topo entre as raças."
+  }
+ },
+ {
+  "nome": "Gato",
+  "vel": {
+   "v": 48,
+   "fonte": "https://www.teachervision.com/science/animals/133.html",
+   "trecho": "Cat (domestic) 30.00",
+   "aprox": false,
+   "nota": "30 mph = 48 km/h; tabela da Natural History Magazine (1974)."
+  },
+  "peso": {
+   "v": 10,
+   "fonte": "https://en.wikipedia.org/wiki/Maine_Coon",
+   "trecho": "males weigh from 8 to 10 kg",
+   "aprox": false,
+   "nota": "Maine Coon, raça grande. Gato comum: 4–5 kg."
+  },
+  "vida": {
+   "v": 38,
+   "fonte": "https://en.wikipedia.org/wiki/Creme_Puff_(cat)",
+   "trecho": "she died at the age of 38 years and 3 days",
+   "aprox": false,
+   "nota": "Recorde do Guinness. AnAge traz 30, com qualidade \"questionable\"."
+  },
+  "tam": {
+   "v": 0.97,
+   "fonte": "https://en.wikipedia.org/wiki/Maine_Coon",
+   "trecho": "they can reach a length of up to 97 cm",
+   "aprox": false,
+   "nota": "Maine Coon, com a cauda."
+  },
+  "fil": {
+   "v": 5,
+   "fonte": "https://en.wikipedia.org/wiki/Kitten",
+   "trecho": "A feline litter usually consists of two to five kittens",
+   "aprox": false,
+   "nota": "Em gatas de rua, um estudo achou de 1 a 6, com média 3."
+  }
+ },
+ {
+  "nome": "Cavalo",
+  "vel": {
+   "v": 71,
+   "fonte": "https://en.wikipedia.org/wiki/American_Quarter_Horse",
+   "trecho": "some have been clocked at speeds up to 44 mph (71 km/h)",
+   "aprox": false,
+   "nota": "Recorde oficial de corrida: 70,76 km/h. A lista \"Fastest animals\" cita 88,5, sem apoio no artigo da raça."
+  },
+  "peso": {
+   "v": 1200,
+   "fonte": "https://en.wikipedia.org/wiki/Percheron",
+   "trecho": "their top weight is around 2,600 pounds (1,200 kg)",
+   "aprox": false,
+   "nota": "Percheron. O Shire vai a 1.100 kg; o artigo Horse dá 700–1.000 kg para cavalos de tração."
+  },
+  "vida": {
+   "v": 62,
+   "fonte": "https://en.wikipedia.org/wiki/Horse",
+   "trecho": "a 19th-century horse that lived to the age of 62",
+   "aprox": false,
+   "nota": "Old Billy (1760–1822). Fontes discordam: a Wikipedia diz verificado; o AnAge diz não verificado e traz 57."
+  },
+  "tam": {
+   "v": 3.7,
+   "fonte": "https://en.wikipedia.org/wiki/Przewalski%27s_horse",
+   "trecho": "Range length 220 to 280 cm",
+   "aprox": true,
+   "nota": "Conferência: Comparação injusta: 2,8 m é a faixa do Animal Diversity Web sem a cauda (a própria nota diz que a fonte não esclarece), enquanto a zebra (3,03 = corpo 2,46 + cauda 0,565) e o búfalo-africano (4,2) somam a cauda; assim o cavalo de 1.200 kg saía menor que a zebra de 322 kg. Mesmo método da zebra: 2,8 + cauda de 0,9 m (cavalo-de-przewalski, o cavalo selvagem: 'the tail is about 90 cm lon"
+  },
+  "fil": {
+   "v": 1,
+   "fonte": "https://en.wikipedia.org/wiki/Horse",
+   "trecho": "usually results in one foal; twins are rare",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Vaca",
+  "vel": {
+   "v": 40,
+   "fonte": "https://www.countryfile.com/farm-animals/how-fast-does-a-cow-run",
+   "trecho": "with a top speed of 25 mph",
+   "aprox": true,
+   "nota": "25 mph = 40 km/h; a Wikipedia em espanhol dá o mesmo valor. Não achei medição original."
+  },
+  "peso": {
+   "v": 1500,
+   "fonte": "https://en.wikipedia.org/wiki/Chianina",
+   "trecho": "Male: 1200–1500 kg",
+   "aprox": false,
+   "nota": "Touro Chianina, a maior raça. Outras fontes: 1.280 kg (artigo Cattle), média de 1.300 (Guinness), alguns acima de 1.600."
+  },
+  "vida": {
+   "v": 48,
+   "fonte": "https://en.wikipedia.org/wiki/Big_Bertha_(cow)",
+   "trecho": "dying just three months short of her 49th birthday",
+   "aprox": false,
+   "nota": "Recorde do Guinness. AnAge traz 20, com qualidade \"questionable\"."
+  },
+  "tam": {
+   "v": 3.4,
+   "fonte": "https://es.wikipedia.org/wiki/Bos_taurus",
+   "trecho": "una longitud de unos 2,5 m (sin contar la cola)",
+   "aprox": true,
+   "nota": "Acerto da conferência: corpo mais a cauda, para comparar com os outros bichos."
+  },
+  "fil": {
+   "v": 1,
+   "fonte": "https://en.wikipedia.org/wiki/Cattle",
+   "trecho": "they give birth to one calf per year",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Porco",
+  "vel": {
+   "v": 18,
+   "fonte": "https://www.thepigsite.com/articles/10-surprising-facts-about-pigs",
+   "trecho": "Adult pigs can reach speeds of around 11mph (18km/h)",
+   "aprox": false,
+   "nota": "Mesmo valor na tabela da Natural History (11 mph). O javali, da mesma linhagem, chega a 40."
+  },
+  "peso": {
+   "v": 380,
+   "fonte": "https://rarebreedstrust.com.au/public/pages/sp-large-white",
+   "trecho": "Sows weight around 260-300kg and boars, 350-380kg",
+   "aprox": false,
+   "nota": "Macho Large White, raça grande. A Wikipedia dá 140–300 kg para porcos em geral."
+  },
+  "vida": {
+   "v": 27,
+   "fonte": "https://en.wikipedia.org/wiki/Pig",
+   "trecho": "Pigs have a maximum life span of about 27 years",
+   "aprox": false,
+   "nota": "AnAge: 27 para Sus scrofa (javali), qualidade alta."
+  },
+  "tam": {
+   "v": 1.8,
+   "fonte": "https://fr.wikipedia.org/wiki/Porc",
+   "trecho": "Leur corps fait entre 90 cm et 1,80 m de long",
+   "aprox": true,
+   "nota": "Cabeça e corpo, sem a cauda; não achei comprimento total do porco doméstico."
+  },
+  "fil": {
+   "v": 13,
+   "fonte": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7070372",
+   "trecho": "9–13 of these embryos will eventually develop into live-born piglets",
+   "aprox": false,
+   "nota": "Leitegada média; em granjas modernas passar de 16 já não é raro."
+  }
+ },
+ {
+  "nome": "Galinha",
+  "vel": {
+   "v": 14,
+   "fonte": "https://www.teachervision.com/science/animals/133.html",
+   "trecho": "Chicken 9.00",
+   "aprox": false,
+   "nota": "9 mph = 14,5 km/h; tabela da Natural History Magazine (1974)."
+  },
+  "peso": {
+   "v": 5.9,
+   "fonte": "https://en.wikipedia.org/wiki/Jersey_Giant",
+   "trecho": "Standard: 13 lb (5.9 kg)",
+   "aprox": false,
+   "nota": "Galo Jersey Giant, padrão da raça; a galinha dessa raça pesa 4,5 kg."
+  },
+  "vida": {
+   "v": 23,
+   "fonte": "https://www.guinnessworldrecords.com/news/2023/3/20-year-old-hen-from-usa-verified-as-worlds-oldest-chicken-739634",
+   "trecho": "who lived to the age of 23 years 152 days",
+   "aprox": false,
+   "nota": "Muffy, recorde do Guinness. O próprio AnAge diz que seus 30 anos não são comprovados; a Wikipedia ainda cita 16."
+  },
+  "tam": {
+   "v": 0.9,
+   "fonte": "https://en.wikipedia.org/wiki/Malay_chicken",
+   "trecho": "may stand over 90 cm",
+   "aprox": false,
+   "nota": "Altura em pé da raça Malay, uma das mais altas."
+  },
+  "fil": {
+   "v": 13,
+   "fonte": "https://www.sites.ext.vt.edu/virtualfarm/poultry/poultry_naturally.html",
+   "trecho": "lays a clutch of eggs (usually 8 to 13 eggs)",
+   "aprox": false,
+   "nota": "Ninhada natural antes de chocar, um ovo por dia."
+  }
+ },
+ {
+  "nome": "Ovelha",
+  "vel": {
+   "v": 40,
+   "fonte": "https://a-z-animals.com/blog/how-fast-can-cows-run-discover-top-speeds-and-compare-to-other-farm-animals/",
+   "trecho": "they can reach top speeds of 25 miles per hour",
+   "aprox": true,
+   "nota": "Valor popular (25 mph = 40 km/h); outras páginas falam em 20 km/h. Não achei medição."
+  },
+  "peso": {
+   "v": 160,
+   "fonte": "https://en.wikipedia.org/wiki/Lincoln_Longwool",
+   "trecho": "those for rams some 120–160 kg",
+   "aprox": false,
+   "nota": "Conferência: Só a fonte muda. O artigo Sheep baixado NÃO traz 'rams 45–160 kg' (só diz ovelhas de 20–41 kg na Soay a 77–113 kg na Suffolk; o artigo Suffolk dá carneiro de 125 kg). O número se confirma na raça Lincoln Longwool, a maior britânica: 'ewe weights range from about 80 to 120 kg, those for rams some 120–160 kg'. Trocar fonte e trecho, tirar o 'conferir' e pôr aprox=false."
+  },
+  "vida": {
+   "v": 22.8,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Ovis_aries",
+   "trecho": "AnAge: 22.8",
+   "aprox": false,
+   "nota": "Conferência: Só a fonte muda (estava genérica). Conferido no arquivo local da AnAge: Ovis aries, 22.8, cativeiro, qualidade 'high'. Pendência: vaca, gato, cachorro, cavalo e galinha usam o recorde do Guinness, a ovelha não. A página 'Oldest sheep ever' do Guinness existe (https://www.guinnessworldrecords.com/world-records/70761-oldest-sheep-ever) e, pelo que lembro, dá 28 anos e 51 semanas, mas NÃ"
+  },
+  "tam": {
+   "v": 1.8,
+   "fonte": "https://animaldiversity.org/accounts/Ovis_aries/",
+   "trecho": "head and body length 1200 to 1800 mm (conferir)",
+   "aprox": true,
+   "nota": ""
+  },
+  "fil": {
+   "v": 2,
+   "fonte": "https://en.wikipedia.org/wiki/Sheep",
+   "trecho": "Most breeds produce single or twin lambs",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Baleia-azul",
+  "vel": {
+   "v": 27,
+   "fonte": "https://en.wikipedia.org/wiki/Blue_whale",
+   "trecho": "momentarily reach speeds of approximately 7.5 m/s (27 km/h; 17 mph)",
+   "aprox": true,
+   "nota": "Melhor estimativa científica (Segre e col., 2020, eLife, 7,5 m/s, com arrancadas um pouco acima). A mesma página cita 32–48 km/h em fugas, relatos antigos feitos de barco, sem instrumento."
+  },
+  "peso": {
+   "v": 135000,
+   "fonte": "https://en.wikipedia.org/wiki/Blue_whale",
+   "trecho": "average weight of an adult blue whale is between 72–135 t",
+   "aprox": false,
+   "nota": "Recorde medido: 190 t. A NOAA fala em até 150 t."
+  },
+  "vida": {
+   "v": 110,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Balaenoptera_musculus",
+   "trecho": "Maximum longevity (yrs): 110 (wild)",
+   "aprox": false,
+   "nota": "Wikipedia confirma 110 anos."
+  },
+  "tam": {
+   "v": 26.6,
+   "fonte": "https://en.wikipedia.org/wiki/Blue_whale",
+   "trecho": "25.4–26.6 m (83.4–87.3 ft) for Antarctic blue whales",
+   "aprox": false,
+   "nota": "Topo da média das fêmeas adultas da Antártida, as maiores. O recorde confirmado fica entre 29,9 e 30,5 m."
+  },
+  "fil": {
+   "v": 1,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Balaenoptera_musculus",
+   "trecho": "Litter/Clutch size: 1",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Cachalote",
+  "vel": {
+   "v": 35,
+   "fonte": "https://en.wikipedia.org/wiki/Sperm_whale",
+   "trecho": "speeds of up to 7.0–9.6 meters per second (25–35 km/h; 16–21 mph)",
+   "aprox": false,
+   "nota": ""
+  },
+  "peso": {
+   "v": 57000,
+   "fonte": "https://en.wikipedia.org/wiki/Sperm_whale — 'A male sperm whale measuring 18 meters (59 ft) in length is estimated to have weighed 57 tonnes'",
+   "trecho": "16 metres (52.5 ft) 45 tonnes (50 short tons)",
+   "aprox": false,
+   "nota": "Conferência: 45 t é o peso MÉDIO do macho ('Average sizes'). Para o adulto grande (18 m, mesmo animal usado no tamanho) o artigo dá 57 t. O recorde (80 t) continua de fora."
+  },
+  "vida": {
+   "v": 77,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Physeter_macrocephalus",
+   "trecho": "Maximum longevity (yrs): 77 (wild)",
+   "aprox": false,
+   "nota": "Wikipedia: 77 a 80 anos."
+  },
+  "tam": {
+   "v": 18,
+   "fonte": "https://en.wikipedia.org/wiki/Sperm_whale — 'larger males can generally achieve 18 to 19 meters (59 to 62 ft)'",
+   "trecho": "Mature males average 16 metres (52.5 ft) in length",
+   "aprox": false,
+   "nota": "Conferência: 16 m é a MÉDIA do macho (a tabela da Wikipedia chama 'Average sizes'), e a regra pede o topo da faixa normal, não a média. O mesmo artigo diz que machos grandes chegam em geral a 18–19 m. Como está, o cachalote aparece menor que a jubarte (17 m), que usa o topo da faixa."
+  },
+  "fil": {
+   "v": 1,
+   "fonte": "https://en.wikipedia.org/wiki/Sperm_whale",
+   "trecho": "Gestation requires 14 to 16 months, producing a single calf",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Baleia-jubarte",
+  "vel": {
+   "v": 30,
+   "fonte": "https://doi.org/10.7554/eLife.51760",
+   "trecho": "breaching speed with mass (range: 6.2 m/s to 8.2 m/s; Table 3",
+   "aprox": false,
+   "nota": "8,2 m/s = 29,5 km/h, medido com sensor preso à baleia antes do salto. A Wikipedia dá 27 km/h."
+  },
+  "peso": {
+   "v": 40000,
+   "fonte": "https://en.wikipedia.org/wiki/Humpback_whale",
+   "trecho": "weigh up to 40 metric tons (44 short tons)",
+   "aprox": false,
+   "nota": ""
+  },
+  "vida": {
+   "v": 95,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Megaptera_novaeangliae",
+   "trecho": "Maximum longevity (yrs): 95 (wild)",
+   "aprox": false,
+   "nota": "Wikipedia confirma 95 anos."
+  },
+  "tam": {
+   "v": 17,
+   "fonte": "https://en.wikipedia.org/wiki/Humpback_whale",
+   "trecho": "Adults range in length from 14–17 m (46–56 ft)",
+   "aprox": false,
+   "nota": "O mais comum é 14 a 15 m."
+  },
+  "fil": {
+   "v": 1,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Megaptera_novaeangliae",
+   "trecho": "Litter/Clutch size: 1",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Orca",
+  "vel": {
+   "v": 56,
+   "fonte": "https://en.wikipedia.org/wiki/Orca",
+   "trecho": "reach speeds of up to 15.5 m/s (56 km/h; 35 mph)",
+   "aprox": false,
+   "nota": "Valor aceito (revisão de 1991); não achei medida com sensor."
+  },
+  "peso": {
+   "v": 6000,
+   "fonte": "https://en.wikipedia.org/wiki/Orca",
+   "trecho": "weigh in excess of 6 t (5.9 long tons; 6.6 short tons)",
+   "aprox": true,
+   "nota": "A fonte diz 'mais de 6 t' para o macho típico, sem dar o teto. Machos muito grandes passam de 10 t."
+  },
+  "vida": {
+   "v": 90,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Orcinus_orca",
+   "trecho": "Maximum longevity (yrs): 90 (wild)",
+   "aprox": false,
+   "nota": "Wikipedia cita Ocean Sun, com idade estimada (não comprovada) de mais de 98 anos."
+  },
+  "tam": {
+   "v": 8,
+   "fonte": "https://en.wikipedia.org/wiki/Orca",
+   "trecho": "Males typically range from 6 to 8 m (20 to 26 ft) long",
+   "aprox": false,
+   "nota": "Recorde: cerca de 10 m."
+  },
+  "fil": {
+   "v": 1,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Orcinus_orca",
+   "trecho": "Litter/Clutch size: 1",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Golfinho",
+  "vel": {
+   "v": 30,
+   "fonte": "https://animaldiversity.org/accounts/Tursiops_truncatus/",
+   "trecho": "can swim up to speeds of 30 km/hr",
+   "aprox": false,
+   "nota": "Bate com a máxima medida em golfinhos de várias espécies (8 a 8,2 m/s, Rohr e col., 2002). A Wikipedia fala em arrancadas de 30 a 35 km/h."
+  },
+  "peso": {
+   "v": 500,
+   "fonte": "https://en.wikipedia.org/wiki/Common_bottlenose_dolphin",
+   "trecho": "weight ranges between 200 and 500 kg (440 and 1,100 lb)",
+   "aprox": false,
+   "nota": "Faixa da maior parte do mundo; o extremo da espécie é 650 kg."
+  },
+  "vida": {
+   "v": 67,
+   "fonte": "https://seaworld.org/animals/all-about/bottlenose-dolphin/longevity/",
+   "trecho": "Nicklo, who was 67 years old when she was last sighted in 2017",
+   "aprox": false,
+   "nota": "Idade tirada de um dente. AnAge dá 51,6 (cativeiro), em conflito com a Wikipedia (até 60) e a NOAA (60 ou mais)."
+  },
+  "tam": {
+   "v": 3.5,
+   "fonte": "https://en.wikipedia.org/wiki/Common_bottlenose_dolphin",
+   "trecho": "adult length is between 2.5 and 3.5 m (8.2 and 11.5 ft)",
+   "aprox": false,
+   "nota": "Extremo da espécie: 4 m."
+  },
+  "fil": {
+   "v": 1,
+   "fonte": "https://en.wikipedia.org/wiki/Common_bottlenose_dolphin",
+   "trecho": "females bear a single calf",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Leão-marinho",
+  "vel": {
+   "v": 32,
+   "fonte": "https://animaldiversity.org/accounts/Zalophus_californianus/",
+   "trecho": "can reach speeds of 15 to 20 miles per hour while swimming",
+   "aprox": true,
+   "nota": "20 mph = 32 km/h, valor citado (Mate, 1978) sem medida com sensor. Os 10,8 km/h da Wikipedia são velocidade de viagem."
+  },
+  "peso": {
+   "v": 350,
+   "fonte": "https://en.wikipedia.org/wiki/California_sea_lion",
+   "trecho": "Males can grow up to 2.5–2.7 m long and weigh around 350 kg",
+   "aprox": false,
+   "nota": "ADW: até 390 kg; NOAA: 318 kg. Recorde: 660 kg."
+  },
+  "vida": {
+   "v": 35.7,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Zalophus_californianus",
+   "trecho": "Maximum longevity (yrs): 35.7 (captivity)",
+   "aprox": false,
+   "nota": ""
+  },
+  "tam": {
+   "v": 2.7,
+   "fonte": "https://en.wikipedia.org/wiki/California_sea_lion",
+   "trecho": "Males can grow up to 2.5–2.7 m (8.2–8.9 ft) long",
+   "aprox": false,
+   "nota": "ADW dá 2,4 m e NOAA 2,3 m."
+  },
+  "fil": {
+   "v": 1,
+   "fonte": "https://animaldiversity.org/accounts/Zalophus_californianus/",
+   "trecho": "Average number of offspring 1",
+   "aprox": false,
+   "nota": "AnAge dá média de 1,2; gêmeos são raros."
+  }
+ },
+ {
+  "nome": "Morsa",
+  "vel": {
+   "v": 35,
+   "fonte": "https://seaworld.org/animals/all-about/walrus/adaptations/",
+   "trecho": "They are capable of short bursts of up to 35 kph",
+   "aprox": true,
+   "nota": "Arrancada curta nadando, valor do SeaWorld; não achei medição publicada. O normal é uns 7 km/h."
+  },
+  "peso": {
+   "v": 1700,
+   "fonte": "https://en.wikipedia.org/wiki/Walrus",
+   "trecho": "most weigh between 800 and 1,700 kg",
+   "aprox": false,
+   "nota": "Machos do Pacífico. Os excepcionais chegam a 2.000 kg. O Animal Diversity Web dá até 1.500 kg."
+  },
+  "vida": {
+   "v": 49,
+   "fonte": "https://www.fox35orlando.com/news/slowpoke-oldest-walrus-seaworld-orlando-dies",
+   "trecho": "At approximately 49 years old, she was the oldest walrus in our care",
+   "aprox": true,
+   "nota": "Slowpoke, morta em janeiro de 2026; o SeaWorld diz \"aproximadamente\" 49 anos, e a Wikipedia a trata como a morsa mais velha registrada. Sem dado na AnAge; o Animal Diversity Web fala em 30 a 40 anos na natureza."
+  },
+  "tam": {
+   "v": 3.5,
+   "fonte": "https://en.wikipedia.org/wiki/Walrus",
+   "trecho": "Length typically ranges from 2.2 to 3.5 m",
+   "aprox": false,
+   "nota": "Comprimento. O recorde confiável é 3,95 m."
+  },
+  "fil": {
+   "v": 1,
+   "fonte": "https://animaldiversity.org/accounts/Odobenus_rosmarus/",
+   "trecho": "Females produce one calf every 3 years",
+   "aprox": false,
+   "nota": "AnAge também dá 1."
+  }
+ },
+ {
+  "nome": "Tubarão-branco",
+  "vel": {
+   "v": 24,
+   "fonte": "https://en.wikipedia.org/wiki/Great_white_shark",
+   "trecho": "can sprint up to 24.12 km/h (14.99 mph)",
+   "aprox": false,
+   "nota": "6,7 m/s, medido com sensor preso ao tubarão. Não achei medida que sustente os valores maiores que circulam por aí."
+  },
+  "peso": {
+   "v": 1900,
+   "fonte": "https://en.wikipedia.org/wiki/Great_white_shark",
+   "trecho": "Females weigh 1,000–1,900 kg (2,200–4,200 lb)",
+   "aprox": false,
+   "nota": "Fêmea é maior que o macho. Recorde medido: 2.530 kg."
+  },
+  "vida": {
+   "v": 73,
+   "fonte": "https://doi.org/10.1371/journal.pone.0084006",
+   "trecho": "73 years old for the largest male (FL: 493 cm)",
+   "aprox": false,
+   "nota": "Idade por radiocarbono (Hamady e col., 2014). AnAge dá 50; a Wikipedia diz mais de 70."
+  },
+  "tam": {
+   "v": 4.9,
+   "fonte": "https://en.wikipedia.org/wiki/Great_white_shark",
+   "trecho": "Female white sharks are mature at 4.6–4.9 m (15–16 ft)",
+   "aprox": false,
+   "nota": "Maior medido com segurança: 6,02 m."
+  },
+  "fil": {
+   "v": 10,
+   "fonte": "https://en.wikipedia.org/wiki/Great_white_shark",
+   "trecho": "the female gives live birth to two to ten pups",
+   "aprox": false,
+   "nota": "AnAge dá média de 6."
+  }
+ },
+ {
+  "nome": "Tubarão-baleia",
+  "vel": {
+   "v": 4.6,
+   "fonte": "https://www.georgiaaquarium.org/animal/whale-shark/",
+   "trecho": "When cruising, it averages about 2.5 knots (2.9 mph)",
+   "aprox": true,
+   "nota": "2,5 nós = 4,6 km/h, velocidade de cruzeiro: não achei arrancada medida. Com sensores, a média ativa foi de 2 a 3 km/h."
+  },
+  "peso": {
+   "v": 18700,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Rhincodon_typus",
+   "trecho": "Adult weight (g): 18700000",
+   "aprox": true,
+   "nota": "Peso adulto típico, igual às 20,6 toneladas curtas da National Geographic. Um animal de 11 a 12 m pesou cerca de 15 t; o máximo é 34 t."
+  },
+  "vida": {
+   "v": 54,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Rhincodon_typus",
+   "trecho": "Maximum longevity (yrs): 54 (wild)",
+   "aprox": false,
+   "nota": "Radiocarbono confirmou 50 anos (2020). Os 80 a 130 anos citados são projeções, não idades registradas."
+  },
+  "tam": {
+   "v": 12.1,
+   "fonte": "https://en.wikipedia.org/wiki/Whale_shark",
+   "trecho": "dropped to 12.1 m (40 ft) if data from aquarium whale sharks was included",
+   "aprox": true,
+   "nota": "Tamanho adulto médio estimado para fêmeas, o sexo maior (14,5 m sem os dados de aquário). Machos: 8 a 9 m. Recorde: 18,8 m."
+  },
+  "fil": {
+   "v": 300,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Rhincodon_typus",
+   "trecho": "Litter/Clutch size: 300",
+   "aprox": false,
+   "nota": "Uma única fêmea grávida examinada, em 1996; os filhotes não nascem todos juntos."
+  }
+ },
+ {
+  "nome": "Tubarão-da-groenlândia",
+  "vel": {
+   "v": 2.7,
+   "fonte": "https://en.wikipedia.org/wiki/Greenland_shark",
+   "trecho": "its fastest cruising speed reaching about 0.74 m",
+   "aprox": false,
+   "nota": "0,74 m/s = 2,7 km/h. A NOAA diz que o máximo fica abaixo de 2,9 km/h."
+  },
+  "peso": {
+   "v": 1000,
+   "fonte": "https://animaldiversity.org/accounts/Somniosus_microcephalus/",
+   "trecho": "Range mass 700 to 1000 kg",
+   "aprox": false,
+   "nota": "O maior exemplar confirmado pesou 1.023 kg, com 6,4 m."
+  },
+  "vida": {
+   "v": 392,
+   "fonte": "https://doi.org/10.1126/science.aaf1703",
+   "trecho": "the largest animal (502 cm) to be 392 ± 120 years old",
+   "aprox": true,
+   "nota": "Usei 392, o meio da estimativa por carbono 14 no olho de uma fêmea de 5 m. A margem é de 120 anos para mais ou para menos (272 a 512); o mínimo seguro é 272."
+  },
+  "tam": {
+   "v": 5,
+   "fonte": "https://www.dfo-mpo.gc.ca/species-especes/profiles-profils/greenlandshark-laimargueatlantique-eng.html",
+   "trecho": "average size range for adults is usually between 3.5 and 5 meters",
+   "aprox": false,
+   "nota": "O recorde confirmado é 6,4 m. A FishBase dá 2,44 a 4,27 m como comum."
+  },
+  "fil": {
+   "v": 10,
+   "fonte": "https://en.wikipedia.org/wiki/Greenland_shark",
+   "trecho": "this species produces up to 10 pups per litter",
+   "aprox": true,
+   "nota": "Estimativa: quase não há fêmeas grávidas estudadas."
+  }
+ },
+ {
+  "nome": "Peixe-lua",
+  "vel": {
+   "v": 22,
+   "fonte": "https://www.fws.gov/sites/default/files/documents/Ocean%20sunfish.pdf",
+   "trecho": "speed six meters a second burst speeds",
+   "aprox": true,
+   "nota": "6 m/s = 21,6 km/h, arrancada citada pela bióloga Tierney Thys em entrevista. Cruzeiro: 3,2 km/h; sensores mediram 1,4 a 2,5 km/h."
+  },
+  "peso": {
+   "v": 1000,
+   "fonte": "https://en.wikipedia.org/wiki/Ocean_sunfish",
+   "trecho": "Adults typically weigh between 247 and 1,000 kg",
+   "aprox": false,
+   "nota": "Recorde: 2.300 kg."
+  },
+  "vida": {
+   "v": 10,
+   "fonte": "https://en.wikipedia.org/wiki/Ocean_sunfish",
+   "trecho": "Ocean sunfish may live up to ten years in captivity",
+   "aprox": true,
+   "nota": "AnAge não tem idade. O recorde documentado em aquário é de 2.993 dias (8 anos). Estimativas na natureza vão até 23 anos (fêmeas)."
+  },
+  "tam": {
+   "v": 2.5,
+   "fonte": "https://en.wikipedia.org/wiki/Ocean_sunfish",
+   "trecho": "fin-to-fin length of 2.5 m (8 ft 2 in)",
+   "aprox": false,
+   "nota": "Altura de ponta a ponta das nadadeiras, maior que o comprimento (1,8 m). Recorde: 3,3 m."
+  },
+  "fil": {
+   "v": 300000000,
+   "fonte": "https://en.wikipedia.org/wiki/Ocean_sunfish",
+   "trecho": "more eggs than any other known vertebrate, up to 300 million at a time",
+   "aprox": false,
+   "nota": "AnAge dá o mesmo número."
+  }
+ },
+ {
+  "nome": "Cavalo-marinho",
+  "vel": {
+   "v": 0.0015,
+   "fonte": "https://en.wikipedia.org/wiki/Seahorse",
+   "trecho": "with a top speed of about 1.5 m (5 ft) per hour",
+   "aprox": true,
+   "nota": "Valor do cavalo-marinho-anão (H. zosterae), peixe mais lento do mundo. Não achei medida para o H. erectus, que é maior e deve ser mais rápido."
+  },
+  "peso": {
+   "v": 0.02,
+   "fonte": "https://www.fishbase.se/summary/Hippocampus-erectus.html",
+   "trecho": "Bayesian length-weight a=0.00447, b=3.00, in cm total length",
+   "aprox": true,
+   "nota": "Calculado: a curva dá 22 g para 17 cm. Animais de laboratório com 9,6 cm e 3 g levariam a 16 g. Arredondado para 20 g."
+  },
+  "vida": {
+   "v": 4.7,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Hippocampus_erectus",
+   "trecho": "Maximum longevity (yrs): 4.7 (captivity)",
+   "aprox": false,
+   "nota": "Wikipedia: até 4 anos."
+  },
+  "tam": {
+   "v": 0.17,
+   "fonte": "https://en.wikipedia.org/wiki/Lined_seahorse",
+   "trecho": "ranges in length from 12 cm to 17 cm",
+   "aprox": false,
+   "nota": "Máximo registrado: 19 cm."
+  },
+  "fil": {
+   "v": 650,
+   "fonte": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/lined-seahorse/",
+   "trecho": "transfers between 250-650 eggs to the brood pouch of the male",
+   "aprox": false,
+   "nota": "Quem carrega é o macho. O extremo já contado numa bolsa é 1.552 ovos."
+  }
+ },
+ {
+  "nome": "Piranha-vermelha",
+  "vel": {
+   "v": 13,
+   "fonte": "https://en.wikipedia.org/wiki/Fastest_animals",
+   "trecho": "uniform maximum burst speed of about 10 times the body length per second",
+   "aprox": true,
+   "nota": "Ninguém mediu: conta pela regra geral dos peixes, 10 corpos por segundo x 0,35 m = 3,5 m/s = 12,6 km/h."
+  },
+  "peso": {
+   "v": 1.8,
+   "fonte": "https://nationalzoo.si.edu/animals/red-bellied-piranha",
+   "trecho": "weigh up to 4 pounds (1.81 kilograms)",
+   "aprox": false,
+   "nota": "Recorde: 3,9 kg."
+  },
+  "vida": {
+   "v": 10,
+   "fonte": "https://nationalzoo.si.edu/animals/red-bellied-piranha",
+   "trecho": "Red-bellied piranhas have a lifespan of 10 years or more",
+   "aprox": true,
+   "nota": "Não há recorde oficial (não está no AnAge). O Zoo de Los Angeles diz até 10; o Henry Vilas Zoo cita 20 na natureza."
+  },
+  "tam": {
+   "v": 0.35,
+   "fonte": "https://en.wikipedia.org/wiki/Red-bellied_piranha",
+   "trecho": "rarely surpass 35 cm (14 in)",
+   "aprox": false,
+   "nota": "Recorde: 50 cm."
+  },
+  "fil": {
+   "v": 5000,
+   "fonte": "https://en.wikipedia.org/wiki/Red-bellied_piranha",
+   "trecho": "Females will lay around 5,000 eggs on newly submerged vegetation",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Atum-azul",
+  "vel": {
+   "v": 54,
+   "fonte": "https://doi.org/10.1111/j.1095-8649.1989.tb03399.x",
+   "trecho": "maximum swimming speed of 15m s−1 (54km h−1)",
+   "aprox": true,
+   "nota": "Máximo calculado pela contração do músculo, medida em laboratório. Com sensor no mar (2019): cerca de 6 km/h de rotina; o aparelho só lia até 12. Os 80 km/h que se ouve para atuns aparecem como duvidosos na Wikipedia."
+  },
+  "peso": {
+   "v": 250,
+   "fonte": "https://en.wikipedia.org/wiki/Atlantic_bluefin_tuna",
+   "trecho": "average 2–2.5 m long and weigh around 225–250 kg (496–551 lb)",
+   "aprox": false,
+   "nota": "Recorde de pesca: 679 kg."
+  },
+  "vida": {
+   "v": 32,
+   "fonte": "https://www.fishbase.se/popdyn/PopCharList.php?ID=147&GenusName=Thunnus&SpeciesName=thynnus&fc=416",
+   "trecho": "female 297 FL 32 Canada, northwest Atlantic",
+   "aprox": false,
+   "nota": "Coluna Tmax (y). AnAge dá só 15; a Wikipedia fala em até 50 anos, sem registro."
+  },
+  "tam": {
+   "v": 2.5,
+   "fonte": "https://en.wikipedia.org/wiki/Atlantic_bluefin_tuna",
+   "trecho": "Fully mature adult specimens average 2–2.5 m (6.6–8.2 ft) long",
+   "aprox": false,
+   "nota": "Recorde de pesca: 3,84 m."
+  },
+  "fil": {
+   "v": 15000000,
+   "fonte": "https://www.fishbase.se/summary/Thunnus-thynnus.html",
+   "trecho": "mean fecundity of 30-60 and 13-15 million eggs",
+   "aprox": true,
+   "nota": "Fontes discordam: Wikipedia, até 40 milhões por vez; NOAA, até 10 milhões por ano. 15 milhões (Atlântico leste) combina com a contagem por desova: 59 ovos por grama x 250 kg."
+  }
+ },
+ {
+  "nome": "Crocodilo-marinho",
+  "vel": {
+   "v": 29,
+   "fonte": "https://becrocwise.nt.gov.au/about-crocodiles/did-you-know",
+   "trecho": "can swim at 15 to 18 mph (24 to 29 km/h) in short bursts",
+   "aprox": true,
+   "nota": "Nadando, em arranque curto. Valor aceito pelo governo do Território do Norte (Austrália); a BBC Earth avisa que há poucos dados."
+  },
+  "peso": {
+   "v": 1100,
+   "fonte": "https://en.wikipedia.org/wiki/Saltwater_crocodile",
+   "trecho": "in length and weighs 200 to 1,100 kg (440 to 2,430 lb)",
+   "aprox": false,
+   "nota": "Faixa típica do macho adulto. Machos muito velhos podem passar disso (até 1.500 kg na mesma página)."
+  },
+  "vida": {
+   "v": 70,
+   "fonte": "https://en.wikipedia.org/wiki/Cassius_(crocodile)",
+   "trecho": "aged between 30 and 80 years old when he was captured in 1984",
+   "aprox": true,
+   "nota": "Cassius tinha no mínimo 30 anos em 1984 e morreu em 2024: pelo menos 70 anos (talvez 120, sem prova). A AnAge dá 57 com qualidade \"questionable\"; a Wikipedia estima mais de 70 e diz que nenhum centenário foi confirmado."
+  },
+  "tam": {
+   "v": 5,
+   "fonte": "https://en.wikipedia.org/wiki/Saltwater_crocodile",
+   "trecho": "typically ranges 3.5 to 5 m (11 ft 6 in",
+   "aprox": false,
+   "nota": "Macho adulto típico. Gigantes chegam a 6 m ou pouco mais."
+  },
+  "fil": {
+   "v": 60,
+   "fonte": "https://en.wikipedia.org/wiki/Saltwater_crocodile",
+   "trecho": "Female typically lay 40 to 60 eggs",
+   "aprox": false,
+   "nota": "Algumas ninhadas chegam a 90."
+  }
+ },
+ {
+  "nome": "Sucuri-verde",
+  "vel": {
+   "v": 16,
+   "fonte": "https://www.discoverwildlife.com/animal-facts/reptiles/green-anaconda",
+   "trecho": "able to reach speeds of 16 km/h",
+   "aprox": true,
+   "nota": "Nadando. Valor citado pela BBC Wildlife, sem medição publicada; o aquário de Gdynia (Polônia) diz até 20 km/h."
+  },
+  "peso": {
+   "v": 80,
+   "fonte": "https://en.wikipedia.org/wiki/Green_anaconda",
+   "trecho": "range from 30 to 80 kg (66 to 176 lb) in a typical adult",
+   "aprox": false,
+   "nota": "A maior medida por Rivas pesou 97,5 kg."
+  },
+  "vida": {
+   "v": 37,
+   "fonte": "https://en.wikipedia.org/wiki/Green_anaconda",
+   "trecho": "a green anaconda aged 37 years 317 days, verified on 14 May 2021",
+   "aprox": false,
+   "nota": "Recorde do Guinness, em anos completos. A AnAge dá 31,8, registro mais antigo."
+  },
+  "tam": {
+   "v": 5,
+   "fonte": "https://en.wikipedia.org/wiki/Green_anaconda",
+   "trecho": "More typical mature female specimens reportedly can range up to 5 m",
+   "aprox": false,
+   "nota": "Até 6,3 m em casos excepcionais."
+  },
+  "fil": {
+   "v": 40,
+   "fonte": "https://en.wikipedia.org/wiki/Green_anaconda",
+   "trecho": "Litters usually consist of 20 to 40 children, possibly up to 100",
+   "aprox": false,
+   "nota": "Nascem vivos."
+  }
+ },
+ {
+  "nome": "Cobra-rei",
+  "vel": {
+   "v": 19,
+   "fonte": "https://www.discoverwildlife.com/reptiles/king-cobra",
+   "trecho": "King cobras can move at speeds of up 19kph",
+   "aprox": true,
+   "nota": "Valor citado pela BBC Wildlife; não achei medição científica."
+  },
+  "peso": {
+   "v": 10,
+   "fonte": "https://en.wikipedia.org/wiki/King_cobra",
+   "trecho": "and weighed up to 10 kg (22 lb)",
+   "aprox": false,
+   "nota": "Machos de Kerala (Índia). A National Geographic dá até 9 kg."
+  },
+  "vida": {
+   "v": 22,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Ophiophagus_hannah",
+   "trecho": "Maximum longevity 22.5 years (captivity)",
+   "aprox": false,
+   "nota": "22,5 em anos completos. Na natureza, cerca de 20."
+  },
+  "tam": {
+   "v": 4,
+   "fonte": "https://en.wikipedia.org/wiki/King_cobra",
+   "trecho": "Adult king cobras are 3.18 to 4 m (10.4 to 13.1 ft) long",
+   "aprox": false,
+   "nota": "Recorde: 5,85 m."
+  },
+  "fil": {
+   "v": 40,
+   "fonte": "https://nationalzoo.si.edu/animals/king-cobra",
+   "trecho": "King cobras are oviparous and lay 21 to 40 white, leathery eggs",
+   "aprox": false,
+   "nota": "A Wikipedia dá extremos de 7 a 43 ovos."
+  }
+ },
+ {
+  "nome": "Dragão-de-komodo",
+  "vel": {
+   "v": 20,
+   "fonte": "https://en.wikipedia.org/wiki/Komodo_dragon",
+   "trecho": "capable of running rapidly in brief sprints up to 20 km/h (12 mph)",
+   "aprox": false,
+   "nota": ""
+  },
+  "peso": {
+   "v": 91,
+   "fonte": "https://en.wikipedia.org/wiki/Komodo_dragon",
+   "trecho": "an average adult male will weigh 79 to 91 kg (174 to 201 lb)",
+   "aprox": false,
+   "nota": "Na natureza o usual é 70 kg e o mais pesado sem comida no estômago teve 87,4 kg; os 150–166 kg são de cativeiro, com comida."
+  },
+  "vida": {
+   "v": 30,
+   "fonte": "https://en.wikipedia.org/wiki/Komodo_dragon",
+   "trecho": "may live for up to 30 years",
+   "aprox": true,
+   "nota": "Os 62 anos da AnAge (qualidade \"questionable\") são extrapolação pelo tamanho do corpo, não um animal com idade registrada; a própria AnAge só garante 25 anos em cativeiro."
+  },
+  "tam": {
+   "v": 3,
+   "fonte": "https://en.wikipedia.org/wiki/Komodo_dragon",
+   "trecho": "the males growing to a maximum length of 3 m (10 ft)",
+   "aprox": false,
+   "nota": "O macho médio tem 2,59 m; o maior selvagem medido, 3,04 m."
+  },
+  "fil": {
+   "v": 30,
+   "fonte": "https://animaldiversity.org/accounts/Varanus_komodoensis/",
+   "trecho": "Females lay up to thirty eggs",
+   "aprox": false,
+   "nota": "A média é de 20 ovos (Wikipedia)."
+  }
+ },
+ {
+  "nome": "Tartaruga-de-galápagos",
+  "vel": {
+   "v": 0.58,
+   "fonte": "https://pubmed.ncbi.nlm.nih.gov/15802673/",
+   "trecho": "Walking speed was extremely slow (0.16+/-0.052 m s(-1)",
+   "aprox": true,
+   "nota": "Média da caminhada medida em 5 adultos: 0,16 m/s = 0,58 km/h; ninguém mediu a máxima. A Wikipedia dá 0,3 km/h."
+  },
+  "peso": {
+   "v": 317,
+   "fonte": "https://en.wikipedia.org/wiki/Gal%C3%A1pagos_tortoise",
+   "trecho": "adult males weigh around 272–317 kg (600–699 lb)",
+   "aprox": false,
+   "nota": "Machos das subespécies grandes. Recorde: 417 kg."
+  },
+  "vida": {
+   "v": 177,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Chelonoidis_nigra",
+   "trecho": "including one record of 177 years [0543], which seems plausible",
+   "aprox": true,
+   "nota": "A AnAge aceita (qualidade \"acceptable\"), mas chama os relatos de anedóticos. Harriet, a mais famosa, morreu com cerca de 175, também estimados."
+  },
+  "tam": {
+   "v": 1.5,
+   "fonte": "https://en.wikipedia.org/wiki/Gal%C3%A1pagos_tortoise",
+   "trecho": "75 to 150 cm (30 to 59 in) range in tortoises from Santa Cruz",
+   "aprox": false,
+   "nota": "Comprimento do casco. Recorde: 1,87 m."
+  },
+  "fil": {
+   "v": 16,
+   "fonte": "https://en.wikipedia.org/wiki/Gal%C3%A1pagos_tortoise",
+   "trecho": "then lays up to 16 spherical, hard-shelled eggs",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Sapo-cururu",
+  "vel": {
+   "v": 14,
+   "fonte": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7735276/",
+   "trecho": "the mean velocity ranged from 95.1 to 389.5 cm s−1",
+   "aprox": false,
+   "nota": "Velocidade durante um salto, filmada em câmera rápida: 389,5 cm/s = 14 km/h. Em saltos seguidos ele é bem mais lento."
+  },
+  "peso": {
+   "v": 0.3,
+   "fonte": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6084566/",
+   "trecho": "typically average around 100–300 g",
+   "aprox": false,
+   "nota": "Outro texto do mesmo grupo diz 200–400 g; os raros gigantes passam de 1 kg."
+  },
+  "vida": {
+   "v": 24,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Rhinella_marina",
+   "trecho": "Maximum longevity 24.8 years (captivity)",
+   "aprox": false,
+   "nota": "24,8 em anos completos. A Wikipedia cita 35 anos, mas como relato (\"reportedly\"); fiquei com o registro de zoológico da AnAge."
+  },
+  "tam": {
+   "v": 0.15,
+   "fonte": "https://en.wikipedia.org/wiki/Cane_toad",
+   "trecho": "reaching a typical length of 10–15 cm (4–6 in)",
+   "aprox": false,
+   "nota": "Do focinho ao fim do corpo, sem as pernas. Recorde: 24 cm."
+  },
+  "fil": {
+   "v": 25000,
+   "fonte": "https://en.wikipedia.org/wiki/Cane_toad",
+   "trecho": "A female lays 8,000–25,000 eggs at once",
+   "aprox": false,
+   "nota": "O governo da Austrália Ocidental dá até 35.000."
+  }
+ },
+ {
+  "nome": "Caracol",
+  "vel": {
+   "v": 0.01,
+   "fonte": "https://en.wikipedia.org/wiki/Snail_racing",
+   "trecho": "2 minutes over the 13-inch (33 cm) course by a snail named Archie",
+   "aprox": false,
+   "nota": "33 cm em 2 min = 0,0099 km/h, a marca do mundial de corrida de caracóis. O valor popular de 1,3 cm/s (0,047 km/h) é estimativa de 1974 contestada na própria Wikipedia."
+  },
+  "peso": {
+   "v": 0.015,
+   "fonte": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2708204/",
+   "trecho": "An adult H aspersa weighs between 6 and 15 g",
+   "aprox": false,
+   "nota": "Helix aspersa é o nome antigo da espécie."
+  },
+  "vida": {
+   "v": 10,
+   "fonte": "https://www.dcceew.gov.au/sites/default/files/env/pages/d8bf16ca-362b-4e6d-9144-4b71770bd6b6/files/garden-snails-department-risk-analysis.pdf",
+   "trecho": "up to 10 years in artificial facilities",
+   "aprox": true,
+   "nota": "Não está na AnAge e não achei recorde documentado; a própria fonte diz que a longevidade é mal documentada. Na natureza, 2–5 anos."
+  },
+  "tam": {
+   "v": 0.06,
+   "fonte": "https://inspection.canada.ca/en/plant-health/invasive-species/nematodes-snails-and-others/european-brown-garden-snail/fact-sheet",
+   "trecho": "Head and foot: are 5 to 6 cm long when extended",
+   "aprox": false,
+   "nota": "Corpo esticado; a concha tem até 4 cm."
+  },
+  "fil": {
+   "v": 120,
+   "fonte": "https://ask.ifas.ufl.edu/publication/in396",
+   "trecho": "The number of eggs deposited at one time varies from 30 to 120",
+   "aprox": false,
+   "nota": "Média de 50 (Wikipedia) a 86 ovos."
+  }
+ },
+ {
+  "nome": "Harpia",
+  "vel": {
+   "v": 80,
+   "fonte": "https://animals.sandiegozoo.org/animals/harpy-eagle",
+   "trecho": "reaching speeds of 50 miles per hour (80 kilometers per hour)",
+   "aprox": true,
+   "nota": "Valor do Zoológico de San Diego para uma perseguição; não achei medição publicada."
+  },
+  "peso": {
+   "v": 9,
+   "fonte": "https://en.wikipedia.org/wiki/Harpy_eagle",
+   "trecho": "Female harpy eagles typically weigh 6 to 9 kg",
+   "aprox": false,
+   "nota": "Fêmea, o sexo maior. Outra fonte citada lá fala em até 10 kg."
+  },
+  "vida": {
+   "v": 20,
+   "fonte": "https://peregrinefund.org/news/seventeen-years-later-what-blue-lv-reveals-about-harpy-eagle-lifespan",
+   "trecho": "At an estimated 20 years old, she gives us rare, real proof",
+   "aprox": true,
+   "nota": "Fêmea Blue LV: solta com cerca de 3 anos em 2009, vista viva em junho de 2026. A AnAge dá 16,8 (cativeiro). Fala-se em 25 a 35 anos na natureza, mas é estimativa sem ave comprovada."
+  },
+  "tam": {
+   "v": 2.24,
+   "fonte": "https://en.wikipedia.org/wiki/Harpy_eagle",
+   "trecho": "have a wingspan of 176 to 224 cm",
+   "aprox": false,
+   "nota": "Asas abertas. O Zoológico de San Diego dá até 2 m."
+  },
+  "fil": {
+   "v": 2,
+   "fonte": "https://en.wikipedia.org/wiki/Harpy_eagle",
+   "trecho": "The female harpy eagle lays two white eggs",
+   "aprox": false,
+   "nota": "San Diego dá 1 a 2 ovos; quase sempre só um filhote sobrevive."
+  }
+ },
+ {
+  "nome": "Falcão-peregrino",
+  "vel": {
+   "v": 389,
+   "fonte": "https://en.wikipedia.org/wiki/Peregrine_falcon",
+   "trecho": "recorded a falcon stooping at a top speed of 389 km/h",
+   "aprox": false,
+   "nota": "Recorde medido no mergulho (Ken Franklin, 2005). A mesma página diz que radares só confirmaram 184 km/h."
+  },
+  "peso": {
+   "v": 1.5,
+   "fonte": "https://en.wikipedia.org/wiki/Peregrine_falcon",
+   "trecho": "the noticeably larger females weigh 700 to 1,500 g",
+   "aprox": false,
+   "nota": "Fêmea, o sexo maior; o topo vem da subespécie mais pesada."
+  },
+  "vida": {
+   "v": 25,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Falco_peregrinus",
+   "trecho": "Maximum longevity 25 years",
+   "aprox": false,
+   "nota": "Ave de cativeiro. Na natureza, 19 anos e 9 meses (Wikipedia)."
+  },
+  "tam": {
+   "v": 1.2,
+   "fonte": "https://en.wikipedia.org/wiki/Peregrine_falcon",
+   "trecho": "a wingspan from 74 to 120 cm",
+   "aprox": false,
+   "nota": "Asas abertas."
+  },
+  "fil": {
+   "v": 4,
+   "fonte": "https://en.wikipedia.org/wiki/Peregrine_falcon",
+   "trecho": "Generally three to four eggs",
+   "aprox": false,
+   "nota": "Às vezes 5."
+  }
+ },
+ {
+  "nome": "Coruja-das-torres",
+  "vel": {
+   "v": 48,
+   "fonte": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8059222",
+   "trecho": "flying at speeds above 10 m/s were recorded when commuting (max = 13.4 m/s)",
+   "aprox": false,
+   "nota": "13,4 m/s = 48 km/h, medido com GPS em 134 corujas na Suíça. Os 80 km/h repetidos na internet não têm medição que eu tenha achado."
+  },
+  "peso": {
+   "v": 0.435,
+   "fonte": "https://bto.org/understanding-birds/birdfacts/barn-owl",
+   "trecho": "Female 354.3±43.9 g (295-435 g, N=311)",
+   "aprox": false,
+   "nota": "Topo da faixa normal (percentil 95) das fêmeas pesadas vivas no Reino Unido. O Museu de História Natural de Londres dá 250 a 350 g; os até 620 g do Animal Diversity Web incluem a coruja americana, maior."
+  },
+  "vida": {
+   "v": 25,
+   "fonte": "https://en.wikipedia.org/wiki/Western_barn_owl",
+   "trecho": "Another captive barn owl, in England lived to be over 25 years old",
+   "aprox": false,
+   "nota": "A AnAge dá 34 anos, mas ela mesma chama esse número de questionável: entre milhares de aves aneladas reencontradas o máximo foi 21,3."
+  },
+  "tam": {
+   "v": 0.95,
+   "fonte": "https://en.wikipedia.org/wiki/Western_barn_owl",
+   "trecho": "with a wingspan of 80 to 95 cm",
+   "aprox": false,
+   "nota": "Asas abertas. O Animal Diversity Web dá 1,07 a 1,10 m, contando a coruja americana."
+  },
+  "fil": {
+   "v": 6,
+   "fonte": "https://bto.org/understanding-birds/birdfacts/barn-owl",
+   "trecho": "Typical number 4-6 eggs",
+   "aprox": false,
+   "nota": "A faixa completa vai de 2 a 9 ovos (Wikipedia)."
+  }
+ },
+ {
+  "nome": "Arara-azul",
+  "vel": {
+   "v": 56,
+   "fonte": "https://seaworld.org/animals/facts/birds/hyacinth-macaw/",
+   "trecho": "Macaws are able to reach flight speeds of up to 56 kph",
+   "aprox": true,
+   "nota": "Valor do SeaWorld para araras em geral; não achei medição publicada da espécie."
+  },
+  "peso": {
+   "v": 1.7,
+   "fonte": "https://en.wikipedia.org/wiki/Hyacinth_macaw",
+   "trecho": "weighs 1.2–1.7 kg",
+   "aprox": false,
+   "nota": ""
+  },
+  "vida": {
+   "v": 50,
+   "fonte": "https://en.wikipedia.org/wiki/Hyacinth_macaw",
+   "trecho": "It can live for over 50 years in captivity",
+   "aprox": true,
+   "nota": "A AnAge confirma só 38,8 anos e cita um relato de 54,3 não verificado. Como a Wikipedia diz mais de 50, usei 50."
+  },
+  "tam": {
+   "v": 1.27,
+   "fonte": "https://animaldiversity.org/accounts/Anodorhynchus_hyacinthinus/",
+   "trecho": "Range wingspan 117 to 127 cm",
+   "aprox": false,
+   "nota": "Asas abertas. Do alto da cabeça à ponta da cauda mede 1 m."
+  },
+  "fil": {
+   "v": 2,
+   "fonte": "https://en.wikipedia.org/wiki/Hyacinth_macaw",
+   "trecho": "The clutch size is one or two eggs",
+   "aprox": false,
+   "nota": "Em geral só um filhote sobrevive."
+  }
+ },
+ {
+  "nome": "Tucano-toco",
+  "vel": {
+   "v": 64,
+   "fonte": "https://louisvillezoo.org/animalsandplants/toucan-toco/",
+   "trecho": "Toucans can fly up to 40 mph",
+   "aprox": true,
+   "nota": "40 mph = 64 km/h, valor do Zoológico de Louisville; não achei medição publicada."
+  },
+  "peso": {
+   "v": 0.86,
+   "fonte": "https://ielc.libguides.com/sdzg/factsheets/toco-toucan",
+   "trecho": "500-860 g (1-1.9 lb)",
+   "aprox": false,
+   "nota": "O Animal Diversity Web dá 592 a 760 g."
+  },
+  "vida": {
+   "v": 16.2,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Ramphastos_toco",
+   "trecho": "Maximum longevity 16.2 years (captivity)",
+   "aprox": false,
+   "nota": "É o maior registro da AnAge. Outras fontes falam em mais, sem ave comprovada: 26 (Animal Diversity Web) e 25 a 30 (Zoológico de Louisville)."
+  },
+  "tam": {
+   "v": 0.61,
+   "fonte": "https://ielc.libguides.com/sdzg/factsheets/toco-toucan",
+   "trecho": "55-61 cm (21-24 in)",
+   "aprox": false,
+   "nota": "Comprimento com o bico. Não achei medida séria das asas abertas."
+  },
+  "fil": {
+   "v": 4,
+   "fonte": "https://en.wikipedia.org/wiki/Toco_toucan",
+   "trecho": "Females lay two to four eggs",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Beija-flor",
+  "vel": {
+   "v": 72,
+   "fonte": "https://nationalzoo.si.edu/migratory-birds/hummingbirds",
+   "trecho": "more than 45 mph during courtship dives",
+   "aprox": true,
+   "nota": "45 mph = 72 km/h, valor do Smithsonian para beija-flores em geral, no mergulho de namoro; em voo reto, perto de 48. O beija-flor-de-anna, parente próximo, foi medido a 98."
+  },
+  "peso": {
+   "v": 0.006,
+   "fonte": "https://en.wikipedia.org/wiki/Ruby-throated_hummingbird",
+   "trecho": "Weight can range from 2 to 6 g",
+   "aprox": false,
+   "nota": "A média é bem menor: 3,4 g no macho e 3,8 g na fêmea."
+  },
+  "vida": {
+   "v": 9.1,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Archilochus_colubris",
+   "trecho": "Maximum longevity 9.1 years (wild)",
+   "aprox": false,
+   "nota": "A Wikipedia concorda: 9 anos e 1 mês."
+  },
+  "tam": {
+   "v": 0.11,
+   "fonte": "https://en.wikipedia.org/wiki/Ruby-throated_hummingbird",
+   "trecho": "has an 8 to 11 cm (3.1 to 4.3 in) wingspan",
+   "aprox": false,
+   "nota": "Asas abertas."
+  },
+  "fil": {
+   "v": 2,
+   "fonte": "https://en.wikipedia.org/wiki/Ruby-throated_hummingbird",
+   "trecho": "Females lay two (with a range of 1 to 3) white eggs",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Urubu",
+  "vel": {
+   "v": 60,
+   "fonte": "https://doi.org/10.1242/jeb.53.2.363",
+   "trecho": "its air speed and glide angle changed from 9.9 to 16.8 m/s",
+   "aprox": false,
+   "nota": "16,8 m/s = 60 km/h, planando em túnel de vento (Parrott 1970), a maior velocidade do teste. Não achei medição de velocidade máxima na natureza."
+  },
+  "peso": {
+   "v": 3,
+   "fonte": "https://en.wikipedia.org/wiki/Black_vulture",
+   "trecho": "North America and the Andes ranges from 1.6 to 3 kg",
+   "aprox": false,
+   "nota": "Topo da espécie. Nas terras baixas tropicais ele é menor: 1,18 a 1,94 kg. O Animal Diversity Web dá até 2,7 kg."
+  },
+  "vida": {
+   "v": 25.5,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Coragyps_atratus",
+   "trecho": "Maximum longevity (yrs): 25.5; wild; acceptable",
+   "aprox": false,
+   "nota": "Ave anilhada na natureza; o Animal Diversity Web cita o mesmo registro (306 meses, Bird Banding Laboratory)."
+  },
+  "tam": {
+   "v": 1.67,
+   "fonte": "https://en.wikipedia.org/wiki/Black_vulture",
+   "trecho": "56–74 cm (22–29 in) in length, with a 1.33–1.67 m (52–66 in) wingspan",
+   "aprox": false,
+   "nota": "Asas abertas. O comprimento do corpo é de até 0,74 m."
+  },
+  "fil": {
+   "v": 2,
+   "fonte": "https://en.wikipedia.org/wiki/Black_vulture",
+   "trecho": "Clutch size is generally two eggs, though this can vary from one to three",
+   "aprox": false,
+   "nota": "O normal é 2 (AnAge também dá 2)."
+  }
+ },
+ {
+  "nome": "Urso-polar",
+  "vel": {
+   "v": 40,
+   "fonte": "https://en.wikipedia.org/wiki/Polar_bear",
+   "trecho": "They can run at estimated speeds of up to 40 km/h",
+   "aprox": true,
+   "nota": "A própria fonte diz que é estimativa."
+  },
+  "peso": {
+   "v": 800,
+   "fonte": "https://en.wikipedia.org/wiki/Polar_bear",
+   "trecho": "adult males weighing 300–800 kg",
+   "aprox": false,
+   "nota": "Macho, o sexo maior. O recorde de 1.002 kg ficou de fora. A Polar Bears International dá 350 a 590 kg como normal."
+  },
+  "vida": {
+   "v": 43.8,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Ursus_maritimus",
+   "trecho": "Maximum longevity 43.8 years (captivity)",
+   "aprox": false,
+   "nota": "Fêmea do Zoológico de Detroit. Na natureza, até 30 anos."
+  },
+  "tam": {
+   "v": 3,
+   "fonte": "https://polarbearsinternational.org/polar-bears-changing-arctic/polar-bear-facts/size/",
+   "trecho": "Polar bears can grow to 590 kg and stand 3 meters tall",
+   "aprox": false,
+   "nota": "Em pé nas patas de trás, mesma medida usada no urso-pardo. O comprimento é de até 2,5 m (Wikipedia). O Zoológico de San Diego fala em mais de 3,7 m em pé, que parece recorde."
+  },
+  "fil": {
+   "v": 2,
+   "fonte": "https://en.wikipedia.org/wiki/Polar_bear",
+   "trecho": "typically give birth to two cubs per litter",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Pinguim-imperador",
+  "vel": {
+   "v": 30,
+   "fonte": "https://cora.ucc.ie/handle/10468/8867",
+   "trecho": "mean 5.3 m s–1, but occasionally as high as 8.2 m s–1",
+   "aprox": false,
+   "nota": "8,2 m/s = 29,5 km/h, medido em filme na subida antes de saltar para o gelo; a média dessa subida é 19 km/h. No nado comum são 6 a 9 km/h (Wikipedia)."
+  },
+  "peso": {
+   "v": 45,
+   "fonte": "https://en.wikipedia.org/wiki/Emperor_penguin",
+   "trecho": "weighing from 22 to 45 kg",
+   "aprox": false,
+   "nota": ""
+  },
+  "vida": {
+   "v": 50,
+   "fonte": "https://en.wikipedia.org/wiki/Emperor_penguin",
+   "trecho": "some individuals may live as long as 50 years",
+   "aprox": true,
+   "nota": "Estimativa: a AnAge não tem recorde confirmado. O SeaWorld também fala em até 50 anos em cativeiro; o comum na natureza é cerca de 20."
+  },
+  "tam": {
+   "v": 1.2,
+   "fonte": "https://en.wikipedia.org/wiki/Emperor_penguin",
+   "trecho": "Adult emperor penguins are 110–120 cm (43–47 in) in length",
+   "aprox": false,
+   "nota": "Comprimento do bico à cauda. Em pé, o máximo medido foi 1,08 m."
+  },
+  "fil": {
+   "v": 1,
+   "fonte": "https://en.wikipedia.org/wiki/Emperor_penguin",
+   "trecho": "The female lays a single egg",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Albatroz-errante",
+  "vel": {
+   "v": 135,
+   "fonte": "https://en.wikipedia.org/wiki/Wandering_albatross",
+   "trecho": "During flight, speeds of 135 km/h (84 mph) have been recorded",
+   "aprox": false,
+   "nota": ""
+  },
+  "peso": {
+   "v": 11.9,
+   "fonte": "https://en.wikipedia.org/wiki/Wandering_albatross",
+   "trecho": "most will weigh 6.35 to 11.91 kg",
+   "aprox": false,
+   "nota": "Alguns adultos chegam a 12,7 kg."
+  },
+  "vida": {
+   "v": 57,
+   "fonte": "https://acap.aq/latest-news/catching-up-with-wisdom-the-oldest-known-albatrosses-and-petrels-on-bird-island-south-atlantic-2",
+   "trecho": "Wandering Albatross Diomedea exulans Demography studies 5054645 1962 2019 57",
+   "aprox": false,
+   "nota": "Ave anelada ainda filhote em 1962 e vista em 2019, na Geórgia do Sul. A AnAge dá 50; relatos de 60 não são confirmados."
+  },
+  "tam": {
+   "v": 3.5,
+   "fonte": "https://animaldiversity.org/accounts/Diomedea_exulans/",
+   "trecho": "Range wingspan 2.5 to 3.5 m",
+   "aprox": false,
+   "nota": "Asas abertas, a maior de todas as aves. A Wikipedia fala em até 3,7 m, com média de 3,1 m."
+  },
+  "fil": {
+   "v": 1,
+   "fonte": "https://en.wikipedia.org/wiki/Wandering_albatross",
+   "trecho": "They lay one egg that is white",
+   "aprox": false,
+   "nota": "Um ovo a cada dois anos."
+  }
+ },
+ {
+  "nome": "Flamingo",
+  "vel": {
+   "v": 60,
+   "fonte": "https://ielc.libguides.com/sdzg/factsheets/americanflamingo/behavior",
+   "trecho": "Continuous, rapid flapping, reaching speeds of 50-60 km/h",
+   "aprox": true,
+   "nota": "Valor do Zoológico de San Diego para o flamingo-americano, espécie muito próxima. No flamingo-comum, GPS em jovens migrando deu média de 54,6 km/h e pico de 97,2 km/h com vento a favor (PMC10464070)."
+  },
+  "peso": {
+   "v": 4,
+   "fonte": "https://en.wikipedia.org/wiki/Greater_flamingo",
+   "trecho": "averaging 110–150 cm (43–59 in) tall and weighing 2–4 kg",
+   "aprox": false,
+   "nota": "O artigo geral \"Flamingo\" dá até 4,1 kg; o Animal Diversity Web, até 3 kg."
+  },
+  "vida": {
+   "v": 83,
+   "fonte": "https://en.wikipedia.org/wiki/Greater_flamingo",
+   "trecho": "Adelaide Zoo in Australia that died at the age of at least 83 years",
+   "aprox": true,
+   "nota": "Idade mínima: a ave já era adulta ao chegar ao zoológico, em 1933, e morreu em janeiro de 2014. A AnAge dá 58,8 anos; o Animal Diversity Web, 84."
+  },
+  "tam": {
+   "v": 1.65,
+   "fonte": "https://en.wikipedia.org/wiki/Flamingo",
+   "trecho": "as large as 140–165 centimetres (55–65 in) in greater and American flamingos",
+   "aprox": false,
+   "nota": "Asas abertas. A altura em pé vai até 1,50 m. O Animal Diversity Web dá asas de até 1,70 m."
+  },
+  "fil": {
+   "v": 1,
+   "fonte": "https://en.wikipedia.org/wiki/Greater_flamingo",
+   "trecho": "this species lays a single chalky-white egg on a mud mound",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Avestruz",
+  "vel": {
+   "v": 70,
+   "fonte": "https://en.wikipedia.org/wiki/Common_ostrich",
+   "trecho": "with short bursts up to about 70 km/h",
+   "aprox": false,
+   "nota": "Valor aceito também pelo Zoológico de San Diego. O maior medido de forma confiável foi 61 km/h; fala-se em 80 ou mais, sem confirmação."
+  },
+  "peso": {
+   "v": 130,
+   "fonte": "https://en.wikipedia.org/wiki/Common_ostrich",
+   "trecho": "weigh 100 to 130 kg",
+   "aprox": false,
+   "nota": "Macho, o sexo maior. Machos excepcionais passam de 150 kg."
+  },
+  "vida": {
+   "v": 62.6,
+   "fonte": "https://en.wikipedia.org/wiki/Common_ostrich",
+   "trecho": "Common ostriches in captivity have lived to 62 years and 7 months",
+   "aprox": false,
+   "nota": "A AnAge dá 50 anos; usei o recorde citado na Wikipedia (livro do Guinness, 1983)."
+  },
+  "tam": {
+   "v": 2.75,
+   "fonte": "https://en.wikipedia.org/wiki/Common_ostrich",
+   "trecho": "Males stand 2.1 to 2.75 m",
+   "aprox": false,
+   "nota": "Altura em pé, macho."
+  },
+  "fil": {
+   "v": 10,
+   "fonte": "https://animals.sandiegozoo.org/animals/ostrich",
+   "trecho": "Number of eggs laid: 7 to 10 per female",
+   "aprox": false,
+   "nota": "Ovos de uma fêmea. O ninho é coletivo e costuma juntar uns 20 ovos ou mais."
+  }
+ },
+ {
+  "nome": "Morcego",
+  "vel": {
+   "v": 160,
+   "fonte": "https://en.wikipedia.org/wiki/Mexican_free-tailed_bat",
+   "trecho": "reaching level flight speed of up to 99 mph (160 km/h)",
+   "aprox": true,
+   "nota": "Medida por avião, sem descontar o vento."
+  },
+  "peso": {
+   "v": 0.012,
+   "fonte": "https://en.wikipedia.org/wiki/Mexican_free-tailed_bat",
+   "trecho": "weigh around 7–12 g",
+   "aprox": false,
+   "nota": ""
+  },
+  "vida": {
+   "v": 12,
+   "fonte": "https://genomics.senescence.info/species/",
+   "trecho": "AnAge: 12",
+   "aprox": false,
+   "nota": ""
+  },
+  "tam": {
+   "v": 0.33,
+   "fonte": "https://a-z-animals.com/animals/mexican-free-tailed-bat/",
+   "trecho": "wingspan commonly ~28-33 cm",
+   "aprox": false,
+   "nota": ""
+  },
+  "fil": {
+   "v": 1,
+   "fonte": "https://genomics.senescence.info/species/",
+   "trecho": "AnAge: litter size 1",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Hamster",
+  "vel": {
+   "v": 8.75,
+   "fonte": "https://doi.org/10.1038/s41559-017-0241-4 (Supplementary, 'Maximum speed data base': Mesocricetus brandti, running, 0.11 kg, 8.75 km/h)",
+   "trecho": "Syrian hamsters can sprint up to 3 km … per hour",
+   "aprox": true,
+   "nota": "Conferência: Fonte fraca (site de pet) trocada por dado científico: velocidade máxima de corrida do hamster-turco (Mesocricetus brandti, mesmo gênero e mesmo porte, 110 g) = 8,75 km/h, na base de velocidades máximas de Hirt e col. 2017 (dado de Iriarte-Díaz 2002, J. Exp. Biol.). Manter aprox=true (espécie irmã). Bate com o 'até 10' citado na nota."
+  },
+  "peso": {
+   "v": 0.15,
+   "fonte": "https://en.wikipedia.org/wiki/Golden_hamster",
+   "trecho": "body mass of around 100–150 grams",
+   "aprox": false,
+   "nota": ""
+  },
+  "vida": {
+   "v": 3.9,
+   "fonte": "https://genomics.senescence.info/species/",
+   "trecho": "AnAge: 3.9",
+   "aprox": false,
+   "nota": ""
+  },
+  "tam": {
+   "v": 0.18,
+   "fonte": "https://en.wikipedia.org/wiki/Hamster",
+   "trecho": "(18 cm) long",
+   "aprox": false,
+   "nota": ""
+  },
+  "fil": {
+   "v": 10,
+   "fonte": "https://en.wikipedia.org/wiki/Golden_hamster",
+   "trecho": "average litter size is between eight and 10 pups",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Abelha",
+  "vel": {
+   "v": 32,
+   "fonte": "https://honeybeenet.gsfc.nasa.gov/Honeybees/Basics.htm",
+   "trecho": "Bees fly about 20 mph",
+   "aprox": true,
+   "nota": "20 mph = 32 km/h, valor redondo citado pela NASA. O American Bee Journal dá até 15 mph (24 km/h) em voo normal."
+  },
+  "peso": {
+   "v": 0.0002,
+   "fonte": "https://www.pbs.org/wnet/nature/animal-guide-honeybee/499",
+   "trecho": "Worker, .0035 ounces (100 mg); queen and drones, .007 ounces (200 mg)",
+   "aprox": false,
+   "nota": "Peso da rainha (200 mg), a maior da colmeia; a operária pesa 100 mg (0,0001 kg)."
+  },
+  "vida": {
+   "v": 8,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Apis_mellifera",
+   "trecho": "Queens have been reported to live up to 8 years",
+   "aprox": false,
+   "nota": "Idade da rainha; a operária vive semanas a meses."
+  },
+  "tam": {
+   "v": 0.022,
+   "fonte": "https://www.pbs.org/wnet/nature/animal-guide-honeybee/499",
+   "trecho": "queen, .7 – .9 in (18 – 22 mm)",
+   "aprox": false,
+   "nota": "Comprimento da rainha. Não encontrei fonte boa para asas abertas maiores que isso."
+  },
+  "fil": {
+   "v": 2000,
+   "fonte": "https://honeybeenet.gsfc.nasa.gov/Honeybees/Basics.htm",
+   "trecho": "Number of eggs laid by queen: 2,000 per day is the high",
+   "aprox": false,
+   "nota": "Ovos da rainha em um dia. Fontes variam: 1.000 (Animal Diversity Web), 1.500 (American Bee Journal), mais de 2.500 no auge da estação (Wikipedia)."
+  }
+ },
+ {
+  "nome": "Vespa",
+  "vel": {
+   "v": 22,
+   "fonte": "https://doi.org/10.1371/journal.pone.0198597 — 'free flight by honeybees (3 ms−1 to 9 ms−1) and European hornets (up to 6 ms−1)'",
+   "trecho": "measured around 6 to 7 miles per hour",
+   "aprox": true,
+   "nota": "Conferência: Os 11 km/h são velocidade de PASSEIO de um site fraco (a regra pede a máxima; a abelha usa a máxima, 32). Não achei medida da Vespula; a parente mais próxima medida é a vespa-europeia (Vespa crabro): até 6 m/s = 21,6 km/h em voo livre. O mesmo artigo dá 3–9 m/s para a abelha (9 m/s = 32 km/h, igual à carta da abelha), então as duas ficam na mesma régua. Manter aprox=true. A tabela 'In"
+  },
+  "peso": {
+   "v": 0.0001,
+   "fonte": "https://en.wikipedia.org/wiki/Vespula_vulgaris",
+   "trecho": "weigh 84.1 ± 19.0 mg",
+   "aprox": false,
+   "nota": "Operária: 0,1 g."
+  },
+  "vida": {
+   "v": 1,
+   "fonte": "https://en.wikipedia.org/wiki/Vespula_vulgaris",
+   "trecho": "queens hibernate to emerge in the spring",
+   "aprox": true,
+   "nota": "Ciclo de um ano da rainha."
+  },
+  "tam": {
+   "v": 0.02,
+   "fonte": "https://en.wikipedia.org/wiki/Vespula_vulgaris",
+   "trecho": "the queen is about 20 mm (0.8 in) long",
+   "aprox": false,
+   "nota": ""
+  },
+  "fil": {
+   "v": 300,
+   "fonte": "https://en.wikipedia.org/wiki/Vespula_vulgaris",
+   "trecho": "producing around 200–300 eggs per day",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Mosquito-da-dengue",
+  "vel": {
+   "v": 2.4,
+   "fonte": "https://stacks.cdc.gov/view/cdc/24391/cdc_24391_DS1.pdf",
+   "trecho": "Mosquitoes can fly 1 to 1.5 miles per hour",
+   "aprox": false,
+   "nota": ""
+  },
+  "peso": {
+   "v": 2.5e-06,
+   "fonte": "https://de.wikipedia.org/wiki/Stechmücken — 'Stechmücken wiegen etwa 2 bis 2,5 Milligramm'",
+   "trecho": "",
+   "aprox": true,
+   "nota": "Conferência: Número mantido; faltava a fonte. Valor geral para mosquitos (família), não medido só no Aedes aegypti: manter aprox=true e tirar o 'conferir'. A Wikipedia em português diz o mesmo ('peso de até 2,5 mg'); a espanhola fala em cerca de 5 mg."
+  },
+  "vida": {
+   "v": 0.08,
+   "fonte": "https://en.wikipedia.org/wiki/Aedes_aegypti",
+   "trecho": "two to four weeks depending on conditions",
+   "aprox": false,
+   "nota": "Quatro semanas."
+  },
+  "tam": {
+   "v": 0.007,
+   "fonte": "https://www.lsuagcenter.com/articles/page1666715929695",
+   "trecho": "body length (4 to 7 mm)",
+   "aprox": false,
+   "nota": ""
+  },
+  "fil": {
+   "v": 200,
+   "fonte": "https://stacks.cdc.gov/view/cdc/96121/cdc_96121_DS1.pdf",
+   "trecho": "females can lay upwards of 100–200 eggs",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Barata",
+  "vel": {
+   "v": 5.4,
+   "fonte": "https://en.wikipedia.org/wiki/American_cockroach",
+   "trecho": "a P. americana registered a record speed of 5.4 km/h (3.4 mph)",
+   "aprox": false,
+   "nota": "Bate com o estudo de Full e Tu (1991): até 1,5 m/s."
+  },
+  "peso": {
+   "v": 0.0016,
+   "fonte": "https://doi.org/10.23880/izab-16000259",
+   "trecho": "it ranged from 0.9-1.6 g in the female cockroach",
+   "aprox": false,
+   "nota": "Topo da faixa das fêmeas, em 70 baratas pesadas. Outros estudos dão médias de 0,5 a 1,2 g."
+  },
+  "vida": {
+   "v": 4.1,
+   "fonte": "https://archive.org/download/biostor-160619/biostor-160619.pdf",
+   "trecho": "The longest period recorded was 1,502 days for a male",
+   "aprox": false,
+   "nota": "1.502 dias do nascimento à morte, em laboratório (Pope, 1953). Não está na AnAge. A Wikipedia dá ciclo de até cerca de 700 dias."
+  },
+  "tam": {
+   "v": 0.053,
+   "fonte": "https://animaldiversity.org/accounts/Periplaneta_americana/",
+   "trecho": "adults are about 1 3/8 to 2 1/8 inches (34-53 mm) long",
+   "aprox": false,
+   "nota": "Só o corpo, sem as antenas. Média de 4 cm."
+  },
+  "fil": {
+   "v": 16,
+   "fonte": "https://ask.ifas.ufl.edu/publication/in298",
+   "trecho": "laying 16 eggs per egg case",
+   "aprox": false,
+   "nota": "Ovos em uma ooteca; o Animal Diversity Web dá 14–16."
+  }
+ },
+ {
+  "nome": "Tarântula-golias",
+  "vel": {
+   "v": 1.4,
+   "fonte": "https://www.biorxiv.org/content/10.64898/2026.06.11.731532v2.full.pdf",
+   "trecho": "dropping as far as 0.4 m/s for the heaviest spider included in this dataset",
+   "aprox": true,
+   "nota": "Não achei medida para a golias. Usei a tarântula gigante mais próxima medida (Lasiodora parahybana, 52 g): 0,4 m/s = 1,4 km/h. Estudo ainda sem revisão por pares."
+  },
+  "peso": {
+   "v": 0.175,
+   "fonte": "https://en.wikipedia.org/wiki/Goliath_birdeater",
+   "trecho": "can weigh up to 175 g (6.2 oz)",
+   "aprox": false,
+   "nota": ""
+  },
+  "vida": {
+   "v": 25,
+   "fonte": "https://en.wikipedia.org/wiki/Goliath_birdeater",
+   "trecho": "have an average lifespan of 15 to 25 years",
+   "aprox": true,
+   "nota": "Fêmeas; topo da faixa, sem recorde individual documentado. Machos vivem 3–6 anos. Não está na AnAge."
+  },
+  "tam": {
+   "v": 0.3,
+   "fonte": "https://en.wikipedia.org/wiki/Goliath_birdeater",
+   "trecho": "can have a leg span of up to 30 cm (12 in)",
+   "aprox": false,
+   "nota": "Pernas abertas; o corpo tem até 13 cm."
+  },
+  "fil": {
+   "v": 200,
+   "fonte": "https://en.wikipedia.org/wiki/Goliath_birdeater",
+   "trecho": "The female lays 100 to 200 eggs",
+   "aprox": false,
+   "nota": ""
+  }
+ },
+ {
+  "nome": "Lagosta",
+  "vel": {
+   "v": 18,
+   "fonte": "https://en.wikipedia.org/wiki/Lobster",
+   "trecho": "A speed of 5 m/s (11 mph) has been recorded",
+   "aprox": true,
+   "nota": "Fuga para trás com batidas da cauda; 5 m/s = 18 km/h. O valor é dado para lagostas em geral, não só para esta espécie."
+  },
+  "peso": {
+   "v": 4.08,
+   "fonte": "https://en.wikipedia.org/wiki/American_lobster",
+   "trecho": "weighs 0.45–4.08 kilograms (1–9 lb) in weight",
+   "aprox": false,
+   "nota": "Recorde: 20,1 kg."
+  },
+  "vida": {
+   "v": 100,
+   "fonte": "https://genomics.senescence.info/species/entry.php?species=Homarus_americanus",
+   "trecho": "Maximum longevity 100 years (wild)",
+   "aprox": true,
+   "nota": "Idade estimada pelo tamanho, sem como contar com certeza: a AnAge diz \"at least 50-100 years old\" para as maiores. A Wikipedia fala em 45–50 anos na natureza; os 140 anos da lagosta George são estimativa de uma ONG."
+  },
+  "tam": {
+   "v": 0.61,
+   "fonte": "https://en.wikipedia.org/wiki/American_lobster",
+   "trecho": "commonly reaches 200–610 millimetres (8–24 in) long",
+   "aprox": false,
+   "nota": "Comprimento do corpo, sem as garras."
+  },
+  "fil": {
+   "v": 100000,
+   "fonte": "https://www.fisheries.noaa.gov/national/outreach-and-education/fun-facts-about-luscious-lobsters",
+   "trecho": "A 9-pound female may carry more than 100,000 eggs",
+   "aprox": false,
+   "nota": "Fêmea de 9 libras (4,08 kg), o mesmo tamanho usado no peso. Fêmea de 0,5 kg leva cerca de 8.000."
+  }
+ },
+ {
+  "nome": "Polvo-gigante",
+  "vel": {
+   "v": 40,
+   "fonte": "https://www.guinnessworldrecords.com/products/books/bonus-content/explainers/great-pacific-octopus.html",
+   "trecho": "if they need to flee, speeding up to 40 km/h (25 mph)",
+   "aprox": true,
+   "nota": "Arranque curto a jato. Valor citado pelo Guinness; não encontrei medição científica publicada para a espécie."
+  },
+  "peso": {
+   "v": 50,
+   "fonte": "https://www.nationalgeographic.com/animals/invertebrates/facts/giant-pacific-octopus",
+   "trecho": "Weight: 22 to 110 pounds",
+   "aprox": false,
+   "nota": "110 libras = 50 kg. A Wikipedia dá \"cerca de 15 kg\" como usual e 20–40 kg no adulto; relatos de 180–270 kg são excepcionais e não confirmados."
+  },
+  "vida": {
+   "v": 5,
+   "fonte": "https://en.wikipedia.org/wiki/Giant_Pacific_octopus",
+   "trecho": "the giant Pacific octopus has a lifespan of three to five years",
+   "aprox": false,
+   "nota": "Não está na AnAge."
+  },
+  "tam": {
+   "v": 4.9,
+   "fonte": "https://www.nationalgeographic.com/animals/invertebrates/facts/giant-pacific-octopus",
+   "trecho": "Size: 9.75 to 16 feet",
+   "aprox": false,
+   "nota": "Braços abertos; 16 pés = 4,9 m. A Wikipedia dá até 4,3 m."
+  },
+  "fil": {
+   "v": 100000,
+   "fonte": "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/giant-pacific-octopus",
+   "trecho": "she lays 18,000 to 74,000 eggs (occasionally up to 100,000)",
+   "aprox": true,
+   "nota": "Fontes discordam: pesca do Alasca e Animal Diversity Web dão até 100.000; estudo da NOAA contou 41.600–239.000 óvulos no ovário; a Wikipedia diz 120.000–400.000."
+  }
+ }
+]
