@@ -5,7 +5,7 @@
  *   T.posiciona(pos)   T.anda([{eq,de,para}]) -> Promise   T.foca(eq)   T.festa(eq)
  *   T.redimensiona()   T.pausa(bool)   T.destroi()   T.modo
  *
- * Casa 0 é a Saída; a casa de número `casas` é a chegada, no mirante. Atrás do pórtico "2027", num morrinho,
+ * Casa 0 é a Saída; a casa de número `casas` é a chegada, no mirante. Atrás do pórtico "LAGO", num morrinho,
  * fica o troféu: o Cristo de Laranjeiras do Sul, de braços abertos sobre os dois anéis de granito.
  * O arquivo tem quatro partes: contas do traçado, vista 3D (three.js r128), vista plana (Canvas 2D)
  * e o condutor, que guarda as posições, a fila de movimentos e o relógio. As vistas só desenham:
@@ -1661,14 +1661,14 @@
       });
       geoRotulos.attributes.position.needsUpdate = true;
     };
-    // letreiro 2027
+    // letreiro LAGO
     (function () {
       const c = novaTela(1024, 512); // usa só os 320 de cima
       const x = c.getContext('2d');
-      const DIG = { 2: ['01110', '10001', '00001', '00010', '00100', '01000', '11111'], 0: ['01110', '10001', '10001', '10001', '10001', '10001', '01110'], 7: ['11111', '00001', '00010', '00100', '00100', '01000', '01000'] };
+      const DIG = { O: ['01110', '10001', '10001', '10001', '10001', '10001', '01110'], L: ['10000', '10000', '10000', '10000', '10000', '10000', '11111'], A: ['01110', '10001', '10001', '11111', '10001', '10001', '10001'], G: ['01110', '10001', '10000', '10111', '10001', '10001', '01110'] };
       const passo = 39;
       const pontos = [];
-      '2027'.split('').forEach((d, k) => DIG[d].forEach((lin, j) => lin.split('').forEach((v, i) => {
+      'LAGO'.split('').forEach((d, k) => DIG[d].forEach((lin, j) => lin.split('').forEach((v, i) => {
         if (v === '1') pontos.push([76 + (k * 6.05 + i) * passo, 42 + j * passo]);
       })));
       // traço claro por baixo, para o número se ler de longe; lâmpadas por cima
@@ -2784,7 +2784,7 @@
       desenhaMonumento(cm, lm.u * 3, lm.u * 6, lm.u, 1);
       rotulosTardios.forEach((f) => f());
 
-      // pórtico 2027
+      // pórtico da chegada
       (function () {
         const x = X(fim.x), y = Y(fim.z - 0.7, fim.topo), l = 1.45 * k, a = 0.98 * k;
         c.strokeStyle = COR.branco;
@@ -2807,9 +2807,9 @@
         c.lineJoin = 'round';
         c.lineWidth = k * 0.3;
         c.strokeStyle = 'rgba(120,52,0,0.85)';
-        c.strokeText('2027', x, y - a - k * 0.42);
+        c.strokeText('LAGO', x, y - a - k * 0.42);
         c.fillStyle = '#ffd27a';
-        c.fillText('2027', x, y - a - k * 0.42);
+        c.fillText('LAGO', x, y - a - k * 0.42);
       })();
       // placa da saída
       (function () {

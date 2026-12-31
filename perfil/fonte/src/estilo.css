@@ -87,10 +87,16 @@ body.travado #tela .b, body.travado .folha .b, body.travado #palco-baixo .b, bod
 .cena, .margem { position: absolute; left: 0; width: 100%; height: auto; }
 .cena { top: 0; }
 .margem { bottom: -1px; }
-.capa-titulo { position: relative; }
+.com-foto { background: #3f8fc6; }
+.capa-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 62%; }
+/* escurece o céu atrás do título e, embaixo, funde a água da foto com a dos botões */
+.com-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(4, 38, 52, .84) 0, rgba(4, 44, 66, .6) 34%, rgba(4, 48, 74, .3) 56%, rgba(4, 48, 74, 0) 70%), linear-gradient(to top, var(--agua) 0, rgba(7, 64, 74, .72) 22px, rgba(7, 64, 74, 0) 84px); }
+.capa-credito { position: absolute; z-index: 2; right: 16px; bottom: 10px; font-size: 11.5px; line-height: 1; font-weight: 500; color: #e3f1f2; }
+.capa-titulo { position: relative; z-index: 2; }
 .capa-titulo h1 { font-weight: 900; font-size: clamp(50px, 16.4vw, 74px); line-height: .9; letter-spacing: -.01em; }
 .capa-titulo p { margin-top: 12px; max-width: 14em; font-size: 18px; line-height: 1.25; font-weight: 600; }
 .capa-acoes { display: grid; gap: 9px; padding: 6px 16px max(12px, env(safe-area-inset-bottom)); }
+@supports (-webkit-touch-callout: none) { .capa-acoes { padding-bottom: calc(env(safe-area-inset-bottom) + 28px); } }  /* no iPhone, a barra do navegador flutua sobre o fim da página */
 .capa-acoes .b { min-height: 54px; }
 .capa-acoes .liso { min-height: 44px; }
 .abrindo { margin: auto; text-align: center; }
@@ -295,6 +301,7 @@ body[data-semtab="1"] .lugares span { font-size: 17px; }
 .regras ol li { counter-increment: passo; }
 .regras ol li::before { content: counter(passo); position: absolute; left: 0; top: 5px; font: 900 19px/1.25 var(--titulo); color: #ffb066; }
 .regras ul li::before { content: ""; position: absolute; left: 5px; top: 13px; width: 10px; height: 10px; border-radius: 50%; background: var(--laranja); }
+.miudo a { color: inherit; }
 .miudo { font-size: 15px; color: var(--nevoa); margin-top: 16px; }
 
 /* ---------- folhas por cima ---------- */

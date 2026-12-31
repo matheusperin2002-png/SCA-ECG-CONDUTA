@@ -10,7 +10,7 @@ Saídas:
 
 ENDERECO_PUBLICO (variável de ambiente ou arquivo endereco.txt): link da versão da internet, mostrado na saída artefato.
 """
-import glob, json, os, re, shutil, subprocess, sys
+import base64, glob, json, os, re, shutil, subprocess, sys
 
 D = os.path.dirname(os.path.abspath(__file__))
 TESTE = '--teste' in sys.argv
@@ -131,13 +131,17 @@ def config(rede):
         c['foto'] = False
     return 'window.PERFIL_CONFIG = ' + json.dumps(c, ensure_ascii=False) + ';'
 
-pagina = le(D, 'src', 'index.html')
+NOME_JOGO = re.search(r"^const NOME = '([^']+)';", le(D, 'src', 'jogo.js'), re.M).group(1)  # o nome mora em src/jogo.js
+pagina = le(D, 'src', 'index.html').replace('<!--NOME-->', NOME_JOGO)
 for marca in ('<!--SOCIAL-->', '<!--ESTILO-->', '<!--SCRIPTS-->'):
     assert pagina.count(marca) == 1, marca
 estilo = le(D, 'src', 'estilo.css')
 three = os.path.join(NM, 'three', 'build', 'three.min.js')
 mqtt = os.path.join(NM, 'mqtt', 'dist', 'mqtt.min.js')
 proprios = ['motor.js', 'robo.js', 'rede.js', 'arte.js']
+# foto da capa dentro da própria página: aparece junto com o título e não depende de outra pasta
+with open(os.path.join(D, 'capa', 'lago.jpg'), 'rb') as f:
+    js_capa = 'window.PERFIL_CAPA = "data:image/jpeg;base64,' + base64.b64encode(f.read()).decode() + '";'
 
 def embute(nome, texto):
     # </script e <!-- dentro de um script inline quebram a página
@@ -225,7 +229,7 @@ if vista_foto and cenario and REAL:
 assert not vista_foto or vista_foto.count('/* fim da rede */') == 1, 'marcas de rede em vista-foto.js'
 
 # saída 1: um arquivo só, com rede
-partes = [f'<script>{config(True)}</script>', embute('cartas.js', js_cartas)]
+partes = [f'<script>{config(True)}</script>', embute('capa.js', js_capa), embute('cartas.js', js_cartas)]
 if usa_three:
     partes.append(embute('three.min.js', le(three)))
 partes.append(embute('mqtt.min.js', le(mqtt)))
@@ -237,7 +241,7 @@ if vista_foto:
     partes.append(embute('vista-foto.js', vista_foto))
 partes.append(embute('tabuleiro.js', fonte_tab))
 partes.append(embute('jogo.js', le(D, 'src', 'jogo.js')))
-social = '<meta property="og:title" content="Perfil da Virada">\n<meta property="og:description" content="Adivinhe pelas dicas. Quanto menos dicas, mais casas. Edição caseira para jogar em família.">\n<meta name="robots" content="noindex">'
+social = '<meta property="og:title" content="' + NOME_JOGO + '">\n<meta property="og:description" content="Adivinhe pelas dicas. Quanto menos dicas, mais casas. Edição caseira para jogar em família.">\n<meta name="robots" content="noindex">'
 unico = pagina.replace('<!--SOCIAL-->', social).replace('<!--ESTILO-->', f'<style>\n{estilo}</style>').replace('<!--SCRIPTS-->', '\n'.join(partes))
 grava(os.path.join(SAIDA, 'unico', 'index.html'), unico)
 copia_cenario(os.path.join(SAIDA, 'unico'))
@@ -247,7 +251,8 @@ art = os.path.join(SAIDA, 'artefato')
 shutil.rmtree(art, ignore_errors=True)
 grava(os.path.join(art, 'estilo.css'), estilo)
 grava(os.path.join(art, 'cartas.js'), js_cartas)
-nomes = ['cartas.js']
+grava(os.path.join(art, 'capa.js'), js_capa)
+nomes = ['capa.js', 'cartas.js']
 if usa_three:
     shutil.copyfile(three, os.path.join(art, 'three.min.js'))
     nomes.append('three.min.js')

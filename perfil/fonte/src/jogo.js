@@ -5,6 +5,8 @@
 //   rodaMaquina()   jogada que o robo.js decidiu, com origem 'maquina'
 (() => {
 'use strict';
+// O nome do jogo mora só aqui: o build.py lê esta linha para a aba do navegador e para o cartão do link. Na capa, a quebra é depois da primeira palavra.
+const NOME = 'Perfil do Lago';
 const M = window.Motor;
 const R = window.Robo;
 const Sala = window.Sala;
@@ -52,7 +54,10 @@ window.PERFIL_GUARDA = () => guardou;
 const sorteiaHex = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), x => x.toString(16).padStart(2, '0')).join('');
 
 const cfg = Object.assign({ n: 4, nomes: [], tamanho: 'normal', cats: M.CATEGORIAS.slice(), virada: true, robos: 3, nivel: 1, plano: false }, guarda.le('cfg'));
+// as cartas de Ano-Novo entram sozinhas só perto da festa, de 20 de dezembro a 6 de janeiro; no resto do ano, só se alguém ligar
+const naEpoca = (d = new Date()) => (d.getMonth() === 11 && d.getDate() >= 20) || (d.getMonth() === 0 && d.getDate() <= 6);
 (function arrumaCfg() {
+  if (!cfg.quisVirada) cfg.virada = naEpoca();
   cfg.n = Math.max(2, Math.min(6, cfg.n | 0 || 4));
   cfg.robos = Math.max(1, Math.min(5, cfg.robos | 0 || 3));
   if (!Array.isArray(cfg.nomes)) cfg.nomes = [];
@@ -676,8 +681,8 @@ function tInicio() {
   const botao = (s, prim) => `<button type="button" class="b ${prim ? 'prim' : 'claro'}" data-a="${s.a}" data-x="${s.x}">${s.t}<small>${s.s}</small></button>`;
   const abertas = saves.filter(s => !s.acabou);
   const principal = abertas.length ? 'claro' : 'prim';
-  return `<section class="capa"><div class="capa-topo">${Arte.cartaz()}
-  <div class="capa-titulo"><h1>Perfil<br>da Virada</h1><p>Quem descobre com menos dicas anda mais casas.</p></div></div>
+  return `<section class="capa"><div class="capa-topo${window.PERFIL_CAPA ? ' com-foto' : ''}">${Arte.capa()}
+  <div class="capa-titulo"><h1>${NOME.replace(' ', '<br>')}</h1><p>Quem descobre com menos dicas anda mais casas.</p></div></div>
   <div class="capa-acoes">
     ${abertas.map((s, i) => botao(s, i === 0)).join('')}
     <button type="button" class="b ${principal}" data-a="ir" data-x="mesa">Num celular só</button>
@@ -701,7 +706,7 @@ function escolheTamanho(n, atual = cfg.tamanho) {
 function escolheCartas(o = cfg) {
   const total = cartasQueEntram(o);
   return `<fieldset class="bloco"><legend>Cartas</legend><div class="cats">${M.CATEGORIAS.map(c => `<button type="button" class="cat cat-${c}" data-a="cat" data-x="${c}" aria-pressed="${o.cats.includes(c)}">${Arte.icone(c)}<b>${NOME_CAT[c]}</b></button>`).join('')}</div>
-  <button type="button" class="liga" data-a="virada" role="switch" aria-checked="${o.virada}"><span><b>Cartas da virada</b><small>Uma a cada quatro fala de réveillon</small></span><i></i></button>
+  <button type="button" class="liga" data-a="virada" role="switch" aria-checked="${o.virada}"><span><b>Cartas de Ano-Novo</b><small>Uma a cada quatro fala da virada do ano</small></span><i></i></button>
   <p class="nota">${total < M.MIN_CARTAS ? `<strong>Faltam cartas. Ligue mais uma categoria.</strong>` : `${total} cartas no baralho.`}</p></fieldset>`;
 }
 function tMesa() {
@@ -1071,7 +1076,7 @@ function fFim() {
   const manda = modo !== 'rede' || mando();
   return `<section class="capa final"><div class="capa-topo">${Arte.cartaz(true)}<div class="capa-titulo">${Arte.peao(v, 'campeao')}<h1>Vitória de<br>${nm(v)}!</h1><p>${S.rod} ${plural(S.rod, 'rodada', 'rodadas')} até a casa ${S.casas}.</p></div></div></section>
   <ol class="classifica">${linhas.map(l => `<li><i>${l.lugar}</i>${Arte.peao(l.eq)}<b>${esc(l.nome)}</b><span>casa ${l.pos}</span></li>`).join('')}</ol>
-  <div class="curiosos"><h2>Números da noite</h2><ul>${itens.map(t => `<li>${t}</li>`).join('')}</ul></div>
+  <div class="curiosos"><h2>Números da partida</h2><ul>${itens.map(t => `<li>${t}</li>`).join('')}</ul></div>
   <div class="acoes solta">${manda ? `<button type="button" class="b prim" data-a="denovo">Jogar de novo com ${modo === 'solo' ? 'os mesmos adversários' : 'as mesmas equipes'}</button>` : `<p class="espera">${souDono ? 'Voltando para a partida.' : `Esperando ${quemCriou()} começar outra partida.`}</p>`}
   ${mando() ? '<button type="button" class="b claro" data-a="volta-sala">Voltar para a sala de espera</button>' : ''}<button type="button" class="b claro" data-a="palco">Ver o tabuleiro</button><button type="button" class="b liso" data-a="fecha-partida">Voltar ao início</button>${modo === 'mesa' && pilha.length ? '<button type="button" class="b liso" data-a="desfaz">Foi engano: desfazer a última ação</button>' : ''}</div>`;
 }
@@ -1103,7 +1108,7 @@ function tRegras() {
   <li><b>Contra a máquina.</b> Você escreve os palpites. A máquina também só vai pelas dicas.</li>
   <li><b>Cada um no seu celular.</b> Uma pessoa cria a sala e manda o código. Cada um só mexe na própria vez.</li></ul>
   <p>Ao escrever, acento, maiúscula e um errinho de digitação não atrapalham. Ano tem de ser exato.</p>
-  <p class="miudo">Edição caseira e não oficial, feita para jogar em família, sem fins comerciais. Perfil é um jogo da Grow; as cartas daqui são novas. O lago, as ruas e os prédios do tabuleiro seguem o mapa do OpenStreetMap (© colaboradores do OpenStreetMap, licença ODbL); o Cristo e o pórtico foram postos ali para o jogo.</p></article>`;
+  <p class="miudo">Edição caseira e não oficial, feita para jogar em família, sem fins comerciais. Perfil é um jogo da Grow; as cartas daqui são novas. O lago, as ruas e os prédios do tabuleiro seguem o mapa do OpenStreetMap (© colaboradores do OpenStreetMap, licença ODbL); o Cristo e o pórtico foram postos ali para o jogo. Foto da capa: Lago Municipal de Laranjeiras do Sul, por <a href="https://commons.wikimedia.org/wiki/File:LagoLarajeirasDoSulPR.jpg" target="_blank" rel="noopener">SamirNosteb, no Wikimedia Commons</a>, 2012, licença <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR" target="_blank" rel="noopener">CC BY-SA 3.0</a>, recortada.</p></article>`;
 }
 
 /* ---------- menu, dicas e confirmações ---------- */
@@ -1242,13 +1247,13 @@ function desfazer() {
 function atualizaSala(campos) { if (mando() && P && !P.S) trocaP({ ...P, op: { ...P.op, ...campos } }); }
 function convida(b) {
   const url = enderecoBase() + '#' + cod;
-  const texto = `Vem jogar Perfil da Virada! Código da sala: ${cod}`;
+  const texto = `Vem jogar ${NOME}! Código da sala: ${cod}`;
   const copia = () => {
     const feito = () => { b.textContent = 'Convite copiado'; };
     const falhou = () => { b.textContent = `Diga o código ${cod}`; };
     try { navigator.clipboard.writeText(texto + ' ' + url).then(feito, falhou); } catch { falhou(); }
   };
-  if (navigator.share) navigator.share({ title: 'Perfil da Virada', text: texto, url }).catch(e => { if (!e || e.name !== 'AbortError') copia(); });
+  if (navigator.share) navigator.share({ title: NOME, text: texto, url }).catch(e => { if (!e || e.name !== 'AbortError') copia(); });
   else copia();
 }
 const novaCom = (m, faz) => {
@@ -1270,7 +1275,7 @@ const TOQUES = {
     cfg.cats = M.CATEGORIAS.filter(c => c === x ? !tem : cfg.cats.includes(c));
     salvaCfg(); atualizaSala({ cats: cfg.cats.slice() }); desenha();
   },
-  virada() { cfg.virada = !cfg.virada; salvaCfg(); atualizaSala({ virada: cfg.virada }); desenha(); },
+  virada() { cfg.virada = !cfg.virada; cfg.quisVirada = true; salvaCfg(); atualizaSala({ virada: cfg.virada }); desenha(); },
   robos(x) { cfg.robos = Math.max(1, Math.min(5, +x || 1)); salvaCfg(); desenha(); },
   nivel(x) { cfg.nivel = [0, 1, 2].includes(+x) ? +x : 1; salvaCfg(); atualizaSala({ nivel: cfg.nivel }); desenha(); },
   'sala-robo'(x) { if (mando() && P && !P.S) trocaP(Sala.comMaquinas(P, P.maquinas + (+x > 0 ? 1 : -1))); },

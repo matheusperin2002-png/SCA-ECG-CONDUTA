@@ -388,7 +388,7 @@ const batidas = async (p, n, ms) => { for (let k = 0; k < n; k++) { await p.anda
     ok(/"rede": false/.test(html), 'rede ligada');
     for (const m of html.matchAll(/(?:src|href)="([^"]+)"/g)) ok(/^(data:|https:\/\/fonts\.(googleapis|gstatic)\.com|[a-z.]+\.(js|css)$)/.test(m[1]), 'endereço ' + m[1].slice(0, 60));
     for (const f of arqs.filter(x => /\.js$/.test(x) && x !== 'three.min.js')) ok(!/\b(alert|confirm|prompt)\(|window\.open|\bfetch\(|XMLHttpRequest|serviceWorker/.test(fs.readFileSync(path.join(art, f), 'utf8')), 'chamada proibida em ' + f);
-    ok(html.startsWith('<!DOCTYPE html>') && /<title>Perfil da Virada<\/title>\n<meta name="claude:search" content="[^"]{80,599}">/.test(html), 'título e descrição de busca');
+    ok(html.startsWith('<!DOCTYPE html>') && /<title>Perfil do Lago<\/title>\n<meta name="claude:search" content="[^"]{80,599}">/.test(html), 'título e descrição de busca');
     ok(!/tst-/.test(fs.readFileSync(path.join(RAIZ, 'unico/index.html'), 'utf8')) || !DIST, 'carta falsa no jogo final');
   });
   console.log(`${feitos} casos`);

@@ -115,3 +115,9 @@ Para mostrar o link da versão da internet na página do claude.ai: `ENDERECO_PU
 - Fiel às fotos: hotel, coberturas solares, letreiro, quiosque com deque, ilhota com poste e chafariz. Aproximado: casas, árvores, carros, postes e alturas (prédios 30% mais altos, para não sumirem ao lado das pessoinhas).
 - Do jogo, não da cidade: a trilha de pedra (segue a pista de caminhada de verdade, mais larga), o pórtico 2027 e o Cristo, que na cidade fica a uns 900 metros dali.
 - A trilha do mapa está em `src/traco-real.js` (gerado por `cenario2/traco.py`). O tabuleiro 3D de reserva continua com a trilha antiga. `CENARIO=1 python3 build.py` volta ao cenário anterior.
+
+## Depois da virada: Perfil do Lago (31/12, 19h35)
+- O nome passou de Perfil da Virada para Perfil do Lago. Ele mora numa linha só, `const NOME` em `src/jogo.js`. As chaves guardadas no aparelho (`perfil-virada/`) e o canal da rede (`perfil-da-virada/v1/`) ficam com o nome antigo de propósito: trocar perderia as partidas e as salas abertas.
+- Capa: foto do Lago Municipal, de SamirNosteb (Wikimedia Commons, CC BY-SA 3.0), dentro da própria página. O crédito curto fica na foto e o completo em "Como jogar".
+- Cartas de Ano-Novo (as 28 com `v`): entram sozinhas de 20 de dezembro a 6 de janeiro. No resto do ano só se alguém ligar a chave.
+- O pórtico da chegada diz LAGO, no lugar de 2027 (`PLACA`, em `cenario/obras.py`).

@@ -113,5 +113,8 @@ function cartaz(festa) {
   <g stroke="#b9d3d5" stroke-width="2"><path d="M38 64v13M86 52v13M140 43v13M196 41v13M252 43v13M306 52v13M354 64v13"/></g>${plateia(47)}</svg>`;
 }
 
-raiz.Arte = { PEOES, peao, icone, traco, laranja, soFolha, gomo, galhos, cartaz, galhoComFruta, fogo };
+// foto da capa, posta pelo build.py em PERFIL_CAPA (capa/lago.jpg); sem ela, vale o desenho
+const capa = () => raiz.PERFIL_CAPA ? `<img class="capa-foto" src="${raiz.PERFIL_CAPA}" alt="" decoding="sync"><small class="capa-credito">Foto: SamirNosteb, CC BY-SA 3.0</small>` : cartaz();
+
+raiz.Arte = { capa, PEOES, peao, icone, traco, laranja, soFolha, gomo, galhos, cartaz, galhoComFruta, fogo };
 })(window);

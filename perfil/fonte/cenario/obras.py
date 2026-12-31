@@ -85,10 +85,13 @@ def cristo(mat, h=2.25):
     p.poe(*esfera((0, 1.99, .02), (.098, .135, .115), 20, 14)); p.poe(*esfera((0, 2.02, -.025), (.118, .14, .12), 20, 14)); p.poe(*esfera((0, 1.86, -.05), (.125, .13, .09), 16, 10)); p.poe(*esfera((0, 1.89, .09), (.05, .075, .05), 12, 8)); p.poe(*esfera((0, 1.985, .14), (.018, .034, .028), 8, 6)); [p.poe(*esfera((s * .04, 2.02, .128), (.032, .012, .016), 8, 6)) for s in (-1, 1)]
     p.V = [v * k for v in p.V]; return _funde(p.objeto('cristo', [mat]), .0105 * k, 1)
 TRACOS = {'2': [(0, .76), (.04, .9), (.16, .99), (.3, 1), (.44, .95), (.53, .83), (.53, .7), (.46, .56), (.3, .36), (.12, .15), (0, .02), (.28, .0), (.56, .0)], '0': [(.29 + .29 * math.sin(i / 24 * PI2), .5 + .5 * math.cos(i / 24 * PI2)) for i in range(25)], '7': [(0, 1), (.28, 1), (.56, 1), (.46, .75), (.33, .45), (.24, .2), (.19, 0)]}
+TRACOS['O'] = TRACOS['0']; TRACOS['L'] = [(.03, 1), (.03, .5), (.03, .04), (.07, 0), (.3, 0), (.54, 0)]; TRACOS['A'] = [[(0, 0), (.145, .5), (.27, .96), (.29, 1), (.31, .96), (.435, .5), (.58, 0)], [(.13, .33), (.29, .33), (.45, .33)]]
+TRACOS['G'] = [(.29 + .29 * math.sin(t), .5 + .5 * math.cos(t)) for t in np.linspace(.95, -PI2 + 1.75, 24)] + [(.58, .46), (.45, .46), (.33, .46)]
+PLACA = 'LAGO'  # quatro letras em cima do arco da chegada; tem de haver o desenho de cada uma em TRACOS
 def reamostra(P, passo):
     P = np.asarray(P, float); d = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]); s = np.linspace(0, d[-1], max(2, int(round(d[-1] / passo)) + 1)); return np.stack([np.interp(s, d, P[:, i]) for i in range(P.shape[1])], -1)
 def portico(mats, meia=1.95, alt=2.15, dig=.86):
-    """arco de lampadas com 2027 em cima. mats = [metal, lampada, pedra]"""
+    """arco de lampadas com a PLACA em cima. mats = [metal, lampada, pedra]"""
     p = Peca(); L = []; a = np.linspace(0, math.pi, 60); arco = lambda e, z: np.stack([-np.cos(a) * (meia + e), alt + np.sin(a) * (.62 + e), a * 0 + z], -1); me = (.5, .33, .12)
     for e in (-.09, .09):
         for z in (-.09, .09): p.poe(*tubo(np.concatenate([[(-meia - e, 0, z)], arco(e, z), [(meia + e, 0, z)]]), .02, 7), 0, me)
@@ -96,9 +99,11 @@ def portico(mats, meia=1.95, alt=2.15, dig=.86):
     for i in range(0, 58, 2): p.poe(*tubo([A[i], B_[i + 2]], .009, 5), 0, me); p.poe(*tubo([A[i] - [0, 0, .18], A[i]], .009, 5), 0, me)
     for s in (-1, 1): p.poe(*giro([(.0, -.8), (.3, -.8), (.3, .1), (.24, .14), (.21, .5), (.25, .54), (.25, .6), (0, .62)], 24, (s * meia, 0, 0)), 2, (.75, .71, .64)); L.append(reamostra([(s * meia, .66, .12), (s * meia, alt, .12)], .1))
     L.append(reamostra(arco(0, .12), .1)); x = -(4 * .58 * dig + 3 * .2 * dig) / 2
-    for c in '2027':
-        q = np.array(TRACOS[c]) * dig; f = reamostra(np.concatenate([q[:1] + (q[:1] - q[1:2]) * .01, q]), .03); y0 = alt + .62 + .11; P = np.stack([f[:, 0] + x, f[:, 1] + y0, f[:, 0] * 0], -1)
-        v, g = tubo(P, .085, 12); v[:, 2] *= .55; p.poe(v, g, 0, (.55, .1, .04)); L.append(reamostra(P + [0, 0, .055], .085)); x += .78 * dig
+    for c in PLACA:
+        for q in (TRACOS[c] if isinstance(TRACOS[c][0], list) else [TRACOS[c]]):
+            q = np.array(q) * dig; f = reamostra(np.concatenate([q[:1] + (q[:1] - q[1:2]) * .01, q]), .03); y0 = alt + .62 + .11; P = np.stack([f[:, 0] + x, f[:, 1] + y0, f[:, 0] * 0], -1)
+            v, g = tubo(P, .085, 12); v[:, 2] *= .55; p.poe(v, g, 0, (.55, .1, .04)); L.append(reamostra(P + [0, 0, .055], .085))
+        x += .78 * dig
     L = np.concatenate(L); V, F = esferas(L, .026, 8, 6); p.poe(V, F, 1, (1, .72, .36)); return p.malha('portico', mats), L
 
 def carro(seed, mats, cor):

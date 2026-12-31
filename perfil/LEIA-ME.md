@@ -1,6 +1,6 @@
-# Perfil da Virada
+# Perfil do Lago
 
-Jogo de adivinhar por dicas para a noite de réveillon, feito para jogar no celular. São 202 cartas em cinco categorias (Pessoa, Lugar, Coisa, Ano e Digital), com 18 dicas e 2 números especiais cada uma, e um tabuleiro em volta do Lago Municipal de Laranjeiras do Sul (PR), nas medidas do mapa, com o Cristo no fim da trilha.
+Jogo de adivinhar por dicas para jogar em família, no celular. São 202 cartas em cinco categorias (Pessoa, Lugar, Coisa, Ano e Digital), com 18 dicas e 2 números especiais cada uma, e um tabuleiro em volta do Lago Municipal de Laranjeiras do Sul (PR), nas medidas do mapa, com o Cristo no fim da trilha.
 
 Abrir: https://htmlpreview.github.io/?https://github.com/matheusperin2002-png/SCA-ECG-CONDUTA/blob/trunfo/perfil/index.html?v=1
 
@@ -27,5 +27,9 @@ bash teste/tudo.sh     # todos os testes (alguns minutos)
 Depois de montar, copie `fonte/dist/unico/index.html` para `index.html`, nesta pasta.
 
 O desenho do lago, das ruas e dos prédios segue o mapa do OpenStreetMap: © colaboradores do OpenStreetMap, licença ODbL (https://www.openstreetmap.org/copyright). O Cristo, o pórtico e a trilha de pedra foram postos ali para o jogo.
+
+Foto da capa: Lago Municipal de Laranjeiras do Sul, por SamirNosteb, 28/01/2012, CC BY-SA 3.0 (https://commons.wikimedia.org/wiki/File:LagoLarajeirasDoSulPR.jpg e https://creativecommons.org/licenses/by-sa/3.0/). `fonte/capa/lago.jpg` é um recorte dela, com menos granulado no céu, na mesma licença.
+
+Para trocar o nome do jogo, mude a linha `const NOME` em `fonte/src/jogo.js` e monte de novo.
 
 Jogo caseiro, sem ligação com a Grow nem com o jogo de tabuleiro Perfil. As dicas e os desenhos são próprios.
