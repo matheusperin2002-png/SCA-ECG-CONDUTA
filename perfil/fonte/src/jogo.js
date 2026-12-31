@@ -123,6 +123,12 @@ function marcaVista(id) { guarda.poe('vistas', vistas().filter(x => x !== id).co
 /* ---------- som, vibração, tela acesa ---------- */
 
 let ac = null;
+function acordaSom() {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state !== 'running') { const p = ac.resume(); if (p && p.catch) p.catch(() => {}); }
+  } catch { /* sem som neste aparelho */ }
+}
 function som(tipo) {
   if (!comSom) return;
   try {
@@ -152,7 +158,7 @@ const vibra = p => { try { if (navigator.vibrate) navigator.vibrate(p); } catch 
 let acesa = null;
 async function acende() {
   try {
-    if (!('wakeLock' in navigator) || acesa || tela !== 'jogo' || document.hidden) return;
+    if (!('wakeLock' in navigator) || acesa || (tela !== 'jogo' && tela !== 'sala') || document.hidden) return;
     acesa = await navigator.wakeLock.request('screen');
     acesa.addEventListener('release', () => { acesa = null; });
   } catch { acesa = null; }
@@ -254,8 +260,10 @@ function rodaMaquina() {
 }
 
 // O que acontece quando a mesa anda, em qualquer modo.
+let andadas = 0;
 function mudou(antes) {
   if (!S) return;
+  if (!antes || JSON.stringify({ ...antes, v: 0, eq: 0 }) !== JSON.stringify({ ...S, v: 0, eq: 0 })) andadas++;
   if (!antes) ui = uiNova();
   if (S.carta && (!antes || !antes.carta || antes.carta.id !== S.carta.id)) marcaVista(S.carta.id);
   if (!antes || antes.rod !== S.rod || antes.fase === 'fimRodada') ui.olho = '';
@@ -621,7 +629,7 @@ function desenha() {
   document.body.dataset.tela = tela;
   document.body.dataset.fase = tela === 'jogo' && S ? S.fase : '';
   // a trava olha só a camada de cima: se a mesa anda por baixo de um diálogo aberto, os botões dele seguem valendo
-  const fundo = tela + (tela === 'jogo' && S ? S.semente + S.v : '');
+  const fundo = tela + (tela === 'jogo' && S ? S.semente + '|' + andadas + '|' + (S.eq[meuAssento()] || {}).tipo : '');
   const cena = ui.dlg ? 'dialogo ' + ui.dlg.t : ui.palco ? 'palco ' + ui.palco : fundo;
   const nova = cena !== cenaAntes;
   if (nova) trava();
@@ -732,7 +740,7 @@ function tSala() {
   const barra = `<div class="barra"><button type="button" class="ic" data-a="sair" aria-label="Sair da sala">${Arte.traco('volta')}</button><h1>Sala de espera</h1></div>`;
   if (!P) {
     const demora = Date.now() - entrouEm > 9000;
-    return barra + `<div class="bloco solto"><p class="grande">Procurando a sala ${esc(cod)}.</p><p>Confira o código com quem criou.</p>${demora ? '<button type="button" class="b claro" data-a="sair">Trocar o código</button>' : ''}</div>`;
+    return barra + `<div class="bloco solto"><p class="grande">Procurando a sala ${esc(cod)}.</p>${ligado ? '<p>Confira o código com quem criou.</p>' : ''}${demora && ligado ? '<button type="button" class="b claro" data-a="sair">Trocar o código</button>' : ''}</div>`;
   }
   const total = P.gente.length + P.maquinas;
   const dentro = P.gente.some(g => g.id === meuId);
@@ -744,7 +752,7 @@ function tSala() {
     return barra + codigo + `<div class="bloco"><h2>Na sala</h2>${quem}<p class="nota">Tabuleiro ${TAM[P.op.tamanho].toLowerCase()}, ${M.TAMANHOS[P.op.tamanho]} casas.</p></div><p class="espera">${dentro ? `Esperando ${quemCriou()} começar.` : 'Entrando na sala.'}</p>`;
   }
   if (!mando()) return barra + codigo + `<div class="bloco"><h2>Na sala, ${total} de 6</h2>${quem}</div><p class="espera">Voltando para a sala.</p>`;
-  return barra + codigo + `<div class="bloco"><h2>Na sala, ${total} de 6</h2>${quem}${P.gente.some(sumiu) ? '<p class="nota">Quem está fora guarda o lugar por um minuto. Se começar antes, a pessoa entra quando voltar.</p>' : ''}
+  return barra + codigo + `<div class="bloco"><h2>Na sala, ${total} de 6</h2>${quem}${P.gente.some(sumiu) ? '<p class="nota">O lugar de quem está fora fica guardado. Se a partida começar antes, a pessoa entra quando voltar.</p>' : ''}
   <div class="passo"><button type="button" data-a="sala-robo" data-x="-1" aria-label="Tirar uma máquina"${P.maquinas < 1 ? ' disabled' : ''}>${Arte.traco('menos')}</button><b>${P.maquinas} ${plural(P.maquinas, 'máquina', 'máquinas')}</b><button type="button" data-a="sala-robo" data-x="1" aria-label="Pôr uma máquina"${total >= 6 ? ' disabled' : ''}>${Arte.traco('mais')}</button></div></div>
   ${escolheTamanho(Math.max(2, total), P.op.tamanho)}
   ${P.maquinas ? `<fieldset class="bloco"><legend>Dificuldade da máquina</legend><div class="tres">${R.NIVEIS.map((x, i) => `<button type="button" class="op" data-a="nivel" data-x="${i}" aria-pressed="${P.op.nivel === i}"><b>${x.nome}</b></button>`).join('')}</div></fieldset>` : ''}
@@ -771,7 +779,8 @@ function topoDoJogo() {
 function avisos() {
   if (modo !== 'rede' || (tela !== 'sala' && tela !== 'jogo')) return '';
   let h = '';
-  if (!ligado && Date.now() - entrouEm > 5000) h += '<p class="aviso">Sem internet neste celular. Tentando ligar de novo.</p>';
+  if (!ligado && Date.now() - entrouEm > 5000) h += navigator.onLine === false ? '<p class="aviso">Sem internet neste celular. Tentando ligar de novo.</p>'
+    : `<p class="aviso">A ligação com a sala ainda não abriu.${Date.now() - entrouEm > 15000 ? ' Troque o Wi-Fi pelos dados do celular, ou o contrário.' : ' Tentando de novo.'}</p>`;
   if (tela !== 'jogo' || !S) return h;
   if (ui.erro) h += `<p class="aviso" role="alert">${esc(ui.erro)}</p>`;
   if (Sala.assento(P, meuId) < 0) h += `<p class="aviso">Esta partida já tinha começado. Dá para assistir${P.gente.some(g => Sala.mesmoNome(g.nome, nome)) ? `, e ${quemCriou()} pode te devolver o lugar` : P.assentos.includes(null) ? `, e ${quemCriou()} pode te dar o lugar de uma máquina` : ''}.</p>`;
@@ -826,8 +835,12 @@ function cartaoAberto() {
 }
 function valor() {
   const n = usadasDe(S);
-  if (S.bonus) return `<p class="valor"><span>${n ? `Acertar agora vale <b>${casas(M.premioBonus(n))}</b>` : 'Acertar com 1 número vale <b>10 casas</b>'}</span><span class="quantos">${n} de 5 abertos</span></p>`;
-  return `<p class="valor"><span>${n ? `Acertar agora vale <b>${casas(20 - n)}</b>` : 'Acertar com 1 número vale <b>19 casas</b>'}</span><span class="quantos">${n} de 20 abertos</span></p>`;
+  const max = S.bonus ? 5 : 20;
+  // Antes de abrir um número não há palpite: o que vale é o prêmio com mais um aberto.
+  const falta = ['numero', 'bonusNumero', 'perdeu', 'escolha'].includes(S.fase) && n < max;
+  const k = falta ? n + 1 : n;
+  const premio = casas(S.bonus ? M.premioBonus(k) : 20 - k);
+  return `<p class="valor"><span>${falta ? `Acertar com ${k} ${plural(k, 'número', 'números')}` : 'Acertar agora'} vale <b>${premio}</b></span><span class="quantos">${n} de ${max} abertos</span></p>`;
 }
 function ultimoLance() {
   const e = S.evento;
@@ -1061,7 +1074,7 @@ function fFim() {
 function tRegras() {
   return `<div class="barra"><button type="button" class="ic" data-a="fecha-regras" aria-label="Voltar">${Arte.traco('volta')}</button><h1>Como jogar</h1></div>
   <article class="regras">
-  <h2>A ideia</h2><p>Cada carta esconde uma pessoa, um lugar, uma coisa, um ano ou algo digital. Descubra quem é pelas dicas. Quanto menos dicas abertas, mais casas o seu peão anda. Ganha quem chegar primeiro à última casa.</p>
+  <h2>A ideia</h2><p>Cada carta esconde uma pessoa, um lugar, uma coisa, um ano ou algo digital. Descubra a resposta pelas dicas. Quanto menos dicas abertas, mais casas o seu peão anda. Ganha quem chegar primeiro à última casa.</p>
   <h2>Uma rodada</h2><ol>
   <li>Uma pessoa fica na mediação: sorteia a carta, diz a categoria e lê as dicas. A cada rodada, a mediação passa para o próximo.</li>
   <li>Quem está na vez escolhe um número de 1 a 20 e ouve a dica.</li>
@@ -1131,7 +1144,7 @@ function pedeParaSair() {
 function sai() {
   desfazTabuleiro();
   if (modo === 'rede') {
-    const acabou = tela === 'sala' ? !souDono || !P || P.gente.length < 2 : !!S && S.fase === 'fim';
+    const acabou = tela === 'sala' ? !souDono || !P : !!S && S.fase === 'fim';
     saiDaRede(acabou);
   } else salva();
   modo = null; S = null; pilha = []; op = null;
@@ -1425,6 +1438,13 @@ document.addEventListener('visibilitychange', () => {
   if (T && ui.palco) semQuebrar(() => T.pausa(false));
 });
 window.addEventListener('pagehide', some);
+// O iPhone só deixa a tela acesa e o som ligado logo depois de um toque, e esquece os dois quando a página some: qualquer toque refaz.
+// O toque também prova que a página está à vista, se o aviso do navegador não veio.
+for (const ev of ['touchend', 'click']) document.addEventListener(ev, () => {
+  if (!aVista && !document.hidden) { aVista = true; if (abaVale()) acordou(); }
+  acende();
+  if (comSom) acordaSom();
+}, { capture: true, passive: true });
 window.addEventListener('storage', e => { if (e.key === null || e.key === 'perfil-virada/dona') abaVale(); });
 window.addEventListener('pageshow', e => { aVista = !document.hidden; if (abaVale() && e.persisted) acordou(); });
 window.addEventListener('resize', () => { if (T && ui.palco) semQuebrar(() => T.redimensiona()); });

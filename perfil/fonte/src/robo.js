@@ -116,6 +116,7 @@ function espera(S, ctx) {
   return esperaBase(S, ctx) + (comFicha ? 5000 : 0);
 }
 function esperaBase(S, ctx) {
+  if ((S.fase === 'fimRodada' || S.fase === 'fimBonus') && (S.eq[M.quemSegue(S)] || {}).piloto) return 12000;
   const e = S.evento;
   const leitura = texto => Math.max(2500, texto.length * 55);
   if (e && e.t === 'dica') return leitura(ctx.cartas[S.carta.id].d[e.d][0]);

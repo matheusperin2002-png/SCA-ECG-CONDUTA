@@ -161,9 +161,10 @@ function quemSegue(S) {
   if (S.oral) return S.med;
   const n = S.eq.length;
   const proximo = (S.med + 1) % n;
-  if (S.eq[proximo].tipo === 'gente') return proximo;
-  if (S.eq[S.med].tipo === 'gente') return S.med;
-  const gente = S.eq.findIndex(e => e.tipo === 'gente');
+  const pessoa = e => e.tipo === 'gente' || !!e.piloto;
+  if (pessoa(S.eq[proximo])) return proximo;
+  if (pessoa(S.eq[S.med])) return S.med;
+  const gente = S.eq.findIndex(pessoa);
   return gente >= 0 ? gente : proximo;
 }
 
@@ -304,7 +305,7 @@ function aplica(S, quem, a, origem, ctx) {
       const certo = confere(texto, ctx.cartas[S.carta.id], ctx);
       N.carta.palpites.push({ q: quem, t: texto, f: ficha ? 1 : 0, c: certo ? 1 : 0 });
       if (certo) acertou(N, quem, ficha);
-      else if (S.eq[S.med].tipo === 'gente') {
+      else if (S.eq[S.med].tipo === 'gente' || S.eq[S.med].piloto) {
         N.palpite = { quem, texto, ficha };
         N.fase = S.bonus ? 'bonusJulga' : 'julga';
         N.evento = { t: 'julgando', quem };

@@ -61,7 +61,7 @@ const casos = {
     ok(await espera(() => L.iguais(m) && est(m.c[0]).v >= v, 16000 / 2), `ela recebe de volta a mesa mais nova: era v${v}, ficou v${est(m.c[0]).v}`); ok(await L.joga(m, 5, 'pg3'), 'e a partida segue'); clearInterval(t);
     ok(baixo.every(x => x >= v), 'nenhum convidado viu versão menor'); L.fechaTudo(m);
   },
-  async atrasado() {                                           // some antes do começo, guarda o lugar; fora por mais de 60 s, sai
+  async atrasado() {                                           // some antes do começo, guarda o lugar
     const h = await cria('ah', 'Ana'); const cod = h.sala().cod; const g = await entra('ag', 'Beto', cod); const x = await entra('ax', 'Caio', cod); await espera(() => h.sala().gente.length === 3, 4000);
     x.congela(); await dorme(16000 / F); ok(h.sala().gente.length === 3 && /Caio fora/.test(h.texto()) && !/fora/.test(g.texto()), 'quem sumiu continua na lista, marcado só para a dona');
     await h.toca('[data-a=comeca-rede]'); await dorme(1000 / F); x.acorda(); ok(await espera(() => est(x) && x.w.PERFIL.assento() === 2, 8000), 'Caio volta e tem o lugar dele');
@@ -70,7 +70,7 @@ const casos = {
     if (h.tem('.folha [data-a=volta-sala]')) {
       await g.toca('[data-a=menu]'); await h.toca('.folha [data-a=volta-sala]'); ok(/Acabar e voltar/.test(h.texto()) && est(h), 'pede confirmação'); await h.toca('.folha [data-a=confirma]');
       ok(await espera(() => [h, g, x].every(p => p.tela() === 'sala' && !est(p)), 5000), 'todos voltam para a sala'); ok(!g.d.querySelector('.veu'), 'menu aberto do convidado fechou'); const d = await entra('ad', 'Dora', cod); ok(await espera(() => h.sala().gente.length === 4, 5000), 'quem ficou de fora entra');
-      d.congela(); await dorme(82000 / F); ok(h.sala().gente.length === 3, 'fora por mais de 60 s sai da lista'); await h.toca('[data-a=comeca-rede]'); ok(await espera(() => [h, g, x].every(p => est(p) && est(p).fase === 'sorteio'), 5000), 'nova partida começa em todos'); ok(await L.joga(m, 4, 'atr2'), 'e anda'); L.fechaTudo({ c: [d] });
+      d.congela(); await dorme(82000 / F); ok(h.sala().gente.length === 4 && [g, x].every(p => p.sala().gente.length === 4 && !/fora/.test(p.texto())), 'fora por mais de um minuto continua na lista, e os outros não notam'); await h.toca([...h.d.querySelectorAll('[data-a=tira]')].pop()); await dorme(700); if (h.tem('.folha [data-a=confirma]')) await h.toca('.folha [data-a=confirma]'); ok(await espera(() => h.sala().gente.length === 3, 4000), 'a dona tira quem não volta'); await h.toca('[data-a=comeca-rede]'); ok(await espera(() => [h, g, x].every(p => est(p) && est(p).fase === 'sorteio'), 5000), 'nova partida começa em todos'); ok(await L.joga(m, 4, 'atr2'), 'e anda'); L.fechaTudo({ c: [d] });
     }
     L.fechaTudo(m);
   },

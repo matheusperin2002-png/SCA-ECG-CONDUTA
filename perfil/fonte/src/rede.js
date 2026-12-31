@@ -16,7 +16,7 @@ const ID = /^[0-9a-f]{12}$/;
 const MAX = 6;
 const MAX_NOME = 14;
 
-const ESPERA_SALA = 60000;                                     // na sala de espera, quem some guarda o lugar por este tempo
+const ESPERA_SALA = 600000;                                    // na sala de espera, quem some guarda o lugar por este tempo
 const EXPIRA = 7500;                                           // sem notícia por esse tempo, o aparelho saiu do ar
 const TEMPOS = {
   EXPIRA,
@@ -111,6 +111,11 @@ const Sala = {
         sinc = 0;
         if (eu) { guardaEm = agora; if (haNova) P = { ...P, m: maior.m + 1, r: P.r + 1 }; }
       }
+    }
+    if (eu && !sinc) {
+      const alta = R.pares.filter(p => p.s && !p.fora && Sala.pos(P, p.id) < 9 && Sala.chaveCerta(p.x)).reduce((m, p) => Sala.compara(p.x, m) > 0 ? p.x : m, Sala.chave(P));
+      const c = Sala.chave(P);
+      if (alta.m > c.m && (alta.g - c.g || alta.v - c.v) <= 0) P = { ...P, m: alta.m + 1, r: P.r + 1 };
     }
     // 3. falta guardião: o primeiro da lista à vista assume, se ninguém disser que ainda ouve o guardião
     const falta = P.gu !== id && !visto;
@@ -352,7 +357,8 @@ raiz.Sala = Sala;
 
 /* ---------- 2. a ligação entre os celulares ---------- */
 
-const SERVICOS = raiz.PERFIL_SERVICOS || ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
+// Três serviços públicos ao mesmo tempo: basta um funcionar. O terceiro usa a porta comum da internet, para o Wi-Fi que fecha as outras.
+const SERVICOS = raiz.PERFIL_SERVICOS || ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://mqtt.eclipseprojects.io:443/mqtt'];
 const RAIZ = 'perfil-da-virada/v1/';
 const LIMITE = 90000;                                          // tamanho máximo de uma mensagem aceita
 
@@ -452,7 +458,7 @@ raiz.salaPublica = () => {
   for (const endereco of SERVICOS) {
     const c = raiz.mqtt.connect(endereco, {
       clientId: 'perfil_' + eu + '_' + clientes.length + '_' + Math.floor(Math.random() * 1e6).toString(36),
-      clean: true, keepalive: 20, reconnectPeriod: 1500, connectTimeout: 8000, resubscribe: false,
+      clean: true, keepalive: 20, reconnectPeriod: 1500, connectTimeout: 8000, resubscribe: false, reconnectOnConnackError: true,
     });
     clientes.push(c);
     c.on('connect', () => { c.ecoEm = Date.now(); confereRede(); if (canal) c.subscribe(RAIZ + canal + '/+', { qos: 0 }, () => manda()); });
@@ -481,7 +487,7 @@ raiz.salaPublica = () => {
       acordouEm = Date.now();
       prova = 0; desdeN = n; ouviu = acordouEm;
       for (const g of gente.values()) { g.velho = true; g.t = acordouEm; }
-      clientes.forEach(c => { c.ecoEm = acordouEm - MUDO + 2500; if (!c.connected && !c.reconnecting) c.reconnect(); });
+      clientes.forEach(c => { c.ecoEm = acordouEm - MUDO + 2500; if (!c.connected && !c.reconnecting && c.stream) c.stream.destroy(); });
       setTimeout(largaMortos, 2600);
     },
     presence(p) {

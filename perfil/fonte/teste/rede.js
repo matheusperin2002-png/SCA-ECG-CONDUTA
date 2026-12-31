@@ -188,7 +188,7 @@ async function espera(f, ms, msg) {
       if (A.v !== S.v) continue;
       const quem = agem.filter(i => A.eq[i].tipo === 'gente' && i < ng);
       if (!quem.length || (A.fase === 'numero' && A.eq[A.vez].tipo === 'maquina')) {   // máquina: só esperar
-        if (rnd() < 0.5 && c[0].tem('[data-a=ja]')) await c[0].toca('[data-a=ja]');
+        if (rnd() < 0.5 && c[0].tem('[data-a=ja]')) await c[0].toca('[data-a=ja]').catch(() => {});   // o botão some se a máquina jogou antes
         await espera(() => est(c[0]).v > S.v, 4000, onde + ': a máquina não jogou');
         await todos(S.v + 1, 5000, onde);
         continue;
@@ -203,6 +203,7 @@ async function espera(f, ms, msg) {
           void de;
         }
         for (const p of vivos().slice(1)) if (p.d.querySelector('[data-a=assume]')) falha(onde + ': convidado pode mandar a máquina assumir');
+        await espera(() => !c[0].d.body.classList.contains('travado'), 3000, onde + ': a tela do dono não destravou');
         await c[0].toca('[data-a=assume]');
         await espera(() => est(c[0]).eq[i].tipo === 'maquina' && est(c[0]).eq[i].era === 'gente', 3000, onde + ': a máquina não assumiu');
         conta.assumiu++;

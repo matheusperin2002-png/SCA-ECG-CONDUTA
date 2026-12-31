@@ -42,12 +42,18 @@ O que a ESPEC deixava em aberto, e como ficou.
 - Quem está ligado só a um dos dois serviços, e o guardião só ao outro, vê a mesa (alguém repete), mas a jogada dele não chega.
 - Se quem criou a sala não volta mais, a partida vai até o fim, mas só ele pode começar outra.
 
+- **Mesa velha não derruba a nova.** Se um aparelho volta com mandato maior e menos jogo (pegou a mesa e saiu sem ninguém saber), quem está guardando sobe o mandato acima dele e a partida segue de onde está.
+- **O piloto não muda de mão o que era da pessoa.** "Próxima rodada" continua sendo dela (o piloto espera 12 s e segue), a tela de conferir palpite continua aparecendo, e entrar ou sair do piloto não pisca a tela de ninguém.
+- **Tela acesa** desde a sala de espera, pedida de novo a cada toque, porque o iPhone só aceita o pedido logo depois de um toque.
+- **Três serviços públicos** ao mesmo tempo; o terceiro usa a porta 443, para o Wi-Fi que fecha as outras. Basta um funcionar.
+- **O link** termina em `?v=1` para o caso de um aplicativo grudar algo no endereço.
+
 ## Uma aba por aparelho
 - A última aba que abriu a sala manda (marca `perfil-virada/dona` no armazenamento). A outra para, não publica mais nada e mostra "O jogo está aberto em outra aba", com "Usar nesta aba", que pega a mesa guardada, a mais nova.
 - O guardado nunca é trocado por uma mesa mais velha. Se o celular apagar sem gravar as últimas jogadas, ele recebe a mesa de volta de quem a tem.
 
 ## Sala de espera
-- Quem some guarda o lugar por 60 s. Se a partida começar nesse tempo, o lugar é dele quando voltar. Só quem criou a sala vê a marca.
+- Quem some guarda o lugar por 10 minutos, para os outros não notarem a saída. Se a partida começar nesse tempo, o lugar é dele quando voltar. Só quem criou a sala vê a marca.
 - O mesmo nome por outro aparelho, com o antigo fora, fica no mesmo lugar.
 - "Tirar" pede confirmação e vale para aquela entrada: se foi engano, a pessoa digita o código de novo.
 - A recusa (nome repetido, sala cheia, tirado) diz a qual entrada responde; uma recusa atrasada não derruba quem já trocou o nome.

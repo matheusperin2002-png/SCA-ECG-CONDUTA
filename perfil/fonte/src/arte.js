@@ -102,7 +102,7 @@ const AGUA = 372;
 function cartaz(festa) {
   return `<svg class="cena" viewBox="0 0 390 620" aria-hidden="true">
   <path d="M0 0h390v620H0z" fill="#052f37"/><path d="M0 214h390v170H0z" fill="#0a4953"/><path d="M0 300h390v80H0z" fill="#10626d"/>
-  <g fill="#cfe9ea"><circle cx="34" cy="150" r="1.5"/><circle cx="118" cy="30" r="1.4"/><circle cx="352" cy="120" r="1.5"/><circle cx="296" cy="26" r="1.3"/><circle cx="20" cy="222" r="1.4"/><circle cx="270" cy="286" r="1.3"/></g>
+  <g fill="#cfe9ea"><circle cx="366" cy="64" r="1.5"/><circle cx="118" cy="30" r="1.4"/><circle cx="352" cy="120" r="1.5"/><circle cx="296" cy="26" r="1.3"/><circle cx="20" cy="222" r="1.4"/><circle cx="270" cy="286" r="1.3"/></g>
   ${festa ? fogo(52, 82, 50, 18, '#ff8a1f') + fogo(340, 80, 52, 18, '#ffd95a', 0.1) + fogo(196, 288, 60, 20, '#ffffff', 0.1) + fogo(70, 262, 42, 14, '#ffd95a', 0.2) + fogo(322, 258, 44, 14, '#ff8a1f', 0.1)
     : fogo(318, 218, 64, 20, '#ff8a1f', 0.08) + fogo(196, 272, 44, 16, '#ffffff', 0.1) + `<g class="so-alta">${fogo(66, 276, 38, 14, '#ffd95a')}</g>`}
   <path d="M0 ${AGUA - 10}C60 ${AGUA - 40} 120 ${AGUA - 16} 190 ${AGUA - 26}S330 ${AGUA - 44} 390 ${AGUA - 18}V${AGUA + 6}H0z" fill="#063a43"/>

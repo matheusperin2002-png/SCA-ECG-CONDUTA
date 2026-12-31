@@ -16,7 +16,7 @@ const conta = { historias: 0, saidas: 0, comAviso: 0, semAviso: 0, voltas: 0, tr
 let detalhe = '';
 const falha = m => { falhas.push(m); if (falhas.length < 15) console.log('FALHA', detalhe, m); };
 const CALADA = 5500;
-const PARADA = 60000 + T.EXPIRA + 30000;                       // o previsto: um minuto do piloto, a notícia que falta e a troca
+const PARADA = 60000 + T.EXPIRA + 60000;                       // o previsto: um minuto do piloto, a notícia que falta e a troca
 
 class Mundo {
   constructor(sem) { this.rnd = M.sorteador(sem); this.t = 1e6; this.fila = []; this.k = 0; this.ap = []; this.uid = 0; this.donoDaJogada = new Map(); this.perde = 0; this.atraso = 200; this.dup = 0; }

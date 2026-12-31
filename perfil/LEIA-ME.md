@@ -2,7 +2,9 @@
 
 Jogo de adivinhar por dicas para a noite de réveillon, feito para jogar no celular. São 202 cartas em cinco categorias (Pessoa, Lugar, Coisa, Ano e Digital), com 18 dicas e 2 números especiais cada uma, e um tabuleiro 3D em volta de um lago, com o Cristo no fim da trilha.
 
-Para jogar, abra o `index.html` desta pasta num navegador. É um arquivo só, com tudo dentro.
+Abrir: https://htmlpreview.github.io/?https://github.com/matheusperin2002-png/SCA-ECG-CONDUTA/blob/trunfo/perfil/index.html?v=1
+
+O `index.html` é um arquivo só, com tudo dentro. Com vários celulares, eles se ligam por serviços públicos de mensagens: use só o primeiro nome.
 
 ## Três jeitos de jogar
 - **Num celular só:** o aparelho passa de mão em mão.

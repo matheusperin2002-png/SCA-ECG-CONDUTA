@@ -11,7 +11,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--funda); }
+html { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--funda); }
 body { margin: 0; background: var(--funda); color: var(--branco); font: 500 17px/1.4 var(--texto); color-scheme: dark; overflow-x: hidden; overflow-x: clip; -webkit-user-select: none; user-select: none; }
 body:has(.veu), body:has(#palco:not([hidden])) { overflow: hidden; }
 h1, h2, h3, p, ul, ol, fieldset, legend { margin: 0; padding: 0; border: 0; }
@@ -64,7 +64,7 @@ body.travado #tela .b, body.travado .folha .b, body.travado #palco-baixo .b, bod
 .placar em { font-style: normal; font-weight: 500; font-size: 13px; }
 .placar[style*="--cols:4"] em { display: none; }
 .placar b { font-size: 17px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
-.placar span { grid-column: 1 / -1; font-size: 13px; font-stretch: 78%; font-weight: 600; line-height: 1.1; color: var(--nevoa); overflow-wrap: anywhere; hyphens: none; }
+.placar span { grid-column: 1 / -1; font-size: 14px; font-stretch: 78%; font-weight: 600; line-height: 1.1; color: var(--nevoa); overflow-wrap: anywhere; hyphens: none; }
 .placar .vez { background: var(--branco); color: var(--tinta); }
 .placar .vez span { color: var(--tinta); }
 .placar .fora > :not(.sumiu) { opacity: .55; }                  /* só na tela de quem criou a sala */

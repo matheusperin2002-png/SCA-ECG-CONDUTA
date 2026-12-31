@@ -38,7 +38,8 @@ function confereTela(p, modo, onde) {
   if (!t.includes('Lê as dicas: ' + S.eq[S.med].nome)) falha(`${onde}: ${S.fase} sem dizer quem está na mediação`);
   const u = S.carta ? S.carta.abertas.length : 0;
   if (['numero', 'palpite', 'palpiteFicha', 'perdeu', 'julga'].includes(S.fase)) {
-    if (!t.includes(u ? `Acertar agora vale ${20 - u} ${20 - u === 1 ? 'casa' : 'casas'}` : 'Acertar com 1 número vale 19 casas')) falha(`${onde}: ${S.fase} sem o valor certo (${20 - u})`);
+    const falta = ['numero', 'perdeu'].includes(S.fase) && u < 20, k = falta ? u + 1 : u, vale = `vale ${20 - k} ${20 - k === 1 ? 'casa' : 'casas'}`;
+    if (!t.includes(falta ? `Acertar com ${k} ${k === 1 ? 'número' : 'números'} ${vale}` : `Acertar agora ${vale}`)) falha(`${onde}: ${S.fase} sem o valor certo (${20 - k})`);
     if (!t.includes(`${u} de 20`)) falha(`${onde}: ${S.fase} sem a quantidade de números abertos`);
     const da = S.fase === 'palpiteFicha' ? S.fichaDe : S.vez;
     if (!t.includes(S.eq[da].nome) && da !== eu) falha(`${onde}: ${S.fase} não diz de quem é a vez`);
