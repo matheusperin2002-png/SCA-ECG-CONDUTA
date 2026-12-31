@@ -16,9 +16,9 @@
   --r:18px;--fonte:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden}
 body{margin:0;min-height:100dvh;font-family:var(--fonte);color:#fff;background:radial-gradient(120% 80% at 50% 0%,#12566c 0%,var(--fundo) 45%,var(--fundo2) 100%) fixed;line-height:1.35;overflow-x:hidden}
-#app{max-width:520px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom))}
+#app{overflow-wrap:anywhere;max-width:520px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom))}
 h1,h2,h3,p{margin:0}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
 button:disabled{opacity:.45;cursor:default}
@@ -404,7 +404,7 @@ const fmt=(n,ano)=>ano?String(n):Number(n).toLocaleString('pt-BR');
 function extenso(n){
   for(const [v,s,p] of [[1e12,'trilhão','trilhões'],[1e9,'bilhão','bilhões'],[1e6,'milhão','milhões']])if(n>=v){
     const x=n/v,a=Math.round(x*100)/100;
-    return (a===x?'':'quase exatos ').replace('quase exatos ','≈ ')+a.toLocaleString('pt-BR',{maximumFractionDigits:2})+' '+(a<2?s:p);
+    return (a===x?'':'≈ ')+a.toLocaleString('pt-BR',{maximumFractionDigits:2})+' '+(a<2?s:p);
   }
   return '';
 }
@@ -421,7 +421,9 @@ let meuId=guarda.le('pato3-id');
 if(!/^[0-9a-f]{12}$/.test(meuId||'')){meuId=[...crypto.getRandomValues(new Uint8Array(6))].map(x=>x.toString(16).padStart(2,'0')).join('');guarda.poe('pato3-id',meuId)}
 let mudo=guarda.le('pato3-mudo')===true;
 // rede
-let digitando=false;
+let digitando=false,travaAte=0,revEm=0;
+// toques de jogo: ficam travados por um instante quando a tela muda, para um toque duplo nao acertar o botao que acabou de aparecer
+const TOQUES_DE_JOGO=new Set(['q','tec-abre','tec-ok','duvida','mosca','conf-sim','conf-nao','ac','ap','mt','rc','nx','k','kb','virg','mult','rap','comeca-rede','denovo']);
 let sala=null,pares=[],ligado=false,P=null,souHost=false,cod='',minhaAcao=null,entrouEm=0,codDigitado='',animou=0,trava=null,ac=null;
 
 const salvaCfg=()=>guarda.poe('pato3-cfg',cfg);
@@ -533,7 +535,8 @@ function processa(){
       const ids=[meuId],nomes=[nome];
       for(let i=1;i<P.ids.length;i++)if(vivos.has(P.ids[i])){ids.push(P.ids[i]);nomes.push(vivos.get(P.ids[i]))}
       for(const [id,nm] of vivos)if(!ids.includes(id)&&ids.length<10){ids.push(id);nomes.push(nm)}
-      if(JSON.stringify([ids,nomes])!==JSON.stringify([P.ids,P.nomes])){P={...P,ids,nomes};mudou=true}
+      const nn=semRepetir(nomes);
+      if(JSON.stringify([ids,nn])!==JSON.stringify([P.ids,P.nomes])){P={...P,ids,nomes:nn};mudou=true}
     }else for(let k=0;k<40;k++){
       const p=pares.find(p=>P.ids.includes(p.id)&&aceita(P.ids.indexOf(p.id),p.a));if(!p)break;
       P={...P,S:M.aplica(P.S,P.ids.indexOf(p.id),{t:p.a.t,x:p.a.x},resp)};mudou=true;
@@ -551,11 +554,14 @@ function processa(){
     if(tela==='sala'||tela==='jogo')desenha();
   }
 }
-function sairDaRede(){cod='';P=null;S=null;souHost=false;minhaAcao=null;pares=[];anuncia();salvaRede();marca('')}
+function sairDaRede(apaga){cod='';P=null;S=null;souHost=false;minhaAcao=null;pares=[];anuncia();if(apaga)guarda.poe('pato3-rede',null);marca('')}
 
 /* ---------- telas ---------- */
 function desenha(){
-  if(S&&ui.v!==S.v){ui=uiNovo();ui.v=S.v}
+  if(S&&ui.v!==S.v){
+    ui=uiNovo();ui.v=S.v;travaAte=Date.now()+450;
+    if(S.fase==='rev'){revEm=Date.now();setTimeout(()=>{if(tela==='jogo')desenha()},1550)}
+  }
   document.body.dataset.t=tela;digitando=false;
   $('#app').innerHTML=({inicio:tInicio,mesa:tMesa,rede:tRede,sala:tSala,jogo:tJogo,regras:tRegras})[tela]();
   document.body.dataset.tec=digitando?'1':'';
@@ -571,7 +577,7 @@ function tInicio(){
   <button class="b prim" data-a="ir-mesa">Jogar num celular só</button>
   <button class="b" data-a="ir-rede">Cada um no seu celular</button>
   ${temMesa?`<button class="b" data-a="continuar">Continuar a partida (rodada ${m.S.r+1} de ${m.S.op.rod})</button>`:''}
-  ${r&&CODIGO.test(r.cod||'')?`<button class="b" data-a="volta-rede">Voltar para a partida ${esc(r.cod)}</button>`:''}
+  ${r&&CODIGO.test(r.cod||'')&&nome.trim()?`<button class="b" data-a="volta-rede">Voltar para a partida ${esc(r.cod)}</button>`:''}
   <button class="b liso" data-a="ir-regras">Como se joga</button></div>
   <p class="rodape">Edição caseira, não oficial · ${CARTAS.length} cartas e ${CARTAS.length*6} perguntas novas, conferidas em dezembro de 2026</p></section>`;
 }
@@ -686,7 +692,7 @@ function tJogo(){
   return h+`<div class="acoes">${a}</div>`+folha();
 }
 function fonteHTML(per){
-  const m=String(per.f||'').match(/^(.*?)\s*(https?:\/\/\S+)\s*$/);
+  const m=String(per.f||'').match(/^(.*?)\s*(https?:\/\/[^\s;,)]+)/);
   const nomeF=esc(m?(m[1]||m[2].replace(/^https?:\/\/(www\.)?/,'').split('/')[0]):per.f||'');
   return `<p class="fonte">Fonte: ${m?`<a href="${esc(m[2])}" target="_blank" rel="noopener noreferrer">${nomeF}</a>`:nomeF}${per.d&&per.d!=='fixo'?' · dado de '+esc(per.d):''}</p>`;
 }
@@ -702,14 +708,16 @@ function revHTML(c,per,selo,posso){
   <div class="linha"><span>Palpite de ${nm(r.contra)}</span><b>${fmt(r.g,per.a)}</b></div>
   <div class="resp"><small>Resposta</small><b id="conta" data-v="${r.r}" data-ano="${per.a?1:''}">${fmt(r.r,per.a)}</b><span>${r.r>=1e6?extenso(r.r)+' · ':''}${esc(per.u)}</span></div>
   ${v}<p class="nota">${esc(per.n)}</p>${fonteHTML(per)}</div>
-  <div class="acoes">${minhaAcao?`<div class="espera">Enviando…</div>`:posso?`<button class="b prim" data-a="nx">${ultimaRod?'Ver o resultado':`Próxima rodada · começa ${nm(r.de)}`}</button>`:`<div class="espera">${nm(S.vez)} toca para continuar…</div>`}</div>`;
+  <div class="acoes">${minhaAcao?`<div class="espera">Enviando…</div>`:posso?`<button class="b prim" data-a="nx"${Date.now()-revEm<1500?' disabled':''}>${ultimaRod?'Ver o resultado':`Próxima rodada · começa ${nm(r.de)}`}</button>`:`<div class="espera">${nm(S.vez)} toca para continuar…</div>`}</div>`;
 }
 function fimHTML(){
   const R=M.placar(S),pd=R.perdedores,nomes=pd.map(i=>esc(S.jog[i]));
   const titulo=pd.length===0?'Ninguém levou carta!':pd.length===1?nomes[0]:nomes.slice(0,-1).join(', ')+' e '+nomes[nomes.length-1];
-  const col=S.op.pontos||S.op.dobrei;
+  const topo1=Math.max(...R.linhas.map(x=>x[R.chave])),empate=S.mp<0&&pd.length>0&&R.linhas.filter(x=>x[R.chave]===topo1).length>1;
+  const col=S.op.pontos||S.op.dobrei||empate;
   return `<div class="carta fim">${PATO}<p class="quem">${pd.length===0?'Todo mundo venceu':pd.length===1?'O Pato da Mesa é':'Empate: os Patos da Mesa são'}</p><h2>${titulo}</h2>
   ${S.mp>=0?'<p class="nota">Errou o “Na mosca!” e levou a pilha inteira.</p>':pd.length?'<p class="nota">Todos os outros venceram.</p>':''}
+  ${empate?`<p class="fonte">${S.op.pontos?'Empate em patos: perde quem tem mais cartas.':'Empate em cartas: perde quem tem mais pontos de pato nas cartas que levou.'}${pd.length>1?' Continuou empatado, então perdem juntos.':''}</p>`:''}
   <table class="tab"><tr><th>Jogador</th><th>Cartas</th>${col?'<th>Patos</th>':''}${S.op.dobrei?'<th>Dobrei</th>':''}</tr>
   ${R.ordem.map(x=>`<tr class="${pd.includes(x.i)?'p':''}"><td>${esc(x.nome)}</td><td>${x.cartas}</td>${col?`<td>${x.liq}</td>`:''}${S.op.dobrei?`<td>${x.dob}</td>`:''}</tr>`).join('')}</table></div>
   <div class="acoes">${modo==='mesa'||souHost?`<button class="b prim" data-a="denovo">Jogar de novo</button>`:`<div class="espera">Esperando ${esc(P.nomes[0])} começar outra partida</div>`}<button class="b" data-a="sair">Voltar ao início</button></div>`;
@@ -720,7 +728,7 @@ function folha(){
   ${modo==='mesa'&&ant&&S.fase!=='fim'?`<button class="b pq" data-a="desfaz">Desfazer a última jogada</button>`:''}
   <button class="b pq" data-a="ir-regras">Como se joga</button>
   <button class="b pq" data-a="mudo">${mudo?'Ligar o som':'Desligar o som'}</button>
-  <button class="b pq" data-a="sair">${modo==='mesa'?'Voltar ao início (a partida fica guardada)':'Sair da partida'}</button>
+  <button class="b pq" data-a="sair">${modo==='mesa'||!souHost?'Voltar ao início (a partida fica guardada)':'Voltar ao início (os outros esperam você voltar)'}</button>
   <button class="b liso" data-a="fecha">Fechar</button></div></div>`;
 }
 function tRegras(){
@@ -754,7 +762,9 @@ function conta(){
 
 /* ---------- toques ---------- */
 function ir(t){if(t==='regras')telaAnt=tela;tela=t;ui.menu=false;ui.erro='';desenha();scrollTo(0,0)}
-function nomesDaMesa(){const v=[];for(let i=0;i<cfg.n;i++){const n=String(cfg.nomes[i]||'').trim().slice(0,12);v.push(n||'Jogador '+(i+1))}return v}
+// dois nomes iguais na mesa: o segundo ganha um numero
+function semRepetir(v){const r=[];for(const n of v){let x=n,k=2;while(r.includes(x))x=n.slice(0,10)+' '+k++;r.push(x)}return r}
+function nomesDaMesa(){const v=[];for(let i=0;i<cfg.n;i++){const n=String(cfg.nomes[i]||'').trim().slice(0,12);v.push(n||'Jogador '+(i+1))}return semRepetir(v)}
 const opDaCfg=()=>({rod:cfg.rod,pontos:cfg.pontos,dobrei:cfg.dobrei,apostar:cfg.apostar,mosca:cfg.mosca});
 function entraNaRede(c,host){
   modo='rede';cod=c;souHost=host;minhaAcao=null;pares=[];S=null;entrouEm=Date.now();
@@ -768,8 +778,11 @@ function voltaParaRede(r){
   setTimeout(()=>{if(tela==='sala'||tela==='jogo')desenha()},5200);setTimeout(()=>{if(tela==='sala'&&!P)desenha()},9200);
 }
 document.addEventListener('click',e=>{
+  if(!mudo&&!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch{}}
   const b=e.target.closest('[data-a]');if(!b||b.disabled)return;
   const a=b.dataset.a,x=b.dataset.x,u=S?M.ultimo(S):null;
+  if(TOQUES_DE_JOGO.has(a)&&Date.now()<travaAte)return;
+  if(a==='nx'&&Date.now()-revEm<1500)return;
   switch(a){
     case 'ir-inicio':ir('inicio');break;
     case 'ir-mesa':ir('mesa');break;
@@ -788,7 +801,7 @@ document.addEventListener('click',e=>{
       if(!nome){ui.erro='Escreva seu nome primeiro.';desenha();scrollTo(0,0);break}
       if(!window.salaPublica||!window.mqtt){ui.erro='Este endereço não deixa ligar os celulares. Abra o jogo pelo link do convite.';desenha();scrollTo(0,0);break}
       if(a==='cria'){const s=crypto.getRandomValues(new Uint8Array(4));entraNaRede([...s].map(v=>LETRAS[v%24]).join(''),true)}
-      else{const c=codDigitado.toUpperCase().replace(/[^A-Z]/g,'');if(!CODIGO.test(c)){ui.erro='O código tem 4 letras.';desenha();scrollTo(0,0);break}entraNaRede(c,false)}
+      else{const c=codDigitado.toUpperCase().replace(/[^A-Z]/g,'');if(!CODIGO.test(c)){ui.erro=/[IO]/.test(c)?'Confira o código: ele nunca tem as letras I e O.':'O código tem 4 letras.';desenha();scrollTo(0,0);break}entraNaRede(c,false)}
       break;
     }
     case 'convida':{
@@ -799,16 +812,16 @@ document.addEventListener('click',e=>{
     }
     case 'comeca-rede':if(souHost&&P&&!P.S&&P.ids.length>=2){P={...P,g:P.g+1,S:novaPartida(P.nomes,P.op)};S=P.S;ui=uiNovo();notaMudanca(null,S);salvaRede();anuncia();ir('jogo')}break;
     case 'q':ag({t:'e',x:+x});break;
-    case 'tec-abre':ui.tec=true;ui.txt='';ui.mult=1;desenha();break;
+    case 'tec-abre':ui.tec=true;ui.txt='';ui.mult=1;travaAte=Date.now()+300;desenha();break;
     case 'tec-fecha':ui.tec=false;ui.txt='';ui.mult=1;desenha();break;
-    case 'k':{if(ui.txt.replace(',','').length>=16||(ui.txt.includes(',')&&ui.txt.split(',')[1].length>=3))break;ui.txt=ui.txt==='0'?x:ui.txt+x;desenha();break}
+    case 'k':{if(ui.txt.replace(',','').length>=15||(ui.txt.includes(',')&&ui.txt.split(',')[1].length>=3))break;ui.txt=ui.txt==='0'?x:ui.txt+x;desenha();break}
     case 'kb':ui.txt=ui.txt.slice(0,-1);desenha();break;
     case 'virg':if(ui.mult>1&&!ui.txt.includes(',')){ui.txt=(ui.txt===''?'0':ui.txt)+',';desenha()}break;
     case 'mult':{const m=+x;ui.mult=ui.mult===m?1:m;if(ui.mult===1)ui.txt=ui.txt.split(',')[0];desenha();break}
     case 'rap':if(u){const v=x==='1'?u[1]+1:x==='10a'?u[1]+10:u[1]*(+x);if(v<=M.MAXV){ui.txt=String(v);ui.mult=1;desenha()}}break;
     case 'tec-ok':{const v=valorTec();if(v>=1&&v<=M.MAXV&&(!u||v>u[1]))ag({t:'p',x:v});break}
-    case 'duvida':ui.conf='d';desenha();break;
-    case 'mosca':ui.conf='m';desenha();break;
+    case 'duvida':ui.conf='d';travaAte=Date.now()+350;desenha();break;
+    case 'mosca':ui.conf='m';travaAte=Date.now()+350;desenha();break;
     case 'conf-nao':ui.conf=null;desenha();break;
     case 'conf-sim':ag({t:ui.conf==='m'?'m':'d'});break;
     case 'ac':case 'ap':case 'mt':case 'rc':ag({t:a});break;
@@ -822,7 +835,7 @@ document.addEventListener('click',e=>{
       else if(souHost){P={...P,S:null};S=null;salvaRede();anuncia();ir('sala');processa()}
       break;
     case 'sair':
-      if(modo==='rede')sairDaRede();else if(S&&S.fase==='fim'){S=null;ant=null;salvaMesa()}
+      if(modo==='rede')sairDaRede(!S||S.fase==='fim');else if(S&&S.fase==='fim'){S=null;ant=null;salvaMesa()}
       modo=null;ir('inicio');break;
   }
 });
@@ -842,6 +855,8 @@ document.addEventListener('input',e=>{
   }
   desenha();
 })();
+// link de convite aberto com o jogo ja aberto na mesma aba
+addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1)).toUpperCase();if(CODIGO.test(h)&&(tela==='inicio'||tela==='rede')&&h!==cod){codDigitado=h;ir('rede')}});
 window.PATO={estado:()=>S,sala:()=>P,pares:()=>pares};
 })();</script>
 </body>

@@ -46,6 +46,7 @@ with sync_playwright() as p:
         while True:
             passos += 1
             if passos > 4000: falha('travou'); break
+            pg.wait_for_timeout(480)
             S = est(); v0 = S['v']
             if S['jog'] != nomes: falha(f'nomes {S["jog"]} x {nomes}')
             if S['fase'] == 'fim': break
@@ -63,13 +64,13 @@ with sync_playwright() as p:
                     foto('04-primeiro-palpite' if not u else '09-recuou')
                 k = rnd.random()
                 if u and not S['obr'] and (k < .3 or u[1] >= 10**15):
-                    foto('06-vez'); pg.click('[data-a=duvida]'); foto('07-confirma'); 
+                    foto('06-vez'); pg.click('[data-a=duvida]'); pg.wait_for_timeout(380); foto('07-confirma'); 
                     if rnd.random() < .15: pg.click('[data-a=conf-nao]'); continue
                     pg.click('[data-a=conf-sim]')
                 elif u and not S['obr'] and S['op']['mosca'] and (k < .36 or (u[1] == r and k < .8)):
-                    pg.click('[data-a=mosca]'); foto('07b-mosca'); pg.click('[data-a=conf-sim]')
+                    pg.click('[data-a=mosca]'); pg.wait_for_timeout(380); foto('07b-mosca'); pg.click('[data-a=conf-sim]')
                 else:
-                    if not teclado: pg.click('[data-a=tec-abre]')
+                    if not teclado: pg.click('[data-a=tec-abre]'); pg.wait_for_timeout(330)
                     mn = u[1] if u else 0
                     modo = rnd.random()
                     if u and modo < .2: pg.click('.rap [data-a=rap][data-x="1"]'); alvo = mn + 1
@@ -159,7 +160,7 @@ with sync_playwright() as p:
                 for i in range(nj):
                     titulo = pg.inner_text('.fim h2')
                     if (nomes[i] in titulo) != (i in esp) and len(set(nomes)) == nj and not any(nomes[i] in n and n != nomes[i] for n in nomes): falha(f'pato da mesa: {titulo} x {[nomes[k] for k in esp]}')
-            pg.click('[data-a=denovo]')
+            pg.wait_for_timeout(480); pg.click('[data-a=denovo]')
             if est()['fase'] != 'esc' or est()['r'] != 0: falha('jogar de novo')
         ctx.close()
         print(f'partida {g+1}: {nj} jogadores, {rod} rodadas, modulos {[k for k in mods if mods[k]]}, passos {passos}')

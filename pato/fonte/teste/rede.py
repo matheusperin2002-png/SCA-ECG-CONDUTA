@@ -64,6 +64,7 @@ try:
         while True:
             passos += 1
             if passos > 600: falha('travou'); break
+            time.sleep(.48)
             S = est(h)
             if S['fase'] == 'fim': break
             vez = S['vez']; pg = pags[vez]
@@ -81,10 +82,10 @@ try:
                 u = S['pal'][-1] if S['pal'] else None
                 r = h.evaluate(f"CARTAS[{S['bar'][S['r']]}].p[{S['q']}].r")
                 k = rnd.random()
-                if u and not S['obr'] and (k < .33 or u[1] >= 10**15): pg.click('[data-a=duvida]'); pg.click('[data-a=conf-sim]')
-                elif u and not S['obr'] and S['op']['mosca'] and k < .38: pg.click('[data-a=mosca]'); pg.click('[data-a=conf-sim]')
+                if u and not S['obr'] and (k < .33 or u[1] >= 10**15): pg.click('[data-a=duvida]'); pg.wait_for_timeout(380); pg.click('[data-a=conf-sim]')
+                elif u and not S['obr'] and S['op']['mosca'] and k < .38: pg.click('[data-a=mosca]'); pg.wait_for_timeout(380); pg.click('[data-a=conf-sim]')
                 else:
-                    if not pg.query_selector('.tec'): pg.click('[data-a=tec-abre]')
+                    if not pg.query_selector('.tec'): pg.click('[data-a=tec-abre]'); pg.wait_for_timeout(330)
                     mn = u[1] if u else 0
                     alvo = min(10**15, mn + 1 + rnd.randint(0, max(1, r // 3)) if rnd.random() < .8 else mn * 2 + 1)
                     digita(pg, alvo); pg.click('[data-a=tec-ok]')
@@ -129,10 +130,10 @@ try:
         if len(ts) != 1: falha(f'celulares mostram patos diferentes: {ts}')
         if FOTO and g == 0: pags[1].screenshot(path='/home/claude/pato/teste/fotos/23-fim-convidado.png')
         # jogar de novo: todos voltam para a sala e a partida seguinte comeca
-        h.click('[data-a=denovo]')
+        time.sleep(.5); h.click('[data-a=denovo]')
         espera(lambda: all(q.query_selector('.codigo') for q in pags), 10, 'nem todos voltaram para a sala')
         espera(lambda: len(h.evaluate('PATO.sala().ids')) == nj, 12, 'sala incompleta no jogar de novo')
-        h.click('[data-a=comeca-rede]')
+        time.sleep(.5); h.click('[data-a=comeca-rede]')
         espera(lambda: all((est(q) or {}).get('fase') == 'esc' and est(q)['r'] == 0 for q in pags), 10, 'segunda partida nao comecou em todos')
         print(f'partida {g+1}: {nj} celulares, {rod} rodadas, modulos {[k for k in mods if mods[k]]}, passos {passos}, pato {ts}', flush=True)
         for c in ctxs: c.close()
