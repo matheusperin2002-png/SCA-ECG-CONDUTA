@@ -1103,7 +1103,7 @@ function tRegras() {
   <li><b>Contra a máquina.</b> Você escreve os palpites. A máquina também só vai pelas dicas.</li>
   <li><b>Cada um no seu celular.</b> Uma pessoa cria a sala e manda o código. Cada um só mexe na própria vez.</li></ul>
   <p>Ao escrever, acento, maiúscula e um errinho de digitação não atrapalham. Ano tem de ser exato.</p>
-  <p class="miudo">Edição caseira e não oficial, feita para jogar em família, sem fins comerciais. Perfil é um jogo da Grow; as cartas daqui são novas.</p></article>`;
+  <p class="miudo">Edição caseira e não oficial, feita para jogar em família, sem fins comerciais. Perfil é um jogo da Grow; as cartas daqui são novas. O lago, as ruas e os prédios do tabuleiro seguem o mapa do OpenStreetMap (© colaboradores do OpenStreetMap, licença ODbL); o Cristo e o pórtico foram postos ali para o jogo.</p></article>`;
 }
 
 /* ---------- menu, dicas e confirmações ---------- */

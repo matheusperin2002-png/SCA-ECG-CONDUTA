@@ -1,6 +1,6 @@
 # Perfil da Virada
 
-Jogo de adivinhar por dicas para a noite de réveillon, feito para jogar no celular. São 202 cartas em cinco categorias (Pessoa, Lugar, Coisa, Ano e Digital), com 18 dicas e 2 números especiais cada uma, e um tabuleiro 3D em volta de um lago, com o Cristo no fim da trilha.
+Jogo de adivinhar por dicas para a noite de réveillon, feito para jogar no celular. São 202 cartas em cinco categorias (Pessoa, Lugar, Coisa, Ano e Digital), com 18 dicas e 2 números especiais cada uma, e um tabuleiro em volta do Lago Municipal de Laranjeiras do Sul (PR), nas medidas do mapa, com o Cristo no fim da trilha.
 
 Abrir: https://htmlpreview.github.io/?https://github.com/matheusperin2002-png/SCA-ECG-CONDUTA/blob/trunfo/perfil/index.html?v=1
 
@@ -25,5 +25,7 @@ python3 build.py       # confere as cartas e monta em fonte/dist/
 bash teste/tudo.sh     # todos os testes (alguns minutos)
 ```
 Depois de montar, copie `fonte/dist/unico/index.html` para `index.html`, nesta pasta.
+
+O desenho do lago, das ruas e dos prédios segue o mapa do OpenStreetMap: © colaboradores do OpenStreetMap, licença ODbL (https://www.openstreetmap.org/copyright). O Cristo, o pórtico e a trilha de pedra foram postos ali para o jogo.
 
 Jogo caseiro, sem ligação com a Grow nem com o jogo de tabuleiro Perfil. As dicas e os desenhos são próprios.

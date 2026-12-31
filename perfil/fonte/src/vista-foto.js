@@ -181,12 +181,13 @@
     const mon = op.lugarDoMonumento ? op.lugarDoMonumento(traco) : { x: fim.x + 0.6, y: fim.topo + 2, z: fim.z - 6.1, topo: fim.topo + 8.4, raio: 2.9 };
 
     /** O que precisa caber na tela em cada câmera parada. */
+    const FORA = traco.real ? 1.05 : 0.55; // folga dos lados da trilha, para ninguém ficar colado na beira da tela
     const caixaDe = (c) => {
       const pts = [];
       if (c.nome === 'chegada') {
         pts.push([fim.x - 1.8, fim.topo, fim.z + 1.9], [fim.x + 1.8, fim.topo, fim.z + 1.9], [mon.x - 1.9, mon.topo + 1.2, mon.z], [mon.x + 1.9, mon.topo + 1.2, mon.z], [mon.x, mon.topo + 4.2, mon.z]);
       } else {
-        traco.lista.forEach((q) => [-1, 1].forEach((l) => pts.push([q.x + q.nx * q.larg * 0.55 * l, q.topo, q.z + q.nz * q.larg * 0.55 * l])));
+        traco.lista.forEach((q) => [-1, 1].forEach((l) => pts.push([q.x + q.nx * q.larg * FORA * l, q.topo, q.z + q.nz * q.larg * FORA * l])));
         pts.push([mon.x, mon.topo + 0.9, mon.z]);
       }
       const b = { x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9 };
@@ -358,7 +359,7 @@
 
     /* ---------- chão invisível: esconde o que o morro taparia ---------- */
     (function () {
-      const x0 = -13, z0 = -14, d = 0.42, nx = 63, nz = 64;
+      const x0 = traco.real ? -18 : -13, z0 = traco.real ? -25 : -14, d = traco.real ? 0.5 : 0.42, nx = traco.real ? 73 : 63, nz = traco.real ? 104 : 64;
       const pos = [], idx = [];
       for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
         const x = x0 + i * d, z = z0 + j * d;
@@ -438,7 +439,7 @@
           'void main(){',
           '  vec2 u = naFoto(); vec3 f = foto(u); vec3 l = luz(u, f); float g = gasta();',
           '  float px = 1.0 / uPxm;', // um ponto da tela, em metros
-          '  float w = max(0.045, 1.15 * px); float meia = 0.66;',
+          '  float w = max(0.045, 1.15 * px); float meia = ' + (traco.larg / 2).toFixed(4) + ';',
           '  float ponta = min(vD.x, vD.w - vD.x); float lado = meia - abs(vD.y);',
           '  float risco = 1.0 - smoothstep(w * 0.5, w * 0.5 + 0.7 * px + 0.012, ponta);',
           '  float beira = 1.0 - smoothstep(w, w + 0.7 * px + 0.012, lado);',
@@ -847,7 +848,7 @@
     })();
     const CORES = ['#ffa726', '#ff5a13', '#22dcc0', '#ffd77a', '#ff2f2f', '#3fb4ff', '#ff4f7b', '#a4ee3c'];
     /** Onde o céu começa na foto: sete graus acima do horizonte, por cima dos morros; com pouco céu, logo acima dele. */
-    const morros = (c) => { const acima = (g) => c.projeta(c.pos[0], c.pos[1] + g * 40, c.pos[2] - 40).y; const y = acima(0.12); return y > c.alt * 0.12 ? y : acima(0.02); };
+    const morros = (c) => { if (c.ceu > 0) return c.alt * c.ceu; const acima = (g) => c.projeta(c.pos[0], c.pos[1] + g * 40, c.pos[2] - 40).y; const y = acima(0.12); return y > c.alt * 0.12 ? y : acima(0.02); };
     /** Um estouro no pedaço de céu que está na tela agora, sem passar na frente do Cristo. fx de -1 a 1, fy de 0 (morros) a 1 (alto). */
     const soltaNoCeu = (t, fx, fy, tam, tipo, i1, i2, semente) => {
       const c = cams[ativa];
@@ -998,8 +999,8 @@
       const nomes = perto.filter((n) => n !== 'chegada' && !(fotos.get(n) && fotos.get(n).estado === 'falhou'));
       const tudo = [{ cam: 'geral', a: sA, b: sB }];
       if (!nomes.length && !naPraca) return tudo;
-      const minS = Math.min(...nomes.map((n) => cams[n].s0)), maxS = Math.max(...nomes.map((n) => cams[n].s1));
-      const de = (n) => (cams[n].s0 <= minS ? -99 : cams[n].s0 + JUNTA), ate = (n) => (cams[n].s1 >= maxS ? 999 : cams[n].s1 - JUNTA);
+      // só a câmera do começo (ou do fim) da trilha vale para antes (ou depois) do trecho dela; se faltar foto, a geral cobre o buraco
+      const de = (n) => (cams[n].s0 <= -traco.SAIDA + 0.5 ? -99 : cams[n].s0 + JUNTA), ate = (n) => (cams[n].s1 >= traco.total - 1 ? 999 : cams[n].s1 - JUNTA);
       const ve = (n, s) => s >= de(n) && s <= ate(n);
       /** Quão bem a câmera mostra quem está em s: grande e longe das beiradas da foto. */
       const mostra = (n, s) => {
@@ -1102,7 +1103,7 @@
         let h = Math.max(NA_GERAL, natural * 0.95 * pm);
         if (!g.andando) pes.forEach((q, j) => { if (j !== i && !gente[j].andando) h = Math.min(h, Math.max(Math.abs(q.x - pes[i].x) / 0.40, Math.abs(q.y - pes[i].y) / 0.60) * atual.esc); });
         h = Math.max(h, vizinhos > 4 ? 25 : vizinhos > 1 ? 30 : 34); // mais do que isso ninguém encolhe
-        g.quer = limita(h / (0.95 * pm), Math.min(natural, 1), 2.7);
+        g.quer = limita(h / (0.95 * pm), Math.min(natural, 1), traco.real ? 3.8 : 2.7);
       });
     };
     const corLuz = new THREE.Color();
@@ -1520,7 +1521,7 @@
     const cfg = raiz.PERFIL_CONFIG || {};
     if (!c || cfg.foto === false || !Array.isArray(c.cameras) || !c.cameras.some((k) => k.nome === 'geral') || !raiz.Gente || !raiz.THREE) return null;
     if (!imagensDaPagina) imagensDaPagina = criaImagens({ alternativa: cfg.cenario });
-    return { imagens: imagensDaPagina, cameras: c.cameras, Gente: raiz.Gente };
+    return { imagens: imagensDaPagina, cameras: c.cameras, traco: c.traco, Gente: raiz.Gente };
   }
   let aquecendo = false;
   /** Começa a baixar as imagens em segundo plano: a geral, a chegada, a máscara da água e depois as de perto. */

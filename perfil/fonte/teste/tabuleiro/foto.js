@@ -8,7 +8,8 @@ const path = require('path');
 const fs = require('fs');
 const { spawnSync } = require('child_process');
 const PASTA = process.env.PASTA || path.join(__dirname, 'img-foto');
-const CEN = process.env.CENARIO || path.join(__dirname, '../../cenario'); // CENARIO: outra pasta com cameras.json e img/
+const CEN = process.env.CENARIO || path.join(__dirname, '../../cenario2'); // CENARIO: outra pasta com cameras.json e img/
+const REAL = /cenario2\/?$/.test(CEN);
 const EQ = [
   { nome: 'Branco', cor: '#ffffff', forma: 'circulo' }, { nome: 'Laranja', cor: '#ff8a1f', forma: 'quadrado' }, { nome: 'Amarelo', cor: '#ffdd3c', forma: 'triangulo' },
   { nome: 'Rosa', cor: '#ff6fae', forma: 'estrela' }, { nome: 'Azul-claro', cor: '#7cc8ff', forma: 'cruz' }, { nome: 'Verde-limão', cor: '#b9e62a', forma: 'losango' },
@@ -93,7 +94,7 @@ function provisorio(c, traco, createCanvas) {
 const camerasDoArquivo = () => JSON.parse(fs.readFileSync(path.join(CEN, 'cameras.json'), 'utf8'));
 camerasDoArquivo().filter((c) => /^perto-/.test(c.nome)).forEach((c) => [80, 50, 120].forEach((casas) => {
   const Tab = require('../../src/tabuleiro.js'); // só as contas do traçado
-  const compr = Tab._teste.criaTracado(80, casas).lista[1].compr; // a foto usa a curva de 80 nos três tamanhos
+  const compr = (REAL ? require('../../src/traco-real.js').cria(casas) : Tab._teste.criaTracado(80, casas)).lista[1].compr; // a foto usa a curva de 80 nos três tamanhos
   const casa = (s) => Math.max(0, Math.min(casas, Math.round(s / compr + 0.5)));
   const meio = (c.s0 + c.s1) / 2, de = casa(meio - 3.2), para = casa(meio + 3.2);
   const vizinha = casa(meio + 1.2), outra = casa(meio - 0.6);
@@ -123,11 +124,12 @@ async function roda(nome) {
   global.THREE = require(NM + 'three/build/three.min.js');
   const criaEl = document.createElement;
   document.createElement = (t) => { const c = criaEl(t); const g = c.getContext; if (g) c.getContext = (n) => { const r = g(n); amb.preparaGL(); return r; }; return c; };
+  if (REAL) { const t = require('../../src/traco-real.js'); global.TracoReal = t; if (typeof window !== 'undefined') window.TracoReal = t; }
   const V = require('../../src/vista-foto.js');
   const Tabuleiro = require('../../src/tabuleiro.js');
   const Gente = require('../../cenario/gente.js');
   const cameras = JSON.parse(fs.readFileSync(path.join(CEN, 'cameras.json'), 'utf8'));
-  const traco80 = Tabuleiro._teste.criaTracado(80);
+  const traco80 = REAL ? global.TracoReal.cria(80) : Tabuleiro._teste.criaTracado(80);
   const tela = (im, w, h) => { const c = document.createElement('canvas'); c.width = w || im.width; c.height = h || im.height; c.interno.getContext('2d').drawImage(im, 0, 0, c.width, c.height); return c; };
   let falsas = 0;
   const imagens = { async pega(arq) {
@@ -143,7 +145,7 @@ async function roda(nome) {
   } };
   const el = amb.elemento(cena.l, cena.a);
   const t0 = process.hrtime.bigint();
-  const T = Tabuleiro.criar(el, { casas: cena.casas, interroga: inter(cena.casas), equipes: EQ.slice(0, cena.pos.length), pos: cena.pos, modo: 'foto', quieto: !!cena.quieto, foto: { imagens, cameras, Gente } });
+  const T = Tabuleiro.criar(el, { casas: cena.casas, interroga: inter(cena.casas), equipes: EQ.slice(0, cena.pos.length), pos: cena.pos, modo: 'foto', quieto: !!cena.quieto, foto: { imagens, cameras: cameras.filter((c) => !c.fora), Gente, traco: REAL ? 'real' : undefined } });
   const montagem = Number(process.hrtime.bigint() - t0) / 1e6;
   // o relógio é falso, mas a leitura das imagens é de verdade: dá tempo a ela sem andar o relógio
   const folego = async () => { for (let i = 0; i < 400; i++) { await new Promise((r) => setImmediate(r)); const v = T.depura().vista; if (!v._.fotos || ![...v._.fotos.values()].some((f) => f.estado === 'vindo') || cena.semImagem) break; await new Promise((r) => require('timers').setTimeout(r, 5)); } };

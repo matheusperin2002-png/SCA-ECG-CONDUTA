@@ -14,22 +14,24 @@ if (usa3d) {
   const criaEl = document.createElement;
   document.createElement = (t) => { const c = criaEl(t); const g = c.getContext; if (g) c.getContext = (n) => { const r = g(n); amb.preparaGL(); return r; }; return c; };
 }
+const TracoReal = usaFoto ? (globalThis.TracoReal = require('../../src/traco-real.js')) : null; // a foto usa a trilha do mapa de verdade
 if (usaFoto) require('../../src/vista-foto.js');
 const Tabuleiro = require('../../src/tabuleiro.js');
 let imagemFalha = false;
 const foto = () => {
   if (!usaFoto) return undefined;
-  const cameras = JSON.parse(require('fs').readFileSync(__dirname + '/../../cenario/cameras.json', 'utf8'));
+  const cameras = JSON.parse(require('fs').readFileSync(__dirname + '/../../cenario2/cameras.json', 'utf8')).filter((c) => !c.fora);
   // bonequinho vazio: aqui interessa o movimento, e o desenho sem placa de vídeo é lento
   const Gente = { PASSO: 0.74, cria: (T) => ({ grupo: new T.Group(), anda(f) { assert(f >= 0 && f <= 1); }, para() {}, festeja() {}, solta() {} }) };
-  return { cameras, Gente, imagens: { pega: () => {
+  return { cameras, Gente, traco: 'real', imagens: { pega: () => {
     if (imagemFalha === 'nunca') return new Promise(() => {});
     if (imagemFalha) return Promise.reject(new Error('404'));
     const c = document.createElement('canvas'); c.width = 96; c.height = 128; c.interno.getContext('2d').fillRect(0, 0, 96, 128);
     return Promise.resolve({ imagem: c });
   } } };
 };
-const { lugares, criaTracado, RAIO_BASE } = Tabuleiro._teste;
+const { lugares, RAIO_BASE } = Tabuleiro._teste;
+const criaTracado = usaFoto ? TracoReal.cria : Tabuleiro._teste.criaTracado;
 
 const VEZES = Number(process.env.VEZES) || (usaFoto ? 12 : usa3d ? 60 : 500); // com --foto, em partes: SEMENTE=2 VEZES=15 CASO=aleat
 let semente = 12345 + (Number(process.env.SEMENTE) || 0) * 777;
@@ -50,7 +52,7 @@ const noLugar = (T) => T.depura().peoes.every((p) => Math.abs(p.x - p.alvo.x) + 
       assert.strictEqual(t.lista.length, n + 1);
       let menor = 9;
       for (let i = 1; i <= n; i++) {
-        assert(t.lista[i].topo >= t.lista[i - 1].topo - 1e-9, 'desceu em ' + i);
+        assert(t.lista[i].topo >= t.lista[i - 1].topo - (t.real ? 0.02 : 1e-9), 'desceu em ' + i);
         for (let j = 0; j < i - 1; j++) menor = Math.min(menor, Math.hypot(t.lista[i].x - t.lista[j].x, t.lista[i].z - t.lista[j].z));
       }
       assert(menor > t.larg, 'voltas da trilha se tocam: ' + menor);

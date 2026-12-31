@@ -291,6 +291,7 @@
    * entre a câmera e a trilha.
    */
   function lugaresDosPostes(traco) {
+    if (traco.real) return traco.postes || [];
     const postes = [];
     const n = traco.voltas > 2 ? 20 : 15;
     for (let i = 0; i < n; i++) {
@@ -341,6 +342,7 @@
    */
   function lugarDoMonumento(traco) {
     const fim = traco.lista[traco.casas];
+    if (traco.real) return Object.assign({}, traco.monumento);
     const m = { x: fim.x + 0.6, y: fim.topo + 1.95, z: fim.z - 6.1, raio: 2.9, anel: 1.44, corpo: 2.25 };
     m.pe = 1.3; // onde os anéis nascem
     m.pisa = m.pe + m.anel * 2 + 0.05; // onde o Cristo pisa
@@ -3362,7 +3364,7 @@
       vezesDaFoto++;
       const eraTraco = traco;
       try {
-        if (!tracoFoto) tracoFoto = criaTracado(80, casas);
+        if (!tracoFoto) tracoFoto = m.traco === 'real' && raiz.TracoReal ? raiz.TracoReal.cria(casas) : criaTracado(80, casas);
         trocaTraco(tracoFoto);
         ligaVista((j, el, c) => {
           const v = raiz.VistaFoto.cria(j, el, c, Object.assign({

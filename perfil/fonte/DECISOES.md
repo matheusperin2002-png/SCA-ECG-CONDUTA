@@ -108,3 +108,10 @@ bash teste/tudo.sh          # todos os testes, nas duas montagens
 - `RAIZ_TESTE=pasta node teste/ontem.js --dist` roda os casos contra outra montagem.
 - Os testes de tela e rede esperam a tela destravar antes do toque: um aviso que nasce ou some trava os botões por 600 ms.
 Para mostrar o link da versão da internet na página do claude.ai: `ENDERECO_PUBLICO=https://... python3 build.py` (ou escreva o endereço em `endereco.txt`).
+
+## Tabuleiro na área real do lago
+- O cenário agora é o Lago Municipal de Laranjeiras do Sul (Parque Alcindo Natel de Camargo) nas medidas do mapa: água, ilhota, avenidas, ruas, quadras e 222 prédios. 1 unidade do jogo = 5 metros.
+- Fontes: mapa do OpenStreetMap (© colaboradores do OpenStreetMap, ODbL), satélite e fotos públicas só como referência. As fotos não estão no repositório, nem os dados do mapa; por isso `cenario2/cena.py` não roda só com o que está aqui.
+- Fiel às fotos: hotel, coberturas solares, letreiro, quiosque com deque, ilhota com poste e chafariz. Aproximado: casas, árvores, carros, postes e alturas (prédios 30% mais altos, para não sumirem ao lado das pessoinhas).
+- Do jogo, não da cidade: a trilha de pedra (segue a pista de caminhada de verdade, mais larga), o pórtico 2027 e o Cristo, que na cidade fica a uns 900 metros dali.
+- A trilha do mapa está em `src/traco-real.js` (gerado por `cenario2/traco.py`). O tabuleiro 3D de reserva continua com a trilha antiga. `CENARIO=1 python3 build.py` volta ao cenário anterior.

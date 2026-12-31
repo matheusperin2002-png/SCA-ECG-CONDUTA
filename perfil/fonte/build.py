@@ -147,10 +147,15 @@ def embute(nome, texto):
 # ---------- cenário fotografado ----------
 # As imagens vão como arquivos ao lado (cenario/img/); as câmeras e as pessoinhas vão dentro do código.
 # Sem imagem da câmera geral, PERFIL_CENARIO fica null e o tabuleiro é o 3D de sempre.
-CEN = os.path.join(D, 'cenario')
+# CENARIO=1 volta ao cenário anterior (lago redondo). O normal é o da área real, em cenario2/, com a trilha no contorno do mapa.
+REAL = os.environ.get('CENARIO', '2') != '1' and os.path.exists(os.path.join(D, 'cenario2', 'cameras.json')) and os.path.exists(os.path.join(D, 'src', 'traco-real.js'))
+CEN = os.path.join(D, 'cenario2' if REAL else 'cenario')
+# No site as imagens da área real ficam em cenario/lago1/: com nome novo, nenhum celular mistura a foto guardada do cenário antigo com a câmera nova.
+# Se redesenhar depois de publicar, troque o número.
+PASTA_IMG = lambda a: a.replace('img/', 'lago1/', 1) if REAL else a
 def monta_cenario():
     caminho = os.path.join(CEN, 'cameras.json')
-    gente = os.path.join(CEN, 'gente.js')
+    gente = os.path.join(D, 'cenario', 'gente.js')
     if not os.path.exists(caminho) or not os.path.exists(gente):
         return None, [], ''
     try:
@@ -177,6 +182,8 @@ def monta_cenario():
         return l > 0 and h > 0 and abs(l / h - c['larg'] / c['alt']) < 0.012
     cams, arquivos = [], []
     for c in lista:
+        if c.get('fora'):  # imagem só para mostrar, não é câmera do jogo
+            continue
         if not tem(c.get('arquivo')):
             problemas.append(f"cenário: falta a imagem {c.get('arquivo')} (câmera {c.get('nome')})")
             continue
@@ -187,27 +194,34 @@ def monta_cenario():
             problemas.append(f"cenário: {c['arquivo']} é mais velha que cameras.json; confira se é da câmera nova")
         if tem(c.get('agua')) and not combina(c, c['agua']):
             c = dict(c, agua='')
-        c = {k: c[k] for k in ('nome', 'arquivo', 'pos', 'alvo', 'fov', 'larg', 'alt', 's0', 's1', 'agua') if c.get(k) not in (None, '')}
+        c = {k: c[k] for k in ('nome', 'arquivo', 'pos', 'alvo', 'fov', 'larg', 'alt', 's0', 's1', 'agua', 'ceu') if c.get(k) not in (None, '')}
+        if c.get('agua') and not tem(c['agua']):
+            problemas.append(f"cenário: falta a máscara {c['agua']}; a água fica parada")
         if not tem(c.get('agua')):
             c.pop('agua', None)
-        cams.append(c)
         arquivos += [a for a in (c['arquivo'], c.get('agua')) if a]
+        for k in ('arquivo', 'agua'):
+            if c.get(k):
+                c[k] = PASTA_IMG(c[k])
+        cams.append(c)
     if not any(c['nome'] == 'geral' for c in cams):
         return None, [], ''
-    return {'cameras': cams}, arquivos, le(gente)
+    return dict({'cameras': cams}, **({'traco': 'real'} if REAL else {})), arquivos, le(gente)
 
 def copia_cenario(destino):
     shutil.rmtree(os.path.join(destino, 'cenario'), ignore_errors=True)
     for a in arquivos_cenario:
-        alvo = os.path.join(destino, 'cenario', a)
+        alvo = os.path.join(destino, 'cenario', PASTA_IMG(a))
         os.makedirs(os.path.dirname(alvo), exist_ok=True)
         shutil.copyfile(os.path.join(CEN, a), alvo)
     if cenario:
-        shutil.copyfile(os.path.join(CEN, 'cameras.json'), os.path.join(destino, 'cenario', 'cameras.json'))
+        grava(os.path.join(destino, 'cenario', 'cameras.json'), json.dumps(cenario['cameras'], ensure_ascii=False, indent=1))
 
 cenario, arquivos_cenario, js_gente = monta_cenario()
 js_cenario = '// Câmeras do cenário fotografado, de cenario/cameras.json. null = sem cenário: vale o tabuleiro 3D.\nwindow.PERFIL_CENARIO = ' + json.dumps(cenario, ensure_ascii=False) + ';\n'
 vista_foto = le(D, 'src', 'vista-foto.js') if usa_three else ''
+if vista_foto and cenario and REAL:
+    vista_foto = le(D, 'src', 'traco-real.js') + '\n' + vista_foto
 assert not vista_foto or vista_foto.count('/* fim da rede */') == 1, 'marcas de rede em vista-foto.js'
 
 # saída 1: um arquivo só, com rede
