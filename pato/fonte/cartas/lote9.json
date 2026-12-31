@@ -1,0 +1,272 @@
+[
+ {
+  "tema": "Dinheiro e economia",
+  "emoji": "💰",
+  "perguntas": [
+   {
+    "q": "Em 2026, quantos países da União Europeia usam o euro como moeda oficial?",
+    "r": 21,
+    "u": "países",
+    "nota": "A Bulgária entrou em 1º/1/2026 e virou o 21º país da zona do euro.",
+    "fonte": "Banco Central Europeu https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr260101~c830245e42.pt.html",
+    "data": "2026"
+   },
+   {
+    "q": "Quantos milímetros de comprimento tem a cédula de R$ 200, a do lobo-guará?",
+    "r": 142,
+    "u": "milímetros",
+    "nota": "Mede 14,2 cm por 6,5 cm, o mesmo tamanho da nota de R$ 20.",
+    "fonte": "Banco Central do Brasil https://www.bcb.gov.br/novasnotas/nota-200-reais.html",
+    "data": "fixo"
+   },
+   {
+    "q": "Em que ano foi fundada a Casa da Moeda do Brasil, a fábrica que produz o nosso dinheiro?",
+    "r": 1694,
+    "u": "(ano)",
+    "nota": "Fundada em 8/3/1694, cunhou as primeiras moedas em Salvador, em 1695. Hoje fica no Rio.",
+    "fonte": "Casa da Moeda do Brasil https://www.casadamoeda.gov.br/portal/socioambiental/cultural/historia-da-cmb.html",
+    "data": "fixo"
+   },
+   {
+    "q": "Em 1993, no auge da inflação, o Brasil lançou sua cédula de maior valor em cruzeiros. De quantos cruzeiros era?",
+    "r": 500000,
+    "u": "cruzeiros",
+    "nota": "Trazia Mário de Andrade; meses depois foi carimbada como 500 cruzeiros reais.",
+    "fonte": "Numista https://en.numista.com/210520",
+    "data": "fixo"
+   },
+   {
+    "q": "Aproximadamente quantas transações o Pix registrou em 18 de dezembro de 2026, seu recorde em um único dia?",
+    "r": 331300000,
+    "u": "transações",
+    "nota": "Foram 331,3 milhões de operações, que movimentaram R$ 220,7 bilhões.",
+    "fonte": "Banco Central (via Convergência Digital) https://convergenciadigital.com.br/mercado/pix-bate-novo-recorde-com-3313-milhoes-de-transacoes-em-um-unico-dia/",
+    "data": "18/12/2026"
+   },
+   {
+    "q": "Segundo o IBGE (dados revisados em dezembro de 2026), de aproximadamente quantos reais foi o PIB do Brasil em 2025?",
+    "r": 12800000000000,
+    "u": "reais",
+    "nota": "R$ 12,8 trilhões; o IBGE revisou o crescimento de 2025 de 2,3% para 2,5%.",
+    "fonte": "IBGE, SIDRA tabela 1846 (soma dos 4 trimestres de 2025: R$ 12,82 trilhões) https://sidra.ibge.gov.br/tabela/1846",
+    "data": "2025 (revisão de dez/2026)"
+   }
+  ]
+ },
+ {
+  "tema": "Supermercado e consumo",
+  "emoji": "🛒",
+  "perguntas": [
+   {
+    "q": "Quantos alimentos compõem a cesta básica nacional pesquisada pelo DIEESE?",
+    "r": 13,
+    "u": "alimentos",
+    "nota": "A lista vem de um decreto de 1938: carne, leite, feijão, arroz, pão, café...",
+    "fonte": "DIEESE https://www.dieese.org.br/analisecestabasica/analiseCestaBasica202212.html",
+    "data": "fixo"
+   },
+   {
+    "q": "O slogan histórico da Heinz, estampado nos rótulos de ketchup, fala em quantas \"variedades\"?",
+    "r": 57,
+    "u": "variedades",
+    "nota": "Henry Heinz escolheu o 57 em 1896 só por gostar do número; já vendia mais de 60 itens.",
+    "fonte": "Wikipedia https://en.wikipedia.org/wiki/Heinz_57",
+    "data": "fixo"
+   },
+   {
+    "q": "Segundo a ABPA, quantos ovos cada brasileiro consumiu, em média, em 2025?",
+    "r": 288,
+    "u": "ovos",
+    "nota": "O país produziu 62,3 bilhões de ovos no ano; em 2024, eram 269 por pessoa.",
+    "fonte": "ABPA (via CNN Brasil) https://www.cnnbrasil.com.br/agro/abpa-producao-de-ovos-no-brasil-atinge-623-bilhoes-de-unidades-em-2025/",
+    "data": "2025"
+   },
+   {
+    "q": "Em que ano o Guaraná Antarctica chegou às prateleiras?",
+    "r": 1921,
+    "u": "(ano)",
+    "nota": "Nasceu com outro nome: Guaraná Champagne Antarctica.",
+    "fonte": "Correio Braziliense https://www.correiobraziliense.com.br/cbradar/lancado-em-1921-o-guarana-antarctica-chegou-as-prateleiras-com-outro-nome-guarana-champagne/",
+    "data": "fixo"
+   },
+   {
+    "q": "Segundo o Ranking ABRAS 2026, quantas lojas tinha o varejo alimentar brasileiro em 2025?",
+    "r": 439728,
+    "u": "lojas",
+    "nota": "Juntas, faturaram R$ 1,14 trilhão no ano.",
+    "fonte": "Ranking ABRAS 2026 (via Central do Varejo) https://centraldovarejo.com.br/varejo-alimentar-brasileiro-faturou-r-114-trilhao-em-2025-aponta-ranking-abras-2026/",
+    "data": "2025"
+   },
+   {
+    "q": "Segundo a associação mundial do setor (WINA), aproximadamente quantas porções de macarrão instantâneo o Brasil consumiu em 2025?",
+    "r": 2652000000,
+    "u": "porções",
+    "nota": "2,65 bilhões de porções: o 11º maior mercado de miojo do mundo.",
+    "fonte": "World Instant Noodles Association https://instantnoodles.org/en/noodles/demand/ranking/",
+    "data": "2025"
+   }
+  ]
+ },
+ {
+  "tema": "Agro brasileiro",
+  "emoji": "🌾",
+  "perguntas": [
+   {
+    "q": "Quantos dias uma galinha leva para chocar um ovo até o pintinho nascer?",
+    "r": 21,
+    "u": "dias",
+    "nota": "Na incubadora é igual: três semanas a cerca de 37,5 °C.",
+    "fonte": "Embrapa Suínos e Aves https://www.embrapa.br/suinos-e-aves",
+    "data": "fixo"
+   },
+   {
+    "q": "Um alqueire paulista, medida de terra comum em São Paulo e no Paraná, equivale a quantos metros quadrados?",
+    "r": 24200,
+    "u": "metros quadrados",
+    "nota": "São 2,42 hectares. O alqueire mineiro tem o dobro: 48.400 m².",
+    "fonte": "Wikipédia https://pt.wikipedia.org/wiki/Alqueire",
+    "data": "fixo"
+   },
+   {
+    "q": "Segundo o Censo Agropecuário 2017 do IBGE, quantos estabelecimentos agropecuários existiam no Brasil?",
+    "r": 5073324,
+    "u": "estabelecimentos",
+    "nota": "Ocupavam 351 milhões de hectares e tinham 1,2 milhão de tratores.",
+    "fonte": "IBGE https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/25789-censo-agro-2017-populacao-ocupada-nos-estabelecimentos-agropecuarios-cai-8-8",
+    "data": "Censo Agro 2017"
+   },
+   {
+    "q": "Segundo o IBGE (PPM 2025), aproximadamente quantas cabeças de gado bovino havia no Brasil em 2025?",
+    "r": 234300000,
+    "u": "cabeças",
+    "nota": "Mais boi do que gente: o Censo 2022 contou 203 milhões de pessoas.",
+    "fonte": "IBGE (via Agência Gov) https://agenciagov.ebc.com.br/noticias/202609/quantidade-do-gado-diminui-e-produtividade-aumenta-na-agropecuaria-mostra-ibge",
+    "data": "2025"
+   },
+   {
+    "q": "Segundo a Conab, aproximadamente quantas toneladas de grãos o Brasil colheu na safra 2025/26, um recorde?",
+    "r": 361700000,
+    "u": "toneladas",
+    "nota": "361,7 milhões de toneladas no 12º levantamento, de setembro de 2026.",
+    "fonte": "Conab (via Agência Gov) https://agenciagov.ebc.com.br/noticias/202609/conab-estima-producao-de-361-7-milhoes-de-toneladas-de-graos-na-safra-2025-26",
+    "data": "safra 2025/26"
+   },
+   {
+    "q": "Segundo o IBGE (PPM 2025), aproximadamente quantos litros de leite de vaca o Brasil produziu em 2025?",
+    "r": 36700000000,
+    "u": "litros",
+    "nota": "36,7 bilhões de litros: recorde pelo terceiro ano seguido.",
+    "fonte": "IBGE (via Agência Gov) https://agenciagov.ebc.com.br/noticias/202609/quantidade-do-gado-diminui-e-produtividade-aumenta-na-agropecuaria-mostra-ibge",
+    "data": "2025"
+   }
+  ]
+ },
+ {
+  "tema": "Casa e cotidiano",
+  "emoji": "🏠",
+  "perguntas": [
+   {
+    "q": "Segundo o IBGE (PNAD Contínua 2025), aproximadamente quantas horas por semana, em média, as mulheres brasileiras dedicam a afazeres domésticos e cuidados de pessoas?",
+    "r": 25,
+    "u": "horas por semana",
+    "nota": "Os homens dedicam 12,9 horas por semana: pouco mais da metade.",
+    "fonte": "IBGE, PNAD Contínua 2025 (via Agência Brasil/Acessa) https://www.acessa.com/noticias/2026/12/346320-mulher-preta-e-a-que-mais-faz-trabalho-domestico-nao-remunerado.html",
+    "data": "2025"
+   },
+   {
+    "q": "Quantos milímetros de diâmetro tem a rosca de uma lâmpada comum de casa, o padrão usado no Brasil?",
+    "r": 27,
+    "u": "milímetros",
+    "nota": "Daí o nome do soquete: E27. O “E” vem de Edison, criador da rosca; o 27, dos milímetros.",
+    "fonte": "Wikipedia (rosca Edison, norma IEC 60061-1) https://en.wikipedia.org/wiki/Edison_screw",
+    "data": "fixo"
+   },
+   {
+    "q": "Segundo a Sabesp, quantos litros de água gasta um banho de ducha de 15 minutos em uma casa, com o registro meio aberto?",
+    "r": 135,
+    "u": "litros",
+    "nota": "Fechando o registro ao se ensaboar e reduzindo para 5 minutos, cai para 45 litros.",
+    "fonte": "Sabesp (via Olhar Digital) https://olhardigital.com.br/curiosidades/2026/12/24/sabesp-calcula-que-um-banho-de-15-minutos-de-ducha-consome-135-litros-de-agua-e-fechar-o-registro-ao-se-ensaboar-derruba-esse-gasto-para-um-terco/",
+    "data": "2026"
+   },
+   {
+    "q": "Quantos milímetros de altura tem uma folha de papel A4?",
+    "r": 297,
+    "u": "milímetros",
+    "nota": "A4 mede 210 × 297 mm; dobrada ao meio vira A5, com a mesma proporção.",
+    "fonte": "Wikipédia (ISO 216) https://pt.wikipedia.org/wiki/ISO_216",
+    "data": "fixo"
+   },
+   {
+    "q": "Em quantos megahertz operam as ondas de um forno de micro-ondas doméstico?",
+    "r": 2450,
+    "u": "megahertz",
+    "nota": "São 2,45 GHz, vizinhos do Wi-Fi de 2,4 GHz. Por isso o sinal às vezes falha.",
+    "fonte": "Wikipédia https://pt.wikipedia.org/wiki/Forno_de_micro-ondas",
+    "data": "fixo"
+   },
+   {
+    "q": "Segundo o Censo 2022 do IBGE, aproximadamente quantos domicílios existem no Brasil?",
+    "r": 90700000,
+    "u": "domicílios",
+    "nota": "34% a mais que em 2010; só 72,4 milhões estavam ocupados.",
+    "fonte": "IBGE https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-noticias/noticias/37238-pais-tem-90-milhoes-de-domicilios-34-a-mais-que-em-2010",
+    "data": "Censo 2022"
+   }
+  ]
+ },
+ {
+  "tema": "Tempo e calendário",
+  "emoji": "📅",
+  "perguntas": [
+   {
+    "q": "Para acertar o calendário romano, Júlio César esticou o ano de 46 a.C., o mais longo da história. Quantos dias ele teve?",
+    "r": 445,
+    "u": "dias",
+    "nota": "Ficou conhecido como o “ano da confusão”. No ano seguinte estreou o calendário juliano.",
+    "fonte": "Wikipedia https://en.wikipedia.org/wiki/46_BC",
+    "data": "fixo"
+   },
+   {
+    "q": "No calendário gregoriano, quantos anos bissextos existem em cada ciclo de 400 anos?",
+    "r": 97,
+    "u": "anos bissextos",
+    "nota": "Ano de século só é bissexto se divisível por 400: 2000 foi, 2100 não será.",
+    "fonte": "Wikipédia https://pt.wikipedia.org/wiki/Ano_bissexto",
+    "data": "fixo"
+   },
+   {
+    "q": "Quantas horas tem o mês de fevereiro em um ano que não é bissexto?",
+    "r": 672,
+    "u": "horas",
+    "nota": "28 dias × 24 horas. Em ano bissexto são 696.",
+    "fonte": "Cálculo (28 × 24) https://pt.wikipedia.org/wiki/Fevereiro",
+    "data": "fixo"
+   },
+   {
+    "q": "Em que ano o Brasil adotou o horário de verão pela primeira vez?",
+    "r": 1931,
+    "u": "(ano)",
+    "nota": "Começou às 11h de 3/10/1931. O decreto falava em “hora de economia de luz no verão”.",
+    "fonte": "Câmara dos Deputados, Decreto nº 20.466/1931 https://www2.camara.leg.br/legin/fed/decret/1930-1939/decreto-20466-1-outubro-1931-560651-publicacaooriginal-83760-pe.html",
+    "data": "fixo"
+   },
+   {
+    "q": "Quantos minutos tem uma semana?",
+    "r": 10080,
+    "u": "minutos",
+    "nota": "7 dias × 24 h × 60 min. Um dia tem 1.440 minutos.",
+    "fonte": "Cálculo (7 × 24 × 60) https://pt.wikipedia.org/wiki/Semana",
+    "data": "fixo"
+   },
+   {
+    "q": "Quantos segundos tem um ano comum, de 365 dias?",
+    "r": 31536000,
+    "u": "segundos",
+    "nota": "365 × 86.400. Um bilhão de segundos dá quase 32 anos.",
+    "fonte": "Cálculo (365 × 86.400) https://pt.wikipedia.org/wiki/Ano",
+    "data": "fixo"
+   }
+  ]
+ }
+]

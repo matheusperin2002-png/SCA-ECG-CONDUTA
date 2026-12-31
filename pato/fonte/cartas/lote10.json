@@ -1,0 +1,272 @@
+[
+ {
+  "tema": "Paraná e Sul do Brasil",
+  "emoji": "🌲",
+  "perguntas": [
+   {
+    "q": "Quantas unidades geradoras (turbinas) tem a usina de Itaipu?",
+    "r": 20,
+    "u": "unidades geradoras",
+    "nota": "Cada uma tem 700 MW; juntas somam 14.000 MW de potência instalada.",
+    "fonte": "Itaipu Binacional https://www.itaipu.gov.br/energia/unidades-geradoras",
+    "data": "fixo"
+   },
+   {
+    "q": "Em que ano foi criado o Parque Nacional do Iguaçu, que protege as Cataratas do lado brasileiro?",
+    "r": 1939,
+    "u": "(ano)",
+    "nota": "Criado por decreto em 10/1/1939; virou Patrimônio Mundial da UNESCO em 1986.",
+    "fonte": "Wikipedia (Decreto-Lei nº 1.035, de 10/1/1939) https://en.wikipedia.org/wiki/Igua%C3%A7u_National_Park",
+    "data": "fixo"
+   },
+   {
+    "q": "Quantos municípios tem o estado do Paraná?",
+    "r": 399,
+    "u": "municípios",
+    "nota": "Somando SC (295) e RS (497), a Região Sul tem 1.191 municípios.",
+    "fonte": "IBGE Cidades e Estados https://www.ibge.gov.br/cidades-e-estados/pr.html",
+    "data": "fixo"
+   },
+   {
+    "q": "Qual é a altitude, em metros, do Pico Paraná, a montanha mais alta do Sul do Brasil?",
+    "r": 1877,
+    "u": "metros",
+    "nota": "Fica na Serra do Mar, entre Antonina e Campina Grande do Sul.",
+    "fonte": "Wikipedia (dado do IBGE) https://en.wikipedia.org/wiki/Pico_Paran%C3%A1",
+    "data": "fixo"
+   },
+   {
+    "q": "Segundo o Censo 2022 do IBGE, quantos habitantes tem Curitiba?",
+    "r": 1773718,
+    "u": "habitantes",
+    "nota": "É a 8ª cidade mais populosa do Brasil e a maior da Região Sul.",
+    "fonte": "IBGE Cidades https://www.ibge.gov.br/cidades-e-estados/pr/curitiba.html",
+    "data": "Censo 2022"
+   },
+   {
+    "q": "Segundo o Censo 2022 do IBGE, quantos habitantes tem a Região Sul (Paraná, Santa Catarina e Rio Grande do Sul somados)?",
+    "r": 29937706,
+    "u": "habitantes",
+    "nota": "PR tem 11,4 milhões, RS 10,9 milhões e SC 7,6 milhões.",
+    "fonte": "IBGE Censo 2022 https://ftp.ibge.gov.br/Informacoes_Gerais_e_Referencia/Relacao_da_Populacao_dos_Municipios_para_publicacao_no_DOU_em_2023/POP_TCU_2023_Brasil_e_UFs_POP2022_Malha2023.pdf",
+    "data": "Censo 2022"
+   }
+  ]
+ },
+ {
+  "tema": "Festas e fim de ano",
+  "emoji": "🎆",
+  "perguntas": [
+   {
+    "q": "Contando com o Rudolph, quantas renas puxam o trenó do Papai Noel?",
+    "r": 9,
+    "u": "renas",
+    "nota": "As 8 originais vêm de um poema de 1823; o Rudolph só apareceu em 1939.",
+    "fonte": "Wikipedia https://en.wikipedia.org/wiki/Santa_Claus%27s_reindeer",
+    "data": "fixo"
+   },
+   {
+    "q": "A terça-feira de Carnaval cai sempre quantos dias antes do domingo de Páscoa?",
+    "r": 47,
+    "u": "dias",
+    "nota": "Em 2026: Carnaval em 17 de fevereiro e Páscoa em 5 de abril.",
+    "fonte": "Wikipédia https://pt.wikipedia.org/wiki/Carnaval",
+    "data": "fixo"
+   },
+   {
+    "q": "Quantos cristais cobrem a bola que desce na Times Square, em Nova York, na virada do ano (modelo que estreou na virada de 2025 para 2026)?",
+    "r": 5280,
+    "u": "cristais",
+    "nota": "A 'Constellation Ball' tem 3,8 m de diâmetro e pesa cerca de 5.600 kg.",
+    "fonte": "Times Square Alliance https://www.timessquarenyc.org/nye/nye-history-times-square-ball",
+    "data": "2026"
+   },
+   {
+    "q": "A árvore de Natal do Rockefeller Center, em Nova York, é enfeitada com aproximadamente quantas luzes de LED?",
+    "r": 50000,
+    "u": "luzes",
+    "nota": "A de 2026 tem uns 23 m de altura, e só a estrela do topo pesa cerca de 400 kg.",
+    "fonte": "Rockefeller Center https://www.rockefellercenter.com/es-us/christmas-tree/",
+    "data": "2026"
+   },
+   {
+    "q": "Segundo a prefeitura do Rio, aproximadamente quantas pessoas viram a virada de 2025 para 2026 na praia de Copacabana?",
+    "r": 2600000,
+    "u": "pessoas",
+    "nota": "Foram 12 minutos de fogos em 19 balsas; a cidade toda reuniu 5,1 milhões.",
+    "fonte": "Agência Brasil https://agenciabrasil.ebc.com.br/es/geral/noticia/2026-01/celebracion-de-nochevieja-reunio-26-millones-en-copacabana",
+    "data": "Réveillon 2026"
+   },
+   {
+    "q": "Qual foi o prêmio total da Mega da Virada 2025, em reais (sem contar os centavos)?",
+    "r": 1091357286,
+    "u": "reais",
+    "nota": "Recorde até então: 6 apostas dividiram, R$ 181,9 milhões para cada uma.",
+    "fonte": "Band https://www.band.com.br/noticias/mega-da-virada-seis-apostas-vao-dividir-o-premio-recorde-de-r-109-bilhao-202601011233",
+    "data": "2025"
+   }
+  ]
+ },
+ {
+  "tema": "Brinquedos e jogos",
+  "emoji": "🧩",
+  "perguntas": [
+   {
+    "q": "Qualquer cubo mágico 3x3 embaralhado pode ser resolvido em, no máximo, quantos movimentos (o chamado \"Número de Deus\")?",
+    "r": 20,
+    "u": "movimentos",
+    "nota": "Provado em 2010 com computadores do Google; há 43 quintilhões de posições.",
+    "fonte": "Cube20 https://www.cube20.org/",
+    "data": "fixo"
+   },
+   {
+    "q": "Quantos territórios tem o tabuleiro do War clássico, da Grow (a versão brasileira do Risk)?",
+    "r": 42,
+    "u": "territórios",
+    "nota": "São 6 continentes; a Ásia é o maior, com 12 territórios.",
+    "fonte": "Wikipedia (Risk, jogo que originou o War: 42 territórios em 6 continentes) https://en.wikipedia.org/wiki/Risk_game",
+    "data": "fixo"
+   },
+   {
+    "q": "Somando o valor das 52 cartas de um baralho (Ás = 1, Valete = 11, Dama = 12, Rei = 13), quanto dá?",
+    "r": 364,
+    "u": "pontos",
+    "nota": "Com um curinga valendo 1, dá 365: um ponto para cada dia do ano.",
+    "fonte": "Cálculo (91 × 4 naipes); Wikipédia https://pt.wikipedia.org/wiki/Baralho",
+    "data": "fixo"
+   },
+   {
+    "q": "Qual é o maior rating Elo já registrado numa lista oficial da FIDE no xadrez clássico, recorde de Magnus Carlsen em maio de 2014?",
+    "r": 2882,
+    "u": "pontos de rating",
+    "nota": "Garry Kasparov chegou a 2851 em 1999; ninguém jamais passou de 2900.",
+    "fonte": "FIDE https://ratings.fide.com/profile/1503014 ; Wikipedia https://en.wikipedia.org/wiki/List_of_chess_players_by_peak_FIDE_rating",
+    "data": "fixo"
+   },
+   {
+    "q": "Quantas peças tem o LEGO da Sagrada Família, lançado em 2026 como o maior conjunto da história da marca?",
+    "r": 12060,
+    "u": "peças",
+    "nota": "Superou o Mapa-Múndi (11.695 peças) e chegou às lojas em novembro de 2026.",
+    "fonte": "LEGO https://www.lego.com/en-us/aboutus/news/2026/june/lego-architecture-sagrada-fam-lia-set-unveiled",
+    "data": "2026"
+   },
+   {
+    "q": "De quantas maneiras diferentes dá para encaixar seis peças LEGO 2x4 da mesma cor?",
+    "r": 915103765,
+    "u": "combinações",
+    "nota": "Calculado em 2005 pelo matemático Søren Eilers; a LEGO dizia 102.981.500.",
+    "fonte": "Univ. de Copenhague https://www.math.ku.dk/~eilers/lego.html",
+    "data": "fixo"
+   }
+  ]
+ },
+ {
+  "tema": "Super-heróis e quadrinhos",
+  "emoji": "🦸",
+  "perguntas": [
+   {
+    "q": "Em qual número da revista Detective Comics o Batman fez sua estreia, em 1939?",
+    "r": 27,
+    "u": "(número da edição)",
+    "nota": "A sigla DC, da editora, vem justamente de 'Detective Comics'.",
+    "fonte": "Wikipedia https://en.wikipedia.org/wiki/Detective_Comics_27",
+    "data": "fixo"
+   },
+   {
+    "q": "Contando com Vingadores: Doutor Destino (dezembro de 2026), quantos filmes o Universo Cinematográfico Marvel (MCU) já lançou nos cinemas?",
+    "r": 39,
+    "u": "filmes",
+    "nota": "Tudo começou com Homem de Ferro, em 2008; só em 2026 foram dois filmes.",
+    "fonte": "Box Office Mojo (estreia em 18/12/2026) https://www.boxofficemojo.com/title/tt21357150 ; Liputan6 (39º filme) https://en.liputan6.com/amp/6102973/avengers-doomsday-mcus-39th-movie-set-to-release-december-2026",
+    "data": "dezembro de 2026"
+   },
+   {
+    "q": "Segundo o Museu Charles M. Schulz, quantas tirinhas de Peanuts (a turma do Snoopy e do Charlie Brown) o autor desenhou ao longo da carreira, de 1950 a 2000?",
+    "r": 17897,
+    "u": "tirinhas",
+    "nota": "Quase 50 anos de tirinha diária; em 1999 saía em mais de 2.600 jornais pelo mundo.",
+    "fonte": "Charles M. Schulz Museum https://schulzmuseum.org/wp-content/uploads/2023/03/CMS_Bio_and_PeanutsTrivia.pdf",
+    "data": "fixo"
+   },
+   {
+    "q": "Em que ano a Mônica, de Mauricio de Sousa, apareceu pela primeira vez nos quadrinhos?",
+    "r": 1963,
+    "u": "(ano)",
+    "nota": "Estreou numa tirinha do Cebolinha no jornal; a revista própria veio em 1970.",
+    "fonte": "Wikipédia https://pt.wikipedia.org/wiki/Turma_da_M%C3%B4nica",
+    "data": "fixo"
+   },
+   {
+    "q": "Em janeiro de 2026, um exemplar de Action Comics nº 1 (a estreia do Superman, de 1938) virou o gibi mais caro da história. Por quantos dólares foi vendido?",
+    "r": 15000000,
+    "u": "dólares",
+    "nota": "Custava 10 centavos em 1938; o exemplar já foi do ator Nicolas Cage.",
+    "fonte": "CGC https://www.cgcgrading.com/news/articles/action-comics-superman-record-6qZRvkTFzJ8mfQgWMX0SjP/",
+    "data": "janeiro de 2026"
+   },
+   {
+    "q": "Segundo o Box Office Mojo, quantos dólares Os Vingadores (2012), o primeiro filme da equipe, arrecadou nos cinemas do mundo todo?",
+    "r": 1520538536,
+    "u": "dólares",
+    "nota": "Foi o primeiro filme da Marvel Studios a passar de US$ 1 bilhão.",
+    "fonte": "Box Office Mojo https://www.boxofficemojo.com/title/tt0848228/",
+    "data": "fixo"
+   }
+  ]
+ },
+ {
+  "tema": "2026 em números",
+  "emoji": "📅",
+  "perguntas": [
+   {
+    "q": "Quantos dias durou a Copa do Mundo de 2026, da abertura à final?",
+    "r": 39,
+    "u": "dias",
+    "nota": "De 11 de junho a 19 de julho: a Copa mais longa da história, com 104 jogos.",
+    "fonte": "FIFA https://inside.fifa.com/es/organisation/media-releases/copa-mundial-2026-cifras-operacion-evento-deportivo",
+    "data": "2026"
+   },
+   {
+    "q": "Quantas provas valendo medalha teve a Olimpíada de Inverno de Milão-Cortina, em fevereiro de 2026?",
+    "r": 116,
+    "u": "provas",
+    "nota": "Cerca de 2.900 atletas. O Brasil ganhou sua 1ª medalha de inverno: ouro no esqui alpino.",
+    "fonte": "COI https://www.olympics.com/ioc/news/milano-cortina-2026-in-numbers-record-engagement-efficient-delivery-world-class-performance",
+    "data": "fevereiro de 2026"
+   },
+   {
+    "q": "Qual é o valor do salário mínimo no Brasil em 2026, em reais?",
+    "r": 1621,
+    "u": "reais",
+    "nota": "Subiu R$ 103 em relação aos R$ 1.518 de 2025.",
+    "fonte": "Planalto, Decreto 12.797 https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12797.htm",
+    "data": "2026"
+   },
+   {
+    "q": "Em abril de 2026, os astronautas da missão Artemis II bateram o recorde de distância da Terra. A aproximadamente quantos quilômetros da Terra eles estavam no ponto mais distante, segundo a NASA?",
+    "r": 406771,
+    "u": "km",
+    "nota": "São 252.756 milhas; o recorde anterior era da Apollo 13, de 1970.",
+    "fonte": "NASA (252.756 milhas) https://www.nasa.gov/news-release/nasas-artemis-ii-crew-eclipses-record-for-farthest-human-spaceflight ; Scientific American (406.771 km) https://scientificamerican.com/article/nasas-artemis-ii-moon-mission-reaches-greatest-distance-from-earth",
+    "data": "abril de 2026"
+   },
+   {
+    "q": "Segundo a Take-Two, dona do jogo, aproximadamente quantas cópias do GTA VI foram vendidas antes mesmo do lançamento, em 19 de novembro de 2026?",
+    "r": 32500000,
+    "u": "cópias",
+    "nota": "No 1º dia rendeu US$ 3,79 bilhões: a maior estreia da história do entretenimento.",
+    "fonte": "Take-Two, comunicado de 20/11/2026 (SEC) https://www.sec.gov/Archives/edgar/data/0000946581/000162828026075217/exhibit9918k.htm",
+    "data": "novembro de 2026"
+   },
+   {
+    "q": "Pela projeção da ONU (World Population Prospects 2024, variante média), quantas pessoas havia no mundo em 1º de julho de 2026?",
+    "r": 8300678396,
+    "u": "pessoas",
+    "nota": "Uns 8,3 bilhões; a ONU prevê o pico nos anos 2080, com cerca de 10,3 bilhões.",
+    "fonte": "ONU, World Population Prospects 2024 https://population.un.org/wpp/ ; tabela em Worldometer https://worldometers.info/world-population/world-population-by-year/",
+    "data": "2026"
+   }
+  ]
+ }
+]

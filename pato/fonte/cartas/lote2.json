@@ -1,0 +1,272 @@
+[
+ {
+  "tema": "Futebol brasileiro",
+  "emoji": "⚽",
+  "perguntas": [
+   {
+    "q": "Até dezembro de 2026, quantos títulos do Campeonato Brasileiro tem o Palmeiras, o maior campeão na lista da CBF?",
+    "r": 12,
+    "u": "títulos",
+    "nota": "O Flamengo, campeão de 2026, vem atrás com 9 na conta da CBF (10 com a Copa União de 87).",
+    "fonte": "ge https://ge.globo.com/futebol/times/flamengo/noticia/2026/11/21/todos-os-campeoes-brasileiros-com-titulo-do-flamengo-em-2026-veja-como-ficou-o-ranking.ghtml",
+    "data": "dez/2026"
+   },
+   {
+    "q": "Na contagem do São Paulo FC, quantos gols o goleiro Rogério Ceni marcou na carreira?",
+    "r": 131,
+    "u": "gols",
+    "nota": "Recorde mundial de goleiro. O Guinness reconhece 129, só em competições oficiais.",
+    "fonte": "São Paulo FC via Gazeta Esportiva https://www.gazetaesportiva.com/?p=3394588 | Guinness (129) https://www.guinnessworldrecords.com/world-records/most-goals-scored-by-a-goalkeeper",
+    "data": "fixo"
+   },
+   {
+    "q": "Quantos gols Pelé marcou com a camisa do Santos, na contagem oficial do clube?",
+    "r": 1091,
+    "u": "gols",
+    "nota": "Em 1.116 jogos, de 1956 a 1974: quase um gol por partida durante 18 anos.",
+    "fonte": "g1 / Santos FC https://g1.globo.com/sp/santos-regiao/noticia/2026/09/07/gol-da-independencia-ha-70-anos-rei-pele-estreava-pelo-santos-e-marcava-pela-primeira-vez-na-carreira.ghtml",
+    "data": "fixo"
+   },
+   {
+    "q": "Qual é a capacidade do Maracanã, em torcedores, segundo o cadastro oficial de estádios da CBF?",
+    "r": 78838,
+    "u": "torcedores",
+    "nota": "É o maior estádio do país. Em maio de 2026, Flamengo x Palmeiras levou 71.205 pessoas.",
+    "fonte": "CBF/CNEF via Wikipédia https://pt.wikipedia.org/wiki/Lista_de_est%C3%A1dios_de_futebol_do_Brasil",
+    "data": "CNEF (revisão de 2016, a mais recente)"
+   },
+   {
+    "q": "Qual foi o maior público pagante da história do Brasileirão, na final Flamengo 3 x 0 Santos, em 1983, no Maracanã?",
+    "r": 155523,
+    "u": "pagantes",
+    "nota": "Quase o dobro do que cabe no Maracanã de hoje. Zico abriu o placar no primeiro minuto.",
+    "fonte": "Jovem Pan https://jovempan.com.br/esportes/futebol/recordes-de-publico-no-brasileirao-jogo-unico-e-media-historica.html",
+    "data": "fixo (1983)"
+   },
+   {
+    "q": "Segundo os borderôs da CBF, aproximadamente quantas pessoas, no total, foram aos estádios nos 380 jogos do Brasileirão de 2026?",
+    "r": 9550000,
+    "u": "pessoas",
+    "nota": "Foram 9,55 milhões: média de 25 mil por jogo, 5,3% a menos que em 2025.",
+    "fonte": "Máquina do Esporte (borderôs da CBF) https://maquinadoesporte.com.br/futebol/publico-do-brasileirao-cai-53-em-2026-mas-receita-com-bilheteria-alcanca-r-5395-milhoes/",
+    "data": "2026"
+   }
+  ]
+ },
+ {
+  "tema": "Copa do Mundo",
+  "emoji": "🏆",
+  "perguntas": [
+   {
+    "q": "Na Copa de 2026, Mbappé virou o maior artilheiro da história dos Mundiais. Quantos gols ele soma em Copas?",
+    "r": 22,
+    "u": "gols",
+    "nota": "Fez 4 em 2018, 8 em 2022 e 10 em 2026, deixando para trás os 16 de Klose.",
+    "fonte": "Al Jazeera https://www.aljazeera.com/sports/2026/7/21/who-scored-the-most-goals-kept-clean-sheets-made-assists-fifa-world-cup-yellow-cards-saves",
+    "data": "até a Copa de 2026"
+   },
+   {
+    "q": "Quantos jogos teve a Copa do Mundo de 2026, a primeira com 48 seleções?",
+    "r": 104,
+    "u": "jogos",
+    "nota": "Em 2022, com 32 seleções, foram 64. A campeã Espanha precisou jogar 8 vezes.",
+    "fonte": "FIFA https://inside.fifa.com/en/news/gianni-infantino-world-cup-2026-reaction-records",
+    "data": "2026"
+   },
+   {
+    "q": "Quantos gols foram marcados em toda a Copa do Mundo de 2026?",
+    "r": 308,
+    "u": "gols",
+    "nota": "Recorde de uma edição: média de 2,96 por jogo. No Catar, em 2022, foram 172.",
+    "fonte": "FIFA https://inside.fifa.com/en/news/gianni-infantino-world-cup-2026-reaction-records",
+    "data": "2026"
+   },
+   {
+    "q": "Segundo a FIFA, qual foi o público oficial de Brasil 1 x 2 Uruguai, o Maracanazo, na Copa de 1950?",
+    "r": 173850,
+    "u": "pessoas",
+    "nota": "Ainda é o recorde de um jogo de Copa. Estima-se que havia perto de 200 mil no estádio.",
+    "fonte": "FIFA https://www.fifa.com/en/tournaments/mens/worldcup/articles/uruguay-brazil-1950-maracanazo",
+    "data": "fixo (1950)"
+   },
+   {
+    "q": "Somando todos os jogos, qual foi o público total nos estádios da Copa do Mundo de 2026, segundo a FIFA?",
+    "r": 6810966,
+    "u": "pessoas",
+    "nota": "Mais que as Copas de 2018 e 2022 somadas. Média de 65.490 por jogo.",
+    "fonte": "FIFA https://inside.fifa.com/en/news/gianni-infantino-world-cup-2026-reaction-records",
+    "data": "2026"
+   },
+   {
+    "q": "Quantos dólares a Espanha recebeu da FIFA de premiação pelo título da Copa do Mundo de 2026?",
+    "r": 50000000,
+    "u": "dólares",
+    "nota": "Recorde. A vice Argentina levou US$ 33 milhões; em 2022, a campeã ganhou 42 milhões.",
+    "fonte": "FIFA https://inside.fifa.com/organisation/fifa-council/media-releases/council-approves-record-breaking-world-cup-2026-financial-contribution",
+    "data": "2026"
+   }
+  ]
+ },
+ {
+  "tema": "Olimpíadas",
+  "emoji": "🥇",
+  "perguntas": [
+   {
+    "q": "Pela regra do COI, quantos gramas de ouro puro, no mínimo, precisa ter uma medalha de ouro olímpica?",
+    "r": 6,
+    "u": "gramas",
+    "nota": "O resto é quase todo prata. A medalha de ouro de Paris 2024 pesava 529 g.",
+    "fonte": "COI https://stillmed.olympics.com/media/Documents/Olympic-Games/Factsheets/Records-of-medals-at-the-Games-of-the-Olympiad.pdf",
+    "data": "fixo"
+   },
+   {
+    "q": "Quantas medalhas olímpicas Michael Phelps ganhou, o recorde absoluto de um atleta?",
+    "r": 28,
+    "u": "medalhas",
+    "nota": "São 23 ouros, 3 pratas e 2 bronzes, entre 2004 e 2016.",
+    "fonte": "COI https://stillmed.olympics.com/media/Documents/Olympic-Games/Factsheets/Records-of-medals-at-the-Games-of-the-Olympiad.pdf",
+    "data": "fixo"
+   },
+   {
+    "q": "Quantas medalhas o Brasil soma em Jogos Olímpicos de Verão, de 1920 até Paris 2024?",
+    "r": 170,
+    "u": "medalhas",
+    "nota": "São 40 ouros, 49 pratas e 81 bronzes. Só em Paris 2024 foram 20.",
+    "fonte": "COB https://cob.org.br/institucional/sobre-cob",
+    "data": "até Paris 2024"
+   },
+   {
+    "q": "Aproximadamente quantos voluntários trabalharam nos Jogos Olímpicos de Paris 2024?",
+    "r": 45000,
+    "u": "voluntários",
+    "nota": "Metade eram mulheres, segundo o balanço oficial do COI.",
+    "fonte": "COI https://olympics.com/ioc/news/paris-2024-record-breaking-olympic-games-on-and-off-the-field",
+    "data": "2024"
+   },
+   {
+    "q": "Segundo o COI, aproximadamente quantos ingressos foram vendidos para os Jogos Olímpicos de Paris 2024, recorde da história?",
+    "r": 9500000,
+    "u": "ingressos",
+    "nota": "Dos 10 milhões disponíveis. O recorde anterior era de Atlanta 1996.",
+    "fonte": "COI https://olympics.com/ioc/news/ioc-publishes-annual-report-2024-celebrating-the-games-of-a-new-era",
+    "data": "2024"
+   },
+   {
+    "q": "Segundo o COI, aproximadamente quantas pessoas no mundo acompanharam os Jogos Olímpicos de Paris 2024?",
+    "r": 5000000000,
+    "u": "pessoas",
+    "nota": "Cerca de 84% do público potencial do planeta: os Jogos mais vistos da história.",
+    "fonte": "COI https://olympics.com/ioc/news/ioc-publishes-annual-report-2024-celebrating-the-games-of-a-new-era",
+    "data": "2024"
+   }
+  ]
+ },
+ {
+  "tema": "Fórmula 1 e velocidade",
+  "emoji": "🏎️",
+  "perguntas": [
+   {
+    "q": "Quantas pole positions Ayrton Senna conquistou na Fórmula 1?",
+    "r": 65,
+    "u": "poles",
+    "nota": "Em 161 largadas: saiu na frente em 4 de cada 10 corridas. E venceu 41.",
+    "fonte": "Formula1.com https://www.formula1.com/en/latest/article/who-was-ayrton-senna-and-why-is-he-regarded-as-one-of-f1s-greatest-drivers.2GZEdmgHd9mPeCae2n6n4K",
+    "data": "fixo"
+   },
+   {
+    "q": "Ao fim da temporada 2026, quantas vitórias em GPs Lewis Hamilton soma na Fórmula 1, recorde da categoria?",
+    "r": 106,
+    "u": "vitórias",
+    "nota": "A 106ª veio em Barcelona, pela Ferrari, 19 anos depois da primeira.",
+    "fonte": "Formula1.com https://www.formula1.com/pt-BR/latest/article/in-numbers-the-incredible-statistics-behind-the-2026-f1-season.U4I9VvGOuxwQ07N7Ml1Rr",
+    "data": "fim de 2026"
+   },
+   {
+    "q": "Pelo regulamento de 2026, qual é o peso mínimo de um carro de Fórmula 1, em quilos?",
+    "r": 768,
+    "u": "kg",
+    "nota": "São 32 kg a menos que em 2025. Os carros também ficaram mais curtos e estreitos.",
+    "fonte": "Formula1.com https://www.formula1.com/en/latest/article/from-smaller-cars-to-a-bigger-budget-cap-12-rule-changes-you-need-to-know-in.56uUTFhB0z5j3iZfhC0rGP",
+    "data": "2026"
+   },
+   {
+    "q": "Aproximadamente a quantos km/h chegou o carro a jato Thrust SSC em 1997, recorde de velocidade em terra até hoje?",
+    "r": 1228,
+    "u": "km/h",
+    "nota": "Foi o primeiro carro a quebrar a barreira do som. Usava dois motores a jato.",
+    "fonte": "Guinness World Records https://www.guinnessworldrecords.com/world-records/land-speed-(fastest-car)",
+    "data": "fixo (1997)"
+   },
+   {
+    "q": "Segundo a Fórmula 1, aproximadamente quantas pessoas foram aos autódromos assistir aos GPs da temporada 2026?",
+    "r": 7200000,
+    "u": "pessoas",
+    "nota": "Recorde, com ingressos esgotados em todas as etapas. Só Silverstone recebeu 564 mil.",
+    "fonte": "Formula1.com https://www.formula1.com/pt-BR/latest/article/in-numbers-the-incredible-statistics-behind-the-2026-f1-season.U4I9VvGOuxwQ07N7Ml1Rr",
+    "data": "2026"
+   },
+   {
+    "q": "Pelo regulamento de 2026, qual é o teto de gastos anual de cada equipe de Fórmula 1, em dólares?",
+    "r": 215000000,
+    "u": "dólares",
+    "nota": "Em 2025, a base era de US$ 135 milhões. O salário dos pilotos fica fora da conta.",
+    "fonte": "Formula1.com https://www.formula1.com/en/latest/article/explained-what-is-the-f1-cost-cap-and-why-has-it-gone-up.2tYtDIe5SbE5utjThctBT3",
+    "data": "2026"
+   }
+  ]
+ },
+ {
+  "tema": "Recordes do esporte",
+  "emoji": "🏅",
+  "perguntas": [
+   {
+    "q": "Qual é o maior número de gols de um time numa partida oficial de futebol, recorde registrado em Madagascar em 2002?",
+    "r": 149,
+    "u": "gols",
+    "nota": "AS Adema 149 x 0: o rival fez 149 gols contra de propósito, em protesto contra o juiz.",
+    "fonte": "Wikipedia (recorde Guinness) https://en.wikipedia.org/wiki/AS_Adema_149%E2%80%930_SO_l%27Emyrne",
+    "data": "fixo (2002)"
+   },
+   {
+    "q": "A quantos km/h chegou a batida mais rápida já medida no badminton, recorde do Guinness de 2023?",
+    "r": 565,
+    "u": "km/h",
+    "nota": "Do indiano Satwiksairaj Rankireddy. A peteca sai mais rápida que um carro de F1.",
+    "fonte": "Guinness World Records https://guinnessworldrecords.com/world-records/92507-fastest-badminton-hit-male",
+    "data": "2023 (recorde vigente)"
+   },
+   {
+    "q": "Quantos minutos durou o jogo de tênis mais longo da história, Isner x Mahut, em Wimbledon 2010?",
+    "r": 665,
+    "u": "minutos",
+    "nota": "Foram 11h05 de jogo, espalhadas por três dias. O quinto set acabou 70 a 68.",
+    "fonte": "ESPN https://www.espn.com/sports/tennis/wimbledon10/news/story?id=5322284",
+    "data": "fixo (2010)"
+   },
+   {
+    "q": "Em centímetros, qual é o recorde mundial do lançamento de dardo masculino, do tcheco Jan Železný?",
+    "r": 9848,
+    "u": "centímetros",
+    "nota": "São 98,48 m, quase um campo de futebol de ponta a ponta. Dura desde 1996.",
+    "fonte": "World Athletics https://worldathletics.org/records/by-discipline/throws/javelin-throw/all/men",
+    "data": "recorde vigente em 2026"
+   },
+   {
+    "q": "Quantos pontos Oscar Schmidt, o Mão Santa, marcou em toda a carreira no basquete?",
+    "r": 49737,
+    "u": "pontos",
+    "nota": "Recorde mundial até abril de 2024, quando LeBron James superou a marca.",
+    "fonte": "Wikipedia https://en.wikipedia.org/wiki/List_of_basketball_players_with_most_career_points | Diário de Pernambuco https://www.diariodepernambuco.com.br/esportes-dp/basquete/2026/04/11712425-oscar-schmidt-so-fez-menos-pontos-que-lebron-james-e-mantem-recordes-olimpicos-ha-decadas.html",
+    "data": "fixo"
+   },
+   {
+    "q": "Quantos euros o PSG pagou ao Barcelona por Neymar em 2017, a transferência mais cara da história do futebol?",
+    "r": 222000000,
+    "u": "euros",
+    "nota": "Era o valor da multa rescisória. Quase dez anos depois, ninguém superou.",
+    "fonte": "Trivela https://trivela.com.br/europa/neymar-contratacoes-mais-caras-futebol/",
+    "data": "recorde vigente em set/2026"
+   }
+  ]
+ }
+]

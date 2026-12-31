@@ -20,3 +20,14 @@ A foto da carta Chloe é da família.
 São sete atributos; "Instinto assassino" e "Confronto" são notas de 0 a 100 dadas por critério, não medidas.
 Contra o computador, a comparação só abre quando a pessoa toca no atributo que ele escolheu; com amigos, a escolha fica 5 segundos na tela antes.
 O tempo de vida é o normal de cada espécie; só o leão está com os números no máximo.
+
+# Nem a Pato 3
+
+Jogo de palpites numéricos para 2 a 10 pessoas, num celular só ou cada um no próprio celular. Edição caseira e não oficial, para uso pessoal, sem fins comerciais.
+
+Abrir: https://htmlpreview.github.io/?https://github.com/matheusperin2002-png/SCA-ECG-CONDUTA/blob/trunfo/pato/index.html
+
+Fica na pasta `pato`: `index.html` é a versão pronta, em um arquivo só, e `fonte` tem os arquivos de origem.
+As regras seguem o manual do Nem a Pato!, jogo de Rodrigo Rego publicado no Brasil pela Grok Games (resumo em `fonte/regras.md`). Este projeto não tem ligação com a editora.
+As 50 cartas e 300 perguntas são novas, escritas para esta edição; cada resposta tem fonte e data em `fonte/cartas/todas.json`, e a conferência independente de cada lote está em `fonte/conferencia`.
+Com vários celulares, o aparelho de quem cria a partida guarda a mesa e precisa ficar com o jogo aberto até o fim. Os celulares se ligam por serviços públicos de mensagens: use só o primeiro nome.

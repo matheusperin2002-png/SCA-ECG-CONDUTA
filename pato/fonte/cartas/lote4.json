@@ -1,0 +1,272 @@
+[
+ {
+  "tema": "Tecnologia e internet",
+  "emoji": "🌐",
+  "perguntas": [
+   {
+    "q": "Quantas teclas tem um teclado de computador completo no padrão brasileiro ABNT2?",
+    "r": 107,
+    "u": "teclas",
+    "nota": "São 3 a mais que as 104 do padrão americano, e o Ç ganha tecla própria.",
+    "fonte": "Wikipedia (Portuguese keyboard layout) https://en.wikipedia.org/wiki/Portuguese_keyboard_layout",
+    "data": "fixo"
+   },
+   {
+    "q": "Em dólares, quanto custava o primeiro iPhone (modelo de 4 GB) no lançamento nos EUA, em 2007?",
+    "r": 499,
+    "u": "dólares",
+    "nota": "O modelo de 8 GB saía por US$ 599; as vendas começaram em 29 de junho de 2007.",
+    "fonte": "Apple Newsroom https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/",
+    "data": "fixo (2007)"
+   },
+   {
+    "q": "Segundo a tabela oficial do Unicode (Emoji Counts), quantos emojis existem ao todo na versão Emoji 18.0, de 2026?",
+    "r": 3972,
+    "u": "emojis",
+    "nota": "A conta inclui as bandeiras e as variações de tom de pele e de gênero.",
+    "fonte": "Unicode Emoji Counts v18.0 https://www.unicode.org/emoji/charts/emoji-counts.html",
+    "data": "2026 (Emoji 18.0)"
+   },
+   {
+    "q": "Quantos pixels tem, ao todo, a tela de uma TV 4K (UHD)?",
+    "r": 8294400,
+    "u": "pixels",
+    "nota": "São 3.840 × 2.160 pixels: exatamente 4 vezes o Full HD.",
+    "fonte": "Cálculo 3840×2160 (padrão UHD, ITU-R BT.2020) https://www.itu.int/rec/R-REC-BT.2020",
+    "data": "fixo"
+   },
+   {
+    "q": "Segundo a UIT (agência da ONU), aproximadamente quantas pessoas usavam a internet no mundo em 2026?",
+    "r": 6300000000,
+    "u": "pessoas",
+    "nota": "É 76% da população mundial; cerca de 2 bilhões seguem desconectados.",
+    "fonte": "ITU Facts and Figures 2026 https://www.itu.int/en/mediacentre/Pages/PR-2026-11-03-facts-and-figures.aspx",
+    "data": "2026"
+   },
+   {
+    "q": "Segundo a Apple, aproximadamente quantos transistores tem o chip M1, lançado em 2020?",
+    "r": 16000000000,
+    "u": "transistores",
+    "nota": "Fabricado em processo de 5 nanômetros, estreou nos MacBooks no fim de 2020.",
+    "fonte": "Apple Newsroom https://www.apple.com/newsroom/2020/11/apple-unleashes-m1/",
+    "data": "fixo (2020)"
+   }
+  ]
+ },
+ {
+  "tema": "Redes sociais e YouTube",
+  "emoji": "📱",
+  "perguntas": [
+   {
+    "q": "Quantos segundos dura \"Me at the zoo\", o primeiro vídeo publicado no YouTube, em 2005?",
+    "r": 19,
+    "u": "segundos",
+    "nota": "Mostra o cofundador Jawed Karim diante dos elefantes do zoológico de San Diego.",
+    "fonte": "YouTube (canal jawed) https://www.youtube.com/watch?v=jNQXAC9IVRw",
+    "data": "fixo"
+   },
+   {
+    "q": "Quantos caracteres cabem, no máximo, na legenda de uma publicação do Instagram?",
+    "r": 2200,
+    "u": "caracteres",
+    "nota": "No feed, só as primeiras linhas aparecem antes do botão \"mais\".",
+    "fonte": "Bitly (limites do Instagram) https://bitly.com/blog/instagram-character-limit/",
+    "data": "2026"
+   },
+   {
+    "q": "Em 2025, o YouTube divulgou que recebe, em média, mais de quantos vídeos novos por dia?",
+    "r": 20000000,
+    "u": "vídeos",
+    "nota": "Em 20 anos de história, o site acumulou mais de 20 bilhões de vídeos.",
+    "fonte": "YouTube Blog https://blog.youtube/news-and-events/happy-birthday-youtube-20/",
+    "data": "2025"
+   },
+   {
+    "q": "Segundo o ranking semanal do Tubefilter, aproximadamente quantos inscritos tinha o MrBeast, maior canal do YouTube, em 20 de dezembro de 2026? (O YouTube só mostra o número arredondado em milhões.)",
+    "r": 531000000,
+    "u": "inscritos",
+    "nota": "É mais gente que a população da América do Sul inteira (uns 440 milhões).",
+    "fonte": "Tubefilter, semana de 14 a 20/12/2026 (530 mi na semana anterior) https://www.tubefilter.com/2026/12/21/top-50-most-subscribed-youtube-channels-worldwide-week-of-12-20-2026/",
+    "data": "20/12/2026"
+   },
+   {
+    "q": "Segundo o Guinness, quantos inscritos o canal de Cristiano Ronaldo no YouTube ganhou em 24 horas na estreia, em agosto de 2024?",
+    "r": 19729827,
+    "u": "inscritos",
+    "nota": "Recorde mundial de inscritos em 24 horas; o canal UR · Cristiano estreou em 21/8/2024.",
+    "fonte": "Guinness World Records https://www.guinnessworldrecords.com/world-records/655853-most-youtube-subscribers-gained-in-24-hours",
+    "data": "fixo (2024)"
+   },
+   {
+    "q": "Em janeiro de 2022, \"Baby Shark Dance\" virou o primeiro vídeo do YouTube a atingir quantas visualizações?",
+    "r": 10000000000,
+    "u": "visualizações",
+    "nota": "Recorde do Guinness: mais views que o total de pessoas no planeta (uns 8 bilhões).",
+    "fonte": "Guinness World Records https://www.guinnessworldrecords.com/world-records/689380-first-youtube-video-to-receive-10-billion-views",
+    "data": "fixo (2022)"
+   }
+  ]
+ },
+ {
+  "tema": "Invenções",
+  "emoji": "💡",
+  "perguntas": [
+   {
+    "q": "Quantos segundos durou o primeiro voo motorizado dos irmãos Wright, em 17 de dezembro de 1903?",
+    "r": 12,
+    "u": "segundos",
+    "nota": "Percorreu só 36,6 metros — menos que o comprimento de um Boeing 747.",
+    "fonte": "Smithsonian NASM https://airandspace.si.edu/collection-objects/1903-wright-flyer/nasm_A19610048000",
+    "data": "fixo"
+   },
+   {
+    "q": "Quantos metros Santos Dumont voou com o 14-Bis em 12 de novembro de 1906, em Paris, no voo que virou recorde mundial?",
+    "r": 220,
+    "u": "metros",
+    "nota": "O voo durou 21,5 segundos, a cerca de 6 metros de altura.",
+    "fonte": "FAI https://fai.org/news/12-november-1906-first-flight-santos-dumont",
+    "data": "fixo"
+   },
+   {
+    "q": "Quantas patentes Thomas Edison obteve em seu nome nos Estados Unidos?",
+    "r": 1093,
+    "u": "patentes",
+    "nota": "Lâmpada, fonógrafo, câmera de cinema... A primeira saiu quando ele tinha 22 anos.",
+    "fonte": "Wikipedia (List of Edison patents) https://en.wikipedia.org/wiki/List_of_Edison_patents",
+    "data": "fixo"
+   },
+   {
+    "q": "Segundo James Dyson, quantos protótipos ele construiu, contando o que finalmente deu certo, até acertar seu aspirador de pó sem saco?",
+    "r": 5127,
+    "u": "protótipos",
+    "nota": "Os 5.126 primeiros falharam; só o último ficou pronto para ser produzido.",
+    "fonte": "Dyson https://www.dyson.co.uk/james-dyson",
+    "data": "fixo"
+   },
+   {
+    "q": "Em junho de 2015, a \"Lâmpada Centenária\" de um quartel de bombeiros de Livermore, na Califórnia, acesa desde 1901, comemorou a marca de quantas horas de uso?",
+    "r": 1000000,
+    "u": "horas",
+    "nota": "Recorde do Guinness: fica ligada 24 horas por dia, com apenas uns 4 watts de potência.",
+    "fonte": "Centennial Light Bulb Committee https://centennialbulb.org/1mil-party.htm",
+    "data": "fixo (2015)"
+   },
+   {
+    "q": "Em meados dos anos 2000, a BIC comemorou um marco: quantas canetas esferográficas descartáveis vendidas no mundo desde 1950?",
+    "r": 100000000000,
+    "u": "canetas",
+    "nota": "Segundo a empresa, dava uma média de 57 canetas vendidas por segundo.",
+    "fonte": "NBC News https://www.nbcnews.com/id/wbna9256481",
+    "data": "2005"
+   }
+  ]
+ },
+ {
+  "tema": "Ciência",
+  "emoji": "🔬",
+  "perguntas": [
+   {
+    "q": "Quantos cromossomos tem cada célula (não reprodutiva) de um cachorro?",
+    "r": 78,
+    "u": "cromossomos",
+    "nota": "São 39 pares; nós, humanos, temos só 46 cromossomos (23 pares).",
+    "fonte": "Nature, genoma do cão (2005) https://www.nature.com/articles/nature04338",
+    "data": "fixo"
+   },
+   {
+    "q": "Quantos elementos químicos tem a tabela periódica oficial da IUPAC?",
+    "r": 118,
+    "u": "elementos",
+    "nota": "Os quatro últimos (113, 115, 117 e 118) só foram confirmados no fim de 2015.",
+    "fonte": "IUPAC https://iupac.org/what-we-do/periodic-table-of-elements/",
+    "data": "2026"
+   },
+   {
+    "q": "A quantos graus Celsius o ferro puro derrete?",
+    "r": 1538,
+    "u": "°C",
+    "nota": "O ouro derrete bem antes, a 1.064 °C, e o chumbo a apenas 327 °C.",
+    "fonte": "Royal Society of Chemistry https://www.rsc.org/periodic-table/element/26/iron",
+    "data": "fixo"
+   },
+   {
+    "q": "Segundo a NASA, aproximadamente quantos graus Celsius faz no núcleo do Sol?",
+    "r": 15000000,
+    "u": "°C",
+    "nota": "Na superfície é bem mais \"fresco\": cerca de 5.500 °C.",
+    "fonte": "NASA Sun Facts https://science.nasa.gov/sun/facts/",
+    "data": "fixo"
+   },
+   {
+    "q": "No LHC, o maior acelerador de partículas do mundo (um anel de 27 km no CERN, na Europa), quantas voltas completas um próton dá a cada segundo?",
+    "r": 11245,
+    "u": "voltas por segundo",
+    "nota": "São 26.659 m por volta: quase 300 mil km a cada segundo, colado na velocidade da luz.",
+    "fonte": "CERN (Facts and figures about the LHC) https://home.cern/resources/faqs/facts-and-figures-about-lhc",
+    "data": "fixo"
+   },
+   {
+    "q": "Segundo o NIST (instituto de padrões dos EUA), o relógio atômico NIST-F2, lançado em 2014, levaria aproximadamente quantos anos para adiantar ou atrasar 1 segundo?",
+    "r": 300000000,
+    "u": "anos",
+    "nota": "Usa átomos de césio e é 3 vezes mais preciso que o antecessor, o NIST-F1.",
+    "fonte": "NIST https://www.nist.gov/node/392946",
+    "data": "fixo (2014)"
+   }
+  ]
+ },
+ {
+  "tema": "Matemática e números",
+  "emoji": "🔢",
+  "perguntas": [
+   {
+    "q": "Quantas pessoas, no mínimo, precisam estar numa sala para que a chance de duas fazerem aniversário no mesmo dia passe de 50%?",
+    "r": 23,
+    "u": "pessoas",
+    "nota": "É o \"paradoxo do aniversário\": com 23 pessoas a chance já é de 50,7%.",
+    "fonte": "Wolfram MathWorld https://mathworld.wolfram.com/BirthdayProblem.html",
+    "data": "fixo"
+   },
+   {
+    "q": "Contando quadrados de todos os tamanhos (de 1×1 até 8×8), quantos quadrados existem num tabuleiro de xadrez?",
+    "r": 204,
+    "u": "quadrados",
+    "nota": "É a soma 64 + 49 + 36 + 25 + 16 + 9 + 4 + 1.",
+    "fonte": "Cálculo (números piramidais quadrados, OEIS A000330) https://oeis.org/A000330",
+    "data": "fixo"
+   },
+   {
+    "q": "Guardando R$ 1 no 1º dia, R$ 2 no 2º e assim por diante, até R$ 100 no 100º dia, quantos reais você junta ao todo?",
+    "r": 5050,
+    "u": "reais",
+    "nota": "É a soma de 1 a 100. Diz a lenda que Gauss, criança, fez de cabeça: 50 pares de 101.",
+    "fonte": "Cálculo (números triangulares, OEIS A000217) https://oeis.org/A000217",
+    "data": "fixo"
+   },
+   {
+    "q": "Quantos minutos tem um ano comum, de 365 dias?",
+    "r": 525600,
+    "u": "minutos",
+    "nota": "É 365 × 24 × 60. Em segundos, o ano tem 31.536.000.",
+    "fonte": "Cálculo 365×24×60 https://www.wolframalpha.com/input?i=365*24*60",
+    "data": "fixo"
+   },
+   {
+    "q": "Quantas combinações diferentes de 6 dezenas existem na Mega-Sena?",
+    "r": 50063860,
+    "u": "combinações",
+    "nota": "Por isso a chance de ganhar com a aposta simples é de 1 em 50.063.860.",
+    "fonte": "Loterias Caixa https://loterias.caixa.gov.br/Paginas/Mega-Sena.aspx",
+    "data": "fixo"
+   },
+   {
+    "q": "De quantas maneiras diferentes dá para ordenar as 13 cartas de um mesmo naipe do baralho?",
+    "r": 6227020800,
+    "u": "maneiras",
+    "nota": "É 13 fatorial (13!). Com as 52 cartas do baralho, o resultado tem 68 dígitos.",
+    "fonte": "Cálculo (fatoriais, OEIS A000142) https://oeis.org/A000142",
+    "data": "fixo"
+   }
+  ]
+ }
+]

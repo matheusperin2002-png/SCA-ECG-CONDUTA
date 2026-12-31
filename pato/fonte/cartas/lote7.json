@@ -1,0 +1,272 @@
+[
+ {
+  "tema": "História do Brasil",
+  "emoji": "🇧🇷",
+  "perguntas": [
+   {
+    "q": "Quantos dias a frota de Cabral levou de Lisboa até avistar o Brasil, em 1500?",
+    "r": 44,
+    "u": "dias",
+    "nota": "Partiu em 9 de março e avistou o Monte Pascoal em 22 de abril.",
+    "fonte": "Britannica https://www.britannica.com/biography/Pedro-Alvares-Cabral",
+    "data": "fixo"
+   },
+   {
+    "q": "Por quantos anos seguidos o Rio de Janeiro foi a capital do Brasil, até a mudança para Brasília?",
+    "r": 197,
+    "u": "anos",
+    "nota": "De 1763 a 1960, passando por Colônia, Império e República.",
+    "fonte": "IBGE Cidades https://cidades.ibge.gov.br/brasil/rj/rio-de-janeiro/historico",
+    "data": "fixo"
+   },
+   {
+    "q": "Qual é o número do último artigo do corpo principal da Constituição Federal de 1988 (sem contar as disposições transitórias)?",
+    "r": 250,
+    "u": "(nº do artigo)",
+    "nota": "Há ainda artigos com letra, como o 103-A, e mais de 140 emendas desde 1988.",
+    "fonte": "Planalto https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm",
+    "data": "dez/2026"
+   },
+   {
+    "q": "Em que ano foi fundada Salvador, a primeira capital do Brasil?",
+    "r": 1549,
+    "u": "(ano)",
+    "nota": "Fundada por Tomé de Sousa, primeiro governador-geral, em 29 de março.",
+    "fonte": "IBGE Cidades https://cidades.ibge.gov.br/brasil/ba/salvador/historico",
+    "data": "fixo"
+   },
+   {
+    "q": "Na criação do real, em 1º de julho de 1994, quantos cruzeiros reais valia R$ 1?",
+    "r": 2750,
+    "u": "cruzeiros reais",
+    "nota": "Era o valor da URV no último dia do cruzeiro real.",
+    "fonte": "Banco Central https://www.bcb.gov.br/controleinflacao/planoreal",
+    "data": "1994"
+   },
+   {
+    "q": "Quantos habitantes o Brasil tinha no seu primeiro Censo, em 1872?",
+    "r": 9930478,
+    "u": "habitantes",
+    "nota": "No Censo 2022 foram 203 milhões: mais de 20 vezes mais.",
+    "fonte": "Memória IBGE https://memoria.ibge.gov.br/historia-do-ibge/historico-dos-censos/dados-historicos-dos-censos-demograficos.html",
+    "data": "Censo 1872"
+   }
+  ]
+ },
+ {
+  "tema": "História do mundo",
+  "emoji": "🌍",
+  "perguntas": [
+   {
+    "q": "Por quantos anos completos o Muro de Berlim dividiu a cidade?",
+    "r": 28,
+    "u": "anos",
+    "nota": "Erguido em agosto de 1961, caiu em novembro de 1989.",
+    "fonte": "Britannica https://www.britannica.com/topic/Berlin-Wall",
+    "data": "fixo"
+   },
+   {
+    "q": "A Catedral de Colônia, na Alemanha, começou a ser construída em 1248. Quantos anos depois ela ficou pronta?",
+    "r": 632,
+    "u": "anos",
+    "nota": "Só ficou pronta em 1880. Um guindaste ficou uns 400 anos parado no alto da torre.",
+    "fonte": "UNESCO https://whc.unesco.org/en/list/292/",
+    "data": "fixo"
+   },
+   {
+    "q": "A Estátua da Liberdade chegou a Nova York em 1885, desmontada, vinda da França de navio. Em quantos caixotes ela veio?",
+    "r": 214,
+    "u": "caixotes",
+    "nota": "Eram 350 peças de cobre e ferro; remontada, só foi inaugurada em outubro de 1886.",
+    "fonte": "Biblioteca do Congresso dos EUA https://blogs.loc.gov/loc/2017/06/this-day-in-history-statue-of-liberty/ ; Smithsonian https://www.smithsonianmag.com/smart-news/statue-liberty-arrived-350-pieces-180955920/",
+    "data": "1885"
+   },
+   {
+    "q": "Em que ano foi inaugurada a Torre Eiffel?",
+    "r": 1889,
+    "u": "(ano)",
+    "nota": "Feita para a Exposição Universal; mesmo ano da República no Brasil.",
+    "fonte": "Tour Eiffel https://www.toureiffel.paris/en/the-monument/history",
+    "data": "fixo"
+   },
+   {
+    "q": "Segundo a UNESCO, aproximadamente quantos quilômetros tinha a rede de estradas do Império Inca (o Qhapaq Ñan), na América do Sul?",
+    "r": 30000,
+    "u": "km",
+    "nota": "Cruza 6 países, da Colômbia à Argentina e ao Chile. Patrimônio Mundial desde 2014.",
+    "fonte": "UNESCO https://whc.unesco.org/en/list/1459/",
+    "data": "estimativa (UNESCO, 2014)"
+   },
+   {
+    "q": "Pela estimativa mais citada pelos egiptólogos, aproximadamente quantos blocos de pedra formam a Grande Pirâmide de Gizé, no Egito?",
+    "r": 2300000,
+    "u": "blocos",
+    "nota": "Cada bloco pesa, em média, mais de 2 toneladas.",
+    "fonte": "Britannica https://www.britannica.com/topic/Pyramids-of-Giza ; Wikipedia https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+    "data": "estimativa"
+   }
+  ]
+ },
+ {
+  "tema": "Reis e impérios",
+  "emoji": "👑",
+  "perguntas": [
+   {
+    "q": "Com quantos anos Dom Pedro II foi declarado maior de idade e assumiu o trono do Brasil?",
+    "r": 14,
+    "u": "anos",
+    "nota": "Foi em 1840, no Golpe da Maioridade; ele nasceu em dezembro de 1825.",
+    "fonte": "Britannica https://www.britannica.com/biography/Pedro-II",
+    "data": "fixo"
+   },
+   {
+    "q": "Quantos anos completos durou o reinado de Luís XIV, o Rei Sol, na França?",
+    "r": 72,
+    "u": "anos",
+    "nota": "De 1643 a 1715: 72 anos e 110 dias. Virou rei aos 4 anos de idade.",
+    "fonte": "Britannica https://www.britannica.com/biography/Louis-XIV-king-of-France",
+    "data": "fixo"
+   },
+   {
+    "q": "Quantos cômodos tem o Palácio de Buckingham, em Londres?",
+    "r": 775,
+    "u": "cômodos",
+    "nota": "São 19 salões de Estado, 240 quartos, 92 escritórios e 78 banheiros.",
+    "fonte": "Família Real britânica https://www.royal.uk/royal-residences-buckingham-palace",
+    "data": "2026"
+   },
+   {
+    "q": "Em que ano Carlos Magno foi coroado imperador, em Roma?",
+    "r": 800,
+    "u": "(ano)",
+    "nota": "Foi no dia de Natal, na antiga Basílica de São Pedro.",
+    "fonte": "Britannica https://www.britannica.com/biography/Charlemagne",
+    "data": "fixo"
+   },
+   {
+    "q": "Quantos diamantes tem a Coroa Imperial do Estado, usada pelo rei britânico?",
+    "r": 2868,
+    "u": "diamantes",
+    "nota": "Leva ainda 269 pérolas, 17 safiras, 11 esmeraldas e 4 rubis.",
+    "fonte": "Historic Royal Palaces https://www.hrp.org.uk/tower-of-london/history-and-stories/the-crown-jewels",
+    "data": "fixo"
+   },
+   {
+    "q": "Pela estimativa mais citada (do pesquisador Rein Taagepera), o Império Britânico cobria aproximadamente quantos km² no auge, em 1920?",
+    "r": 35500000,
+    "u": "km²",
+    "nota": "Cerca de um quarto das terras do planeta; mais de 4 vezes o Brasil.",
+    "fonte": "Taagepera (1997), via Wikipedia https://en.wikipedia.org/wiki/British_Empire",
+    "data": "1920"
+   }
+  ]
+ },
+ {
+  "tema": "Dinossauros e pré-história",
+  "emoji": "🦖",
+  "perguntas": [
+   {
+    "q": "Aproximadamente quantos metros de comprimento tem o esqueleto (réplica) do dinossauro Patagotitan exposto no Museu Americano de História Natural, em Nova York?",
+    "r": 37,
+    "u": "metros",
+    "nota": "São 122 pés: não cabe na sala, e a cabeça fica para fora, rumo aos elevadores.",
+    "fonte": "AMNH https://www.amnh.org/exhibitions/permanent/orientation-center/the-titanosaur",
+    "data": "dez/2026"
+   },
+   {
+    "q": "Em que ano foi criada a palavra \"dinossauro\"?",
+    "r": 1842,
+    "u": "(ano)",
+    "nota": "O inglês Richard Owen juntou o grego para \"lagarto terrível\".",
+    "fonte": "Britannica https://www.britannica.com/biography/Richard-Owen",
+    "data": "fixo"
+   },
+   {
+    "q": "Há aproximadamente quantos anos viveram os últimos mamutes-lanosos, na ilha de Wrangel (Rússia)?",
+    "r": 4000,
+    "u": "anos",
+    "nota": "As pirâmides de Gizé já estavam de pé havia séculos.",
+    "fonte": "The Guardian https://www.theguardian.com/science/article/2024/jun/27/last-woolly-mammoths-arctic-island",
+    "data": "estimativa"
+   },
+   {
+    "q": "Há aproximadamente quantos anos surgiu a nossa espécie, o Homo sapiens, segundo os fósseis mais antigos?",
+    "r": 300000,
+    "u": "anos",
+    "nota": "Os fósseis mais antigos são de Jebel Irhoud, no Marrocos.",
+    "fonte": "Smithsonian https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens",
+    "data": "estimativa"
+   },
+   {
+    "q": "Em julho de 2026, o T. rex \"Gus\" virou o dinossauro mais caro já leiloado. Por quantos dólares foi vendido (valor final, com as taxas)?",
+    "r": 50130000,
+    "u": "dólares",
+    "nota": "Bateu o estegossauro Apex, de US$ 44,6 milhões em 2024.",
+    "fonte": "Sotheby's https://www.sothebys.com/en/articles/the-most-expensive-luxury-division-items-sold-at-sothebys-in-2026",
+    "data": "14 de julho de 2026"
+   },
+   {
+    "q": "Há aproximadamente quantos anos os dinossauros (tirando as aves) foram extintos?",
+    "r": 66000000,
+    "u": "anos",
+    "nota": "Um asteroide de uns 10 km caiu onde hoje fica o México.",
+    "fonte": "Britannica https://www.britannica.com/science/K-T-extinction",
+    "data": "estimativa"
+   }
+  ]
+ },
+ {
+  "tema": "Línguas e palavras",
+  "emoji": "🗣️",
+  "perguntas": [
+   {
+    "q": "Quantas línguas oficiais tem a África do Sul (em 2026)?",
+    "r": 12,
+    "u": "línguas",
+    "nota": "A 12ª, a língua de sinais sul-africana, entrou em 2023.",
+    "fonte": "Governo da África do Sul https://www.gov.za/speeches/president-cyril-ramaphosa-enact-sign-language-12th-official-langauge",
+    "data": "2026"
+   },
+   {
+    "q": "Quantas letras tem a maior palavra do português registrada em dicionário (o Houaiss)?",
+    "r": 46,
+    "u": "letras",
+    "nota": "É \"pneumoultramicroscopicossilicovulcanoconiótico\". Tente ler!",
+    "fonte": "Wikipédia https://pt.wikipedia.org/wiki/Pneumoultramicroscopicossilicovulcanoconiótico",
+    "data": "fixo"
+   },
+   {
+    "q": "Segundo um estudo da Universidade do Arizona publicado na revista Science em 2007, aproximadamente quantas palavras uma pessoa fala por dia, em média?",
+    "r": 16000,
+    "u": "palavras",
+    "nota": "Mulheres 16.215, homens 15.669: empate técnico. Gravaram 396 universitários.",
+    "fonte": "Science (Mehl et al., 2007) https://doi.org/10.1126/science.1139940",
+    "data": "estudo de 2007"
+   },
+   {
+    "q": "Segundo o Ethnologue (edição 2026), quantas línguas vivas existem no mundo?",
+    "r": 7170,
+    "u": "línguas",
+    "nota": "Cerca de 44% delas estão ameaçadas de desaparecer.",
+    "fonte": "Ethnologue https://www.ethnologue.com/insights/how-many-languages/",
+    "data": "2026"
+   },
+   {
+    "q": "Aproximadamente quantas palavras (entradas) tem o Vocabulário Ortográfico da Academia Brasileira de Letras, na 6ª edição?",
+    "r": 382000,
+    "u": "palavras",
+    "nota": "A edição de 2021 trouxe mil novas, como \"podcast\" e \"home office\".",
+    "fonte": "ABL https://www.academia.org.br/boletins/vocabulario-ortografico-da-lingua-portuguesa",
+    "data": "6ª edição, 2021"
+   },
+   {
+    "q": "Segundo o Ethnologue (edição 2026), aproximadamente quantas pessoas falam português no mundo, contando quem fala como segunda língua?",
+    "r": 269000000,
+    "u": "pessoas",
+    "nota": "É a 8ª língua mais falada; o inglês lidera com 1,49 bilhão.",
+    "fonte": "Ethnologue 200 https://www.ethnologue.com/insights/ethnologue200/",
+    "data": "2026"
+   }
+  ]
+ }
+]

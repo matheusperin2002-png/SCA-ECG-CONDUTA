@@ -1,0 +1,2763 @@
+[
+ {
+  "t": "Brasil em números",
+  "e": "🇧🇷",
+  "pt": 1,
+  "p": [
+   {
+    "q": "Segundo o Censo 2022 do IBGE, qual é a idade mediana da população brasileira, em anos?",
+    "r": 35,
+    "u": "anos",
+    "n": "Metade do país tem menos de 35 anos, metade tem mais. Em 2010 eram 29.",
+    "f": "IBGE, Censo 2022 https://agenciadenoticias.ibge.gov.br/en/agencia-news/2184-news-agency/news/38187-2022-census-number-of-elderly-persons-in-the-brazilian-population-grew-57-4-in-12-years",
+    "d": "Censo 2022"
+   },
+   {
+    "q": "Segundo o Censo 2022 do IBGE, quantas línguas indígenas são faladas no Brasil?",
+    "r": 295,
+    "u": "línguas",
+    "n": "São 391 etnias indígenas no país; a língua com mais falantes é o Tikuna.",
+    "f": "IBGE, Censo 2022 https://agenciadenoticias.ibge.gov.br/en/agencia-news/2184-news-agency/news/44866-2022-census-brazil-has-391-indigenous-ethnicities-and-295-indigenous-languages",
+    "d": "Censo 2022"
+   },
+   {
+    "q": "Segundo o Censo 2022 do IBGE, quantos habitantes tem Serra da Saudade (MG), o município menos populoso do Brasil?",
+    "r": 833,
+    "u": "habitantes",
+    "n": "A cidade inteira caberia num cinema grande. Fica no centro-oeste de Minas.",
+    "f": "IBGE via Agência Minas https://agenciaminas.mg.gov.br/noticia/municipio-mineiro-e-o-menos-populoso-do-brasil-com-apenas-833-moradores",
+    "d": "Censo 2022"
+   },
+   {
+    "q": "Segundo o Censo 2022 do IBGE, quantas pessoas com 100 anos ou mais viviam no Brasil?",
+    "r": 37814,
+    "u": "pessoas",
+    "n": "A Bahia é o estado com mais centenários do país.",
+    "f": "IBGE, Censo 2022 https://censo2022.ibge.gov.br/panorama/",
+    "d": "Censo 2022"
+   },
+   {
+    "q": "Segundo o IBGE (Nomes no Brasil, Censo 2022), quantas pessoas têm o sobrenome Silva no país?",
+    "r": 34030104,
+    "u": "pessoas",
+    "n": "É o sobrenome mais comum: cerca de 1 em cada 6 brasileiros é Silva.",
+    "f": "IBGE, Nomes no Brasil https://agenciagov.ebc.com.br/noticias/202511/um-pais-de-marias-joses-silvas-e-santos-ibge-lanca-nova-edicao-do-nomes-no-brasil",
+    "d": "Censo 2022"
+   },
+   {
+    "q": "Segundo o Censo 2022 do IBGE (total revisado), quantos habitantes tem o Brasil?",
+    "r": 203080756,
+    "u": "habitantes",
+    "n": "Cresceu só 6,5% desde 2010, o ritmo mais lento já visto entre dois censos.",
+    "f": "IBGE, Censo 2022 https://censo2022.ibge.gov.br/panorama/",
+    "d": "Censo 2022 (total revisado; a 1ª divulgação dizia 203.062.512)"
+   }
+  ]
+ },
+ {
+  "t": "Corpo humano",
+  "e": "🫀",
+  "pt": 1,
+  "p": [
+   {
+    "q": "Quantos ossos tem uma mão humana, contando os do punho?",
+    "r": 27,
+    "u": "ossos",
+    "n": "São 8 no punho, 5 na palma e 14 nos dedos.",
+    "f": "Britannica https://www.britannica.com/science/hand-anatomy",
+    "d": "fixo"
+   },
+   {
+    "q": "Quantos dentes de leite tem uma criança com a primeira dentição completa?",
+    "r": 20,
+    "u": "dentes",
+    "n": "Os permanentes são 32, contando os 4 sisos.",
+    "f": "ADA MouthHealthy https://www.mouthhealthy.org/all-topics-a-z/eruption-charts",
+    "d": "fixo"
+   },
+   {
+    "q": "Aproximadamente quantos dias vive um glóbulo vermelho (hemácia) circulando no sangue?",
+    "r": 120,
+    "u": "dias",
+    "n": "Depois de uns 4 meses de trabalho, a hemácia é reciclada pelo baço e pelo fígado.",
+    "f": "Britannica https://www.britannica.com/science/red-blood-cell",
+    "d": "fixo"
+   },
+   {
+    "q": "Aproximadamente quantas vezes o coração de um adulto bate em um único dia?",
+    "r": 100000,
+    "u": "batimentos",
+    "n": "São uns 70 batimentos por minuto, 24 horas por dia, sem folga.",
+    "f": "British Heart Foundation https://www.bhf.org.uk/informationsupport/how-a-healthy-heart-works",
+    "d": "fixo"
+   },
+   {
+    "q": "Aproximadamente quantos alvéolos existem nos pulmões de um adulto, segundo a contagem de um estudo de 2004?",
+    "r": 480000000,
+    "u": "alvéolos",
+    "n": "É a média medida; entre as pessoas estudadas variou de 274 a 790 milhões.",
+    "f": "Ochs et al., 2004 https://pubmed.ncbi.nlm.nih.gov/14512270/",
+    "d": "estudo de 2004"
+   },
+   {
+    "q": "Segundo o consórcio T2T (revista Science, 2022), aproximadamente quantos pares de bases — as 'letras' do DNA — tem a primeira sequência completa de um genoma humano?",
+    "r": 3055000000,
+    "u": "pares de bases",
+    "n": "Até 2022, cerca de 8% do genoma seguia sem leitura: eram os trechos mais repetitivos.",
+    "f": "Nurk et al., Science 2022 https://pmc.ncbi.nlm.nih.gov/articles/PMC9186530/",
+    "d": "estudo de 2022"
+   }
+  ]
+ },
+ {
+  "t": "Animais",
+  "e": "🐾",
+  "pt": 1,
+  "p": [
+   {
+    "q": "Quantos dentes tem um cachorro adulto?",
+    "r": 42,
+    "u": "dentes",
+    "n": "Dez a mais que um humano adulto. Os filhotes têm 28 dentes de leite.",
+    "f": "American Kennel Club https://www.akc.org/expert-advice/health/how-many-teeth-do-dogs-have/",
+    "d": "fixo"
+   },
+   {
+    "q": "Segundo relato citado pelo Guinness, a aproximadamente quantos km/h a fêmea de falcão-peregrino 'Frightful' foi cronometrada em mergulho, em 1999?",
+    "r": 389,
+    "u": "km/h",
+    "n": "Foram 389,46 km/h. Já o recorde oficial do Guinness para a espécie é de 320 km/h.",
+    "f": "Guinness World Records https://www.guinnessworldrecords.com/world-records/70929-fastest-bird-diving",
+    "d": "recorde de 1999"
+   },
+   {
+    "q": "Quantas patas tem o Eumillipes persephone, o animal com mais patas já descoberto?",
+    "r": 1306,
+    "u": "patas",
+    "n": "Piolho-de-cobra australiano descrito em 2021: o primeiro a passar de mil patas.",
+    "f": "Scientific Reports, 2021 https://www.nature.com/articles/s41598-021-02447-0",
+    "d": "descoberta de 2021"
+   },
+   {
+    "q": "Segundo o Guinness, quantas toneladas pesava a baleia-azul mais pesada já registrada?",
+    "r": 190,
+    "u": "toneladas",
+    "n": "Era uma fêmea, registrada em 1947. Equivale a uns 30 elefantes africanos.",
+    "f": "Guinness World Records https://www.guinnessworldrecords.com/world-records/largest-mammal",
+    "d": "recorde de 1947"
+   },
+   {
+    "q": "Segundo o Guinness, aproximadamente quantos ovos havia nos ovários de uma única fêmea de peixe-lua (Mola mola), o recorde de peixe mais fértil?",
+    "r": 300000000,
+    "u": "ovos",
+    "n": "Cada ovo mede pouco mais de 1 mm. A contagem é dos anos 1920 e segue como recorde.",
+    "f": "Guinness World Records https://www.guinnessworldrecords.com/world-records/69443-most-fertile-fish",
+    "d": "contagem dos anos 1920, recorde vigente em 2026"
+   },
+   {
+    "q": "Segundo estimativa publicada em 2021 na revista científica PNAS, aproximadamente quantas aves selvagens existem no mundo?",
+    "r": 50000000000,
+    "u": "aves",
+    "n": "Dá cerca de 6 aves para cada ser humano do planeta.",
+    "f": "Callaghan et al., PNAS 2021 https://www.pnas.org/doi/10.1073/pnas.2023170118",
+    "d": "estimativa de 2021"
+   }
+  ]
+ },
+ {
+  "t": "Espaço",
+  "e": "🚀",
+  "pt": 1,
+  "p": [
+   {
+    "q": "Quantas constelações são reconhecidas oficialmente pela União Astronômica Internacional?",
+    "r": 88,
+    "u": "constelações",
+    "n": "A lista oficial é de 1922 e divide o céu inteiro, como um mapa de países.",
+    "f": "IAU https://www.iau.org/public/themes/constellations/",
+    "d": "fixo"
+   },
+   {
+    "q": "Segundo a NASA, quantas luas confirmadas Saturno tinha em agosto de 2026?",
+    "r": 293,
+    "u": "luas",
+    "n": "É o planeta com mais luas. Em março de 2025 eram 274, e a conta segue subindo.",
+    "f": "NASA https://science.nasa.gov/saturn/moons/",
+    "d": "agosto de 2026"
+   },
+   {
+    "q": "Aproximadamente quantos quilômetros separam a Terra da Lua, em média, segundo a NASA?",
+    "r": 384400,
+    "u": "km",
+    "n": "Nesse espaço caberiam uns 30 planetas Terra enfileirados.",
+    "f": "NASA https://science.nasa.gov/moon/facts/",
+    "d": "fixo"
+   },
+   {
+    "q": "Segundo a NASA, aproximadamente quantos planetas Terra caberiam dentro do Sol?",
+    "r": 1300000,
+    "u": "planetas Terra",
+    "n": "O Sol concentra 99,8% de toda a massa do Sistema Solar.",
+    "f": "NASA https://science.nasa.gov/sun/facts/",
+    "d": "fixo"
+   },
+   {
+    "q": "Qual é a velocidade exata da luz no vácuo, em metros por segundo?",
+    "r": 299792458,
+    "u": "metros por segundo",
+    "n": "É exata por definição: desde 1983 o metro é definido a partir desse valor.",
+    "f": "BIPM https://www.bipm.org/en/measurement-units/si-defining-constants",
+    "d": "fixo"
+   },
+   {
+    "q": "Aproximadamente quantos anos tem o Universo, segundo a NASA?",
+    "r": 13800000000,
+    "u": "anos",
+    "n": "A Terra veio bem depois: tem cerca de 4,5 bilhões de anos.",
+    "f": "NASA https://science.nasa.gov/universe/overview/",
+    "d": "fixo"
+   }
+  ]
+ },
+ {
+  "t": "Comida e bebida",
+  "e": "🍽️",
+  "pt": 2,
+  "p": [
+   {
+    "q": "Quantos quilos tem uma saca de café, a medida padrão do comércio do grão no Brasil?",
+    "r": 60,
+    "u": "kg",
+    "n": "As safras do Brasil, maior produtor do mundo, são contadas em sacas de 60 kg.",
+    "f": "Conab https://www.conab.gov.br/info-agro/safras/cafe",
+    "d": "fixo"
+   },
+   {
+    "q": "Aproximadamente quantas sementes tem um morango, em média?",
+    "r": 200,
+    "u": "sementes",
+    "n": "Os pontinhos de fora são os frutos de verdade; a polpa vermelha é só o suporte.",
+    "f": "Universidade da Flórida (IFAS) https://gcrec.ifas.ufl.edu/fruit-crops/strawberries/strawberry-facts",
+    "d": "fixo"
+   },
+   {
+    "q": "Segundo o consórcio do Parmigiano Reggiano, aproximadamente quantos litros de leite vão em uma única peça inteira do queijo?",
+    "r": 550,
+    "u": "litros",
+    "n": "Cada peça pesa em média 40 kg: são quase 14 litros de leite por quilo.",
+    "f": "Consorzio del Parmigiano Reggiano https://www.parmigianoreggiano.com/product-guide-glossary",
+    "d": "fixo"
+   },
+   {
+    "q": "Segundo a Water Footprint Network, quantos litros de água são gastos, na média mundial, para produzir 1 kg de carne bovina?",
+    "r": 15415,
+    "u": "litros",
+    "n": "Quase tudo é chuva que rega pasto e ração: a conta inclui a comida do boi.",
+    "f": "Water Footprint Network (Mekonnen e Hoekstra, 2012) https://doi.org/10.1007/s10021-011-9517-8",
+    "d": "estudo de 2012"
+   },
+   {
+    "q": "Segundo o Guinness, quantas unidades Scoville (SHU) tem, em média, a Pepper X, a pimenta mais ardida do mundo?",
+    "r": 2693000,
+    "u": "SHU",
+    "n": "Recorde homologado em 2023. Uma jalapeño fica entre 3.000 e 8.000 SHU.",
+    "f": "Guinness World Records https://www.guinnessworldrecords.com/news/2023/10/pepper-x-dethrones-carolina-reaper-as-worlds-hottest-chilli-pepper-759706",
+    "d": "recorde de 2023, vigente em 2026"
+   },
+   {
+    "q": "Segundo o relatório anual de 2025 da Coca-Cola Company, aproximadamente quantas porções de bebidas de todas as suas marcas (Coca-Cola, Fanta, Sprite etc.) são consumidas no mundo por dia?",
+    "r": 2200000000,
+    "u": "porções",
+    "n": "Cada porção tem 237 ml. No mundo, são 65 bilhões de porções de bebidas por dia.",
+    "f": "The Coca-Cola Company, Form 10-K 2025 https://investors.coca-colacompany.com/filings-reports/annual-filings-10-k/content/0001628280-26-010047/ko-20251231.htm",
+    "d": "2025"
+   }
+  ]
+ },
+ {
+  "t": "Futebol brasileiro",
+  "e": "⚽",
+  "pt": 1,
+  "p": [
+   {
+    "q": "Até dezembro de 2026, quantos títulos do Campeonato Brasileiro tem o Palmeiras, o maior campeão na lista da CBF?",
+    "r": 12,
+    "u": "títulos",
+    "n": "O Flamengo, campeão de 2026, vem atrás com 9 na conta da CBF (10 com a Copa União de 87).",
+    "f": "ge https://ge.globo.com/futebol/times/flamengo/noticia/2026/11/21/todos-os-campeoes-brasileiros-com-titulo-do-flamengo-em-2026-veja-como-ficou-o-ranking.ghtml",
+    "d": "dez/2026"
+   },
+   {
+    "q": "Na contagem do São Paulo FC, quantos gols o goleiro Rogério Ceni marcou na carreira?",
+    "r": 131,
+    "u": "gols",
+    "n": "Recorde mundial de goleiro. O Guinness reconhece 129, só em competições oficiais.",
+    "f": "São Paulo FC via Gazeta Esportiva https://www.gazetaesportiva.com/?p=3394588 | Guinness (129) https://www.guinnessworldrecords.com/world-records/most-goals-scored-by-a-goalkeeper",
+    "d": "fixo"
+   },
+   {
+    "q": "Quantos gols Pelé marcou com a camisa do Santos, na contagem oficial do clube?",
+    "r": 1091,
+    "u": "gols",
+    "n": "Em 1.116 jogos, de 1956 a 1974: quase um gol por partida durante 18 anos.",
+    "f": "g1 / Santos FC https://g1.globo.com/sp/santos-regiao/noticia/2026/09/07/gol-da-independencia-ha-70-anos-rei-pele-estreava-pelo-santos-e-marcava-pela-primeira-vez-na-carreira.ghtml",
+    "d": "fixo"
+   },
+   {
+    "q": "Qual é a capacidade do Maracanã, em torcedores, segundo o cadastro oficial de estádios da CBF?",
+    "r": 78838,
+    "u": "torcedores",
+    "n": "É o maior estádio do país. Em maio de 2026, Flamengo x Palmeiras levou 71.205 pessoas.",
+    "f": "CBF/CNEF via Wikipédia https://pt.wikipedia.org/wiki/Lista_de_est%C3%A1dios_de_futebol_do_Brasil",
+    "d": "CNEF (revisão de 2016, a mais recente)"
+   },
+   {
+    "q": "Qual foi o maior público pagante da história do Brasileirão, na final Flamengo 3 x 0 Santos, em 1983, no Maracanã?",
+    "r": 155523,
+    "u": "pagantes",
+    "n": "Quase o dobro do que cabe no Maracanã de hoje. Zico abriu o placar no primeiro minuto.",
+    "f": "Jovem Pan https://jovempan.com.br/esportes/futebol/recordes-de-publico-no-brasileirao-jogo-unico-e-media-historica.html",
+    "d": "fixo (1983)"
+   },
+   {
+    "q": "Segundo os borderôs da CBF, aproximadamente quantas pessoas, no total, foram aos estádios nos 380 jogos do Brasileirão de 2026?",
+    "r": 9550000,
+    "u": "pessoas",
+    "n": "Foram 9,55 milhões: média de 25 mil por jogo, 5,3% a menos que em 2025.",
+    "f": "Máquina do Esporte (borderôs da CBF) https://maquinadoesporte.com.br/futebol/publico-do-brasileirao-cai-53-em-2026-mas-receita-com-bilheteria-alcanca-r-5395-milhoes/",
+    "d": "2026"
+   }
+  ]
+ },
+ {
+  "t": "Copa do Mundo",
+  "e": "🏆",
+  "pt": 1,
+  "p": [
+   {
+    "q": "Na Copa de 2026, Mbappé virou o maior artilheiro da história dos Mundiais. Quantos gols ele soma em Copas?",
+    "r": 22,
+    "u": "gols",
+    "n": "Fez 4 em 2018, 8 em 2022 e 10 em 2026, deixando para trás os 16 de Klose.",
+    "f": "Al Jazeera https://www.aljazeera.com/sports/2026/7/21/who-scored-the-most-goals-kept-clean-sheets-made-assists-fifa-world-cup-yellow-cards-saves",
+    "d": "até a Copa de 2026"
+   },
+   {
+    "q": "Quantos jogos teve a Copa do Mundo de 2026, a primeira com 48 seleções?",
+    "r": 104,
+    "u": "jogos",
+    "n": "Em 2022, com 32 seleções, foram 64. A campeã Espanha precisou jogar 8 vezes.",
+    "f": "FIFA https://inside.fifa.com/en/news/gianni-infantino-world-cup-2026-reaction-records",
+    "d": "2026"
+   },
+   {
+    "q": "Quantos gols foram marcados em toda a Copa do Mundo de 2026?",
+    "r": 308,
+    "u": "gols",
+    "n": "Recorde de uma edição: média de 2,96 por jogo. No Catar, em 2022, foram 172.",
+    "f": "FIFA https://inside.fifa.com/en/news/gianni-infantino-world-cup-2026-reaction-records",
+    "d": "2026"
+   },
+   {
+    "q": "Segundo a FIFA, qual foi o público oficial de Brasil 1 x 2 Uruguai, o Maracanazo, na Copa de 1950?",
+    "r": 173850,
+    "u": "pessoas",
+    "n": "Ainda é o recorde de um jogo de Copa. Estima-se que havia perto de 200 mil no estádio.",
+    "f": "FIFA https://www.fifa.com/en/tournaments/mens/worldcup/articles/uruguay-brazil-1950-maracanazo",
+    "d": "fixo (1950)"
+   },
+   {
+    "q": "Somando todos os jogos, qual foi o público total nos estádios da Copa do Mundo de 2026, segundo a FIFA?",
+    "r": 6810966,
+    "u": "pessoas",
+    "n": "Mais que as Copas de 2018 e 2022 somadas. Média de 65.490 por jogo.",
+    "f": "FIFA https://inside.fifa.com/en/news/gianni-infantino-world-cup-2026-reaction-records",
+    "d": "2026"
+   },
+   {
+    "q": "Quantos dólares a Espanha recebeu da FIFA de premiação pelo título da Copa do Mundo de 2026?",
+    "r": 50000000,
+    "u": "dólares",
+    "n": "Recorde. A vice Argentina levou US$ 33 milhões; em 2022, a campeã ganhou 42 milhões.",
+    "f": "FIFA https://inside.fifa.com/organisation/fifa-council/media-releases/council-approves-record-breaking-world-cup-2026-financial-contribution",
+    "d": "2026"
+   }
+  ]
+ },
+ {
+  "t": "Olimpíadas",
+  "e": "🥇",
+  "pt": 1,
+  "p": [
+   {
+    "q": "Pela regra do COI, quantos gramas de ouro puro, no mínimo, precisa ter uma medalha de ouro olímpica?",
+    "r": 6,
+    "u": "gramas",
+    "n": "O resto é quase todo prata. A medalha de ouro de Paris 2024 pesava 529 g.",
+    "f": "COI https://stillmed.olympics.com/media/Documents/Olympic-Games/Factsheets/Records-of-medals-at-the-Games-of-the-Olympiad.pdf",
+    "d": "fixo"
+   },
+   {
+    "q": "Quantas medalhas olímpicas Michael Phelps ganhou, o recorde absoluto de um atleta?",
+    "r": 28,
+    "u": "medalhas",
+    "n": "São 23 ouros, 3 pratas e 2 bronzes, entre 2004 e 2016.",
+    "f": "COI https://stillmed.olympics.com/media/Documents/Olympic-Games/Factsheets/Records-of-medals-at-the-Games-of-the-Olympiad.pdf",
+    "d": "fixo"
+   },
+   {
+    "q": "Quantas medalhas o Brasil soma em Jogos Olímpicos de Verão, de 1920 até Paris 2024?",
+    "r": 170,
+    "u": "medalhas",
+    "n": "São 40 ouros, 49 pratas e 81 bronzes. Só em Paris 2024 foram 20.",
+    "f": "COB https://cob.org.br/institucional/sobre-cob",
+    "d": "até Paris 2024"
+   },
+   {
+    "q": "Aproximadamente quantos voluntários trabalharam nos Jogos Olímpicos de Paris 2024?",
+    "r": 45000,
+    "u": "voluntários",
+    "n": "Metade eram mulheres, segundo o balanço oficial do COI.",
+    "f": "COI https://olympics.com/ioc/news/paris-2024-record-breaking-olympic-games-on-and-off-the-field",
+    "d": "2024"
+   },
+   {
+    "q": "Segundo o COI, aproximadamente quantos ingressos foram vendidos para os Jogos Olímpicos de Paris 2024, recorde da história?",
+    "r": 9500000,
+    "u": "ingressos",
+    "n": "Dos 10 milhões disponíveis. O recorde anterior era de Atlanta 1996.",
+    "f": "COI https://olympics.com/ioc/news/ioc-publishes-annual-report-2024-celebrating-the-games-of-a-new-era",
+    "d": "2024"
+   },
+   {
+    "q": "Segundo o COI, aproximadamente quantas pessoas no mundo acompanharam os Jogos Olímpicos de Paris 2024?",
+    "r": 5000000000,
+    "u": "pessoas",
+    "n": "Cerca de 84% do público potencial do planeta: os Jogos mais vistos da história.",
+    "f": "COI https://olympics.com/ioc/news/ioc-publishes-annual-report-2024-celebrating-the-games-of-a-new-era",
+    "d": "2024"
+   }
+  ]
+ },
+ {
+  "t": "Fórmula 1 e velocidade",
+  "e": "🏎️",
+  "pt": 3,
+  "p": [
+   {
+    "q": "Quantas pole positions Ayrton Senna conquistou na Fórmula 1?",
+    "r": 65,
+    "u": "poles",
+    "n": "Em 161 largadas: saiu na frente em 4 de cada 10 corridas. E venceu 41.",
+    "f": "Formula1.com https://www.formula1.com/en/latest/article/who-was-ayrton-senna-and-why-is-he-regarded-as-one-of-f1s-greatest-drivers.2GZEdmgHd9mPeCae2n6n4K",
+    "d": "fixo"
+   },
+   {
+    "q": "Ao fim da temporada 2026, quantas vitórias em GPs Lewis Hamilton soma na Fórmula 1, recorde da categoria?",
+    "r": 106,
+    "u": "vitórias",
+    "n": "A 106ª veio em Barcelona, pela Ferrari, 19 anos depois da primeira.",
+    "f": "Formula1.com https://www.formula1.com/pt-BR/latest/article/in-numbers-the-incredible-statistics-behind-the-2026-f1-season.U4I9VvGOuxwQ07N7Ml1Rr",
+    "d": "fim de 2026"
+   },
+   {
+    "q": "Pelo regulamento de 2026, qual é o peso mínimo de um carro de Fórmula 1, em quilos?",
+    "r": 768,
+    "u": "kg",
+    "n": "São 32 kg a menos que em 2025. Os carros também ficaram mais curtos e estreitos.",
+    "f": "Formula1.com https://www.formula1.com/en/latest/article/from-smaller-cars-to-a-bigger-budget-cap-12-rule-changes-you-need-to-know-in.56uUTFhB0z5j3iZfhC0rGP",
+    "d": "2026"
+   },
+   {
+    "q": "Aproximadamente a quantos km/h chegou o carro a jato Thrust SSC em 1997, recorde de velocidade em terra até hoje?",
+    "r": 1228,
+    "u": "km/h",
+    "n": "Foi o primeiro carro a quebrar a barreira do som. Usava dois motores a jato.",
+    "f": "Guinness World Records https://www.guinnessworldrecords.com/world-records/land-speed-(fastest-car)",
+    "d": "fixo (1997)"
+   },
+   {
+    "q": "Segundo a Fórmula 1, aproximadamente quantas pessoas foram aos autódromos assistir aos GPs da temporada 2026?",
+    "r": 7200000,
+    "u": "pessoas",
+    "n": "Recorde, com ingressos esgotados em todas as etapas. Só Silverstone recebeu 564 mil.",
+    "f": "Formula1.com https://www.formula1.com/pt-BR/latest/article/in-numbers-the-incredible-statistics-behind-the-2026-f1-season.U4I9VvGOuxwQ07N7Ml1Rr",
+    "d": "2026"
+   },
+   {
+    "q": "Pelo regulamento de 2026, qual é o teto de gastos anual de cada equipe de Fórmula 1, em dólares?",
+    "r": 215000000,
+    "u": "dólares",
+    "n": "Em 2025, a base era de US$ 135 milhões. O salário dos pilotos fica fora da conta.",
+    "f": "Formula1.com https://www.formula1.com/en/latest/article/explained-what-is-the-f1-cost-cap-and-why-has-it-gone-up.2tYtDIe5SbE5utjThctBT3",
+    "d": "2026"
+   }
+  ]
+ },
+ {
+  "t": "Recordes do esporte",
+  "e": "🏅",
+  "pt": 2,
+  "p": [
+   {
+    "q": "Qual é o maior número de gols de um time numa partida oficial de futebol, recorde registrado em Madagascar em 2002?",
+    "r": 149,
+    "u": "gols",
+    "n": "AS Adema 149 x 0: o rival fez 149 gols contra de propósito, em protesto contra o juiz.",
+    "f": "Wikipedia (recorde Guinness) https://en.wikipedia.org/wiki/AS_Adema_149%E2%80%930_SO_l%27Emyrne",
+    "d": "fixo (2002)"
+   },
+   {
+    "q": "A quantos km/h chegou a batida mais rápida já medida no badminton, recorde do Guinness de 2023?",
+    "r": 565,
+    "u": "km/h",
+    "n": "Do indiano Satwiksairaj Rankireddy. A peteca sai mais rápida que um carro de F1.",
+    "f": "Guinness World Records https://guinnessworldrecords.com/world-records/92507-fastest-badminton-hit-male",
+    "d": "2023 (recorde vigente)"
+   },
+   {
+    "q": "Quantos minutos durou o jogo de tênis mais longo da história, Isner x Mahut, em Wimbledon 2010?",
+    "r": 665,
+    "u": "minutos",
+    "n": "Foram 11h05 de jogo, espalhadas por três dias. O quinto set acabou 70 a 68.",
+    "f": "ESPN https://www.espn.com/sports/tennis/wimbledon10/news/story?id=5322284",
+    "d": "fixo (2010)"
+   },
+   {
+    "q": "Em centímetros, qual é o recorde mundial do lançamento de dardo masculino, do tcheco Jan Železný?",
+    "r": 9848,
+    "u": "centímetros",
+    "n": "São 98,48 m, quase um campo de futebol de ponta a ponta. Dura desde 1996.",
+    "f": "World Athletics https://worldathletics.org/records/by-discipline/throws/javelin-throw/all/men",
+    "d": "recorde vigente em 2026"
+   },
+   {
+    "q": "Quantos pontos Oscar Schmidt, o Mão Santa, marcou em toda a carreira no basquete?",
+    "r": 49737,
+    "u": "pontos",
+    "n": "Recorde mundial até abril de 2024, quando LeBron James superou a marca.",
+    "f": "Wikipedia https://en.wikipedia.org/wiki/List_of_basketball_players_with_most_career_points | Diário de Pernambuco https://www.diariodepernambuco.com.br/esportes-dp/basquete/2026/04/11712425-oscar-schmidt-so-fez-menos-pontos-que-lebron-james-e-mantem-recordes-olimpicos-ha-decadas.html",
+    "d": "fixo"
+   },
+   {
+    "q": "Quantos euros o PSG pagou ao Barcelona por Neymar em 2017, a transferência mais cara da história do futebol?",
+    "r": 222000000,
+    "u": "euros",
+    "n": "Era o valor da multa rescisória. Quase dez anos depois, ninguém superou.",
+    "f": "Trivela https://trivela.com.br/europa/neymar-contratacoes-mais-caras-futebol/",
+    "d": "recorde vigente em set/2026"
+   }
+  ]
+ },
+ {
+  "t": "Cinema",
+  "e": "🎬",
+  "pt": 1,
+  "p": [
+   {
+    "q": "Quantas indicações ao Oscar 2026 recebeu o filme \"Pecadores\" (Sinners), o recorde da história da premiação?",
+    "r": 16,
+    "u": "indicações",
+    "n": "O recorde anterior era 14 (Titanic e La La Land, entre outros). Levou 4 estatuetas.",
+    "f": "PBS NewsHour https://www.pbs.org/newshour/arts/sinners-makes-oscars-history-with-16-nominations",
+    "d": "Oscar 2026"
+   },
+   {
+    "q": "Quantos Oscars competitivos Walt Disney ganhou na carreira, o recorde individual da premiação?",
+    "r": 22,
+    "u": "Oscars",
+    "n": "Foram 59 indicações; somando 4 prêmios honorários, o total chega a 26.",
+    "f": "Wikipedia (dados da Academia) https://en.wikipedia.org/wiki/Walt_Disney",
+    "d": "fixo"
+   },
+   {
+    "q": "Quantos minutos dura o filme \"Vingadores: Ultimato\" na versão original lançada em 2019?",
+    "r": 181,
+    "u": "minutos",
+    "n": "São 3h01; relançado em 2026, voltou a ser a maior bilheteria da história.",
+    "f": "Box Office Mojo https://www.boxofficemojo.com/title/tt4154796/",
+    "d": "fixo"
+   },
+   {
+    "q": "Segundo o Box Office Mojo, aproximadamente quantos dólares custou produzir o terror caseiro \"Atividade Paranormal\" (2007)?",
+    "r": 15000,
+    "u": "dólares",
+    "n": "Arrecadou cerca de US$ 193 milhões no mundo: quase 13 mil vezes o custo.",
+    "f": "Box Office Mojo https://www.boxofficemojo.com/title/tt1179904/",
+    "d": "fixo"
+   },
+   {
+    "q": "Segundo o Box Office Mojo, quantos dólares custou produzir \"Titanic\" (1997)?",
+    "r": 200000000,
+    "u": "dólares",
+    "n": "Era o filme mais caro feito até então; rendeu US$ 2,26 bilhões nos cinemas.",
+    "f": "Box Office Mojo https://www.boxofficemojo.com/title/tt0120338/",
+    "d": "fixo"
+   },
+   {
+    "q": "Segundo o Box Office Mojo (30 de dezembro de 2026), quantos dólares \"Avatar\" (2009) arrecadou nos cinemas do mundo todo, somando os relançamentos?",
+    "r": 2923710708,
+    "u": "dólares",
+    "n": "Perdeu o topo em out/2026 para \"Vingadores: Ultimato\", relançado (US$ 2,94 bilhões).",
+    "f": "Box Office Mojo https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/",
+    "d": "30/12/2026"
+   }
+  ]
+ },
+ {
+  "t": "Séries e TV",
+  "e": "📺",
+  "pt": 2,
+  "p": [
+   {
+    "q": "Quantos episódios tem \"Stranger Things\", somando as 5 temporadas?",
+    "r": 42,
+    "u": "episódios",
+    "n": "A série estreou em 2016 e, segundo a Netflix, soma mais de 2.500 minutos.",
+    "f": "Netflix https://about.netflix.com/en/news/stranger-things-by-the-numbers-a-phenomenon-shaped-by-friendship-adventures",
+    "d": "fixo (série encerrada)"
+   },
+   {
+    "q": "Quantos prêmios Emmy (Primetime) a série \"Game of Thrones\" ganhou ao longo de suas 8 temporadas?",
+    "r": 59,
+    "u": "prêmios Emmy",
+    "n": "Recorde entre as séries dramáticas, segundo o Guinness; só em 2019 foram 12 prêmios.",
+    "f": "Guinness World Records https://www.guinnessworldrecords.com/world-records/444450-most-emmy-awards-for-a-drama-series",
+    "d": "fixo (série encerrada)"
+   },
+   {
+    "q": "Quantos episódios tem a série \"Friends\" (1994–2004)?",
+    "r": 236,
+    "u": "episódios",
+    "n": "São 10 temporadas, exibidas de 1994 a 2004, mais um especial de reencontro.",
+    "f": "Wikipedia https://en.wikipedia.org/wiki/Friends",
+    "d": "fixo"
+   },
+   {
+    "q": "Quantos pixels de largura tem a imagem de uma TV 4K (Ultra HD)?",
+    "r": 3840,
+    "u": "pixels",
+    "n": "A resolução é 3.840 x 2.160: o \"4K\" é um arredondamento para cima.",
+    "f": "Wikipedia (norma UIT-R BT.2020) https://en.wikipedia.org/wiki/Ultra-high-definition_television",
+    "d": "fixo"
+   },
+   {
+    "q": "Aproximadamente quantas assinaturas pagas a Netflix tinha no mundo em 31 de dezembro de 2024, segundo o balanço da empresa?",
+    "r": 301630000,
+    "u": "assinaturas",
+    "n": "Depois parou de divulgar a cada trimestre; em jan/2026 disse ter passado de 325 milhões.",
+    "f": "TheWrap (balanço Netflix 4T24) https://www.thewrap.com/netflix-earnings-q4-2024/",
+    "d": "31/12/2024"
+   },
+   {
+    "q": "Quantos votos recebeu o paredão recordista do BBB 20, em março de 2020, segundo o Guinness World Records?",
+    "r": 1532944337,
+    "u": "votos",
+    "n": "Recorde mundial de votos do público em um programa de TV: mais de 1,5 bilhão.",
+    "f": "Guinness World Records https://www.guinnessworldrecords.com/world-records/most-public-votes-received-by-a-television-programme/",
+    "d": "31/03/2020 (recorde vigente)"
+   }
+  ]
+ },
+ {
+  "t": "Música",
+  "e": "🎵",
+  "pt": 3,
+  "p": [
+   {
+    "q": "Quantas teclas pretas tem um piano padrão de 88 teclas?",
+    "r": 36,
+    "u": "teclas",
+    "n": "As outras 52 são brancas.",
+    "f": "Wikipedia https://en.wikipedia.org/wiki/Piano",
+    "d": "fixo"
+   },
+   {
+    "q": "Quantos Grammys Beyoncé ganhou na carreira, o recorde da premiação (até a edição de 2026)?",
+    "r": 35,
+    "u": "Grammys",
+    "n": "Chegou a 35 em fevereiro de 2025; na edição de 2026 não ganhou nenhum.",
+    "f": "Guinness World Records https://www.guinnessworldrecords.com/world-records/652119-most-grammy-awards-won-by-a-vocalist",
+    "d": "2026"
+   },
+   {
+    "q": "Quantos shows teve a turnê \"The Eras Tour\", de Taylor Swift (2023–2024)?",
+    "r": 149,
+    "u": "shows",
+    "n": "Vendeu 10.168.008 ingressos e arrecadou US$ 2,08 bilhões, a maior turnê da história.",
+    "f": "NPR https://www.npr.org/2024/12/09/nx-s1-5222234/taylor-swift-eras-tour-record-sales",
+    "d": "fixo (turnê encerrada em dez/2024)"
+   },
+   {
+    "q": "Quantas músicas a Apple prometia colocar \"no seu bolso\" ao lançar o primeiro iPod, em 2001?",
+    "r": 1000,
+    "u": "músicas",
+    "n": "O slogan era \"1.000 songs in your pocket\"; o aparelho tinha 5 GB.",
+    "f": "Apple Newsroom https://www.apple.com/newsroom/2001/10/23Apple-Presents-iPod/",
+    "d": "2001"
+   },
+   {
+    "q": "Segundo a estimativa oficial da Prefeitura do Rio (Riotur), aproximadamente quantas pessoas assistiram ao show gratuito de Lady Gaga na praia de Copacabana, em maio de 2025?",
+    "r": 2100000,
+    "u": "pessoas",
+    "n": "A produção falou em 2,5 milhões; Madonna, em 2024, reuniu 1,6 milhão na mesma praia.",
+    "f": "O Povo (estimativa da Prefeitura do Rio/Riotur) https://www.opovo.com.br/noticias/brasil/2025/05/04/show-de-lady-gaga-leva-21-milhoes-de-pessoas-para-copacabana.html",
+    "d": "maio/2025"
+   },
+   {
+    "q": "Segundo o Spotify Wrapped 2026, aproximadamente quantos streams teve Bad Bunny, o artista mais ouvido do mundo no ano?",
+    "r": 19500000000,
+    "u": "streams",
+    "n": "O Spotify fala em \"mais de 19,5 bilhões\"; foi a 5ª vez dele no topo, um recorde.",
+    "f": "Music Business Worldwide (Spotify Wrapped 2026) https://www.musicbusinessworldwide.com/spotify-wrapped-2026-bad-bunny-is-the-platforms-most-streamed-artist-globally-for-a-record-fifth-time-with-over-19-5bn-streams/",
+    "d": "2026"
+   }
+  ]
+ },
+ {
+  "t": "Games",
+  "e": "🎮",
+  "pt": 2,
+  "p": [
+   {
+    "q": "Quantos minutos da vida real dura um ciclo completo de dia e noite no Minecraft?",
+    "r": 20,
+    "u": "minutos",
+    "n": "São 24.000 \"ticks\" do jogo: 20 por segundo.",
+    "f": "Minecraft Wiki https://minecraft.wiki/w/Daylight_cycle",
+    "d": "fixo"
+   },
+   {
+    "q": "Quantas fases tem o \"Super Mario Bros.\" original, de 1985 (sem contar fases secretas ou de bug)?",
+    "r": 32,
+    "u": "fases",
+    "n": "São 8 mundos com 4 fases cada.",
+    "f": "Wikipedia https://en.wikipedia.org/wiki/Super_Mario_Bros.",
+    "d": "fixo"
+   },
+   {
+    "q": "Quantas espécies de Pokémon existem na Pokédex Nacional até a 9ª geração, a mais recente lançada até dezembro de 2026?",
+    "r": 1025,
+    "u": "espécies",
+    "n": "Eram 151 na 1ª geração; a 10ª (\"Winds\" e \"Waves\") está prevista para 2027.",
+    "f": "Wikipedia https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon",
+    "d": "dez/2026"
+   },
+   {
+    "q": "Qual é a pontuação máxima possível no Pac-Man original de fliperama?",
+    "r": 3333360,
+    "u": "pontos",
+    "n": "Exige 255 fases perfeitas; a fase 256 trava por um bug e não pode ser concluída.",
+    "f": "Wikipedia https://en.wikipedia.org/wiki/Pac-Man",
+    "d": "fixo"
+   },
+   {
+    "q": "Segundo a Nintendo, aproximadamente quantos consoles Nintendo Switch (sem contar o Switch 2) foram vendidos no mundo até 30 de setembro de 2026?",
+    "r": 157200000,
+    "u": "consoles",
+    "n": "Passou o Nintendo DS (154,02 milhões) e virou o console mais vendido da Nintendo.",
+    "f": "Nintendo IR https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html",
+    "d": "30/09/2026"
+   },
+   {
+    "q": "Quantos dólares a Microsoft pagou para comprar a Mojang, criadora do Minecraft, em 2014?",
+    "r": 2500000000,
+    "u": "dólares",
+    "n": "O negócio de US$ 2,5 bilhões foi anunciado em 15 de setembro de 2014.",
+    "f": "Microsoft https://news.microsoft.com/source/2014/09/15/minecraft-to-join-microsoft/",
+    "d": "2014"
+   }
+  ]
+ },
+ {
+  "t": "Livros e sagas",
+  "e": "📚",
+  "pt": 2,
+  "p": [
+   {
+    "q": "Segundo a editora Scholastic, em quantos idiomas os livros de Harry Potter já foram publicados?",
+    "r": 85,
+    "u": "idiomas",
+    "n": "A série já vendeu mais de 600 milhões de exemplares no mundo.",
+    "f": "Scholastic https://www.scholastic.com/content/newsroom/online-press-kits/harry-potter/harry-potter-highlights-and-milestones.html",
+    "d": "dez/2026"
+   },
+   {
+    "q": "Quantos anos Bilbo Bolseiro comemora na festa de aniversário que abre \"O Senhor dos Anéis\"?",
+    "r": 111,
+    "u": "anos",
+    "n": "No mesmo dia, Frodo faz 33 anos e se torna maior de idade entre os hobbits.",
+    "f": "Tolkien Gateway https://tolkiengateway.net/wiki/Bilbo%27s_Farewell_Party",
+    "d": "fixo"
+   },
+   {
+    "q": "Quantos exemplares em capa dura teve a primeira tiragem britânica de \"Harry Potter e a Pedra Filosofal\", em 1997?",
+    "r": 500,
+    "u": "exemplares",
+    "n": "Desses 500, cerca de 300 foram enviados para bibliotecas.",
+    "f": "Wikipedia (dados da Bloomsbury) https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher%27s_Stone",
+    "d": "1997"
+   },
+   {
+    "q": "Quantos versos tem \"Os Lusíadas\", de Luís de Camões?",
+    "r": 8816,
+    "u": "versos",
+    "n": "São 10 cantos e 1.102 estrofes de 8 versos cada.",
+    "f": "Wikipédia https://pt.wikipedia.org/wiki/Os_Lus%C3%ADadas",
+    "d": "fixo"
+   },
+   {
+    "q": "Segundo a Scholastic, aproximadamente quantos exemplares de \"Harry Potter e as Relíquias da Morte\" foram vendidos nos EUA nas primeiras 24 horas, em 2007?",
+    "r": 8300000,
+    "u": "exemplares",
+    "n": "Dá cerca de 96 livros por segundo durante um dia inteiro.",
+    "f": "Scholastic https://www.scholastic.com/content/newsroom/online-press-kits/harry-potter/harry-potter-highlights-and-milestones.html",
+    "d": "2007"
+   },
+   {
+    "q": "Segundo o Guinness World Records, aproximadamente quantos exemplares Agatha Christie, a autora de ficção mais vendida da história, já vendeu?",
+    "r": 2000000000,
+    "u": "exemplares",
+    "n": "O Guinness estima 2 bilhões de exemplares, em 44 idiomas.",
+    "f": "Guinness World Records https://www.guinnessworldrecords.com/world-records/67383-best-selling-author-for-fiction",
+    "d": "estimativa vigente (2026)"
+   }
+  ]
+ },
+ {
+  "t": "Tecnologia e internet",
+  "e": "🌐",
+  "pt": 3,
+  "p": [
+   {
+    "q": "Quantas teclas tem um teclado de computador completo no padrão brasileiro ABNT2?",
+    "r": 107,
+    "u": "teclas",
+    "n": "São 3 a mais que as 104 do padrão americano, e o Ç ganha tecla própria.",
+    "f": "Wikipedia (Portuguese keyboard layout) https://en.wikipedia.org/wiki/Portuguese_keyboard_layout",
+    "d": "fixo"
+   },
+   {
+    "q": "Em dólares, quanto custava o primeiro iPhone (modelo de 4 GB) no lançamento nos EUA, em 2007?",
+    "r": 499,
+    "u": "dólares",
+    "n": "O modelo de 8 GB saía por US$ 599; as vendas começaram em 29 de junho de 2007.",
+    "f": "Apple Newsroom https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/",
+    "d": "fixo (2007)"
+   },
+   {
+    "q": "Segundo a tabela oficial do Unicode (Emoji Counts), quantos emojis existem ao todo na versão Emoji 18.0, de 2026?",
+    "r": 3972,
+    "u": "emojis",
+    "n": "A conta inclui as bandeiras e as variações de tom de pele e de gênero.",
+    "f": "Unicode Emoji Counts v18.0 https://www.unicode.org/emoji/charts/emoji-counts.html",
+    "d": "2026 (Emoji 18.0)"
+   },
+   {
+    "q": "Quantos pixels tem, ao todo, a tela de uma TV 4K (UHD)?",
+    "r": 8294400,
+    "u": "pixels",
+    "n": "São 3.840 × 2.160 pixels: exatamente 4 vezes o Full HD.",
+    "f": "Cálculo 3840×2160 (padrão UHD, ITU-R BT.2020) https://www.itu.int/rec/R-REC-BT.2020",
+    "d": "fixo"
+   },
+   {
+    "q": "Segundo a UIT (agência da ONU), aproximadamente quantas pessoas usavam a internet no mundo em 2026?",
+    "r": 6300000000,
+    "u": "pessoas",
+    "n": "É 76% da população mundial; cerca de 2 bilhões seguem desconectados.",
+    "f": "ITU Facts and Figures 2026 https://www.itu.int/en/mediacentre/Pages/PR-2026-11-03-facts-and-figures.aspx",
+    "d": "2026"
+   },
+   {
+    "q": "Segundo a Apple, aproximadamente quantos transistores tem o chip M1, lançado em 2020?",
+    "r": 16000000000,
+    "u": "transistores",
+    "n": "Fabricado em processo de 5 nanômetros, estreou nos MacBooks no fim de 2020.",
+    "f": "Apple Newsroom https://www.apple.com/newsroom/2020/11/apple-unleashes-m1/",
+    "d": "fixo (2020)"
+   }
+  ]
+ },
+ {
+  "t": "Redes sociais e YouTube",
+  "e": "📱",
+  "pt": 2,
+  "p": [
+   {
+    "q": "Quantos segundos dura \"Me at the zoo\", o primeiro vídeo publicado no YouTube, em 2005?",
+    "r": 19,
+    "u": "segundos",
+    "n": "Mostra o cofundador Jawed Karim diante dos elefantes do zoológico de San Diego.",
+    "f": "YouTube (canal jawed) https://www.youtube.com/watch?v=jNQXAC9IVRw",
+    "d": "fixo"
+   },
+   {
+    "q": "Quantos caracteres cabem, no máximo, na legenda de uma publicação do Instagram?",
+    "r": 2200,
+    "u": "caracteres",
+    "n": "No feed, só as primeiras linhas aparecem antes do botão \"mais\".",
+    "f": "Bitly (limites do Instagram) https://bitly.com/blog/instagram-character-limit/",
+    "d": "2026"
+   },
+   {
+    "q": "Em 2025, o YouTube divulgou que recebe, em média, mais de quantos vídeos novos por dia?",
+    "r": 20000000,
+    "u": "vídeos",
+    "n": "Em 20 anos de história, o site acumulou mais de 20 bilhões de vídeos.",
+    "f": "YouTube Blog https://blog.youtube/news-and-events/happy-birthday-youtube-20/",
+    "d": "2025"
+   },
+   {
+    "q": "Segundo o ranking semanal do Tubefilter, aproximadamente quantos inscritos tinha o MrBeast, maior canal do YouTube, em 20 de dezembro de 2026? (O YouTube só mostra o número arredondado em milhões.)",
+    "r": 531000000,
+    "u": "inscritos",
+    "n": "É mais gente que a população da América do Sul inteira (uns 440 milhões).",
+    "f": "Tubefilter, semana de 14 a 20/12/2026 (530 mi na semana anterior) https://www.tubefilter.com/2026/12/21/top-50-most-subscribed-youtube-channels-worldwide-week-of-12-20-2026/",
+    "d": "20/12/2026"
+   },
+   {
+    "q": "Segundo o Guinness, quantos inscritos o canal de Cristiano Ronaldo no YouTube ganhou em 24 horas na estreia, em agosto de 2024?",
+    "r": 19729827,
+    "u": "inscritos",
+    "n": "Recorde mundial de inscritos em 24 horas; o canal UR · Cristiano estreou em 21/8/2024.",
+    "f": "Guinness World Records https://www.guinnessworldrecords.com/world-records/655853-most-youtube-subscribers-gained-in-24-hours",
+    "d": "fixo (2024)"
+   },
+   {
+    "q": "Em janeiro de 2022, \"Baby Shark Dance\" virou o primeiro vídeo do YouTube a atingir quantas visualizações?",
+    "r": 10000000000,
+    "u": "visualizações",
+    "n": "Recorde do Guinness: mais views que o total de pessoas no planeta (uns 8 bilhões).",
+    "f": "Guinness World Records https://www.guinnessworldrecords.com/world-records/689380-first-youtube-video-to-receive-10-billion-views",
+    "d": "fixo (2022)"
+   }
+  ]
+ },
+ {
+  "t": "Invenções",
+  "e": "💡",
+  "pt": 2,
+  "p": [
+   {
+    "q": "Quantos segundos durou o primeiro voo motorizado dos irmãos Wright, em 17 de dezembro de 1903?",
+    "r": 12,
+    "u": "segundos",
+    "n": "Percorreu só 36,6 metros — menos que o comprimento de um Boeing 747.",
+    "f": "Smithsonian NASM https://airandspace.si.edu/collection-objects/1903-wright-flyer/nasm_A19610048000",
+    "d": "fixo"
+   },
+   {
+    "q": "Quantos metros Santos Dumont voou com o 14-Bis em 12 de novembro de 1906, em Paris, no voo que virou recorde mundial?",
+    "r": 220,
+    "u": "metros",
+    "n": "O voo durou 21,5 segundos, a cerca de 6 metros de altura.",
+    "f": "FAI https://fai.org/news/12-november-1906-first-flight-santos-dumont",
+    "d": "fixo"
+   },
+   {
+    "q": "Quantas patentes Thomas Edison obteve em seu nome nos Estados Unidos?",
+    "r": 1093,
+    "u": "patentes",
+    "n": "Lâmpada, fonógrafo, câmera de cinema... A primeira saiu quando ele tinha 22 anos.",
+    "f": "Wikipedia (List of Edison patents) https://en.wikipedia.org/wiki/List_of_Edison_patents",
+    "d": "fixo"
+   },
+   {
+    "q": "Segundo James Dyson, quantos protótipos ele construiu, contando o que finalmente deu certo, até acertar seu aspirador de pó sem saco?",
+    "r": 5127,
+    "u": "protótipos",
+    "n": "Os 5.126 primeiros falharam; só o último ficou pronto para ser produzido.",
+    "f": "Dyson https://www.dyson.co.uk/james-dyson",
+    "d": "fixo"
+   },
+   {
+    "q": "Em junho de 2015, a \"Lâmpada Centenária\" de um quartel de bombeiros de Livermore, na Califórnia, acesa desde 1901, comemorou a marca de quantas horas de uso?",
+    "r": 1000000,
+    "u": "horas",
+    "n": "Recorde do Guinness: fica ligada 24 horas por dia, com apenas uns 4 watts de potência.",
+    "f": "Centennial Light Bulb Committee https://centennialbulb.org/1mil-party.htm",
+    "d": "fixo (2015)"
+   },
+   {
+    "q": "Em meados dos anos 2000, a BIC comemorou um marco: quantas canetas esferográficas descartáveis vendidas no mundo desde 1950?",
+    "r": 100000000000,
+    "u": "canetas",
+    "n": "Segundo a empresa, dava uma média de 57 canetas vendidas por segundo.",
+    "f": "NBC News https://www.nbcnews.com/id/wbna9256481",
+    "d": "2005"
+   }
+  ]
+ },
+ {
+  "t": "Ciência",
+  "e": "🔬",
+  "pt": 2,
+  "p": [
+   {
+    "q": "Quantos cromossomos tem cada célula (não reprodutiva) de um cachorro?",
+    "r": 78,
+    "u": "cromossomos",
+    "n": "São 39 pares; nós, humanos, temos só 46 cromossomos (23 pares).",
+    "f": "Nature, genoma do cão (2005) https://www.nature.com/articles/nature04338",
+    "d": "fixo"
+   },
+   {
+    "q": "Quantos elementos químicos tem a tabela periódica oficial da IUPAC?",
+    "r": 118,
+    "u": "elementos",
+    "n": "Os quatro últimos (113, 115, 117 e 118) só foram confirmados no fim de 2015.",
+    "f": "IUPAC https://iupac.org/what-we-do/periodic-table-of-elements/",
+    "d": "2026"
+   },
+   {
+    "q": "A quantos graus Celsius o ferro puro derrete?",
+    "r": 1538,
+    "u": "°C",
+    "n": "O ouro derrete bem antes, a 1.064 °C, e o chumbo a apenas 327 °C.",
+    "f": "Royal Society of Chemistry https://www.rsc.org/periodic-table/element/26/iron",
+    "d": "fixo"
+   },
+   {
+    "q": "Segundo a NASA, aproximadamente quantos graus Celsius faz no núcleo do Sol?",
+    "r": 15000000,
+    "u": "°C",
+    "n": "Na superfície é bem mais \"fresco\": cerca de 5.500 °C.",
+    "f": "NASA Sun Facts https://science.nasa.gov/sun/facts/",
+    "d": "fixo"
+   },
+   {
+    "q": "No LHC, o maior acelerador de partículas do mundo (um anel de 27 km no CERN, na Europa), quantas voltas completas um próton dá a cada segundo?",
+    "r": 11245,
+    "u": "voltas por segundo",
+    "n": "São 26.659 m por volta: quase 300 mil km a cada segundo, colado na velocidade da luz.",
+    "f": "CERN (Facts and figures about the LHC) https://home.cern/resources/faqs/facts-and-figures-about-lhc",
+    "d": "fixo"
+   },
+   {
+    "q": "Segundo o NIST (instituto de padrões dos EUA), o relógio atômico NIST-F2, lançado em 2014, levaria aproximadamente quantos anos para adiantar ou atrasar 1 segundo?",
+    "r": 300000000,
+    "u": "anos",
+    "n": "Usa átomos de césio e é 3 vezes mais preciso que o antecessor, o NIST-F1.",
+    "f": "NIST https://www.nist.gov/node/392946",
+    "d": "fixo (2014)"
+   }
+  ]
+ },
+ {
+  "t": "Matemática e números",
+  "e": "🔢",
+  "pt": 1,
+  "p": [
+   {
+    "q": "Quantas pessoas, no mínimo, precisam estar numa sala para que a chance de duas fazerem aniversário no mesmo dia passe de 50%?",
+    "r": 23,
+    "u": "pessoas",
+    "n": "É o \"paradoxo do aniversário\": com 23 pessoas a chance já é de 50,7%.",
+    "f": "Wolfram MathWorld https://mathworld.wolfram.com/BirthdayProblem.html",
+    "d": "fixo"
+   },
+   {
+    "q": "Contando quadrados de todos os tamanhos (de 1×1 até 8×8), quantos quadrados existem num tabuleiro de xadrez?",
+    "r": 204,
+    "u": "quadrados",
+    "n": "É a soma 64 + 49 + 36 + 25 + 16 + 9 + 4 + 1.",
+    "f": "Cálculo (números piramidais quadrados, OEIS A000330) https://oeis.org/A000330",
+    "d": "fixo"
+   },
+   {
+    "q": "Guardando R$ 1 no 1º dia, R$ 2 no 2º e assim por diante, até R$ 100 no 100º dia, quantos reais você junta ao todo?",
+    "r": 5050,
+    "u": "reais",
+    "n": "É a soma de 1 a 100. Diz a lenda que Gauss, criança, fez de cabeça: 50 pares de 101.",
+    "f": "Cálculo (números triangulares, OEIS A000217) https://oeis.org/A000217",
+    "d": "fixo"
+   },
+   {
+    "q": "Quantos minutos tem um ano comum, de 365 dias?",
+    "r": 525600,
+    "u": "minutos",
+    "n": "É 365 × 24 × 60. Em segundos, o ano tem 31.536.000.",
+    "f": "Cálculo 365×24×60 https://www.wolframalpha.com/input?i=365*24*60",
+    "d": "fixo"
+   },
+   {
+    "q": "Quantas combinações diferentes de 6 dezenas existem na Mega-Sena?",
+    "r": 50063860,
+    "u": "combinações",
+    "n": "Por isso a chance de ganhar com a aposta simples é de 1 em 50.063.860.",
+    "f": "Loterias Caixa https://loterias.caixa.gov.br/Paginas/Mega-Sena.aspx",
+    "d": "fixo"
+   },
+   {
+    "q": "De quantas maneiras diferentes dá para ordenar as 13 cartas de um mesmo naipe do baralho?",
+    "r": 6227020800,
+    "u": "maneiras",
+    "n": "É 13 fatorial (13!). Com as 52 cartas do baralho, o resultado tem 68 dígitos.",
+    "f": "Cálculo (fatoriais, OEIS A000142) https://oeis.org/A000142",
+    "d": "fixo"
+   }
+  ]
+ },
+ {
+  "t": "Países do mundo",
+  "e": "🌍",
+  "pt": 2,
+  "p": [
+   {
+    "q": "Quantos fusos horários a Rússia usa dentro do próprio território?",
+    "r": 11,
+    "u": "fusos horários",
+    "n": "Vai de Kaliningrado (UTC+2) a Kamchatka (UTC+12): uns almoçam enquanto outros dormem.",
+    "f": "timeanddate https://www.timeanddate.com/time/zone/russia",
+    "d": "desde 2014"
+   },
+   {
+    "q": "Em dezembro de 2026, quantos países são membros da ONU?",
+    "r": 193,
+    "u": "países",
+    "n": "O mais recente é o Sudão do Sul (2011). Vaticano e Palestina são só observadores.",
+    "f": "ONU https://research.un.org/en/unmembers/currentmembers",
+    "d": "dez/2026"
+   },
+   {
+    "q": "Segundo o Ethnologue, quantas línguas indígenas vivas (nativas do próprio país, sem contar as trazidas de fora) existem em Papua-Nova Guiné, o país com mais idiomas do mundo?",
+    "r": 840,
+    "u": "línguas",
+    "n": "Mais de 10% das línguas do planeta num país de uns 10 milhões de habitantes.",
+    "f": "Ethnologue https://www.ethnologue.com/country/PG/ (840 indígenas + 3 não indígenas = 843 no total)",
+    "d": "consulta em dez/2026"
+   },
+   {
+    "q": "Quantos quilômetros tem a fronteira entre Canadá e Estados Unidos, a mais longa do mundo entre dois países (contando o trecho do Alasca)?",
+    "r": 8891,
+    "u": "km",
+    "n": "São 5.061 km em terra e 3.830 km em água; só o trecho do Alasca soma 2.475 km.",
+    "f": "International Boundary Commission https://internationalboundarycommission.org/en/the-boundary-and-you/interesting-facts.php",
+    "d": "fixo"
+   },
+   {
+    "q": "Segundo a contagem oficial do instituto de estatística da Suécia (SCB, 2013), quantas ilhas tem o país?",
+    "r": 267570,
+    "u": "ilhas",
+    "n": "Só 984 delas tinham moradores permanentes na época da contagem.",
+    "f": "SCB (Statistics Sweden) https://www.scb.se/en/finding-statistics/statistics-by-subject-area/environment/land-use/land-use-in-proximity-to-shoreline/pong/statistical-news/coast-shores-and-islands-in-sweden-2013",
+    "d": "contagem de 2013"
+   },
+   {
+    "q": "Segundo a ONU (UNFPA), aproximadamente quantos habitantes tinha a Índia, o país mais populoso do mundo, em 2025?",
+    "r": 1463900000,
+    "u": "pessoas",
+    "n": "Cerca de 1,46 bilhão: quase 18% da humanidade. A Índia passou a China em 2023.",
+    "f": "UNFPA https://www.unfpa.org/data/world-population/IN",
+    "d": "2025"
+   }
+  ]
+ },
+ {
+  "t": "Cidades",
+  "e": "🏙️",
+  "pt": 2,
+  "p": [
+   {
+    "q": "Segundo a ONU (World Urbanization Prospects 2025), quantas megacidades — com 10 milhões de habitantes ou mais — existiam no mundo em 2025?",
+    "r": 33,
+    "u": "megacidades",
+    "n": "Em 1975 eram apenas 8.",
+    "f": "ONU/DESA https://desapublications.un.org/un-desa-voice/feature/december-2025/latest-urbanization-data-reveal-worlds-most-populous-cities",
+    "d": "2025"
+   },
+   {
+    "q": "Quantas estações tem o metrô de Nova York?",
+    "r": 472,
+    "u": "estações",
+    "n": "São 25 linhas, e o sistema funciona 24 horas por dia, todos os dias do ano.",
+    "f": "MTA https://www.mta.info/guides/riding-the-subway",
+    "d": "consulta em dez/2026"
+   },
+   {
+    "q": "Segundo o IBGE (dado de 2025), quantos quilômetros quadrados tem Altamira (PA), o maior município do Brasil em área (arredondando para o km² inteiro)?",
+    "r": 159533,
+    "u": "km²",
+    "n": "Maior que Portugal e que a Grécia; caberiam ali mais de 100 cidades de São Paulo.",
+    "f": "IBGE Cidades https://www.ibge.gov.br/cidades-e-estados/pa/altamira.html (área territorial: 159.533,318 km²)",
+    "d": "2025"
+   },
+   {
+    "q": "A quantos metros de altitude fica a sede de Campos do Jordão (SP), a cidade mais alta do Brasil?",
+    "r": 1628,
+    "u": "metros",
+    "n": "É o município brasileiro com a sede mais elevada, na Serra da Mantiqueira.",
+    "f": "Prefeitura de Campos do Jordão https://camposdojordao.sp.gov.br/nossa-cidade",
+    "d": "fixo"
+   },
+   {
+    "q": "Segundo o Censo 2022 do IBGE (número oficial atual, já revisado), quantos habitantes tem o município de São Paulo?",
+    "r": 11451999,
+    "u": "pessoas",
+    "n": "É a cidade mais populosa do Brasil; o Rio, 2ª colocada, tem 6,2 milhões.",
+    "f": "IBGE Cidades https://www.ibge.gov.br/cidades-e-estados/sp/sao-paulo.html e SIDRA tabela 4709 (a prévia de jun/2023 dizia 11.451.245)",
+    "d": "Censo 2022 (dado revisado)"
+   },
+   {
+    "q": "Segundo a ONU (World Urbanization Prospects 2025), aproximadamente quantos habitantes tinha em 2025 Jacarta, na Indonésia, hoje a cidade mais populosa do mundo?",
+    "r": 41900000,
+    "u": "pessoas",
+    "n": "Com a nova metodologia da ONU, Tóquio caiu para 3º lugar, com 33 milhões.",
+    "f": "ONU/DESA, The World's Cities in 2025 https://un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2025_data-booklet_world_cities_in_2025.pdf",
+    "d": "2025"
+   }
+  ]
+ },
+ {
+  "t": "Oceanos e rios",
+  "e": "🌊",
+  "pt": 2,
+  "p": [
+   {
+    "q": "Quantos países o rio Danúbio atravessa ou margeia, da Alemanha até o Mar Negro?",
+    "r": 10,
+    "u": "países",
+    "n": "Recorde mundial: Alemanha, Áustria, Eslováquia, Hungria, Croácia, Sérvia e mais 4.",
+    "f": "ICPDR https://www.icpdr.org/",
+    "d": "fixo"
+   },
+   {
+    "q": "Em média, quantos gramas de sais dissolvidos existem em 1 quilo de água do mar?",
+    "r": 35,
+    "u": "gramas",
+    "n": "Isso dá 3,5% do peso. No Mar Morto a concentração é quase 10 vezes maior.",
+    "f": "NOAA https://oceanservice.noaa.gov/facts/whysalty.html",
+    "d": "fixo"
+   },
+   {
+    "q": "Segundo a NOAA, a quantos quilômetros da terra firme mais próxima fica o Ponto Nemo, o lugar mais isolado dos oceanos?",
+    "r": 2688,
+    "u": "km",
+    "n": "Fica no Pacífico Sul. Muitas vezes os humanos mais próximos são os astronautas da ISS.",
+    "f": "NOAA https://oceanservice.noaa.gov/facts/nemo.html",
+    "d": "fixo"
+   },
+   {
+    "q": "Segundo a NOAA, aproximadamente quantos metros de profundidade tem o ponto mais fundo dos oceanos, na Fossa das Marianas?",
+    "r": 10935,
+    "u": "metros",
+    "n": "O Everest caberia lá dentro e ainda sobrariam uns 2 km de água por cima.",
+    "f": "NOAA https://oceanservice.noaa.gov/facts/oceandepth.html",
+    "d": "fixo"
+   },
+   {
+    "q": "Quantos quilômetros quadrados tem o Parque Marinho da Grande Barreira de Corais, na Austrália?",
+    "r": 344400,
+    "u": "km²",
+    "n": "Quase o tamanho da Alemanha; estende-se por cerca de 2.300 km de costa.",
+    "f": "GBRMPA https://www2.gbrmpa.gov.au/learn/reef-facts",
+    "d": "fixo"
+   },
+   {
+    "q": "Segundo a concessionária do Parque Nacional do Iguaçu, qual é a vazão média histórica das Cataratas do Iguaçu, em litros de água por segundo (aproximadamente)?",
+    "r": 1500000,
+    "u": "litros por segundo",
+    "n": "Na cheia recorde de junho de 2014, a vazão passou de 30 vezes essa média.",
+    "f": "G1/Urbia Cataratas https://g1.globo.com/pr/oeste-sudoeste/noticia/2026/10/18/video-maior-cheia-registrada-nas-cataratas-do-iguacu.ghtml",
+    "d": "média histórica"
+   }
+  ]
+ },
+ {
+  "t": "Clima e extremos",
+  "e": "🌡️",
+  "pt": 2,
+  "p": [
+   {
+    "q": "Quantos graus Celsius abaixo de zero marcou a menor temperatura oficial já registrada no Brasil, em Caçador (SC), em 1952?",
+    "r": 14,
+    "u": "°C abaixo de zero",
+    "n": "Foi em 11 de junho de 1952. Há marcas não oficiais ainda menores na serra catarinense.",
+    "f": "Epagri/Ciram via NSC Total https://www.nsctotal.com.br/noticias/recorde-frio-santa-catarina-menores-temperaturas",
+    "d": "recorde de 1952"
+   },
+   {
+    "q": "Arredondando para o grau inteiro mais próximo, quantos graus Celsius abaixo de zero marcou a menor temperatura já registrada na Terra, segundo a OMM?",
+    "r": 89,
+    "u": "°C abaixo de zero",
+    "n": "Foram −89,2 °C na base russa de Vostok, na Antártida, em 21 de julho de 1983.",
+    "f": "OMM https://public.wmo.int/sites/default/files/2025-07/Table_Records_25Jul2025.pdf",
+    "d": "recorde de 1983"
+   },
+   {
+    "q": "Segundo a OMM, qual foi a rajada de vento mais forte já medida na superfície da Terra (fora de tornados), em km/h (valor arredondado)?",
+    "r": 408,
+    "u": "km/h",
+    "n": "Ilha de Barrow, Austrália, 1996, no ciclone Olivia. Mais veloz que um carro de F1.",
+    "f": "OMM https://wmo.int/asu-map?map=Wind_028",
+    "d": "recorde de 1996"
+   },
+   {
+    "q": "Quantos quilômetros de extensão teve o raio mais longo já registrado, recorde certificado pela OMM em 2025?",
+    "r": 829,
+    "u": "km",
+    "n": "Um único clarão foi do leste do Texas até perto de Kansas City, em outubro de 2017.",
+    "f": "OMM https://wmo.int/media/press-release/wmo-certifies-megaflash-lightning-record-usa",
+    "d": "certificado em 2025"
+   },
+   {
+    "q": "Segundo a OMM, qual é o recorde mundial de chuva em 24 horas, em milímetros?",
+    "r": 1825,
+    "u": "mm",
+    "n": "Foi em Foc-Foc, na ilha Reunião, em janeiro de 1966, na passagem de um ciclone.",
+    "f": "OMM https://public.wmo.int/sites/default/files/2025-07/Table_Records_25Jul2025.pdf",
+    "d": "recorde de 1966"
+   },
+   {
+    "q": "Segundo o INPE, aproximadamente quantos raios caem no Brasil por ano, em média?",
+    "r": 77800000,
+    "u": "raios",
+    "n": "O Brasil é o campeão mundial de raios; o INPE prevê 100 milhões por ano até 2100.",
+    "f": "INPE via Agência Brasil https://agenciabrasil.ebc.com.br/en/geral/noticia/2022-01/lightning-brazil-yearly-average-rise-778-100-mi-strikes",
+    "d": "média anual do INPE (77,8 milhões), citada em 2022"
+   }
+  ]
+ },
+ {
+  "t": "Montanhas e natureza",
+  "e": "🏔️",
+  "pt": 3,
+  "p": [
+   {
+    "q": "Quantas montanhas do planeta têm mais de 8.000 metros de altitude?",
+    "r": 14,
+    "u": "montanhas",
+    "n": "Todas ficam na Ásia, no Himalaia e no Karakoram. O Everest é a mais alta delas.",
+    "f": "NASA Earth Observatory https://earthobservatory.nasa.gov/features/8000MeterPeaks",
+    "d": "fixo"
+   },
+   {
+    "q": "Quantos metros de altura tem o Salto Ángel, na Venezuela, a queda-d'água mais alta do mundo?",
+    "r": 979,
+    "u": "metros",
+    "n": "A água despenca de um tepui; o maior trecho de queda livre tem 807 m.",
+    "f": "Guinness World Records https://www.guinnessworldrecords.com/world-records/highest-waterfall-",
+    "d": "fixo"
+   },
+   {
+    "q": "Segundo o IBGE, quantos metros de altitude tem o Pico da Neblina, no Amazonas, o ponto mais alto do Brasil (arredondando para o metro inteiro)?",
+    "r": 2995,
+    "u": "metros",
+    "n": "São 2.995,30 m, no Amazonas: o Brasil não tem nenhuma montanha de 3 mil metros.",
+    "f": "IBGE https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/15275-geociencias-ibge-reve-as-altitudes-de-sete-pontos-culminantes (2.995,30 m)",
+    "d": "medição do IBGE revista em 2016, mantida na tabela de 2024"
+   },
+   {
+    "q": "Segundo o Guinness, aproximadamente quantos metros tem o Mauna Kea, no Havaí, a montanha mais alta do mundo quando medida da base, no fundo do mar, até o cume?",
+    "r": 10205,
+    "u": "metros",
+    "n": "Só 4.205 m ficam acima do nível do mar; o resto está escondido sob o Pacífico.",
+    "f": "Guinness World Records https://www.guinnessworldrecords.com/world-records/tallest-mountain",
+    "d": "fixo"
+   },
+   {
+    "q": "Segundo o Serviço Geológico dos EUA (USGS), aproximadamente quantos terremotos detectáveis acontecem no mundo por ano?",
+    "r": 500000,
+    "u": "terremotos",
+    "n": "Só uns 100 mil são sentidos por alguém, e cerca de 100 causam danos.",
+    "f": "USGS https://www.usgs.gov/programs/earthquake-hazards/cool-earthquake-facts",
+    "d": "estimativa USGS"
+   },
+   {
+    "q": "Segundo estudo publicado na revista Nature em 2015, aproximadamente quantas árvores existem na Terra?",
+    "r": 3040000000000,
+    "u": "árvores",
+    "n": "Cerca de 3 trilhões: mais de 360 árvores para cada ser humano de hoje.",
+    "f": "Nature https://www.nature.com/articles/nature14967",
+    "d": "estudo de 2015"
+   }
+  ]
+ },
+ {
+  "t": "Carros e estradas",
+  "e": "🚗",
+  "pt": 1,
+  "p": [
+   {
+    "q": "Desde 2021, quantos pontos na CNH, somados em 12 meses, levam à suspensão de um motorista que não cometeu nenhuma infração gravíssima?",
+    "r": 40,
+    "u": "pontos",
+    "n": "Com uma gravíssima o limite cai para 30; com duas ou mais, para 20.",
+    "f": "CTB (Planalto) https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm (art. 261)",
+    "d": "em vigor em 2026"
+   },
+   {
+    "q": "Numa rodovia de pista dupla SEM placa de velocidade, qual é o limite para carros, em km/h, pelo Código de Trânsito Brasileiro?",
+    "r": 110,
+    "u": "km/h",
+    "n": "Em pista simples são 100 km/h; caminhões e ônibus ficam em 90 km/h.",
+    "f": "CTB (Planalto) https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm (art. 61)",
+    "d": "em vigor em 2026"
+   },
+   {
+    "q": "Em maio de 2022, um Mercedes-Benz 300 SLR 'Uhlenhaut Coupé' de 1955 virou o carro mais caro já vendido num leilão. Por quantos euros ele foi arrematado?",
+    "r": 135000000,
+    "u": "euros",
+    "n": "Só existem 2 no mundo; o leilão foi fechado, no Museu Mercedes-Benz, em Stuttgart.",
+    "f": "Mercedes-Benz Group https://group.mercedes-benz.com/company/news/uhlenhaut-coupe.html",
+    "d": "leilão de 5/5/2022"
+   },
+   {
+    "q": "Quantos metros tem uma volta completa no Nordschleife, o lendário traçado norte do autódromo de Nürburgring, na Alemanha?",
+    "r": 20832,
+    "u": "metros",
+    "n": "São 20,832 km; o recorde é de 5min19s, de um Porsche 919 Evo (2018).",
+    "f": "Nürburgring https://nuerburgring.de/info/nuerburgring/records",
+    "d": "fixo"
+   },
+   {
+    "q": "Aproximadamente quantos veículos (carros, comerciais leves, caminhões e ônibus) o Brasil produziu em 2025, segundo a Anfavea?",
+    "r": 2640000,
+    "u": "veículos",
+    "n": "Foram 2,64 milhões, alta de 3,5% sobre 2024.",
+    "f": "Anfavea, via InfoMoney https://www.infomoney.com.br/?p=3174216",
+    "d": "2025"
+   },
+   {
+    "q": "Quantos Fuscas a Volkswagen fabricou no mundo inteiro, de 1938 até o último, em 2003?",
+    "r": 21529464,
+    "u": "carros",
+    "n": "O último saiu da fábrica de Puebla, no México, em 30 de julho de 2003.",
+    "f": "The New York Times https://www.nytimes.com/2003/07/27/automobiles/after-58-years-the-beetle-gets-to-the-end-of-the-road.html",
+    "d": "fixo"
+   }
+  ]
+ },
+ {
+  "t": "Aviação",
+  "e": "✈️",
+  "pt": 2,
+  "p": [
+   {
+    "q": "Entre dezembro de 1958 e fevereiro de 1959, dois pilotos americanos ficaram no ar num Cessna 172, sem pousar e reabastecendo em voo. Quantos dias completos durou esse voo, o mais longo da história segundo o Guinness?",
+    "r": 64,
+    "u": "dias",
+    "n": "Foram 64 dias, 22 h e 19 min, decolando e pousando em Las Vegas.",
+    "f": "Guinness World Records https://www.guinnessworldrecords.com/world-records/63093-longest-time-flying-an-aircraft",
+    "d": "recorde de 1959, consultado em dez/2026"
+   },
+   {
+    "q": "Arredondando, quantos metros de envergadura (de uma ponta da asa à outra) tem o Stratolaunch Roc, o avião de maior envergadura do mundo segundo o Guinness?",
+    "r": 117,
+    "u": "metros",
+    "n": "São 117,35 m: mais que o comprimento de um campo de futebol oficial (105 m).",
+    "f": "Guinness World Records https://www.guinnessworldrecords.com/world-records/largest-aircraft-by-wingspan/",
+    "d": "recorde desde 2019, consultado em dez/2026"
+   },
+   {
+    "q": "Qual é o número máximo de passageiros que o Airbus A380, o maior avião de passageiros do mundo, é certificado para levar?",
+    "r": 853,
+    "u": "passageiros",
+    "n": "Só com tudo em classe econômica; as companhias usam cerca de 500 assentos.",
+    "f": "Airbus https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a380",
+    "d": "fixo"
+   },
+   {
+    "q": "Aproximadamente a quantos km/h voou o SR-71 Blackbird em 1976, recorde de velocidade para aviões a jato que ainda vale em 2026?",
+    "r": 3530,
+    "u": "km/h",
+    "n": "Foram 3.529,56 km/h: mais de três vezes a velocidade do som.",
+    "f": "Smithsonian https://airandspace.si.edu/collection-objects/lockheed-sr-71-blackbird/nasm_A19920072000",
+    "d": "recorde de 1976, vigente em 2026"
+   },
+   {
+    "q": "A quantos metros de altitude chegou um MiG-25 em 1977, recorde mundial de altitude para aviões a jato homologado pela FAI, ainda de pé em 2026?",
+    "r": 37650,
+    "u": "metros",
+    "n": "Mais de três vezes a altitude de cruzeiro de um voo comercial.",
+    "f": "FAI, via Wikipédia https://en.wikipedia.org/wiki/Flight_altitude_record",
+    "d": "recorde de 1977, vigente em 2026"
+   },
+   {
+    "q": "Quantos passageiros passaram em 2025 pelo aeroporto mais movimentado do mundo, o de Atlanta (EUA), segundo o ACI World?",
+    "r": 106302208,
+    "u": "passageiros",
+    "n": "Dá uma média de mais de 290 mil pessoas por dia.",
+    "f": "ACI World https://aci.aero/2026/07/15/worlds-busiest-airports-atlanta-holds-asia-climbs-strong-demand-while-asia-pacific-growth-reshape-the-rankings/",
+    "d": "2025"
+   }
+  ]
+ },
+ {
+  "t": "Trens e navios",
+  "e": "🚂",
+  "pt": 1,
+  "p": [
+   {
+    "q": "Quantos vagões tem o trem de minério padrão da Estrada de Ferro Carajás, da Vale, o maior trem em operação regular no Brasil?",
+    "r": 330,
+    "u": "vagões",
+    "n": "Tem mais de 3 km de comprimento e é conduzido por um único maquinista.",
+    "f": "Vale, via NSC Total https://nsctotal.com.br/infraestrutura/maior-trem-do-brasil-opera-ha-41-anos-equivale-a-35-campos-de-futebol-e-cruza-27-cidades-da-amazonia-ao-litoral-com-apenas-um-maquinista",
+    "d": "2026"
+   },
+   {
+    "q": "A quantos km/h chegou o trem japonês de levitação magnética L0 em 2015, recorde mundial de velocidade para um trem com pessoas a bordo?",
+    "r": 603,
+    "u": "km/h",
+    "n": "Sobre trilhos comuns o recorde é do TGV francês: 574,8 km/h, em 2007.",
+    "f": "Guinness World Records https://www.guinnessworldrecords.com/world-records/fastest-maglev-train",
+    "d": "recorde de 2015, vigente em 2026"
+   },
+   {
+    "q": "Quantos metros tem uma milha náutica, a unidade de distância usada por navios e aviões?",
+    "r": 1852,
+    "u": "metros",
+    "n": "Um nó é uma milha náutica por hora, ou seja, 1,852 km/h.",
+    "f": "BIPM https://www.bipm.org/en/publications/si-brochure",
+    "d": "fixo"
+   },
+   {
+    "q": "A quantos metros de altitude fica o ponto mais alto de uma ferrovia no mundo, no passo de Tanggula, na linha Qinghai–Tibete (China)?",
+    "r": 5072,
+    "u": "metros",
+    "n": "Os vagões têm oxigênio extra para os passageiros aguentarem a altitude.",
+    "f": "Wikipédia (Qinghai–Tibet railway) https://en.wikipedia.org/wiki/Qinghai%E2%80%93Tibet_railway",
+    "d": "fixo"
+   },
+   {
+    "q": "Qual é a capacidade máxima de passageiros do Icon of the Seas, um dos maiores navios de cruzeiro do mundo?",
+    "r": 7600,
+    "u": "passageiros",
+    "n": "Com os 2.350 tripulantes, são quase 10 mil pessoas a bordo, em 20 andares.",
+    "f": "Royal Caribbean, via Wikipédia https://en.wikipedia.org/wiki/Icon_of_the_Seas",
+    "d": "2026"
+   },
+   {
+    "q": "Aproximadamente quantos contêineres-padrão (TEU) o Porto de Santos movimentou em 2025, seu recorde histórico?",
+    "r": 5900000,
+    "u": "TEU",
+    "n": "Alta de 7,7% sobre 2024; Santos é o maior porto da América Latina.",
+    "f": "Autoridade Portuária de Santos https://portodesantos.com.br/wp-content/uploads/Relatorio-da-Administracao-2025.pdf",
+    "d": "2025"
+   }
+  ]
+ },
+ {
+  "t": "Construções e engenharia",
+  "e": "🏗️",
+  "pt": 3,
+  "p": [
+   {
+    "q": "Aproximadamente quantos quilômetros tem o túnel ferroviário mais longo do mundo em 2026, o de base de São Gotardo, sob os Alpes suíços?",
+    "r": 57,
+    "u": "km",
+    "n": "Aberto em 2016, depois de cerca de 17 anos de obras debaixo da montanha.",
+    "f": "Wikipédia (Gotthard Base Tunnel) https://en.wikipedia.org/wiki/Gotthard_Base_Tunnel",
+    "d": "2026"
+   },
+   {
+    "q": "Quantos andares acima do solo tem o Burj Khalifa, em Dubai, o prédio mais alto do mundo em 2026?",
+    "r": 163,
+    "u": "andares",
+    "n": "São 828 metros de altura; é o mais alto do mundo desde 2010.",
+    "f": "CTBUH https://www.skyscrapercenter.com/building/burj-khalifa/3",
+    "d": "2026"
+   },
+   {
+    "q": "Arredondando a medição certificada pelo Guinness em 2026: a quantos metros acima do rio fica a ponte mais alta do mundo, a do Grande Cânion de Huajiang, na China?",
+    "r": 626,
+    "u": "metros",
+    "n": "Aberta em 2025 (o projeto falava em 625 m); a medição oficial deu 626,01 m.",
+    "f": "Xinhua, via People's Daily https://en.people.cn/n3/2026/0429/c90000-20451709.html",
+    "d": "2026"
+   },
+   {
+    "q": "Aproximadamente quantos metros de extensão total tem a Ponte Rio–Niterói?",
+    "r": 13290,
+    "u": "metros",
+    "n": "São 13,29 km, dos quais quase 9 km sobre a Baía de Guanabara.",
+    "f": "Ecoponte https://www.ecoponte.com.br",
+    "d": "fixo"
+   },
+   {
+    "q": "Segundo o levantamento oficial do governo chinês de 2012, aproximadamente quantos quilômetros tem a Muralha da China, somando todos os trechos?",
+    "r": 21196,
+    "u": "km",
+    "n": "É mais da metade da circunferência da Terra (40.075 km).",
+    "f": "Britannica https://www.britannica.com/topic/Great-Wall-of-China",
+    "d": "levantamento de 2012"
+   },
+   {
+    "q": "Aproximadamente quantos rebites prendem a estrutura de ferro da Torre Eiffel, segundo o site oficial da torre?",
+    "r": 2500000,
+    "u": "rebites",
+    "n": "Eles unem 18.038 peças metálicas, montadas em pouco mais de 2 anos.",
+    "f": "Tour Eiffel https://www.toureiffel.paris/en/the-monument/key-figures",
+    "d": "fixo"
+   }
+  ]
+ },
+ {
+  "t": "Energia e usinas",
+  "e": "⚡",
+  "pt": 3,
+  "p": [
+   {
+    "q": "Qual é a frequência da rede elétrica no Brasil, em hertz (Hz)?",
+    "r": 60,
+    "u": "Hz",
+    "n": "No Paraguai são 50 Hz: por isso Itaipu tem 10 unidades em cada frequência.",
+    "f": "Itaipu Binacional https://www.itaipu.gov.br/sites/default/files/af_df/2202_023_revista_aspectos_tecnicos_bizuarios_018.pdf",
+    "d": "fixo"
+   },
+   {
+    "q": "Quantos metros de altura tem a barragem principal de Itaipu, no ponto mais alto?",
+    "r": 196,
+    "u": "metros",
+    "n": "Equivale a um prédio de uns 65 andares.",
+    "f": "Itaipu Binacional https://www.itaipu.gov.br/sites/default/files/af_df/2202_023_revista_aspectos_tecnicos_bizuarios_018.pdf",
+    "d": "fixo"
+   },
+   {
+    "q": "Qual é a tensão, em quilovolts (kV), dos linhões de corrente contínua que levam a energia de Belo Monte ao Sudeste, a mais alta do Brasil?",
+    "r": 800,
+    "u": "kV",
+    "n": "O linhão Xingu–Rio tem mais de 2.500 km e passa por 5 estados.",
+    "f": "State Grid Brazil https://stategrid.com.br/wp-content/uploads/2025/01/meioambientex.pdf",
+    "d": "2026"
+   },
+   {
+    "q": "Quantos megawatts (MW) de potência instalada tem, em 2026, a Usina de Salto Caxias (Gov. José Richa), da Copel, no rio Iguaçu, no Paraná?",
+    "r": 1240,
+    "u": "MW",
+    "n": "Em dez/2026 a Aneel aprovou estudos para ampliá-la em mais 930 MW.",
+    "f": "Agência Estadual de Notícias (PR) https://www.parana.pr.gov.br/aen/Noticia/Copel-avanca-em-projeto-para-ampliar-em-75-potencia-da-Usina-Salto-Caxias",
+    "d": "dez/2026"
+   },
+   {
+    "q": "Quantos megawatts (MW) de potência instalada tem a usina de Itaipu?",
+    "r": 14000,
+    "u": "MW",
+    "n": "São 20 unidades geradoras de 700 MW cada uma.",
+    "f": "Itaipu Binacional https://www.itaipu.gov.br/sites/default/files/af_df/2202_023_revista_aspectos_tecnicos_bizuarios_018.pdf",
+    "d": "fixo"
+   },
+   {
+    "q": "Quantos megawatts-hora (MWh) Itaipu gerou em 2016, o recorde anual da usina?",
+    "r": 103098366,
+    "u": "MWh",
+    "n": "Mais de 103 milhões de MWh: na época, recorde mundial de uma hidrelétrica.",
+    "f": "Itaipu Binacional https://www.itaipu.gov.br/sites/default/files/af_df/2202_023_revista_aspectos_tecnicos_bizuarios_018.pdf",
+    "d": "2016"
+   }
+  ]
+ },
+ {
+  "t": "História do Brasil",
+  "e": "🇧🇷",
+  "pt": 3,
+  "p": [
+   {
+    "q": "Quantos dias a frota de Cabral levou de Lisboa até avistar o Brasil, em 1500?",
+    "r": 44,
+    "u": "dias",
+    "n": "Partiu em 9 de março e avistou o Monte Pascoal em 22 de abril.",
+    "f": "Britannica https://www.britannica.com/biography/Pedro-Alvares-Cabral",
+    "d": "fixo"
+   },
+   {
+    "q": "Por quantos anos seguidos o Rio de Janeiro foi a capital do Brasil, até a mudança para Brasília?",
+    "r": 197,
+    "u": "anos",
+    "n": "De 1763 a 1960, passando por Colônia, Império e República.",
+    "f": "IBGE Cidades https://cidades.ibge.gov.br/brasil/rj/rio-de-janeiro/historico",
+    "d": "fixo"
+   },
+   {
+    "q": "Qual é o número do último artigo do corpo principal da Constituição Federal de 1988 (sem contar as disposições transitórias)?",
+    "r": 250,
+    "u": "nº do artigo",
+    "n": "Há ainda artigos com letra, como o 103-A, e mais de 140 emendas desde 1988.",
+    "f": "Planalto https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm",
+    "d": "dez/2026"
+   },
+   {
+    "q": "Em que ano foi fundada Salvador, a primeira capital do Brasil?",
+    "r": 1549,
+    "u": "ano",
+    "n": "Fundada por Tomé de Sousa, primeiro governador-geral, em 29 de março.",
+    "f": "IBGE Cidades https://cidades.ibge.gov.br/brasil/ba/salvador/historico",
+    "d": "fixo",
+    "a": 1
+   },
+   {
+    "q": "Na criação do real, em 1º de julho de 1994, quantos cruzeiros reais valia R$ 1?",
+    "r": 2750,
+    "u": "cruzeiros reais",
+    "n": "Era o valor da URV no último dia do cruzeiro real.",
+    "f": "Banco Central https://www.bcb.gov.br/controleinflacao/planoreal",
+    "d": "1994"
+   },
+   {
+    "q": "Quantos habitantes o Brasil tinha no seu primeiro Censo, em 1872?",
+    "r": 9930478,
+    "u": "habitantes",
+    "n": "No Censo 2022 foram 203 milhões: mais de 20 vezes mais.",
+    "f": "Memória IBGE https://memoria.ibge.gov.br/historia-do-ibge/historico-dos-censos/dados-historicos-dos-censos-demograficos.html",
+    "d": "Censo 1872"
+   }
+  ]
+ },
+ {
+  "t": "História do mundo",
+  "e": "🌍",
+  "pt": 2,
+  "p": [
+   {
+    "q": "Por quantos anos completos o Muro de Berlim dividiu a cidade?",
+    "r": 28,
+    "u": "anos",
+    "n": "Erguido em agosto de 1961, caiu em novembro de 1989.",
+    "f": "Britannica https://www.britannica.com/topic/Berlin-Wall",
+    "d": "fixo"
+   },
+   {
+    "q": "A Catedral de Colônia, na Alemanha, começou a ser construída em 1248. Quantos anos depois ela ficou pronta?",
+    "r": 632,
+    "u": "anos",
+    "n": "Só ficou pronta em 1880. Um guindaste ficou uns 400 anos parado no alto da torre.",
+    "f": "UNESCO https://whc.unesco.org/en/list/292/",
+    "d": "fixo"
+   },
+   {
+    "q": "A Estátua da Liberdade chegou a Nova York em 1885, desmontada, vinda da França de navio. Em quantos caixotes ela veio?",
+    "r": 214,
+    "u": "caixotes",
+    "n": "Eram 350 peças de cobre e ferro; remontada, só foi inaugurada em outubro de 1886.",
+    "f": "Biblioteca do Congresso dos EUA https://blogs.loc.gov/loc/2017/06/this-day-in-history-statue-of-liberty/ ; Smithsonian https://www.smithsonianmag.com/smart-news/statue-liberty-arrived-350-pieces-180955920/",
+    "d": "1885"
+   },
+   {
+    "q": "Em que ano foi inaugurada a Torre Eiffel?",
+    "r": 1889,
+    "u": "ano",
+    "n": "Feita para a Exposição Universal; mesmo ano da República no Brasil.",
+    "f": "Tour Eiffel https://www.toureiffel.paris/en/the-monument/history",
+    "d": "fixo",
+    "a": 1
+   },
+   {
+    "q": "Segundo a UNESCO, aproximadamente quantos quilômetros tinha a rede de estradas do Império Inca (o Qhapaq Ñan), na América do Sul?",
+    "r": 30000,
+    "u": "km",
+    "n": "Cruza 6 países, da Colômbia à Argentina e ao Chile. Patrimônio Mundial desde 2014.",
+    "f": "UNESCO https://whc.unesco.org/en/list/1459/",
+    "d": "estimativa (UNESCO, 2014)"
+   },
+   {
+    "q": "Pela estimativa mais citada pelos egiptólogos, aproximadamente quantos blocos de pedra formam a Grande Pirâmide de Gizé, no Egito?",
+    "r": 2300000,
+    "u": "blocos",
+    "n": "Cada bloco pesa, em média, mais de 2 toneladas.",
+    "f": "Britannica https://www.britannica.com/topic/Pyramids-of-Giza ; Wikipedia https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+    "d": "estimativa"
+   }
+  ]
+ },
+ {
+  "t": "Reis e impérios",
+  "e": "👑",
+  "pt": 1,
+  "p": [
+   {
+    "q": "Com quantos anos Dom Pedro II foi declarado maior de idade e assumiu o trono do Brasil?",
+    "r": 14,
+    "u": "anos",
+    "n": "Foi em 1840, no Golpe da Maioridade; ele nasceu em dezembro de 1825.",
+    "f": "Britannica https://www.britannica.com/biography/Pedro-II",
+    "d": "fixo"
+   },
+   {
+    "q": "Quantos anos completos durou o reinado de Luís XIV, o Rei Sol, na França?",
+    "r": 72,
+    "u": "anos",
+    "n": "De 1643 a 1715: 72 anos e 110 dias. Virou rei aos 4 anos de idade.",
+    "f": "Britannica https://www.britannica.com/biography/Louis-XIV-king-of-France",
+    "d": "fixo"
+   },
+   {
+    "q": "Quantos cômodos tem o Palácio de Buckingham, em Londres?",
+    "r": 775,
+    "u": "cômodos",
+    "n": "São 19 salões de Estado, 240 quartos, 92 escritórios e 78 banheiros.",
+    "f": "Família Real britânica https://www.royal.uk/royal-residences-buckingham-palace",
+    "d": "2026"
+   },
+   {
+    "q": "Em que ano Carlos Magno foi coroado imperador, em Roma?",
+    "r": 800,
+    "u": "ano",
+    "n": "Foi no dia de Natal, na antiga Basílica de São Pedro.",
+    "f": "Britannica https://www.britannica.com/biography/Charlemagne",
+    "d": "fixo",
+    "a": 1
+   },
+   {
+    "q": "Quantos diamantes tem a Coroa Imperial do Estado, usada pelo rei britânico?",
+    "r": 2868,
+    "u": "diamantes",
+    "n": "Leva ainda 269 pérolas, 17 safiras, 11 esmeraldas e 4 rubis.",
+    "f": "Historic Royal Palaces https://www.hrp.org.uk/tower-of-london/history-and-stories/the-crown-jewels",
+    "d": "fixo"
+   },
+   {
+    "q": "Pela estimativa mais citada (do pesquisador Rein Taagepera), o Império Britânico cobria aproximadamente quantos km² no auge, em 1920?",
+    "r": 35500000,
+    "u": "km²",
+    "n": "Cerca de um quarto das terras do planeta; mais de 4 vezes o Brasil.",
+    "f": "Taagepera (1997), via Wikipedia https://en.wikipedia.org/wiki/British_Empire",
+    "d": "1920"
+   }
+  ]
+ },
+ {
+  "t": "Dinossauros e pré-história",
+  "e": "🦖",
+  "pt": 3,
+  "p": [
+   {
+    "q": "Aproximadamente quantos metros de comprimento tem o esqueleto (réplica) do dinossauro Patagotitan exposto no Museu Americano de História Natural, em Nova York?",
+    "r": 37,
+    "u": "metros",
+    "n": "São 122 pés: não cabe na sala, e a cabeça fica para fora, rumo aos elevadores.",
+    "f": "AMNH https://www.amnh.org/exhibitions/permanent/orientation-center/the-titanosaur",
+    "d": "dez/2026"
+   },
+   {
+    "q": "Em que ano foi criada a palavra \"dinossauro\"?",
+    "r": 1842,
+    "u": "ano",
+    "n": "O inglês Richard Owen juntou o grego para \"lagarto terrível\".",
+    "f": "Britannica https://www.britannica.com/biography/Richard-Owen",
+    "d": "fixo",
+    "a": 1
+   },
+   {
+    "q": "Há aproximadamente quantos anos viveram os últimos mamutes-lanosos, na ilha de Wrangel (Rússia)?",
+    "r": 4000,
+    "u": "anos",
+    "n": "As pirâmides de Gizé já estavam de pé havia séculos.",
+    "f": "The Guardian https://www.theguardian.com/science/article/2024/jun/27/last-woolly-mammoths-arctic-island",
+    "d": "estimativa"
+   },
+   {
+    "q": "Há aproximadamente quantos anos surgiu a nossa espécie, o Homo sapiens, segundo os fósseis mais antigos?",
+    "r": 300000,
+    "u": "anos",
+    "n": "Os fósseis mais antigos são de Jebel Irhoud, no Marrocos.",
+    "f": "Smithsonian https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens",
+    "d": "estimativa"
+   },
+   {
+    "q": "Em julho de 2026, o T. rex \"Gus\" virou o dinossauro mais caro já leiloado. Por quantos dólares foi vendido (valor final, com as taxas)?",
+    "r": 50130000,
+    "u": "dólares",
+    "n": "Bateu o estegossauro Apex, de US$ 44,6 milhões em 2024.",
+    "f": "Sotheby's https://www.sothebys.com/en/articles/the-most-expensive-luxury-division-items-sold-at-sothebys-in-2026",
+    "d": "14 de julho de 2026"
+   },
+   {
+    "q": "Há aproximadamente quantos anos os dinossauros (tirando as aves) foram extintos?",
+    "r": 66000000,
+    "u": "anos",
+    "n": "Um asteroide de uns 10 km caiu onde hoje fica o México.",
+    "f": "Britannica https://www.britannica.com/science/K-T-extinction",
+    "d": "estimativa"
+   }
+  ]
+ },
+ {
+  "t": "Línguas e palavras",
+  "e": "🗣️",
+  "pt": 1,
+  "p": [
+   {
+    "q": "Quantas línguas oficiais tem a África do Sul (em 2026)?",
+    "r": 12,
+    "u": "línguas",
+    "n": "A 12ª, a língua de sinais sul-africana, entrou em 2023.",
+    "f": "Governo da África do Sul https://www.gov.za/speeches/president-cyril-ramaphosa-enact-sign-language-12th-official-langauge",
+    "d": "2026"
+   },
+   {
+    "q": "Quantas letras tem a maior palavra do português registrada em dicionário (o Houaiss)?",
+    "r": 46,
+    "u": "letras",
+    "n": "É \"pneumoultramicroscopicossilicovulcanoconiótico\". Tente ler!",
+    "f": "Wikipédia https://pt.wikipedia.org/wiki/Pneumoultramicroscopicossilicovulcanoconiótico",
+    "d": "fixo"
+   },
+   {
+    "q": "Segundo um estudo da Universidade do Arizona publicado na revista Science em 2007, aproximadamente quantas palavras uma pessoa fala por dia, em média?",
+    "r": 16000,
+    "u": "palavras",
+    "n": "Mulheres 16.215, homens 15.669: empate técnico. Gravaram 396 universitários.",
+    "f": "Science (Mehl et al., 2007) https://doi.org/10.1126/science.1139940",
+    "d": "estudo de 2007"
+   },
+   {
+    "q": "Segundo o Ethnologue (edição 2026), quantas línguas vivas existem no mundo?",
+    "r": 7170,
+    "u": "línguas",
+    "n": "Cerca de 44% delas estão ameaçadas de desaparecer.",
+    "f": "Ethnologue https://www.ethnologue.com/insights/how-many-languages/",
+    "d": "2026"
+   },
+   {
+    "q": "Aproximadamente quantas palavras (entradas) tem o Vocabulário Ortográfico da Academia Brasileira de Letras, na 6ª edição?",
+    "r": 382000,
+    "u": "palavras",
+    "n": "A edição de 2021 trouxe mil novas, como \"podcast\" e \"home office\".",
+    "f": "ABL https://www.academia.org.br/boletins/vocabulario-ortografico-da-lingua-portuguesa",
+    "d": "6ª edição, 2021"
+   },
+   {
+    "q": "Segundo o Ethnologue (edição 2026), aproximadamente quantas pessoas falam português no mundo, contando quem fala como segunda língua?",
+    "r": 269000000,
+    "u": "pessoas",
+    "n": "É a 8ª língua mais falada; o inglês lidera com 1,49 bilhão.",
+    "f": "Ethnologue 200 https://www.ethnologue.com/insights/ethnologue200/",
+    "d": "2026"
+   }
+  ]
+ },
+ {
+  "t": "Saúde e medicina",
+  "e": "🩺",
+  "pt": 2,
+  "p": [
+   {
+    "q": "Segundo a resolução do Conselho Federal de Medicina (CFM) em vigor em dezembro de 2026, quantas especialidades médicas são reconhecidas no Brasil?",
+    "r": 55,
+    "u": "especialidades",
+    "n": "Vão de Acupuntura a Urologia. Fora elas, há 64 'áreas de atuação', como Neonatologia.",
+    "f": "CFM, Resolução nº 2.472/2026 https://sistemas.cfm.org.br/normas/arquivos/resolucoes/BR/2026/2472_2026.pdf",
+    "d": "resolução de 2026, em vigor em dez/2026"
+   },
+   {
+    "q": "Pelas Diretrizes Curriculares Nacionais (CNE/MEC, 2025), o curso de Medicina no Brasil precisa ter, no mínimo, quantas horas de carga horária no total?",
+    "r": 7200,
+    "u": "horas",
+    "n": "Num curso de 6 anos, dá 1.200 horas por ano: umas 6 horas por dia letivo.",
+    "f": "CNE/MEC, Resolução CNE/CES nº 3/2025, art. 13 https://sbmfc.org.br/wp-content/uploads/2025/10/RESOLUCAO-CNE_CES-No-3-DE-30-DE-SETEMBRO-DE-2025.pdf",
+    "d": "resolução de 2025, em vigor em dez/2026"
+   },
+   {
+    "q": "Numa doação de sangue comum no Brasil, aproximadamente quantos mililitros são coletados?",
+    "r": 450,
+    "u": "mL",
+    "n": "É menos de 10% de todo o sangue de um adulto.",
+    "f": "Ebserh/gov.br https://www.gov.br/hubrasil/pt-br/hospitais-universitarios/regiao-sudeste/huse-unirio/saude/FAQ_doao_de_sangue.pdf",
+    "d": "fixo"
+   },
+   {
+    "q": "Em que ano o médico francês René Laennec inventou o estetoscópio?",
+    "r": 1816,
+    "u": "ano",
+    "n": "O primeiro era um tubo de madeira; antes, o médico encostava o ouvido no peito.",
+    "f": "Britannica https://www.britannica.com/biography/Rene-Laennec",
+    "d": "fixo",
+    "a": 1
+   },
+   {
+    "q": "Aproximadamente quantos néfrons (os filtros microscópicos do sangue) existem em cada rim?",
+    "r": 1000000,
+    "u": "néfrons",
+    "n": "Um milhão em cada rim: juntos, filtram uns 180 litros de líquido por dia.",
+    "f": "Manual MSD https://www.msdmanuals.com/pt/casa/distúrbios-renais-e-urinários/biologia-dos-rins-e-do-trato-urinário/rins",
+    "d": "fixo"
+   },
+   {
+    "q": "Um estudo italiano de 2013 (Universidade de Bolonha) somou as células do corpo humano, órgão por órgão. Aproximadamente quantas ele estimou?",
+    "r": 37200000000000,
+    "u": "células",
+    "n": "São 37,2 trilhões. Um estudo de 2023 chegou perto: 36 trilhões num homem adulto.",
+    "f": "Bianconi et al., Annals of Human Biology (2013) https://pubmed.ncbi.nlm.nih.gov/23829164/ ; comparação: Hatton et al., PNAS (2023) https://pmc.ncbi.nlm.nih.gov/articles/PMC10523466",
+    "d": "estimativa de 2013 (3,72 x 10^13)"
+   }
+  ]
+ },
+ {
+  "t": "Coração, sono e cérebro em números",
+  "e": "🧠",
+  "pt": 2,
+  "p": [
+   {
+    "q": "O cérebro tem cerca de 2% do peso do corpo, mas consome aproximadamente quantos por cento da energia que gastamos em repouso?",
+    "r": 20,
+    "u": "%",
+    "n": "Proporcionalmente, é o órgão mais 'gastão' do corpo.",
+    "f": "Raichle e Gusnard, PNAS (2002) https://pmc.ncbi.nlm.nih.gov/articles/PMC124895/",
+    "d": "fixo"
+   },
+   {
+    "q": "Em média, aproximadamente quantos minutos dura um ciclo completo de sono?",
+    "r": 90,
+    "u": "minutos",
+    "n": "Numa noite normal, passamos por 4 a 6 ciclos desses.",
+    "f": "Sleep Foundation https://www.sleepfoundation.org/stages-of-sleep",
+    "d": "fixo"
+   },
+   {
+    "q": "Na virada de 1963 para 1964, o estudante americano Randy Gardner ficou quantas horas completas seguidas sem dormir, num experimento que ficou famoso?",
+    "r": 264,
+    "u": "horas",
+    "n": "São 11 dias! O Guinness parou de acompanhar esse tipo de recorde em 1997.",
+    "f": "Guinness World Records https://www.guinnessworldrecords.com/news/2023/1/whats-the-limit-to-how-long-a-human-can-stay-awake-733188 ; datas (11 dias e 25 min): https://en.wikipedia.org/wiki/Randy_Gardner_sleep_deprivation_experiment",
+    "d": "dez/1963 a jan/1964"
+   },
+   {
+    "q": "Em que ano foi feito o primeiro transplante de coração do Brasil, pela equipe do Dr. Zerbini, em São Paulo?",
+    "r": 1968,
+    "u": "ano",
+    "n": "Foi em 26 de maio, menos de 6 meses depois do primeiro do mundo.",
+    "f": "Agência Brasil https://agenciabrasil.ebc.com.br/saude/noticia/2018-05/primeiro-transplante-do-brasil-comemora-50-anos",
+    "d": "fixo",
+    "a": 1
+   },
+   {
+    "q": "Segundo estudo de 2020 da Queen's University, do Canadá, aproximadamente quantos pensamentos uma pessoa tem por dia, em média?",
+    "r": 6200,
+    "u": "pensamentos",
+    "n": "Os cientistas contaram, na ressonância, cada vez que o cérebro 'muda de assunto'.",
+    "f": "Queen's University (Tseng e Poppenk, Nature Communications, 2020) https://www.queensu.ca/gazette/stories/discovery-thought-worms-opens-window-mind",
+    "d": "estudo de 2020"
+   },
+   {
+    "q": "Segundo a contagem feita em 2009 pela equipe da brasileira Suzana Herculano-Houzel, aproximadamente quantos neurônios tem o cérebro humano?",
+    "r": 86000000000,
+    "u": "neurônios",
+    "n": "Antes se repetia '100 bilhões'; a contagem de verdade deu 86 bilhões.",
+    "f": "Azevedo et al., J Comp Neurol (2009) https://pubmed.ncbi.nlm.nih.gov/19226510/",
+    "d": "estudo de 2009"
+   }
+  ]
+ },
+ {
+  "t": "Bichos de estimação",
+  "e": "🐶",
+  "pt": 2,
+  "p": [
+   {
+    "q": "Segundo o Guinness, quantas bolas de tênis o golden retriever Finley, dos Estados Unidos, segurou na boca de uma só vez, em 2020?",
+    "r": 6,
+    "u": "bolas de tênis",
+    "n": "O recorde anterior, de 5 bolas, era de outro golden retriever, Augie, desde 2003.",
+    "f": "Guinness World Records https://guinnessworldrecords.com/world-records/most-tennis-balls-held-in-the-mouth-dog",
+    "d": "recorde de 23/02/2020, vigente em dez/2026"
+   },
+   {
+    "q": "Quantos anos completos viveu Creme Puff, a gata mais velha já registrada pelo Guinness?",
+    "r": 38,
+    "u": "anos",
+    "n": "Ela viveu no Texas de 1967 a 2005: 38 anos e 3 dias.",
+    "f": "Guinness World Records https://guinnessworldrecords.com/world-records/oldest-cat-ever",
+    "d": "recorde vigente em dez/2026"
+   },
+   {
+    "q": "Quantas raças de cães a Federação Cinológica Internacional (FCI) reconhece, segundo o site da entidade em dezembro de 2026?",
+    "r": 364,
+    "u": "raças",
+    "n": "A FCI reúne os kennel clubes de cerca de 100 países.",
+    "f": "FCI https://fci.be/en/Presentation-of-our-organisation-4.html",
+    "d": "dez/2026"
+   },
+   {
+    "q": "A border collie Chaser ficou famosa por reconhecer pelo nome quantos brinquedos diferentes, segundo estudo publicado em 2011?",
+    "r": 1022,
+    "u": "brinquedos",
+    "n": "Ela treinou por 3 anos e buscava cada brinquedo pelo nome.",
+    "f": "Pilley e Reid, Behavioural Processes (2011) https://doi.org/10.1016/j.beproc.2010.11.007",
+    "d": "estudo de 2011"
+   },
+   {
+    "q": "Segundo o Guinness, quantos cães participaram do maior passeio de cachorros do mundo, na Inglaterra, em 2011?",
+    "r": 22742,
+    "u": "cães",
+    "n": "Foi o Great North Dog Walk, com cães de 182 raças diferentes.",
+    "f": "Guinness World Records https://www.guinnessworldrecords.com/world-records/largest-dog-walk",
+    "d": "recorde de 2011, vigente em dez/2026"
+   },
+   {
+    "q": "Segundo a Pesquisa Nacional de Saúde 2019, do IBGE, em aproximadamente quantos domicílios brasileiros havia pelo menos um cachorro?",
+    "r": 33800000,
+    "u": "domicílios",
+    "n": "Eram 46,1% dos lares do país. Com pelo menos um gato: 14,1 milhões (19,3%).",
+    "f": "IBGE, PNS 2019 https://biblioteca.ibge.gov.br/visualizacao/livros/liv101748.pdf",
+    "d": "PNS 2019, divulgada em set/2020"
+   }
+  ]
+ },
+ {
+  "t": "Insetos e bichos pequenos",
+  "e": "🐜",
+  "pt": 2,
+  "p": [
+   {
+    "q": "As cigarras periódicas dos Estados Unidos de ciclo mais longo passam quantos anos debaixo da terra antes de sair?",
+    "r": 17,
+    "u": "anos",
+    "n": "Depois de 17 anos, saem todas juntas, aos milhões, por poucas semanas.",
+    "f": "Universidade de Connecticut https://cicadas.uconn.edu/",
+    "d": "fixo"
+   },
+   {
+    "q": "Segundo o Guinness, quantos centímetros mede o inseto mais comprido já registrado, um bicho-pau chinês, com as pernas esticadas?",
+    "r": 64,
+    "u": "cm",
+    "n": "É um Phryganistria chinensis criado num museu de insetos em Chengdu.",
+    "f": "Guinness World Records https://www.guinnessworldrecords.com/world-records/84831-longest-insect",
+    "d": "recorde de 2017, vigente em dez/2026"
+   },
+   {
+    "q": "Segundo medição de 2005 do instituto americano Caltech, aproximadamente quantas vezes por segundo uma abelha-melífera bate as asas?",
+    "r": 230,
+    "u": "batidas por segundo",
+    "n": "É daí que vem o zumbido. Cada batida percorre um arco curto, de uns 90 graus.",
+    "f": "Caltech https://www.caltech.edu/about/news/deciphering-mystery-bee-flight-1075",
+    "d": "estudo de 2005"
+   },
+   {
+    "q": "Segundo estudo de 2010 da universidade Queen Mary, de Londres, o besouro-do-esterco Onthophagus taurus, apontado como o inseto mais forte do mundo, consegue puxar até quantas vezes o próprio peso?",
+    "r": 1141,
+    "u": "vezes o próprio peso",
+    "n": "É como uma pessoa de 70 kg puxar 80 toneladas.",
+    "f": "Queen Mary University of London (Knell e Simmons, Proc. R. Soc. B, 2010) https://www.qmul.ac.uk/news/latest-news/2010/se/pulling-power-points-the-way-to-the-worlds-strongest-insect.html",
+    "d": "estudo de 2010"
+   },
+   {
+    "q": "Segundo o Instituto Smithsonian, cerca de quantas espécies de insetos já são conhecidas pela ciência?",
+    "r": 900000,
+    "u": "espécies",
+    "n": "Isso é cerca de 80% de todas as espécies conhecidas do mundo.",
+    "f": "Smithsonian https://www.si.edu/spotlight/buginfo/bugnos",
+    "d": "estimativa do Smithsonian"
+   },
+   {
+    "q": "Segundo estudo publicado em 2022 na revista científica PNAS, existem aproximadamente quantos QUATRILHÕES de formigas na Terra? (Responda em quatrilhões: 1 quatrilhão = 1 seguido de 15 zeros.)",
+    "r": 20,
+    "u": "quatrilhões de formigas",
+    "n": "É o 20 seguido de 15 zeros: umas 2,5 milhões de formigas para cada pessoa.",
+    "f": "Schultheiss et al., PNAS (2022) https://www.pnas.org/doi/10.1073/pnas.2201550119",
+    "d": "estudo de 2022"
+   }
+  ]
+ },
+ {
+  "t": "Plantas e florestas",
+  "e": "🌳",
+  "pt": 2,
+  "p": [
+   {
+    "q": "Quantos estados brasileiros fazem parte, no todo ou em parte, da Amazônia Legal?",
+    "r": 9,
+    "u": "estados",
+    "n": "AC, AP, AM, MT, PA, RO, RR, TO e parte do MA: quase 59% do Brasil.",
+    "f": "IBGE https://www.ibge.gov.br/geociencias/cartas-e-mapas/mapas-regionais/15819-amazonia-legal.html",
+    "d": "fixo"
+   },
+   {
+    "q": "Segundo o Guinness, o bambu, a planta que cresce mais rápido no mundo, pode crescer até quantos centímetros em um só dia?",
+    "r": 91,
+    "u": "cm",
+    "n": "Dá quase 4 cm por hora: quase dá para ver crescendo!",
+    "f": "Guinness World Records https://guinnessworldrecords.com.br/world-records/fastest-growing-plant",
+    "d": "recorde vigente em dez/2026"
+   },
+   {
+    "q": "Segundo o Guinness, aproximadamente quantos metros de altura tem Hyperion, a sequoia da Califórnia que é a árvore viva mais alta do mundo?",
+    "r": 116,
+    "u": "metros",
+    "n": "Medida em 2019: 116,07 m, mais alta que um prédio de 35 andares.",
+    "f": "Guinness World Records https://www.guinnessworldrecords.com/world-records/tallest-tree-living",
+    "d": "medição de 2019, vigente em dez/2026"
+   },
+   {
+    "q": "Segundo o Serviço Nacional de Parques dos EUA, aproximadamente quantos metros cúbicos tem o tronco da General Sherman, a maior árvore do mundo em volume?",
+    "r": 1487,
+    "u": "m³",
+    "n": "É uma sequoia-gigante da Califórnia, com 83,8 m de altura.",
+    "f": "National Park Service (EUA) https://www.nps.gov/seki/learn/nature/sherman.htm (52.500 pés cúbicos = 1.486,6 m³)",
+    "d": "fixo"
+   },
+   {
+    "q": "Segundo estimativa científica publicada em 2022, aproximadamente quantas espécies de árvores existem na Terra?",
+    "r": 73000,
+    "u": "espécies",
+    "n": "Umas 9 mil delas ainda nem foram descobertas pela ciência.",
+    "f": "Cazzolla Gatti et al., PNAS (2022) https://www.pnas.org/doi/10.1073/pnas.2115329119",
+    "d": "estudo de 2022"
+   },
+   {
+    "q": "Segundo estudo publicado na revista Science em 2013, aproximadamente quantas árvores existem na Amazônia?",
+    "r": 390000000000,
+    "u": "árvores",
+    "n": "São 390 bilhões, de 16 mil espécies: quase 50 árvores por pessoa no mundo.",
+    "f": "ter Steege et al., Science (2013) https://www.science.org/doi/10.1126/science.1243092",
+    "d": "estudo de 2013"
+   }
+  ]
+ },
+ {
+  "t": "Dinheiro e economia",
+  "e": "💰",
+  "pt": 2,
+  "p": [
+   {
+    "q": "Em 2026, quantos países da União Europeia usam o euro como moeda oficial?",
+    "r": 21,
+    "u": "países",
+    "n": "A Bulgária entrou em 1º/1/2026 e virou o 21º país da zona do euro.",
+    "f": "Banco Central Europeu https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr260101~c830245e42.pt.html",
+    "d": "2026"
+   },
+   {
+    "q": "Quantos milímetros de comprimento tem a cédula de R$ 200, a do lobo-guará?",
+    "r": 142,
+    "u": "milímetros",
+    "n": "Mede 14,2 cm por 6,5 cm, o mesmo tamanho da nota de R$ 20.",
+    "f": "Banco Central do Brasil https://www.bcb.gov.br/novasnotas/nota-200-reais.html",
+    "d": "fixo"
+   },
+   {
+    "q": "Em que ano foi fundada a Casa da Moeda do Brasil, a fábrica que produz o nosso dinheiro?",
+    "r": 1694,
+    "u": "ano",
+    "n": "Fundada em 8/3/1694, cunhou as primeiras moedas em Salvador, em 1695. Hoje fica no Rio.",
+    "f": "Casa da Moeda do Brasil https://www.casadamoeda.gov.br/portal/socioambiental/cultural/historia-da-cmb.html",
+    "d": "fixo",
+    "a": 1
+   },
+   {
+    "q": "Em 1993, no auge da inflação, o Brasil lançou sua cédula de maior valor em cruzeiros. De quantos cruzeiros era?",
+    "r": 500000,
+    "u": "cruzeiros",
+    "n": "Trazia Mário de Andrade; meses depois foi carimbada como 500 cruzeiros reais.",
+    "f": "Numista https://en.numista.com/210520",
+    "d": "fixo"
+   },
+   {
+    "q": "Aproximadamente quantas transações o Pix registrou em 18 de dezembro de 2026, seu recorde em um único dia?",
+    "r": 331300000,
+    "u": "transações",
+    "n": "Foram 331,3 milhões de operações, que movimentaram R$ 220,7 bilhões.",
+    "f": "Banco Central (via Convergência Digital) https://convergenciadigital.com.br/mercado/pix-bate-novo-recorde-com-3313-milhoes-de-transacoes-em-um-unico-dia/",
+    "d": "18/12/2026"
+   },
+   {
+    "q": "Segundo o IBGE (dados revisados em dezembro de 2026), de aproximadamente quantos reais foi o PIB do Brasil em 2025?",
+    "r": 12800000000000,
+    "u": "reais",
+    "n": "R$ 12,8 trilhões; o IBGE revisou o crescimento de 2025 de 2,3% para 2,5%.",
+    "f": "IBGE, SIDRA tabela 1846 (soma dos 4 trimestres de 2025: R$ 12,82 trilhões) https://sidra.ibge.gov.br/tabela/1846",
+    "d": "2025 (revisão de dez/2026)"
+   }
+  ]
+ },
+ {
+  "t": "Supermercado e consumo",
+  "e": "🛒",
+  "pt": 1,
+  "p": [
+   {
+    "q": "Quantos alimentos compõem a cesta básica nacional pesquisada pelo DIEESE?",
+    "r": 13,
+    "u": "alimentos",
+    "n": "A lista vem de um decreto de 1938: carne, leite, feijão, arroz, pão, café...",
+    "f": "DIEESE https://www.dieese.org.br/analisecestabasica/analiseCestaBasica202212.html",
+    "d": "fixo"
+   },
+   {
+    "q": "O slogan histórico da Heinz, estampado nos rótulos de ketchup, fala em quantas \"variedades\"?",
+    "r": 57,
+    "u": "variedades",
+    "n": "Henry Heinz escolheu o 57 em 1896 só por gostar do número; já vendia mais de 60 itens.",
+    "f": "Wikipedia https://en.wikipedia.org/wiki/Heinz_57",
+    "d": "fixo"
+   },
+   {
+    "q": "Segundo a ABPA, quantos ovos cada brasileiro consumiu, em média, em 2025?",
+    "r": 288,
+    "u": "ovos",
+    "n": "O país produziu 62,3 bilhões de ovos no ano; em 2024, eram 269 por pessoa.",
+    "f": "ABPA (via CNN Brasil) https://www.cnnbrasil.com.br/agro/abpa-producao-de-ovos-no-brasil-atinge-623-bilhoes-de-unidades-em-2025/",
+    "d": "2025"
+   },
+   {
+    "q": "Em que ano o Guaraná Antarctica chegou às prateleiras?",
+    "r": 1921,
+    "u": "ano",
+    "n": "Nasceu com outro nome: Guaraná Champagne Antarctica.",
+    "f": "Correio Braziliense https://www.correiobraziliense.com.br/cbradar/lancado-em-1921-o-guarana-antarctica-chegou-as-prateleiras-com-outro-nome-guarana-champagne/",
+    "d": "fixo",
+    "a": 1
+   },
+   {
+    "q": "Segundo o Ranking ABRAS 2026, quantas lojas tinha o varejo alimentar brasileiro em 2025?",
+    "r": 439728,
+    "u": "lojas",
+    "n": "Juntas, faturaram R$ 1,14 trilhão no ano.",
+    "f": "Ranking ABRAS 2026 (via Central do Varejo) https://centraldovarejo.com.br/varejo-alimentar-brasileiro-faturou-r-114-trilhao-em-2025-aponta-ranking-abras-2026/",
+    "d": "2025"
+   },
+   {
+    "q": "Segundo a associação mundial do setor (WINA), aproximadamente quantas porções de macarrão instantâneo o Brasil consumiu em 2025?",
+    "r": 2652000000,
+    "u": "porções",
+    "n": "2,65 bilhões de porções: o 11º maior mercado de miojo do mundo.",
+    "f": "World Instant Noodles Association https://instantnoodles.org/en/noodles/demand/ranking/",
+    "d": "2025"
+   }
+  ]
+ },
+ {
+  "t": "Agro brasileiro",
+  "e": "🌾",
+  "pt": 1,
+  "p": [
+   {
+    "q": "Quantos dias uma galinha leva para chocar um ovo até o pintinho nascer?",
+    "r": 21,
+    "u": "dias",
+    "n": "Na incubadora é igual: três semanas a cerca de 37,5 °C.",
+    "f": "Embrapa Suínos e Aves https://www.embrapa.br/suinos-e-aves",
+    "d": "fixo"
+   },
+   {
+    "q": "Um alqueire paulista, medida de terra comum em São Paulo e no Paraná, equivale a quantos metros quadrados?",
+    "r": 24200,
+    "u": "metros quadrados",
+    "n": "São 2,42 hectares. O alqueire mineiro tem o dobro: 48.400 m².",
+    "f": "Wikipédia https://pt.wikipedia.org/wiki/Alqueire",
+    "d": "fixo"
+   },
+   {
+    "q": "Segundo o Censo Agropecuário 2017 do IBGE, quantos estabelecimentos agropecuários existiam no Brasil?",
+    "r": 5073324,
+    "u": "estabelecimentos",
+    "n": "Ocupavam 351 milhões de hectares e tinham 1,2 milhão de tratores.",
+    "f": "IBGE https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/25789-censo-agro-2017-populacao-ocupada-nos-estabelecimentos-agropecuarios-cai-8-8",
+    "d": "Censo Agro 2017"
+   },
+   {
+    "q": "Segundo o IBGE (PPM 2025), aproximadamente quantas cabeças de gado bovino havia no Brasil em 2025?",
+    "r": 234300000,
+    "u": "cabeças",
+    "n": "Mais boi do que gente: o Censo 2022 contou 203 milhões de pessoas.",
+    "f": "IBGE (via Agência Gov) https://agenciagov.ebc.com.br/noticias/202609/quantidade-do-gado-diminui-e-produtividade-aumenta-na-agropecuaria-mostra-ibge",
+    "d": "2025"
+   },
+   {
+    "q": "Segundo a Conab, aproximadamente quantas toneladas de grãos o Brasil colheu na safra 2025/26, um recorde?",
+    "r": 361700000,
+    "u": "toneladas",
+    "n": "361,7 milhões de toneladas no 12º levantamento, de setembro de 2026.",
+    "f": "Conab (via Agência Gov) https://agenciagov.ebc.com.br/noticias/202609/conab-estima-producao-de-361-7-milhoes-de-toneladas-de-graos-na-safra-2025-26",
+    "d": "safra 2025/26"
+   },
+   {
+    "q": "Segundo o IBGE (PPM 2025), aproximadamente quantos litros de leite de vaca o Brasil produziu em 2025?",
+    "r": 36700000000,
+    "u": "litros",
+    "n": "36,7 bilhões de litros: recorde pelo terceiro ano seguido.",
+    "f": "IBGE (via Agência Gov) https://agenciagov.ebc.com.br/noticias/202609/quantidade-do-gado-diminui-e-produtividade-aumenta-na-agropecuaria-mostra-ibge",
+    "d": "2025"
+   }
+  ]
+ },
+ {
+  "t": "Casa e cotidiano",
+  "e": "🏠",
+  "pt": 1,
+  "p": [
+   {
+    "q": "Segundo o IBGE (PNAD Contínua 2025), aproximadamente quantas horas por semana, em média, as mulheres brasileiras dedicam a afazeres domésticos e cuidados de pessoas?",
+    "r": 25,
+    "u": "horas por semana",
+    "n": "Os homens dedicam 12,9 horas por semana: pouco mais da metade.",
+    "f": "IBGE, PNAD Contínua 2025 (via Agência Brasil/Acessa) https://www.acessa.com/noticias/2026/12/346320-mulher-preta-e-a-que-mais-faz-trabalho-domestico-nao-remunerado.html",
+    "d": "2025"
+   },
+   {
+    "q": "Quantos milímetros de diâmetro tem a rosca de uma lâmpada comum de casa, o padrão usado no Brasil?",
+    "r": 27,
+    "u": "milímetros",
+    "n": "Daí o nome do soquete: E27. O “E” vem de Edison, criador da rosca; o 27, dos milímetros.",
+    "f": "Wikipedia (rosca Edison, norma IEC 60061-1) https://en.wikipedia.org/wiki/Edison_screw",
+    "d": "fixo"
+   },
+   {
+    "q": "Segundo a Sabesp, quantos litros de água gasta um banho de ducha de 15 minutos em uma casa, com o registro meio aberto?",
+    "r": 135,
+    "u": "litros",
+    "n": "Fechando o registro ao se ensaboar e reduzindo para 5 minutos, cai para 45 litros.",
+    "f": "Sabesp (via Olhar Digital) https://olhardigital.com.br/curiosidades/2026/12/24/sabesp-calcula-que-um-banho-de-15-minutos-de-ducha-consome-135-litros-de-agua-e-fechar-o-registro-ao-se-ensaboar-derruba-esse-gasto-para-um-terco/",
+    "d": "2026"
+   },
+   {
+    "q": "Quantos milímetros de altura tem uma folha de papel A4?",
+    "r": 297,
+    "u": "milímetros",
+    "n": "A4 mede 210 × 297 mm; dobrada ao meio vira A5, com a mesma proporção.",
+    "f": "Wikipédia (ISO 216) https://pt.wikipedia.org/wiki/ISO_216",
+    "d": "fixo"
+   },
+   {
+    "q": "Em quantos megahertz operam as ondas de um forno de micro-ondas doméstico?",
+    "r": 2450,
+    "u": "megahertz",
+    "n": "São 2,45 GHz, vizinhos do Wi-Fi de 2,4 GHz. Por isso o sinal às vezes falha.",
+    "f": "Wikipédia https://pt.wikipedia.org/wiki/Forno_de_micro-ondas",
+    "d": "fixo"
+   },
+   {
+    "q": "Segundo o Censo 2022 do IBGE, aproximadamente quantos domicílios existem no Brasil?",
+    "r": 90700000,
+    "u": "domicílios",
+    "n": "34% a mais que em 2010; só 72,4 milhões estavam ocupados.",
+    "f": "IBGE https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-noticias/noticias/37238-pais-tem-90-milhoes-de-domicilios-34-a-mais-que-em-2010",
+    "d": "Censo 2022"
+   }
+  ]
+ },
+ {
+  "t": "Tempo e calendário",
+  "e": "📅",
+  "pt": 3,
+  "p": [
+   {
+    "q": "Para acertar o calendário romano, Júlio César esticou o ano de 46 a.C., o mais longo da história. Quantos dias ele teve?",
+    "r": 445,
+    "u": "dias",
+    "n": "Ficou conhecido como o “ano da confusão”. No ano seguinte estreou o calendário juliano.",
+    "f": "Wikipedia https://en.wikipedia.org/wiki/46_BC",
+    "d": "fixo"
+   },
+   {
+    "q": "No calendário gregoriano, quantos anos bissextos existem em cada ciclo de 400 anos?",
+    "r": 97,
+    "u": "anos bissextos",
+    "n": "Ano de século só é bissexto se divisível por 400: 2000 foi, 2100 não será.",
+    "f": "Wikipédia https://pt.wikipedia.org/wiki/Ano_bissexto",
+    "d": "fixo"
+   },
+   {
+    "q": "Quantas horas tem o mês de fevereiro em um ano que não é bissexto?",
+    "r": 672,
+    "u": "horas",
+    "n": "28 dias × 24 horas. Em ano bissexto são 696.",
+    "f": "Cálculo (28 × 24) https://pt.wikipedia.org/wiki/Fevereiro",
+    "d": "fixo"
+   },
+   {
+    "q": "Em que ano o Brasil adotou o horário de verão pela primeira vez?",
+    "r": 1931,
+    "u": "ano",
+    "n": "Começou às 11h de 3/10/1931. O decreto falava em “hora de economia de luz no verão”.",
+    "f": "Câmara dos Deputados, Decreto nº 20.466/1931 https://www2.camara.leg.br/legin/fed/decret/1930-1939/decreto-20466-1-outubro-1931-560651-publicacaooriginal-83760-pe.html",
+    "d": "fixo",
+    "a": 1
+   },
+   {
+    "q": "Quantos minutos tem uma semana?",
+    "r": 10080,
+    "u": "minutos",
+    "n": "7 dias × 24 h × 60 min. Um dia tem 1.440 minutos.",
+    "f": "Cálculo (7 × 24 × 60) https://pt.wikipedia.org/wiki/Semana",
+    "d": "fixo"
+   },
+   {
+    "q": "Quantos segundos tem um ano comum, de 365 dias?",
+    "r": 31536000,
+    "u": "segundos",
+    "n": "365 × 86.400. Um bilhão de segundos dá quase 32 anos.",
+    "f": "Cálculo (365 × 86.400) https://pt.wikipedia.org/wiki/Ano",
+    "d": "fixo"
+   }
+  ]
+ },
+ {
+  "t": "Paraná e Sul do Brasil",
+  "e": "🌲",
+  "pt": 2,
+  "p": [
+   {
+    "q": "Quantas unidades geradoras (turbinas) tem a usina de Itaipu?",
+    "r": 20,
+    "u": "unidades geradoras",
+    "n": "Cada uma tem 700 MW; juntas somam 14.000 MW de potência instalada.",
+    "f": "Itaipu Binacional https://www.itaipu.gov.br/energia/unidades-geradoras",
+    "d": "fixo"
+   },
+   {
+    "q": "Em que ano foi criado o Parque Nacional do Iguaçu, que protege as Cataratas do lado brasileiro?",
+    "r": 1939,
+    "u": "ano",
+    "n": "Criado por decreto em 10/1/1939; virou Patrimônio Mundial da UNESCO em 1986.",
+    "f": "Wikipedia (Decreto-Lei nº 1.035, de 10/1/1939) https://en.wikipedia.org/wiki/Igua%C3%A7u_National_Park",
+    "d": "fixo",
+    "a": 1
+   },
+   {
+    "q": "Quantos municípios tem o estado do Paraná?",
+    "r": 399,
+    "u": "municípios",
+    "n": "Somando SC (295) e RS (497), a Região Sul tem 1.191 municípios.",
+    "f": "IBGE Cidades e Estados https://www.ibge.gov.br/cidades-e-estados/pr.html",
+    "d": "fixo"
+   },
+   {
+    "q": "Qual é a altitude, em metros, do Pico Paraná, a montanha mais alta do Sul do Brasil?",
+    "r": 1877,
+    "u": "metros",
+    "n": "Fica na Serra do Mar, entre Antonina e Campina Grande do Sul.",
+    "f": "Wikipedia (dado do IBGE) https://en.wikipedia.org/wiki/Pico_Paran%C3%A1",
+    "d": "fixo"
+   },
+   {
+    "q": "Segundo o Censo 2022 do IBGE, quantos habitantes tem Curitiba?",
+    "r": 1773718,
+    "u": "habitantes",
+    "n": "É a 8ª cidade mais populosa do Brasil e a maior da Região Sul.",
+    "f": "IBGE Cidades https://www.ibge.gov.br/cidades-e-estados/pr/curitiba.html",
+    "d": "Censo 2022"
+   },
+   {
+    "q": "Segundo o Censo 2022 do IBGE, quantos habitantes tem a Região Sul (Paraná, Santa Catarina e Rio Grande do Sul somados)?",
+    "r": 29937706,
+    "u": "habitantes",
+    "n": "PR tem 11,4 milhões, RS 10,9 milhões e SC 7,6 milhões.",
+    "f": "IBGE Censo 2022 https://ftp.ibge.gov.br/Informacoes_Gerais_e_Referencia/Relacao_da_Populacao_dos_Municipios_para_publicacao_no_DOU_em_2023/POP_TCU_2023_Brasil_e_UFs_POP2022_Malha2023.pdf",
+    "d": "Censo 2022"
+   }
+  ]
+ },
+ {
+  "t": "Festas e fim de ano",
+  "e": "🎆",
+  "pt": 2,
+  "p": [
+   {
+    "q": "Contando com o Rudolph, quantas renas puxam o trenó do Papai Noel?",
+    "r": 9,
+    "u": "renas",
+    "n": "As 8 originais vêm de um poema de 1823; o Rudolph só apareceu em 1939.",
+    "f": "Wikipedia https://en.wikipedia.org/wiki/Santa_Claus%27s_reindeer",
+    "d": "fixo"
+   },
+   {
+    "q": "A terça-feira de Carnaval cai sempre quantos dias antes do domingo de Páscoa?",
+    "r": 47,
+    "u": "dias",
+    "n": "Em 2026: Carnaval em 17 de fevereiro e Páscoa em 5 de abril.",
+    "f": "Wikipédia https://pt.wikipedia.org/wiki/Carnaval",
+    "d": "fixo"
+   },
+   {
+    "q": "Quantos cristais cobrem a bola que desce na Times Square, em Nova York, na virada do ano (modelo que estreou na virada de 2025 para 2026)?",
+    "r": 5280,
+    "u": "cristais",
+    "n": "A 'Constellation Ball' tem 3,8 m de diâmetro e pesa cerca de 5.600 kg.",
+    "f": "Times Square Alliance https://www.timessquarenyc.org/nye/nye-history-times-square-ball",
+    "d": "2026"
+   },
+   {
+    "q": "A árvore de Natal do Rockefeller Center, em Nova York, é enfeitada com aproximadamente quantas luzes de LED?",
+    "r": 50000,
+    "u": "luzes",
+    "n": "A de 2026 tem uns 23 m de altura, e só a estrela do topo pesa cerca de 400 kg.",
+    "f": "Rockefeller Center https://www.rockefellercenter.com/es-us/christmas-tree/",
+    "d": "2026"
+   },
+   {
+    "q": "Segundo a prefeitura do Rio, aproximadamente quantas pessoas viram a virada de 2025 para 2026 na praia de Copacabana?",
+    "r": 2600000,
+    "u": "pessoas",
+    "n": "Foram 12 minutos de fogos em 19 balsas; a cidade toda reuniu 5,1 milhões.",
+    "f": "Agência Brasil https://agenciabrasil.ebc.com.br/es/geral/noticia/2026-01/celebracion-de-nochevieja-reunio-26-millones-en-copacabana",
+    "d": "Réveillon 2026"
+   },
+   {
+    "q": "Qual foi o prêmio total da Mega da Virada 2025, em reais (sem contar os centavos)?",
+    "r": 1091357286,
+    "u": "reais",
+    "n": "Recorde até então: 6 apostas dividiram, R$ 181,9 milhões para cada uma.",
+    "f": "Band https://www.band.com.br/noticias/mega-da-virada-seis-apostas-vao-dividir-o-premio-recorde-de-r-109-bilhao-202601011233",
+    "d": "2025"
+   }
+  ]
+ },
+ {
+  "t": "Brinquedos e jogos",
+  "e": "🧩",
+  "pt": 2,
+  "p": [
+   {
+    "q": "Qualquer cubo mágico 3x3 embaralhado pode ser resolvido em, no máximo, quantos movimentos (o chamado \"Número de Deus\")?",
+    "r": 20,
+    "u": "movimentos",
+    "n": "Provado em 2010 com computadores do Google; há 43 quintilhões de posições.",
+    "f": "Cube20 https://www.cube20.org/",
+    "d": "fixo"
+   },
+   {
+    "q": "Quantos territórios tem o tabuleiro do War clássico, da Grow (a versão brasileira do Risk)?",
+    "r": 42,
+    "u": "territórios",
+    "n": "São 6 continentes; a Ásia é o maior, com 12 territórios.",
+    "f": "Wikipedia (Risk, jogo que originou o War: 42 territórios em 6 continentes) https://en.wikipedia.org/wiki/Risk_game",
+    "d": "fixo"
+   },
+   {
+    "q": "Somando o valor das 52 cartas de um baralho (Ás = 1, Valete = 11, Dama = 12, Rei = 13), quanto dá?",
+    "r": 364,
+    "u": "pontos",
+    "n": "Com um curinga valendo 1, dá 365: um ponto para cada dia do ano.",
+    "f": "Cálculo (91 × 4 naipes); Wikipédia https://pt.wikipedia.org/wiki/Baralho",
+    "d": "fixo"
+   },
+   {
+    "q": "Qual é o maior rating Elo já registrado numa lista oficial da FIDE no xadrez clássico, recorde de Magnus Carlsen em maio de 2014?",
+    "r": 2882,
+    "u": "pontos de rating",
+    "n": "Garry Kasparov chegou a 2851 em 1999; ninguém jamais passou de 2900.",
+    "f": "FIDE https://ratings.fide.com/profile/1503014 ; Wikipedia https://en.wikipedia.org/wiki/List_of_chess_players_by_peak_FIDE_rating",
+    "d": "fixo"
+   },
+   {
+    "q": "Quantas peças tem o LEGO da Sagrada Família, lançado em 2026 como o maior conjunto da história da marca?",
+    "r": 12060,
+    "u": "peças",
+    "n": "Superou o Mapa-Múndi (11.695 peças) e chegou às lojas em novembro de 2026.",
+    "f": "LEGO https://www.lego.com/en-us/aboutus/news/2026/june/lego-architecture-sagrada-fam-lia-set-unveiled",
+    "d": "2026"
+   },
+   {
+    "q": "De quantas maneiras diferentes dá para encaixar seis peças LEGO 2x4 da mesma cor?",
+    "r": 915103765,
+    "u": "combinações",
+    "n": "Calculado em 2005 pelo matemático Søren Eilers; a LEGO dizia 102.981.500.",
+    "f": "Univ. de Copenhague https://www.math.ku.dk/~eilers/lego.html",
+    "d": "fixo"
+   }
+  ]
+ },
+ {
+  "t": "Super-heróis e quadrinhos",
+  "e": "🦸",
+  "pt": 1,
+  "p": [
+   {
+    "q": "Em qual número da revista Detective Comics o Batman fez sua estreia, em 1939?",
+    "r": 27,
+    "u": "número da edição",
+    "n": "A sigla DC, da editora, vem justamente de 'Detective Comics'.",
+    "f": "Wikipedia https://en.wikipedia.org/wiki/Detective_Comics_27",
+    "d": "fixo"
+   },
+   {
+    "q": "Contando com Vingadores: Doutor Destino (dezembro de 2026), quantos filmes o Universo Cinematográfico Marvel (MCU) já lançou nos cinemas?",
+    "r": 39,
+    "u": "filmes",
+    "n": "Tudo começou com Homem de Ferro, em 2008; só em 2026 foram dois filmes.",
+    "f": "Box Office Mojo (estreia em 18/12/2026) https://www.boxofficemojo.com/title/tt21357150 ; Liputan6 (39º filme) https://en.liputan6.com/amp/6102973/avengers-doomsday-mcus-39th-movie-set-to-release-december-2026",
+    "d": "dezembro de 2026"
+   },
+   {
+    "q": "Segundo o Museu Charles M. Schulz, quantas tirinhas de Peanuts (a turma do Snoopy e do Charlie Brown) o autor desenhou ao longo da carreira, de 1950 a 2000?",
+    "r": 17897,
+    "u": "tirinhas",
+    "n": "Quase 50 anos de tirinha diária; em 1999 saía em mais de 2.600 jornais pelo mundo.",
+    "f": "Charles M. Schulz Museum https://schulzmuseum.org/wp-content/uploads/2023/03/CMS_Bio_and_PeanutsTrivia.pdf",
+    "d": "fixo"
+   },
+   {
+    "q": "Em que ano a Mônica, de Mauricio de Sousa, apareceu pela primeira vez nos quadrinhos?",
+    "r": 1963,
+    "u": "ano",
+    "n": "Estreou numa tirinha do Cebolinha no jornal; a revista própria veio em 1970.",
+    "f": "Wikipédia https://pt.wikipedia.org/wiki/Turma_da_M%C3%B4nica",
+    "d": "fixo",
+    "a": 1
+   },
+   {
+    "q": "Em janeiro de 2026, um exemplar de Action Comics nº 1 (a estreia do Superman, de 1938) virou o gibi mais caro da história. Por quantos dólares foi vendido?",
+    "r": 15000000,
+    "u": "dólares",
+    "n": "Custava 10 centavos em 1938; o exemplar já foi do ator Nicolas Cage.",
+    "f": "CGC https://www.cgcgrading.com/news/articles/action-comics-superman-record-6qZRvkTFzJ8mfQgWMX0SjP/",
+    "d": "janeiro de 2026"
+   },
+   {
+    "q": "Segundo o Box Office Mojo, quantos dólares Os Vingadores (2012), o primeiro filme da equipe, arrecadou nos cinemas do mundo todo?",
+    "r": 1520538536,
+    "u": "dólares",
+    "n": "Foi o primeiro filme da Marvel Studios a passar de US$ 1 bilhão.",
+    "f": "Box Office Mojo https://www.boxofficemojo.com/title/tt0848228/",
+    "d": "fixo"
+   }
+  ]
+ },
+ {
+  "t": "2026 em números",
+  "e": "📅",
+  "pt": 2,
+  "p": [
+   {
+    "q": "Quantos dias durou a Copa do Mundo de 2026, da abertura à final?",
+    "r": 39,
+    "u": "dias",
+    "n": "De 11 de junho a 19 de julho: a Copa mais longa da história, com 104 jogos.",
+    "f": "FIFA https://inside.fifa.com/es/organisation/media-releases/copa-mundial-2026-cifras-operacion-evento-deportivo",
+    "d": "2026"
+   },
+   {
+    "q": "Quantas provas valendo medalha teve a Olimpíada de Inverno de Milão-Cortina, em fevereiro de 2026?",
+    "r": 116,
+    "u": "provas",
+    "n": "Cerca de 2.900 atletas. O Brasil ganhou sua 1ª medalha de inverno: ouro no esqui alpino.",
+    "f": "COI https://www.olympics.com/ioc/news/milano-cortina-2026-in-numbers-record-engagement-efficient-delivery-world-class-performance",
+    "d": "fevereiro de 2026"
+   },
+   {
+    "q": "Qual é o valor do salário mínimo no Brasil em 2026, em reais?",
+    "r": 1621,
+    "u": "reais",
+    "n": "Subiu R$ 103 em relação aos R$ 1.518 de 2025.",
+    "f": "Planalto, Decreto 12.797 https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12797.htm",
+    "d": "2026"
+   },
+   {
+    "q": "Em abril de 2026, os astronautas da missão Artemis II bateram o recorde de distância da Terra. A aproximadamente quantos quilômetros da Terra eles estavam no ponto mais distante, segundo a NASA?",
+    "r": 406771,
+    "u": "km",
+    "n": "São 252.756 milhas; o recorde anterior era da Apollo 13, de 1970.",
+    "f": "NASA (252.756 milhas) https://www.nasa.gov/news-release/nasas-artemis-ii-crew-eclipses-record-for-farthest-human-spaceflight ; Scientific American (406.771 km) https://scientificamerican.com/article/nasas-artemis-ii-moon-mission-reaches-greatest-distance-from-earth",
+    "d": "abril de 2026"
+   },
+   {
+    "q": "Segundo a Take-Two, dona do jogo, aproximadamente quantas cópias do GTA VI foram vendidas antes mesmo do lançamento, em 19 de novembro de 2026?",
+    "r": 32500000,
+    "u": "cópias",
+    "n": "No 1º dia rendeu US$ 3,79 bilhões: a maior estreia da história do entretenimento.",
+    "f": "Take-Two, comunicado de 20/11/2026 (SEC) https://www.sec.gov/Archives/edgar/data/0000946581/000162828026075217/exhibit9918k.htm",
+    "d": "novembro de 2026"
+   },
+   {
+    "q": "Pela projeção da ONU (World Population Prospects 2024, variante média), quantas pessoas havia no mundo em 1º de julho de 2026?",
+    "r": 8300678396,
+    "u": "pessoas",
+    "n": "Uns 8,3 bilhões; a ONU prevê o pico nos anos 2080, com cerca de 10,3 bilhões.",
+    "f": "ONU, World Population Prospects 2024 https://population.un.org/wpp/ ; tabela em Worldometer https://worldometers.info/world-population/world-population-by-year/",
+    "d": "2026"
+   }
+  ]
+ }
+]

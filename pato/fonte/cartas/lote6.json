@@ -1,0 +1,272 @@
+[
+ {
+  "tema": "Carros e estradas",
+  "emoji": "🚗",
+  "perguntas": [
+   {
+    "q": "Desde 2021, quantos pontos na CNH, somados em 12 meses, levam à suspensão de um motorista que não cometeu nenhuma infração gravíssima?",
+    "r": 40,
+    "u": "pontos",
+    "nota": "Com uma gravíssima o limite cai para 30; com duas ou mais, para 20.",
+    "fonte": "CTB (Planalto) https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm (art. 261)",
+    "data": "em vigor em 2026"
+   },
+   {
+    "q": "Numa rodovia de pista dupla SEM placa de velocidade, qual é o limite para carros, em km/h, pelo Código de Trânsito Brasileiro?",
+    "r": 110,
+    "u": "km/h",
+    "nota": "Em pista simples são 100 km/h; caminhões e ônibus ficam em 90 km/h.",
+    "fonte": "CTB (Planalto) https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm (art. 61)",
+    "data": "em vigor em 2026"
+   },
+   {
+    "q": "Em maio de 2022, um Mercedes-Benz 300 SLR 'Uhlenhaut Coupé' de 1955 virou o carro mais caro já vendido num leilão. Por quantos euros ele foi arrematado?",
+    "r": 135000000,
+    "u": "euros",
+    "nota": "Só existem 2 no mundo; o leilão foi fechado, no Museu Mercedes-Benz, em Stuttgart.",
+    "fonte": "Mercedes-Benz Group https://group.mercedes-benz.com/company/news/uhlenhaut-coupe.html",
+    "data": "leilão de 5/5/2022"
+   },
+   {
+    "q": "Quantos metros tem uma volta completa no Nordschleife, o lendário traçado norte do autódromo de Nürburgring, na Alemanha?",
+    "r": 20832,
+    "u": "metros",
+    "nota": "São 20,832 km; o recorde é de 5min19s, de um Porsche 919 Evo (2018).",
+    "fonte": "Nürburgring https://nuerburgring.de/info/nuerburgring/records",
+    "data": "fixo"
+   },
+   {
+    "q": "Aproximadamente quantos veículos (carros, comerciais leves, caminhões e ônibus) o Brasil produziu em 2025, segundo a Anfavea?",
+    "r": 2640000,
+    "u": "veículos",
+    "nota": "Foram 2,64 milhões, alta de 3,5% sobre 2024.",
+    "fonte": "Anfavea, via InfoMoney https://www.infomoney.com.br/?p=3174216",
+    "data": "2025"
+   },
+   {
+    "q": "Quantos Fuscas a Volkswagen fabricou no mundo inteiro, de 1938 até o último, em 2003?",
+    "r": 21529464,
+    "u": "carros",
+    "nota": "O último saiu da fábrica de Puebla, no México, em 30 de julho de 2003.",
+    "fonte": "The New York Times https://www.nytimes.com/2003/07/27/automobiles/after-58-years-the-beetle-gets-to-the-end-of-the-road.html",
+    "data": "fixo"
+   }
+  ]
+ },
+ {
+  "tema": "Aviação",
+  "emoji": "✈️",
+  "perguntas": [
+   {
+    "q": "Entre dezembro de 1958 e fevereiro de 1959, dois pilotos americanos ficaram no ar num Cessna 172, sem pousar e reabastecendo em voo. Quantos dias completos durou esse voo, o mais longo da história segundo o Guinness?",
+    "r": 64,
+    "u": "dias",
+    "nota": "Foram 64 dias, 22 h e 19 min, decolando e pousando em Las Vegas.",
+    "fonte": "Guinness World Records https://www.guinnessworldrecords.com/world-records/63093-longest-time-flying-an-aircraft",
+    "data": "recorde de 1959, consultado em dez/2026"
+   },
+   {
+    "q": "Arredondando, quantos metros de envergadura (de uma ponta da asa à outra) tem o Stratolaunch Roc, o avião de maior envergadura do mundo segundo o Guinness?",
+    "r": 117,
+    "u": "metros",
+    "nota": "São 117,35 m: mais que o comprimento de um campo de futebol oficial (105 m).",
+    "fonte": "Guinness World Records https://www.guinnessworldrecords.com/world-records/largest-aircraft-by-wingspan/",
+    "data": "recorde desde 2019, consultado em dez/2026"
+   },
+   {
+    "q": "Qual é o número máximo de passageiros que o Airbus A380, o maior avião de passageiros do mundo, é certificado para levar?",
+    "r": 853,
+    "u": "passageiros",
+    "nota": "Só com tudo em classe econômica; as companhias usam cerca de 500 assentos.",
+    "fonte": "Airbus https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a380",
+    "data": "fixo"
+   },
+   {
+    "q": "Aproximadamente a quantos km/h voou o SR-71 Blackbird em 1976, recorde de velocidade para aviões a jato que ainda vale em 2026?",
+    "r": 3530,
+    "u": "km/h",
+    "nota": "Foram 3.529,56 km/h: mais de três vezes a velocidade do som.",
+    "fonte": "Smithsonian https://airandspace.si.edu/collection-objects/lockheed-sr-71-blackbird/nasm_A19920072000",
+    "data": "recorde de 1976, vigente em 2026"
+   },
+   {
+    "q": "A quantos metros de altitude chegou um MiG-25 em 1977, recorde mundial de altitude para aviões a jato homologado pela FAI, ainda de pé em 2026?",
+    "r": 37650,
+    "u": "metros",
+    "nota": "Mais de três vezes a altitude de cruzeiro de um voo comercial.",
+    "fonte": "FAI, via Wikipédia https://en.wikipedia.org/wiki/Flight_altitude_record",
+    "data": "recorde de 1977, vigente em 2026"
+   },
+   {
+    "q": "Quantos passageiros passaram em 2025 pelo aeroporto mais movimentado do mundo, o de Atlanta (EUA), segundo o ACI World?",
+    "r": 106302208,
+    "u": "passageiros",
+    "nota": "Dá uma média de mais de 290 mil pessoas por dia.",
+    "fonte": "ACI World https://aci.aero/2026/07/15/worlds-busiest-airports-atlanta-holds-asia-climbs-strong-demand-while-asia-pacific-growth-reshape-the-rankings/",
+    "data": "2025"
+   }
+  ]
+ },
+ {
+  "tema": "Trens e navios",
+  "emoji": "🚂",
+  "perguntas": [
+   {
+    "q": "Quantos vagões tem o trem de minério padrão da Estrada de Ferro Carajás, da Vale, o maior trem em operação regular no Brasil?",
+    "r": 330,
+    "u": "vagões",
+    "nota": "Tem mais de 3 km de comprimento e é conduzido por um único maquinista.",
+    "fonte": "Vale, via NSC Total https://nsctotal.com.br/infraestrutura/maior-trem-do-brasil-opera-ha-41-anos-equivale-a-35-campos-de-futebol-e-cruza-27-cidades-da-amazonia-ao-litoral-com-apenas-um-maquinista",
+    "data": "2026"
+   },
+   {
+    "q": "A quantos km/h chegou o trem japonês de levitação magnética L0 em 2015, recorde mundial de velocidade para um trem com pessoas a bordo?",
+    "r": 603,
+    "u": "km/h",
+    "nota": "Sobre trilhos comuns o recorde é do TGV francês: 574,8 km/h, em 2007.",
+    "fonte": "Guinness World Records https://www.guinnessworldrecords.com/world-records/fastest-maglev-train",
+    "data": "recorde de 2015, vigente em 2026"
+   },
+   {
+    "q": "Quantos metros tem uma milha náutica, a unidade de distância usada por navios e aviões?",
+    "r": 1852,
+    "u": "metros",
+    "nota": "Um nó é uma milha náutica por hora, ou seja, 1,852 km/h.",
+    "fonte": "BIPM https://www.bipm.org/en/publications/si-brochure",
+    "data": "fixo"
+   },
+   {
+    "q": "A quantos metros de altitude fica o ponto mais alto de uma ferrovia no mundo, no passo de Tanggula, na linha Qinghai–Tibete (China)?",
+    "r": 5072,
+    "u": "metros",
+    "nota": "Os vagões têm oxigênio extra para os passageiros aguentarem a altitude.",
+    "fonte": "Wikipédia (Qinghai–Tibet railway) https://en.wikipedia.org/wiki/Qinghai%E2%80%93Tibet_railway",
+    "data": "fixo"
+   },
+   {
+    "q": "Qual é a capacidade máxima de passageiros do Icon of the Seas, um dos maiores navios de cruzeiro do mundo?",
+    "r": 7600,
+    "u": "passageiros",
+    "nota": "Com os 2.350 tripulantes, são quase 10 mil pessoas a bordo, em 20 andares.",
+    "fonte": "Royal Caribbean, via Wikipédia https://en.wikipedia.org/wiki/Icon_of_the_Seas",
+    "data": "2026"
+   },
+   {
+    "q": "Aproximadamente quantos contêineres-padrão (TEU) o Porto de Santos movimentou em 2025, seu recorde histórico?",
+    "r": 5900000,
+    "u": "TEU",
+    "nota": "Alta de 7,7% sobre 2024; Santos é o maior porto da América Latina.",
+    "fonte": "Autoridade Portuária de Santos https://portodesantos.com.br/wp-content/uploads/Relatorio-da-Administracao-2025.pdf",
+    "data": "2025"
+   }
+  ]
+ },
+ {
+  "tema": "Construções e engenharia",
+  "emoji": "🏗️",
+  "perguntas": [
+   {
+    "q": "Aproximadamente quantos quilômetros tem o túnel ferroviário mais longo do mundo em 2026, o de base de São Gotardo, sob os Alpes suíços?",
+    "r": 57,
+    "u": "km",
+    "nota": "Aberto em 2016, depois de cerca de 17 anos de obras debaixo da montanha.",
+    "fonte": "Wikipédia (Gotthard Base Tunnel) https://en.wikipedia.org/wiki/Gotthard_Base_Tunnel",
+    "data": "2026"
+   },
+   {
+    "q": "Quantos andares acima do solo tem o Burj Khalifa, em Dubai, o prédio mais alto do mundo em 2026?",
+    "r": 163,
+    "u": "andares",
+    "nota": "São 828 metros de altura; é o mais alto do mundo desde 2010.",
+    "fonte": "CTBUH https://www.skyscrapercenter.com/building/burj-khalifa/3",
+    "data": "2026"
+   },
+   {
+    "q": "Arredondando a medição certificada pelo Guinness em 2026: a quantos metros acima do rio fica a ponte mais alta do mundo, a do Grande Cânion de Huajiang, na China?",
+    "r": 626,
+    "u": "metros",
+    "nota": "Aberta em 2025 (o projeto falava em 625 m); a medição oficial deu 626,01 m.",
+    "fonte": "Xinhua, via People's Daily https://en.people.cn/n3/2026/0429/c90000-20451709.html",
+    "data": "2026"
+   },
+   {
+    "q": "Aproximadamente quantos metros de extensão total tem a Ponte Rio–Niterói?",
+    "r": 13290,
+    "u": "metros",
+    "nota": "São 13,29 km, dos quais quase 9 km sobre a Baía de Guanabara.",
+    "fonte": "Ecoponte https://www.ecoponte.com.br",
+    "data": "fixo"
+   },
+   {
+    "q": "Segundo o levantamento oficial do governo chinês de 2012, aproximadamente quantos quilômetros tem a Muralha da China, somando todos os trechos?",
+    "r": 21196,
+    "u": "km",
+    "nota": "É mais da metade da circunferência da Terra (40.075 km).",
+    "fonte": "Britannica https://www.britannica.com/topic/Great-Wall-of-China",
+    "data": "levantamento de 2012"
+   },
+   {
+    "q": "Aproximadamente quantos rebites prendem a estrutura de ferro da Torre Eiffel, segundo o site oficial da torre?",
+    "r": 2500000,
+    "u": "rebites",
+    "nota": "Eles unem 18.038 peças metálicas, montadas em pouco mais de 2 anos.",
+    "fonte": "Tour Eiffel https://www.toureiffel.paris/en/the-monument/key-figures",
+    "data": "fixo"
+   }
+  ]
+ },
+ {
+  "tema": "Energia e usinas",
+  "emoji": "⚡",
+  "perguntas": [
+   {
+    "q": "Qual é a frequência da rede elétrica no Brasil, em hertz (Hz)?",
+    "r": 60,
+    "u": "Hz",
+    "nota": "No Paraguai são 50 Hz: por isso Itaipu tem 10 unidades em cada frequência.",
+    "fonte": "Itaipu Binacional https://www.itaipu.gov.br/sites/default/files/af_df/2202_023_revista_aspectos_tecnicos_bizuarios_018.pdf",
+    "data": "fixo"
+   },
+   {
+    "q": "Quantos metros de altura tem a barragem principal de Itaipu, no ponto mais alto?",
+    "r": 196,
+    "u": "metros",
+    "nota": "Equivale a um prédio de uns 65 andares.",
+    "fonte": "Itaipu Binacional https://www.itaipu.gov.br/sites/default/files/af_df/2202_023_revista_aspectos_tecnicos_bizuarios_018.pdf",
+    "data": "fixo"
+   },
+   {
+    "q": "Qual é a tensão, em quilovolts (kV), dos linhões de corrente contínua que levam a energia de Belo Monte ao Sudeste, a mais alta do Brasil?",
+    "r": 800,
+    "u": "kV",
+    "nota": "O linhão Xingu–Rio tem mais de 2.500 km e passa por 5 estados.",
+    "fonte": "State Grid Brazil https://stategrid.com.br/wp-content/uploads/2025/01/meioambientex.pdf",
+    "data": "2026"
+   },
+   {
+    "q": "Quantos megawatts (MW) de potência instalada tem, em 2026, a Usina de Salto Caxias (Gov. José Richa), da Copel, no rio Iguaçu, no Paraná?",
+    "r": 1240,
+    "u": "MW",
+    "nota": "Em dez/2026 a Aneel aprovou estudos para ampliá-la em mais 930 MW.",
+    "fonte": "Agência Estadual de Notícias (PR) https://www.parana.pr.gov.br/aen/Noticia/Copel-avanca-em-projeto-para-ampliar-em-75-potencia-da-Usina-Salto-Caxias",
+    "data": "dez/2026"
+   },
+   {
+    "q": "Quantos megawatts (MW) de potência instalada tem a usina de Itaipu?",
+    "r": 14000,
+    "u": "MW",
+    "nota": "São 20 unidades geradoras de 700 MW cada uma.",
+    "fonte": "Itaipu Binacional https://www.itaipu.gov.br/sites/default/files/af_df/2202_023_revista_aspectos_tecnicos_bizuarios_018.pdf",
+    "data": "fixo"
+   },
+   {
+    "q": "Quantos megawatts-hora (MWh) Itaipu gerou em 2016, o recorde anual da usina?",
+    "r": 103098366,
+    "u": "MWh",
+    "nota": "Mais de 103 milhões de MWh: na época, recorde mundial de uma hidrelétrica.",
+    "fonte": "Itaipu Binacional https://www.itaipu.gov.br/sites/default/files/af_df/2202_023_revista_aspectos_tecnicos_bizuarios_018.pdf",
+    "data": "2016"
+   }
+  ]
+ }
+]
