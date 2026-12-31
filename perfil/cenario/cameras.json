@@ -1,7 +1,7 @@
 [
  {
   "nome": "geral",
-  "arquivo": "lago1/geral.jpg",
+  "arquivo": "lago2/geral.jpg",
   "pos": [
    -0.4,
    40.5,
@@ -15,12 +15,12 @@
   "fov": 71,
   "larg": 1600,
   "alt": 2800,
-  "agua": "lago1/geral-agua.png",
+  "agua": "lago2/geral-agua.png",
   "ceu": 0.41
  },
  {
   "nome": "perto-1",
-  "arquivo": "lago1/perto-1.jpg",
+  "arquivo": "lago2/perto-1.jpg",
   "pos": [
    -16.888,
    4.233,
@@ -39,7 +39,7 @@
  },
  {
   "nome": "perto-2",
-  "arquivo": "lago1/perto-2.jpg",
+  "arquivo": "lago2/perto-2.jpg",
   "pos": [
    -16.431,
    4.488,
@@ -58,7 +58,7 @@
  },
  {
   "nome": "perto-3",
-  "arquivo": "lago1/perto-3.jpg",
+  "arquivo": "lago2/perto-3.jpg",
   "pos": [
    -13.327,
    4.539,
@@ -77,7 +77,7 @@
  },
  {
   "nome": "perto-4",
-  "arquivo": "lago1/perto-4.jpg",
+  "arquivo": "lago2/perto-4.jpg",
   "pos": [
    -3.785,
    4.543,
@@ -96,7 +96,7 @@
  },
  {
   "nome": "perto-5",
-  "arquivo": "lago1/perto-5.jpg",
+  "arquivo": "lago2/perto-5.jpg",
   "pos": [
    -7.561,
    4.281,
@@ -115,7 +115,7 @@
  },
  {
   "nome": "perto-6",
-  "arquivo": "lago1/perto-6.jpg",
+  "arquivo": "lago2/perto-6.jpg",
   "pos": [
    1.082,
    4.547,
@@ -134,7 +134,7 @@
  },
  {
   "nome": "perto-7",
-  "arquivo": "lago1/perto-7.jpg",
+  "arquivo": "lago2/perto-7.jpg",
   "pos": [
    9.379,
    4.702,
@@ -153,7 +153,7 @@
  },
  {
   "nome": "perto-8",
-  "arquivo": "lago1/perto-8.jpg",
+  "arquivo": "lago2/perto-8.jpg",
   "pos": [
    14.661,
    4.379,
@@ -172,7 +172,7 @@
  },
  {
   "nome": "perto-9",
-  "arquivo": "lago1/perto-9.jpg",
+  "arquivo": "lago2/perto-9.jpg",
   "pos": [
    8.787,
    4.904,
@@ -191,7 +191,7 @@
  },
  {
   "nome": "perto-10",
-  "arquivo": "lago1/perto-10.jpg",
+  "arquivo": "lago2/perto-10.jpg",
   "pos": [
    4.965,
    4.191,
@@ -210,7 +210,7 @@
  },
  {
   "nome": "chegada",
-  "arquivo": "lago1/chegada.jpg",
+  "arquivo": "lago2/chegada.jpg",
   "pos": [
    1.0,
    4.4,

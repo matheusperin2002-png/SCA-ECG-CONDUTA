@@ -94,7 +94,7 @@ body.travado #tela .b, body.travado .folha .b, body.travado #palco-baixo .b, bod
 .capa-credito { position: absolute; z-index: 2; right: 16px; bottom: 10px; font-size: 11.5px; line-height: 1; font-weight: 500; color: #e3f1f2; }
 .capa-titulo { position: relative; z-index: 2; }
 .capa-titulo h1 { font-weight: 900; font-size: clamp(50px, 16.4vw, 74px); line-height: .9; letter-spacing: -.01em; }
-.capa-titulo p { margin-top: 12px; max-width: 14em; font-size: 18px; line-height: 1.25; font-weight: 600; }
+.capa-titulo p { margin-top: 18px; max-width: 14em; font-size: 18px; line-height: 1.25; font-weight: 600; }
 .capa-acoes { display: grid; gap: 9px; padding: 6px 16px max(12px, env(safe-area-inset-bottom)); }
 @supports (-webkit-touch-callout: none) { .capa-acoes { padding-bottom: calc(env(safe-area-inset-bottom) + 28px); } }  /* no iPhone, a barra do navegador flutua sobre o fim da página */
 .capa-acoes .b { min-height: 54px; }

@@ -154,9 +154,9 @@ def embute(nome, texto):
 # CENARIO=1 volta ao cenário anterior (lago redondo). O normal é o da área real, em cenario2/, com a trilha no contorno do mapa.
 REAL = os.environ.get('CENARIO', '2') != '1' and os.path.exists(os.path.join(D, 'cenario2', 'cameras.json')) and os.path.exists(os.path.join(D, 'src', 'traco-real.js'))
 CEN = os.path.join(D, 'cenario2' if REAL else 'cenario')
-# No site as imagens da área real ficam em cenario/lago1/: com nome novo, nenhum celular mistura a foto guardada do cenário antigo com a câmera nova.
+# No site as imagens da área real ficam em cenario/lago2/ (lago1 tinha o 2027 no pórtico): com nome novo, nenhum celular mistura a foto guardada do cenário antigo com a câmera nova.
 # Se redesenhar depois de publicar, troque o número.
-PASTA_IMG = lambda a: a.replace('img/', 'lago1/', 1) if REAL else a
+PASTA_IMG = lambda a: a.replace('img/', 'lago2/', 1) if REAL else a
 def monta_cenario():
     caminho = os.path.join(CEN, 'cameras.json')
     gente = os.path.join(D, 'cenario', 'gente.js')
