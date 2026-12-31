@@ -23,7 +23,7 @@ O tempo de vida é o normal de cada espécie; só o leão está com os números 
 
 # Nem a Pato 3
 
-Jogo de palpites numéricos para 2 a 10 pessoas, num celular só ou cada um no próprio celular. Edição caseira e não oficial, para uso pessoal, sem fins comerciais.
+Jogo de palpites numéricos para 2 a 10 pessoas, num celular só ou cada um no próprio celular. Também dá para jogar sozinho contra a máquina: de 1 a 5 adversários, em três dificuldades; eles chutam em torno da resposta, sem jogar sabendo o número. Edição caseira e não oficial, para uso pessoal, sem fins comerciais.
 
 Abrir: https://htmlpreview.github.io/?https://github.com/matheusperin2002-png/SCA-ECG-CONDUTA/blob/trunfo/pato/index.html
 

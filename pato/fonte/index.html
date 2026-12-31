@@ -124,6 +124,10 @@ input{font:inherit}
 .fala small{display:block;font-weight:700;color:var(--agua);font-size:.86rem;margin-top:2px}
 .espera{text-align:center;font-weight:800;color:var(--agua);padding:14px 8px;border:2px dashed var(--linha);border-radius:16px}
 
+button.espera{width:100%;background:none;font-size:1rem}
+button.espera small{display:block;font-size:.78rem;font-weight:700;opacity:.75;margin-top:2px}
+button.espera.grito{background:var(--vermelho);border:2px solid #b8262a;color:#fff;font-size:1.2rem;padding:18px 8px}
+
 /* teclado */
 .visor{background:var(--papel);color:var(--tinta);border-radius:16px;padding:10px 14px;text-align:right;min-height:74px;display:flex;flex-direction:column;justify-content:center}
 .visor b{font-size:1.9rem;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1;word-break:break-all}
@@ -192,9 +196,9 @@ body[data-tec="1"] .visor b{font-size:1.7rem}
 .regras .peq{font-size:.82rem;color:var(--suave);margin-top:14px}
 
 @media (prefers-reduced-motion:no-preference){
-  .carta{animation:entra .28s cubic-bezier(.2,.8,.2,1)}
+  body[data-anima="1"] .carta{animation:entra .28s cubic-bezier(.2,.8,.2,1)}
   @keyframes entra{from{transform:translateY(14px) rotate(-1.2deg);opacity:0}}
-  .veredito{animation:pulo .4s cubic-bezier(.2,1.4,.4,1)}
+  body[data-anima="1"] .veredito{animation:pulo .4s cubic-bezier(.2,1.4,.4,1)}
   @keyframes pulo{from{transform:scale(.85);opacity:0}}
   .folha{animation:sobe .2s ease-out}
   @keyframes sobe{from{transform:translateY(30px);opacity:0}}

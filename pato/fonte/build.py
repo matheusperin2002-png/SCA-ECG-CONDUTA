@@ -42,7 +42,7 @@ def js(nome):
     assert '</script' not in t.lower(), nome
     return t.strip()
 dados = 'const CARTAS=' + json.dumps(cartas, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';'
-partes = [dados, js(f'{D}/src/motor.js'), js(f'{D}/mq/node_modules/mqtt/dist/mqtt.min.js'), js(f'{D}/src/rede.js'), js(f'{D}/src/jogo.js')]
+partes = [dados, js(f'{D}/src/motor.js'), js(f'{D}/src/robo.js'), js(f'{D}/mq/node_modules/mqtt/dist/mqtt.min.js'), js(f'{D}/src/rede.js'), js(f'{D}/src/jogo.js')]
 h = open(f'{D}/src/index.html', encoding='utf-8').read()
 assert h.count('<!--SCRIPTS-->') == 1
 h = h.replace('<!--SCRIPTS-->', '\n'.join('<script>' + p + '</script>' for p in partes))

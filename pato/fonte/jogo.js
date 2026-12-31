@@ -22,6 +22,7 @@ const uiNovo=()=>({tec:false,conf:null,menu:false,txt:'',mult:1,v:0,erro:''});
 let ui=uiNovo();
 let cfg=Object.assign({n:6,nomes:[],rod:10,pontos:false,dobrei:false,apostar:false,mosca:false},guarda.le('pato3-cfg')||{});
 cfg.n=Math.max(2,Math.min(10,cfg.n|0||6));if(![5,10,15,20].includes(cfg.rod))cfg.rod=10;if(!Array.isArray(cfg.nomes))cfg.nomes=[];
+cfg.robos=Math.max(1,Math.min(5,cfg.robos|0||3));if(![0,1,2].includes(cfg.nivel))cfg.nivel=1;
 let nome=String(guarda.le('pato3-nome')||'').slice(0,12);
 let meuId=guarda.le('pato3-id');
 if(!/^[0-9a-f]{12}$/.test(meuId||'')){meuId=[...crypto.getRandomValues(new Uint8Array(6))].map(x=>x.toString(16).padStart(2,'0')).join('');guarda.poe('pato3-id',meuId)}
@@ -29,11 +30,11 @@ let mudo=guarda.le('pato3-mudo')===true;
 // rede
 let digitando=false,travaAte=0,revEm=0;
 // toques de jogo: ficam travados por um instante quando a tela muda, para um toque duplo nao acertar o botao que acabou de aparecer
-const TOQUES_DE_JOGO=new Set(['q','tec-abre','tec-ok','duvida','mosca','conf-sim','conf-nao','ac','ap','mt','rc','nx','k','kb','virg','mult','rap','comeca-rede','denovo']);
+const TOQUES_DE_JOGO=new Set(['q','tec-abre','tec-ok','duvida','mosca','conf-sim','conf-nao','ac','ap','mt','rc','nx','k','kb','virg','mult','rap','comeca-rede','denovo','ja']);
 let sala=null,pares=[],ligado=false,P=null,souHost=false,cod='',minhaAcao=null,entrouEm=0,codDigitado='',animou=0,trava=null,ac=null;
 
 const salvaCfg=()=>guarda.poe('pato3-cfg',cfg);
-const salvaMesa=()=>guarda.poe('pato3-mesa',S?{S,ant}:null);
+const salvaMesa=()=>guarda.poe(modo==='solo'?'pato3-solo':'pato3-mesa',S?{S,ant}:null);
 const salvaRede=()=>guarda.poe('pato3-rede',cod?{cod,host:souHost,P:souHost?P:null}:null);
 const base=()=>location.href.split('#')[0];
 const marca=c=>{try{history.replaceState(null,'',base()+(c?'#'+c:''))}catch{}};
@@ -72,7 +73,7 @@ function novaPartida(nomes,op){
 }
 
 /* ---------- quem pode mexer neste aparelho ---------- */
-const meuIdx=()=>modo==='rede'?(P&&P.ids?P.ids.indexOf(meuId):-1):(S?S.vez:-1);
+const meuIdx=()=>modo==='rede'?(P&&P.ids?P.ids.indexOf(meuId):-1):modo==='solo'?0:(S?S.vez:-1);
 const fora=i=>modo==='rede'&&!!P&&P.ids[i]!==meuId&&!pares.some(p=>p.id===P.ids[i]);
 // o anfitriao so joga por alguem que sumiu ha alguns segundos (recarregar a pagina nao conta como queda)
 const sumiu=new Map();
@@ -84,6 +85,7 @@ const caiu=i=>fora(i)&&sumiu.has(P.ids[i])&&Date.now()-sumiu.get(P.ids[i])>=4000
 function possoAgir(){
   if(!S||S.fase==='fim')return false;
   if(modo==='mesa')return true;
+  if(modo==='solo')return S.fase==='rev'||S.vez===0;
   if(S.fase==='rev')return S.vez===meuIdx()||souHost;
   return S.vez===meuIdx()||(souHost&&caiu(S.vez));
 }
@@ -93,11 +95,12 @@ function notaMudanca(antes,agora){
   if(agora.q!=null&&(!antes||antes.q==null||antes.r!==agora.r))marcaVista(agora.bar[agora.r],agora.q);
   if(agora.fase==='rev'&&(!antes||antes.fase!=='rev')){som('pato');vibra([60,40,120])}
   else if(agora.fase==='fim'&&(!antes||antes.fase!=='fim'))som('fim');
-  else if(modo==='rede'&&agora.vez===meuIdx()&&(!antes||antes.vez!==agora.vez)){som('vez');vibra(80)}
+  else if((modo==='rede'||modo==='solo')&&agora.vez===meuIdx()&&(!antes||antes.vez!==agora.vez)){som('vez');vibra(80)}
 }
 function ag(a){
   if(!S)return;
-  if(modo==='mesa'){
+  if(modo==='solo'&&a.t!=='nx'&&S.vez!==0)return;
+  if(modo==='mesa'||modo==='solo'){
     const N=M.aplica(S,S.vez,a,resp);if(N===S)return;
     ant=a.t==='nx'?null:S;const a0=S;S=N;notaMudanca(a0,S);salvaMesa();
   }else if(souHost){
@@ -108,6 +111,34 @@ function ag(a){
     minhaAcao={g:P.g,v:S.v,t:a.t};if(a.x!==undefined)minhaAcao.x=a.x;anuncia();
   }
   desenha();
+}
+
+/* ---------- adversarios da maquina ---------- */
+const NIVEIS=['Fácil','Médio','Difícil'];
+let robo=null;                 // {v, jogada, fala, id}: a jogada que a maquina vai fazer nesta versao da mesa
+function paraRobo(){if(robo){clearTimeout(robo.id);robo=null}}
+function robos(){
+  if(modo!=='solo'||tela!=='jogo'||!S||S.vez<=0||S.fase==='rev'||S.fase==='fim'){paraRobo();return}
+  if(robo&&robo.S===S)return;
+  paraRobo();
+  const per=S.q!=null?CARTAS[S.bar[S.r]].p[S.q]:null,jogada=window.Robo.decide(S,per?per.r:0,!!(per&&per.a),Math.random);
+  // pergunta recem-aberta: da tempo de ler antes do primeiro palpite
+  const espera=S.fase==='pal'&&!S.pal.length?Math.min(7000,1500+per.q.length*38):1300+Math.random()*900;
+  robo={S,jogada,fala:false,id:setTimeout(passoRobo,espera)};
+}
+function passoRobo(){
+  if(!robo||robo.S!==S||modo!=='solo'||tela!=='jogo'){paraRobo();return}
+  if(ui.menu){robo.id=setTimeout(passoRobo,700);return}         // menu aberto: a maquina espera
+  clearTimeout(robo.id);
+  if(!robo.fala&&['d','ap','mt'].includes(robo.jogada.t)){     // primeiro grita, depois a mesa anda
+    robo.fala=true;robo.id=setTimeout(passoRobo,1500);vibra(60);desenha();return;
+  }
+  const a0=S,N=M.aplica(S,S.vez,robo.jogada,resp);robo=null;if(N===S)return;
+  S=N;notaMudanca(a0,S);salvaMesa();desenha();
+}
+function esperaRobo(txt){
+  if(robo&&robo.S===S&&robo.fala)return `<button class="espera grito" data-a="ja">${esc(S.jog[S.vez])}: “${{d:'Nem a pato!',ap:'Quer apostar?',mt:'Eu mantenho!'}[robo.jogada.t]}”</button>`;
+  return `<button class="espera" data-a="ja">${txt}<small>toque para apressar</small></button>`;
 }
 
 /* ---------- ligacao entre os celulares ---------- */
@@ -163,26 +194,32 @@ function processa(){
 function sairDaRede(apaga){cod='';P=null;S=null;souHost=false;minhaAcao=null;pares=[];anuncia();if(apaga)guarda.poe('pato3-rede',null);marca('')}
 
 /* ---------- telas ---------- */
+let ultimaCena='';
 function desenha(){
+  robos();
+  const cena=tela+'|'+(S?S.v+'.'+S.r:'');document.body.dataset.anima=cena===ultimaCena?'':'1';ultimaCena=cena;
   if(S&&ui.v!==S.v){
     ui=uiNovo();ui.v=S.v;travaAte=Date.now()+450;
     if(S.fase==='rev'){revEm=Date.now();setTimeout(()=>{if(tela==='jogo')desenha()},1550)}
   }
   document.body.dataset.t=tela;digitando=false;
-  $('#app').innerHTML=({inicio:tInicio,mesa:tMesa,rede:tRede,sala:tSala,jogo:tJogo,regras:tRegras})[tela]();
+  $('#app').innerHTML=({inicio:tInicio,mesa:tMesa,solo:tSolo,rede:tRede,sala:tSala,jogo:tJogo,regras:tRegras})[tela]();
   document.body.dataset.tec=digitando?'1':'';
   if(tela==='jogo'){acorda();conta()}
   if(digitando){const b=$('[data-a=tec-ok]');if(b&&b.getBoundingClientRect().bottom>innerHeight)scrollTo(0,document.documentElement.scrollHeight)}
 }
 const topo=(titulo,volta,extra='')=>`<header class="topo">${volta?`<button class="ic" data-a="${volta}" aria-label="Voltar">‹</button>`:''}<b>${titulo}</b>${extra}</header>`;
 function tInicio(){
-  const m=guarda.le('pato3-mesa'),r=guarda.le('pato3-rede');
+  const m=guarda.le('pato3-mesa'),r=guarda.le('pato3-rede'),so=guarda.le('pato3-solo');
+  const temSolo=so&&so.S&&so.S.fase!=='fim'&&Array.isArray(so.S.jog);
   const temMesa=m&&m.S&&m.S.fase!=='fim'&&Array.isArray(m.S.jog);
   return `<section class="capa">${PATO}<h1>Nem a Pato <span>3</span></h1><p class="sub">Chute um número. Só não passe da resposta.</p>
   <div class="pilha">
   <button class="b prim" data-a="ir-mesa">Jogar num celular só</button>
   <button class="b" data-a="ir-rede">Cada um no seu celular</button>
+  <button class="b" data-a="ir-solo">Contra a máquina</button>
   ${temMesa?`<button class="b" data-a="continuar">Continuar a partida (rodada ${m.S.r+1} de ${m.S.op.rod})</button>`:''}
+  ${temSolo?`<button class="b" data-a="continuar-solo">Continuar contra a máquina (rodada ${so.S.r+1} de ${so.S.op.rod})</button>`:''}
   ${r&&CODIGO.test(r.cod||'')&&nome.trim()?`<button class="b" data-a="volta-rede">Voltar para a partida ${esc(r.cod)}</button>`:''}
   <button class="b liso" data-a="ir-regras">Como se joga</button></div>
   <p class="rodape">Edição caseira, não oficial · ${CARTAS.length} cartas e ${CARTAS.length*6} perguntas novas, conferidas em dezembro de 2026</p></section>`;
@@ -203,6 +240,13 @@ function tMesa(){
   <div class="nomes">${campos}</div><p class="dica">Escrevam os nomes na ordem em que estão sentados. A vez roda nessa ordem.</p></div>
   ${opcoes()}<button class="b prim" data-a="comeca-mesa">Começar</button>`;
 }
+function tSolo(){
+  return topo('Contra a máquina','ir-inicio')+`<div class="bloco"><h2>Seu nome</h2><input class="campo" data-i="nome" maxlength="12" placeholder="Você" value="${esc(nome)}" autocomplete="off" aria-label="Seu nome"></div>
+  <div class="bloco"><h2>Quantos adversários</h2><div class="seg">${[1,2,3,4,5].map(n=>`<button data-a="robos" data-x="${n}" aria-pressed="${cfg.robos===n}">${n}</button>`).join('')}</div><p class="dica">${esc(window.Robo.NOMES.slice(0,cfg.robos).join(', '))}</p></div>
+  <div class="bloco"><h2>Dificuldade</h2><div class="seg">${NIVEIS.map((n,i)=>`<button data-a="nivel" data-x="${i}" aria-pressed="${cfg.nivel===i}">${n}</button>`).join('')}</div><p class="dica">${['Eles erram feio com frequência.','Eles têm uma boa noção dos números.','Eles chutam perto da resposta.'][cfg.nivel]} A máquina não joga sabendo a resposta: ela também chuta.</p></div>
+  ${opcoes()}${cfg.mosca?'<p class="dica" style="margin:0 0 12px">O “Na mosca!” fica só para você: a máquina não usa.</p>':''}<button class="b prim" data-a="comeca-solo">Começar</button>`;
+}
+function novoSolo(eu,nr,nivel,op){return{...novaPartida(semRepetir([eu,...window.Robo.NOMES.slice(0,nr)]),op),nivel}}
 function tRede(){
   return topo('Cada um no seu celular','ir-inicio')+`${ui.erro?`<div class="aviso">${esc(ui.erro)}</div>`:''}
   <div class="bloco"><h2>Seu nome</h2><input class="campo" data-i="nome" maxlength="12" placeholder="Só o primeiro nome" value="${esc(nome)}" autocomplete="off" aria-label="Seu nome"></div>
@@ -262,14 +306,15 @@ function tJogo(){
   const selo=`<div class="selo"><span>${c.e} ${esc(c.t)}${per?' · pergunta '+(S.q+1):''}</span>${S.op.pontos?`<span>vale ${c.pt} 🦆</span>`:''}</div>`;
   if(S.fase==='esc'){
     h+=`<div class="carta tema"><div class="selo"><span>Carta de tema</span>${S.op.pontos?`<span>vale ${c.pt} 🦆</span>`:''}</div><div class="emoji">${c.e}</div><h2>${esc(c.t)}</h2>
-    <p>${posso?`${mesa?nm(S.vez)+', escolha':'Escolha'} um número de 1 a 6 e leia a pergunta em voz alta`:`${nm(S.vez)} está escolhendo a pergunta…`}</p>
+    <p>${posso?`${mesa?nm(S.vez)+', escolha':'Escolha'} um número de 1 a 6${modo==='solo'?'':' e leia a pergunta em voz alta'}`:`${nm(S.vez)} está escolhendo a pergunta…`}</p>
     <div class="seis${posso?'':' so'}">${[0,1,2,3,4,5].map(q=>`<button data-a="q" data-x="${q}" class="${jaSaiu(S.bar[S.r],q)?'ja':''}"${posso&&!enviando?'':' disabled'}>${q+1}</button>`).join('')}</div></div>`;
-    return h+folha();
+    return h+(modo==='solo'&&!posso?`<div class="acoes">${esperaRobo(nm(S.vez)+' está escolhendo…')}</div>`:'')+folha();
   }
   if(S.fase==='rev')return h+revHTML(c,per,selo,posso)+folha();
   h+=`<div class="carta perg">${selo}<h2>${esc(per.q)}</h2><p class="uni">${per.a?'A resposta é um <b>ano</b>':`Resposta em: <b>${esc(per.u)}</b>`}</p></div>`+escadaHTML(per);
   let a='';
-  if(enviando)a=`<div class="espera">Enviando sua jogada…</div>`;
+  if(modo==='solo'&&!posso)a=esperaRobo(S.fase==='pal'&&!u?`${nm(S.vez)} dá o primeiro palpite…`:nm(S.vez)+' está pensando…');
+  else if(enviando)a=`<div class="espera">Enviando sua jogada…</div>`;
   else if(S.fase==='pal'){
     if(!posso)a=`<div class="espera">Vez de ${nm(S.vez)}${u?`: mais que ${fmt(u[1],per.a)} ou “Nem a pato!”`:', que dá o primeiro palpite'}</div>`;
     else if(ui.conf){
@@ -326,7 +371,7 @@ function fimHTML(){
   ${empate?`<p class="fonte">${S.op.pontos?'Empate em patos: perde quem tem mais cartas.':'Empate em cartas: perde quem tem mais pontos de pato nas cartas que levou.'}${pd.length>1?' Continuou empatado, então perdem juntos.':''}</p>`:''}
   <table class="tab"><tr><th>Jogador</th><th>Cartas</th>${col?'<th>Patos</th>':''}${S.op.dobrei?'<th>Dobrei</th>':''}</tr>
   ${R.ordem.map(x=>`<tr class="${pd.includes(x.i)?'p':''}"><td>${esc(x.nome)}</td><td>${x.cartas}</td>${col?`<td>${x.liq}</td>`:''}${S.op.dobrei?`<td>${x.dob}</td>`:''}</tr>`).join('')}</table></div>
-  <div class="acoes">${modo==='mesa'||souHost?`<button class="b prim" data-a="denovo">Jogar de novo</button>`:`<div class="espera">Esperando ${esc(P.nomes[0])} começar outra partida</div>`}<button class="b" data-a="sair">Voltar ao início</button></div>`;
+  <div class="acoes">${modo!=='rede'||souHost?`<button class="b prim" data-a="denovo">Jogar de novo</button>`:`<div class="espera">Esperando ${esc(P.nomes[0])} começar outra partida</div>`}<button class="b" data-a="sair">Voltar ao início</button></div>`;
 }
 function folha(){
   if(!ui.menu)return '';
@@ -334,7 +379,7 @@ function folha(){
   ${modo==='mesa'&&ant&&S.fase!=='fim'?`<button class="b pq" data-a="desfaz">Desfazer a última jogada</button>`:''}
   <button class="b pq" data-a="ir-regras">Como se joga</button>
   <button class="b pq" data-a="mudo">${mudo?'Ligar o som':'Desligar o som'}</button>
-  <button class="b pq" data-a="sair">${modo==='mesa'||!souHost?'Voltar ao início (a partida fica guardada)':'Voltar ao início (os outros esperam você voltar)'}</button>
+  <button class="b pq" data-a="sair">${modo!=='rede'||!souHost?'Voltar ao início (a partida fica guardada)':'Voltar ao início (os outros esperam você voltar)'}</button>
   <button class="b liso" data-a="fecha">Fechar</button></div></div>`;
 }
 function tRegras(){
@@ -353,6 +398,7 @@ function tRegras(){
   <li><b>Na mosca!:</b> em vez de palpitar ou duvidar, aposte que o palpite anterior é a resposta exata. Acertou, ninguém leva carta. Errou, você leva a pilha toda e perde a partida.</li></ul>
   <h2>Dicas de mesa</h2><ul>
   <li>Num celular só: o aparelho fica com quem está na vez, ou uma pessoa digita os palpites que a mesa fala.</li>
+  <li>Contra a máquina: você joga na sua vez e os adversários jogam sozinhos. Toque no aviso deles para apressar.</li>
   <li>Números grandes: digite 8,2 e toque em “bilhão”.</li>
   <li>Errou ao digitar? No menu tem “Desfazer a última jogada”.</li></ul>
   <p class="peq">Edição caseira e não oficial, feita para jogar em família, sem fins comerciais. O Nem a Pato! é um jogo de Rodrigo Rego, publicado no Brasil pela Grok Games; as regras seguem o manual deles. As ${CARTAS.length*6} perguntas daqui são novas, com fonte, conferidas em dezembro de 2026.</p></div>`;
@@ -393,6 +439,12 @@ document.addEventListener('click',e=>{
     case 'ir-inicio':ir('inicio');break;
     case 'ir-mesa':ir('mesa');break;
     case 'ir-rede':ir('rede');break;
+    case 'ir-solo':ir('solo');break;
+    case 'robos':cfg.robos=+x;salvaCfg();desenha();break;
+    case 'nivel':cfg.nivel=+x;salvaCfg();desenha();break;
+    case 'comeca-solo':modo='solo';S=novoSolo(nome.trim().slice(0,12)||'Você',cfg.robos,cfg.nivel,opDaCfg());ant=null;ui=uiNovo();salvaMesa();ir('jogo');break;
+    case 'continuar-solo':{const m=guarda.le('pato3-solo');if(m&&m.S){modo='solo';S=m.S;ant=null;ui=uiNovo();ir('jogo')}break}
+    case 'ja':if(modo==='solo')passoRobo();break;
     case 'ir-regras':ir('regras');break;
     case 'volta':ir(telaAnt==='regras'?'inicio':telaAnt);break;
     case 'menos':cfg.n=Math.max(2,cfg.n-1);salvaCfg();desenha();break;
@@ -438,11 +490,12 @@ document.addEventListener('click',e=>{
     case 'desfaz':if(modo==='mesa'&&ant){S=ant;ant=null;ui=uiNovo();salvaMesa();desenha()}break;
     case 'denovo':
       if(modo==='mesa'){S=novaPartida(S.jog,S.op);ant=null;ui=uiNovo();salvaMesa();ir('jogo')}
+      else if(modo==='solo'){S=novoSolo(S.jog[0],S.jog.length-1,S.nivel,S.op);ant=null;ui=uiNovo();salvaMesa();ir('jogo')}
       else if(souHost){P={...P,S:null};S=null;salvaRede();anuncia();ir('sala');processa()}
       break;
     case 'sair':
       if(modo==='rede')sairDaRede(!S||S.fase==='fim');else if(S&&S.fase==='fim'){S=null;ant=null;salvaMesa()}
-      modo=null;ir('inicio');break;
+      modo=null;S=null;ant=null;ir('inicio');break;
   }
 });
 document.addEventListener('input',e=>{
