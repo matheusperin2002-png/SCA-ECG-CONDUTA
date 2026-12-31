@@ -1,0 +1,2454 @@
+[
+ {
+  "id": "lm-01",
+  "cat": "lugar",
+  "r": "Ciudad del Este",
+  "ac": [
+   "Ciudad del Este",
+   "Cidade do Leste",
+   "Cidade del Este",
+   "Cidade de Leste",
+   "CDE",
+   "Cidade do Este",
+   "Ciudad del Leste",
+   "Cidade del Leste",
+   "Stroessner",
+   "Presidente Stroessner",
+   "Puerto Stroessner",
+   "Puerto Presidente Stroessner",
+   "Ciudad de Leste",
+   "ciudad do leste"
+  ],
+  "tema": "América Latina: cidade",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci em 3 de fevereiro de 1957, no meio da mata.",
+    1
+   ],
+   [
+    "Já troquei de nome duas vezes.",
+    1
+   ],
+   [
+    "Sou a segunda mais populosa do meu país.",
+    1
+   ],
+   [
+    "Nas minhas ruas convivem famílias árabes, chinesas, coreanas e indianas.",
+    1
+   ],
+   [
+    "Tenho fama de barateira.",
+    1
+   ],
+   [
+    "Recebo mais gente para gastar do que para tirar foto.",
+    1
+   ],
+   [
+    "Meu primeiro nome foi de flor: Porto Flor de Lis.",
+    2
+   ],
+   [
+    "Fico na beira do rio Paraná.",
+    2
+   ],
+   [
+    "Falo espanhol e guarani, mas entendo português muito bem na hora de dar o preço.",
+    2
+   ],
+   [
+    "Muita gente me chama só pelo nome do meu país.",
+    2
+   ],
+   [
+    "Perfume, eletrônico e bebida: quem vem me ver já traz a lista.",
+    2
+   ],
+   [
+    "Em 1999, Ronaldinho Gaúcho fez um golaço na Venezuela jogando aqui dentro.",
+    2
+   ],
+   [
+    "Meu nome diz para que lado do mapa eu fico.",
+    2
+   ],
+   [
+    "Minha moeda tem nome de povo indígena.",
+    2
+   ],
+   [
+    "Para vir do Brasil até mim, basta cruzar a Ponte da Amizade.",
+    3
+   ],
+   [
+    "Sou a vizinha paraguaia de Foz do Iguaçu.",
+    3
+   ],
+   [
+    "Na hora de voltar de mim, todo brasileiro faz a conta da cota.",
+    3
+   ],
+   [
+    "Sou o endereço clássico das compras no Paraguai.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Ciudad_del_Este",
+   "https://pt.wikipedia.org/wiki/Cidade_do_Leste",
+   "https://en.wikipedia.org/wiki/1999_Copa_Am%C3%A9rica",
+   "https://copaamerica.com/pt/noticias/ronaldinho-a-estreia-do-sorriso-do-futebol"
+  ],
+  "nota": "Se alguém disser só \"Paraguai\", o mediador pede a cidade.",
+  "conhecida": 19,
+  "ax": [
+   "paraguai cidade do leste",
+   "ciudad del este paraguai"
+  ]
+ },
+ {
+  "id": "lm-02",
+  "cat": "lugar",
+  "r": "La Bombonera",
+  "ac": [
+   "La Bombonera",
+   "Bombonera",
+   "A Bombonera",
+   "Estádio La Bombonera",
+   "Estádio do Boca",
+   "Estádio do Boca Juniors",
+   "Estádio Alberto José Armando",
+   "Estádio do Boca Junior",
+   "Bombonera do Boca",
+   "Estádio da Bombonera",
+   "Campo do Boca",
+   "Campo do Boca Juniors"
+  ],
+  "tema": "América Latina: futebol",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Fui inaugurada em 25 de maio de 1940.",
+    1
+   ],
+   [
+    "Fico num bairro de porto que recebeu muitos imigrantes italianos.",
+    1
+   ],
+   [
+    "Meu nome de batismo quase ninguém usa: todo mundo me chama pelo apelido.",
+    1
+   ],
+   [
+    "Cresci para cima, porque para os lados não tinha espaço.",
+    1
+   ],
+   [
+    "Elton John já fez show em mim.",
+    1
+   ],
+   [
+    "Tenho murais que contam a vida do meu bairro.",
+    1
+   ],
+   [
+    "Meu primeiro jogo durou só setenta minutos, porque eu não tinha iluminação.",
+    2
+   ],
+   [
+    "Quem me ama garante: eu não tremo, eu pulso.",
+    2
+   ],
+   [
+    "Quando a torcida pula, dá para sentir a arquibancada balançar.",
+    2
+   ],
+   [
+    "Em 1963, Pelé fez gol e saiu daqui campeão da Libertadores.",
+    2
+   ],
+   [
+    "Em 2012, Romarinho entrou, tocou na bola e calou todo mundo aqui dentro.",
+    2
+   ],
+   [
+    "Minhas cores são azul e amarelo.",
+    2
+   ],
+   [
+    "Moro em Buenos Aires.",
+    2
+   ],
+   [
+    "Vista de cima, lembro a letra D.",
+    2
+   ],
+   [
+    "Meu apelido quer dizer caixa de chocolates.",
+    3
+   ],
+   [
+    "Maradona tinha camarote próprio em mim.",
+    3
+   ],
+   [
+    "O River Plate é o visitante que menos gosta de entrar aqui.",
+    3
+   ],
+   [
+    "Riquelme jogou em mim e depois virou presidente do clube que é meu dono.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/La_Bombonera",
+   "https://www.santosfc.com.br/santos-vence-o-boca-e-conquista-o-bi-da-libertadores/",
+   "https://ge.globo.com/jogo/libertadores-2012/27-06-2012/boca-juniors-corinthians.html",
+   "https://ge.globo.com/futebol/futebol-internacional/futebol-argentino/noticia/2023/12/17/riquelme-e-novo-presidente-do-boca-juniors-apos-eleicoes-historicas.ghtml",
+   "https://chetransfer.com/pt/chemaps/futebol/la-bombonera"
+  ],
+  "nota": "",
+  "conhecida": 17
+ },
+ {
+  "id": "lm-03",
+  "cat": "lugar",
+  "r": "Lago Titicaca",
+  "ac": [
+   "Lago Titicaca",
+   "Titicaca",
+   "O Titicaca",
+   "Lago Titikaka",
+   "Titikaka",
+   "lago titicaca no peru"
+  ],
+  "tema": "América Latina: natureza",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Sou dividido entre dois países.",
+    1
+   ],
+   [
+    "Tenho mais de quarenta ilhas.",
+    1
+   ],
+   [
+    "O explorador Jacques Cousteau mergulhou em mim e encontrou rãs enormes.",
+    1
+   ],
+   [
+    "Quem me visita às vezes passa mal, mas a culpa é da altitude.",
+    1
+   ],
+   [
+    "Quase toda a água que eu perco vai embora pelo ar, não por rio.",
+    1
+   ],
+   [
+    "Se for andar de pedalinho em mim, leve casaco e fôlego.",
+    1
+   ],
+   [
+    "Moro a mais de três mil e oitocentos metros de altitude.",
+    2
+   ],
+   [
+    "Meu nome costuma fazer criança rir na aula de geografia.",
+    2
+   ],
+   [
+    "Para os incas, o Sol nasceu numa das minhas ilhas.",
+    2
+   ],
+   [
+    "A praia de Copacabana, no Rio, herdou o nome de uma cidade na minha margem.",
+    2
+   ],
+   [
+    "Sou um espelho d'água no meio dos Andes.",
+    2
+   ],
+   [
+    "Muita gente me visita no caminho entre Cusco e La Paz.",
+    2
+   ],
+   [
+    "Meus barcos tradicionais são trançados com um junco chamado totora.",
+    2
+   ],
+   [
+    "A cidade peruana de Puno vive na minha margem.",
+    2
+   ],
+   [
+    "A Marinha da Bolívia navega em mim, já que o país dela não tem mar.",
+    3
+   ],
+   [
+    "Algumas das minhas ilhas são feitas de junco e boiam, com casa e gente em cima.",
+    3
+   ],
+   [
+    "Repita uma sílaba, depois repita outra: pronto, você falou meu nome.",
+    3
+   ],
+   [
+    "Levo a fama de ter as águas navegáveis mais altas do mundo.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Lake_Titicaca",
+   "https://www.unesco.org/en/articles/protecting-underwater-cultural-heritage-lake-titicaca",
+   "https://www.bbc.com/portuguese/articles/cz4dv7py313o",
+   "https://www.bbc.com/travel/article/20220814-the-floating-homes-of-lake-titicaca",
+   "https://en.wikipedia.org/wiki/Bolivian_Navy",
+   "https://www.cambridge.org/core/journals/latin-american-antiquity/article/abs/sanctuary-of-titicaca-where-the-sun-returns-to-earth/DEA0B2AD95592AA38F2CAE13F4F759C8",
+   "https://www.bbc.com/news/world-latin-america-53553636",
+   "https://en.wikipedia.org/wiki/Telmatobius_culeus"
+  ],
+  "nota": "",
+  "conhecida": 16,
+  "ax": [
+   "lago titicaca bolivia"
+  ]
+ },
+ {
+  "id": "lm-04",
+  "cat": "lugar",
+  "r": "Alasca",
+  "ac": [
+   "Alasca",
+   "Alaska",
+   "O Alasca",
+   "alaska eua",
+   "alasquia",
+   "alasca nos eua",
+   "Alaska USA"
+  ],
+  "tema": "América do Norte: estado",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Minha bandeira nasceu do desenho de um estudante, num concurso entre escolas.",
+    1
+   ],
+   [
+    "Para chegar à minha capital, só de avião ou de barco: não existe estrada.",
+    1
+   ],
+   [
+    "Um gato chamado Stubbs foi prefeito honorário de um povoado meu por vinte anos.",
+    1
+   ],
+   [
+    "Em certas cidades minhas, no verão, o sol nem se põe.",
+    1
+   ],
+   [
+    "Sou enorme e tenho pouca gente.",
+    1
+   ],
+   [
+    "Moro no frio, mas tenho dezenas de vulcões.",
+    1
+   ],
+   [
+    "Chamaram a minha compra de loucura; depois acharam ouro em mim.",
+    2
+   ],
+   [
+    "Sou dos Estados Unidos, mas não encosto em nenhum dos meus irmãos.",
+    2
+   ],
+   [
+    "Numa cidade minha, o sol some em novembro e só volta em janeiro.",
+    2
+   ],
+   [
+    "Balto, o cão herói que virou desenho, correu pela minha neve em 1925.",
+    2
+   ],
+   [
+    "Urso, alce e salmão são meus moradores mais fotografados.",
+    2
+   ],
+   [
+    "Meu esporte oficial é a corrida de cachorros puxando trenó.",
+    2
+   ],
+   [
+    "É para mim que vai o rapaz do filme Na Natureza Selvagem.",
+    2
+   ],
+   [
+    "Entrei para a família em 1959, com o número quarenta e nove.",
+    2
+   ],
+   [
+    "A Rússia me vendeu em 1867 por pouco mais de sete milhões de dólares.",
+    3
+   ],
+   [
+    "De uma ilha minha dá para ver a Rússia, onde quase sempre já é amanhã.",
+    3
+   ],
+   [
+    "O cachorro malamute carrega o meu nome.",
+    3
+   ],
+   [
+    "Fico na ponta da América do Norte, separado dos meus irmãos pelo Canadá.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Alaska",
+   "https://en.wikipedia.org/wiki/Diomede_Islands",
+   "https://alaska.gov/kids/learn/famousalaskans.htm",
+   "https://en.wikipedia.org/wiki/Juneau,_Alaska",
+   "https://en.wikipedia.org/wiki/Stubbs_(cat)",
+   "https://www.accuweather.com/en/weather-news/the-sun-is-about-to-set-in-americas-northernmost-town-it-wont-rise-again-until-january/1957669",
+   "https://kids.britannica.com/scholars/article/Balto/644721",
+   "https://dggs.alaska.gov/popular-geology/volcanoes-glaciers.html",
+   "https://www.princesslodges.com/blog/alaska-activities/12-alaska-facts-that-will-impress-your-travel-guide/",
+   "https://en.wikipedia.org/wiki/Flag_of_Alaska"
+  ],
+  "nota": "",
+  "conhecida": 19,
+  "ax": [
+   "estado do alasca",
+   "alasca estados unidos"
+  ]
+ },
+ {
+  "id": "lm-05",
+  "cat": "lugar",
+  "r": "Área 51",
+  "ac": [
+   "Área 51",
+   "Area 51",
+   "Base 51",
+   "Área cinquenta e um",
+   "Base Área 51",
+   "Groom Lake",
+   "A Área 51",
+   "Area51",
+   "área 51 eua",
+   "base militar 51",
+   "area 51 nevada",
+   "área 51 dos ets"
+  ],
+  "tema": "América do Norte: mistério",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Fui criada em 1955.",
+    1
+   ],
+   [
+    "Quem trabalha aqui não pode chegar em casa contando como foi o dia.",
+    1
+   ],
+   [
+    "Meus funcionários chegam em aviões brancos sem nome, só com uma faixa vermelha.",
+    1
+   ],
+   [
+    "Não adianta pedir visita: a excursão acaba na placa de proibido.",
+    1
+   ],
+   [
+    "Um apelido antigo meu era Rancho Paraíso.",
+    1
+   ],
+   [
+    "Sou vizinha de um antigo campo de testes nucleares.",
+    1
+   ],
+   [
+    "Fico no deserto, ao lado de um lago seco.",
+    2
+   ],
+   [
+    "Moro a uns cento e trinta quilômetros de Las Vegas.",
+    2
+   ],
+   [
+    "Durante décadas, o governo do meu país evitou admitir que eu existia.",
+    2
+   ],
+   [
+    "Só em 2013 a CIA liberou documentos que confirmavam o que eu fazia.",
+    2
+   ],
+   [
+    "Testei aviões espiões que muita gente jurou que eram outra coisa.",
+    2
+   ],
+   [
+    "Sem o número, meu nome fica pela metade.",
+    2
+   ],
+   [
+    "Os algarismos do meu número somam seis.",
+    2
+   ],
+   [
+    "Em 2019, mais de dois milhões avisaram na internet que iam me invadir; quase ninguém apareceu.",
+    2
+   ],
+   [
+    "A estrada que passa perto de mim se chama Rodovia Extraterrestre.",
+    3
+   ],
+   [
+    "Meu número é famoso num rótulo de cachaça brasileira.",
+    3
+   ],
+   [
+    "No filme Independence Day, é em mim que guardam o disco voador.",
+    3
+   ],
+   [
+    "Se os americanos escondem mesmo um ET, você acabou de pensar em mim.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Area_51",
+   "https://en.wikipedia.org/wiki/Janet_(airline)",
+   "https://www.forbes.com/sites/lisettevoytko/2019/09/20/2-million-people-said-they-would-storm-area-51but-only-150-showed-up/",
+   "https://www.reviewjournal.com/news/nevadas-best-kept-secrets-endure-at-area-51/"
+  ],
+  "nota": "",
+  "conhecida": 14
+ },
+ {
+  "id": "lm-06",
+  "cat": "lugar",
+  "r": "Suíça",
+  "ac": [
+   "Suíça",
+   "Suiça",
+   "A Suíça",
+   "Confederação Suíça",
+   "Confederação Helvética",
+   "Switzerland",
+   "pais suiça",
+   "suiça pais"
+  ],
+  "tema": "Europa: país",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Não tenho mar, mas tenho lagos de cartão-postal.",
+    1
+   ],
+   [
+    "Quem cria porquinho-da-índia aqui precisa ter pelo menos dois: a lei proíbe solidão.",
+    1
+   ],
+   [
+    "Tenho vaga em abrigo subterrâneo para praticamente todos os moradores.",
+    1
+   ],
+   [
+    "O velcro nasceu aqui, por causa de um carrapicho grudado num cachorro.",
+    1
+   ],
+   [
+    "Tenho muita montanha e, por isso, muito túnel.",
+    1
+   ],
+   [
+    "Faço aniversário em primeiro de agosto.",
+    1
+   ],
+   [
+    "Tenho quatro línguas oficiais.",
+    2
+   ],
+   [
+    "Meus endereços na internet terminam com as letras c e h.",
+    2
+   ],
+   [
+    "Minha bandeira é quadrada.",
+    2
+   ],
+   [
+    "O chocolate Toblerone, aquele de triângulos, nasceu aqui em 1908.",
+    2
+   ],
+   [
+    "O tenista Roger Federer nasceu aqui.",
+    2
+   ],
+   [
+    "Nova Friburgo, no Rio de Janeiro, nasceu com famílias que saíram daqui.",
+    2
+   ],
+   [
+    "Fico no meio da Europa, mas não entrei na União Europeia.",
+    2
+   ],
+   [
+    "A Fifa mora aqui.",
+    2
+   ],
+   [
+    "Meu canivete serve para quase tudo.",
+    3
+   ],
+   [
+    "Quando a briga é dos outros, eu fico neutra.",
+    3
+   ],
+   [
+    "Inverta as cores da Cruz Vermelha e você tem a minha bandeira.",
+    3
+   ],
+   [
+    "Relógio, queijo, chocolate e banco: já falei demais.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://www.swissinfo.ch/eng/culture/loo-flushing-explosives-gold_fact-check-lonely-guinea-pigs-and-other-quirky-swiss-rumours/45067078",
+   "https://www.swissinfo.ch/eng/swiss-politics/is-it-true-switzerland-has-enough-bunkers-for-its-population-in-case-of-a-war/91704075",
+   "https://www.eda.admin.ch/aboutswitzerland/en/home/gesellschaft/sprachen.html",
+   "https://www.aboutswitzerland.eda.admin.ch/pt/da-suica-para-o-mundo-invencoes-que-se-tornaram-indispensaveis",
+   "https://en.wikipedia.org/wiki/Milk_chocolate",
+   "https://www.ibge.gov.br/biblioteca/visualizacao/dtb/riodejaneiro/novafriburgo.pdf",
+   "https://www.swissactivities.com/en-us/travel-guide/swiss-facts/40-interesting-facts-about-switzerland/",
+   "https://bern.com/en/explore/food-drink/chocolate"
+  ],
+  "nota": "",
+  "conhecida": 20,
+  "ax": [
+   "suiça europa"
+  ]
+ },
+ {
+  "id": "lm-07",
+  "cat": "lugar",
+  "r": "Rua Abbey Road",
+  "ac": [
+   "Abbey Road",
+   "Abey Road",
+   "Rua Abbey Road",
+   "Rua dos Beatles",
+   "A rua dos Beatles",
+   "Faixa dos Beatles",
+   "Faixa de pedestres dos Beatles",
+   "Rua Abbey",
+   "Faixa de pedestre dos Beatles",
+   "abbey rode",
+   "abey rode",
+   "abbey road dos beatles",
+   "Faixa de pedestres de Abbey Road",
+   "Faixa da Abbey Road",
+   "Travessia dos Beatles"
+  ],
+  "tema": "Europa: rua",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Motorista que passa por aqui precisa ter paciência com turista.",
+    1
+   ],
+   [
+    "Uma câmera me mostra ao vivo na internet.",
+    1
+   ],
+   [
+    "Tenho um muro que vive rabiscado e vive sendo pintado de novo.",
+    1
+   ],
+   [
+    "Minha foto mais famosa foi tirada em dez minutos, por um homem em cima de uma escada.",
+    1
+   ],
+   [
+    "A trilha do primeiro Indiana Jones foi gravada num prédio meu.",
+    1
+   ],
+   [
+    "Em mim os carros andam pela esquerda.",
+    1
+   ],
+   [
+    "Num prédio meu funciona, desde 1931, um estúdio de gravação.",
+    2
+   ],
+   [
+    "Em 2010, um pedaço do meu asfalto virou patrimônio protegido.",
+    2
+   ],
+   [
+    "Numa foto minha, um dos homens está descalço.",
+    2
+   ],
+   [
+    "Um Fusca branco ficou famoso só por estar estacionado em mim.",
+    2
+   ],
+   [
+    "O disco The Dark Side of the Moon, do Pink Floyd, foi gravado num prédio meu.",
+    2
+   ],
+   [
+    "Moro em Londres.",
+    2
+   ],
+   [
+    "Quem me visita gosta de andar em fila com mais três amigos.",
+    2
+   ],
+   [
+    "Não sou praça nem avenida: sou uma rua.",
+    2
+   ],
+   [
+    "Um disco de 1969 tem o meu nome.",
+    3
+   ],
+   [
+    "Quatro rapazes me atravessaram em fila e eu nunca mais tive sossego.",
+    3
+   ],
+   [
+    "John, Ringo, Paul e George passaram por mim, nessa ordem.",
+    3
+   ],
+   [
+    "Minhas listras brancas aparecem numa das capas de disco mais imitadas do mundo.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Abbey_Road",
+   "https://en.wikipedia.org/wiki/Abbey_Road_Studios"
+  ],
+  "nota": "",
+  "conhecida": 13,
+  "ax": [
+   "abbey road londres",
+   "rua abbey road em londres",
+   "estudio abbey road"
+  ]
+ },
+ {
+  "id": "lm-08",
+  "cat": "lugar",
+  "r": "Basílica da Sagrada Família",
+  "ac": [
+   "Sagrada Família",
+   "A Sagrada Família",
+   "Basílica da Sagrada Família",
+   "Igreja da Sagrada Família",
+   "Templo da Sagrada Família",
+   "Catedral da Sagrada Família",
+   "La Sagrada Familia"
+  ],
+  "tema": "Europa: monumento",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Começaram a me construir em 1882.",
+    1
+   ],
+   [
+    "Sou paga com doações e ingressos, sem dinheiro do governo.",
+    1
+   ],
+   [
+    "Duas colunas minhas se apoiam em tartarugas: uma do mar e outra da terra.",
+    1
+   ],
+   [
+    "Tenho um quadrado de números em que toda linha soma trinta e três.",
+    1
+   ],
+   [
+    "Por dentro, minhas colunas parecem árvores de uma floresta.",
+    1
+   ],
+   [
+    "Minhas paredes têm bichos, plantas e gente de pedra.",
+    1
+   ],
+   [
+    "Em quase toda foto minha aparece um guindaste.",
+    2
+   ],
+   [
+    "Minha licença de obra só saiu em 2019, com mais de cem anos de atraso.",
+    2
+   ],
+   [
+    "Três papas já vieram me visitar: em 1982, em 2010 e em 2026.",
+    2
+   ],
+   [
+    "Se a sua reforma atrasou, me use de consolo.",
+    2
+   ],
+   [
+    "Meu arquiteto cuidou de mim por mais de quarenta anos e não me viu pronta.",
+    2
+   ],
+   [
+    "Minha torre principal recebeu a peça final em fevereiro de 2026.",
+    2
+   ],
+   [
+    "Fico na Espanha.",
+    2
+   ],
+   [
+    "Atribuem ao meu arquiteto a frase: meu cliente não tem pressa.",
+    2
+   ],
+   [
+    "Uma das minhas fachadas conta a história do Natal.",
+    2
+   ],
+   [
+    "Pareço um castelo de areia gigante e sou a obra mais famosa de Antoni Gaudí.",
+    3
+   ],
+   [
+    "Sou a construção mais famosa de Barcelona.",
+    3
+   ],
+   [
+    "Meu nome lembra José, Maria e o Menino Jesus.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia",
+   "https://gcatholic.org/churches/spain/4164",
+   "https://en.wikipedia.org/wiki/Antoni_Gaud%C3%AD"
+  ],
+  "nota": "",
+  "conhecida": 14,
+  "ax": [
+   "sagrada familia barcelona",
+   "sagrada família de barcelona",
+   "igreja do gaudi"
+  ]
+ },
+ {
+  "id": "lm-09",
+  "cat": "lugar",
+  "r": "Viena",
+  "ac": [
+   "Viena",
+   "Vienna",
+   "Wien",
+   "viena austria",
+   "viena na áustria",
+   "vienna austria"
+  ],
+  "tema": "Europa: virada",
+  "v": 1,
+  "dif": 2,
+  "d": [
+   [
+    "Na virada, aqui se dá porquinho de marzipã de presente, para trazer sorte.",
+    1
+   ],
+   [
+    "Quando são oito da noite do dia 31 em Brasília, aqui já é meia-noite.",
+    1
+   ],
+   [
+    "Fabrico globo de neve, aquele de sacudir, desde 1900.",
+    1
+   ],
+   [
+    "Nos meus cafés, dá para passar a tarde com uma xícara só e ninguém reclama.",
+    1
+   ],
+   [
+    "Já fui sede de um império enorme; sobraram os palácios.",
+    1
+   ],
+   [
+    "Um sino meu, de vinte toneladas, anuncia o ano-novo.",
+    1
+   ],
+   [
+    "Assim que o ano vira, meu povo dança valsa na rua.",
+    2
+   ],
+   [
+    "Freud atendia os pacientes dele aqui.",
+    2
+   ],
+   [
+    "Mozart e Beethoven se mudaram para cá.",
+    2
+   ],
+   [
+    "A imperatriz Sissi morou nos meus palácios.",
+    2
+   ],
+   [
+    "O rio Danúbio passa por mim.",
+    2
+   ],
+   [
+    "O quadro O Beijo, de Klimt, mora aqui.",
+    2
+   ],
+   [
+    "Meu bolo mais famoso é de chocolate com geleia de damasco.",
+    2
+   ],
+   [
+    "Falo alemão, mas não fico na Alemanha.",
+    2
+   ],
+   [
+    "Uma salsicha leva o meu nome pelo mundo, mas aqui o povo a chama de Frankfurter.",
+    3
+   ],
+   [
+    "Meu concerto de primeiro de janeiro chega a mais de cento e cinquenta países, por TV e internet.",
+    3
+   ],
+   [
+    "Sou a capital de um país que muita gente confunde com o dos cangurus.",
+    3
+   ],
+   [
+    "Sou a cidade das valsas de Strauss.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://www.wienerphilharmoniker.at/en/newyearsconcert/tradition-and-history",
+   "https://www.visitingvienna.com/entertainment/new-year-traditions/",
+   "https://www.wien.info/en/now-on/christmas/new-years-eve-354224",
+   "https://www.wien.info/en/see-do/shopping/snow-globes-359208",
+   "https://www.geschichtewiki.wien.gv.at/Frankfurter",
+   "https://www.wienerphilharmoniker.at/en/newyearsconcert/newyearsconcert2027"
+  ],
+  "nota": "Hora: Viena está quatro horas à frente de Brasília em dezembro (UTC+1 e UTC-3).",
+  "conhecida": 16,
+  "ax": [
+   "cidade de viena",
+   "capital da áustria"
+  ]
+ },
+ {
+  "id": "lm-10",
+  "cat": "lugar",
+  "r": "Canal de Suez",
+  "ac": [
+   "Canal de Suez",
+   "Suez",
+   "Canal do Suez",
+   "O Canal de Suez",
+   "Canal Suez",
+   "canal de sueis"
+  ],
+  "tema": "África: obra",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Levei dez anos para ficar pronto.",
+    1
+   ],
+   [
+    "Fui inaugurado em 17 de novembro de 1869.",
+    1
+   ],
+   [
+    "Cobro pedágio, e ele não é barato.",
+    1
+   ],
+   [
+    "Tenho cento e noventa e três quilômetros de ponta a ponta.",
+    1
+   ],
+   [
+    "Fico no deserto, mas vivo cheio de água.",
+    1
+   ],
+   [
+    "Fui cavado por gente, não pela natureza.",
+    1
+   ],
+   [
+    "De um lado meu fica a África; do outro, a Ásia.",
+    2
+   ],
+   [
+    "Moro no Egito.",
+    2
+   ],
+   [
+    "Um batalhão brasileiro da ONU, de 1957 a 1967, ficou conhecido pelo meu nome.",
+    2
+   ],
+   [
+    "A Estátua da Liberdade nasceu de um projeto pensado para a minha entrada.",
+    2
+   ],
+   [
+    "O francês Lesseps me construiu e depois tentou repetir a dose no Panamá.",
+    2
+   ],
+   [
+    "Sem mim, o navio que vai da Ásia à Europa tem de contornar a África.",
+    2
+   ],
+   [
+    "Em 1956, um presidente me tomou dos donos estrangeiros, e a briga virou guerra.",
+    2
+   ],
+   [
+    "Virei meme com uma escavadeira pequenininha tentando soltar um navio gigante.",
+    2
+   ],
+   [
+    "Funciono sem eclusas, ao contrário do meu primo do Panamá.",
+    3
+   ],
+   [
+    "Em 2021, um navio de quatrocentos metros entalou em mim por seis dias.",
+    3
+   ],
+   [
+    "Ligo o mar Mediterrâneo ao mar Vermelho.",
+    3
+   ],
+   [
+    "Tenho o nome da cidade egípcia que fica na minha ponta sul.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Suez_Canal",
+   "https://www.smithsonianmag.com/smart-news/statue-liberty-was-originally-muslim-woman-180957377/",
+   "https://www.gov.br/defesa/pt-br/assuntos/relacoes-internacionais/copy_of_missoes-de-paz/arquivos/historico-da-participacao-brasileira-em-missoes-da-onu/historicobrasileironoconcertodasnacoesmar26-2.pdf",
+   "https://www.batalhaosuez.com.br/batsuezOqueEbathSuez.htm",
+   "https://en.wikipedia.org/wiki/Suez_Crisis"
+  ],
+  "nota": "",
+  "conhecida": 14,
+  "ax": [
+   "canal de suez egito",
+   "canal de suez no egito"
+  ]
+ },
+ {
+  "id": "lm-11",
+  "cat": "lugar",
+  "r": "Cabo Verde",
+  "ac": [
+   "Cabo Verde",
+   "Cabo-Verde",
+   "República de Cabo Verde",
+   "Cape Verde",
+   "Arquipélago de Cabo Verde",
+   "pais cabo verde",
+   "cabo verde africa"
+  ],
+  "tema": "África: país",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Sou feito de dez ilhas, e uma delas não tem moradores.",
+    1
+   ],
+   [
+    "Nasci de vulcões.",
+    1
+   ],
+   [
+    "Virei independente em 5 de julho de 1975.",
+    1
+   ],
+   [
+    "Darwin parou aqui no começo da viagem do navio Beagle.",
+    1
+   ],
+   [
+    "Tenho mais filhos morando fora do que dentro de casa.",
+    1
+   ],
+   [
+    "Quando os portugueses chegaram, não morava ninguém aqui.",
+    1
+   ],
+   [
+    "Falo português na escola e crioulo em casa.",
+    2
+   ],
+   [
+    "Tenho uma ilha chamada Sal e outra chamada Fogo: só falta a carne.",
+    2
+   ],
+   [
+    "Boa parte de mim é bem seca, embora o nome prometa mato.",
+    2
+   ],
+   [
+    "Meu prato do coração é a cachupa, um cozido de milho com feijão.",
+    2
+   ],
+   [
+    "Na minha primeira Copa do Mundo, em 2026, segurei a Espanha em zero a zero.",
+    2
+   ],
+   [
+    "Em 2026, só caí na Copa diante da Argentina, e na prorrogação.",
+    2
+   ],
+   [
+    "Fico no Atlântico, na altura do Senegal.",
+    2
+   ],
+   [
+    "Meu ritmo mais conhecido é a morna.",
+    2
+   ],
+   [
+    "Minha capital se chama Praia.",
+    3
+   ],
+   [
+    "Meu goleiro na Copa de 2026 atende por Vozinha.",
+    3
+   ],
+   [
+    "Cesária Évora, a cantora dos pés descalços, nasceu aqui.",
+    3
+   ],
+   [
+    "Junte uma ponta de terra que avança no mar com uma cor: esse é o meu nome.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Cape_Verde",
+   "https://www.fifa.com/pt/tournaments/mens/worldcup/canadamexicousa2026/articles/cabo-verde-primeira-copa-mundo-perfil",
+   "https://www.fifa.com/pt/tournaments/mens/worldcup/canadamexicousa2026/articles/espanha-cabo-verde-melhores-momentos-resumo-jogo-grupo-h"
+  ],
+  "nota": "",
+  "conhecida": 17,
+  "ax": [
+   "ilha de cabo verde",
+   "ilhas de cabo verde",
+   "ilhas cabo verde"
+  ]
+ },
+ {
+  "id": "lm-12",
+  "cat": "lugar",
+  "r": "Madagascar",
+  "ac": [
+   "Madagascar",
+   "Madagáscar",
+   "Ilha de Madagascar",
+   "República de Madagascar",
+   "A ilha de Madagascar",
+   "madagascar filme",
+   "madagascar ilha",
+   "pais madagascar"
+  ],
+  "tema": "África: ilha",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sou cercado de mar por todos os lados.",
+    1
+   ],
+   [
+    "Minha moeda não se divide em cem centavos, e sim em cinco pedacinhos.",
+    1
+   ],
+   [
+    "Já fui refúgio de piratas.",
+    1
+   ],
+   [
+    "Parte do meu povo descende de navegantes que vieram lá dos lados da Indonésia.",
+    1
+   ],
+   [
+    "Fiquei independente da França em 1960.",
+    1
+   ],
+   [
+    "A maioria dos meus bichos não existe solta em nenhum outro canto do mundo.",
+    1
+   ],
+   [
+    "Eu me separei da África na época dos dinossauros.",
+    2
+   ],
+   [
+    "Grande parte da baunilha do mundo sai de mim.",
+    2
+   ],
+   [
+    "Tenho árvores que parecem plantadas de cabeça para baixo.",
+    2
+   ],
+   [
+    "Camaleão, por aqui, é vizinho comum.",
+    2
+   ],
+   [
+    "Leão, girafa e zebra não vivem soltos em mim, apesar do que o cinema mostrou.",
+    2
+   ],
+   [
+    "Fico no oceano Índico, em frente a Moçambique.",
+    2
+   ],
+   [
+    "Quatro pinguins espiões ficaram famosos por minha causa.",
+    2
+   ],
+   [
+    "Minha capital é um trava-língua: Antananarivo.",
+    2
+   ],
+   [
+    "Meu nome virou desenho animado em 2005.",
+    3
+   ],
+   [
+    "Sou a terra dos lêmures.",
+    3
+   ],
+   [
+    "No cinema, meu rei Julien adora se remexer.",
+    3
+   ],
+   [
+    "Num desenho, quatro bichos do zoológico de Nova York vieram parar aqui.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Madagascar",
+   "https://en.wikipedia.org/wiki/Malagasy_ariary",
+   "https://www.pbs.org/edens/madagascar/eden.htm",
+   "https://www.science.org/doi/10.1126/science.abf0869",
+   "https://en.wikipedia.org/wiki/Malagasy_peoples"
+  ],
+  "nota": "",
+  "conhecida": 19,
+  "ax": [
+   "madagascar africa"
+  ]
+ },
+ {
+  "id": "lm-13",
+  "cat": "lugar",
+  "r": "Istambul",
+  "ac": [
+   "Istambul",
+   "Istanbul",
+   "Constantinopla",
+   "Bizâncio",
+   "Stambul"
+  ],
+  "tema": "Ásia e Europa: cidade",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Os gatos de rua mandam em mim; até filme sobre eles já fizeram.",
+    1
+   ],
+   [
+    "Tomo chá o dia inteiro, em copinho de vidro.",
+    1
+   ],
+   [
+    "A tulipa passou pelos meus jardins antes de ficar famosa na Holanda.",
+    1
+   ],
+   [
+    "Vivo entre dois mares.",
+    1
+   ],
+   [
+    "Tenho mais de quinze milhões de moradores.",
+    1
+   ],
+   [
+    "Já fui capital de império, mas não sou a capital do meu país.",
+    2
+   ],
+   [
+    "Tenho um mercado coberto com mais de sessenta ruas e milhares de lojas.",
+    2
+   ],
+   [
+    "Em 2005, o Liverpool perdia por três a zero e saiu daqui campeão da Europa.",
+    2
+   ],
+   [
+    "Alex, cria do Coritiba, ganhou uma estátua num parque meu.",
+    2
+   ],
+   [
+    "Meu horizonte é cheio de cúpulas e minaretes.",
+    2
+   ],
+   [
+    "Olho azul de vidro contra inveja é lembrancinha certa daqui.",
+    2
+   ],
+   [
+    "O trem Expresso do Oriente saía de Paris e terminava aqui.",
+    2
+   ],
+   [
+    "Santa Sofia é minha construção mais famosa.",
+    2
+   ],
+   [
+    "Meu nome antigo homenageava um imperador romano.",
+    2
+   ],
+   [
+    "Quem atravessa uma ponte minha pode mudar de continente.",
+    3
+   ],
+   [
+    "A novela Salve Jorge passeou por mim.",
+    3
+   ],
+   [
+    "Sou a cidade mais famosa da Turquia, mas a capital é Ancara.",
+    3
+   ],
+   [
+    "O estreito de Bósforo me corta ao meio.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Istanbul",
+   "https://en.wikipedia.org/wiki/Grand_Bazaar,_Istanbul",
+   "https://www.fenerbahce.org/haberler/arsiv/alexin-heykeli-acildi-tr",
+   "https://memoriaglobo.globo.com/entretenimento/novelas/salve-jorge/noticia/bastidores.ghtml",
+   "https://www.bbc.co.uk/sport/football/articles/c3v9yvv4kn2o",
+   "https://en.wikipedia.org/wiki/Orient_Express",
+   "https://www.europeana.eu/en/stories/how-the-tulip-became-a-symbol-of-turkey-and-the-netherlands",
+   "https://www.theguardian.com/lifeandstyle/2017/jun/18/kedi-film-istanbul-street-cats"
+  ],
+  "nota": "",
+  "conhecida": 17,
+  "ax": [
+   "istambul turquia",
+   "istanbul turquia",
+   "istambul na turquia",
+   "cidade de istambul"
+  ]
+ },
+ {
+  "id": "lm-14",
+  "cat": "lugar",
+  "r": "Burj Khalifa",
+  "ac": [
+   "Burj Khalifa",
+   "Burj Califa",
+   "Burj Kalifa",
+   "Torre Khalifa",
+   "Torre Califa",
+   "Burj Dubai",
+   "Torre de Dubai",
+   "Burj Kalifá",
+   "Burge Khalifa",
+   "Burje Khalifa",
+   "Burj Khalifah",
+   "burj al khalifa",
+   "burj khalifa dubai",
+   "torre burj khalifa",
+   "torre em dubai",
+   "edificio burj khalifa"
+  ],
+  "tema": "Oriente Médio: prédio",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Minhas janelas levam de três a quatro meses para serem lavadas.",
+    1
+   ],
+   [
+    "Fui inaugurado em 4 de janeiro de 2010.",
+    1
+   ],
+   [
+    "Meu desenho foi inspirado numa flor do deserto.",
+    1
+   ],
+   [
+    "A água que pinga do meu ar-condicionado rega um jardim enorme.",
+    1
+   ],
+   [
+    "Quem sobe de elevador em mim sente o ouvido tampar.",
+    1
+   ],
+   [
+    "Nasci no meio da areia e não parei de crescer por anos.",
+    1
+   ],
+   [
+    "Troquei de nome no dia da festa de inauguração.",
+    2
+   ],
+   [
+    "No Ramadã, quem mora no alto de mim espera minutos extras para o sol se pôr.",
+    2
+   ],
+   [
+    "Tenho mais de cento e sessenta andares.",
+    2
+   ],
+   [
+    "Na virada do ano, solto fogos pelo corpo inteiro.",
+    2
+   ],
+   [
+    "No meu pé há uma fonte que dança com música.",
+    2
+   ],
+   [
+    "Meu nome homenageia um xeque.",
+    2
+   ],
+   [
+    "Sou vizinho de um shopping com aquário gigante dentro.",
+    2
+   ],
+   [
+    "Empilhe duas Eiffel e eu ainda fico acima.",
+    2
+   ],
+   [
+    "Tom Cruise se pendurou do lado de fora de mim num Missão Impossível.",
+    3
+   ],
+   [
+    "Tenho oitocentos e vinte e oito metros de altura.",
+    3
+   ],
+   [
+    "Quem me visita nos Emirados Árabes volta com foto minha e dor no pescoço.",
+    3
+   ],
+   [
+    "Em 2026, nenhum outro prédio do planeta me passava em altura.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Burj_Khalifa"
+  ],
+  "nota": "Se alguém disser \"o prédio mais alto do mundo\", o mediador pede o nome.",
+  "conhecida": 15,
+  "ax": [
+   "predio de dubai",
+   "prédio mais alto do mundo"
+  ]
+ },
+ {
+  "id": "lm-15",
+  "cat": "lugar",
+  "r": "Monte Fuji",
+  "ac": [
+   "Monte Fuji",
+   "Fuji",
+   "Fujisan",
+   "Fuji-san",
+   "Fujiyama",
+   "Monte Fujiyama",
+   "Monte Fugi",
+   "Fugi",
+   "Montanha Fuji",
+   "Fuji Yama",
+   "monte fuji-san"
+  ],
+  "tema": "Ásia: natureza",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Passo uns cinco meses do ano de chapéu branco.",
+    1
+   ],
+   [
+    "Minha explosão mais recente começou em 1707.",
+    1
+   ],
+   [
+    "As mulheres eram proibidas de subir em mim até o século dezenove.",
+    1
+   ],
+   [
+    "Tenho três mil setecentos e setenta e seis metros.",
+    1
+   ],
+   [
+    "Só recebo escaladores no verão; no resto do ano, fecho as trilhas.",
+    1
+   ],
+   [
+    "Sou sagrado para muita gente.",
+    1
+   ],
+   [
+    "Sonhar comigo na primeira noite do ano dá sorte, segundo uma crença do meu país.",
+    2
+   ],
+   [
+    "Em 2024, uma cidade ergueu uma tela para o povo parar de me fotografar.",
+    2
+   ],
+   [
+    "Apareço pequenininho atrás de uma onda gigante, numa gravura famosa.",
+    2
+   ],
+   [
+    "Tenho formato de desenho de criança: um cone certinho com a ponta branca.",
+    2
+   ],
+   [
+    "Me chamam de san no fim do nome, mas isso não quer dizer senhor.",
+    2
+   ],
+   [
+    "Tenho até emoji só meu.",
+    2
+   ],
+   [
+    "Sou um vulcão quietinho, mas ativo.",
+    2
+   ],
+   [
+    "Muita gente sobe em mim de madrugada para ver o sol nascer lá do alto.",
+    2
+   ],
+   [
+    "Dei nome a uma marca de filme fotográfico.",
+    3
+   ],
+   [
+    "Uma maçã crocante, fácil de achar no mercado, tem nome igual ao meu.",
+    3
+   ],
+   [
+    "Em dia limpo, dá para me ver de Tóquio.",
+    3
+   ],
+   [
+    "Sou o ponto alto do meu país, no sentido exato da palavra.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Mount_Fuji",
+   "https://en.wikipedia.org/wiki/Hatsuyume",
+   "https://en.wikipedia.org/wiki/Fuji_(apple)",
+   "https://apnews.com/article/japan-mt-fuji-screen-overcrowding-tourism-e1fa287577735d6949aad140d54b0568",
+   "https://fujifilm.blog/fujifilms-history-nearly-a-century-of-innovation/",
+   "https://www.sljfaq.org/afaq/fuji-name.html",
+   "https://www.aomori-ringo.or.jp/80th-anniversary/",
+   "https://www.bbc.com/news/articles/cgrrky897k0o"
+  ],
+  "nota": "",
+  "conhecida": 18,
+  "ax": [
+   "monte fuji japao",
+   "monte fuji no japão",
+   "vulcao fuji"
+  ]
+ },
+ {
+  "id": "lm-16",
+  "cat": "lugar",
+  "r": "Nova Zelândia",
+  "ac": [
+   "Nova Zelândia",
+   "Nova Zelandia",
+   "A Nova Zelândia",
+   "New Zealand",
+   "Aotearoa",
+   "NZ",
+   "nova zelândia oceania"
+  ],
+  "tema": "Oceania: país",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Nenhuma cobra vive solta nas minhas terras.",
+    1
+   ],
+   [
+    "Uma prefeitura minha pagou salário a um mago oficial até 2021.",
+    1
+   ],
+   [
+    "Foi aqui que o salto de bungee jump virou negócio, em 1988.",
+    1
+   ],
+   [
+    "Meu nome veio de uma província da Holanda.",
+    1
+   ],
+   [
+    "Sou feita de duas ilhas grandes e centenas de pequenas.",
+    1
+   ],
+   [
+    "Antes de o homem chegar, os únicos mamíferos que viviam nas minhas matas eram morcegos.",
+    1
+   ],
+   [
+    "Em 1893, fui o primeiro país a dar o voto a todas as mulheres.",
+    2
+   ],
+   [
+    "Tenho mais ovelha do que gente.",
+    2
+   ],
+   [
+    "A fruta que me deixou famosa veio da China, com outro nome.",
+    2
+   ],
+   [
+    "Minha ave símbolo não voa.",
+    2
+   ],
+   [
+    "Edmund Hillary, que chegou ao alto do Everest em 1953, nasceu aqui.",
+    2
+   ],
+   [
+    "Quando dá oito da manhã de 31 de dezembro em Brasília, aqui é meia-noite.",
+    2
+   ],
+   [
+    "Meus moradores atendem pelo apelido de um bicho de pena.",
+    2
+   ],
+   [
+    "Meu povo original é o maori.",
+    2
+   ],
+   [
+    "Meu time de rúgbi joga de preto e dança fazendo careta antes da partida.",
+    3
+   ],
+   [
+    "As casinhas dos hobbits do cinema ficam aqui, abertas à visita.",
+    3
+   ],
+   [
+    "Vivo sendo confundida com a minha vizinha dos cangurus.",
+    3
+   ],
+   [
+    "Minha capital é Wellington.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/New_Zealand",
+   "https://nzhistory.govt.nz/chinese-gooseberry-becomes-kiwifruit",
+   "https://www.theguardian.com/world/2021/oct/15/new-zealand-council-ends-contract-with-wizard-after-two-decades-of-service",
+   "https://www.bungy.co.nz/about-us/",
+   "https://apnews.com/article/zealand-sheep-people-ratio-farming-wool-prices-cfd80216b660dd3a7c2e8408a98dab53",
+   "https://www.doc.govt.nz/globalassets/documents/about-doc/oia/2026/march/oiad-6145-response.pdf"
+  ],
+  "nota": "Hora: em dezembro, a Nova Zelândia está dezesseis horas à frente de Brasília (UTC+13 e UTC-3).",
+  "conhecida": 18,
+  "ax": [
+   "nova zelandia pais"
+  ]
+ },
+ {
+  "id": "lm-17",
+  "cat": "lugar",
+  "r": "Kiribati",
+  "ac": [
+   "Kiribati",
+   "Quiribati",
+   "Quiribáti",
+   "Kiribás",
+   "Kiribas",
+   "República de Kiribati",
+   "Kiritimati",
+   "Quiritimati",
+   "Kiribate",
+   "Quiribate",
+   "Kiribass",
+   "Quiribás"
+  ],
+  "tema": "Pacífico: virada",
+  "v": 1,
+  "dif": 3,
+  "d": [
+   [
+    "Sou feito de trinta e três pedacinhos de terra espalhados no mar.",
+    1
+   ],
+   [
+    "Minha bandeira tem um sol e um pássaro voando.",
+    1
+   ],
+   [
+    "Coco e peixe não faltam na minha mesa.",
+    1
+   ],
+   [
+    "Fiquei independente dos ingleses em 1979.",
+    1
+   ],
+   [
+    "Tenho um povoado chamado London e outro chamado Banana.",
+    1
+   ],
+   [
+    "Quase todo mundo erra a pronúncia do meu nome.",
+    1
+   ],
+   [
+    "Meu nome termina em t e i, mas essa ponta se fala com som de s.",
+    2
+   ],
+   [
+    "Tenho terra nos quatro hemisférios: norte, sul, leste e oeste.",
+    2
+   ],
+   [
+    "Um levantador de peso meu dançou na Olimpíada do Rio e ganhou a torcida.",
+    2
+   ],
+   [
+    "Fico no meio do Pacífico, em cima da linha do Equador.",
+    2
+   ],
+   [
+    "Sou baixinho e me preocupo quando o mar sobe.",
+    2
+   ],
+   [
+    "Meu nome é o jeito local de falar Gilbert.",
+    2
+   ],
+   [
+    "Numa parte de mim, o relógio marca a hora do Havaí, só que um dia na frente.",
+    2
+   ],
+   [
+    "Meu espumante estoura antes de todo mundo.",
+    2
+   ],
+   [
+    "Quando são sete da manhã do dia 31 em Brasília, uma ilha minha já está no ano-novo.",
+    3
+   ],
+   [
+    "Em 1995, mudei a linha da data para o meu povo inteiro viver no mesmo dia.",
+    3
+   ],
+   [
+    "Fui um dos primeiros países a entrar no ano 2000.",
+    2
+   ],
+   [
+    "Sou um país do Pacífico e meu nome começa com K.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Kiribati",
+   "https://en.wikipedia.org/wiki/Kiritimati",
+   "https://www.olympics.com/en/news/crowd-favourite-katoatau-says-dance-routine-carries-a-serious-message",
+   "https://en.wikipedia.org/wiki/UTC%2B14:00"
+  ],
+  "nota": "Aceitei \"Kiritimati\", a ilha do país que vira o ano primeiro. Hora: sete da manhã em Brasília é meia-noite lá (UTC+14 e UTC-3).",
+  "conhecida": 4,
+  "ax": [
+   "ilha kiribati",
+   "ilha de kiribati",
+   "ilhas kiribati"
+  ]
+ },
+ {
+  "id": "lm-18",
+  "cat": "lugar",
+  "r": "Estação Espacial Internacional",
+  "ac": [
+   "Estação Espacial Internacional",
+   "Estação Espacial",
+   "A Estação Espacial",
+   "ISS",
+   "Estação Internacional",
+   "International Space Station",
+   "EEI",
+   "Estação Espacial da Nasa",
+   "Estação da Nasa",
+   "Base espacial internacional",
+   "estação espacial ISS",
+   "estação internacional espacial",
+   "estação do espaço",
+   "base espacial"
+  ],
+  "tema": "Espaço: virada",
+  "v": 1,
+  "dif": 2,
+  "d": [
+   [
+    "Meus hóspedes dormem em sacos presos na parede.",
+    1
+   ],
+   [
+    "Aqui se come tortilha no lugar do pão, porque farelo solto é um perigo.",
+    1
+   ],
+   [
+    "Fui montada em pedaços, como brinquedo de encaixar.",
+    1
+   ],
+   [
+    "Meu relógio segue o horário de Greenwich, e a virada do ano é na hora de lá.",
+    1
+   ],
+   [
+    "Tenho mais ou menos o tamanho de um campo de futebol.",
+    1
+   ],
+   [
+    "Minha janela tem uma vista linda, mas ninguém pode abrir.",
+    1
+   ],
+   [
+    "Tem gente morando em mim, sem parar, desde novembro de 2000.",
+    2
+   ],
+   [
+    "Russos, americanos, europeus, japoneses e canadenses dividem as minhas contas.",
+    2
+   ],
+   [
+    "Quem está comigo na virada pode festejar o ano-novo dezesseis vezes.",
+    2
+   ],
+   [
+    "Ando a vinte e oito mil quilômetros por hora e ninguém aqui sente vento.",
+    2
+   ],
+   [
+    "Passo pelo céu do seu quintal como um ponto brilhante que não pisca.",
+    2
+   ],
+   [
+    "Em 2024, dois hóspedes vieram por alguns dias e ficaram nove meses.",
+    2
+   ],
+   [
+    "Dou uma volta ao mundo em cerca de uma hora e meia.",
+    2
+   ],
+   [
+    "Aqui a água do xixi é tratada e volta para o copo.",
+    2
+   ],
+   [
+    "Em 2006, um brasileiro passou uns dias comigo e fez feijão brotar.",
+    3
+   ],
+   [
+    "Sou casa e laboratório de astronautas.",
+    3
+   ],
+   [
+    "Meu endereço fica a uns quatrocentos quilômetros do chão, sempre para cima.",
+    3
+   ],
+   [
+    "Meus moradores flutuam da cama até a cozinha.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/International_Space_Station",
+   "https://www.nasa.gov/blogs/spacestation/2014/12/31/happy-new-year-16-times-on-space-station/",
+   "https://www.embrapa.br/busca-de-noticias/-/noticia/17997999/experimento-da-embrapa-testado-no-espaco",
+   "https://www.nasa.gov/news-release/welcome-home-nasas-spacex-crew-9-back-on-earth-after-science-mission/",
+   "https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station/",
+   "https://blogs.esa.int/tim-peake/2016/03/27/frequently-asked-questions/index.html",
+   "https://robotics.nasa.gov/spaceflight-qa/"
+  ],
+  "nota": "",
+  "conhecida": 18
+ },
+ {
+  "id": "lm-19",
+  "cat": "lugar",
+  "r": "Plutão",
+  "ac": [
+   "Plutão",
+   "Plutao",
+   "Pluto",
+   "Planeta Plutão",
+   "Planeta anão Plutão",
+   "plutaum",
+   "plutao o planeta"
+  ],
+  "tema": "Espaço",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Fui descoberto em 18 de fevereiro de 1930.",
+    1
+   ],
+   [
+    "Quem sugeriu meu nome foi uma menina de onze anos, durante o café da manhã.",
+    1
+   ],
+   [
+    "Tenho cinco luas girando em volta de mim.",
+    1
+   ],
+   [
+    "Meu dia dura mais de seis dos seus.",
+    1
+   ],
+   [
+    "Perto de mim, qualquer freezer parece uma sauna.",
+    1
+   ],
+   [
+    "Moro tão longe que a luz do Sol leva umas cinco horas para chegar aqui.",
+    1
+   ],
+   [
+    "Meu ano dura 248 dos seus: desde que me descobriram, não completei nenhum.",
+    2
+   ],
+   [
+    "Sou menor do que a Lua.",
+    2
+   ],
+   [
+    "Em 2015, uma sonda me fotografou e mostrou um coração na minha superfície.",
+    2
+   ],
+   [
+    "Tenho o nome do deus romano do mundo dos mortos.",
+    2
+   ],
+   [
+    "Um elemento químico radioativo foi batizado em minha homenagem.",
+    2
+   ],
+   [
+    "Os avós me decoraram na escola; os netos não precisam mais.",
+    2
+   ],
+   [
+    "Continuo no mesmo canto; foram vocês que mudaram a regra.",
+    2
+   ],
+   [
+    "Minha companheira Caronte tem mais da metade do meu tamanho.",
+    2
+   ],
+   [
+    "Fui rebaixado em 2006 e ainda tem torcida pedindo a minha volta.",
+    3
+   ],
+   [
+    "Já fui o nono de uma turma que acabou ficando com oito.",
+    3
+   ],
+   [
+    "O cachorro do Mickey tem quase o meu nome.",
+    3
+   ],
+   [
+    "Na velha lista da escola, eu vinha logo depois de Netuno.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Pluto",
+   "https://science.nasa.gov/dwarf-planets/pluto/facts/",
+   "https://science.nasa.gov/people/venetia-burney-phair/",
+   "https://en.wikipedia.org/wiki/Pluto_(Disney)",
+   "https://www.cnnbrasil.com.br/curiosidades/20-anos-sem-plutao-entenda-a-decisao-polemica-que-mudou-nosso-sistema-solar-para-sempre/"
+  ],
+  "nota": "",
+  "conhecida": 20
+ },
+ {
+  "id": "lm-20",
+  "cat": "lugar",
+  "r": "Vila do Chaves",
+  "ac": [
+   "Vila do Chaves",
+   "A Vila do Chaves",
+   "Vila de Chaves",
+   "Vila",
+   "A Vila",
+   "Cortiço do Chaves",
+   "Pátio do Chaves",
+   "Vizinhança do Chaves",
+   "La Vecindad",
+   "Vila do seriado Chaves",
+   "Vila do Chaves do Oito",
+   "Vila do Seu Madruga",
+   "Vila do Seu Barriga",
+   "Cenário do Chaves",
+   "vila do kiko",
+   "casa do chaves",
+   "vila do quico",
+   "vila da chiquinha",
+   "vila da dona florinda"
+  ],
+  "tema": "Fictício: televisão",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Estreei na televisão brasileira em 24 de agosto de 1984.",
+    1
+   ],
+   [
+    "Minhas portas têm número, e três deles muita gente sabe de cor.",
+    1
+   ],
+   [
+    "Já fui desmontada e montada de novo muitas vezes.",
+    1
+   ],
+   [
+    "Roupa no varal, criança brincando e briga de porta: esse é o meu dia a dia.",
+    1
+   ],
+   [
+    "Tenho uma escada que quase ninguém sobe.",
+    1
+   ],
+   [
+    "Nunca existi de verdade, mas você reconheceria a minha entrada.",
+    1
+   ],
+   [
+    "Nasci num estúdio, mas finjo que fico num bairro da Cidade do México.",
+    2
+   ],
+   [
+    "Aqui mora um menino que mostra brinquedo novo só para fazer inveja.",
+    2
+   ],
+   [
+    "Nos fundos, escondo outro espaço, com uma fonte.",
+    2
+   ],
+   [
+    "Um dia, minha turma inteira foi parar em Acapulco.",
+    2
+   ],
+   [
+    "Sanduíche de presunto é o prato dos sonhos por aqui.",
+    2
+   ],
+   [
+    "Virei lembrança de várias gerações pelo SBT.",
+    2
+   ],
+   [
+    "Aqui choro de menino tem som próprio: pi, pi, pi.",
+    3
+   ],
+   [
+    "Um professor chega aqui com flores e acaba convidado para uma xícara de café.",
+    2
+   ],
+   [
+    "O objeto mais famoso em mim é um barril.",
+    3
+   ],
+   [
+    "Criança daqui jura que uma das moradoras é bruxa.",
+    2
+   ],
+   [
+    "Um morador meu deve catorze meses de aluguel e vive fugindo do dono.",
+    3
+   ],
+   [
+    "Quem chega para cobrar o aluguel quase sempre leva uma pancada sem querer.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://gshow.globo.com/globoplay/noticia/casa-da-bruxa-do-71-segundo-andar-misterioso-e-mais-veja-curiosidades-sobre-a-vila-de-chaves.ghtml",
+   "https://pt.wikipedia.org/wiki/El_Chavo_del_Ocho",
+   "https://chaves.fandom.com/pt-br/wiki/Vila",
+   "https://chaves.fandom.com/pt-br/wiki/Quico",
+   "https://gshow.globo.com/globoplay/noticia/chaves-e-chapolin-no-globoplay-relembre-bordoes-iconicos-dos-seriados-mexicanos.ghtml"
+  ],
+  "nota": "",
+  "conhecida": 19
+ },
+ {
+  "id": "lm-21",
+  "cat": "lugar",
+  "r": "Casa de doces",
+  "ac": [
+   "Casa de doces",
+   "Casa de doce",
+   "Casinha de doces",
+   "Casinha de doce",
+   "Casa da bruxa",
+   "Casa de João e Maria",
+   "Casa do João e Maria",
+   "Casa de doces de João e Maria",
+   "Casa de doces da bruxa",
+   "Casa da bruxa de João e Maria",
+   "Casa de biscoito",
+   "Casa de gengibre",
+   "Casa de pão de mel",
+   "Casa de chocolate",
+   "Casinha de chocolate",
+   "Casa de guloseimas",
+   "Casa de biscoitos",
+   "Casinha de biscoito",
+   "Casinha de gengibre",
+   "Casinha de João e Maria",
+   "Casinha do João e Maria",
+   "Casinha da bruxa",
+   "casa feita de doces",
+   "cabana de doces"
+  ],
+  "tema": "Fictício: conto",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Fico no meio da floresta, longe de tudo.",
+    1
+   ],
+   [
+    "Quem me visita sempre leva um pedaço.",
+    1
+   ],
+   [
+    "Meu telhado não aguenta uma chuva forte.",
+    1
+   ],
+   [
+    "Meu livro saiu na Alemanha em 1812.",
+    1
+   ],
+   [
+    "Sou linda por fora e perigosa por dentro.",
+    1
+   ],
+   [
+    "Virei cenário de ópera em 1893.",
+    1
+   ],
+   [
+    "Formiga me acharia o paraíso.",
+    2
+   ],
+   [
+    "Dentista não recomenda a visita.",
+    2
+   ],
+   [
+    "A dona me construiu para servir de isca.",
+    2
+   ],
+   [
+    "Tenho um forno grande, e é bom não chegar perto dele.",
+    2
+   ],
+   [
+    "Aqui um ossinho fino enganou uma velha que enxergava mal.",
+    2
+   ],
+   [
+    "Perto do Natal, muita família monta uma miniatura minha para comer.",
+    2
+   ],
+   [
+    "Minha moradora recebe criança bem demais para ser verdade.",
+    2
+   ],
+   [
+    "Os irmãos Grimm me deixaram famosa.",
+    2
+   ],
+   [
+    "Dois irmãos perdidos deram de cara comigo.",
+    3
+   ],
+   [
+    "Quem chega aqui com fome começa pelo telhado.",
+    3
+   ],
+   [
+    "Numa versão antiga, minhas paredes eram de pão e minhas janelas, de açúcar.",
+    3
+   ],
+   [
+    "Quem veio até mim deixou migalhas pelo caminho, e os passarinhos comeram.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Hansel_and_Gretel",
+   "https://www.childstories.org/en/hansel-and-gretel-1674.html"
+  ],
+  "nota": "",
+  "conhecida": 19
+ },
+ {
+  "id": "lm-22",
+  "cat": "lugar",
+  "r": "Lugar do meio no banco do carro",
+  "ac": [
+   "Banco do meio do carro",
+   "Banco do meio",
+   "Meio do banco de trás",
+   "Banco de trás do meio",
+   "Lugar do meio",
+   "Lugar do meio no carro",
+   "Lugar do meio do carro",
+   "Assento do meio",
+   "Meio do carro",
+   "Meio do banco",
+   "Banco traseiro do meio",
+   "Meio do banco traseiro",
+   "No meio do banco de trás",
+   "Assento do meio do carro",
+   "Assento central",
+   "Banco central do carro",
+   "banco de tras no meio",
+   "banco do meio de trás",
+   "lugar do meio no banco de trás",
+   "banco do meio no carro"
+  ],
+  "tema": "Cotidiano",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Quase ninguém me escolhe: as pessoas são mandadas para mim.",
+    1
+   ],
+   [
+    "Em viagem longa, viro castigo.",
+    1
+   ],
+   [
+    "Em dia de família grande, sai briga para não ficar comigo.",
+    1
+   ],
+   [
+    "O cachorro da família adora me ocupar.",
+    1
+   ],
+   [
+    "Pego menos sol do que os meus dois vizinhos.",
+    1
+   ],
+   [
+    "Para sair de mim, é preciso esperar outra pessoa sair primeiro.",
+    1
+   ],
+   [
+    "Costumo ficar com o menor ou com quem chegou por fim.",
+    2
+   ],
+   [
+    "Comigo não tem janela.",
+    2
+   ],
+   [
+    "Quem fica comigo ganha dois ombros de travesseiro, queira ou não.",
+    2
+   ],
+   [
+    "Durante muito tempo, meu cinto era daqueles só de barriga.",
+    2
+   ],
+   [
+    "Motorista que olha o espelho dá de cara com quem está em mim.",
+    2
+   ],
+   [
+    "Quem viaja comigo passa a chupeta, o salgadinho e o troco do pedágio.",
+    2
+   ],
+   [
+    "Já fui solução de mãe para separar dois irmãos brigando.",
+    2
+   ],
+   [
+    "Quem está em mim enxerga a estrada pelo vão da frente.",
+    2
+   ],
+   [
+    "Muitas vezes tenho um calombo no chão que rouba o espaço dos pés.",
+    3
+   ],
+   [
+    "Quando ninguém me usa, às vezes viro apoio de braço com porta-copo.",
+    3
+   ],
+   [
+    "Fico entre as duas janelas da turma que não viaja na frente.",
+    3
+   ],
+   [
+    "No táxi com quatro passageiros, alguém acaba espremido em mim.",
+    3
+   ]
+  ],
+  "fontes": [],
+  "nota": "Só senso comum, sem fato para conferir.",
+  "conhecida": 20
+ },
+ {
+  "id": "lm-23",
+  "cat": "lugar",
+  "r": "Embaixo da cama",
+  "ac": [
+   "Embaixo da cama",
+   "Em baixo da cama",
+   "Debaixo da cama",
+   "De baixo da cama",
+   "Sob a cama",
+   "Por baixo da cama",
+   "Vão da cama",
+   "Vão embaixo da cama",
+   "Baixo da cama",
+   "O vão da cama",
+   "parte de baixo da cama",
+   "Espaço embaixo da cama",
+   "Vão debaixo da cama",
+   "Lá embaixo da cama",
+   "Lá debaixo da cama"
+  ],
+  "tema": "Cotidiano",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "A vassoura me visita com pressa e quase nunca vai até o fundo.",
+    1
+   ],
+   [
+    "Sou escuro mesmo de dia.",
+    1
+   ],
+   [
+    "Quem entra em mim costuma sair espirrando.",
+    1
+   ],
+   [
+    "Só se lembram de mim quando alguma coisa some.",
+    1
+   ],
+   [
+    "Em dia de mudança, passo vergonha.",
+    1
+   ],
+   [
+    "Quase toda casa tem um de mim, e ninguém mostra para a visita.",
+    1
+   ],
+   [
+    "Guardo chinelo sem par, moeda, brinquedo e muita poeira.",
+    2
+   ],
+   [
+    "Na hora dos fogos, muito gato corre para mim.",
+    2
+   ],
+   [
+    "Sou a primeira ideia de quem brinca de esconde-esconde.",
+    2
+   ],
+   [
+    "Em quarto pequeno, viro depósito de mala e cobertor.",
+    2
+   ],
+   [
+    "Robô aspirador gosta mais de mim do que você.",
+    2
+   ],
+   [
+    "Passo a noite inteira com gente dormindo em cima de mim e não reclamo.",
+    2
+   ],
+   [
+    "Para me olhar, você precisa se ajoelhar ou deitar no chão.",
+    2
+   ],
+   [
+    "Em algumas casas, escondo um colchão extra com rodinhas para a visita.",
+    2
+   ],
+   [
+    "Antigamente, era em mim que ficava o penico.",
+    3
+   ],
+   [
+    "Quem guarda dinheiro no colchão deixa a fortuna bem em cima de mim.",
+    3
+   ],
+   [
+    "Monstro de história infantil adora morar em mim.",
+    3
+   ],
+   [
+    "Por minha causa, muita gente não dorme com o pé para fora do colchão.",
+    3
+   ]
+  ],
+  "fontes": [],
+  "nota": "Só senso comum, sem fato para conferir.",
+  "conhecida": 19
+ }
+]

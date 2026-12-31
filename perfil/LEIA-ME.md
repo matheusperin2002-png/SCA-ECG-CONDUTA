@@ -1,0 +1,27 @@
+# Perfil da Virada
+
+Jogo de adivinhar por dicas para a noite de réveillon, feito para jogar no celular. São 202 cartas em cinco categorias (Pessoa, Lugar, Coisa, Ano e Digital), com 18 dicas e 2 números especiais cada uma, e um tabuleiro 3D em volta de um lago, com o Cristo no fim da trilha.
+
+Para jogar, abra o `index.html` desta pasta num navegador. É um arquivo só, com tudo dentro.
+
+## Três jeitos de jogar
+- **Num celular só:** o aparelho passa de mão em mão.
+- **Contra a máquina:** uma pessoa e até cinco máquinas, em três dificuldades.
+- **Cada um no seu celular:** quem cria a sala passa o código de 4 letras. A partida segue mesmo se alguém sair da tela, inclusive quem criou.
+
+## O que tem aqui
+- `fonte/src/`: o jogo. `motor.js` são as regras e a trava de vez, `rede.js` a sala, `robo.js` a máquina, `tabuleiro.js` o tabuleiro 3D, `jogo.js` as telas.
+- `fonte/cartas/`: as cartas, em lotes, e `valida.py`, que confere o formato delas.
+- `fonte/teste/`: os testes.
+- `fonte/ESPEC.md`, `fonte/DECISOES.md` e `fonte/CARTAS.md`: como o jogo funciona, o que foi decidido e como escrever carta nova.
+
+## Montar e testar
+Precisa de Python 3 e Node 22.
+```
+cd fonte/ferramentas && npm ci && cd ..
+python3 build.py       # confere as cartas e monta em fonte/dist/
+bash teste/tudo.sh     # todos os testes (alguns minutos)
+```
+Depois de montar, copie `fonte/dist/unico/index.html` para `index.html`, nesta pasta.
+
+Jogo caseiro, sem ligação com a Grow nem com o jogo de tabuleiro Perfil. As dicas e os desenhos são próprios.

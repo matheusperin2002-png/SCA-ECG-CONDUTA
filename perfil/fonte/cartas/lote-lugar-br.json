@@ -1,0 +1,2368 @@
+[
+ {
+  "id": "lb-01",
+  "cat": "lugar",
+  "r": "Laranjeiras do Sul",
+  "ac": [
+   "Laranjeiras do Sul",
+   "Laranjeiras",
+   "Laranjeiras do Sul PR",
+   "Laranjeiras Paraná",
+   "Laranjeira do Sul",
+   "laranjeiras do sul paraná",
+   "laranjeiras-pr"
+  ],
+  "tema": "cidade do Paraná",
+  "v": 1,
+  "dif": 1,
+  "d": [
+   [
+    "O palácio do meu antigo governador virou casa dos vereadores.",
+    2
+   ],
+   [
+    "Fico a uns 360 quilômetros da capital do meu estado.",
+    2
+   ],
+   [
+    "Meu prato típico é frango com molho da fruta que combina com o meu nome.",
+    3
+   ],
+   [
+    "Para me ligar de longe, disque 42 antes do número.",
+    2
+   ],
+   [
+    "Moro num estado que tem 399 municípios.",
+    1
+   ],
+   [
+    "Já fui capital, mas perdi o cargo antes de completar três anos.",
+    2
+   ],
+   [
+    "Minha igreja matriz é dedicada a Sant'Ana, a avó de Jesus.",
+    1
+   ],
+   [
+    "Uma cidade vizinha tem quase o meu nome, só que começa com Nova.",
+    3
+   ],
+   [
+    "Marquei minha festa da virada para 2027 na beira de um lago.",
+    3
+   ],
+   [
+    "Tenho uma estátua do Cristo Redentor, mas nada de mar.",
+    1
+   ],
+   [
+    "Fico a mais de 800 metros de altitude, então leve um casaquinho.",
+    1
+   ],
+   [
+    "Na festa dos meus oitenta anos teve até campeonato de rolimã.",
+    1
+   ],
+   [
+    "No começo do século vinte, fui colônia militar com o nome do marechal Mallet.",
+    2
+   ],
+   [
+    "No censo de 2022, contaram pouco mais de 32 mil moradores em mim.",
+    1
+   ],
+   [
+    "Comecei 2026 com 79 anos e termino o ano com oitenta.",
+    1
+   ],
+   [
+    "Fui sede do Território Federal do Iguaçu nos anos quarenta.",
+    3
+   ],
+   [
+    "Nasci como município com outro nome: Iguaçu.",
+    2
+   ],
+   [
+    "A BR-277 e a BR-158 passam por mim.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://www.laranjeirasdosul.pr.gov.br/origem.php",
+   "https://laranjeirasdosul.pr.gov.br/numeros.php",
+   "https://www.laranjeirasdosul.pr.gov.br/exibe_noticia.php?id=2373",
+   "https://laranjeirasdosul.pr.gov.br/exibe_noticia.php?id=2358",
+   "https://cidades.ibge.gov.br/brasil/pr/laranjeiras-do-sul/",
+   "https://biblioteca.ibge.gov.br/visualizacao/dtb/parana/laranjeirasdosul.pdf",
+   "https://www.viajeparana.com/Laranjeiras-do-Sul",
+   "https://www.paranaturismo.com.br/laranjeiras-do-sul/"
+  ],
+  "nota": "",
+  "conhecida": 19,
+  "ax": [
+   "cidade de laranjeiras do sul",
+   "município de laranjeiras do sul"
+  ]
+ },
+ {
+  "id": "lb-02",
+  "cat": "lugar",
+  "r": "Rio Iguaçu",
+  "ac": [
+   "Rio Iguaçu",
+   "Iguaçu",
+   "Rio Iguassu",
+   "Iguassu",
+   "Rio Iguazú",
+   "Iguazu"
+  ],
+  "tema": "rio do Paraná",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Meu maior espetáculo acontece bem pertinho do meu fim.",
+    2
+   ],
+   [
+    "Muita casa de veraneio foi construída de frente para mim.",
+    1
+   ],
+   [
+    "Passo a vida no leito e não estou doente.",
+    1
+   ],
+   [
+    "Batizo um parque nacional que tem onça, quati e muita água caindo.",
+    3
+   ],
+   [
+    "Tenho seis grandes usinas hidrelétricas no meu percurso.",
+    2
+   ],
+   [
+    "Meu nome vem de língua indígena e quer dizer água grande.",
+    2
+   ],
+   [
+    "Nasço perto do mar, mas viro as costas para ele.",
+    2
+   ],
+   [
+    "Em alguns trechos, faço a divisa entre Paraná e Santa Catarina.",
+    2
+   ],
+   [
+    "Carrego balsa, canoa e muita história de pescador.",
+    1
+   ],
+   [
+    "Ajudo a acender lâmpada a centenas de quilômetros de distância.",
+    1
+   ],
+   [
+    "No fim da vida, separo o Brasil da Argentina.",
+    2
+   ],
+   [
+    "Uma cidade famosa de fronteira pegou o meu nome porque fica onde eu acabo.",
+    3
+   ],
+   [
+    "Atravesso o Paraná inteiro, de leste a oeste.",
+    3
+   ],
+   [
+    "Salto Santiago, Salto Osório e Salto Caxias ficam em mim.",
+    3
+   ],
+   [
+    "Tenho centenas de quilômetros e nenhuma placa de velocidade.",
+    1
+   ],
+   [
+    "Termino nos braços de um grandão que tem nome de estado.",
+    2
+   ],
+   [
+    "Quando chove, engordo; na seca, emagreço.",
+    1
+   ],
+   [
+    "Passo pela Grande Curitiba e saio de lá precisando de um banho.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Rio_Igua%C3%A7u",
+   "https://www.copel.com/site/noticias/vazoes-aumentam-em-todo-o-rio-iguacu/",
+   "https://www.extraguarapuava.com.br/ultimas-noticias/rio-iguacu-da-nascente-a-foz/"
+  ],
+  "nota": "",
+  "conhecida": 20
+ },
+ {
+  "id": "lb-03",
+  "cat": "lugar",
+  "r": "Estrada da Graciosa",
+  "ac": [
+   "Estrada da Graciosa",
+   "Graciosa",
+   "Serra da Graciosa",
+   "Caminho da Graciosa",
+   "Rodovia da Graciosa",
+   "PR-410",
+   "PR 410",
+   "estrada da serra da graciosa"
+  ],
+  "tema": "estrada do Paraná",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Tenho um trecho de paralelepípedo que é puro charme e pura trepidação.",
+    2
+   ],
+   [
+    "Quatro Barras fica no meu alto; Morretes, lá embaixo.",
+    3
+   ],
+   [
+    "Passo no meio da Mata Atlântica.",
+    1
+   ],
+   [
+    "Ofereço churrasqueira a quem passa, mas não sou clube.",
+    1
+   ],
+   [
+    "Fui trilha de indígenas e de tropeiros antes de receber carroça.",
+    2
+   ],
+   [
+    "Quem tem pressa vai pela BR-277; quem tem tempo me escolhe.",
+    3
+   ],
+   [
+    "Na época certa, hortênsias enfeitam as minhas margens.",
+    2
+   ],
+   [
+    "Meu nome parece elogio de avó para neta bonita.",
+    3
+   ],
+   [
+    "Sou cheia de altos e baixos, principalmente baixos.",
+    1
+   ],
+   [
+    "Levei quase vinte anos em obras e fiquei pronta em 1873.",
+    2
+   ],
+   [
+    "Meu percurso tem parada com pastel e caldo de cana.",
+    1
+   ],
+   [
+    "Café, erva-mate e madeira já desceram por mim rumo aos portos.",
+    2
+   ],
+   [
+    "Com neblina fico linda na foto e péssima para quem tem pressa.",
+    1
+   ],
+   [
+    "Ligo a região de Curitiba ao litoral do Paraná.",
+    2
+   ],
+   [
+    "Não saio do lugar, mas levo muita gente para passear.",
+    1
+   ],
+   [
+    "Dom Pedro Segundo passou por mim em 1880, rumo a Curitiba.",
+    2
+   ],
+   [
+    "Uma das minhas curvas se chama Ferradura.",
+    2
+   ],
+   [
+    "Quem me desce costuma terminar o passeio num prato de barreado.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://www.der.pr.gov.br/Pagina/Historia",
+   "https://www.patrimoniocultural.pr.gov.br/sites/patrimonio-cultural/arquivos_restritos/files/documento/2025-02/ESTRADA%20DA%20GRACIOSA%20-%20Normativa_Complementar_02_dez_2024_vers%C3%A3o%20final.pdf",
+   "https://quatrobarras.pr.gov.br/turismo/portal-da-graciosa-via-quatro-barras",
+   "https://pt.wikipedia.org/wiki/Estrada_da_Graciosa",
+   "https://www.transportal.com.br/noticias/rodoviaria-curitiba/estrada-da-graciosa/"
+  ],
+  "nota": "",
+  "conhecida": 17
+ },
+ {
+  "id": "lb-04",
+  "cat": "lugar",
+  "r": "Ópera de Arame",
+  "ac": [
+   "Ópera de Arame",
+   "Teatro Ópera de Arame",
+   "Teatro de Arame",
+   "opera de arame curitiba",
+   "ópera de arame em curitiba",
+   "a ópera de arame de curitiba",
+   "ópera d arame",
+   "ópera do arame"
+  ],
+  "tema": "construção curiosa",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Se chove, ninguém se molha, mas todo mundo vê a chuva cair.",
+    1
+   ],
+   [
+    "Fui erguida quando o prefeito era Jaime Lerner, o mesmo das estações-tubo.",
+    2
+   ],
+   [
+    "Meu teto é transparente.",
+    2
+   ],
+   [
+    "Já recebi formatura, casamento e show.",
+    1
+   ],
+   [
+    "Nasci dentro de uma pedreira abandonada.",
+    2
+   ],
+   [
+    "Ganho aplausos sem nunca ter subido ao palco.",
+    1
+   ],
+   [
+    "Sou redonda, mas não sou estádio nem pizza.",
+    1
+   ],
+   [
+    "Sou uma casa de espetáculos com nome que espeta.",
+    3
+   ],
+   [
+    "Fui feita para ouvir, mas todo mundo vem fotografar.",
+    1
+   ],
+   [
+    "Fernando e Sorocaba gravaram um DVD acústico que leva o meu nome.",
+    3
+   ],
+   [
+    "No meu lago, músicos tocam num palco que flutua.",
+    2
+   ],
+   [
+    "Estreei em 1992 com uma comédia de Shakespeare.",
+    2
+   ],
+   [
+    "Fiquei pronta em apenas 75 dias.",
+    2
+   ],
+   [
+    "Meu arquiteto disse ao prefeito que ia fazer uma gaiola.",
+    2
+   ],
+   [
+    "Tenho plateia, bilheteria e passarinho em volta.",
+    1
+   ],
+   [
+    "Meu nome junta música chique com material de cerca.",
+    3
+   ],
+   [
+    "Para entrar em mim, você atravessa uma passarela sobre um lago.",
+    2
+   ],
+   [
+    "Minha vizinha de pedra tem nome de poeta curitibano e recebe shows enormes.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/%C3%93pera_de_Arame",
+   "https://festivaldecuritiba.com.br/noticias/opera-de-arame-icone-da-arquitetura-nasceu-junto-com-o-festival-de-curitiba/",
+   "https://parquejaimelerner.com.br/opera-de-arame/",
+   "https://www.curitiba.pr.gov.br/conteudo/opera-de-arame-pedreira-paulo-leminski-parque-das-pedreiras/309",
+   "https://www.estadao.com.br/cultura/musica-sertaneja/fernando-e-sorocaba-em-3d/"
+  ],
+  "nota": "",
+  "conhecida": 19
+ },
+ {
+  "id": "lb-05",
+  "cat": "lugar",
+  "r": "Prudentópolis",
+  "ac": [
+   "Prudentópolis",
+   "Prudentópolis PR",
+   "prudente opolis"
+  ],
+  "tema": "cidade do Paraná",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Gosto tanto de feijão preto que tenho festa nacional dele.",
+    2
+   ],
+   [
+    "Meu nome termina do mesmo jeito que o da capital catarinense.",
+    2
+   ],
+   [
+    "Uma das minhas cachoeiras passa de 190 metros de altura.",
+    2
+   ],
+   [
+    "Criei a cracóvia, um embutido de porco com nome de cidade polonesa.",
+    3
+   ],
+   [
+    "Tenho grupo de dança que se apresenta com roupa toda bordada.",
+    1
+   ],
+   [
+    "Cerca de oito em cada dez moradores meus descendem de ucranianos.",
+    3
+   ],
+   [
+    "Minhas igrejas de cúpula arredondada parecem cenário do Leste Europeu.",
+    2
+   ],
+   [
+    "Aqui, ovo de Páscoa pode ser ovo de verdade, com a casca pintada à mão.",
+    2
+   ],
+   [
+    "Faço aniversário em agosto.",
+    1
+   ],
+   [
+    "Meu nome homenageia o primeiro presidente civil do Brasil.",
+    2
+   ],
+   [
+    "Tenho fama de boa produtora de mel.",
+    1
+   ],
+   [
+    "Fico no interior do Paraná.",
+    1
+   ],
+   [
+    "Sou conhecida como a terra das cachoeiras gigantes.",
+    3
+   ],
+   [
+    "Quem gosta de rapel me adora; quem tem medo de altura, nem tanto.",
+    1
+   ],
+   [
+    "Meu nome parece dizer: cidade de gente cuidadosa.",
+    3
+   ],
+   [
+    "Meu brasão tem formato de pinhão.",
+    2
+   ],
+   [
+    "Sopa de beterraba faz sucesso na minha mesa.",
+    1
+   ],
+   [
+    "Desde 2021, o português divide aqui o posto de língua oficial com outro idioma.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/inpi-reconhece-ig-para-a-cracovia-de-prudentopolis-pr",
+   "https://www.prudentopolis.pr.gov.br/uploads/pagina/arquivos/2023-Cartilha-Prudentopolis-1.pdf",
+   "https://prudentopolis.pr.gov.br/turismo/salto-sao-francisco",
+   "https://direitolinguistico.com.br/repositorio/s/rbll/item/97",
+   "https://pt.wikipedia.org/wiki/Prudent%C3%B3polis"
+  ],
+  "nota": "",
+  "conhecida": 15,
+  "ax": [
+   "prudentópolis paraná",
+   "cidade de prudentopolis",
+   "prudentópolis no paraná"
+  ]
+ },
+ {
+  "id": "lb-06",
+  "cat": "lugar",
+  "r": "Vila Velha",
+  "ac": [
+   "Vila Velha",
+   "Parque Vila Velha",
+   "Parque de Vila Velha",
+   "Parque Estadual de Vila Velha",
+   "Arenitos de Vila Velha",
+   "Vila Velha PR",
+   "arenitos"
+  ],
+  "tema": "parque do Paraná",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Em 1953, virei a primeira área de proteção criada pelo Paraná.",
+    2
+   ],
+   [
+    "Aceito visitas, mas não deixo levar pedacinho de lembrança.",
+    1
+   ],
+   [
+    "Fico no município de Ponta Grossa.",
+    3
+   ],
+   [
+    "Em mim dá para passar de tirolesa por cima de um buraco enorme.",
+    1
+   ],
+   [
+    "Sou de pedra que um dia já foi areia.",
+    2
+   ],
+   [
+    "Meu símbolo é uma taça que ninguém consegue levantar.",
+    3
+   ],
+   [
+    "Pelo nome, eu seria um vilarejo cheio de cabelos brancos.",
+    3
+   ],
+   [
+    "Tenho uma xará no Espírito Santo, com praia, convento e fábrica de chocolate.",
+    3
+   ],
+   [
+    "Mudo de aparência sem parar, mas você levaria séculos para notar.",
+    1
+   ],
+   [
+    "Fui esculpida pela chuva e pelo vento.",
+    2
+   ],
+   [
+    "Há cerca de trezentos milhões de anos, eu estava embaixo de geleira.",
+    2
+   ],
+   [
+    "Tem noite em que recebo gente para caminhar à luz da lua.",
+    1
+   ],
+   [
+    "De longe, pareço uma cidade medieval em ruínas.",
+    2
+   ],
+   [
+    "Tenho crateras com até cem metros de profundidade.",
+    2
+   ],
+   [
+    "Minha lagoa fica dourada no fim da tarde.",
+    2
+   ],
+   [
+    "Quem me visita volta com o celular cheio de foto de pedra.",
+    1
+   ],
+   [
+    "Tenho camelo, tartaruga e leão, mas não sou zoológico.",
+    2
+   ],
+   [
+    "Muita excursão de escola do Paraná já veio me ver.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://www.patrimoniocultural.pr.gov.br/Bem-Tombado/Parque-Vila-Velha-Furnas-e-Lagoa-Dourada-Ponta-Grossa",
+   "https://www.iat.pr.gov.br/Pagina/Parque-Estadual-de-Vila-Velha-PEVV",
+   "https://parquevilavelha.com.br/atracoes/",
+   "https://pt.wikipedia.org/wiki/Parque_Estadual_de_Vila_Velha"
+  ],
+  "nota": "",
+  "conhecida": 19,
+  "ax": [
+   "vila velha ponta grossa",
+   "vila velha em ponta grossa",
+   "taça de vila velha"
+  ]
+ },
+ {
+  "id": "lb-07",
+  "cat": "lugar",
+  "r": "Balneário Camboriú",
+  "ac": [
+   "Balneário Camboriú",
+   "Balneário",
+   "Camboriú",
+   "BC",
+   "Balneário de Camboriú",
+   "Balneário Camboriú SC",
+   "bal camboriu"
+  ],
+  "tema": "praia de Santa Catarina",
+  "v": 1,
+  "dif": 1,
+  "d": [
+   [
+    "Virei município em 1964.",
+    2
+   ],
+   [
+    "Na noite de 31 de dezembro, tenho muito mais visita do que morador.",
+    2
+   ],
+   [
+    "Em mim dá para passear de barco pirata sem medo de pirata.",
+    1
+   ],
+   [
+    "Já me apelidaram de Dubai brasileira.",
+    3
+   ],
+   [
+    "No Réveillon, achar vaga de carro em mim já é o primeiro pedido atendido.",
+    1
+   ],
+   [
+    "Tenho um Cristo que carrega um holofote e ilumina a cidade.",
+    2
+   ],
+   [
+    "Um teleférico liga duas das minhas praias.",
+    2
+   ],
+   [
+    "Aqui, elevador trabalha dobrado.",
+    1
+   ],
+   [
+    "Sou pequena no mapa e altíssima na foto.",
+    1
+   ],
+   [
+    "Na temporada, leve protetor solar e paciência.",
+    1
+   ],
+   [
+    "Meus prédios são tão altos que fazem sombra na praia.",
+    3
+   ],
+   [
+    "Meu metro quadrado está entre os mais caros do país.",
+    2
+   ],
+   [
+    "Tenho uma praia chamada Laranjeiras, mas não sou do interior do Paraná.",
+    2
+   ],
+   [
+    "Em 2021, engordei minha faixa de areia de 25 para uns 70 metros.",
+    3
+   ],
+   [
+    "Muito paranaense passa férias comigo.",
+    1
+   ],
+   [
+    "Fico no litoral de Santa Catarina.",
+    2
+   ],
+   [
+    "Na virada para 2027, meus fogos foram marcados para sair de nove balsas no mar.",
+    2
+   ],
+   [
+    "Minha roda-gigante faz a contagem regressiva do Ano-Novo.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Balne%C3%A1rio_Cambori%C3%BA",
+   "https://www.bc.sc.gov.br/noticia/45291",
+   "https://pncp.gov.br/pncp-api/v1/orgaos/83102285000107/compras/2026/578/arquivos/1",
+   "https://www.estadao.com.br/brasil/balneario-camboriu-reabre-praia-apos-alargar-faixa-de-areia/",
+   "https://g1.globo.com/sc/santa-catarina/noticia/2026/12/23/reveillon-2027-balneario-camboriu-regras-praia-central.ghtml"
+  ],
+  "nota": "",
+  "conhecida": 20,
+  "ax": [
+   "balneário camboriú santa catarina"
+  ]
+ },
+ {
+  "id": "lb-08",
+  "cat": "lugar",
+  "r": "Chuí",
+  "ac": [
+   "Chuí",
+   "Arroio Chuí",
+   "Chuy",
+   "Xuí",
+   "Chui RS",
+   "tchui",
+   "extremo sul chui"
+  ],
+  "tema": "cidade de fronteira",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Aqui, o chimarrão passa de mão em mão em duas línguas.",
+    1
+   ],
+   [
+    "No verão, meus dias duram bem mais que os do Nordeste.",
+    1
+   ],
+   [
+    "Muito brasileiro vem até mim para comprar importado do outro lado da rua.",
+    2
+   ],
+   [
+    "Atravesse uma avenida minha e você muda de país.",
+    2
+   ],
+   [
+    "Sou pequeno no tamanho e enorme na fama.",
+    1
+   ],
+   [
+    "Vento não me falta: a região virou terra de torre eólica.",
+    1
+   ],
+   [
+    "De um lado, minha avenida se chama Uruguai; do outro, Brasil.",
+    3
+   ],
+   [
+    "Faço dupla com o Oiapoque, mas a gente nunca se viu.",
+    3
+   ],
+   [
+    "Meu nome tem quatro letras, e só a letra final leva acento.",
+    2
+   ],
+   [
+    "Para uns, sou o fim do Brasil; para outros, o começo.",
+    1
+   ],
+   [
+    "Tenho uma xará estrangeira, vizinha de porta, que troca uma letra do nome.",
+    2
+   ],
+   [
+    "Muita gente passa por mim a caminho de Punta del Este.",
+    2
+   ],
+   [
+    "Fico no Rio Grande do Sul.",
+    2
+   ],
+   [
+    "Nenhuma outra cidade brasileira tem a sede mais ao sul que a minha.",
+    3
+   ],
+   [
+    "Fico mais perto de Montevidéu do que de Porto Alegre.",
+    2
+   ],
+   [
+    "Só virei município em 1995.",
+    1
+   ],
+   [
+    "Uma expressão famosa usa meu nome para dizer: o Brasil inteiro.",
+    3
+   ],
+   [
+    "Na minha calçada se ouve português, espanhol e árabe.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Chu%C3%AD",
+   "https://brasilturhub.com/santa-vitoria-do-palmar/",
+   "https://revistas.planejamento.rs.gov.br/index.php/boletim-geografico-rs/article/view/3573/3579"
+  ],
+  "nota": "",
+  "conhecida": 18,
+  "ax": [
+   "cidade do chuí",
+   "chuí no rio grande do sul"
+  ]
+ },
+ {
+  "id": "lb-09",
+  "cat": "lugar",
+  "r": "São Joaquim",
+  "ac": [
+   "São Joaquim",
+   "São Joaquim SC",
+   "São Joaquim Santa Catarina",
+   "s. joaquim",
+   "cidade de são joaquim",
+   "são joaquim da serra",
+   "são joaquim em sc"
+  ],
+  "tema": "cidade do frio",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Em agosto de 1991, meu termômetro marcou dez graus negativos.",
+    2
+   ],
+   [
+    "Famílias japonesas ajudaram a plantar meus pomares nos anos setenta.",
+    2
+   ],
+   [
+    "Minha igreja matriz é de pedra, trazida em carro de boi.",
+    1
+   ],
+   [
+    "Muita gente sobe as curvas do Rio do Rastro para chegar até mim.",
+    2
+   ],
+   [
+    "A Branca de Neve ia desconfiar da minha principal colheita.",
+    2
+   ],
+   [
+    "Fico a mais de 1.300 metros de altitude.",
+    1
+   ],
+   [
+    "Aqui, geada não assusta ninguém.",
+    1
+   ],
+   [
+    "Fico na parte alta e fria do estado de Blumenau e Florianópolis.",
+    2
+   ],
+   [
+    "Nas férias de inverno, meus hotéis enchem de gente encasacada.",
+    1
+   ],
+   [
+    "Uma lei de 2019 me fez Capital Nacional da Maçã.",
+    3
+   ],
+   [
+    "No fim do inverno, fico florida de cerejeira, como no Japão.",
+    2
+   ],
+   [
+    "No meu verão, o cobertor não vai para o fundo do armário.",
+    1
+   ],
+   [
+    "Fogão a lenha é meu melhor amigo.",
+    1
+   ],
+   [
+    "Faço vinho fino nas alturas.",
+    2
+   ],
+   [
+    "Entre 1980 e 2010, nevou em mim mais de cem vezes.",
+    3
+   ],
+   [
+    "Tenho o nome do avô de Jesus, segundo a tradição católica.",
+    3
+   ],
+   [
+    "Quem me visita de chinelo em julho se arrepende.",
+    1
+   ],
+   [
+    "Quando esfria de verdade, repórter de TV vem passar a noite em claro comigo.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/S%C3%A3o_Joaquim_(Santa_Catarina)",
+   "https://www.jica.go.jp/portuguese/overseas/brazil/information/topics/2024/1557283_54760.html",
+   "https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/inpi-reconhece-sao-joaquim-como-denominacao-de-origem-para-maca-fuji",
+   "https://bunkyo.org.br/br/2022/04/bunkyo-rural-visita-tecnica-sao-joaquim/"
+  ],
+  "nota": "",
+  "conhecida": 14
+ },
+ {
+  "id": "lb-10",
+  "cat": "lugar",
+  "r": "25 de Março",
+  "ac": [
+   "25 de Março",
+   "Rua 25 de Março",
+   "Vinte e cinco de Março",
+   "Rua Vinte e Cinco de Março",
+   "A 25",
+   "Rua 25",
+   "Vinte e Cinco",
+   "Região da 25 de Março",
+   "25 de março sp",
+   "25demarço"
+  ],
+  "tema": "rua de compras",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Um rio passava ao meu lado e trazia mercadoria de barco.",
+    2
+   ],
+   [
+    "Quem desce do metrô São Bento chega rapidinho a mim.",
+    2
+   ],
+   [
+    "Meu nome cabe num quadradinho do calendário.",
+    3
+   ],
+   [
+    "Imigrantes sírios e libaneses fizeram minha fama no comércio de São Paulo.",
+    3
+   ],
+   [
+    "Muita festa de criança foi comprada inteirinha em mim.",
+    1
+   ],
+   [
+    "Fantasia, bijuteria, brinquedo e enfeite de Natal são comigo mesma.",
+    2
+   ],
+   [
+    "Perto do Natal, posso receber um milhão de pessoas num só dia.",
+    2
+   ],
+   [
+    "Uma das minhas travessas é a Ladeira Porto Geral.",
+    3
+   ],
+   [
+    "Meu nome homenageia a primeira Constituição do Brasil.",
+    2
+   ],
+   [
+    "Em dezembro, é quase impossível andar em linha reta em mim.",
+    1
+   ],
+   [
+    "Aqui, pechinchar é quase esporte.",
+    1
+   ],
+   [
+    "Tenho camelô, lojão e galeria, tudo misturado.",
+    1
+   ],
+   [
+    "Antes do nome famoso, já me chamei Baixa de São Bento.",
+    2
+   ],
+   [
+    "Fico no centro de São Paulo.",
+    2
+   ],
+   [
+    "Quem chega de mãos vazias volta carregado.",
+    1
+   ],
+   [
+    "Sou a resposta paulistana às compras em Ciudad del Este.",
+    3
+   ],
+   [
+    "Barulho não falta: promoção em mim é no grito.",
+    1
+   ],
+   [
+    "Muita sacoleira já viajou a noite toda para me ver de manhã.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://prefeitura.sp.gov.br/web/se/w/noticias/46995",
+   "https://www.saopaulo.sp.leg.br/memoria/especial/25-de-marco-memoria-da-rua-dos-arabes/",
+   "https://todospelocentro.prefeitura.sp.gov.br/noticias/rua-25-de-marco-completa-159-anos-de-historia-no-centro-de-sao-paulo"
+  ],
+  "nota": "",
+  "conhecida": 19,
+  "ax": [
+   "25 de março são paulo"
+  ]
+ },
+ {
+  "id": "lb-11",
+  "cat": "lugar",
+  "r": "Ponte Rio-Niterói",
+  "ac": [
+   "Ponte Rio-Niterói",
+   "Rio-Niterói",
+   "Ponte Presidente Costa e Silva",
+   "Ponte Rio Niterói",
+   "Ponte de Niterói",
+   "Ponte Costa e Silva",
+   "Ponte Rio a Niterói",
+   "ponte rio de janeiro niteroi"
+  ],
+  "tema": "construção famosa",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Em 1968, a rainha Elizabeth Segunda participou do começo simbólico da minha obra.",
+    2
+   ],
+   [
+    "Minha parte de aço foi fabricada na Inglaterra e veio de navio.",
+    2
+   ],
+   [
+    "Antes de mim, a mesma viagem de carro passava de cem quilômetros.",
+    2
+   ],
+   [
+    "Quem tem medo de altura fecha os olhos, menos o motorista.",
+    1
+   ],
+   [
+    "Carioca a caminho da Região dos Lagos costuma me atravessar.",
+    2
+   ],
+   [
+    "Milhares de pessoas passam por mim todo dia, e muitas reclamam da fila.",
+    1
+   ],
+   [
+    "Ligo a cidade do Cristo Redentor à vizinha do outro lado da baía.",
+    3
+   ],
+   [
+    "Completei cinquenta anos em 2024.",
+    1
+   ],
+   [
+    "Tenho um nome oficial que pouca gente usa.",
+    1
+   ],
+   [
+    "Tenho 32 amortecedores gigantes para não balançar com o vento.",
+    2
+   ],
+   [
+    "Tenho muitos pés, e boa parte deles vive molhada.",
+    1
+   ],
+   [
+    "Tenho uns treze quilômetros, quase nove deles sobre o mar.",
+    3
+   ],
+   [
+    "Meu nome é feito de duas cidades com um tracinho no meio.",
+    3
+   ],
+   [
+    "Em 2022, um navio à deriva bateu em mim.",
+    2
+   ],
+   [
+    "Passo por cima da Baía de Guanabara.",
+    3
+   ],
+   [
+    "Tenho um vão central de trezentos metros, para navio passar por baixo.",
+    2
+   ],
+   [
+    "Quando venta demais, posso fechar.",
+    1
+   ],
+   [
+    "Sou um pedacinho da BR-101.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Ponte_Rio%E2%80%93Niter%C3%B3i",
+   "https://www.ecoviasponte.com.br/noticias/releases/ponte-rio-niteroi-completa-50-anos-228121",
+   "https://g1.globo.com/rj/rio-de-janeiro/noticia/2021/09/21/entenda-por-que-a-ponte-rio-niteroi-fecha-quando-venta-muito.ghtml"
+  ],
+  "nota": "",
+  "conhecida": 19
+ },
+ {
+  "id": "lb-12",
+  "cat": "lugar",
+  "r": "Mineirão",
+  "ac": [
+   "Mineirão",
+   "Estádio Mineirão",
+   "Estádio do Mineirão",
+   "Estádio Governador Magalhães Pinto",
+   "Gigante da Pampulha",
+   "Magalhães Pinto",
+   "Estádio Magalhães Pinto",
+   "mineirao bh",
+   "mineirão em bh"
+  ],
+  "tema": "estádio",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Meu telhado transforma sol em energia elétrica.",
+    1
+   ],
+   [
+    "Lotado, tenho mais gente que muita cidade do Paraná.",
+    1
+   ],
+   [
+    "Meu prato mais famoso é o feijão tropeiro.",
+    2
+   ],
+   [
+    "Grito, choro e abraço em desconhecido são normais por aqui.",
+    1
+   ],
+   [
+    "Em mim, todo mundo da arquibancada é técnico.",
+    1
+   ],
+   [
+    "Tenho grama, mas não sou fazenda.",
+    1
+   ],
+   [
+    "Numa tarde de julho de 2014, vi muita gente de camisa amarela chorar.",
+    3
+   ],
+   [
+    "Fico perto de uma lagoa e de uma igrejinha de Oscar Niemeyer.",
+    2
+   ],
+   [
+    "Entre meus colegas brasileiros, fui o primeiro com o nível máximo de um selo verde.",
+    2
+   ],
+   [
+    "Fico em Belo Horizonte.",
+    3
+   ],
+   [
+    "Na Olimpíada de 2016, vi a Alemanha fazer dez a zero em Fiji.",
+    2
+   ],
+   [
+    "Abri em 1965 e voltei a ter jogo em 2013, depois de uma reforma enorme.",
+    2
+   ],
+   [
+    "Meu apelido é o aumentativo de quem nasce no meu estado.",
+    3
+   ],
+   [
+    "Recebi seis jogos da Copa de 2014.",
+    2
+   ],
+   [
+    "Cruzeiro e Atlético já decidiram muito título dentro de mim.",
+    3
+   ],
+   [
+    "Em 1965, o time inteiro do Palmeiras vestiu a camisa da Seleção em mim.",
+    2
+   ],
+   [
+    "Paul McCartney e Beyoncé já cantaram em mim.",
+    1
+   ],
+   [
+    "Em 1997, mais de 132 mil pessoas couberam em mim para ver um jogo.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Est%C3%A1dio_Governador_Magalh%C3%A3es_Pinto",
+   "https://en.wikipedia.org/wiki/Mineir%C3%A3o",
+   "https://ge.globo.com/mg/futebol/noticia/2025/09/05/vestibular-crossfit-visita-real-e-beyonce-veja-60-curiosidades-do-aniversariante-mineirao.ghtml",
+   "https://www.agenciaminas.mg.gov.br/noticia/tradicional-tropeiro-esta-garantido-no-cardapio-do-novo-mineirao-75274",
+   "https://www.mineirao.com.br/sustentabilidade",
+   "https://mineirao.com.br/experiencias/multiuso-de-verdade/multiuso-de-verdade",
+   "https://ge.globo.com/jogo/copa-do-mundo-2014/08-07-2014/brasil-alemanha.html"
+  ],
+  "nota": "",
+  "conhecida": 18,
+  "ax": [
+   "mineirao belo horizonte"
+  ]
+ },
+ {
+  "id": "lb-13",
+  "cat": "lugar",
+  "r": "Ilha das Cobras",
+  "ac": [
+   "Ilha das Cobras",
+   "Ilha da Queimada Grande",
+   "Queimada Grande",
+   "Ilha da Queimada",
+   "Ilha das Serpentes",
+   "Ilha de Cobras",
+   "Ilha da Cobra",
+   "ilha com cobras",
+   "Ilha cheia de cobras",
+   "Snake Island"
+  ],
+  "tema": "lugar proibido",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Descalço, nem pensar em pisar em mim.",
+    1
+   ],
+   [
+    "Passarinho desavisado se dá mal comigo.",
+    2
+   ],
+   [
+    "Meu nome oficial vem do fogo que punham no mato antes de desembarcar.",
+    2
+   ],
+   [
+    "Pesquisadores do Instituto Butantan fizeram a primeira expedição até mim em 1920.",
+    3
+   ],
+   [
+    "Ninguém me escolhe para lua de mel.",
+    1
+   ],
+   [
+    "A minha jararaca só existe em mim e sobe em árvore para caçar passarinho.",
+    3
+   ],
+   [
+    "Tenho farol, mas ninguém mora nele.",
+    1
+   ],
+   [
+    "Meus habitantes mais famosos não têm pernas.",
+    3
+   ],
+   [
+    "Cientistas calcularam uns três mil bichos venenosos em mim.",
+    3
+   ],
+   [
+    "Já apareci em lista de lugares que ninguém deve visitar.",
+    2
+   ],
+   [
+    "Mergulhador gosta do mar em volta de mim.",
+    1
+   ],
+   [
+    "Pertenço ao município de Itanhaém.",
+    2
+   ],
+   [
+    "Já teve faroleiro morando em mim, mas isso acabou nos anos 1920.",
+    2
+   ],
+   [
+    "Fico a uns 35 quilômetros do litoral sul de São Paulo.",
+    2
+   ],
+   [
+    "Não tenho praia, hotel nem morador.",
+    1
+   ],
+   [
+    "Tem navio naufragado descansando perto de mim.",
+    2
+   ],
+   [
+    "Turista não entra em mim, nem pagando.",
+    2
+   ],
+   [
+    "Em mim caberiam mais de cinquenta campos de futebol.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Ilha_da_Queimada_Grande",
+   "https://www.butantan.gov.br/butantan-educa/como-e-a-ilha-das-cobras-enjoo-suor-e-pesquisa-nos-bastidores-de-uma-expedicao-cientifica-do-butantan-a-queimada-grande",
+   "https://www.butantan.gov.br/butantan-educa/como-e-a-ilha-das-cobras-o-que-os-cientistas-estudam-durante-as-expedicoes-e-a-importancia-das-pesquisas-realizadas-la",
+   "https://g1.globo.com/sp/santos-regiao/noticia/2025/01/23/jararaca-se-adapta-a-ilha-ganha-cor-amarela-tem-cabeca-maior-e-coracao-deslocado-conheca-especie-venenosa.ghtml",
+   "https://butantan.gov.br/butantan-educa/como-e-a-ilha-das-cobras-incendios-naufragos-e-ate-tesouro-figuram-entre-as-curiosidades-do-local"
+  ],
+  "nota": "Existem outras com o mesmo nome popular (no Rio e em Paranaguá); as dicas são todas da Queimada Grande, em São Paulo.",
+  "conhecida": 14
+ },
+ {
+  "id": "lb-14",
+  "cat": "lugar",
+  "r": "Porto Seguro",
+  "ac": [
+   "Porto Seguro",
+   "Porto Seguro BA"
+  ],
+  "tema": "cidade de praia",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Guardo um marco de pedra trazido de Portugal no tempo das caravelas.",
+    2
+   ],
+   [
+    "Muita turma vendeu rifa o ano inteiro para me conhecer.",
+    1
+   ],
+   [
+    "Minhas barracas de praia têm palco, dançarino e aula de axé.",
+    2
+   ],
+   [
+    "Cabral chegou pela minha região em abril de 1500.",
+    2
+   ],
+   [
+    "Fico no Nordeste, mas quase chegando no Sudeste.",
+    1
+   ],
+   [
+    "Muito pai perdeu o sono enquanto o filho estava comigo.",
+    1
+   ],
+   [
+    "Sou o destino clássico da viagem do terceirão.",
+    3
+   ],
+   [
+    "Trancoso e Caraíva são meus distritos.",
+    3
+   ],
+   [
+    "Meu nome junta lugar de navio com apólice de carro.",
+    3
+   ],
+   [
+    "Meu lema em latim quer dizer: antes do Brasil, eu.",
+    2
+   ],
+   [
+    "Devolvo o visitante queimado de sol e sem voz.",
+    1
+   ],
+   [
+    "Do meu centro até Arraial d'Ajuda, pegue a balsa.",
+    3
+   ],
+   [
+    "Tenho Belmonte, em Portugal, como cidade-irmã.",
+    2
+   ],
+   [
+    "Tenho quase quinhentos anos de idade.",
+    1
+   ],
+   [
+    "No meu centro histórico, prédio alto é proibido.",
+    2
+   ],
+   [
+    "Meu calçadão de barraquinhas já se chamou Passarela do Descobrimento.",
+    2
+   ],
+   [
+    "Recebo turista com roda de capoeira.",
+    1
+   ],
+   [
+    "Fico no sul da Bahia.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Porto_Seguro",
+   "https://www.portoseguro.ba.gov.br/simbolos",
+   "https://blog.formaturismo.com.br/por-que-a-viagem-de-formatura-para-porto-seguro-e-mais-tradicional/",
+   "https://capricho.abril.com.br/comportamento/como-e-o-dia-a-dia-da-viagem-de-formatura-para-porto-seguro/",
+   "https://portomaisnoticias.com/noticia/comissao-vai-avaliar-estudos-para-a-concessao-da-travessia-da-balsa-no-rio-buranhem",
+   "https://explorabrasil.com.br/guia-porto-seguro/"
+  ],
+  "nota": "",
+  "conhecida": 20,
+  "ax": [
+   "porto seguro bahia",
+   "cidade de porto seguro",
+   "porto seguro na bahia"
+  ]
+ },
+ {
+  "id": "lb-15",
+  "cat": "coisa",
+  "r": "Cajueiro de Pirangi",
+  "ac": [
+   "Cajueiro de Pirangi",
+   "Cajueiro",
+   "Maior cajueiro do mundo",
+   "O maior cajueiro do mundo",
+   "Cajueiro gigante",
+   "Cajueiro de Natal",
+   "Pirangi",
+   "Cajueiro de Parnamirim",
+   "Pé de caju gigante",
+   "Maior pé de caju do mundo",
+   "Cajueiro do Pirangi",
+   "maior cajueiro",
+   "cajueiro do mundo",
+   "pé de caju"
+  ],
+  "tema": "árvore curiosa",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Cubro mais de oito mil metros quadrados.",
+    2
+   ],
+   [
+    "Sou mais velho que qualquer pessoa desta mesa.",
+    1
+   ],
+   [
+    "Tenho até mirante, para quem quer me ver por cima.",
+    1
+   ],
+   [
+    "Sou um só, mas pareço uma floresta.",
+    2
+   ],
+   [
+    "Quando meu galho encosta no chão, cria raiz e começa tudo de novo.",
+    2
+   ],
+   [
+    "Um dos meus galhos parou de crescer e ganhou o apelido de Salário Mínimo.",
+    2
+   ],
+   [
+    "Cobro ingresso e não canto, não danço nem jogo bola.",
+    1
+   ],
+   [
+    "Cresço para os lados, igual a muita gente depois da ceia.",
+    1
+   ],
+   [
+    "Numa boa safra, dou dezenas de milhares de frutos.",
+    2
+   ],
+   [
+    "Quem me visita passeia dentro de mim.",
+    1
+   ],
+   [
+    "Dou sombra para uma multidão ao mesmo tempo.",
+    1
+   ],
+   [
+    "Fui parar na Justiça porque uns queriam me podar e outros não.",
+    2
+   ],
+   [
+    "Sou uma árvore sozinha que virou ponto turístico no Rio Grande do Norte.",
+    3
+   ],
+   [
+    "Minha fruta vira suco, e a semente torrada vira petisco.",
+    3
+   ],
+   [
+    "Meu fruto carrega a castanha do lado de fora.",
+    3
+   ],
+   [
+    "Entrei para o Guinness em 1994.",
+    2
+   ],
+   [
+    "Construíram uma estrutura só para segurar meus galhos acima da avenida.",
+    2
+   ],
+   [
+    "Sou quase do tamanho de um quarteirão, e sou uma planta só.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://www.guinnessworldrecords.com/world-records/113603-largest-cashew-nut-tree",
+   "https://www.idema.rn.gov.br/materia/cajueiro-de-pirangi-tera-ajustes-no-horario-de-funcionamento-e-no-valor-do-ingresso-a-partir-de-novembro/",
+   "https://pt.wikipedia.org/wiki/Cajueiro_de_Pirangi",
+   "https://portal6.com.br/2026/12/02/em-1888-um-pescador-plantou-um-cajueiro-no-litoral-do-rio-grande-do-norte-mais-de-130-anos-depois-ele-continua-crescendo-e-cobre-cerca-de-9-mil-m%C2%B2/"
+  ],
+  "nota": "",
+  "conhecida": 14,
+  "ax": [
+   "cajueiro do rio grande do norte"
+  ]
+ },
+ {
+  "id": "lb-16",
+  "cat": "lugar",
+  "r": "Feira de Caruaru",
+  "ac": [
+   "Feira de Caruaru",
+   "Caruaru",
+   "Feira do Caruaru",
+   "A Feira de Caruaru",
+   "Feira livre de Caruaru",
+   "Feira de Caruaru PE",
+   "feira em caruaru"
+  ],
+  "tema": "feira",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Tenho um setor de importados apelidado de Paraguai.",
+    2
+   ],
+   [
+    "Quem vem só dar uma olhadinha quase nunca consegue.",
+    1
+   ],
+   [
+    "Virei patrimônio cultural do Brasil em 2006.",
+    2
+   ],
+   [
+    "Vendo até boi, mas em outro bairro.",
+    1
+   ],
+   [
+    "Meu nome termina em U, sem acento.",
+    2
+   ],
+   [
+    "Vendo roupa, fruta, panela e erva para chá no mesmo dia.",
+    1
+   ],
+   [
+    "Tenho mais de duzentos anos e não me aposentei.",
+    1
+   ],
+   [
+    "Meu compositor procurou mercadorias que rimassem com o meu nome.",
+    2
+   ],
+   [
+    "Fico no agreste de Pernambuco.",
+    2
+   ],
+   [
+    "Leve dinheiro trocado e uma sacola forte.",
+    1
+   ],
+   [
+    "Em mim, dá para trocar um objeto usado por outro, sem dinheiro.",
+    2
+   ],
+   [
+    "Mudei de endereço em 1992.",
+    1
+   ],
+   [
+    "Luiz Gonzaga vendeu muito disco cantando sobre mim.",
+    3
+   ],
+   [
+    "Fico na cidade apelidada de Capital do Forró.",
+    3
+   ],
+   [
+    "Moro na cidade que disputa com Campina Grande o melhor São João.",
+    3
+   ],
+   [
+    "Uma cidade inteira cresceu em volta de mim.",
+    2
+   ],
+   [
+    "Os bonecos de barro de Mestre Vitalino ganharam fama comigo.",
+    3
+   ],
+   [
+    "Literatura de cordel e chapéu de couro combinam comigo.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://bcr.iphan.gov.br/bens-culturais/feira-de-caruaru/",
+   "https://sicg.iphan.gov.br/sicg/bemImaterial/acao/229/",
+   "https://bcr.iphan.gov.br/wp-content/uploads/tainacan-items/65968/66794/Feira-de-Caruaru_de_Revalidacao_Feira_de_Caruaru_.pdf",
+   "https://inrc.iphan.gov.br/wp-content/uploads/tainacan-items/26488/119371/Feira-de-Caruaru-PE_arq_FEIRA-DE-CARUARU-Dossie-Modificado-para-Livro.pdf"
+  ],
+  "nota": "",
+  "conhecida": 15,
+  "ax": [
+   "feira de caruaru pernambuco"
+  ]
+ },
+ {
+  "id": "lb-17",
+  "cat": "lugar",
+  "r": "Jericoacoara",
+  "ac": [
+   "Jericoacoara",
+   "Jeri",
+   "Jijoca de Jericoacoara",
+   "Jericoaquara",
+   "Praia de Jericoacoara",
+   "Vila de Jericoacoara",
+   "Praia de Jeri",
+   "Jericoacoara CE",
+   "Jericuacoara"
+  ],
+  "tema": "praia",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Vento forte é boa notícia em mim.",
+    1
+   ],
+   [
+    "Em mim, o sol se põe no mar, coisa rara no Brasil.",
+    2
+   ],
+   [
+    "Tenho por perto uma lagoa com redes armadas dentro d'água.",
+    3
+   ],
+   [
+    "Aqui, o fim da tarde tem plateia.",
+    1
+   ],
+   [
+    "Tenho um parque nacional em volta de mim desde 2002.",
+    2
+   ],
+   [
+    "Fico no Ceará.",
+    2
+   ],
+   [
+    "A rede elétrica só chegou a mim em 1998, e por baixo da terra.",
+    2
+   ],
+   [
+    "Fico a uns trezentos quilômetros de Fortaleza.",
+    2
+   ],
+   [
+    "Em julho, o sol se põe bem no meio do buraco da minha pedra.",
+    3
+   ],
+   [
+    "Salto alto não combina comigo.",
+    1
+   ],
+   [
+    "Chegar até mim já é metade da aventura.",
+    1
+   ],
+   [
+    "Mala de rodinha sofre nas minhas ruas.",
+    1
+   ],
+   [
+    "Meu apelido tem quatro letras, e pouca gente usa o nome inteiro.",
+    3
+   ],
+   [
+    "Já fui só uma aldeia de pescadores.",
+    1
+   ],
+   [
+    "Minhas ruas são de areia.",
+    2
+   ],
+   [
+    "Em 1987, o jornal americano Washington Post publicou uma reportagem sobre mim.",
+    2
+   ],
+   [
+    "Meu nome tem doze letras, e muita gente tropeça ao falar.",
+    3
+   ],
+   [
+    "O trecho final até mim pede carro com tração nas quatro rodas.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Parque_Nacional_de_Jericoacoara",
+   "https://www.jijocadejericoacoara.ce.gov.br/informa/1974%3BD",
+   "https://www.estadao.com.br/viagem/as-dunas-oniricas-de-jericoacoara/",
+   "https://www.correio24horas.com.br/em-alta/o-paraiso-do-nordeste-onde-carros-nao-entram-e-as-ruas-continuam-cobertas-de-areia-0726",
+   "https://www.bloomberglinea.com.br/2026/09/05/alema-fraport-assume-jericoacoara-e-promete-modernizar-aeroporto-da-capital-do-kitesurfe/"
+  ],
+  "nota": "",
+  "conhecida": 19,
+  "ax": [
+   "jeri no ceará",
+   "jericoacoara ceara"
+  ]
+ },
+ {
+  "id": "lb-18",
+  "cat": "lugar",
+  "r": "Acre",
+  "ac": [
+   "Acre",
+   "O Acre",
+   "Estado do Acre",
+   "acri",
+   "Acre AC",
+   "no acre"
+  ],
+  "tema": "unidade da federação",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Fósseis de um jacaré gigante já foram encontrados em mim.",
+    2
+   ],
+   [
+    "Faço fronteira com o Peru e com a Bolívia.",
+    2
+   ],
+   [
+    "A internet vive brincando que eu não existo.",
+    3
+   ],
+   [
+    "Fico longe de tudo, menos de mim.",
+    1
+   ],
+   [
+    "Floresta é o que não me falta.",
+    1
+   ],
+   [
+    "Por aqui, rio faz papel de rua.",
+    1
+   ],
+   [
+    "Em 2010, meu povo votou para decidir a hora do relógio.",
+    2
+   ],
+   [
+    "O fisiculturista Ramon Dino nasceu em mim.",
+    2
+   ],
+   [
+    "Na virada, só estouro o espumante duas horas depois de Brasília.",
+    3
+   ],
+   [
+    "Sou a terra de Chico Mendes e dos seringueiros.",
+    3
+   ],
+   [
+    "Minha capital tem nome de rio e de cor.",
+    3
+   ],
+   [
+    "Meu nome é igual ao de uma medida de terra.",
+    2
+   ],
+   [
+    "No censo de 2022, eu tinha menos de um milhão de moradores.",
+    1
+   ],
+   [
+    "Já fui república independente, com um presidente espanhol.",
+    2
+   ],
+   [
+    "Quem vem de longe costuma fazer escala de avião para me ver.",
+    1
+   ],
+   [
+    "Minha bandeira é verde e amarela, com uma estrela vermelha.",
+    2
+   ],
+   [
+    "Tenho 22 municípios.",
+    1
+   ],
+   [
+    "Num tratado de 1903, o Brasil aceitou pagar dois milhões de libras à Bolívia por mim.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Acre",
+   "https://g1.globo.com/ac/acre/noticia/2025/04/01/primeiro-de-abril-veja-cinco-mentiras-sobre-o-acre-que-ganharam-fama-no-brasil.ghtml",
+   "https://www12.senado.leg.br/noticias/materias/2010/12/15/tse-homologa-referendo-que-altera-fuso-horario-do-acre",
+   "https://portalnorte.com.br/noticias/acre/2025/12/31/virada-do-ano-novo-chega-por-ultimo-ao-acre-e-marca-o-encerramento-do-reveillon-no-brasil/",
+   "https://www.gazetadopovo.com.br/ideias/revolucao-acreana/",
+   "https://ge.globo.com/fisiculturismo/noticia/2025/11/02/do-acre-ao-topo-do-mundo-a-trajetoria-de-ramon-dino-ate-o-auge-do-fisiculturismo.ghtml",
+   "https://www.gov.br/icmbio/pt-br/acesso-a-informacao/institucional/quem-foi-chico-mendes",
+   "https://app.al.ac.leg.br/legisla-e/legislacao/visualizar/4978/pdf",
+   "https://www.planalto.gov.br/ccivil_03/decreto/1900-1909/d05161.html"
+  ],
+  "nota": "",
+  "conhecida": 20,
+  "ax": [
+   "acre brasil"
+  ]
+ },
+ {
+  "id": "lb-19",
+  "cat": "lugar",
+  "r": "Ilha de Marajó",
+  "ac": [
+   "Ilha de Marajó",
+   "Ilha do Marajó",
+   "Marajó",
+   "Arquipélago do Marajó",
+   "Ilha Marajó",
+   "Ilha de Marajó PA",
+   "ilha do marajo pará",
+   "ilha de marajó pará",
+   "ilha marajó pa",
+   "ilha di marajo"
+  ],
+  "tema": "ilha",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Tenho praia, fazenda e floresta no mesmo endereço.",
+    1
+   ],
+   [
+    "Soure e Salvaterra são duas das minhas cidades.",
+    3
+   ],
+   [
+    "Em 2025, uma das minhas cidades tinha mais de doze búfalos para cada morador.",
+    3
+   ],
+   [
+    "Aqui, policial faz ronda montado em búfalo.",
+    3
+   ],
+   [
+    "Fico na foz do rio Amazonas.",
+    3
+   ],
+   [
+    "Sou quase do tamanho da Suíça.",
+    2
+   ],
+   [
+    "Pertenço ao Pará.",
+    2
+   ],
+   [
+    "Meu nome rima com vovó e com xodó.",
+    1
+   ],
+   [
+    "Quem manda na minha agenda é a água.",
+    1
+   ],
+   [
+    "Tenho água doce de um lado e salgada do outro.",
+    2
+   ],
+   [
+    "Em mim, açaí acompanha peixe no almoço.",
+    1
+   ],
+   [
+    "Numa parte do ano, meus campos viram lagoa.",
+    1
+   ],
+   [
+    "Aqui, bicho grande na rua não espanta ninguém.",
+    1
+   ],
+   [
+    "O mais comum é chegar a mim de barco, saindo de Belém.",
+    2
+   ],
+   [
+    "Minha cerâmica antiga, cheia de desenhos geométricos, está em museus.",
+    2
+   ],
+   [
+    "Tenho uma luta tradicional que virou patrimônio cultural do Pará.",
+    2
+   ],
+   [
+    "Meu queijo é famoso, e a estrela dele não é a vaca.",
+    2
+   ],
+   [
+    "Povos antigos ergueram morros em mim para escapar das cheias.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Ilha_de_Maraj%C3%B3",
+   "https://agenciapara.com.br/noticia/56210/policiamento-com-bufalos-reforca-seguranca-turismo-e-a-cultura-no-marajo",
+   "https://www.gov.br/inpi/pt-br/servicos/indicacoes-geograficas/arquivos/fichas-tecnicas-de-indicacoes-geograficas/Maraj.pdf",
+   "https://soure.pa.gov.br/o-municipio/turismo-e-lazer/",
+   "https://agroemcampo.ig.com.br/2026/noticias/pecuaria/municipio-brasileiro-12-vezes-mais-bufalos-que-habitantes/"
+  ],
+  "nota": "",
+  "conhecida": 17
+ },
+ {
+  "id": "lb-20",
+  "cat": "lugar",
+  "r": "Parintins",
+  "ac": [
+   "Parintins",
+   "Festival de Parintins",
+   "Festival Folclórico de Parintins",
+   "Bumbódromo de Parintins",
+   "Parintins AM",
+   "Ilha de Parintins",
+   "Festival do Boi de Parintins",
+   "cidade de parintins"
+  ],
+  "tema": "cidade de festa",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Muitas vezes, a cor da casa entrega a torcida do dono.",
+    1
+   ],
+   [
+    "Em mim, Garantido é vermelho e Caprichoso é azul.",
+    3
+   ],
+   [
+    "Só se chega a mim de barco ou de avião.",
+    2
+   ],
+   [
+    "Quando uma torcida canta, a outra tem de ficar em silêncio.",
+    2
+   ],
+   [
+    "Minha arena tem o formato de uma cabeça de boi.",
+    3
+   ],
+   [
+    "Fora de junho, sou bem mais calma.",
+    1
+   ],
+   [
+    "Minha festa nasceu nos anos sessenta para ajudar a construir uma igreja.",
+    2
+   ],
+   [
+    "Durante três noites por ano, quase ninguém dorme em mim.",
+    1
+   ],
+   [
+    "Triciclo é meu táxi mais simpático.",
+    1
+   ],
+   [
+    "Lendas da floresta ganham braço, luz e movimento em mim.",
+    1
+   ],
+   [
+    "Sou a casa do boi-bumbá mais famoso do Amazonas.",
+    3
+   ],
+   [
+    "A música que embala a minha festa se chama toada.",
+    2
+   ],
+   [
+    "Por minha causa, a Coca-Cola já vendeu latinha azul.",
+    3
+   ],
+   [
+    "Aqui, todo mundo escolhe um lado, e não é time de futebol.",
+    1
+   ],
+   [
+    "Meus jurados já usaram caneta verde, para ninguém desconfiar deles.",
+    2
+   ],
+   [
+    "Meu grande momento é o fim de semana que fecha junho.",
+    2
+   ],
+   [
+    "Fico no Amazonas, na beira do rio.",
+    2
+   ],
+   [
+    "Tenho dois bois famosos, e nenhum vai para o churrasco.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://g1.globo.com/am/amazonas/festival-de-parintins/2026/noticia/2026/06/02/festival-de-parintins-conheca-a-historia-e-entenda-como-funciona-o-maior-espetaculo-folclorico-a-ceu-aberto-do-mundo.ghtml",
+   "https://oglobo.globo.com/cultura/como-funciona-festival-folclorico-de-parintins-21543664",
+   "https://www.cnnbrasil.com.br/pop/caprichoso-e-garantido-veja-marcas-que-mudaram-de-cor-por-rivalidade-entre-os-bois/",
+   "https://www2.ifam.edu.br/IV-enped/sobre/local",
+   "https://www.amazonastur.am.gov.br/atrativos-turisticos/"
+  ],
+  "nota": "",
+  "conhecida": 15,
+  "ax": [
+   "parintins amazonas",
+   "festa de parintins"
+  ]
+ },
+ {
+  "id": "lb-21",
+  "cat": "lugar",
+  "r": "Bonito",
+  "ac": [
+   "Bonito",
+   "Bonito MS"
+  ],
+  "tema": "cidade de natureza",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nos meus rios, peixe é colega de natação.",
+    1
+   ],
+   [
+    "Meus passeios custam o mesmo em qualquer agência da cidade.",
+    2
+   ],
+   [
+    "Protetor solar é barrado antes de entrar nos meus rios.",
+    2
+   ],
+   [
+    "Sou pequeno no censo e enorme no álbum de férias.",
+    1
+   ],
+   [
+    "Numa das minhas cavernas, desce-se de rapel uns 72 metros.",
+    2
+   ],
+   [
+    "Fico na Serra da Bodoquena.",
+    2
+   ],
+   [
+    "Recebo lua de mel, família e mergulhador.",
+    1
+   ],
+   [
+    "Minha água é transparente por causa do calcário.",
+    2
+   ],
+   [
+    "Não tenho mar, mas não me falta gente de snorkel.",
+    2
+   ],
+   [
+    "Em 2026, ganhei pela décima nona vez um prêmio de melhor destino de ecoturismo do Brasil.",
+    2
+   ],
+   [
+    "Sou o destino de rio transparente mais famoso de Mato Grosso do Sul.",
+    3
+   ],
+   [
+    "Quase todo passeio em mim é com guia.",
+    1
+   ],
+   [
+    "Meu nome é um adjetivo que toda mãe usa para o filho.",
+    3
+   ],
+   [
+    "Minha gruta mais famosa tem um lago azul no fundo.",
+    3
+   ],
+   [
+    "Aqui, passeio tem vaga contada: lotou, fica para outro dia.",
+    1
+   ],
+   [
+    "Fico a quase trezentos quilômetros de Campo Grande.",
+    2
+   ],
+   [
+    "Roupa de borracha é traje de passeio por aqui.",
+    1
+   ],
+   [
+    "No fundo de um lago meu, acharam ossos de bichos da era do gelo.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://viagemempauta.com.br/2022/07/13/por-que-as-aguas-de-bonito-no-mato-grosso-do-sul-sao-tao-lindas/",
+   "https://www.turismo.bonito.ms.gov.br/noticias/bonito-quando-ir-o-que-fazer-dez-coisas-essenciais-para-planejar-sua-visita",
+   "https://sigep.eco.br/propostas/GrutadoLagoAzul.htm",
+   "https://ecoturista.com.br/bonito-ms-guia-completo/",
+   "https://destinodosonho.com/bonito/",
+   "https://explorabrasil.com.br/guia-bonito-ms/",
+   "https://viagemeturismo.abril.com.br/especiais/os-vencedores-do-premio-o-melhor-de-viagem-e-turismo-2025-2026/"
+  ],
+  "nota": "",
+  "conhecida": 18,
+  "ax": [
+   "bonito mato grosso do sul",
+   "cidade de bonito",
+   "bonito no mato grosso do sul"
+  ]
+ },
+ {
+  "id": "lb-22",
+  "cat": "lugar",
+  "r": "Caldas Novas",
+  "ac": [
+   "Caldas Novas",
+   "Caldas Novas GO",
+   "Caldas",
+   "Caldas Nova"
+  ],
+  "tema": "cidade turística",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "O Hot Park, parque aquático famoso, fica logo ali, no município vizinho.",
+    3
+   ],
+   [
+    "Tenho um parque estadual criado para proteger nascentes.",
+    2
+   ],
+   [
+    "Muita família já passou as férias de molho comigo.",
+    2
+   ],
+   [
+    "Fico em Goiás.",
+    2
+   ],
+   [
+    "Quem me visita sai com os dedos enrugados.",
+    1
+   ],
+   [
+    "Vivo recebendo ônibus de excursão.",
+    1
+   ],
+   [
+    "Meu nome quer dizer: fontes termais jovens.",
+    3
+   ],
+   [
+    "Toboágua é meu transporte preferido.",
+    1
+   ],
+   [
+    "Comigo, dia frio é ótimo dia de piscina.",
+    1
+   ],
+   [
+    "Levo avó e neto para a mesma piscina.",
+    1
+   ],
+   [
+    "Biquíni aqui vende bem até em julho.",
+    1
+   ],
+   [
+    "Meu banho quente sai do chão, sem chuveiro.",
+    2
+   ],
+   [
+    "Algumas das minhas nascentes brotam a quase quarenta graus.",
+    2
+   ],
+   [
+    "Meu nome lembra cobertura de pudim feita agorinha.",
+    3
+   ],
+   [
+    "A chuva desce mais de mil metros no meu subsolo e volta quentinha.",
+    2
+   ],
+   [
+    "Rio Quente foi meu distrito antes de virar município.",
+    2
+   ],
+   [
+    "Muita gente jura que tenho vulcão, mas é lenda.",
+    2
+   ],
+   [
+    "Fico a uns 170 quilômetros de Goiânia.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://www.sigep.eco.br/sitio113/sitio113.pdf",
+   "https://g1.globo.com/go/goias/noticia/2023/08/13/existe-vulcao-em-caldas-novas-entenda-a-origem-das-aguas-quentes-do-municipio-goiano.ghtml",
+   "https://goias.gov.br/turismo/wp-content/uploads/sites/4/2026/06/novembro_dezembro.pdf",
+   "https://goias.gov.br/turismo/wp-content/uploads/sites/4/2020/10/InventariogeralRioQuente-17a.pdf",
+   "https://entretenimento.r7.com/vivaavida/prisma/comcria/hot-park-vale-a-pena-visitar-o-parque-de-aguas-quentes-de-goias-veja-atracoes-e-dicas-31082026/"
+  ],
+  "nota": "",
+  "conhecida": 18,
+  "ax": [
+   "caldas novas goias",
+   "cidade de caldas novas",
+   "caldas novas em goiás",
+   "caldas novas de goias"
+  ]
+ },
+ {
+  "id": "lb-23",
+  "cat": "lugar",
+  "r": "Sinop",
+  "ac": [
+   "Sinop",
+   "Sinop MT",
+   "Sinope"
+  ],
+  "tema": "cidade de Mato Grosso",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Várias das minhas ruas têm nome de árvore e de flor.",
+    1
+   ],
+   [
+    "Nasci na beira da BR-163, a que liga Cuiabá a Santarém.",
+    2
+   ],
+   [
+    "Fui planejada, com ruas largas e retas.",
+    1
+   ],
+   [
+    "Calor aqui não tira férias.",
+    1
+   ],
+   [
+    "Meu nome é a sigla de Sociedade Imobiliária Noroeste do Paraná.",
+    3
+   ],
+   [
+    "Sou considerada a capital do norte de Mato Grosso.",
+    3
+   ],
+   [
+    "Faço aniversário em setembro.",
+    1
+   ],
+   [
+    "Soja, milho e caminhão fazem parte da minha paisagem.",
+    1
+   ],
+   [
+    "Fico a uns quinhentos quilômetros de Cuiabá.",
+    2
+   ],
+   [
+    "Meu fundador já tinha aberto várias cidades no Paraná antes de mim.",
+    2
+   ],
+   [
+    "Meu nome tem cinco letras e não vem de santo nem de língua indígena.",
+    2
+   ],
+   [
+    "Eu tinha uns vinte mil moradores em 1980 e quase duzentos mil em 2022.",
+    2
+   ],
+   [
+    "Nasci em 1974: tem gente nesta mesa mais velha que eu.",
+    1
+   ],
+   [
+    "O rio Teles Pires passa por mim.",
+    2
+   ],
+   [
+    "Rogério Ceni começou a carreira no time que leva o meu nome.",
+    3
+   ],
+   [
+    "Tenho uma xará na Turquia, na beira do Mar Negro.",
+    2
+   ],
+   [
+    "Moro em Mato Grosso, mas carrego o Paraná escondido no nome.",
+    3
+   ],
+   [
+    "Nos anos setenta, família paranaense levava dias de viagem para chegar a mim.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://www.sinop.mt.gov.br/portal/servicos/1001/historia",
+   "https://www.ibge.gov.br/biblioteca/visualizacao/dtb/matogrosso/sinop.pdf",
+   "https://www.sinop.mt.gov.br/portal/servicos/1010/turismo/",
+   "https://pt.wikipedia.org/wiki/Sinop",
+   "https://g1.globo.com/mt/mato-grosso/noticia/2020/09/03/quarto-maior-municipio-de-mt-sinop-completa-46-anos-de-fundacao.ghtml"
+  ],
+  "nota": "",
+  "conhecida": 16,
+  "ax": [
+   "sinop mato grosso",
+   "cidade de sinop",
+   "sinop no mato grosso"
+  ]
+ }
+]

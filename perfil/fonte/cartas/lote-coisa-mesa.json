@@ -1,0 +1,2300 @@
+[
+ {
+  "id": "cm-01",
+  "cat": "coisa",
+  "r": "Lentilha",
+  "ac": [
+   "Lentilhas",
+   "A lentilha",
+   "lentilha da sorte"
+  ],
+  "tema": "comida da virada",
+  "v": 1,
+  "dif": 1,
+  "d": [
+   [
+    "Passo quase o ano todo esquecida no fundo do armário.",
+    1
+   ],
+   [
+    "Já era plantada milhares de anos antes de o Brasil ter esse nome.",
+    1
+   ],
+   [
+    "Cresço dentro de uma vagem.",
+    1
+   ],
+   [
+    "Posso ser verde, marrom, vermelha ou preta.",
+    1
+   ],
+   [
+    "Uma colher de sopa leva dezenas de mim.",
+    1
+   ],
+   [
+    "Dou ferro e proteína a quem me come.",
+    1
+   ],
+   [
+    "No começo de janeiro, ainda moro num potinho na geladeira.",
+    1
+   ],
+   [
+    "Cozinho mais rápido que o feijão e nem preciso ficar de molho.",
+    2
+   ],
+   [
+    "Na Itália, sou servida na virada do ano com um embutido de porco.",
+    2
+   ],
+   [
+    "No conto dos irmãos Grimm, a madrasta me joga nas cinzas para Cinderela me catar.",
+    2
+   ],
+   [
+    "Plínio, o Velho, contou que servi de lastro no navio que levou um obelisco do Egito para Roma.",
+    2
+   ],
+   [
+    "Com arroz e bastante cebola frita, viro um clássico da cozinha árabe.",
+    2
+   ],
+   [
+    "Sou prima do feijão, da ervilha e do grão-de-bico.",
+    2
+   ],
+   [
+    "Manda a superstição me comer de pé em cima de uma cadeira.",
+    2
+   ],
+   [
+    "Quem nem gosta de mim come uma colherada assim mesmo, só para garantir.",
+    2
+   ],
+   [
+    "Meu formato achatado lembra moedinhas, daí a crença de que chamo dinheiro no ano-novo.",
+    3
+   ],
+   [
+    "Na Bíblia, Esaú trocou os direitos de filho mais velho por um prato feito comigo.",
+    3
+   ],
+   [
+    "O vidro dos óculos herdou meu nome em latim, porque tem o meu formato.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Lentil",
+   "https://sites.pitt.edu/%7Edash/grimm021.html",
+   "https://www.ostia-antica.org/portus/lighthouse-claudius.htm",
+   "https://www.npr.org/sections/thesalt/2014/12/31/374243365/luck-be-a-lentil-tonight-what-the-world-eats-to-welcome-the-new-year",
+   "https://blog.tuimusement.com/uk/things-you-didnt-know-about-new-years-eve-in-brazil/"
+  ],
+  "conhecida": 20,
+  "ax": [
+   "sopa de lentilha",
+   "comer lentilha",
+   "prato de lentilha"
+  ]
+ },
+ {
+  "id": "cm-02",
+  "cat": "coisa",
+  "r": "Contagem regressiva",
+  "ac": [
+   "A contagem regressiva",
+   "Contagem",
+   "Contagem regressiva da virada",
+   "Contagem regressiva do ano novo",
+   "Contagem para a meia-noite",
+   "Countdown",
+   "Contagem regressiva para o ano novo",
+   "Contagem regressiva do réveillon",
+   "contagem do ano novo",
+   "contar de 10 a 1",
+   "contagem regressiva 10 9 8",
+   "contagem da virada",
+   "contar regressivamente",
+   "Contagem decrescente"
+  ],
+  "tema": "ritual da virada",
+  "v": 1,
+  "dif": 1,
+  "d": [
+   [
+    "Sou curtinha, mas ninguém pisca durante a minha passagem.",
+    1
+   ],
+   [
+    "Deixo nervoso quem está fazendo prova.",
+    1
+   ],
+   [
+    "Loja virtual me usa para apressar a sua compra.",
+    1
+   ],
+   [
+    "Preciso de números, mas não sou lição de matemática.",
+    1
+   ],
+   [
+    "Funciono melhor em coro do que sozinha.",
+    1
+   ],
+   [
+    "Duro poucos segundos e tenho hora marcada.",
+    1
+   ],
+   [
+    "Vou do maior para o menor.",
+    2
+   ],
+   [
+    "Termino em grito e abraço.",
+    2
+   ],
+   [
+    "Um filme alemão de 1929 me usou na partida de um foguete para a Lua, e a moda pegou.",
+    2
+   ],
+   [
+    "Sempre tem um tio com o relógio adiantado que me começa antes da hora.",
+    2
+   ],
+   [
+    "Na Times Square, em Nova York, a multidão só entrou no meu coro na chegada de 1979.",
+    2
+   ],
+   [
+    "Apareço em muito semáforo de pedestres.",
+    2
+   ],
+   [
+    "O micro-ondas me mostra no visor enquanto a pipoca estoura.",
+    2
+   ],
+   [
+    "Em filme com bomba, quase sempre paro faltando um segundo.",
+    2
+   ],
+   [
+    "Depois de mim, vêm os fogos.",
+    2
+   ],
+   [
+    "Todo mundo me sabe de cor desde pequeno, só que de trás para a frente.",
+    3
+   ],
+   [
+    "Foguete da Nasa não sai do chão sem mim.",
+    3
+   ],
+   [
+    "Costumo começar no dez, e ninguém quer que eu pare no três.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://www.zocalopublicsquare.org/count-down-new-year/",
+   "https://time.com/7202661/new-years-eve-countdown-history/"
+  ],
+  "conhecida": 20
+ },
+ {
+  "id": "cm-03",
+  "cat": "coisa",
+  "r": "Doze uvas",
+  "ac": [
+   "As doze uvas",
+   "12 uvas",
+   "As 12 uvas",
+   "Uvas",
+   "Uva",
+   "Uvas da sorte",
+   "As uvas da sorte",
+   "Doze uvas da sorte",
+   "Uvas da meia-noite",
+   "Doze uvas da meia-noite",
+   "Comer doze uvas",
+   "Comer 12 uvas",
+   "Comer uvas",
+   "Doze uvas do ano novo",
+   "Doze uvas da virada",
+   "Comer uva",
+   "Uva da sorte",
+   "uvas da virada",
+   "12 uvas da sorte",
+   "comer doze uvas a meia noite",
+   "12 uvas a meia noite"
+  ],
+  "tema": "tradição espanhola da virada",
+  "v": 1,
+  "dif": 2,
+  "d": [
+   [
+    "Somos um grupo e só fazemos sentido juntas.",
+    1
+   ],
+   [
+    "Somos pequenas, doces e dispensamos garfo e faca.",
+    1
+   ],
+   [
+    "Só trabalhamos uma vez por ano.",
+    1
+   ],
+   [
+    "México, Peru e Filipinas nos adotaram por influência espanhola.",
+    1
+   ],
+   [
+    "Tem quem faça um pedido para cada uma de nós.",
+    1
+   ],
+   [
+    "Sem casca e sem caroço, ficamos bem mais seguras.",
+    1
+   ],
+   [
+    "Quem se atrapalha com o nosso ritmo termina de boca cheia e bochecha estufada.",
+    2
+   ],
+   [
+    "Em pouco mais de meio minuto, todas nós já fomos embora.",
+    2
+   ],
+   [
+    "A TV espanhola mostra a nossa grande hora ao vivo desde 1962.",
+    2
+   ],
+   [
+    "Em 1909, agricultores de Alicante tiveram uma safra gorda e nos divulgaram pela Espanha.",
+    2
+   ],
+   [
+    "Em Madri, na chegada de 1990, uma apresentadora de TV se confundiu e muita gente nos deixou no prato.",
+    2
+   ],
+   [
+    "Nossa conta é a mesma de uma caixa comum de ovos.",
+    2
+   ],
+   [
+    "No resto do ano, nossas irmãs viram suco, geleia e vinho.",
+    2
+   ],
+   [
+    "Tem quem se enfie embaixo da mesa conosco, acreditando que assim arranja namoro.",
+    2
+   ],
+   [
+    "Na Espanha, já somos vendidas na quantidade certa, prontas para a festa.",
+    2
+   ],
+   [
+    "Cada uma de nós representa um mês do ano que chega.",
+    3
+   ],
+   [
+    "Quem marca o nosso ritmo é o relógio da Puerta del Sol, em Madri.",
+    3
+   ],
+   [
+    "Cada badalada do relógio leva uma de nós.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Twelve_Grapes",
+   "https://www.elindependiente.com/sociedad/2026/12/29/12-uvas-nochevieja-origen-tradicion/amp/",
+   "https://www.antena3.com/campanadas/cuanto-duran-12-campanadas-cuando-empieza-cuenta-atras_202611286b0a96d5ff6fec29219d255d.html",
+   "https://www.abc.es/cultura/uvas-ano-campanadas-sonadas-20261231004636-nt.html",
+   "https://capricho.abril.com.br/comportamento/comer-12-uvas-debaixo-da-mesa-para-namorar-entenda-a-simpatia-que-viralizou/"
+  ],
+  "conhecida": 14
+ },
+ {
+  "id": "cm-04",
+  "cat": "coisa",
+  "r": "Pular sete ondas",
+  "ac": [
+   "Pular as sete ondas",
+   "Pular 7 ondas",
+   "Pular as 7 ondas",
+   "Pular ondas",
+   "Pular onda",
+   "Pular ondinhas",
+   "Pular sete ondinhas",
+   "Pular 7 ondinhas",
+   "Sete ondas",
+   "As sete ondas",
+   "7 ondas",
+   "Sete ondinhas",
+   "Pulo das sete ondas",
+   "Pular as ondas",
+   "Pular as ondinhas",
+   "Pular sete ondas do mar",
+   "Pular as sete ondinhas",
+   "pula sete ondas",
+   "pular as ondas do mar",
+   "pular 7 ondas no mar",
+   "pulando 7 ondas",
+   "pulo das 7 ondas",
+   "Pular ondas no réveillon"
+  ],
+  "tema": "ritual da virada",
+  "v": 1,
+  "dif": 1,
+  "d": [
+   [
+    "Me fazem em grupo, de mãos dadas e às gargalhadas.",
+    1
+   ],
+   [
+    "Sou a única ginástica do ano para muita gente.",
+    1
+   ],
+   [
+    "Quem erra a conta costuma começar de novo.",
+    1
+   ],
+   [
+    "Sou uma tradição bem brasileira.",
+    1
+   ],
+   [
+    "Dependo do humor da natureza para acontecer.",
+    1
+   ],
+   [
+    "Criança me adora e sempre quer fazer bem mais do que o combinado.",
+    1
+   ],
+   [
+    "Sou de graça, mas molho a barra da calça.",
+    2
+   ],
+   [
+    "Cada repetição minha vale um pedido.",
+    2
+   ],
+   [
+    "Peço pé descalço e areia.",
+    2
+   ],
+   [
+    "Num lago, é preciso esperar passar uma lancha para me fazer.",
+    2
+   ],
+   [
+    "Manda a crença terminar sem dar as costas para o mar.",
+    2
+   ],
+   [
+    "Tenho ligação com as religiões afro-brasileiras, mas gente de toda crença me faz.",
+    2
+   ],
+   [
+    "Quem me faz quase sempre está de branco.",
+    2
+   ],
+   [
+    "Costumo vir logo depois dos fogos.",
+    2
+   ],
+   [
+    "Mar bravo não combina comigo: melhor ficar no raso.",
+    2
+   ],
+   [
+    "Homenageio Iemanjá quando o ano vira.",
+    3
+   ],
+   [
+    "Meu número é o dos dias da semana e o dos anões da Branca de Neve.",
+    3
+   ],
+   [
+    "Sou o salto mais supersticioso do litoral brasileiro.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://www.bbc.com/portuguese/geral-38477787",
+   "https://www.jb.com.br/editorias/2026/12/23/pular-sete-ondas-iemanja-tradicao-reveillon.html",
+   "https://www.correiobraziliense.com.br/mundo/2024/12/7023509-a-origem-dos-rituais-de-reveillon-do-brasil.html",
+   "https://anamariabraga.globo.com/materias/tradicoes-oracoes-simpatias-ano-novo/"
+  ],
+  "conhecida": 20
+ },
+ {
+  "id": "cm-05",
+  "cat": "coisa",
+  "r": "Uva-passa",
+  "ac": [
+   "Uva passa",
+   "Uvas-passas",
+   "Uvas passas",
+   "Passas",
+   "Passa",
+   "A uva-passa",
+   "Passa de uva",
+   "Passas de uva",
+   "Uva seca"
+  ],
+  "tema": "comida da virada",
+  "v": 1,
+  "dif": 1,
+  "d": [
+   [
+    "Tomei sol demais.",
+    1
+   ],
+   [
+    "Duro meses no armário.",
+    1
+   ],
+   [
+    "Sou pequena, doce e grudenta.",
+    1
+   ],
+   [
+    "Vou bem em granola, bolo e pão.",
+    1
+   ],
+   [
+    "Um punhado de mim cabe no bolso, para o lanche.",
+    1
+   ],
+   [
+    "Posso ser escura ou dourada.",
+    1
+   ],
+   [
+    "A Turquia me vende para o mundo inteiro.",
+    1
+   ],
+   [
+    "Sou enrugada e me orgulho disso.",
+    2
+   ],
+   [
+    "Divido famílias inteiras na ceia.",
+    2
+   ],
+   [
+    "Volto a ser piada todo mês de dezembro.",
+    2
+   ],
+   [
+    "Já fui gordinha, lisa e cheia de água.",
+    2
+   ],
+   [
+    "Nos anos 80, virei personagem de massinha e cantei em comerciais da TV americana.",
+    2
+   ],
+   [
+    "Entro num arroz que se diz grego, mas que a Grécia não conhece.",
+    2
+   ],
+   [
+    "Sou um perigo para cachorro: não me dê nem de brincadeira.",
+    2
+   ],
+   [
+    "Minha prima fresca vira vinho; eu virei polêmica.",
+    2
+   ],
+   [
+    "Apareço no arroz e no salpicão sem ser convidada.",
+    3
+   ],
+   [
+    "Tem parente que me cata uma por uma e me deixa na beira do prato.",
+    3
+   ],
+   [
+    "Meu segundo nome é o que o ano velho faz à meia-noite.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Raisin",
+   "https://en.wikipedia.org/wiki/The_California_Raisins",
+   "https://en.wikipedia.org/wiki/Zante_currant",
+   "https://blogs.oglobo.globo.com/gente-boa/post/arroz-grega-nao-existe-na-grecia-dispara-pesquisadora-gastronomica-566402.html",
+   "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Turkiye+Raisins+Update+_Ankara_Turkiye_TU2024-0031.pdf"
+  ],
+  "conhecida": 20
+ },
+ {
+  "id": "cm-06",
+  "cat": "coisa",
+  "r": "Folha de louro",
+  "ac": [
+   "Louro",
+   "Louros",
+   "Folhas de louro",
+   "A folha de louro",
+   "Folha do louro",
+   "Loureiro",
+   "Folhinha de louro",
+   "Folha de loureiro",
+   "Folha de loro",
+   "Ramo de louro"
+  ],
+  "tema": "superstição da virada",
+  "v": 1,
+  "dif": 2,
+  "d": [
+   [
+    "Se eu aparecer no seu prato, me deixe de lado: sou dura de mastigar.",
+    1
+   ],
+   [
+    "Perfumo mais do que enfeito.",
+    1
+   ],
+   [
+    "Venho das terras em volta do Mediterrâneo.",
+    1
+   ],
+   [
+    "Sou verde quando nova e vou perdendo a cor ao secar.",
+    1
+   ],
+   [
+    "Custo pouco e duro muito num vidro fechado.",
+    1
+   ],
+   [
+    "Ninguém me come pura.",
+    1
+   ],
+   [
+    "Entro na panela e saio antes de servir.",
+    2
+   ],
+   [
+    "No feijão de muita casa brasileira, sou presença certa.",
+    2
+   ],
+   [
+    "Quem se acomoda no sucesso está, segundo a expressão, deitado em mim.",
+    2
+   ],
+   [
+    "No mito grego, para fugir de Apolo, a ninfa Dafne virou a árvore de onde eu venho.",
+    2
+   ],
+   [
+    "Nos jogos de Delfos, o campeão não levava medalha: levava a mim.",
+    2
+   ],
+   [
+    "Manda a superstição me trocar por uma nova a cada 1º de janeiro.",
+    2
+   ],
+   [
+    "Uma ou duas de mim bastam para a panela inteira.",
+    2
+   ],
+   [
+    "Sirvo de tempero, de chá e de amuleto.",
+    2
+   ],
+   [
+    "Meu nome lembra quem tem cabelo claro.",
+    2
+   ],
+   [
+    "Na virada do ano, tem quem me guarde na carteira para chamar dinheiro.",
+    3
+   ],
+   [
+    "Coroei vencedores na Grécia e generais em Roma, mas meu emprego é na cozinha.",
+    3
+   ],
+   [
+    "Divido o nome com o papagaio que ficou famoso na cozinha da Ana Maria Braga.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Laurus_nobilis",
+   "https://en.wikipedia.org/wiki/Pythian_Games",
+   "https://ocorreio.com.br/simpatia-para-atrair-dinheiro-com-louro/",
+   "https://pt.wikipedia.org/wiki/Louro_Jos%C3%A9",
+   "https://veja.abril.com.br/coluna/veja-gente/a-origem-das-mais-populares-simpatias-para-o-ano-novo/"
+  ],
+  "conhecida": 19,
+  "ax": [
+   "louro na carteira",
+   "folha de louro na carteira"
+  ]
+ },
+ {
+  "id": "cm-07",
+  "cat": "coisa",
+  "r": "Rolha de champanhe",
+  "ac": [
+   "Rolha",
+   "A rolha",
+   "Rolha de espumante",
+   "Rolha do champanhe",
+   "Rolha da champanhe",
+   "Rolha do espumante",
+   "Rolha de champagne",
+   "Rolha de champanha",
+   "Rolha de sidra",
+   "Rolha do champagne",
+   "Rolha da sidra",
+   "Rolha de cidra",
+   "Rolha de prosecco",
+   "Rolha de garrafa",
+   "Rolha da garrafa",
+   "Tampa de champanhe",
+   "Tampa do champanhe",
+   "Tampa de espumante"
+  ],
+  "tema": "objeto da virada",
+  "v": 1,
+  "dif": 2,
+  "d": [
+   [
+    "Meu emprego é segurar a pressão.",
+    1
+   ],
+   [
+    "Boio na água.",
+    1
+   ],
+   [
+    "Só trabalho uma vez e me aposento com festa.",
+    1
+   ],
+   [
+    "Já quebrei muita lâmpada por aí.",
+    1
+   ],
+   [
+    "Vou parar atrás do sofá e só me acham na faxina de janeiro.",
+    1
+   ],
+   [
+    "Sou levinha, mas exijo respeito.",
+    1
+   ],
+   [
+    "Comecei a vida como casca de árvore.",
+    2
+   ],
+   [
+    "Quando saio do emprego, todo mundo grita e bate palma.",
+    2
+   ],
+   [
+    "Em 1988, nos Estados Unidos, uma de nós voou mais de 54 metros.",
+    2
+   ],
+   [
+    "Nunca me aponte para o rosto de alguém, nem para o lustre.",
+    2
+   ],
+   [
+    "Tem quem me guarde com a data escrita, de lembrança.",
+    2
+   ],
+   [
+    "Quase metade da minha matéria-prima no mundo sai de Portugal.",
+    2
+   ],
+   [
+    "Para eu existir, ninguém derruba a árvore: tiram a casca, e ela cresce de novo.",
+    2
+   ],
+   [
+    "No pódio da Fórmula 1, sou a primeira a ir embora.",
+    2
+   ],
+   [
+    "Para o garçom fino, devo sair com um suspiro, não com um tiro.",
+    2
+   ],
+   [
+    "Entro reta como um cilindro e saio com corpo de cogumelo.",
+    3
+   ],
+   [
+    "Vivo presa numa gaiolinha de arame até a hora da festa.",
+    3
+   ],
+   [
+    "Meu estalo marca a meia-noite de 31 de dezembro em muita casa.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Muselet",
+   "https://en.wikipedia.org/wiki/Cork_(material)",
+   "https://www.guinnessworldrecords.com/world-records/66345-longest-champagne-cork-flight"
+  ],
+  "conhecida": 18
+ },
+ {
+  "id": "cm-08",
+  "cat": "coisa",
+  "r": "Roupa branca",
+  "ac": [
+   "Roupas brancas",
+   "Vestir branco",
+   "Usar branco",
+   "Branco",
+   "Usar roupa branca",
+   "Vestir roupa branca",
+   "A roupa branca",
+   "Look branco",
+   "Traje branco",
+   "Vestir-se de branco",
+   "Se vestir de branco",
+   "Roupa toda branca",
+   "De branco",
+   "Estar de branco",
+   "Passar de branco",
+   "roupa branca no ano novo",
+   "roupa branca do réveillon",
+   "roupa de cor branca"
+  ],
+  "tema": "roupa da virada",
+  "v": 1,
+  "dif": 1,
+  "d": [
+   [
+    "Médico, dentista e enfermeiro me conhecem bem.",
+    1
+   ],
+   [
+    "Judoca e capoeirista treinam comigo.",
+    1
+   ],
+   [
+    "Na loja, eu sumo do cabide em dezembro.",
+    1
+   ],
+   [
+    "Se chover, fico em apuros.",
+    1
+   ],
+   [
+    "Criança e eu: amizade que dura cinco minutos.",
+    1
+   ],
+   [
+    "Guardada por muitos anos, eu amarelo.",
+    1
+   ],
+   [
+    "Um pingo de molho de tomate acaba comigo.",
+    2
+   ],
+   [
+    "No torneio de tênis de Wimbledon, sou obrigatória.",
+    2
+   ],
+   [
+    "A rainha Vitória me escolheu para casar, em 1840, e virei moda entre as noivas.",
+    2
+   ],
+   [
+    "Na Bahia, sou costume de sexta-feira, em respeito a Oxalá.",
+    2
+   ],
+   [
+    "No dicionário, meu nome é sinônimo de peça íntima.",
+    2
+   ],
+   [
+    "No sol forte, esquento menos do que as escuras.",
+    2
+   ],
+   [
+    "Convidada de casamento que me escolhe arruma confusão com a noiva.",
+    2
+   ],
+   [
+    "Cheguei à praia com os devotos de Iemanjá, bem antes de virar costume de todo mundo.",
+    2
+   ],
+   [
+    "Na máquina de lavar, não gosto de companhia colorida.",
+    2
+   ],
+   [
+    "Na noite de 31 de dezembro, tomo conta da areia de Copacabana.",
+    3
+   ],
+   [
+    "Segundo a crença, atraio paz para o ano que chega.",
+    3
+   ],
+   [
+    "Sou o uniforme que milhões de brasileiros escolhem para a mesma noite.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://www.jb.com.br/editorias/2026/12/24/roupa-branca-reveillon-origem-umbanda-iemanja-copacabana.html",
+   "https://www.correiobraziliense.com.br/mundo/2024/12/7023509-a-origem-dos-rituais-de-reveillon-do-brasil.html",
+   "https://www.wimbledon.com/en_GB/the_championships/clothing_and_equipment",
+   "https://www.vam.ac.uk/articles/the-victoria-connection",
+   "https://www.ibahia.com/bahia/por-que-se-veste-branco-na-bahia-na-sexta-feira",
+   "https://michaelis.uol.com.br/moderno-portugues/busca/portugues-brasileiro/roupa"
+  ],
+  "conhecida": 20
+ },
+ {
+  "id": "cm-09",
+  "cat": "coisa",
+  "r": "Quebrar pratos",
+  "ac": [
+   "Quebrar prato",
+   "Quebrar os pratos",
+   "Quebrar louça",
+   "Quebrar a louça",
+   "Quebra de pratos",
+   "Prato quebrado",
+   "Pratos quebrados",
+   "Jogar pratos no chão",
+   "Jogar pratos",
+   "Quebrar louças",
+   "Quebra de louça",
+   "Quebradeira de pratos",
+   "Quebrar pratos no chão",
+   "Jogar prato no chão",
+   "Atirar pratos",
+   "Quebrar prato no chão"
+  ],
+  "tema": "tradição do mundo na virada",
+  "v": 1,
+  "dif": 3,
+  "d": [
+   [
+    "Sou um costume barulhento.",
+    1
+   ],
+   [
+    "Alivio a raiva de muita gente.",
+    1
+   ],
+   [
+    "Depois de mim, nem cola resolve direito.",
+    1
+   ],
+   [
+    "Criança que me faz sem querer olha logo para a mãe.",
+    1
+   ],
+   [
+    "Na cozinha de casa, sou prejuízo; na festa certa, sou voto de felicidade.",
+    1
+   ],
+   [
+    "Nas casas de música da Grécia, as flores foram tomando o meu lugar.",
+    2
+   ],
+   [
+    "Quem me faz precisa de vassoura logo depois.",
+    2
+   ],
+   [
+    "Na Dinamarca de antigamente, eu era um jeito de desejar feliz ano-novo na porta dos amigos.",
+    2
+   ],
+   [
+    "Na Alemanha, os amigos me fazem na véspera do casamento, e os noivos limpam tudo.",
+    2
+   ],
+   [
+    "A ditadura grega dos anos 60 e 70 me proibiu por lei.",
+    2
+   ],
+   [
+    "Em comédia de cinema, apareço na briga de casal.",
+    2
+   ],
+   [
+    "Sou o pesadelo de quem lava e a folga de quem enxuga.",
+    2
+   ],
+   [
+    "Quem estiver descalço não deve dar um passo depois de mim.",
+    2
+   ],
+   [
+    "Um provérbio alemão garante que os cacos que eu deixo trazem sorte.",
+    2
+   ],
+   [
+    "Em festa grega, virei parte do show.",
+    3
+   ],
+   [
+    "Para o garçom, sou acidente; para o dançarino grego de cinema, sou alegria.",
+    3
+   ],
+   [
+    "Costumam gritar Opa! quando eu aconteço.",
+    3
+   ],
+   [
+    "O equilibrista de circo que gira varetas treina anos para não me fazer.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://nyheder.tv2.dk/live/samfund/2024-12-31-nytaar-2025/britisk-medie-skriver-om-dansk-nytaarstradition---som-ifoelge-ekspert-uddoede--for-et-par-menneskealdre-siden?entry=d61b9941-9665-4cdc-b656-512a893c25ae",
+   "https://www.bbc.com/news/newsbeat-35206357",
+   "https://en.wikipedia.org/wiki/Plate_smashing",
+   "https://en.wikipedia.org/wiki/Polterabend"
+  ],
+  "nota": "BBC e NPR dizem que a Dinamarca ainda faz isso; um museu dinamarquês (via TV 2) diz que o costume acabou há algumas gerações. A dica fala em antigamente, que vale para as duas versões.",
+  "conhecida": 15,
+  "ax": [
+   "quebrar pratos na porta"
+  ]
+ },
+ {
+  "id": "cm-10",
+  "cat": "coisa",
+  "r": "Canjica",
+  "ac": [
+   "Canjicas",
+   "A canjica",
+   "Mungunzá",
+   "Munguzá",
+   "Mugunzá",
+   "Manguzá",
+   "Mucunzá",
+   "Chá de burro",
+   "Canjicão",
+   "Canjica branca",
+   "Canjica doce",
+   "Mungunzá doce",
+   "Munguzá doce",
+   "Mugunzá doce",
+   "Mangunzá"
+  ],
+  "tema": "doce das regiões do Brasil",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sou boa quentinha no inverno e gelada no dia seguinte.",
+    1
+   ],
+   [
+    "Sou comida de colher.",
+    1
+   ],
+   [
+    "Dou trabalho à panela de pressão.",
+    1
+   ],
+   [
+    "Cresço na panela, e sempre sobra para o vizinho.",
+    1
+   ],
+   [
+    "Avó costuma acertar meu ponto sem medir nada.",
+    1
+   ],
+   [
+    "Já passei de sobremesa a café da manhã sem pedir licença.",
+    1
+   ],
+   [
+    "Fico de molho de um dia para o outro antes de ir ao fogo.",
+    2
+   ],
+   [
+    "Peça por mim no Recife e pode chegar um creme amarelo de milho-verde.",
+    2
+   ],
+   [
+    "Num dos meus apelidos regionais, viro a bebida quente de um bicho orelhudo.",
+    2
+   ],
+   [
+    "Barraquinha de festa junina me serve em copinho.",
+    2
+   ],
+   [
+    "Canela em pó é meu chapéu.",
+    2
+   ],
+   [
+    "Amendoim, coco e leite condensado brigam por um lugar em mim.",
+    2
+   ],
+   [
+    "No plural, sou gíria para os dentes.",
+    2
+   ],
+   [
+    "No candomblé, sou comida oferecida a Oxalá.",
+    2
+   ],
+   [
+    "No sertão nordestino, tenho versão salgada, com carne de porco.",
+    2
+   ],
+   [
+    "Sou sobremesa vinda do milharal, mas não sou pamonha nem bolo.",
+    3
+   ],
+   [
+    "Em boa parte do Nordeste, troco de nome e começo com a letra M.",
+    3
+   ],
+   [
+    "Sou branquinha, cremosa e cheia de grãos macios.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://www.cnnbrasil.com.br/viagemegastronomia/gastronomia/canjica-ou-curau-veja-por-que-os-pratos-juninos-tem-nomes-diferentes-pelo-pais/",
+   "https://www.uol.com.br/nossa/noticias/redacao/2024/06/26/curau-canjica-e-mungunza-nomes-de-pratos-juninos-se-embaralham-pelo-pais.htm",
+   "https://michaelis.uol.com.br/moderno-portugues/busca/portugues-brasileiro/canjica",
+   "https://festival.si.edu/blog/recipes-for-brazilian-festa-junina-amala-canjica"
+  ],
+  "nota": "Curau não entra em ac de propósito: é outro doce (milho-verde), embora no Nordeste ele se chame canjica.",
+  "conhecida": 20,
+  "ax": [
+   "canjica de milho"
+  ]
+ },
+ {
+  "id": "cm-11",
+  "cat": "coisa",
+  "r": "Pequi",
+  "ac": [
+   "Piqui",
+   "O pequi",
+   "Pequis",
+   "Pequizeiro"
+  ],
+  "tema": "comida do Centro-Oeste e do norte de Minas",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Quem me ama repete; quem não me ama abre a janela.",
+    1
+   ],
+   [
+    "Sou verde por fora e amarelo por dentro.",
+    1
+   ],
+   [
+    "Viro óleo, licor, conserva e até picolé.",
+    1
+   ],
+   [
+    "Caio de maduro, e é no chão que se cata o melhor de mim.",
+    1
+   ],
+   [
+    "Minha melhor época é a das chuvas, perto da virada do ano.",
+    1
+   ],
+   [
+    "Turista me prova por coragem e volta por gosto, ou não volta mais.",
+    1
+   ],
+   [
+    "Dentro do meu caroço mora uma castanha que se come.",
+    1
+   ],
+   [
+    "Meu cheiro chega à sala antes de mim.",
+    2
+   ],
+   [
+    "Nasço no Cerrado.",
+    2
+   ],
+   [
+    "Montes Claros, em Minas Gerais, faz uma festa nacional para mim.",
+    2
+   ],
+   [
+    "Meu nome é de origem tupi, e minha árvore batizou uma cidade do Tocantins.",
+    2
+   ],
+   [
+    "Morcegos visitam minhas flores e garantem meus frutos.",
+    2
+   ],
+   [
+    "Em 2022, a Embrapa e a Emater de Goiás lançaram uma versão minha sem espinhos.",
+    2
+   ],
+   [
+    "Sou fruta, mas me comem no almoço, com sal.",
+    2
+   ],
+   [
+    "Se eu grudar na sua língua, chame alguém com uma pinça.",
+    2
+   ],
+   [
+    "Me roa com calma. Quem me morde se arrepende.",
+    3
+   ],
+   [
+    "Escondo um monte de espinhos fininhos debaixo da polpa.",
+    3
+   ],
+   [
+    "Em Goiás, sou quase sobrenome do arroz e da galinhada.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://goias.gov.br/emater/emater-e-embrapa-cerrados-lancam-pequi-sem-espinhos/",
+   "https://www.infoteca.cnptia.embrapa.br/bitstream/doc/548665/1/doc54.pdf",
+   "https://infoteca.cnptia.embrapa.br/infoteca/handle/doc/1159508",
+   "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1148242/1/Cultivares-do-Pequizeiro-E-BOOK.pdf",
+   "https://cultura.montesclaros.mg.gov.br/cultura/festa-nacional-do-pequi",
+   "https://biblioteca.ibge.gov.br/biblioteca-catalogo.html?id=33906&view=detalhes"
+  ],
+  "conhecida": 14,
+  "ax": [
+   "pequi de goiás",
+   "fruta pequi",
+   "pequi do cerrado"
+  ]
+ },
+ {
+  "id": "cm-12",
+  "cat": "coisa",
+  "r": "Cuca alemã",
+  "ac": [
+   "Cuca",
+   "Cucas",
+   "A cuca",
+   "Cuca alemã",
+   "Cuca de banana",
+   "Cuca de uva",
+   "Kuchen",
+   "Streuselkuchen",
+   "Cuque",
+   "Cuques",
+   "O cuque",
+   "Cuque de banana",
+   "Cuque de uva",
+   "Cuque alemão",
+   "cuca recheada",
+   "pão cuca"
+  ],
+  "tema": "comida do Sul do Brasil",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Combino com café da tarde.",
+    1
+   ],
+   [
+    "Posso ser baixinha ou alta, conforme a família que me faz.",
+    1
+   ],
+   [
+    "Na receita antiga, levo fermento e paciência: cresço antes de ir ao forno.",
+    1
+   ],
+   [
+    "Tem quem roube só a parte de cima.",
+    1
+   ],
+   [
+    "Deixo migalhas que denunciam quem me atacou.",
+    1
+   ],
+   [
+    "Vou de presente para a casa dos outros, e só a forma volta.",
+    1
+   ],
+   [
+    "Só tenho quatro letras, e duas são iguais.",
+    1
+   ],
+   [
+    "Sou doce, mas no Rio Grande do Sul já casei com linguiça.",
+    2
+   ],
+   [
+    "Cheguei ao Sul do Brasil na bagagem de imigrantes, no século 19.",
+    2
+   ],
+   [
+    "Sou presença garantida em café colonial.",
+    2
+   ],
+   [
+    "Rolante, no Rio Grande do Sul, faz uma festa só para mim.",
+    2
+   ],
+   [
+    "Em 2025, meu modo de fazer artesanal virou patrimônio cultural imaterial gaúcho.",
+    2
+   ],
+   [
+    "Maçã, goiabada, coco, doce de leite: aceito quase todo recheio.",
+    2
+   ],
+   [
+    "Meu nome é um jeito brasileiro de falar uma palavra estrangeira que quer dizer bolo.",
+    2
+   ],
+   [
+    "Feira e festa de comunidade no interior do Sul costumam me vender.",
+    2
+   ],
+   [
+    "Minha cobertura é uma farofa doce e crocante.",
+    3
+   ],
+   [
+    "Fora da cozinha, meu nome quer dizer cabeça.",
+    3
+   ],
+   [
+    "Tenho nome de vilã do folclore, mas ninguém foge de mim na mesa do café.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://www.estado.rs.gov.br/modo-de-fazer-cuca-artesanal-e-reconhecido-como-patrimonio-cultural-imaterial-do-rs",
+   "https://www.turismo.rs.gov.br/turismo/evento",
+   "https://www.abcmais.com/brasil/rio-grande-do-sul/o-jeito-de-fazer-cuca-e-riqueza-que-rolante-herdou-dos-imigrantes/",
+   "https://revistaestilozaffari.com.br/cuca-e-tradicao-afeto-sabor/",
+   "https://brasilescola.uol.com.br/folclore/cuca.htm",
+   "https://admin.cultura.rs.gov.br/upload/arquivos/202412/04114048-parecer-n-011-2024-iphae-proa-231100-0002063-9-parecer-cuca-rolante.pdf"
+  ],
+  "conhecida": 19,
+  "ax": [
+   "cuca de farofa",
+   "bolo cuca",
+   "cuca doce"
+  ]
+ },
+ {
+  "id": "cm-13",
+  "cat": "coisa",
+  "r": "Tacacá",
+  "ac": [
+   "O tacacá",
+   "Tacacás",
+   "Tacaca",
+   "Takacá",
+   "Tacaká",
+   "Takaká",
+   "tacaca do norte",
+   "tacacá do pará"
+  ],
+  "tema": "comida do Norte do Brasil",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Sou servido bem quente, até num calor de rachar.",
+    1
+   ],
+   [
+    "Minha hora é o fim da tarde.",
+    1
+   ],
+   [
+    "Quase sempre me compram na rua, numa banca que o freguês conhece há anos.",
+    1
+   ],
+   [
+    "Tenho raiz indígena.",
+    1
+   ],
+   [
+    "Sopa ou bebida? Quem me ama nem discute.",
+    1
+   ],
+   [
+    "Faço suar quem me toma, e ninguém reclama.",
+    1
+   ],
+   [
+    "Tradicionalmente dispenso prato e colher: me tomam direto da cuia.",
+    2
+   ],
+   [
+    "Levo camarão seco.",
+    2
+   ],
+   [
+    "Levo tucupi, o caldo amarelo tirado da mandioca-brava.",
+    2
+   ],
+   [
+    "Em 2025, o ofício de quem me prepara foi reconhecido como Patrimônio Cultural do Brasil.",
+    2
+   ],
+   [
+    "Meu nome só tem uma vogal, repetida três vezes.",
+    2
+   ],
+   [
+    "Em 2023, fiquei em primeiro lugar na lista de comidas em alta do Google no Brasil.",
+    2
+   ],
+   [
+    "Misturo um caldo azedinho com uma goma que parece cola.",
+    2
+   ],
+   [
+    "Um palitinho ajuda a pescar o que boia em mim.",
+    2
+   ],
+   [
+    "Uma folha chamada jambu nada no meu caldo.",
+    2
+   ],
+   [
+    "Deixo a boca dormente, e é de propósito.",
+    3
+   ],
+   [
+    "Joelma me colocou numa música que virou febre nas redes em 2023.",
+    3
+   ],
+   [
+    "Belém do Pará é meu endereço mais famoso.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://bcr.iphan.gov.br/bens-culturais/oficio-de-tacacazeira/",
+   "https://www.gov.br/iphan/pt-br/assuntos/noticias/iphan-reconhece-oficio-das-tacacazeiras-como-patrimonio-cultural-do-brasil",
+   "https://pt.wikipedia.org/wiki/Voando_pro_Par%C3%A1",
+   "https://billboard.com.br/como-joelma-fez-do-tacaca-a-comida-mais-buscada-no-google-em-2023/",
+   "https://www1.folha.uol.com.br/comida/2023/11/tacaca-prato-tipico-paraense-atinge-pico-de-buscas-na-internet-veja-receita.shtml",
+   "https://www.uol.com.br/nossa/noticias/redacao/2023/12/11/eu-vou-tomar-um-tacaca-caldo-e-comida-mais-bombou-no-google-de-2023.htm"
+  ],
+  "conhecida": 14,
+  "ax": [
+   "tacacá da joelma",
+   "sopa tacaca",
+   "tacaca com jambu"
+  ]
+ },
+ {
+  "id": "cm-14",
+  "cat": "coisa",
+  "r": "Biscoito da sorte",
+  "ac": [
+   "Biscoitinho da sorte",
+   "Biscoitos da sorte",
+   "Biscoito chinês",
+   "Biscoito chinês da sorte",
+   "Bolacha da sorte",
+   "Bolachinha da sorte",
+   "Fortune cookie",
+   "Biscoitinho chinês",
+   "Biscoitinhos da sorte",
+   "Bolinho da sorte",
+   "Biscoito da fortuna",
+   "Cookie da sorte",
+   "Bolacha chinesa",
+   "biscoito da sorte chinês",
+   "Bolachinha chinesa"
+  ],
+  "tema": "comida do mundo",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sou dobrado ainda quente; se demorar, eu racho.",
+    1
+   ],
+   [
+    "Meu gosto é o que menos importa.",
+    1
+   ],
+   [
+    "Sou crocante e oco.",
+    1
+   ],
+   [
+    "Um jardim japonês de São Francisco, nos Estados Unidos, já me servia no começo do século 20.",
+    1
+   ],
+   [
+    "Venho embalado um a um.",
+    1
+   ],
+   [
+    "Meu formato lembra um pastelzinho que levou um susto.",
+    1
+   ],
+   [
+    "Digo a mesma coisa para você e para mais um monte de gente.",
+    1
+   ],
+   [
+    "Ninguém me pede: costumo vir junto com a conta.",
+    2
+   ],
+   [
+    "Quase todo mundo me liga à China, mas minhas raízes são japonesas.",
+    2
+   ],
+   [
+    "Em 2005, 110 apostadores foram premiados na loteria americana com números impressos em mim.",
+    2
+   ],
+   [
+    "Falo do futuro sem conhecer você.",
+    2
+   ],
+   [
+    "Tem quem guarde meu recado na carteira por anos.",
+    2
+   ],
+   [
+    "Em 1992, uma fábrica de Nova York tentou me vender na China e desistiu.",
+    2
+   ],
+   [
+    "Sou a sobremesa mais conselheira do restaurante.",
+    2
+   ],
+   [
+    "Costumo trazer uns números no verso, para quem gosta de apostar.",
+    2
+   ],
+   [
+    "Tenho recheio que não se come.",
+    3
+   ],
+   [
+    "Me quebram para ler.",
+    3
+   ],
+   [
+    "Minha receita leva farinha, açúcar e um palpite.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Fortune_cookie"
+  ],
+  "conhecida": 19,
+  "ax": [
+   "biscoito japones da sorte"
+  ]
+ },
+ {
+  "id": "cm-15",
+  "cat": "coisa",
+  "r": "Churros",
+  "ac": [
+   "Churro",
+   "Os churros",
+   "Churrinho",
+   "Churros de doce de leite",
+   "Churro de doce de leite",
+   "Churros recheado",
+   "Churro recheado",
+   "Xurros",
+   "Xurro",
+   "churros com doce de leite"
+  ],
+  "tema": "comida do mundo",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sujo o queixo de todo mundo.",
+    1
+   ],
+   [
+    "Na receita mais simples, minha massa é só farinha, água e sal.",
+    1
+   ],
+   [
+    "Recém-frito, sou uma alegria; frio, fico triste.",
+    1
+   ],
+   [
+    "Sou comprido e ando de mãos dadas com o guardanapo.",
+    1
+   ],
+   [
+    "No Brasil, uso nome de plural até quando sou um só.",
+    1
+   ],
+   [
+    "Festa de cidade, parque e saída de show: lá estou eu.",
+    1
+   ],
+   [
+    "Quem me morde com pressa queima a língua.",
+    1
+   ],
+   [
+    "Vivo num carrinho perto da praça, da praia ou da escola.",
+    2
+   ],
+   [
+    "Se eu fosse liso, podia estourar no óleo quente.",
+    2
+   ],
+   [
+    "Na Espanha, meu par é uma xícara de chocolate quente, bem grosso, de molhar.",
+    2
+   ],
+   [
+    "Em Madri, depois da festa da virada, muita gente enfrenta fila por mim.",
+    2
+   ],
+   [
+    "No Brasil, gosto de ter recheio de ponta a ponta.",
+    2
+   ],
+   [
+    "Em Portugal, tenho uma prima chamada fartura.",
+    2
+   ],
+   [
+    "Começo com as mesmas letras do churrasco, mas não vou para a brasa.",
+    2
+   ],
+   [
+    "O espanhol me come até no café da manhã.",
+    2
+   ],
+   [
+    "Saio da máquina com corte em forma de estrela.",
+    3
+   ],
+   [
+    "No seriado Chaves, Seu Madruga e Dona Florinda viraram sócios para me vender.",
+    3
+   ],
+   [
+    "Passo pelo óleo quente e depois rolo no açúcar com canela.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Churro",
+   "https://es.wikipedia.org/wiki/Churro",
+   "https://es.wikipedia.org/wiki/Chocolater%C3%ADa_San_Gin%C3%A9s",
+   "https://www.cope.es/actualidad/sociedad/todo-tiene-un-porque/noticias/por-que-los-churros-tienen-estrias-20220309_622911",
+   "https://www.hbomax.com/br/pt/show/48ddf985-85d7-4f51-815a-fa9d12933773/s6/e1-sociedade-parte-1/b624a19e-aea2-441e-ba5a-48388d44dbac",
+   "https://www.estadao.com.br/paladar/comida/churros-pelo-mundo-entenda-as-diferencas-entre-as-versoes-brasileira-espanhola-e-mexicana/"
+  ],
+  "conhecida": 20
+ },
+ {
+  "id": "cm-16",
+  "cat": "coisa",
+  "r": "Kimchi",
+  "ac": [
+   "O kimchi",
+   "Kimtchi",
+   "Quimchi",
+   "Quimtchi",
+   "Kim chi",
+   "Gimchi",
+   "Kimchee",
+   "Kinchi",
+   "Kimuchi",
+   "Kimche",
+   "Kimtche",
+   "Quimche",
+   "Kintchi",
+   "Quinchi",
+   "repolho apimentado",
+   "Kimti",
+   "Kimiti"
+  ],
+  "tema": "comida do mundo",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Vou à mesa no café, no almoço e no jantar.",
+    1
+   ],
+   [
+    "Sou de verdura, mas tenho cheiro que impõe respeito.",
+    1
+   ],
+   [
+    "Passo um tempo parado, só fermentando, para ficar bom.",
+    1
+   ],
+   [
+    "Meu dia é 22 de novembro.",
+    1
+   ],
+   [
+    "Minha receita muda de família para família: existem centenas de versões.",
+    1
+   ],
+   [
+    "Se me deixarem destampado, a geladeira inteira fica sabendo.",
+    1
+   ],
+   [
+    "Acompanho arroz, carne grelhada e macarrão.",
+    1
+   ],
+   [
+    "Minha base mais comum é a acelga.",
+    2
+   ],
+   [
+    "Pimenta vermelha é a minha maquiagem.",
+    2
+   ],
+   [
+    "Sou azedo, ardido e salgado ao mesmo tempo.",
+    2
+   ],
+   [
+    "Em muita casa de Seul, tenho uma geladeira só para mim.",
+    2
+   ],
+   [
+    "Antigamente, passava o inverno em potes de barro enterrados no quintal.",
+    2
+   ],
+   [
+    "Meu preparo em mutirão é patrimônio reconhecido pela Unesco desde 2013.",
+    2
+   ],
+   [
+    "Nem sempre fui ardido: a pimenta só chegou à minha terra depois das caravelas.",
+    2
+   ],
+   [
+    "Sou um primo distante do chucrute.",
+    2
+   ],
+   [
+    "Na hora da foto, os coreanos falam meu nome em vez de xis.",
+    3
+   ],
+   [
+    "Em 2008, ganhei versão espacial para viajar com a primeira astronauta da Coreia do Sul.",
+    3
+   ],
+   [
+    "Quem assiste a dorama já me viu em mil jantares.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Kimchi",
+   "https://en.wikipedia.org/wiki/Kimjang",
+   "https://www.mcst.go.kr/english/policy/kocis/newsView.jsp?pSeq=134",
+   "https://korea.stripes.com/travel/did-you-know-in-korea,-say-'kimchi'-when-posing-for-photos.html"
+  ],
+  "conhecida": 8,
+  "ax": [
+   "kimchi coreano"
+  ]
+ },
+ {
+  "id": "cm-17",
+  "cat": "coisa",
+  "r": "Bets, a brincadeira de rua",
+  "ac": [
+   "Jogo de bets",
+   "Bets",
+   "Bete",
+   "Betes",
+   "Jogo de bete",
+   "Jogar bets",
+   "Taco",
+   "Jogo de taco",
+   "Tacobol",
+   "Bete-ombro",
+   "Bets-ombro",
+   "Bets-lombo",
+   "Bete-lombo",
+   "Bente-altas",
+   "Bente altas",
+   "Pau na lata",
+   "Betis",
+   "Beti",
+   "Jogo de betes",
+   "Jogar bete",
+   "Jogar betes",
+   "Jogar taco",
+   "Betcha",
+   "Becha",
+   "Bets altas",
+   "Bente alta",
+   "taco na rua",
+   "jogar taco na rua",
+   "Jogo do taco",
+   "Tacos",
+   "Jogo de bete-ombro",
+   "Jogo de bente-altas",
+   "Bets de rua"
+  ],
+  "tema": "brincadeira de rua",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Bolinha no quintal do vizinho bravo é problema meu.",
+    1
+   ],
+   [
+    "Meu campo é a rua de casa.",
+    1
+   ],
+   [
+    "Cada cidade jura que a regra certa é a dela.",
+    1
+   ],
+   [
+    "Mudo de nome conforme o estado.",
+    1
+   ],
+   [
+    "Canela roxa faz parte.",
+    1
+   ],
+   [
+    "Acabo quando a mãe chama para o banho.",
+    1
+   ],
+   [
+    "Paro na hora quando alguém grita: carro!",
+    2
+   ],
+   [
+    "Peço duas duplas: uma defende e a outra arremessa.",
+    2
+   ],
+   [
+    "Lembro o críquete, esporte que os ingleses espalharam pelo mundo.",
+    2
+   ],
+   [
+    "Um cabo de vassoura já resolveu muita falta de equipamento.",
+    2
+   ],
+   [
+    "Minha bola costuma ser de tênis, bem velha, ou de borracha.",
+    2
+   ],
+   [
+    "Pegar a bolinha no ar, antes de quicar, pode decidir tudo.",
+    2
+   ],
+   [
+    "No Paraná, quem desiste de alguma coisa diz que vai me largar.",
+    2
+   ],
+   [
+    "Um círculo riscado no chão marca a minha base.",
+    2
+   ],
+   [
+    "Tirar a madeira da base sem pedir licença é um perigo.",
+    2
+   ],
+   [
+    "Meu alvo é uma casinha de gravetos ou uma garrafa pet em pé.",
+    3
+   ],
+   [
+    "Quem rebate longe corre e cruza as madeiras no meio do campo.",
+    3
+   ],
+   [
+    "Um dos meus nomes ganhou outro sentido na internet, e nisso eu nunca apostei.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Bete-ombro",
+   "https://www.propagandashistoricas.com.br/2014/01/brincadeiras-do-passado-taco-bets.html",
+   "https://www.tribunapr.com.br/cacadores-de-noticias/curitiba/nao-largam-os-bets/"
+  ],
+  "nota": "A palavra bets também lembra apostas; a resposta foi escrita como Jogo de bets para não confundir.",
+  "conhecida": 18
+ },
+ {
+  "id": "cm-18",
+  "cat": "coisa",
+  "r": "Bolinha de gude",
+  "ac": [
+   "Bolinhas de gude",
+   "Bola de gude",
+   "Bolas de gude",
+   "Gude",
+   "Bolita",
+   "Bolitas",
+   "Búrica",
+   "Burica",
+   "Bola de búrica",
+   "Burca",
+   "Burquinha",
+   "Búlica",
+   "Bila",
+   "Biloca",
+   "Bilosca",
+   "Birosca",
+   "Biroca",
+   "Baleba",
+   "Boleba",
+   "Fubeca",
+   "Ximbra",
+   "Cabeçulinha",
+   "Clica",
+   "Quilica",
+   "Berlinde",
+   "Bolica",
+   "Bulica",
+   "Búrico",
+   "Bolinha de búrica",
+   "Peca",
+   "Pinica",
+   "Pirosca",
+   "Chimbra",
+   "Cabiçulinha",
+   "Firo",
+   "jogar bolinha de gude",
+   "bolinha d gude"
+  ],
+  "tema": "brincadeira de quintal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Moro em saquinho, lata ou bolso de calça curta.",
+    1
+   ],
+   [
+    "Quem perdia voltava para casa com o bolso vazio.",
+    1
+   ],
+   [
+    "Se você me pisar no corredor, vai patinar.",
+    1
+   ],
+   [
+    "Troco de nome em muitos cantos do Brasil.",
+    1
+   ],
+   [
+    "Já fui motivo de briga, de troca e de amizade no recreio.",
+    1
+   ],
+   [
+    "Ando rolando por aí, mas não tenho rodas.",
+    1
+   ],
+   [
+    "A mais bonita da coleção ninguém tem coragem de apostar.",
+    1
+   ],
+   [
+    "Sou de vidro, mas nasci para levar pancada.",
+    2
+   ],
+   [
+    "Tenho um redemoinho colorido na barriga.",
+    2
+   ],
+   [
+    "Na Inglaterra, disputam meu campeonato mundial num pub, na Sexta-Feira Santa.",
+    2
+   ],
+   [
+    "Um refrigerante japonês chamado ramune me usa como tampa.",
+    2
+   ],
+   [
+    "Sou o barulhinho de dentro de muita lata de tinta spray.",
+    2
+   ],
+   [
+    "Tenho versões chamadas olho de gato, leiteira e carambola.",
+    2
+   ],
+   [
+    "No Pará e no Maranhão, tenho o mesmo nome de um brinquedo de penas.",
+    2
+   ],
+   [
+    "Antes de começar, a turma pergunta: é à vera ou à brinca?",
+    2
+   ],
+   [
+    "O polegar é o meu motor.",
+    3
+   ],
+   [
+    "No meu jogo clássico, tenho de entrar em três buraquinhos no chão de terra.",
+    3
+   ],
+   [
+    "Fui o quarto desafio da primeira temporada da série Round 6.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Bola_de_gude",
+   "https://educacaopublica.cecierj.edu.br/artigos/2/1/bolinhas-de-gude",
+   "https://periodicos.ufpb.br/index.php/actas/article/download/61326/35316/179520",
+   "https://www.bbc.co.uk/news/articles/cq594lwp384o",
+   "https://en.wikipedia.org/wiki/Codd-neck_bottle",
+   "https://en.wikipedia.org/wiki/Spray_paint",
+   "https://www.estrelando.com.br/foto/2025/06/27/relembre-cada-um-dos-jogos-que-apareceram-em-round-6-309080",
+   "https://books.scielo.org/id/vr2dr/pdf/ribeiro-9788523211851-14.pdf",
+   "https://www.em.com.br/galeria/2026/07/72b7468348-bolinhas-de-gude-conheca-a-origem-as-tradicoes-e-as-principais-formas-de-jogar.html",
+   "https://www.touchelivros.com.br/bola-ou-bulica/"
+  ],
+  "nota": "Peteca (nome no Pará, Maranhão e Piauí) ficou fora de ac porque no resto do país é outro brinquedo; se alguém de lá disser, vale.",
+  "conhecida": 20,
+  "ax": [
+   "bolinha de vidro",
+   "jogo de bolinha de gude",
+   "jogo de gude"
+  ]
+ },
+ {
+  "id": "cm-19",
+  "cat": "coisa",
+  "r": "Pão de alho",
+  "ac": [
+   "Pães de alho",
+   "Pãozinho de alho",
+   "Pão com alho",
+   "O pão de alho",
+   "Garlic bread",
+   "Pãezinhos de alho",
+   "Pão d'alho",
+   "pao de alho assado",
+   "pão di alho"
+  ],
+  "tema": "churrasco",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Por fora, crocante; por dentro, cremoso.",
+    1
+   ],
+   [
+    "Queimo num piscar de olhos se o churrasqueiro se distrair.",
+    1
+   ],
+   [
+    "Às vezes venho com queijo escondido.",
+    1
+   ],
+   [
+    "Um só nunca basta.",
+    1
+   ],
+   [
+    "Custo bem menos que a carne e faço quase o mesmo sucesso.",
+    1
+   ],
+   [
+    "Chego cedo, para enganar a fome da turma.",
+    1
+   ],
+   [
+    "Café da manhã não é a minha praia.",
+    1
+   ],
+   [
+    "Vou para a grelha sem ser carne.",
+    2
+   ],
+   [
+    "Costumo sumir da tábua antes da picanha.",
+    2
+   ],
+   [
+    "No mercado, me vendem em bandeja, prontinho para a brasa.",
+    2
+   ],
+   [
+    "Vegetariano em churrasco conta comigo.",
+    2
+   ],
+   [
+    "Deixo lembrança na boca até o dia seguinte.",
+    2
+   ],
+   [
+    "Nos Estados Unidos, sou companhia clássica de macarrão.",
+    2
+   ],
+   [
+    "Minha parente italiana se chama bruschetta.",
+    2
+   ],
+   [
+    "Levo manteiga ou maionese para não ressecar.",
+    2
+   ],
+   [
+    "Espanto vampiro e paquera.",
+    3
+   ],
+   [
+    "Minha massa é de trigo, mas quem me dá fama é um dente.",
+    3
+   ],
+   [
+    "Meu nome junta o que sai do forno de manhã cedo e o que nasce em cabeça, embaixo da terra.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Garlic_bread",
+   "https://pt.wikipedia.org/wiki/P%C3%A3o_de_alho"
+  ],
+  "conhecida": 20,
+  "ax": [
+   "pão de alho do churrasco"
+  ]
+ },
+ {
+  "id": "cm-20",
+  "cat": "coisa",
+  "r": "Cabo de guerra",
+  "ac": [
+   "Cabo-de-guerra",
+   "O cabo de guerra",
+   "Puxar corda",
+   "Puxar a corda",
+   "Puxa-corda",
+   "Puxa corda",
+   "Cabo da guerra",
+   "Puxar o cabo",
+   "cabo d guerra",
+   "corda de guerra",
+   "Cabo de força",
+   "O cabo de força"
+  ],
+  "tema": "brincadeira de quintal",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Sou clássico de gincana de escola.",
+    1
+   ],
+   [
+    "Exijo músculo, mas sem ritmo ele não adianta nada.",
+    1
+   ],
+   [
+    "Peço dois times e nenhuma bola.",
+    1
+   ],
+   [
+    "Na grama, fico melhor do que no cimento.",
+    1
+   ],
+   [
+    "Apesar do nome, sirvo para fazer amigos.",
+    1
+   ],
+   [
+    "Duro poucos minutos e deixo o braço dolorido a semana inteira.",
+    1
+   ],
+   [
+    "Viro comparação quando dois lados não cedem numa discussão.",
+    1
+   ],
+   [
+    "Fui esporte olímpico de 1900 a 1920.",
+    2
+   ],
+   [
+    "Nos Jogos de Londres, em 1908, meu ouro ficou com policiais da própria cidade.",
+    2
+   ],
+   [
+    "Um lenço amarrado bem no meio mostra quem está vencendo.",
+    2
+   ],
+   [
+    "Deixo a palma da mão ardendo.",
+    2
+   ],
+   [
+    "Meu segredo está no calcanhar fincado e no grito ensaiado.",
+    2
+   ],
+   [
+    "O mais pesado da turma costuma ser escolhido primeiro.",
+    2
+   ],
+   [
+    "Cachorro adora fazer uma versão de mim com o dono e um pano velho.",
+    2
+   ],
+   [
+    "Em Naha, no Japão, uso uma peça de 200 metros e 40 toneladas.",
+    2
+   ],
+   [
+    "Em mim, vence quem anda para trás.",
+    3
+   ],
+   [
+    "Fui o terceiro desafio da primeira temporada da série Round 6.",
+    3
+   ],
+   [
+    "Se um lado soltar de brincadeira, o outro cai sentado.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Tug_of_war",
+   "https://en.wikipedia.org/wiki/Tug_of_war_at_the_Summer_Olympics",
+   "https://www.estrelando.com.br/foto/2025/06/27/relembre-cada-um-dos-jogos-que-apareceram-em-round-6-309080",
+   "https://www.naha-otsunahiki.org/festival.php",
+   "https://www.almanaquedaculturacorporal.com.br/post/cabo-de-for%C3%A7a"
+  ],
+  "conhecida": 20,
+  "ax": [
+   "brincadeira cabo de guerra",
+   "jogo da corda",
+   "jogo de puxar corda"
+  ]
+ },
+ {
+  "id": "cm-21",
+  "cat": "coisa",
+  "r": "Língua de sogra",
+  "ac": [
+   "Língua-de-sogra",
+   "Línguas de sogra",
+   "Língua da sogra",
+   "Apito de festa",
+   "Apito língua de sogra",
+   "Corneta de festa",
+   "Cornetinha de festa",
+   "Apitinho de festa",
+   "linguinha de sogra",
+   "lingua de sogra de festa",
+   "lingua d sogra",
+   "Apito que desenrola"
+  ],
+  "tema": "objeto de festa",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Volto sozinha para o meu lugar.",
+    1
+   ],
+   [
+    "Criança me ganha; adulto se arrepende.",
+    1
+   ],
+   [
+    "Combino com chapeuzinho de papelão.",
+    1
+   ],
+   [
+    "Custo pouco e duro uma tarde.",
+    1
+   ],
+   [
+    "No dia seguinte, me acham amassada embaixo do sofá.",
+    1
+   ],
+   [
+    "Sirvo para parabéns, Carnaval e virada do ano.",
+    1
+   ],
+   [
+    "Tenho cores e listras, mas nenhuma nota musical certa.",
+    1
+   ],
+   [
+    "Vivo enrolada.",
+    2
+   ],
+   [
+    "Meu som fica entre o pato e o trombone.",
+    2
+   ],
+   [
+    "Costumo vir no saquinho de lembrancinhas do aniversário.",
+    2
+   ],
+   [
+    "Dou nome popular a uma planta que muita gente chama de espada-de-são-jorge.",
+    2
+   ],
+   [
+    "Em Portugal, meu nome é de uma bolacha fininha e enrolada que se vende na praia.",
+    2
+   ],
+   [
+    "Sou de papel e não aguento muita baba.",
+    2
+   ],
+   [
+    "No Japão, pesquisadores já me usaram para testar o fôlego de idosos.",
+    2
+   ],
+   [
+    "Sou ótima para cutucar o rosto de quem está distraído.",
+    2
+   ],
+   [
+    "Só me estico quando alguém assopra.",
+    3
+   ],
+   [
+    "Meu nome faz piada com a mãe da esposa ou do marido.",
+    3
+   ],
+   [
+    "Pareço o bote do camaleão: vou, toco e volto.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Party_horn",
+   "https://www.infopedia.pt/dicionarios/lingua-portuguesa/l%C3%ADngua%20de%20sogra",
+   "https://pt.wikipedia.org/wiki/Dracaena_trifasciata"
+  ],
+  "conhecida": 17,
+  "ax": [
+   "apito de aniversário"
+  ]
+ }
+]

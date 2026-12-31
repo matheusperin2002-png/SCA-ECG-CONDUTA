@@ -1,0 +1,5 @@
+ferramentas/node_modules/
+dist/
+teste/saida/
+cartas/todas.json
+__pycache__/

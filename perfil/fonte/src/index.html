@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Perfil da Virada</title>
+<meta name="claude:search" content="Jogo de adivinhar por dicas para jogar em família na noite de réveillon, em português. Cada carta esconde uma pessoa, um lugar, uma coisa, um ano ou algo digital; quem está na vez colhe uma laranja numerada, ouve a dica e dá um palpite, e quanto menos dicas, mais casas o peão anda num tabuleiro 3D. Dá para jogar em equipes num celular só ou contra a máquina. Quiz de festa, jogo de tabuleiro e de perguntas, com visual de lago à noite, fogos e laranjas.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#052f37">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<!--SOCIAL-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23052f37'/%3E%3Ccircle cx='32' cy='37' r='21' fill='%23ff8a1f'/%3E%3Cpath d='M31 18C30 9 38 5 50 7c0 9-8 14-19 11z' fill='%237cc95f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!--ESTILO-->
+</head>
+<body data-tela="abrindo">
+<div id="app">
+  <header id="topo"></header>
+  <div id="avisos" role="status"></div>
+  <main id="tela" tabindex="-1"><div class="abrindo"><h1>Perfil da Virada</h1><p>Abrindo o jogo.</p></div></main>
+</div>
+<section id="palco" hidden aria-label="Tabuleiro">
+  <header id="palco-topo"></header>
+  <div id="tabuleiro"></div>
+  <div id="palco-avisos" role="status"></div>
+  <div id="palco-baixo" tabindex="-1"></div>
+</section>
+<div id="camada"></div>
+<div id="pane" role="alertdialog" aria-label="Algo deu errado" hidden>
+  <div><h2>Algo travou na página</h2><p id="pane-txt">A partida está guardada neste aparelho.</p><button type="button" id="pane-ok" class="b prim">Continuar a partida</button></div>
+</div>
+<script>
+// Se um erro de script escapar, a tela não fica branca: aparece um aviso que recarrega e volta para a partida.
+(function () {
+  var mostrou = false;
+  var tentou = 0;
+  // Navegadores de dentro de aplicativos e extensões põem na página script que falha sozinho. Só interessa o erro do jogo.
+  var deFora = /_AutofillCallbackHandler|webkit\.messageHandlers|__gCrWeb|gCrWeb|instantSearchSDK|zaloJSV2|ceCurrentVideo|_pcmBridge|fbNavigation|WeixinJSBridge/;
+  function doJogo(e, onde) {
+    if (deFora.test(e.message || '')) return false;
+    if (/(jogo|motor|robo|rede|arte|cartas|mqtt(\.min)?)\.js/.test(onde)) return true;
+    return !!e.filename && e.filename.split(/[?#]/)[0] === location.href.split(/[?#]/)[0] && (e.lineno || 0) > 20;
+  }
+  function mostra() {
+    if (mostrou) return;
+    mostrou = true;
+    var logo = false;
+    try { logo = Date.now() - (+localStorage.getItem('perfil-virada/pane') || 0) < 15000; } catch (e) {}
+    if (logo) {
+      document.getElementById('pane-txt').textContent = 'Travou de novo. A partida segue guardada, e dá para começar outra pela tela inicial.';
+      document.getElementById('pane-ok').textContent = 'Voltar ao início';
+    }
+    var semGuarda = !!(window.PERFIL_GUARDA && !window.PERFIL_GUARDA());
+    if (semGuarda && !logo) document.getElementById('pane-txt').textContent = 'Este navegador não guarda a partida. Não feche a página: toque no botão para tentar seguir de onde parou.';
+    document.getElementById('pane').hidden = false;
+    document.getElementById('pane-ok').onclick = function () {
+      if (semGuarda && !logo && ++tentou < 3) { document.getElementById('pane').hidden = true; mostrou = false; return; }   // recarregar perderia a partida
+      try {
+        if (logo) localStorage.removeItem('perfil-virada/pane');
+        else { localStorage.setItem('perfil-virada/pane', String(Date.now())); localStorage.setItem('perfil-virada/retoma', '1'); }
+      } catch (e) {}
+      location.reload();
+    };
+  }
+  window.PERFIL_PANE = mostra;
+  window.addEventListener('error', function (e) {
+    var onde = String(e.filename || '') + ' ' + String(e.error && e.error.stack || '');
+    if (/ResizeObserver/.test(e.message || '')) return;
+    if (/tabuleiro\.js|three(\.min)?\.js/.test(onde)) { if (window.PERFIL_TABULEIRO_FALHOU) window.PERFIL_TABULEIRO_FALHOU(); return; }
+    if (e.target && e.target !== window && e.target.tagName) { if (e.target.tagName === 'SCRIPT' && !/tabuleiro|three/.test(e.target.src || '')) mostra(); return; }
+    if (doJogo(e, onde)) mostra();
+  }, true);
+})();
+</script>
+<!--SCRIPTS-->
+<script>
+// As letras vêm por último e sem segurar nada: com a internet lotada, o jogo abre com a letra do aparelho e troca depois.
+(function () { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Asap:wdth,wght@75..125,400..800&family=Sansita:wght@800;900&display=swap'; document.head.appendChild(l); })();
+</script>
+</body>
+</html>

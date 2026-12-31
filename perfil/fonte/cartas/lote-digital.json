@@ -1,0 +1,3490 @@
+[
+ {
+  "id": "dg-01",
+  "cat": "digital",
+  "r": "Áudio longo",
+  "ac": [
+   "áudio de cinco minutos",
+   "áudio de 5 minutos",
+   "áudio comprido",
+   "áudio gigante",
+   "áudio enorme",
+   "áudio grande",
+   "áudio",
+   "áudio demorado",
+   "mensagem de voz",
+   "mensagem de voz longa",
+   "áudio longo demais",
+   "áudio muito longo",
+   "áudio de dez minutos",
+   "áudio de 10 minutos",
+   "áudio de WhatsApp",
+   "áudio do WhatsApp",
+   "áudio de zap",
+   "áudio do zap",
+   "áudio longo de WhatsApp",
+   "mensagem de áudio",
+   "mensagem de áudio longa",
+   "áudio que não acaba",
+   "áudio no whatsapp",
+   "audião"
+  ],
+  "tema": "manias de celular",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Costumo aparecer quando a pessoa está com preguiça de digitar.",
+    2
+   ],
+   [
+    "Muita gente só me encara com fone de ouvido.",
+    1
+   ],
+   [
+    "Tem quem me acelere, e aí eu pareço narrador de corrida de cavalo.",
+    3
+   ],
+   [
+    "Às vezes começo com: oi, tudo bem, então, deixa eu te contar.",
+    2
+   ],
+   [
+    "Assusto quem está no meio de uma reunião.",
+    1
+   ],
+   [
+    "Meu apelido de deboche é podcast.",
+    3
+   ],
+   [
+    "Posso ter cachorro latindo, panela chiando e moto passando ao fundo.",
+    2
+   ],
+   [
+    "Tia adora me mandar. Sobrinho adora me adiar.",
+    1
+   ],
+   [
+    "Quem me recebe olha primeiro a duração e depois suspira.",
+    3
+   ],
+   [
+    "Em 2024, o fundador da Meta disse que o Brasil manda quatro vezes mais parentes meus que qualquer outro país.",
+    2
+   ],
+   [
+    "Sirvo para fofoca, receita, desabafo e caminho até a chácara.",
+    1
+   ],
+   [
+    "Desde o fim de 2024, um aplicativo de conversa sabe me transformar em texto.",
+    3
+   ],
+   [
+    "Costumo esconder a informação importante bem no finalzinho.",
+    2
+   ],
+   [
+    "No ônibus, sem fone, eu viro assunto de todos os passageiros.",
+    1
+   ],
+   [
+    "Quem me grava anda pela casa, lava louça e atende o portão.",
+    2
+   ],
+   [
+    "Exijo paciência de quem me recebe e fôlego de quem me faz.",
+    1
+   ],
+   [
+    "Meu microfonezinho muda de cor quando finalmente me escutam.",
+    2
+   ],
+   [
+    "No meio de mim costuma aparecer um: peraí que chegou gente.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://canaltech.com.br/apps/whatsapp-brasil-envia-4-vezes-mais-audio-do-que-outros-paises-diz-zuckerberg-292037/",
+   "https://blog.whatsapp.com/making-voice-messages-better",
+   "https://blog.whatsapp.com/introducing-voice-message-transcripts?lang=pt",
+   "https://faq.whatsapp.com/665923838265756/?cms_platform=android&locale=pt_BR",
+   "https://www.pocket-lint.com/apps/news/whatsapp/157188-what-is-whatsapp-fast-playback-and-how-to-speed-up-voice-messages/"
+  ],
+  "nota": "",
+  "conhecida": 20
+ },
+ {
+  "id": "dg-02",
+  "cat": "digital",
+  "r": "Grupo da família",
+  "ac": [
+   "grupo de família",
+   "grupo familiar",
+   "o grupo da família",
+   "grupo da família no WhatsApp",
+   "grupo da família no zap",
+   "grupo do WhatsApp da família",
+   "grupo dos parentes",
+   "grupo da família no whats",
+   "grupo do whats da família",
+   "grupo do zap da família",
+   "zap da família",
+   "whatsapp da família",
+   "whats da família",
+   "grupo de whatsapp da família",
+   "grupo de família do whatsapp",
+   "família no whatsapp"
+  ],
+  "tema": "manias de celular",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Quando alguém faz aniversário, eu me encho de bolo, balão e parabéns.",
+    2
+   ],
+   [
+    "Junto gente que mora longe sem gastar um litro de gasolina.",
+    1
+   ],
+   [
+    "Em mim se decide quem leva a maionese no domingo.",
+    3
+   ],
+   [
+    "Podem me silenciar por oito horas, por uma semana ou para sempre.",
+    2
+   ],
+   [
+    "Tenho gente que nunca fala e gente que nunca para.",
+    1
+   ],
+   [
+    "Genro entra em mim como quem pisa em ovos.",
+    3
+   ],
+   [
+    "Sair de mim dá mais assunto que entrar.",
+    2
+   ],
+   [
+    "Política e futebol me deixam com o clima pesado.",
+    1
+   ],
+   [
+    "Tenho administrador, mas quem manda mesmo é quem tem mais cabelo branco.",
+    3
+   ],
+   [
+    "Acordo cedo: antes das sete já tem gente me dando bom-dia.",
+    2
+   ],
+   [
+    "Vivo recebendo foto de almoço, de neném e de cachorro.",
+    1
+   ],
+   [
+    "Meu nome às vezes é só um sobrenome com um coraçãozinho do lado.",
+    3
+   ],
+   [
+    "Minha foto costuma ser de uma festa em que metade saiu de olho fechado.",
+    2
+   ],
+   [
+    "Quem se muda para outro país continua me visitando todo dia.",
+    1
+   ],
+   [
+    "Numa pesquisa de 2022, três em cada quatro brasileiros que usam zap disseram participar de um como eu.",
+    2
+   ],
+   [
+    "Quando fico quieto demais, alguém desconfia.",
+    1
+   ],
+   [
+    "Fico agitado em dezembro, na hora do sorteio do amigo-secreto.",
+    2
+   ],
+   [
+    "Quase sempre tenho um irmão gêmeo sem o aniversariante, para combinar a surpresa.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://static.poder360.com.br/2022/12/Panorama-Mensageria-AGO22-FINAL.pdf",
+   "https://faq.whatsapp.com/694350718331007/?cms_platform=android&locale=en_US"
+  ],
+  "nota": "",
+  "conhecida": 20
+ },
+ {
+  "id": "dg-03",
+  "cat": "digital",
+  "r": "Digitando",
+  "ac": [
+   "digitando...",
+   "está digitando",
+   "tá digitando",
+   "aviso de digitando",
+   "três pontinhos",
+   "os três pontinhos",
+   "alguém digitando",
+   "indicador de digitação",
+   "escrevendo",
+   "está escrevendo",
+   "tá escrevendo",
+   "alguém escrevendo",
+   "fulano está digitando",
+   "ele está digitando",
+   "ela está digitando",
+   "digitando mensagem",
+   "status digitando",
+   "três bolinhas",
+   "as três bolinhas",
+   "bolinhas pulando",
+   "pontinhos",
+   "reticências",
+   "balãozinho de digitando",
+   "typing",
+   "os 3 pontinhos",
+   "3 pontinhos",
+   "digitando no zap"
+  ],
+  "tema": "avisos de tela",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Apareço quando o outro resolve mexer os dedos.",
+    2
+   ],
+   [
+    "Sou feito de puro suspense.",
+    1
+   ],
+   [
+    "Posso durar um minuto inteiro e render só um ok.",
+    3
+   ],
+   [
+    "Uma das minhas primeiras versões nasceu na IBM, nos anos 1990, para acabar com a gritaria no escritório.",
+    2
+   ],
+   [
+    "Não faço barulho, mas deixo muita gente sem piscar.",
+    1
+   ],
+   [
+    "Apareço, sumo, apareço de novo, e quem me vê perde o fôlego.",
+    3
+   ],
+   [
+    "Prometo novidade, mas não conto qual.",
+    2
+   ],
+   [
+    "Combino com ansiedade, flerte e pedido de desculpa.",
+    1
+   ],
+   [
+    "Meu irmão mais falante é o gravando áudio.",
+    3
+   ],
+   [
+    "Quem brigou com o namorado me encara como fim de novela.",
+    2
+   ],
+   [
+    "Dou esperança a quem espera.",
+    1
+   ],
+   [
+    "No WhatsApp, eu ficava embaixo do nome da pessoa. No fim de 2024, desci para o pé da conversa.",
+    3
+   ],
+   [
+    "Às vezes eu paro e nada chega. Aí começam as teorias.",
+    2
+   ],
+   [
+    "Existo por poucos segundos de cada vez.",
+    1
+   ],
+   [
+    "Avós conseguem me manter aceso por um tempão.",
+    2
+   ],
+   [
+    "Dependo de internet para dar sinal de vida.",
+    1
+   ],
+   [
+    "Sou gerúndio.",
+    2
+   ],
+   [
+    "Numa conversa cara a cara, eu seria aquela puxada de ar antes de falar.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://www.linkedin.com/pulse/story-someones-typing-jerry-cuomo",
+   "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5990887",
+   "https://slate.com/technology/2014/02/typing-indicator-in-chat-i-built-it-and-im-not-sorry.html",
+   "https://aliveinsocialmedia.substack.com/p/a-story-of-three-dots-and-typing",
+   "https://www.xataka.com.mx/aplicaciones/whatsapp-estrena-novedad-que-cambia-para-siempre-chats-como-vemos-que-gente-no-esta-escribiendo"
+  ],
+  "nota": "",
+  "conhecida": 19
+ },
+ {
+  "id": "dg-04",
+  "cat": "digital",
+  "r": "Visto azul",
+  "ac": [
+   "dois tiques azuis",
+   "tique azul",
+   "tiques azuis",
+   "tracinhos azuis",
+   "dois tracinhos azuis",
+   "risquinhos azuis",
+   "dois risquinhos azuis",
+   "dois risquinhos",
+   "dois tracinhos",
+   "visualizado",
+   "visto",
+   "confirmação de leitura",
+   "visualizou e não respondeu",
+   "azulzinho",
+   "dois vistos azuis",
+   "check azul",
+   "ficou azul",
+   "risquinho azul",
+   "os dois risquinhos azuis",
+   "os risquinhos azuis",
+   "risco azul",
+   "riscos azuis",
+   "dois riscos azuis",
+   "traço azul",
+   "traços azuis",
+   "dois traços azuis",
+   "tracinho azul",
+   "certinho azul",
+   "certinhos azuis",
+   "dois certinhos azuis",
+   "setinha azul",
+   "setinhas azuis",
+   "duas setinhas azuis",
+   "palitinhos azuis",
+   "dois palitinhos azuis",
+   "vezinho azul",
+   "dois vezinhos azuis",
+   "tique duplo azul",
+   "tic azul",
+   "dois tics azuis",
+   "checks azuis",
+   "visualização",
+   "visto do zap",
+   "visto do whatsapp",
+   "lido",
+   "recibo de leitura",
+   "2 tracinhos azuis",
+   "tiquinho azul",
+   "v azul",
+   "vistos azuis",
+   "azulzinho do whatsapp",
+   "dois vzinhos azuis",
+   "2 risquinhos azuis",
+   "visu azul",
+   "dois tiques",
+   "dois checks azuis",
+   "visualizado azul",
+   "visualizado do WhatsApp",
+   "confirmação de leitura do WhatsApp",
+   "risquinho azul do zap",
+   "sinal azul",
+   "sinalzinho azul",
+   "dois sinais azuis"
+  ],
+  "tema": "avisos de tela",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci em novembro de 2014 e já cheguei arrumando briga.",
+    2
+   ],
+   [
+    "Sou pequenininho, mas viro assunto de terapia.",
+    1
+   ],
+   [
+    "Eu era cinza até alguém abrir a conversa.",
+    3
+   ],
+   [
+    "Num grupo, só apareço depois que todo mundo leu.",
+    2
+   ],
+   [
+    "Sou silencioso, mas grito alto para quem espera.",
+    1
+   ],
+   [
+    "Sou a prova de que a pessoa leu e seguiu a vida.",
+    3
+   ],
+   [
+    "Já causei mais discussão de casal que toalha molhada na cama.",
+    2
+   ],
+   [
+    "Não sou documento, mas sirvo de prova em bate-boca.",
+    1
+   ],
+   [
+    "Na conversa particular, quem me desliga para se esconder fica sem me ver nos outros.",
+    3
+   ],
+   [
+    "Chego de par, nunca sozinho.",
+    2
+   ],
+   [
+    "Ciumentos me vigiam.",
+    1
+   ],
+   [
+    "Tem gente que lê pela notificação só para não me acender.",
+    3
+   ],
+   [
+    "Tenho a cor do céu sem nuvem.",
+    2
+   ],
+   [
+    "Sou o pesadelo de quem queria fingir que não sabia de nada.",
+    1
+   ],
+   [
+    "Tranquilizo o chefe e entrego o preguiçoso.",
+    2
+   ],
+   [
+    "Minha cor é de calma, meu efeito é de nervoso.",
+    1
+   ],
+   [
+    "Moro no cantinho da mensagem, do lado da hora.",
+    2
+   ],
+   [
+    "Tem gente que liga o modo avião só para tentar me evitar.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://thenextweb.com/news/whatsapp-finally-now-tells-messages-read",
+   "https://faq.whatsapp.com/665923838265756/?cms_platform=android&locale=pt_BR",
+   "https://tecnoblog.net/responde/confirmacao-de-leitura-no-whatsapp/"
+  ],
+  "nota": "",
+  "conhecida": 18
+ },
+ {
+  "id": "dg-05",
+  "cat": "digital",
+  "r": "Imagem de bom-dia",
+  "ac": [
+   "mensagem de bom dia",
+   "bom dia",
+   "bom dia no grupo",
+   "figurinha de bom dia",
+   "foto de bom dia",
+   "cartão de bom dia",
+   "bom dia com flores",
+   "bom dia de tia",
+   "bom dia no zap",
+   "gif de bom dia",
+   "imagens de bom dia",
+   "mensagens de bom dia",
+   "fotos de bom dia",
+   "figurinhas de bom dia",
+   "figura de bom dia",
+   "card de bom dia",
+   "cartãozinho de bom dia",
+   "bom dia do zap",
+   "bom dia do whatsapp",
+   "mensagem de bom dia no zap",
+   "mensagem de bom dia no grupo",
+   "vídeo de bom dia",
+   "sticker de bom dia",
+   "bom dia de grupo de família",
+   "bom dia da tia do zap",
+   "corrente de bom dia",
+   "bom dia do grupo",
+   "imagem de bom dia no zap",
+   "bom dia no whatsapp",
+   "imagem de bom dia no whatsapp"
+  ],
+  "tema": "manias de celular",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Chego cedo, às vezes antes do sol.",
+    2
+   ],
+   [
+    "Sou repassada por quem nem sabe quem me criou.",
+    1
+   ],
+   [
+    "Rosas, xícara fumegante e nascer do sol são minha decoração preferida.",
+    3
+   ],
+   [
+    "Em 2018, virei notícia por andar entupindo os celulares da Índia.",
+    2
+   ],
+   [
+    "Sou colorida até demais.",
+    1
+   ],
+   [
+    "As tias são minhas maiores distribuidoras.",
+    3
+   ],
+   [
+    "O Google ensinou um aplicativo a me reconhecer só para me apagar.",
+    2
+   ],
+   [
+    "Não cobro resposta, mas reparo em quem não deu.",
+    1
+   ],
+   [
+    "Tenho primas que trabalham à tarde e à noite.",
+    3
+   ],
+   [
+    "Passarinho, brilho e letra cursiva fazem parte do meu visual.",
+    2
+   ],
+   [
+    "Sirvo para dizer \"lembrei de você\" sem precisar de assunto.",
+    1
+   ],
+   [
+    "Perco a validade depois do almoço.",
+    3
+   ],
+   [
+    "Às sextas eu venho mais animada.",
+    2
+   ],
+   [
+    "Adoro segunda-feira, coisa que pouca gente consegue.",
+    1
+   ],
+   [
+    "Costumo trazer uma frase de fé, de autoajuda ou de autor trocado.",
+    2
+   ],
+   [
+    "Dou trabalho ao polegar de quem faz faxina no celular.",
+    1
+   ],
+   [
+    "Para uns sou carinho, para outros sou memória cheia.",
+    2
+   ],
+   [
+    "Se um idoso querido deixa de me mandar, a turma liga para saber o que houve.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://scroll.in/latest/866046/scroll_in",
+   "https://yourstory.com/2018/01/google-whatsapp-good-morning",
+   "https://www.business-standard.com/article/news-ians/good-morning-messages-cluttering-smartphones-in-india-report-118012300892_1.html"
+  ],
+  "nota": "",
+  "conhecida": 19
+ },
+ {
+  "id": "dg-06",
+  "cat": "digital",
+  "r": "Mensagem apagada",
+  "ac": [
+   "esta mensagem foi apagada",
+   "essa mensagem foi apagada",
+   "mensagem deletada",
+   "mensagem excluída",
+   "apagou a mensagem",
+   "apagar mensagem",
+   "mensagem apagada para todos",
+   "apagar para todos",
+   "mensagem apagada no zap",
+   "mensagem apagada do whatsapp",
+   "mensagens apagadas",
+   "apagaram a mensagem",
+   "mensagem que apagaram",
+   "você apagou esta mensagem",
+   "você apagou essa mensagem",
+   "deletar mensagem",
+   "deletou a mensagem",
+   "excluir mensagem",
+   "mensagem removida",
+   "mensagem excluída para todos",
+   "recado apagado",
+   "msg apagada",
+   "mensagem apagada no whatsapp"
+  ],
+  "tema": "avisos de tela",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Em 2017, quem se arrependia tinha só sete minutos para me criar.",
+    2
+   ],
+   [
+    "Sou a ausência que mais chama atenção.",
+    1
+   ],
+   [
+    "Deixo um aviso no lugar e uma pulga atrás da orelha.",
+    3
+   ],
+   [
+    "Em 2022, o prazo do arrependimento subiu para dois dias e meio.",
+    2
+   ],
+   [
+    "Fofoqueiro sofre comigo.",
+    1
+   ],
+   [
+    "Quem chega tarde nunca saberá o que eu dizia.",
+    3
+   ],
+   [
+    "Sou a prova de que havia uma prova.",
+    2
+   ],
+   [
+    "Existo em conversa de dois e em grupo de duzentos.",
+    1
+   ],
+   [
+    "Costumo nascer de erro de português, raiva ou destinatário trocado.",
+    3
+   ],
+   [
+    "Desculpa clássica de quem me cria: era só figurinha repetida.",
+    2
+   ],
+   [
+    "Quanto mais juram que eu não era nada, mais parece que eu era tudo.",
+    1
+   ],
+   [
+    "Depois de mim vem sempre a pergunta: o que era?",
+    3
+   ],
+   [
+    "Se alguém tirou print antes, eu não adiantei nada.",
+    2
+   ],
+   [
+    "Apareço muito de madrugada, quando a coragem passa.",
+    1
+   ],
+   [
+    "Sou o jeito digital de engolir as próprias palavras.",
+    2
+   ],
+   [
+    "Um ex costuma ser meu autor ou minha vítima.",
+    1
+   ],
+   [
+    "Sou parente da borracha, mas deixo marca.",
+    2
+   ],
+   [
+    "Às vezes a notificação entrega tudo antes de eu existir.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://techcrunch.com/2022/08/09/whatsapp-extends-time-limit-to-delete-a-message-to-60-hours",
+   "https://9to5google.com/2017/10/27/whatsapp-how-to-delete-messages/"
+  ],
+  "nota": "",
+  "conhecida": 19
+ },
+ {
+  "id": "dg-07",
+  "cat": "digital",
+  "r": "Corretor automático",
+  "ac": [
+   "corretor",
+   "corretor ortográfico",
+   "corretor do celular",
+   "corretor do teclado",
+   "autocorretor",
+   "autocorreção",
+   "correção automática",
+   "autocorrect",
+   "o corretor",
+   "corretor do zap",
+   "corretor do whatsapp",
+   "corretor de texto",
+   "corretor gramatical",
+   "corretor de ortografia",
+   "correção ortográfica",
+   "correção do celular",
+   "auto corretor",
+   "auto correção",
+   "autocorreto",
+   "dicionário do celular",
+   "dicionário do teclado",
+   "teclado que corrige sozinho",
+   "autocorrect do celular",
+   "corretor automatico do celular"
+  ],
+  "tema": "manias de celular",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Acho que sei o que você quer dizer melhor do que você.",
+    2
+   ],
+   [
+    "Quando acerto, ninguém nota. Quando erro, vira piada.",
+    1
+   ],
+   [
+    "Ponho acento onde você teve preguiça.",
+    3
+   ],
+   [
+    "Numa confusão famosa, troquei cooperação, em inglês, por Cupertino, a cidade da Apple.",
+    2
+   ],
+   [
+    "Ajo sem pedir licença.",
+    1
+   ],
+   [
+    "Sou um professor de português escondido debaixo das letras.",
+    3
+   ],
+   [
+    "Um funcionário da Microsoft me criou para arrumar a palavra the, que vivia saindo torta.",
+    2
+   ],
+   [
+    "Tem gente que briga comigo em voz alta.",
+    1
+   ],
+   [
+    "Depois de mim, muita gente manda um asterisco com a palavra certa.",
+    3
+   ],
+   [
+    "Levo a culpa por erros que nem fiz.",
+    2
+   ],
+   [
+    "Já causei mal-entendido em namoro, trabalho e escola.",
+    1
+   ],
+   [
+    "Dá para me desligar, mas aí quem escreve errado perde a desculpa.",
+    3
+   ],
+   [
+    "Não me dou bem com gíria, sobrenome italiano nem apelido de infância.",
+    2
+   ],
+   [
+    "Sou ligeirinho e trabalho calado.",
+    1
+   ],
+   [
+    "No iPhone, eu transformava um palavrão em pato. Em 2023, a Apple resolveu mudar isso.",
+    2
+   ],
+   [
+    "Aprendo com você, inclusive o que não devia.",
+    1
+   ],
+   [
+    "Trabalho no espaço entre uma palavra e outra.",
+    2
+   ],
+   [
+    "Ajudo quem tem dedo grande e tecla pequena.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Cupertino_effect",
+   "https://languagehat.com/the-history-of-autocorrect/",
+   "https://www.npr.org/2023/06/07/1180791069/apple-autocorrect-ducking"
+  ],
+  "nota": "",
+  "conhecida": 18,
+  "ax": [
+   "corretor do iphone"
+  ]
+ },
+ {
+  "id": "dg-08",
+  "cat": "digital",
+  "r": "Bateria em 1%",
+  "ac": [
+   "um por cento de bateria",
+   "1% de bateria",
+   "bateria 1%",
+   "bateria em um por cento",
+   "bateria acabando",
+   "bateria fraca",
+   "bateria baixa",
+   "bateria no fim",
+   "bateria no vermelho",
+   "pouca bateria",
+   "celular sem bateria",
+   "celular descarregando",
+   "acabou a bateria",
+   "1%",
+   "um por cento",
+   "1 por cento",
+   "bateria em 1 por cento",
+   "bateria com um por cento",
+   "celular em um por cento",
+   "celular com 1%",
+   "celular com 1% de bateria",
+   "sem bateria",
+   "falta de bateria",
+   "fim da bateria",
+   "bateria no final",
+   "bateria morrendo",
+   "bateria zerando",
+   "bateria descarregando",
+   "bateria descarregada",
+   "celular descarregado",
+   "celular acabando a bateria",
+   "acabando a bateria",
+   "aviso de bateria fraca",
+   "aviso de bateria baixa",
+   "bateria com 1%",
+   "1 por cento de bateria",
+   "bateria com 1 por cento",
+   "1 porcento",
+   "bateria do celular acabando",
+   "bateria do celular fraca",
+   "bateria do celular em 1%",
+   "bateria do celular no fim",
+   "celular com pouca bateria",
+   "celular morrendo",
+   "celular sem carga"
+  ],
+  "tema": "manias de celular",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Numa pesquisa de 2016, quase nove em cada dez pessoas disseram sentir pânico bem antes de eu chegar.",
+    2
+   ],
+   [
+    "Chego de repente, embora tenha avisado antes.",
+    1
+   ],
+   [
+    "Faço a pessoa andar pela casa procurando tomada livre.",
+    3
+   ],
+   [
+    "Comigo, qualquer recado vira telegrama.",
+    2
+   ],
+   [
+    "Adolescente me trata como emergência nacional.",
+    1
+   ],
+   [
+    "No aeroporto, junto desconhecidos sentados no chão, perto da parede.",
+    3
+   ],
+   [
+    "Adoro aparecer na hora da foto, do mapa ou do Pix.",
+    2
+   ],
+   [
+    "Dou um frio na barriga sem tirar ninguém do chão.",
+    1
+   ],
+   [
+    "Sou o número um e ninguém comemora.",
+    3
+   ],
+   [
+    "Faço o dono diminuir o brilho da tela e perder a paciência.",
+    2
+   ],
+   [
+    "Quem me encontra jura que amanhã vai se organizar melhor.",
+    1
+   ],
+   [
+    "Transformo um fio branco no objeto mais disputado da festa.",
+    3
+   ],
+   [
+    "Posso durar misteriosos dez minutos ou morrer em três segundos.",
+    2
+   ],
+   [
+    "Nasço de um dia longo e de um dono distraído.",
+    1
+   ],
+   [
+    "Meu desenho é uma pilhinha quase vazia.",
+    3
+   ],
+   [
+    "Sou a desculpa perfeita para encerrar conversa chata.",
+    2
+   ],
+   [
+    "Sou bem pior longe de casa.",
+    1
+   ],
+   [
+    "Na estrada, faço o casal voltar a pedir informação no posto.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://www.lg.com/us/PDF/press-release/LG_Mobile_Low_Battery_Anxiety_Press_Release_FINAL_05_19_2016.pdf"
+  ],
+  "nota": "",
+  "conhecida": 19
+ },
+ {
+  "id": "dg-09",
+  "cat": "digital",
+  "r": "Você está no mudo",
+  "ac": [
+   "você tá no mudo",
+   "está no mudo",
+   "tá no mudo",
+   "no mudo",
+   "microfone desligado",
+   "microfone mudo",
+   "microfone fechado",
+   "seu microfone está desligado",
+   "esquecer o microfone desligado",
+   "abre o microfone",
+   "liga o microfone",
+   "você está mutado",
+   "tá mutado",
+   "seu microfone tá desligado",
+   "seu microfone está no mudo",
+   "seu microfone está fechado",
+   "seu microfone está mudo",
+   "o microfone está desligado",
+   "microfone no mudo",
+   "está mudo",
+   "tá mudo",
+   "está mutado",
+   "mutado",
+   "mudo",
+   "mute",
+   "você está sem som",
+   "tá sem som",
+   "está sem som",
+   "sem som",
+   "sem áudio",
+   "seu áudio está desligado",
+   "ativa o microfone",
+   "ligar o microfone",
+   "abre o áudio",
+   "liga o som",
+   "tira do mudo",
+   "desmuta",
+   "não estamos te ouvindo",
+   "não estou te ouvindo",
+   "a gente não está te ouvindo",
+   "estar no mudo",
+   "vc ta mutado",
+   "falar com o microfone desligado",
+   "você está no mute",
+   "tá no mute",
+   "no mute",
+   "o microfone está mudo",
+   "não dá para te ouvir"
+  ],
+  "tema": "manias de tela",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Sou uma frase, e virei campeã de audiência em 2020.",
+    2
+   ],
+   [
+    "Faço alguém ficar corado, mesmo de longe.",
+    1
+   ],
+   [
+    "Interrompo discurso bonito que ninguém escutou.",
+    3
+   ],
+   [
+    "Na Nova Zelândia, fui finalista do concurso de frase do ano de 2020.",
+    2
+   ],
+   [
+    "Sou curta, educada e dita quase em coro.",
+    1
+   ],
+   [
+    "Depois de mim, a pessoa recomeça tudo do zero.",
+    3
+   ],
+   [
+    "Professor escutou muito de mim na aula a distância.",
+    2
+   ],
+   [
+    "Não sou xingamento, mas deixo a pessoa sem graça.",
+    1
+   ],
+   [
+    "O contrário de mim é bem pior: a sala inteira escutando a descarga.",
+    3
+   ],
+   [
+    "Moro em reunião cheia de quadradinhos com rosto.",
+    2
+   ],
+   [
+    "Chefe, aluno e avó me ouvem igualzinho.",
+    1
+   ],
+   [
+    "Boca mexendo e nada acontecendo: é a minha deixa.",
+    3
+   ],
+   [
+    "O ícone da minha história tem um risco atravessado.",
+    2
+   ],
+   [
+    "Economizo cinco minutos de monólogo.",
+    1
+   ],
+   [
+    "Um jornal de Nova York contou que meu uso entre executivos cresceu mil por cento em 2020.",
+    2
+   ],
+   [
+    "Quem me diz só quer ajudar.",
+    1
+   ],
+   [
+    "Só existo porque tem um botãozinho que passa despercebido.",
+    2
+   ],
+   [
+    "Combino com camisa social em cima e pijama embaixo.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://www.massey.ac.nz/about/news/quote-of-the-year-finalists-announced/",
+   "https://www.nytimes.com/2020/12/29/business/dealbook/words-of-the-year-mute-unprecedented.html"
+  ],
+  "nota": "",
+  "conhecida": 17
+ },
+ {
+  "id": "dg-10",
+  "cat": "digital",
+  "r": "Vídeo dos fogos",
+  "ac": [
+   "vídeo de fogos",
+   "vídeo dos fogos de artifício",
+   "vídeo da queima de fogos",
+   "filmar os fogos",
+   "filmar fogos",
+   "gravar os fogos",
+   "filmagem dos fogos",
+   "fogos gravados no celular",
+   "vídeo dos fogos do réveillon",
+   "vídeo dos fogos no celular",
+   "vídeo da virada",
+   "vídeo do réveillon",
+   "vídeo do ano novo",
+   "vídeo da virada do ano",
+   "vídeo dos fogos da virada",
+   "vídeo dos fogos de ano novo",
+   "vídeo dos foguetes",
+   "vídeo de foguete",
+   "vídeo do foguetório",
+   "vídeo do show de fogos",
+   "vídeo da queima de fogos do réveillon",
+   "filmar a queima de fogos",
+   "filmar a virada",
+   "filmar os foguetes",
+   "filmagem da queima de fogos",
+   "gravação dos fogos",
+   "gravar a queima de fogos",
+   "filmar os fogos com o celular",
+   "gravar os fogos no celular",
+   "story dos fogos",
+   "stories dos fogos",
+   "fogos no celular",
+   "filmar os fogos de artifício",
+   "gravar video dos fogos",
+   "video dos fogos do ano novo"
+  ],
+  "tema": "virada do ano",
+  "v": 1,
+  "dif": 1,
+  "d": [
+   [
+    "Um estudo de 2014 mostrou: quem fotografou no museu lembrou menos do que viu. Imagine no meu caso.",
+    2
+   ],
+   [
+    "Duro um minuto, mas a intenção era durar para sempre.",
+    1
+   ],
+   [
+    "Nasço poucos segundos depois da meia-noite.",
+    3
+   ],
+   [
+    "Saio tremido, porque quem me faz segura uma taça na outra mão.",
+    2
+   ],
+   [
+    "Faço muita gente esquecer de abraçar quem está do lado.",
+    1
+   ],
+   [
+    "Sou feito todo ano e quase nunca assistido.",
+    3
+   ],
+   [
+    "Faço metade da praia enxergar a festa por uma telinha.",
+    2
+   ],
+   [
+    "Preciso de céu limpo e braço firme.",
+    1
+   ],
+   [
+    "Minha trilha sonora é: olha lá, olha lá, que lindo!",
+    3
+   ],
+   [
+    "No dia primeiro, ocupo a memória de muita gente.",
+    2
+   ],
+   [
+    "Quem me faz jura que a lembrança vale a pena.",
+    1
+   ],
+   [
+    "Assusto o cachorro duas vezes: na hora e quando me dão play.",
+    3
+   ],
+   [
+    "Sou enviado para quem mora longe e já recebeu trinta iguais.",
+    2
+   ],
+   [
+    "Nunca ganhei prêmio de cinema.",
+    1
+   ],
+   [
+    "Costumo mostrar mais nuca que céu.",
+    2
+   ],
+   [
+    "Sou melhor na cabeça do que na tela.",
+    1
+   ],
+   [
+    "Tenho fumaça, gritaria e dedo na frente.",
+    2
+   ],
+   [
+    "Dia dois de janeiro eu já sou notícia velha.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://www.psychologicalscience.org/journals/psychological-science/0956797613504438/"
+  ],
+  "nota": "",
+  "conhecida": 19
+ },
+ {
+  "id": "dg-11",
+  "cat": "digital",
+  "r": "Kkkkk",
+  "ac": [
+   "kkk",
+   "kkkk",
+   "kkkkkk",
+   "kkkkkkk",
+   "kkkkkkkk",
+   "risada",
+   "risada digitada",
+   "risada na internet",
+   "risada de internet",
+   "risada escrita",
+   "risada com k",
+   "cacacá",
+   "um monte de k",
+   "kk",
+   "k",
+   "kkkkkkkkk",
+   "kkkkkkkkkk",
+   "kakaka",
+   "cacacá cacacá",
+   "risada de k",
+   "risada com kkk",
+   "risada do zap",
+   "risada no zap",
+   "risada do whatsapp",
+   "risada digital",
+   "risada virtual",
+   "risadinha",
+   "gargalhada",
+   "gargalhada escrita",
+   "rir na internet",
+   "letra k",
+   "a letra k repetida",
+   "várias letras k",
+   "monte de k",
+   "muitos k",
+   "vários k",
+   "risada no whatsapp",
+   "rindo",
+   "risada kkk",
+   "risada de whatsapp",
+   "risos",
+   "kkkk risada",
+   "rir no whatsapp"
+  ],
+  "tema": "cultura de internet",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Na Tailândia, quem faz o meu papel é o número cinco.",
+    2
+   ],
+   [
+    "Já fui resposta para o que não tinha resposta.",
+    1
+   ],
+   [
+    "Meu primo espanhol é o jajaja.",
+    3
+   ],
+   [
+    "Na Coreia tenho um gêmeo quase idêntico.",
+    2
+   ],
+   [
+    "Se venho sozinho no fim da frase, alguém ficou sem graça.",
+    1
+   ],
+   [
+    "Sou uma tecla só, apertada com vontade.",
+    3
+   ],
+   [
+    "Curtinho, posso soar irônico. Comprido, pareço sincero.",
+    2
+   ],
+   [
+    "Apareço em conversa, comentário e legenda.",
+    1
+   ],
+   [
+    "Minha consoante só voltou oficialmente ao nosso alfabeto em 2009.",
+    3
+   ],
+   [
+    "Sou usado por gente séria, sem mexer um músculo do rosto.",
+    2
+   ],
+   [
+    "Acompanho vídeo de tombo, foto de infância e fofoca boa.",
+    1
+   ],
+   [
+    "Tomei o lugar do rsrsrs no coração de muita gente.",
+    3
+   ],
+   [
+    "Meu tamanho mede a graça da piada.",
+    2
+   ],
+   [
+    "Sou barulho que não faz barulho.",
+    1
+   ],
+   [
+    "No Japão, meu equivalente é www, que parece tanto um gramado que virou grama.",
+    2
+   ],
+   [
+    "Em documento oficial eu pego mal.",
+    1
+   ],
+   [
+    "Sirvo para amaciar uma bronca mandada por zap.",
+    2
+   ],
+   [
+    "Não tenho vogal nenhuma e todo mundo sabe me ler em voz alta.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://www.bbc.com/portuguese/internacional-49574751",
+   "https://restofworld.org/2023/how-people-laugh-online/",
+   "https://blog.duolingo.com/laughter-in-different-languages/",
+   "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/decreto/d6583.htm",
+   "https://www12.senado.leg.br/noticias/materias/2009/01/05/agencia-senado-adota-novas-regras-da-reforma-ortografica"
+  ],
+  "nota": "",
+  "conhecida": 19
+ },
+ {
+  "id": "dg-12",
+  "cat": "digital",
+  "r": "Luiza no Canadá",
+  "ac": [
+   "Luiza que está no Canadá",
+   "menos Luiza que está no Canadá",
+   "Luiza está no Canadá",
+   "Luiza do Canadá",
+   "Luiza",
+   "a Luiza",
+   "Luísa que está no Canadá",
+   "Luiza Rabello",
+   "menos a Luiza que está no Canadá",
+   "menos Luiza",
+   "menos a Luiza",
+   "todos menos Luiza",
+   "Luiza tá no Canadá",
+   "Luiza que tá no Canadá",
+   "a Luiza que está no Canadá",
+   "a Luiza do Canadá",
+   "a Luiza está no Canadá",
+   "Luísa no Canadá",
+   "Luísa está no Canadá",
+   "Luísa do Canadá",
+   "Luísa",
+   "meme da Luiza",
+   "meme da Luiza no Canadá",
+   "a moça do Canadá",
+   "a filha que está no Canadá",
+   "menos luiza que ta no canada",
+   "luisa que ta no canada"
+  ],
+  "tema": "meme brasileiro",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Nasci num comercial de prédio.",
+    2
+   ],
+   [
+    "Virei hashtag em poucos dias.",
+    1
+   ],
+   [
+    "Um pai reuniu a família na tela e fez questão de explicar a única falta.",
+    3
+   ],
+   [
+    "Estreei em janeiro de 2012, em João Pessoa.",
+    2
+   ],
+   [
+    "Sou do tempo em que piada de internet durava um verão inteiro.",
+    1
+   ],
+   [
+    "O país da minha história tem uma folha vermelha na bandeira.",
+    3
+   ],
+   [
+    "Sou famosa por não ter aparecido.",
+    2
+   ],
+   [
+    "Minha fama chegou sem dança, sem tombo e sem careta.",
+    1
+   ],
+   [
+    "Uma rede de lojas xará minha, a tal da Magalu, entrou na brincadeira.",
+    3
+   ],
+   [
+    "Virei frase pronta para qualquer chamada em que faltasse alguém.",
+    2
+   ],
+   [
+    "Sou uma ausência que virou presença.",
+    1
+   ],
+   [
+    "Eu fazia intercâmbio quando o Brasil inteiro resolveu falar de mim.",
+    3
+   ],
+   [
+    "O cantor Lenine brincou comigo no palco.",
+    2
+   ],
+   [
+    "Nasci de uma frase inocente, dita por um pai de família.",
+    1
+   ],
+   [
+    "Depois da fama, escolhi cuidar de dentes.",
+    2
+   ],
+   [
+    "Combino com lista de convidados.",
+    1
+   ],
+   [
+    "Provo que a informação mais desnecessária pode ser a melhor parte da propaganda.",
+    2
+   ],
+   [
+    "Tenho nome de menina e endereço de frio.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Luiza_que_est%C3%A1_no_Canad%C3%A1",
+   "https://jornaldaparaiba.com.br/qualeaboa/2022/01/11/luiza-no-canada-completa-dez-anos"
+  ],
+  "nota": "",
+  "conhecida": 15
+ },
+ {
+  "id": "dg-13",
+  "cat": "digital",
+  "r": "Taca-le pau, Marco Véio",
+  "ac": [
+   "taca-le pau",
+   "taca le pau",
+   "taca-lhe pau",
+   "taca-lhe pau Marco Véio",
+   "taca le pau nesse carrinho",
+   "Marco Véio",
+   "Marco Velho",
+   "Marcos Véio",
+   "taca-le pau Marcos",
+   "taca-le pau Marco",
+   "taca-le pau nesse carrinho",
+   "taca-le pau nesse carrinho Marcos",
+   "taca-lhe pau nesse carrinho",
+   "taca-lhe pau Marcos",
+   "taca pau Marco Véio",
+   "taca o pau Marco Véio",
+   "tacale pau",
+   "tacalepau",
+   "Marcos Velho",
+   "Marquinho Véio",
+   "mazá Marco Véio",
+   "meme do carrinho",
+   "meme do carrinho de rolimã",
+   "meme do Marco Véio",
+   "carrinho de rolimã do Marco Véio",
+   "taca o pau marcos veio",
+   "Taca-le pau nesse carrinho, Marco Véio"
+  ],
+  "tema": "meme brasileiro",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Fui gravado com um tablet e estourei em 2014, no ano da Copa no Brasil.",
+    2
+   ],
+   [
+    "Cheiro a terra, infância e férias de verão.",
+    1
+   ],
+   [
+    "Sou catarinense, lá de Taió, no Alto Vale do Itajaí.",
+    3
+   ],
+   [
+    "Minha estrela desce um morro sentada numa tábua com rodinhas.",
+    2
+   ],
+   [
+    "Sou curtinho, barulhento e alegre.",
+    1
+   ],
+   [
+    "O morro da minha história é o da avó dos meninos, dona Salvelina.",
+    3
+   ],
+   [
+    "Tenho menos de trinta segundos e rodei o Brasil.",
+    2
+   ],
+   [
+    "Não precisei de cenário, roteiro nem maquiagem.",
+    1
+   ],
+   [
+    "Sou grito de incentivo para quem vai ladeira abaixo.",
+    3
+   ],
+   [
+    "Dois primos me fizeram durante as férias no sítio.",
+    2
+   ],
+   [
+    "Minha câmera não tinha tripé e minha história quase não tinha freio.",
+    1
+   ],
+   [
+    "Sou dito para o motorista acelerar sem medo.",
+    3
+   ],
+   [
+    "Quem me narrou ficou famoso aos nove anos, com empolgação de locutor de rodeio.",
+    2
+   ],
+   [
+    "Faço adulto lembrar do joelho ralado.",
+    1
+   ],
+   [
+    "Os meninos da minha história foram ver de perto uma corrida de Fórmula 1 em São Paulo.",
+    2
+   ],
+   [
+    "Sou brincadeira antiga com fama moderna.",
+    1
+   ],
+   [
+    "Um dos meus protagonistas virou programador; o outro comprou caminhão.",
+    2
+   ],
+   [
+    "Em 2026, minha estrela desceu o morro de novo, com a filhinha junto.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://www.nsctotal.com.br/cotidiano/marco-veio-vira-pai-e-refaz-video-de-meme-historico-ao-lado-da-filha-em-sc",
+   "https://www.nsctotal.com.br/noticias/taca-le-pau-marco-veio-jovem-conta-que-ainda-e-procurado-na-web-8-anos-apos-o-meme",
+   "https://sbtnews.sbt.com.br/noticia/brasil/narrador-do-meme-taca-le-pau-nesse-carrinho-compra-caminhao-para-seguir-profissao-do-pai",
+   "https://sul21.com.br/noticias-em-geral/2014/07/taca-le-pau-vira-inspiracao-para-charge-de-beto-albuquerque/",
+   "https://www.nsctotal.com.br/?p=2436831",
+   "https://g1.globo.com/sc/santa-catarina/noticia/2014/09/narrador-do-bordao-taca-le-pau-grava-comercial-do-gp-do-brasil-de-f1.html"
+  ],
+  "nota": "",
+  "conhecida": 15
+ },
+ {
+  "id": "dg-14",
+  "cat": "digital",
+  "r": "Nazaré confusa",
+  "ac": [
+   "Nazaré Tedesco",
+   "Nazaré",
+   "meme da Nazaré",
+   "Nazaré fazendo conta",
+   "Nazaré fazendo contas",
+   "Nazaré pensando",
+   "Nazaré de Exatas",
+   "Renata Sorrah",
+   "math lady",
+   "meme da Nazaré confusa",
+   "meme da Nazaré Tedesco",
+   "Nazaré calculando",
+   "Nazaré fazendo cálculo",
+   "Nazaré fazendo cálculos",
+   "Nazaré com as contas",
+   "Nazaré da conta",
+   "Nazareth",
+   "Nazareth Tedesco",
+   "Nazareth confusa",
+   "mulher confusa",
+   "mulher fazendo conta",
+   "mulher fazendo contas",
+   "mulher calculando",
+   "mulher pensando",
+   "mulher dos cálculos",
+   "meme da mulher confusa",
+   "meme da mulher fazendo conta",
+   "meme da Renata Sorrah",
+   "confused math lady",
+   "nazaré tedesco confusa",
+   "nazaré pensativa",
+   "meme nazare tedesco",
+   "renata sorrah confusa",
+   "mulher das contas",
+   "meme da mulher das contas"
+  ],
+  "tema": "meme brasileiro",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Nasci numa novela de 2004, mas só rodei o mundo em 2016.",
+    2
+   ],
+   [
+    "Uso os olhos, não a boca.",
+    1
+   ],
+   [
+    "Tenho fórmulas de matemática voando em volta da cabeça.",
+    3
+   ],
+   [
+    "Muito gringo me adotou sem nunca ter visto a novela.",
+    2
+   ],
+   [
+    "Apareço quando o boleto não fecha com o salário.",
+    1
+   ],
+   [
+    "Sou loira, vilã e péssima companhia perto de uma escada.",
+    3
+   ],
+   [
+    "Minha cena original se passa numa cela de cadeia.",
+    2
+   ],
+   [
+    "Estudante em semana de prova se enxerga em mim.",
+    1
+   ],
+   [
+    "Olho para um lado, olho para o outro, e continuo sem entender.",
+    3
+   ],
+   [
+    "Os números foram colados em mim depois: na cena original não havia nenhum.",
+    2
+   ],
+   [
+    "Em 2025, dei as caras no especial de sessenta anos da TV Globo.",
+    2
+   ],
+   [
+    "Minha rival na novela era a Maria do Carmo, papel de Susana Vieira.",
+    3
+   ],
+   [
+    "Já me tomaram por Julia Roberts.",
+    2
+   ],
+   [
+    "Funciono sem som e sem legenda.",
+    1
+   ],
+   [
+    "Sou a cara de quem tenta dividir a pizza entre nove amigos.",
+    2
+   ],
+   [
+    "Traduzo a cabeça da gente quando o manual vem em alemão.",
+    1
+   ],
+   [
+    "O autor da minha novela é Aguinaldo Silva.",
+    2
+   ],
+   [
+    "Em inglês, virei a senhora matemática.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://extra.globo.com/tv-e-lazer/cena-de-senhora-do-destino-que-deu-origem-ao-meme-nazare-confusa-exibida-no-vale-pena-ver-de-novo-22065119.html",
+   "https://tvefamosos.uol.com.br/noticias/redacao/2016/10/14/nazare-confusa-vira-meme-mundial-e-diverte-sorrah-acho-bem-engracado.htm",
+   "https://knowyourmeme.com/memes/confused-math-lady",
+   "https://memoriaglobo.globo.com/entretenimento/novelas/senhora-do-destino/noticia/senhora-do-destino.ghtml",
+   "https://en.wikipedia.org/wiki/Senhora_do_Destino",
+   "https://www.cnnbrasil.com.br/pop/saiba-como-foi-o-encontro-das-vilas-no-especial-da-globo/"
+  ],
+  "nota": "",
+  "conhecida": 15,
+  "ax": [
+   "nazaré matemática"
+  ]
+ },
+ {
+  "id": "dg-15",
+  "cat": "digital",
+  "r": "O vestido azul e preto",
+  "ac": [
+   "o vestido",
+   "vestido",
+   "vestido branco e dourado",
+   "vestido azul e preto ou branco e dourado",
+   "vestido que muda de cor",
+   "vestido da internet",
+   "aquele vestido",
+   "qual a cor do vestido",
+   "the dress",
+   "o vestido preto e azul",
+   "vestido preto e azul",
+   "vestido azul e preto",
+   "vestido dourado e branco",
+   "vestido branco com dourado",
+   "vestido azul com preto",
+   "vestido azul",
+   "vestido dourado",
+   "vestido azul ou dourado",
+   "vestido azul ou branco",
+   "vestido preto e azul ou branco e dourado",
+   "vestido que mudava de cor",
+   "vestido das duas cores",
+   "vestido de duas cores",
+   "vestido polêmico",
+   "vestido do meme",
+   "meme do vestido",
+   "a cor do vestido",
+   "ilusão do vestido",
+   "vestido da ilusão de ótica",
+   "vestido branco e dourado ou azul e preto",
+   "o vestido azul"
+  ],
+  "tema": "cultura de internet",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Dividi o planeta em dois times em fevereiro de 2015.",
+    2
+   ],
+   [
+    "Fiz marido e mulher duvidarem dos olhos um do outro.",
+    1
+   ],
+   [
+    "Quem me enxerga de um jeito não acredita em quem me enxerga do outro.",
+    3
+   ],
+   [
+    "Fui comprado para uma festa de casamento na Escócia.",
+    2
+   ],
+   [
+    "Uma foto ruim foi o melhor que me aconteceu.",
+    1
+   ],
+   [
+    "Quem me escolheu para a festa foi a mãe da noiva.",
+    2
+   ],
+   [
+    "Cientistas me estudaram para entender como o cérebro lida com a luz.",
+    2
+   ],
+   [
+    "Não me mexo e mesmo assim engano.",
+    1
+   ],
+   [
+    "Minha pergunta clássica era: de que cor você me vê?",
+    3
+   ],
+   [
+    "Uma revista científica sobre visão anunciou uma edição especial só sobre mim.",
+    2
+   ],
+   [
+    "Provo que olhar não é a mesma coisa que enxergar.",
+    1
+   ],
+   [
+    "Sou de renda, moro no guarda-roupa feminino e parei o trabalho de muita gente.",
+    3
+   ],
+   [
+    "A banda do casamento quase não subiu ao palco, de tanto discutir sobre mim.",
+    2
+   ],
+   [
+    "Fui assunto no trabalho, na escola e na mesa do jantar.",
+    1
+   ],
+   [
+    "Na loja, ninguém tinha dúvida sobre mim. A culpa foi da luz da foto.",
+    2
+   ],
+   [
+    "Fiz o mundo discutir uma pergunta que criança de três anos responde.",
+    1
+   ],
+   [
+    "Um estudo achou que madrugadores e notívagos tendiam a me enxergar de jeitos diferentes.",
+    2
+   ],
+   [
+    "Esgotei na loja em meia hora, no dia seguinte à fama.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/The_dress",
+   "https://www.businessinsider.com/origin-of-white-gold-or-black-blue-dress-2015-2",
+   "https://www.cbsnews.com/news/blue-and-black-dress-is-not-white-and-gold-uk-retailer-says/",
+   "https://pressandjournal.co.uk/fp/news/islands/509193/colonsay-couple-speak-out-about-blue-and-black-dress-on-ellen-degeneres-show",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC5672910"
+  ],
+  "nota": "",
+  "conhecida": 12
+ },
+ {
+  "id": "dg-16",
+  "cat": "digital",
+  "r": "Six seven",
+  "ac": [
+   "6-7",
+   "6 7",
+   "67",
+   "seis sete",
+   "seis-sete",
+   "seis e sete",
+   "sessenta e sete",
+   "six-seven",
+   "meme do 67",
+   "meme do six seven",
+   "sixty seven",
+   "6 e 7",
+   "meia sete",
+   "meia-sete",
+   "sessenta sete",
+   "six sevem",
+   "sixsevem",
+   "siquis seven",
+   "six e seven",
+   "six seven six seven",
+   "meme six seven",
+   "meme 67",
+   "meme 6 7",
+   "meme do 6 7",
+   "meme seis sete",
+   "meme do seis sete",
+   "trend do 67",
+   "trend do six seven",
+   "número 67",
+   "siz seven",
+   "six seven meme",
+   "sics seven"
+  ],
+  "tema": "cultura de internet",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Um dicionário dos Estados Unidos me escolheu palavra do ano em 2025, e eu nem palavra sou.",
+    2
+   ],
+   [
+    "Adulto me repete errado, e a criança morre de vergonha.",
+    1
+   ],
+   [
+    "Professor pensa duas vezes antes de mandar abrir o livro em certa página, por minha causa.",
+    3
+   ],
+   [
+    "Um jogador de basquete ajudou na minha fama só por causa da altura dele.",
+    2
+   ],
+   [
+    "Sou contagioso: um começa, dez respondem.",
+    1
+   ],
+   [
+    "Venho com um gesto: palmas para cima, subindo e descendo feito balança.",
+    3
+   ],
+   [
+    "Em dezembro de 2025, me digitar no Google fazia a página balançar.",
+    2
+   ],
+   [
+    "Quanto mais proíbem, mais eu apareço.",
+    1
+   ],
+   [
+    "Sou gritado em inglês por criança que nem estuda inglês.",
+    3
+   ],
+   [
+    "Perguntar o que eu significo é a prova de que a pessoa cresceu.",
+    2
+   ],
+   [
+    "Faço sucesso com quem ainda não tem idade para dirigir.",
+    1
+   ],
+   [
+    "Se alguém somar as minhas duas partes, dá treze.",
+    3
+   ],
+   [
+    "Não significo nada, e essa é a graça.",
+    2
+   ],
+   [
+    "Tio que me usa para parecer jovem dá tiro no pé.",
+    1
+   ],
+   [
+    "Em certo horário do relógio, a turma inteira cai na gargalhada por minha causa.",
+    2
+   ],
+   [
+    "Matemática nenhuma me explica.",
+    1
+   ],
+   [
+    "Comecei numa música de rap do fim de 2024.",
+    2
+   ],
+   [
+    "Em 2026, jornais brasileiros contaram a confusão que eu faço na aula de inglês.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://www.dictionary.com/articles/word-of-the-year-2025",
+   "https://g1.globo.com/educacao/noticia/2026/04/11/6-7-six-seven-por-que-esses-dois-numeros-viraram-um-pesadelo-para-professores-de-ingles.ghtml",
+   "https://oglobo.globo.com/brasil/educacao/noticia/2026/04/14/meme-6-7-ou-six-seven-invade-as-aulas-em-ingles-no-brasil-nunca-vi-uma-trend-durar-tanto-diz-professora.ghtml",
+   "https://www.usatoday.com/story/tech/2025/12/16/google-6-7-easter-egg/87785736007/"
+  ],
+  "nota": "",
+  "conhecida": 9
+ },
+ {
+  "id": "dg-17",
+  "cat": "digital",
+  "r": "Jogo da cobrinha",
+  "ac": [
+   "cobrinha",
+   "jogo da cobra",
+   "snake",
+   "cobrinha da Nokia",
+   "cobrinha do Nokia",
+   "jogo da cobrinha da Nokia",
+   "jogo da minhoca",
+   "jogo da minhoquinha",
+   "minhoquinha",
+   "cobrinha do celular",
+   "jogo da cobrinha do celular",
+   "joguinho da cobrinha do celular",
+   "cobrinha do celular antigo",
+   "jogo da cobrinha do celular antigo",
+   "jogo da cobra do celular",
+   "joguinho da cobrinha do Nokia",
+   "cobra",
+   "minhoca",
+   "joguinho da cobrinha",
+   "joguinho da cobra",
+   "jogo da serpente",
+   "snake game",
+   "jogo snake",
+   "jogo da cobrinha antigo",
+   "cobrinha do tijolão",
+   "jogo da Nokia",
+   "snake da Nokia",
+   "joguinho da minhoca",
+   "jogo do nokia",
+   "snake do nokia",
+   "jogo da cobrinha no nokia",
+   "jogo da cobrinha do Nokia"
+  ],
+  "tema": "jogos eletrônicos",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Minha casa tinha tela esverdeada e desenho de quadradinhos pretos.",
+    2
+   ],
+   [
+    "Não tenho história, vilão nem princesa para salvar.",
+    1
+   ],
+   [
+    "Quanto mais eu como, mais difícil fica a minha vida.",
+    3
+   ],
+   [
+    "Meu avô é um fliperama de 1976.",
+    2
+   ],
+   [
+    "Sou da época em que o aparelho servia mais para ligar.",
+    1
+   ],
+   [
+    "Morro se morder o próprio rabo.",
+    3
+   ],
+   [
+    "Meu criador finlandês queria pôr o Tetris no aparelho; não deu certo, e sobrou para mim.",
+    2
+   ],
+   [
+    "Fiz muito pai pegar o telefone do filho, e filho pegar o do pai.",
+    1
+   ],
+   [
+    "Ganhei fama num telefone finlandês que parecia indestrutível.",
+    3
+   ],
+   [
+    "Só faço curva de noventa graus.",
+    2
+   ],
+   [
+    "Quase toda partida minha termina em batida.",
+    1
+   ],
+   [
+    "Eu cresço sem parar e nunca engordo.",
+    3
+   ],
+   [
+    "Parede é minha inimiga.",
+    2
+   ],
+   [
+    "Viciei gente que nunca teve videogame.",
+    1
+   ],
+   [
+    "Distraí muita gente em fila de banco antes da internet no bolso.",
+    2
+   ],
+   [
+    "Não preciso de internet.",
+    1
+   ],
+   [
+    "Começo curtinho e termino enrolado.",
+    2
+   ],
+   [
+    "Minha comida é um pontinho.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://melmagazine.com/en-us/story/snake-nokia-6110-oral-history-taneli-armanto",
+   "https://en.wikipedia.org/wiki/Snake_(1998_video_game)",
+   "https://blogs.windows.com/devices/2012/02/02/snake-charmed-10-fascinating-facts-about-the-worlds-most-popular-game/"
+  ],
+  "nota": "As fontes divergem se o aparelho saiu em 1997 ou 1998; por isso nenhuma dica cita o ano do lançamento no celular.",
+  "conhecida": 18
+ },
+ {
+  "id": "dg-18",
+  "cat": "digital",
+  "r": "Dinossauro do Chrome",
+  "ac": [
+   "dinossauro do Google",
+   "dinossaurinho do Google",
+   "dinossaurinho",
+   "dinossaurinho do Chrome",
+   "dino do Chrome",
+   "dino do Google",
+   "jogo do dinossauro",
+   "joguinho do dinossauro",
+   "jogo do dinossauro do Google",
+   "dinossauro sem internet",
+   "dinossauro da internet",
+   "T-Rex do Chrome",
+   "T-Rex do Google",
+   "tiranossauro do Google",
+   "dinossauro",
+   "dino",
+   "T-Rex",
+   "dinossauro do Google Chrome",
+   "dinossaurinho do Google Chrome",
+   "jogo do dinossauro do Google Chrome",
+   "joguinho do dinossauro do Chrome",
+   "tiranossauro",
+   "tiranossauro rex",
+   "tiranossauro do Chrome",
+   "Chrome Dino",
+   "jogo do dino",
+   "joguinho do dino",
+   "jogo do dinossauro do Chrome",
+   "joguinho do dinossauro do Google",
+   "jogo do dinossaurinho",
+   "joguinho do dinossaurinho",
+   "dinossaurinho da internet",
+   "dinossaurinho sem internet",
+   "dinossauro da falta de internet",
+   "dinossauro offline",
+   "dinossauro do navegador",
+   "dinossauro do computador",
+   "jogo do google sem internet",
+   "dinossauro do google sem internet"
+  ],
+  "tema": "jogos eletrônicos",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Meus criadores calcularam que dá para correr comigo por uns dezessete milhões de anos.",
+    2
+   ],
+   [
+    "Nunca venço: só demoro mais para perder.",
+    1
+   ],
+   [
+    "Fiquei famoso por dar as caras quando a conexão cai.",
+    3
+   ],
+   [
+    "Nasci em 2014 e sou todo quadradinho.",
+    2
+   ],
+   [
+    "Sou consolo de quem tinha trabalho para entregar.",
+    1
+   ],
+   [
+    "Pulo cacto como ninguém.",
+    3
+   ],
+   [
+    "Meu codinome, Bolan, homenageia um cantor de rock dos anos setenta.",
+    2
+   ],
+   [
+    "Corro, corro e não saio do lugar.",
+    1
+   ],
+   [
+    "Barra de espaço é o meu botão preferido.",
+    3
+   ],
+   [
+    "Moro num deserto cinza.",
+    2
+   ],
+   [
+    "Abaixo, pulo e recomeço.",
+    1
+   ],
+   [
+    "Sou uma piada com a pré-história: sem rede, a gente volta para lá.",
+    3
+   ],
+   [
+    "Escolas e empresas ganharam um jeito de me desligar, porque ninguém trabalhava.",
+    2
+   ],
+   [
+    "Não gasto nada do seu plano de dados.",
+    1
+   ],
+   [
+    "Em 2018, eu rendia 270 milhões de partidas por mês, e o Brasil ajudava bastante.",
+    2
+   ],
+   [
+    "Virei mascote de uma equipe de programadores.",
+    1
+   ],
+   [
+    "Depois de um tempo, aparecem bichos voadores na altura da minha cabeça.",
+    2
+   ],
+   [
+    "Tenho bracinhos curtos e muita disposição.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://blog.google/products-and-platforms/products/chrome/chrome-dino/",
+   "https://thenextweb.com/news/4-years-later-google-finally-explains-the-origins-of-its-chrome-dinosaur-game"
+  ],
+  "nota": "",
+  "conhecida": 16,
+  "ax": [
+   "dinossauro sem conexão"
+  ]
+ },
+ {
+  "id": "dg-19",
+  "cat": "digital",
+  "r": "Campo minado",
+  "ac": [
+   "minesweeper",
+   "jogo do campo minado",
+   "campo minado do Windows",
+   "jogo das minas",
+   "jogo das bombas",
+   "jogo das bombinhas",
+   "jogo de bombinhas",
+   "caça-minas",
+   "minado",
+   "campo de minas",
+   "campo de bombas",
+   "jogo da mina",
+   "jogo da bomba",
+   "jogo da bombinha",
+   "jogo de bomba",
+   "joguinho do campo minado",
+   "joguinho das bombinhas",
+   "joguinho das bombas",
+   "campo minado do PC",
+   "jogo minado"
+  ],
+  "tema": "jogos eletrônicos",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Bill Gates viciou em mim e chegou a me tirar do próprio computador.",
+    2
+   ],
+   [
+    "Fui passatempo de escritório quando ninguém olhava.",
+    1
+   ],
+   [
+    "Um clique errado e tudo vai pelos ares.",
+    3
+   ],
+   [
+    "Passei a vir de brinde em muito computador a partir de 1992.",
+    2
+   ],
+   [
+    "Conto os segundos, mas ninguém perde por demorar.",
+    1
+   ],
+   [
+    "Uso bandeirinhas para marcar o perigo.",
+    3
+   ],
+   [
+    "Em alguns países, troquei a explosão por flores.",
+    2
+   ],
+   [
+    "Comigo, calma vale mais que pressa.",
+    1
+   ],
+   [
+    "Tenho uma carinha amarela que põe óculos escuros quando você vence.",
+    3
+   ],
+   [
+    "Ajudei muita gente a aprender a usar o botão direito do mouse.",
+    2
+   ],
+   [
+    "Dá para me perder em dois segundos.",
+    1
+   ],
+   [
+    "Meus números dizem quantos vizinhos são perigosos.",
+    3
+   ],
+   [
+    "Começo na sorte e continuo na lógica.",
+    2
+   ],
+   [
+    "Tenho três níveis, do iniciante ao especialista.",
+    1
+   ],
+   [
+    "Sou um quadriculado cinza cheio de mistério.",
+    2
+   ],
+   [
+    "Comigo ninguém precisa de adversário.",
+    1
+   ],
+   [
+    "Sou parente do sudoku, mas com pavio curto.",
+    2
+   ],
+   [
+    "Muita gente clicou em mim por anos sem entender a regra.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://arstechnica.com/gaming/2023/02/how-bill-gates-minesweeper-addiction-helped-lead-to-the-xbox/",
+   "https://en.wikipedia.org/wiki/Microsoft_Minesweeper",
+   "https://www.howtogeek.com/693898/30-years-of-minesweeper-sudoku-with-explosions/",
+   "https://gamefaqs.gamespot.com/pc/562694-minesweeper/faqs/26661",
+   "https://tvtropes.org/pmwiki/pmwiki.php/VideoGame/MineSweeper"
+  ],
+  "nota": "",
+  "conhecida": 14,
+  "ax": [
+   "campo minado do computador"
+  ]
+ },
+ {
+  "id": "dg-20",
+  "cat": "digital",
+  "r": "Chefão final",
+  "ac": [
+   "chefão",
+   "chefe final",
+   "chefão da fase",
+   "chefe da fase",
+   "chefe de fase",
+   "chefão do jogo",
+   "chefe do jogo",
+   "chefão do videogame",
+   "último chefe",
+   "último chefão",
+   "boss",
+   "vilão final",
+   "inimigo final",
+   "o chefe",
+   "boss final",
+   "final boss",
+   "último boss",
+   "boss da fase",
+   "chefe de jogo",
+   "chefe de videogame",
+   "chefe do videogame",
+   "chefão de jogo",
+   "chefão de videogame",
+   "chefão da última fase",
+   "chefe da última fase",
+   "último inimigo",
+   "monstro final",
+   "mestre da fase",
+   "mestre final",
+   "vilão do jogo",
+   "big boss",
+   "chefões",
+   "chefão final do jogo",
+   "chefe final do jogo",
+   "último chefão do jogo"
+  ],
+  "tema": "jogos eletrônicos",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Fico no fim do caminho, esperando quem passou por tudo.",
+    2
+   ],
+   [
+    "Perder para mim dez vezes é normal.",
+    1
+   ],
+   [
+    "Costumo ter uma barra de vida bem maior que a sua.",
+    3
+   ],
+   [
+    "Um dos primeiros da minha espécie foi um dragão dourado de computador, nos anos setenta.",
+    2
+   ],
+   [
+    "Sou o dono do pedaço.",
+    1
+   ],
+   [
+    "Quando a música muda e a porta tranca atrás de você, sou eu.",
+    3
+   ],
+   [
+    "Quase sempre tenho um ponto fraco, e às vezes ele brilha.",
+    2
+   ],
+   [
+    "Quando eu caio, tem festa no sofá.",
+    1
+   ],
+   [
+    "Bowser e Doutor Robotnik já fizeram o meu papel.",
+    3
+   ],
+   [
+    "Repito os mesmos golpes até alguém decorar.",
+    2
+   ],
+   [
+    "Só respeito quem insiste.",
+    1
+   ],
+   [
+    "Depois que me vencem, costumam subir os créditos.",
+    3
+   ],
+   [
+    "Quem chega a mim sem salvar antes se arrepende.",
+    2
+   ],
+   [
+    "Meus capangas chegam antes de mim.",
+    1
+   ],
+   [
+    "Posso ter uma segunda forma, mais feia e mais forte.",
+    2
+   ],
+   [
+    "Sou grande, bravo e previsível.",
+    1
+   ],
+   [
+    "Às vezes ocupo metade da tela.",
+    2
+   ],
+   [
+    "Já fiz muito controle voar na parede.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Boss_(video_games)",
+   "https://en.wikipedia.org/wiki/Dnd_(1975_video_game)",
+   "https://www.denofgeek.com/games/first-video-game-boss-fight-ever"
+  ],
+  "nota": "",
+  "conhecida": 15
+ },
+ {
+  "id": "dg-21",
+  "cat": "digital",
+  "r": "Modo avião",
+  "ac": [
+   "modo de avião",
+   "modo voo",
+   "modo de voo",
+   "celular em modo avião",
+   "airplane mode",
+   "flight mode",
+   "modo avião do celular",
+   "botão do modo avião",
+   "ativar o modo avião",
+   "colocar no modo avião",
+   "modo aviãozinho",
+   "aviãozinho",
+   "aviãozinho do celular",
+   "modo aeronave",
+   "modo aeroplano",
+   "função avião",
+   "botão do avião",
+   "botão do aviãozinho",
+   "modo avião no celular",
+   "celular no modo avião"
+  ],
+  "tema": "botões e recursos",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Comigo ligado, ninguém te acha.",
+    2
+   ],
+   [
+    "Sou o sonho de quem tem chefe que liga no domingo.",
+    1
+   ],
+   [
+    "Meu símbolo tem asas.",
+    3
+   ],
+   [
+    "Em 2014, a Anac abriu caminho para me usarem até no pouso e na decolagem no Brasil.",
+    2
+   ],
+   [
+    "Quem dorme comigo acorda com uma enxurrada de recados.",
+    1
+   ],
+   [
+    "A comissária pede por mim antes da decolagem.",
+    3
+   ],
+   [
+    "Já me ligaram só para ler um recado escondido.",
+    2
+   ],
+   [
+    "Casal em lua de mel deveria me conhecer.",
+    1
+   ],
+   [
+    "Corto ligação e dados móveis num toque só.",
+    3
+   ],
+   [
+    "Testes mostram que ajudo a carregar a bateria uns minutinhos mais rápido.",
+    2
+   ],
+   [
+    "Isolo sem trancar porta.",
+    1
+   ],
+   [
+    "Combino com cinto afivelado e poltrona na vertical.",
+    3
+   ],
+   [
+    "Me ligar e desligar é remédio caseiro para sinal ruim.",
+    2
+   ],
+   [
+    "Faço o aparelho mais falante da casa ficar quietinho.",
+    1
+   ],
+   [
+    "O despertador continua funcionando comigo.",
+    2
+   ],
+   [
+    "Muita gente me usa com os pés no chão.",
+    1
+   ],
+   [
+    "Virei gíria para quem quer sumir do mundo por umas horas.",
+    2
+   ],
+   [
+    "Deixo você só com as fotos, as músicas baixadas e o silêncio.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://g1.globo.com/economia/seu-dinheiro/noticia/2014/10/anac-libera-uso-de-celulares-e-tablets-em-voo-desde-que-em-modo-aviao.html",
+   "https://agenciabrasil.ebc.com.br/geral/noticia/2015-07/anac-autoriza-gol-ampliar-uso-de-aparelhos-eletronicos-durante-voo",
+   "https://www.slashgear.com/2086922/does-turning-on-airplane-mode-make-phone-charge-faster/",
+   "https://www.lesnumeriques.com/telephone-portable/on-a-mesure-l-impact-du-mode-avion-sur-la-charge-des-smartphones-et-le-resultat-a-de-quoi-surprendre-n260080.html"
+  ],
+  "nota": "",
+  "conhecida": 19,
+  "ax": [
+   "modo avião ligado"
+  ]
+ },
+ {
+  "id": "dg-22",
+  "cat": "digital",
+  "r": "Pular anúncio",
+  "ac": [
+   "botão de pular anúncio",
+   "pular o anúncio",
+   "pular anúncios",
+   "pular anúncio do YouTube",
+   "pular",
+   "botão pular",
+   "pular propaganda",
+   "pular a propaganda",
+   "pular comercial",
+   "ignorar anúncio",
+   "skip ad",
+   "pular os anúncios",
+   "pular as propagandas",
+   "pular propagandas",
+   "pular propaganda do YouTube",
+   "pular o comercial",
+   "pular comerciais",
+   "pular publicidade",
+   "ignorar",
+   "ignorar anúncios",
+   "ignorar o anúncio",
+   "ignorar propaganda",
+   "saltar anúncio",
+   "botão de pular",
+   "botão de pular propaganda",
+   "botão de ignorar anúncio",
+   "skip",
+   "skip ads",
+   "pular ad",
+   "pula anuncio",
+   "botão pular propaganda"
+  ],
+  "tema": "botões e recursos",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Moro no cantinho da tela, embaixo, à direita.",
+    2
+   ],
+   [
+    "Sou apertado com mais vontade que campainha em dia de festa.",
+    1
+   ],
+   [
+    "Faço todo mundo contar até cinco em silêncio.",
+    3
+   ],
+   [
+    "Nasci em dezembro de 2010.",
+    2
+   ],
+   [
+    "Sou um alívio de meio centímetro.",
+    1
+   ],
+   [
+    "Fico entre o que você queria ver e o que querem que você veja.",
+    3
+   ],
+   [
+    "Antes de mim, uma contagem regressiva.",
+    2
+   ],
+   [
+    "Sem mim, a receita de bolo demora mais.",
+    1
+   ],
+   [
+    "Na televisão da sua avó eu não existia: o jeito era ir ao banheiro.",
+    3
+   ],
+   [
+    "Mando embora banco, carro e curso milagroso.",
+    2
+   ],
+   [
+    "Sou amado por quem tem pressa.",
+    1
+   ],
+   [
+    "Levo você direto ao vídeo, sem passar pelo intervalo.",
+    3
+   ],
+   [
+    "Quando nasci, se me usavam rapidinho, a empresa que queria aparecer nem pagava.",
+    2
+   ],
+   [
+    "Recebo milhões de toques e nenhum obrigado.",
+    1
+   ],
+   [
+    "Às vezes eu não apareço, e aí o jeito é sofrer até o fim.",
+    2
+   ],
+   [
+    "Se eu existisse na vida real, muita conversa acabava antes.",
+    1
+   ],
+   [
+    "Muita criança aprende a me apertar antes de aprender a ler.",
+    2
+   ],
+   [
+    "Assinante pagante esquece que eu existo.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://blog.youtube/news-and-events/trueview-video-ads-give-viewers-choice/",
+   "https://adwords.googleblog.com/2010/12/trueview-video-ads-give-viewers-choice.html",
+   "https://techcrunch.com/2010/12/01/youtube-officially-launches-ads-you-can-skip/"
+  ],
+  "nota": "",
+  "conhecida": 18
+ },
+ {
+  "id": "dg-23",
+  "cat": "digital",
+  "r": "Termos de uso",
+  "ac": [
+   "termos e condições",
+   "termos e condições de uso",
+   "termo de uso",
+   "termos de serviço",
+   "li e aceito",
+   "li e aceito os termos",
+   "li e concordo",
+   "li e concordo com os termos",
+   "aceito os termos",
+   "política de privacidade",
+   "contrato de uso",
+   "termos",
+   "termo",
+   "termos de uso e privacidade",
+   "termos de uso e política de privacidade",
+   "termos e política de privacidade",
+   "termos de serviços",
+   "termo de serviço",
+   "termos de aceite",
+   "termo de aceite",
+   "termo de adesão",
+   "termos do contrato",
+   "termos do site",
+   "termos do aplicativo",
+   "termos de privacidade",
+   "condições de uso",
+   "condições gerais de uso",
+   "regras de uso",
+   "políticas de privacidade",
+   "política de uso",
+   "contrato de adesão",
+   "aceitar os termos",
+   "aceitar termos",
+   "eu li e aceito",
+   "eu aceito",
+   "li e aceito os termos de uso",
+   "li e aceito os termos e condições",
+   "concordo com os termos",
+   "termos e condições do aplicativo",
+   "termos de uso do aplicativo"
+  ],
+  "tema": "botões e recursos",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Em 2010, uma loja britânica de games pôs em mim a venda da alma, e 7.500 clientes toparam.",
+    2
+   ],
+   [
+    "Sou mais comprido que conversa de compadre.",
+    1
+   ],
+   [
+    "Quase todo mundo jura que me leu.",
+    3
+   ],
+   [
+    "Num teste, quase ninguém reparou que eu pedia o primeiro filho como pagamento.",
+    2
+   ],
+   [
+    "Nunca fui livro de cabeceira.",
+    1
+   ],
+   [
+    "Dois pesquisadores me ligaram à maior mentira da internet.",
+    3
+   ],
+   [
+    "Quem me escreve é advogado; quem me enfrenta é o dedo.",
+    2
+   ],
+   [
+    "Só lembram de mim quando dá problema.",
+    1
+   ],
+   [
+    "Um quadradinho para marcar costuma me acompanhar.",
+    3
+   ],
+   [
+    "Tenho cláusula, parágrafo e letra miúda.",
+    2
+   ],
+   [
+    "Sou chato por profissão.",
+    1
+   ],
+   [
+    "Rolam a tela até o fim só para acabar logo comigo.",
+    3
+   ],
+   [
+    "Sem mim, o cadastro não anda.",
+    2
+   ],
+   [
+    "Peço seu sim antes de qualquer coisa.",
+    1
+   ],
+   [
+    "De vez em quando eu mudo e mando um aviso que pouca gente abre.",
+    2
+   ],
+   [
+    "Se eu caísse na prova, a turma inteira ficava de recuperação.",
+    1
+   ],
+   [
+    "Falo bastante dos direitos da empresa e dos seus deveres.",
+    2
+   ],
+   [
+    "Peço uns quinze minutos de leitura e recebo uma olhada de relance.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://www.tandfonline.com/doi/full/10.1080/1369118X.2018.1486870",
+   "https://supremecourt.nsw.gov.au/documents/Publications/Speeches/2016-Speeches/Bathurst-CJ/Bathurst_20151218.pdf"
+  ],
+  "nota": "",
+  "conhecida": 17
+ },
+ {
+  "id": "dg-24",
+  "cat": "digital",
+  "r": "Retrospectiva musical",
+  "ac": [
+   "retrospectiva do Spotify",
+   "retrospectiva",
+   "retrospectiva do ano",
+   "retrospectiva das músicas",
+   "retrospectiva de músicas",
+   "Spotify Wrapped",
+   "wrapped",
+   "retrospectiva do aplicativo de música",
+   "retrospectiva do YouTube Music",
+   "top músicas do ano",
+   "retrospectiva Spotify",
+   "retrospectiva 2026",
+   "retrospectiva da música",
+   "retrospectiva musical do ano",
+   "retrospectiva do streaming",
+   "retrospectiva do Deezer",
+   "retrospectiva da Deezer",
+   "retrospectiva da Apple Music",
+   "Apple Music Replay",
+   "wrapped do Spotify",
+   "Spotify Wrapped 2026",
+   "resumo do Spotify",
+   "resumo musical",
+   "resumo das músicas do ano",
+   "músicas mais ouvidas do ano",
+   "músicas mais tocadas do ano",
+   "recap",
+   "recap do YouTube Music",
+   "retrospectiva musical do spotify",
+   "retrospectiva das músicas do ano",
+   "retrospectiva do ano no spotify",
+   "retrospequitiva"
+  ],
+  "tema": "virada do ano",
+  "v": 1,
+  "dif": 2,
+  "d": [
+   [
+    "Costumo chegar no comecinho de dezembro.",
+    2
+   ],
+   [
+    "Sou relatório que ninguém reclama de receber.",
+    1
+   ],
+   [
+    "Revelo que o roqueiro da firma passou meses no sertanejo.",
+    3
+   ],
+   [
+    "Ganhei meu nome em inglês em 2016.",
+    2
+   ],
+   [
+    "Não adianta fingir gosto refinado comigo.",
+    1
+   ],
+   [
+    "Pais com filho pequeno recebem de mim uma lista cheia de galinha e tubarão.",
+    3
+   ],
+   [
+    "Em 2025, inventei de calcular a idade do gosto de cada um.",
+    2
+   ],
+   [
+    "Só olho para trás.",
+    1
+   ],
+   [
+    "Conto minutos, artistas e repetições.",
+    3
+   ],
+   [
+    "Paro de anotar em novembro, então o Natal fica fora da soma.",
+    2
+   ],
+   [
+    "Cada pessoa recebe uma diferente.",
+    1
+   ],
+   [
+    "O fone de ouvido é meu informante.",
+    3
+   ],
+   [
+    "Sou feita para postar, com cor forte e letra grande.",
+    2
+   ],
+   [
+    "Janeiro chega e eu recomeço do zero.",
+    1
+   ],
+   [
+    "Sei o que você canta escondido e entrego para os amigos.",
+    2
+   ],
+   [
+    "Trabalho calada por meses e apareço num dia só.",
+    1
+   ],
+   [
+    "Faço gente se gabar de ser o fã número um.",
+    2
+   ],
+   [
+    "Minhas provas saem do chuveiro, da academia e do trânsito.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://newsroom.spotify.com/2025-12-03/2025-wrapped-user-experience/",
+   "https://newsroom.spotify.com/2025-12-03/how-your-wrapped-is-made/",
+   "https://newsroom.spotify.com/2024-12-04/10-years-spotify-wrapped/",
+   "https://en.wikipedia.org/wiki/Spotify_Wrapped"
+  ],
+  "nota": "",
+  "conhecida": 13
+ },
+ {
+  "id": "dg-25",
+  "cat": "digital",
+  "r": "Arroba",
+  "ac": [
+   "arrobas",
+   "arrobinha",
+   "o arroba",
+   "sinal de arroba",
+   "símbolo da arroba",
+   "símbolo de arroba",
+   "a com rabinho",
+   "a enroladinho",
+   "aroba",
+   "arouba",
+   "meu arroba",
+   "sinal do arroba",
+   "símbolo do arroba",
+   "letra arroba",
+   "arroba do Instagram",
+   "arroba do insta",
+   "a comercial",
+   "a enrolado",
+   "a redondo",
+   "a redondinho",
+   "a com voltinha",
+   "a com bolinha",
+   "a na bolinha",
+   "at",
+   "at sign",
+   "arroba do email"
+  ],
+  "tema": "história da internet",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Os italianos me chamam de caracol.",
+    2
+   ],
+   [
+    "Fiquei décadas na máquina de escrever quase sem ninguém me apertar.",
+    1
+   ],
+   [
+    "Já pesei muito boi antes de entrar no computador.",
+    3
+   ],
+   [
+    "Os holandeses enxergam em mim um rabo de macaco.",
+    2
+   ],
+   [
+    "Sou bem antiga, com cara de moderna.",
+    1
+   ],
+   [
+    "No Brasil, eu valho quinze quilos.",
+    3
+   ],
+   [
+    "Estou na coleção do Museu de Arte Moderna de Nova York.",
+    2
+   ],
+   [
+    "Sou cheia de curvas e dou quase uma volta completa.",
+    1
+   ],
+   [
+    "Moro no meio do e-mail, entre o nome e o lugar.",
+    3
+   ],
+   [
+    "Em 1971, um engenheiro me escolheu para separar a pessoa da máquina.",
+    2
+   ],
+   [
+    "Muita criança me conhece antes da tabuada.",
+    1
+   ],
+   [
+    "Sou uma vogal abraçada por ela mesma.",
+    3
+   ],
+   [
+    "Meu nome vem do árabe e quer dizer a quarta parte.",
+    2
+   ],
+   [
+    "Ajudo a encontrar gente.",
+    1
+   ],
+   [
+    "Entrei no código Morse só em 2004.",
+    2
+   ],
+   [
+    "Cada país me apelidou de um jeito.",
+    1
+   ],
+   [
+    "Na festa, tem quem me peça em vez de pedir o telefone.",
+    2
+   ],
+   [
+    "Fazendeiro e adolescente me usam, para coisas bem diferentes.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://www.bbc.com/portuguese/articles/ckg2knpwgjlo",
+   "https://www.moma.org/collection/works/134555",
+   "https://ciberduvidas.iscte-iul.pt/artigos/rubricas/idioma/-rrob-electronic/3770",
+   "https://www.bbc.com/portuguese/noticias/2016/03/160307_vert_fut_arroba_ml",
+   "https://en.wikipedia.org/wiki/At_sign"
+  ],
+  "nota": "O símbolo sozinho ficou fora das alternativas porque a comparação do jogo tira pontuação e ele viraria texto vazio.",
+  "conhecida": 19
+ },
+ {
+  "id": "dg-26",
+  "cat": "digital",
+  "r": "Internet discada",
+  "ac": [
+   "conexão discada",
+   "internet de linha discada",
+   "linha discada",
+   "internet de telefone",
+   "internet pelo telefone",
+   "internet do telefone",
+   "dial-up",
+   "modem",
+   "barulho do modem",
+   "barulho da internet discada",
+   "discada",
+   "net discada",
+   "internet por telefone",
+   "internet via telefone",
+   "internet do telefone fixo",
+   "internet pela linha telefônica",
+   "internet da linha telefônica",
+   "internet por linha telefônica",
+   "conexão por telefone",
+   "conexão dial-up",
+   "internet dial-up",
+   "acesso discado",
+   "discador",
+   "internet de modem",
+   "fax modem",
+   "internet antiga",
+   "internet de antigamente",
+   "barulhinho da internet discada",
+   "internet discada do telefone",
+   "internet a manivela",
+   "barulho da internet",
+   "ligação discada",
+   "internet por linha discada",
+   "internet de linha telefônica",
+   "conexão de telefone"
+  ],
+  "tema": "história da internet",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "No sábado, eu ficava boa a partir das duas da tarde.",
+    2
+   ],
+   [
+    "Fui a porta do bate-papo e do primeiro e-mail de muita gente.",
+    1
+   ],
+   [
+    "Antes de funcionar, eu chiava, apitava e fazia uma cantoria danada.",
+    3
+   ],
+   [
+    "Comigo, uma foto abria devagar, de cima para baixo.",
+    2
+   ],
+   [
+    "Ensinei uma geração a ter paciência.",
+    1
+   ],
+   [
+    "Se alguém tirava o fone do gancho na sala, eu caía.",
+    3
+   ],
+   [
+    "Minha velocidade batia no teto de 56 k.",
+    2
+   ],
+   [
+    "Ninguém me carregava no bolso.",
+    1
+   ],
+   [
+    "Depois da meia-noite, eu custava um pulso só.",
+    3
+   ],
+   [
+    "Baixar uma canção comigo exigia fé e madrugada.",
+    2
+   ],
+   [
+    "Explicar como eu funcionava a um adolescente rende gargalhada.",
+    1
+   ],
+   [
+    "A avó ligava a tarde inteira e só dava ocupado, por minha causa.",
+    3
+   ],
+   [
+    "Nos Estados Unidos, a AOL só me aposentou em setembro de 2025.",
+    2
+   ],
+   [
+    "Comigo, quem chegava antes ao computador mandava na casa.",
+    1
+   ],
+   [
+    "Meu CD de instalação chegava de brinde em jornal e revista.",
+    2
+   ],
+   [
+    "Eu caía, a pessoa xingava e começava tudo de novo.",
+    1
+   ],
+   [
+    "Comecei a entrar nas casas brasileiras nos anos noventa.",
+    2
+   ],
+   [
+    "Eu acordava os pais quando alguém me usava escondido.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://www.estadao.com.br/tecmundo/big-techs/272626-relembrar-viver-internet-discada-fazia-barulho/",
+   "http://sobre.uol.com.br/ultnot/noticias/2003/07/18/ult98u243.jhtm",
+   "https://help.aol.com/articles/dial-up-internet-to-be-discontinued",
+   "https://www.bbc.com/news/articles/cj0yy3e6z4zo",
+   "https://www.estadao.com.br/link/aol-distribui-nova-versao-de-cds-de-acesso/",
+   "https://www.hardware.com.br/tecnologia/internet-discada-o-que-era-e-como-funcionava/"
+  ],
+  "nota": "",
+  "conhecida": 17
+ },
+ {
+  "id": "dg-27",
+  "cat": "digital",
+  "r": "SMS",
+  "ac": [
+   "torpedo",
+   "torpedo SMS",
+   "torpedos",
+   "torpedinho",
+   "torpedo de celular",
+   "mensagem de texto",
+   "mensagem SMS",
+   "mensagem de texto do celular",
+   "mensagem de celular",
+   "mensagem do celular",
+   "mensagem pelo celular",
+   "mensagem no celular",
+   "mensagens de texto",
+   "mensagens SMS",
+   "mensagem por SMS",
+   "mensagem de SMS",
+   "mensagem de torpedo",
+   "mensagem curta",
+   "torpedinhos",
+   "torpedos SMS",
+   "SMS do celular",
+   "SMS de celular",
+   "esse eme esse",
+   "mensagem por texto",
+   "envio de SMS",
+   "msg de texto"
+  ],
+  "tema": "virada do ano",
+  "v": 1,
+  "dif": 2,
+  "d": [
+   [
+    "Na virada, tanta gente me mandava que eu chegava atrasado ou nem chegava.",
+    2
+   ],
+   [
+    "Já terminei namoro em uma frase.",
+    1
+   ],
+   [
+    "O primeiro de todos dizia Feliz Natal, em inglês, no dia 3 de dezembro de 1992.",
+    3
+   ],
+   [
+    "Comigo, muita gente aprendeu a escrever você só com duas letras.",
+    2
+   ],
+   [
+    "Sou curto por natureza.",
+    1
+   ],
+   [
+    "Cabiam em mim 160 caracteres.",
+    3
+   ],
+   [
+    "Em 2021, o pioneiro da minha turma foi leiloado por 107 mil euros.",
+    2
+   ],
+   [
+    "Programa de televisão já pediu que votassem por mim.",
+    1
+   ],
+   [
+    "Para fazer um S comigo, era preciso apertar quatro vezes o número sete.",
+    3
+   ],
+   [
+    "Perdi o lugar para o zap.",
+    2
+   ],
+   [
+    "Eu fazia o aparelho apitar em cima da mesa.",
+    1
+   ],
+   [
+    "No Brasil, meu apelido parece arma de submarino.",
+    3
+   ],
+   [
+    "Depois de velho, virei entregador de código de confirmação e de promoção.",
+    2
+   ],
+   [
+    "Dei muito trabalho ao polegar.",
+    1
+   ],
+   [
+    "Chego sem precisar de internet.",
+    2
+   ],
+   [
+    "Já fui a novidade de todo adolescente.",
+    1
+   ],
+   [
+    "Quem primeiro me recebeu não tinha como responder.",
+    2
+   ],
+   [
+    "Eu era cobrado um por um, em centavos.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://www.bbc.com/news/technology-63825894",
+   "https://www.reuters.com/markets/commodities/merry-christmas-first-sms-sells-over-100000-euros-paris-auction-2021-12-21/",
+   "https://archive.nytimes.com/www.nytimes.com/packages/html/technology/20121215-texting-index.html",
+   "https://www.telefonica.com/en/communication-room/blog/origin-history-sms/",
+   "https://extra.globo.com/economia-e-financas/numero-de-torpedos-enviados-de-celulares-mais-que-triplica-pacotes-custam-partir-de-050-por-dia-3773439.html",
+   "https://dol.com.br/noticias/para/noticia-269608-clientes-reclamam-de-operadoras-no-final-do-ano.html",
+   "https://blog.emojipedia.org/new-earliest-emoji-sets-from-1988-and-1990-uncovered/"
+  ],
+  "nota": "",
+  "conhecida": 19
+ },
+ {
+  "id": "dg-28",
+  "cat": "digital",
+  "r": "Deepfake",
+  "ac": [
+   "deep fake",
+   "vídeo falso",
+   "vídeo falso de IA",
+   "vídeo falso feito por IA",
+   "vídeo falso de inteligência artificial",
+   "vídeo de IA",
+   "vídeo feito por IA",
+   "montagem de IA",
+   "montagem com inteligência artificial",
+   "rosto falso",
+   "troca de rosto",
+   "falsificação por IA",
+   "deepfakes",
+   "deep fakes",
+   "dipfake",
+   "dip fake",
+   "dipfeique",
+   "dipfeik",
+   "deepfeik",
+   "vídeo fake",
+   "fake de IA",
+   "vídeo falso com IA",
+   "vídeo falso com inteligência artificial",
+   "vídeo feito com IA",
+   "vídeo feito com inteligência artificial",
+   "vídeo de inteligência artificial",
+   "vídeo manipulado",
+   "vídeo manipulado por IA",
+   "montagem com IA",
+   "montagem por IA",
+   "imagem falsa de IA",
+   "face swap",
+   "faceswap",
+   "troca de rostos",
+   "clonagem de rosto",
+   "clone de IA",
+   "falsificação com inteligência artificial",
+   "deep feike",
+   "deep face",
+   "video com inteligencia artificial"
+  ],
+  "tema": "tecnologia recente",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Já mostrei um sósia digital do Tom Cruise fazendo mágica com moeda.",
+    2
+   ],
+   [
+    "Aprendo observando.",
+    1
+   ],
+   [
+    "Em 2023, juntei mãe e filha cantoras num comercial de carro.",
+    3
+   ],
+   [
+    "Meu nome surgiu em 2017, num fórum da internet.",
+    2
+   ],
+   [
+    "Engano o olho e o ouvido ao mesmo tempo.",
+    1
+   ],
+   [
+    "Meu nome em inglês junta profundo com fajuto.",
+    3
+   ],
+   [
+    "Dedos estranhos e piscadas esquisitas já me entregaram.",
+    2
+   ],
+   [
+    "Gente famosa é meu alvo predileto.",
+    1
+   ],
+   [
+    "Ponho palavras na boca de quem nunca disse.",
+    3
+   ],
+   [
+    "Posso fazer um ator falar outra língua com a boca certinha.",
+    2
+   ],
+   [
+    "Preciso de computador esperto para nascer.",
+    1
+   ],
+   [
+    "Coloco a cara de uma pessoa no corpo de outra.",
+    3
+   ],
+   [
+    "Faço São Tomé pensar duas vezes: nem vendo dá para crer.",
+    2
+   ],
+   [
+    "Quem repassa sem conferir trabalha de graça para mim.",
+    1
+   ],
+   [
+    "Dou trabalho a jornalista que confere notícia.",
+    2
+   ],
+   [
+    "Sou imitador sem nunca ter subido num palco.",
+    1
+   ],
+   [
+    "Em 2024, a Justiça Eleitoral brasileira me proibiu na propaganda.",
+    2
+   ],
+   [
+    "Quanto mais fotos suas existem por aí, mais fácil fica para mim.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://g1.globo.com/economia/midia-e-marketing/noticia/2023/07/04/elis-regina-aparece-cantando-ao-lado-da-filha-maria-rita-em-campanha-da-volkswagen-feita-com-inteligencia-artificial.ghtml",
+   "https://www.bfi.org.uk/sight-and-sound/features/rise-deepfake-tom-cruise-tiktok",
+   "https://en.wiktionary.org/wiki/deepfake",
+   "https://www.tse.jus.br/comunicacao/noticias/2024/Fevereiro/tse-proibe-uso-de-inteligencia-artificial-para-criar-e-propagar-conteudos-falsos-nas-eleicoes"
+  ],
+  "nota": "",
+  "conhecida": 10
+ }
+]

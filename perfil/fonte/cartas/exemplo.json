@@ -1,0 +1,5078 @@
+[
+ {
+  "id": "tst-pes-01",
+  "cat": "pessoa",
+  "r": "Zefa Pipoqueira",
+  "ac": [
+   "Zefa de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    3
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de pessoa, letra C.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de pessoa, letra Q.",
+    3
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de pessoa, letra H.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de pessoa, letra L.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de pessoa, letra D.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de pessoa, letra N.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de pessoa, letra F.",
+    1
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de pessoa, letra I.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de pessoa, letra B.",
+    1
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de pessoa, letra A.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de pessoa, letra R.",
+    3
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de pessoa, letra E.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de pessoa, letra K.",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "tst-pes-02",
+  "cat": "pessoa",
+  "r": "Tio do Barco",
+  "ac": [
+   "Tio de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de pessoa, letra R.",
+    3
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de pessoa, letra L.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de pessoa, letra F.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de pessoa, letra H.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de pessoa, letra I.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de pessoa, letra A.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de pessoa, letra O.",
+    3
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de pessoa, letra K.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de pessoa, letra D.",
+    1
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de pessoa, letra Q.",
+    3
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de pessoa, letra B.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de pessoa, letra N.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de pessoa, letra C.",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "tst-pes-03",
+  "cat": "pessoa",
+  "r": "Vizinha Risonha",
+  "ac": [
+   "Vizinha de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de pessoa, letra O.",
+    3
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de pessoa, letra L.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de pessoa, letra H.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de pessoa, letra R.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de pessoa, letra A.",
+    1
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de pessoa, letra F.",
+    1
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de pessoa, letra Q.",
+    3
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de pessoa, letra B.",
+    1
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de pessoa, letra C.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de pessoa, letra K.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de pessoa, letra N.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de pessoa, letra I.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de pessoa, letra D.",
+    1
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de pessoa, letra E.",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "tst-pes-04",
+  "cat": "pessoa",
+  "r": "Mestre Cuca Falso",
+  "ac": [
+   "Mestre de teste"
+  ],
+  "tema": "teste",
+  "v": 1,
+  "dif": 2,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de pessoa, letra L.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de pessoa, letra B.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de pessoa, letra I.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de pessoa, letra R.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de pessoa, letra A.",
+    1
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de pessoa, letra Q.",
+    3
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de pessoa, letra C.",
+    1
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de pessoa, letra D.",
+    1
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de pessoa, letra E.",
+    1
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de pessoa, letra F.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de pessoa, letra O.",
+    3
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de pessoa, letra H.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de pessoa, letra K.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de pessoa, letra N.",
+    2
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ]
+  ]
+ },
+ {
+  "id": "tst-pes-05",
+  "cat": "pessoa",
+  "r": "Goleiro Distraído",
+  "ac": [
+   "Goleiro de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    3
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de pessoa, letra B.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de pessoa, letra K.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de pessoa, letra E.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de pessoa, letra R.",
+    3
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de pessoa, letra L.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de pessoa, letra A.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de pessoa, letra N.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de pessoa, letra H.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de pessoa, letra F.",
+    1
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de pessoa, letra Q.",
+    3
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de pessoa, letra I.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de pessoa, letra D.",
+    1
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de pessoa, letra C.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "tst-pes-06",
+  "cat": "pessoa",
+  "r": "Princesa Tartaruga",
+  "ac": [
+   "Princesa de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de pessoa, letra R.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de pessoa, letra D.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de pessoa, letra L.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de pessoa, letra F.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de pessoa, letra A.",
+    1
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de pessoa, letra Q.",
+    3
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de pessoa, letra K.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de pessoa, letra H.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de pessoa, letra E.",
+    1
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de pessoa, letra B.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de pessoa, letra N.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de pessoa, letra C.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de pessoa, letra O.",
+    3
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ]
+  ]
+ },
+ {
+  "id": "tst-pes-07",
+  "cat": "pessoa",
+  "r": "Pirata Sonolento",
+  "ac": [
+   "Pirata de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de pessoa, letra N.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de pessoa, letra K.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de pessoa, letra I.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de pessoa, letra R.",
+    3
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de pessoa, letra E.",
+    1
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de pessoa, letra D.",
+    1
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de pessoa, letra Q.",
+    3
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de pessoa, letra H.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de pessoa, letra B.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de pessoa, letra C.",
+    1
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de pessoa, letra F.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de pessoa, letra O.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de pessoa, letra A.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de pessoa, letra L.",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "tst-pes-08",
+  "cat": "pessoa",
+  "r": "Astronauta Caipira",
+  "ac": [
+   "Astronauta de teste"
+  ],
+  "tema": "teste",
+  "v": 1,
+  "dif": 3,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de pessoa, letra H.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de pessoa, letra A.",
+    1
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de pessoa, letra B.",
+    1
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de pessoa, letra D.",
+    1
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de pessoa, letra Q.",
+    3
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de pessoa, letra L.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de pessoa, letra K.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de pessoa, letra N.",
+    2
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de pessoa, letra R.",
+    3
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de pessoa, letra E.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de pessoa, letra I.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de pessoa, letra O.",
+    3
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de pessoa, letra F.",
+    1
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de pessoa, letra C.",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "tst-pes-09",
+  "cat": "pessoa",
+  "r": "Professor Pardal Azul",
+  "ac": [
+   "Professor de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de pessoa, letra R.",
+    3
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de pessoa, letra L.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de pessoa, letra O.",
+    3
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de pessoa, letra N.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de pessoa, letra B.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de pessoa, letra I.",
+    2
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de pessoa, letra Q.",
+    3
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de pessoa, letra C.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de pessoa, letra A.",
+    1
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de pessoa, letra D.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de pessoa, letra K.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de pessoa, letra H.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de pessoa, letra E.",
+    1
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de pessoa, letra F.",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "tst-pes-10",
+  "cat": "pessoa",
+  "r": "Dona Marmota",
+  "ac": [
+   "Dona de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    3
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de pessoa, letra C.",
+    1
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de pessoa, letra F.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de pessoa, letra R.",
+    3
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de pessoa, letra O.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de pessoa, letra A.",
+    1
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de pessoa, letra D.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de pessoa, letra L.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de pessoa, letra I.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de pessoa, letra K.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de pessoa, letra N.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de pessoa, letra H.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de pessoa, letra B.",
+    1
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de pessoa, letra Q.",
+    3
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de pessoa, letra E.",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "tst-pes-11",
+  "cat": "pessoa",
+  "r": "Violeiro Mudo",
+  "ac": [
+   "Violeiro de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de pessoa, letra Q.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de pessoa, letra D.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de pessoa, letra H.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de pessoa, letra I.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de pessoa, letra E.",
+    1
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de pessoa, letra K.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de pessoa, letra N.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de pessoa, letra A.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de pessoa, letra F.",
+    1
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de pessoa, letra B.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de pessoa, letra R.",
+    3
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de pessoa, letra O.",
+    3
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de pessoa, letra C.",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "tst-pes-12",
+  "cat": "pessoa",
+  "r": "Carteiro Veloz",
+  "ac": [
+   "Carteiro de teste"
+  ],
+  "tema": "teste",
+  "v": 1,
+  "dif": 1,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de pessoa, letra Q.",
+    3
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de pessoa, letra R.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de pessoa, letra A.",
+    1
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de pessoa, letra C.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de pessoa, letra D.",
+    1
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de pessoa, letra L.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de pessoa, letra K.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de pessoa, letra B.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de pessoa, letra H.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de pessoa, letra O.",
+    3
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de pessoa, letra F.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de pessoa, letra I.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de pessoa, letra E.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "tst-lug-01",
+  "cat": "lugar",
+  "r": "Ilha do Bolinho",
+  "ac": [
+   "Ilha de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de lugar, letra R.",
+    3
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de lugar, letra E.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de lugar, letra H.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de lugar, letra B.",
+    1
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de lugar, letra F.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de lugar, letra O.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de lugar, letra D.",
+    1
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de lugar, letra A.",
+    1
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de lugar, letra Q.",
+    3
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de lugar, letra C.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de lugar, letra L.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de lugar, letra N.",
+    2
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de lugar, letra I.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de lugar, letra K.",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "tst-lug-02",
+  "cat": "lugar",
+  "r": "Serra do Cochilo",
+  "ac": [
+   "Serra de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de lugar, letra A.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de lugar, letra E.",
+    1
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de lugar, letra B.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de lugar, letra H.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de lugar, letra K.",
+    2
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de lugar, letra Q.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de lugar, letra D.",
+    1
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de lugar, letra F.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de lugar, letra R.",
+    3
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de lugar, letra O.",
+    3
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de lugar, letra L.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de lugar, letra I.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de lugar, letra C.",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "tst-lug-03",
+  "cat": "lugar",
+  "r": "Beco da Pamonha",
+  "ac": [
+   "Beco de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de lugar, letra B.",
+    1
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de lugar, letra Q.",
+    3
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de lugar, letra C.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de lugar, letra I.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de lugar, letra O.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de lugar, letra D.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de lugar, letra K.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de lugar, letra R.",
+    3
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de lugar, letra E.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de lugar, letra A.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de lugar, letra L.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de lugar, letra F.",
+    1
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de lugar, letra H.",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "tst-lug-04",
+  "cat": "lugar",
+  "r": "Lagoa Quadrada",
+  "ac": [
+   "Lagoa de teste"
+  ],
+  "tema": "teste",
+  "v": 1,
+  "dif": 2,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    3
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de lugar, letra E.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de lugar, letra I.",
+    2
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de lugar, letra Q.",
+    3
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de lugar, letra K.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de lugar, letra A.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de lugar, letra R.",
+    3
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de lugar, letra F.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de lugar, letra N.",
+    2
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de lugar, letra D.",
+    1
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de lugar, letra B.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de lugar, letra H.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de lugar, letra C.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de lugar, letra L.",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "tst-lug-05",
+  "cat": "lugar",
+  "r": "Morro do Sofá",
+  "ac": [
+   "Morro de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de lugar, letra N.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de lugar, letra E.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de lugar, letra A.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de lugar, letra L.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de lugar, letra D.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de lugar, letra H.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de lugar, letra R.",
+    3
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de lugar, letra B.",
+    1
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de lugar, letra F.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de lugar, letra K.",
+    2
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de lugar, letra Q.",
+    3
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de lugar, letra C.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de lugar, letra O.",
+    3
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "tst-lug-06",
+  "cat": "lugar",
+  "r": "Cidade Travesseiro",
+  "ac": [
+   "Cidade de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de lugar, letra N.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de lugar, letra D.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de lugar, letra R.",
+    3
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de lugar, letra B.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de lugar, letra Q.",
+    3
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de lugar, letra F.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de lugar, letra H.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de lugar, letra L.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de lugar, letra C.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de lugar, letra K.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de lugar, letra O.",
+    3
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de lugar, letra E.",
+    1
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de lugar, letra A.",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "tst-lug-07",
+  "cat": "lugar",
+  "r": "Porto Panqueca",
+  "ac": [
+   "Porto de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de lugar, letra B.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de lugar, letra H.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de lugar, letra F.",
+    1
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de lugar, letra C.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de lugar, letra I.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de lugar, letra K.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de lugar, letra R.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de lugar, letra A.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de lugar, letra O.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de lugar, letra D.",
+    1
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de lugar, letra N.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de lugar, letra E.",
+    1
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de lugar, letra Q.",
+    3
+   ]
+  ]
+ },
+ {
+  "id": "tst-lug-08",
+  "cat": "lugar",
+  "r": "Vale do Chinelo",
+  "ac": [
+   "Vale de teste"
+  ],
+  "tema": "teste",
+  "v": 1,
+  "dif": 3,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de lugar, letra D.",
+    1
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de lugar, letra F.",
+    1
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de lugar, letra A.",
+    1
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de lugar, letra Q.",
+    3
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de lugar, letra R.",
+    3
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de lugar, letra C.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de lugar, letra I.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de lugar, letra K.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de lugar, letra H.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de lugar, letra O.",
+    3
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de lugar, letra L.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de lugar, letra B.",
+    1
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de lugar, letra E.",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "tst-lug-09",
+  "cat": "lugar",
+  "r": "Praia do Guardanapo",
+  "ac": [
+   "Praia de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de lugar, letra O.",
+    3
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de lugar, letra D.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de lugar, letra Q.",
+    3
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de lugar, letra N.",
+    2
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de lugar, letra R.",
+    3
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de lugar, letra I.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de lugar, letra B.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de lugar, letra L.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de lugar, letra H.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de lugar, letra C.",
+    1
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de lugar, letra F.",
+    1
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de lugar, letra E.",
+    1
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de lugar, letra A.",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "tst-lug-10",
+  "cat": "lugar",
+  "r": "Castelo de Isopor",
+  "ac": [
+   "Castelo de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de lugar, letra Q.",
+    3
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de lugar, letra F.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de lugar, letra K.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de lugar, letra E.",
+    1
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de lugar, letra C.",
+    1
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de lugar, letra D.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de lugar, letra N.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de lugar, letra O.",
+    3
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de lugar, letra L.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de lugar, letra R.",
+    3
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de lugar, letra B.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de lugar, letra A.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de lugar, letra I.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de lugar, letra H.",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "tst-lug-11",
+  "cat": "lugar",
+  "r": "Mercado Invisível",
+  "ac": [
+   "Mercado de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de lugar, letra C.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de lugar, letra F.",
+    1
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de lugar, letra A.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de lugar, letra B.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de lugar, letra H.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de lugar, letra N.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de lugar, letra E.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de lugar, letra R.",
+    3
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de lugar, letra L.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de lugar, letra D.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de lugar, letra I.",
+    2
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de lugar, letra Q.",
+    3
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de lugar, letra O.",
+    3
+   ]
+  ]
+ },
+ {
+  "id": "tst-lug-12",
+  "cat": "lugar",
+  "r": "Ponte do Soluço",
+  "ac": [
+   "Ponte de teste"
+  ],
+  "tema": "teste",
+  "v": 1,
+  "dif": 1,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de lugar, letra A.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de lugar, letra I.",
+    2
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de lugar, letra Q.",
+    3
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de lugar, letra F.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de lugar, letra R.",
+    3
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de lugar, letra O.",
+    3
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de lugar, letra E.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de lugar, letra K.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de lugar, letra D.",
+    1
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de lugar, letra B.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de lugar, letra N.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de lugar, letra H.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de lugar, letra C.",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "tst-coi-01",
+  "cat": "coisa",
+  "r": "Laranja Mecânica Falsa",
+  "ac": [
+   "Laranja de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de coisa, letra H.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de coisa, letra A.",
+    1
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de coisa, letra E.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de coisa, letra L.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de coisa, letra B.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de coisa, letra R.",
+    3
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de coisa, letra Q.",
+    3
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de coisa, letra O.",
+    3
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de coisa, letra I.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de coisa, letra C.",
+    1
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de coisa, letra D.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de coisa, letra N.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de coisa, letra K.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de coisa, letra F.",
+    1
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "tst-coi-02",
+  "cat": "coisa",
+  "r": "Guarda-chuva Furado",
+  "ac": [
+   "Guarda-chuva de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    1
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de coisa, letra C.",
+    1
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de coisa, letra Q.",
+    3
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de coisa, letra N.",
+    2
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de coisa, letra B.",
+    1
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de coisa, letra E.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de coisa, letra I.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de coisa, letra F.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de coisa, letra R.",
+    3
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de coisa, letra L.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de coisa, letra H.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de coisa, letra O.",
+    3
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de coisa, letra K.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de coisa, letra A.",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "tst-coi-03",
+  "cat": "coisa",
+  "r": "Tamborim",
+  "ac": [
+   "Tamborim de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de coisa, letra D.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de coisa, letra L.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de coisa, letra A.",
+    1
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de coisa, letra Q.",
+    3
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de coisa, letra H.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de coisa, letra N.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de coisa, letra O.",
+    3
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de coisa, letra E.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de coisa, letra K.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de coisa, letra C.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de coisa, letra I.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de coisa, letra F.",
+    1
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de coisa, letra B.",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "tst-coi-04",
+  "cat": "coisa",
+  "r": "Barbante",
+  "ac": [
+   "Barbante de teste"
+  ],
+  "tema": "teste",
+  "v": 1,
+  "dif": 2,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de coisa, letra H.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de coisa, letra F.",
+    1
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de coisa, letra O.",
+    3
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de coisa, letra Q.",
+    3
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de coisa, letra R.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de coisa, letra D.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de coisa, letra E.",
+    1
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de coisa, letra B.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de coisa, letra K.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de coisa, letra A.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de coisa, letra I.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de coisa, letra C.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de coisa, letra N.",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "tst-coi-05",
+  "cat": "coisa",
+  "r": "Colher Torta",
+  "ac": [
+   "Colher de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    3
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de coisa, letra F.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de coisa, letra H.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de coisa, letra N.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de coisa, letra K.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de coisa, letra A.",
+    1
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de coisa, letra Q.",
+    3
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de coisa, letra C.",
+    1
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de coisa, letra D.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de coisa, letra L.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de coisa, letra R.",
+    3
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de coisa, letra B.",
+    1
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de coisa, letra E.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de coisa, letra I.",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "tst-coi-06",
+  "cat": "coisa",
+  "r": "Relógio Parado",
+  "ac": [
+   "Relógio de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de coisa, letra O.",
+    3
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de coisa, letra B.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de coisa, letra H.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de coisa, letra L.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de coisa, letra D.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de coisa, letra K.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de coisa, letra N.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de coisa, letra E.",
+    1
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de coisa, letra A.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de coisa, letra R.",
+    3
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de coisa, letra I.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de coisa, letra F.",
+    1
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de coisa, letra Q.",
+    3
+   ]
+  ]
+ },
+ {
+  "id": "tst-coi-07",
+  "cat": "coisa",
+  "r": "Ventilador",
+  "ac": [
+   "Ventilador de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de coisa, letra H.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de coisa, letra R.",
+    3
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de coisa, letra E.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de coisa, letra I.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de coisa, letra B.",
+    1
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de coisa, letra A.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de coisa, letra O.",
+    3
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de coisa, letra C.",
+    1
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de coisa, letra Q.",
+    3
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de coisa, letra F.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de coisa, letra N.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de coisa, letra D.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de coisa, letra L.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ]
+  ]
+ },
+ {
+  "id": "tst-coi-08",
+  "cat": "coisa",
+  "r": "Pantufa",
+  "ac": [
+   "Pantufa de teste"
+  ],
+  "tema": "teste",
+  "v": 1,
+  "dif": 3,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de coisa, letra C.",
+    1
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de coisa, letra Q.",
+    3
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de coisa, letra H.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de coisa, letra O.",
+    3
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de coisa, letra L.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de coisa, letra A.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de coisa, letra D.",
+    1
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de coisa, letra E.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de coisa, letra R.",
+    3
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de coisa, letra I.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de coisa, letra K.",
+    2
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de coisa, letra B.",
+    1
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de coisa, letra F.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de coisa, letra N.",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "tst-coi-09",
+  "cat": "coisa",
+  "r": "Bolinha de Gude",
+  "ac": [
+   "Bolinha de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de coisa, letra H.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de coisa, letra N.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de coisa, letra C.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de coisa, letra K.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de coisa, letra B.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de coisa, letra E.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de coisa, letra R.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de coisa, letra D.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de coisa, letra O.",
+    3
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de coisa, letra Q.",
+    3
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de coisa, letra F.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de coisa, letra L.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de coisa, letra I.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de coisa, letra A.",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "tst-coi-10",
+  "cat": "coisa",
+  "r": "Cadeado",
+  "ac": [
+   "Cadeado de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de coisa, letra N.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de coisa, letra F.",
+    1
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de coisa, letra L.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de coisa, letra O.",
+    3
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de coisa, letra C.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de coisa, letra K.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de coisa, letra E.",
+    1
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de coisa, letra B.",
+    1
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de coisa, letra A.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de coisa, letra R.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de coisa, letra D.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de coisa, letra Q.",
+    3
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de coisa, letra I.",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "tst-coi-11",
+  "cat": "coisa",
+  "r": "Rede de Dormir",
+  "ac": [
+   "Rede de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    1
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de coisa, letra A.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de coisa, letra N.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de coisa, letra L.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de coisa, letra B.",
+    1
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de coisa, letra D.",
+    1
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de coisa, letra Q.",
+    3
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de coisa, letra F.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de coisa, letra O.",
+    3
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de coisa, letra K.",
+    2
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de coisa, letra I.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de coisa, letra R.",
+    3
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de coisa, letra C.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de coisa, letra H.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "tst-coi-12",
+  "cat": "coisa",
+  "r": "Champanhe",
+  "ac": [
+   "Champanhe de teste"
+  ],
+  "tema": "teste",
+  "v": 1,
+  "dif": 1,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de coisa, letra K.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de coisa, letra H.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de coisa, letra R.",
+    3
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de coisa, letra E.",
+    1
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de coisa, letra F.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de coisa, letra A.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de coisa, letra C.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de coisa, letra I.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de coisa, letra O.",
+    3
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de coisa, letra L.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de coisa, letra N.",
+    2
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de coisa, letra Q.",
+    3
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de coisa, letra B.",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "tst-ano-01",
+  "cat": "ano",
+  "r": "1901",
+  "ac": [],
+  "tema": "teste",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    3
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de ano, letra F.",
+    1
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de ano, letra Q.",
+    3
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de ano, letra N.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de ano, letra C.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de ano, letra D.",
+    1
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de ano, letra K.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de ano, letra A.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de ano, letra I.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de ano, letra H.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de ano, letra R.",
+    3
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de ano, letra L.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de ano, letra E.",
+    1
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de ano, letra B.",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "tst-ano-02",
+  "cat": "ano",
+  "r": "1913",
+  "ac": [],
+  "tema": "teste",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de ano, letra N.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de ano, letra R.",
+    3
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de ano, letra F.",
+    1
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de ano, letra A.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de ano, letra I.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de ano, letra H.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de ano, letra K.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de ano, letra D.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de ano, letra O.",
+    3
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de ano, letra B.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de ano, letra E.",
+    1
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de ano, letra C.",
+    1
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de ano, letra Q.",
+    3
+   ]
+  ]
+ },
+ {
+  "id": "tst-ano-03",
+  "cat": "ano",
+  "r": "1927",
+  "ac": [],
+  "tema": "teste",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    3
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de ano, letra O.",
+    3
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de ano, letra I.",
+    2
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de ano, letra Q.",
+    3
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de ano, letra H.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de ano, letra D.",
+    1
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de ano, letra A.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de ano, letra N.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de ano, letra L.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de ano, letra K.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de ano, letra E.",
+    1
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de ano, letra F.",
+    1
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de ano, letra C.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de ano, letra B.",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "tst-ano-04",
+  "cat": "ano",
+  "r": "1934",
+  "ac": [],
+  "tema": "teste",
+  "v": 1,
+  "dif": 2,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de ano, letra R.",
+    3
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de ano, letra N.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de ano, letra F.",
+    1
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de ano, letra Q.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de ano, letra A.",
+    1
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de ano, letra C.",
+    1
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de ano, letra D.",
+    1
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de ano, letra B.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de ano, letra K.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de ano, letra O.",
+    3
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de ano, letra H.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de ano, letra E.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de ano, letra I.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de ano, letra L.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "tst-ano-05",
+  "cat": "ano",
+  "r": "1949",
+  "ac": [],
+  "tema": "teste",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de ano, letra I.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de ano, letra A.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de ano, letra N.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de ano, letra H.",
+    2
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de ano, letra F.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de ano, letra R.",
+    3
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de ano, letra K.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de ano, letra B.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de ano, letra D.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de ano, letra E.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de ano, letra O.",
+    3
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de ano, letra Q.",
+    3
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de ano, letra C.",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "tst-ano-06",
+  "cat": "ano",
+  "r": "1955",
+  "ac": [],
+  "tema": "teste",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de ano, letra F.",
+    1
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de ano, letra E.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de ano, letra B.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de ano, letra K.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de ano, letra R.",
+    3
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de ano, letra I.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de ano, letra N.",
+    2
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de ano, letra Q.",
+    3
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de ano, letra C.",
+    1
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de ano, letra A.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de ano, letra O.",
+    3
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de ano, letra H.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de ano, letra L.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de ano, letra D.",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "tst-ano-07",
+  "cat": "ano",
+  "r": "1962",
+  "ac": [],
+  "tema": "teste",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de ano, letra H.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de ano, letra E.",
+    1
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de ano, letra C.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de ano, letra L.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de ano, letra O.",
+    3
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de ano, letra Q.",
+    3
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de ano, letra B.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de ano, letra N.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de ano, letra F.",
+    1
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de ano, letra A.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de ano, letra R.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de ano, letra D.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de ano, letra K.",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "tst-ano-08",
+  "cat": "ano",
+  "r": "1977",
+  "ac": [],
+  "tema": "teste",
+  "v": 1,
+  "dif": 3,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de ano, letra D.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de ano, letra H.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de ano, letra I.",
+    2
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de ano, letra Q.",
+    3
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de ano, letra F.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de ano, letra N.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de ano, letra K.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de ano, letra B.",
+    1
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de ano, letra A.",
+    1
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de ano, letra E.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de ano, letra R.",
+    3
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de ano, letra O.",
+    3
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de ano, letra L.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de ano, letra C.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "tst-ano-09",
+  "cat": "ano",
+  "r": "1981",
+  "ac": [],
+  "tema": "teste",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    1
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de ano, letra E.",
+    1
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de ano, letra B.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de ano, letra H.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de ano, letra R.",
+    3
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de ano, letra O.",
+    3
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de ano, letra I.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de ano, letra L.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de ano, letra A.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de ano, letra F.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de ano, letra D.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de ano, letra K.",
+    2
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de ano, letra Q.",
+    3
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de ano, letra N.",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "tst-ano-10",
+  "cat": "ano",
+  "r": "1996",
+  "ac": [],
+  "tema": "teste",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de ano, letra A.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de ano, letra K.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de ano, letra D.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de ano, letra N.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de ano, letra R.",
+    3
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de ano, letra L.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de ano, letra E.",
+    1
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de ano, letra F.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de ano, letra H.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de ano, letra C.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de ano, letra I.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de ano, letra O.",
+    3
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de ano, letra B.",
+    1
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "tst-ano-11",
+  "cat": "ano",
+  "r": "2003",
+  "ac": [],
+  "tema": "teste",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de ano, letra F.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de ano, letra L.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de ano, letra R.",
+    3
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de ano, letra Q.",
+    3
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de ano, letra E.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de ano, letra H.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de ano, letra I.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de ano, letra D.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de ano, letra O.",
+    3
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de ano, letra N.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de ano, letra K.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de ano, letra C.",
+    1
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de ano, letra B.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "tst-ano-12",
+  "cat": "ano",
+  "r": "2011",
+  "ac": [],
+  "tema": "teste",
+  "v": 1,
+  "dif": 1,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de ano, letra Q.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de ano, letra A.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de ano, letra K.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de ano, letra R.",
+    3
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de ano, letra N.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de ano, letra D.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de ano, letra O.",
+    3
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de ano, letra I.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de ano, letra F.",
+    1
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de ano, letra C.",
+    1
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de ano, letra B.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de ano, letra H.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de ano, letra E.",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "tst-dig-01",
+  "cat": "digital",
+  "r": "Figurinha Animada",
+  "ac": [
+   "Figurinha de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de digital, letra D.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de digital, letra L.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de digital, letra B.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de digital, letra O.",
+    3
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de digital, letra I.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de digital, letra C.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de digital, letra R.",
+    3
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de digital, letra Q.",
+    3
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de digital, letra H.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de digital, letra A.",
+    1
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de digital, letra F.",
+    1
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de digital, letra E.",
+    1
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de digital, letra N.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "tst-dig-02",
+  "cat": "digital",
+  "r": "Botão Curtir Falso",
+  "ac": [
+   "Botão de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de digital, letra I.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de digital, letra N.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de digital, letra L.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de digital, letra D.",
+    1
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de digital, letra F.",
+    1
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de digital, letra O.",
+    3
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de digital, letra C.",
+    1
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de digital, letra A.",
+    1
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de digital, letra E.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de digital, letra R.",
+    3
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de digital, letra K.",
+    2
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de digital, letra Q.",
+    3
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de digital, letra H.",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "tst-dig-03",
+  "cat": "digital",
+  "r": "Senha Esquecida",
+  "ac": [
+   "Senha de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    3
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de digital, letra E.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de digital, letra I.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de digital, letra A.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de digital, letra K.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de digital, letra F.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de digital, letra L.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de digital, letra C.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de digital, letra N.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de digital, letra B.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de digital, letra R.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de digital, letra D.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de digital, letra H.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de digital, letra O.",
+    3
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de digital, letra Q.",
+    3
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "tst-dig-04",
+  "cat": "digital",
+  "r": "Aba Aberta",
+  "ac": [
+   "Aba de teste"
+  ],
+  "tema": "teste",
+  "v": 1,
+  "dif": 2,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de digital, letra D.",
+    1
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de digital, letra B.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de digital, letra I.",
+    2
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de digital, letra N.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de digital, letra F.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de digital, letra C.",
+    1
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de digital, letra Q.",
+    3
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de digital, letra L.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de digital, letra K.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de digital, letra R.",
+    3
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de digital, letra H.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de digital, letra E.",
+    1
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de digital, letra A.",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "tst-dig-05",
+  "cat": "digital",
+  "r": "Mapa Pixelado",
+  "ac": [
+   "Mapa de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de digital, letra L.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de digital, letra D.",
+    1
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de digital, letra B.",
+    1
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de digital, letra F.",
+    1
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de digital, letra C.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de digital, letra N.",
+    2
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de digital, letra E.",
+    1
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de digital, letra Q.",
+    3
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de digital, letra O.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de digital, letra A.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de digital, letra R.",
+    3
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de digital, letra H.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de digital, letra I.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "tst-dig-06",
+  "cat": "digital",
+  "r": "Nuvem de Teste",
+  "ac": [
+   "Nuvem de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de digital, letra N.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de digital, letra B.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de digital, letra I.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de digital, letra O.",
+    3
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de digital, letra F.",
+    1
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de digital, letra Q.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de digital, letra D.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de digital, letra E.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de digital, letra K.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de digital, letra L.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de digital, letra A.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de digital, letra H.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de digital, letra R.",
+    3
+   ]
+  ]
+ },
+ {
+  "id": "tst-dig-07",
+  "cat": "digital",
+  "r": "Robô de Conversa",
+  "ac": [
+   "Robô de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de digital, letra B.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de digital, letra O.",
+    3
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de digital, letra I.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de digital, letra E.",
+    1
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de digital, letra C.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de digital, letra R.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de digital, letra D.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de digital, letra K.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de digital, letra F.",
+    1
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de digital, letra Q.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de digital, letra A.",
+    1
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de digital, letra H.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de digital, letra L.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de digital, letra N.",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "tst-dig-08",
+  "cat": "digital",
+  "r": "Pasta Perdida",
+  "ac": [
+   "Pasta de teste"
+  ],
+  "tema": "teste",
+  "v": 1,
+  "dif": 3,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    3
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de digital, letra K.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de digital, letra I.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de digital, letra A.",
+    1
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de digital, letra F.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de digital, letra Q.",
+    3
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de digital, letra C.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de digital, letra N.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de digital, letra B.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de digital, letra L.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de digital, letra E.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de digital, letra O.",
+    3
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de digital, letra H.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de digital, letra D.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de digital, letra R.",
+    3
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "tst-dig-09",
+  "cat": "digital",
+  "r": "Tela Azul Falsa",
+  "ac": [
+   "Tela de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    3
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de digital, letra E.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de digital, letra H.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de digital, letra N.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de digital, letra I.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de digital, letra F.",
+    1
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de digital, letra D.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de digital, letra L.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de digital, letra R.",
+    3
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de digital, letra K.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de digital, letra O.",
+    3
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de digital, letra C.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de digital, letra A.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de digital, letra B.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "tst-dig-10",
+  "cat": "digital",
+  "r": "Filtro de Gato",
+  "ac": [
+   "Filtro de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de digital, letra N.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de digital, letra O.",
+    3
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de digital, letra B.",
+    1
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de digital, letra D.",
+    1
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de digital, letra C.",
+    1
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de digital, letra Q.",
+    3
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de digital, letra E.",
+    1
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de digital, letra A.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de digital, letra H.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de digital, letra L.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de digital, letra I.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de digital, letra R.",
+    3
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de digital, letra F.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de digital, letra K.",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "tst-dig-11",
+  "cat": "digital",
+  "r": "Barra de Rolagem",
+  "ac": [
+   "Barra de teste"
+  ],
+  "tema": "teste",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    2
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de digital, letra Q.",
+    3
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de digital, letra N.",
+    2
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de digital, letra H.",
+    2
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de digital, letra A.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de digital, letra K.",
+    2
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de digital, letra E.",
+    1
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de digital, letra F.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de digital, letra O.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de digital, letra D.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de digital, letra R.",
+    3
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de digital, letra B.",
+    1
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de digital, letra L.",
+    2
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 3 de digital, letra C.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de digital, letra I.",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "tst-dig-12",
+  "cat": "digital",
+  "r": "Vídeo em Loop",
+  "ac": [
+   "Vídeo de teste"
+  ],
+  "tema": "teste",
+  "v": 1,
+  "dif": 1,
+  "d": [
+   [
+    "Dica com <b>marca</b> & \"aspas\" para ver se a página escapa o texto.",
+    1
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 2 de digital, letra B.",
+    1
+   ],
+   [
+    "Combino com tarde de domingo e conversa comprida. Pista 5 de digital, letra E.",
+    1
+   ],
+   [
+    "Já apareci em histórias contadas na varanda. Pista 6 de digital, letra F.",
+    1
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 9 de digital, letra I.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 14 de digital, letra N.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 15 de digital, letra O.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 4 de digital, letra D.",
+    1
+   ],
+   [
+    "Só sirvo para teste, e isso já diz quase tudo. Pista 18 de digital, letra R.",
+    3
+   ],
+   [
+    "Meu nome tem duas partes e nenhuma delas engana. Pista 17 de digital, letra Q.",
+    3
+   ],
+   [
+    "Muita gente passa por mim sem reparar, e tudo bem. Pista 1 de digital, letra A.",
+    1
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 8 de digital, letra H.",
+    2
+   ],
+   [
+    "Se você juntar as pistas mais óbvias desta mesa e pensar no nome mais estranho possível, vai chegar em mim agora mesmo.",
+    3
+   ],
+   [
+    "Mudei bastante com o passar do tempo, e quem compara fotografias antigas leva um susto. Pista 12 de digital, letra L.",
+    2
+   ],
+   [
+    "Apareço em festas, mas quase nunca sou convidado de propósito. Pista 11 de digital, letra K.",
+    2
+   ],
+   [
+    "Quem me conhece de perto costuma lembrar de um cheiro, de um som ou de uma cor muito particular.",
+    2
+   ]
+  ]
+ }
+]

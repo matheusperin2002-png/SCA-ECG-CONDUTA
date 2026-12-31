@@ -1,0 +1,93 @@
+# Decisões do construtor do jogo
+
+O que a ESPEC deixava em aberto, e como ficou.
+
+## Regras
+- **Fichas azuis e a 20ª abertura.** Depois do 20º número, palpite errado ou passe fecha a rodada na hora, sem oferecer ficha.
+- **Acerto valendo 0.** Quem acerta com os 20 números abertos não anda, então não "parou" numa casa com "?": não ganha bônus, mesmo que já estivesse numa delas.
+- **Chegada por pontos.** Os dois peões andam (quem acertou primeiro) e a tela mostra a resposta; o fim vem no toque seguinte. Chegada por instrução encerra a partida na hora, e a tela de fim conta em qual carta foi.
+- **Bônus.** Usa uma carta nova do mesmo baralho, com quem já estava na mediação. A instrução "Avance" anda e conta como número aberto; "Perca a vez" fecha o bônus. O bônus não soma rodada.
+- **Quem começa na mediação** é sorteado pela semente.
+- **Casas com "?"**: uma em cada bloco de 9, em posição sorteada pela semente (5, 8 e 13 casas nos três tamanhos). Nunca na largada nem na chegada.
+- **"Cartas da virada" desligada** tira essas cartas do baralho (quem desliga não quer réveillon fora de época). Ligada, saem 1 a cada 4 enquanto houver.
+- **Empate no placar final**: mesma posição para quem parou na mesma casa; quem venceu vem sempre em primeiro.
+- **Ficha azul com 2 participantes** não é sorteada: um está na vez, o outro na mediação, e nenhum dos dois poderia usar.
+- **Desfazer depois de abrir a carta bônus** (num celular só) devolve a mesma carta ao baralho, e ela pode sair como carta normal na rodada seguinte, com outra pessoa na mediação. Fica assim: para trocar a carta seria preciso guardar no estado que ela já foi vista e refazer o baralho de todos os estados da pilha de desfazer, e trocar sempre deixaria sortear outra carta bônus só tocando em Desfazer. Só acontece se o "Acertou" foi engano e ninguém notou na tela de pontos; nesse caso, basta a mesa pular a carta.
+- **Contra a máquina, com a pessoa na mediação**, o palpite errado da máquina passa pela fase `julga`, como manda a tabela da ESPEC.
+
+## Trava de vez
+- `assumir` e `devolver` são ações do motor, mas só valem com `ctx.ausentes` / `ctx.presentes`, preenchidos a partir da rede pelo aparelho que está com a mesa. A porta das mensagens (`Sala.recebe`) nem conhece essas duas ações.
+- "Toque aqui para apressar" só existe contra a máquina ou para quem criou a sala, e só quando ninguém de carne e osso está decidindo. Um convidado que está com a mesa não ganha esse botão.
+- Quem chegou depois ganha lugar com `Sala.daLugar`, só com o toque de quem criou a sala: o da primeira máquina, ou, sem máquina, o de quem está fora há mais de 20 s.
+- Toda jogada de gente sai por `joga()`, que põe o assento deste aparelho; toda jogada de máquina sai por `rodaMaquina()`. Nenhuma das duas recebe assento de fora.
+- Desfazer continua subindo a versão: um toque antigo não volta a valer.
+- Um id de aparelho pertence ao primeiro que o usou enquanto ele estiver vivo; outro com o mesmo id é ignorado.
+- Se a pessoa volta por outro aparelho com o mesmo nome (o link abriu em outro navegador, por exemplo), quem criou a sala vê "É a mesma pessoa?" e devolve o lugar com um toque. Só vale com o aparelho antigo fora.
+
+## A mesa segue quando alguém sai (pedido do dono do jogo)
+- **Quem guarda a mesa** passa sozinho para o próximo da lista que estiver com o jogo na tela, e volta para quem criou a sala quando ele volta. Ninguém vê isso acontecer. As contas são de `Sala.passo`, `Sala.guarda`, `Sala.publica` e `Sala.trabalha`, puras, em `src/rede.js`.
+- **Quarto critério da ordem das mesas, `r`.** A especificação ordena por mandato, guardião, partida e jogada. Faltava um número para o que muda sem jogada (alguém entra na sala de espera, muda o tamanho do tabuleiro): é o `r`.
+- **Ligação provada.** Um iPhone que acorda pode achar que está ligado com a ligação morta, e continuaria a partida sozinho. Por isso a ligação só vale quando volta uma mensagem dele mesmo. Sem prova por 5,5 s, o aparelho também para e escuta: a mesa pode ter seguido sem ele.
+- **O minuto do piloto não recomeça a cada troca.** Cada um conta aos outros quem dá por fora e há quanto tempo; quem acaba de voltar aproveita essa conta, mas só para quem ele também não ouve.
+- **Piloto no bônus desiste** na hora. Abrir números sem poder palpitar não serviria, e o "Avance" da carta daria casas a quem não está.
+- **O piloto ainda pode andar** por "Avance" num número que ele abriu, e na mediação recebe as casas de quem lê as dicas, como qualquer mediador. São as regras da carta, não um palpite.
+- **O botão da máquina** também vale para quem já está no piloto: aí a máquina passa a jogar de verdade no lugar.
+- **Quem está voltando** lê "Voltando para a partida." no lugar da linha de espera, sem empurrar a tela.
+- **Quem criou a sala, enquanto não retoma**, não vê os botões de dono (leva de 1 a 3 s).
+
+### Limites conhecidos
+- Só com o dono e máquinas, ninguém segura a mesa: ela espera por ele.
+- Se quem estava com a mesa some sem aviso logo depois de uma jogada que ninguém recebeu, essa jogada se perde e a pessoa joga de novo.
+- Se todos saem, o primeiro que volta segue da mesa mais nova que ele e quem estiver ali tiverem. Jogadas feitas enquanto ele estava fora, e que só um celular ainda ausente viu, se perdem.
+- Quem está ligado só a um dos dois serviços, e o guardião só ao outro, vê a mesa (alguém repete), mas a jogada dele não chega.
+- Se quem criou a sala não volta mais, a partida vai até o fim, mas só ele pode começar outra.
+
+## Uma aba por aparelho
+- A última aba que abriu a sala manda (marca `perfil-virada/dona` no armazenamento). A outra para, não publica mais nada e mostra "O jogo está aberto em outra aba", com "Usar nesta aba", que pega a mesa guardada, a mais nova.
+- O guardado nunca é trocado por uma mesa mais velha. Se o celular apagar sem gravar as últimas jogadas, ele recebe a mesa de volta de quem a tem.
+
+## Sala de espera
+- Quem some guarda o lugar por 60 s. Se a partida começar nesse tempo, o lugar é dele quando voltar. Só quem criou a sala vê a marca.
+- O mesmo nome por outro aparelho, com o antigo fora, fica no mesmo lugar.
+- "Tirar" pede confirmação e vale para aquela entrada: se foi engano, a pessoa digita o código de novo.
+- A recusa (nome repetido, sala cheia, tirado) diz a qual entrada responde; uma recusa atrasada não derruba quem já trocou o nome.
+- "Voltar para a sala de espera" está no menu de quem criou, com confirmação, em qualquer fase.
+
+## Palpite digitado
+- Aceita sem acento, sem artigo, singular ou plural, "acho que é...", grafia de ouvido (chicara, suíssa) e um tropeço de digitação (dois em palavra de 8 letras ou mais).
+- O que vem em volta não atrapalha: "acho q é", "tem que ser", "a resposta é", "você é", "são", "né", "eu acho", "com certeza". Palavra que só diz que tipo de coisa é também não ("cantora Simone", "cidade de Bonito", "jogo de bocha"), mas só na categoria dela: "ilhas Maurício" não vale por Mauricio de Sousa.
+- Ano: "em 1808", "o ano de 1808", "1808 né" e por extenso valem; "não é 1808", "antes de 1808" e "1808 ou 1822" não. "@" vale por arroba, "3 reis" por "três reis".
+- Tropeço em palavra curta ("vaga lune", "agua viba") vale quando a resposta toda tem 7 letras ou mais e a letra é vizinha no teclado, sobrou ou faltou.
+- Não aceita: número ou algarismo romano diferente, ano que não seja exato, palavra que exista de verdade nas dicas ou nas respostas do jogo (batata não vale por barata) ou na lista `OUTRAS_PALAVRAS` do motor (escorregador, brocha, cristiane), nem texto igual ou mais parecido com a resposta de outra carta.
+- Um texto só vale em duas cartas num caso: "branco" (e "de branco", "dá branco") em Roupa branca e em Dar branco, porque cabe mesmo nas duas.
+- `teste/palpites-casos.txt` guarda cerca de 4.800 palpites escritos à mão, de todas as cartas, com o que vale e o que não vale. Carta nova precisa de uma linha lá.
+- `build.py` para se um nome sugerido de equipe ou de máquina valer como resposta, ou se a resposta de uma carta valer em outra.
+
+## Máquina
+- Não repete palpite já dito com outras palavras ("Medina" e "Gabriel Medina") e não chuta resposta de carta que já saiu na partida. Se não sobra nenhuma, passa.
+- Difícil: base 7, variação 14, branco 0,2. Por simulação, quem joga na média ganha de 38% a 58% das partidas, conforme o número de máquinas.
+
+## Tela
+- Tela nova trava os botões por 600 ms (ficam esmaecidos); batucar estica a trava até 1,5 s. Se foi outra pessoa ou a máquina que mexeu na mesa, só Menu e Tabuleiro respondem logo, porque nunca mudam de lugar.
+- Barra de cima: "Lê as dicas: Fulano". "Mediação" continua nas regras e nas frases, e a tela de quem espera o sorteio explica.
+- A tela compacta vale para aparelhos de até 880 px de altura (do SE ao 16 Pro), sem depender das barras do Safari.
+- Segurar a resposta: ela sobe num balão acima do dedo, e vale mesmo na tela recém-aberta.
+- O texto do palpite volta ao campo se a tela for refeita ou a jogada não chegar, enquanto for a mesma vez.
+- Todo aviso que nasce ou some trava os botões por 600 ms, na tela e no tabuleiro.
+- As frases evitam verbo com o nome ("Acerto de Primos", "Vitória de Bia"), porque o nome pode ser de pessoa ou de equipe, no singular ou no plural.
+- Os símbolos dos peões seguem `Tabuleiro.SIMBOLOS`, para a tela e o tabuleiro mostrarem o mesmo.
+- `src/arte.js` é um arquivo a mais: todos os desenhos em SVG, separados das telas.
+- Duração mostrada em cada tamanho: faixa em que caem 70% das partidas entre máquinas médias (`teste/ajuste.js`).
+
+## Rodar
+```
+python3 build.py            # cartas de verdade -> dist/unico e dist/artefato
+python3 build.py --teste    # cartas falsas -> teste/saida
+bash teste/tudo.sh          # todos os testes, nas duas montagens
+```
+- `teste/papeis.js`: milhares de histórias sorteadas de gente saindo, congelando e voltando, só com o código puro. `SO=numero VE=1 node teste/papeis.js 1 semente` mostra uma história passo a passo.
+- `teste/troca.js`: as mesmas saídas com telas, corretores locais e página congelada (`teste/bancada.js`). `node teste/troca.js lista` mostra os casos; `fases 0 4` roda um quarto das saídas por fase.
+- `teste/abas.js`: abas, sala de espera, lugar para quem chega depois, avisos.
+- `RAIZ_TESTE=pasta node teste/ontem.js --dist` roda os casos contra outra montagem.
+- Os testes de tela e rede esperam a tela destravar antes do toque: um aviso que nasce ou some trava os botões por 600 ms.
+Para mostrar o link da versão da internet na página do claude.ai: `ENDERECO_PUBLICO=https://... python3 build.py` (ou escreva o endereço em `endereco.txt`).

@@ -1,0 +1,2709 @@
+[
+ {
+  "id": "pm-01",
+  "cat": "coisa",
+  "r": "Wilson, a bola do Náufrago",
+  "ac": [
+   "Wilson",
+   "Bola Wilson",
+   "Bola do Náufrago",
+   "Wilson do Náufrago",
+   "Wilson, do Náufrago",
+   "A bola Wilson",
+   "Bola de vôlei Wilson",
+   "Bola de vôlei do Náufrago",
+   "Bola do filme Náufrago",
+   "Uilson",
+   "wilson a bola",
+   "wilson bola",
+   "wilson do filme náufrago",
+   "wilson, a bola de vôlei"
+  ],
+  "tema": "personagem de cinema",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Não tenho braços nem pernas, e mesmo assim muita gente chorou por mim.",
+    2
+   ],
+   [
+    "Estreei no cinema no ano 2000.",
+    1
+   ],
+   [
+    "Sou ótimo ouvinte: nunca interrompi ninguém na vida.",
+    1
+   ],
+   [
+    "Morei anos numa ilha sem pagar aluguel.",
+    2
+   ],
+   [
+    "Meu rosto é a marca de uma mão machucada.",
+    3
+   ],
+   [
+    "Fiz par com Tom Hanks sem decorar uma única fala.",
+    3
+   ],
+   [
+    "Cheguei numa encomenda que nunca encontrou o destinatário.",
+    2
+   ],
+   [
+    "Tenho nome de gente, mas é a marca de um fabricante de material esportivo.",
+    2
+   ],
+   [
+    "Meu cabelo é um tufo de mato espetado.",
+    2
+   ],
+   [
+    "Ganhei nos Estados Unidos um prêmio de melhor objeto inanimado.",
+    2
+   ],
+   [
+    "Em 2021, um exemplar meu usado nas filmagens foi leiloado por mais de 300 mil dólares.",
+    2
+   ],
+   [
+    "Meu melhor amigo era barbudo, cabeludo e andava descalço.",
+    1
+   ],
+   [
+    "Fui embora boiando no mar, enquanto meu amigo gritava por mim aos prantos.",
+    3
+   ],
+   [
+    "Fora do cinema, eu teria passado a vida levando saque, tapa e manchete.",
+    2
+   ],
+   [
+    "O cardápio lá em casa era coco e peixe, e eu nunca provei nenhum dos dois.",
+    1
+   ],
+   [
+    "Faço parte de uma dupla em que só o outro recebeu cachê.",
+    1
+   ],
+   [
+    "Em 2022, apareci num estádio de beisebol ao lado do meu antigo parceiro.",
+    1
+   ],
+   [
+    "O roteirista que me criou passou uma semana sozinho numa praia para pesquisar minha história.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Cast_Away",
+   "https://www.bbc.com/news/world-us-canada-59242756",
+   "https://www.mlb.com/news/tom-hanks-wilson-first-pitch-guardians-home-opener"
+  ],
+  "conhecida": 16,
+  "ax": [
+   "bola do tom hanks"
+  ]
+ },
+ {
+  "id": "pm-02",
+  "cat": "pessoa",
+  "r": "Mãozinha, da Família Addams",
+  "ac": [
+   "Mãozinha",
+   "Maozinha",
+   "Mãozinha da Família Addams",
+   "A mão da Família Addams",
+   "Thing",
+   "A Mãozinha",
+   "Mãozinha da Wandinha",
+   "Mão da Família Addams",
+   "Mão da Wandinha",
+   "mão",
+   "mãozinha addams",
+   "coisa da familia addams",
+   "Mãozinha da Vandinha",
+   "Mão da Vandinha"
+  ],
+  "tema": "personagem de TV e cinema",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Não falo uma palavra, mas me comunico muito bem.",
+    1
+   ],
+   [
+    "Em 2022, virei queridinho dos adolescentes numa série da Netflix.",
+    1
+   ],
+   [
+    "Mais de um mágico de profissão já me deu vida na tela.",
+    2
+   ],
+   [
+    "Nasci da imaginação de um cartunista americano.",
+    1
+   ],
+   [
+    "Moro numa mansão sinistra onde ninguém acha nada esquisito.",
+    2
+   ],
+   [
+    "Ando depressa pela casa sem ter pernas nem pés.",
+    2
+   ],
+   [
+    "Na manicure, eu pagaria só metade.",
+    3
+   ],
+   [
+    "Caminho na ponta dos dedos, literalmente.",
+    3
+   ],
+   [
+    "Na série dos anos 1960, eu saía de dentro de uma caixa.",
+    2
+   ],
+   [
+    "Nos créditos da série antiga, constava que eu fazia o papel de mim mesmo.",
+    1
+   ],
+   [
+    "Costumo entregar a correspondência aos moradores da casa.",
+    2
+   ],
+   [
+    "Nunca consegui bater palmas sozinho.",
+    3
+   ],
+   [
+    "Fui parar num colégio interno para vigiar uma menina de tranças que quase nunca sorri.",
+    3
+   ],
+   [
+    "Cabeleireiro, dentista e sapateiro nunca viram a cor do meu dinheiro.",
+    2
+   ],
+   [
+    "Meus patrões adoram tempestade, cemitério e decoração fúnebre.",
+    2
+   ],
+   [
+    "Quando preciso, converso em código Morse.",
+    1
+   ],
+   [
+    "Nos filmes dos anos 1990, contracenei com Anjelica Huston e Raul Julia.",
+    2
+   ],
+   [
+    "Sou pequeno, mas já dirigi um carro no cinema.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Thing_(The_Addams_Family)",
+   "https://www.netflix.com/tudum/pt-br/artigos/guia-do-elenco-de-wandinha-2-temporada",
+   "https://www.radiotimes.com/tv/fantasy/wednesday-netflix-thing-victor-dorobantu-explained/",
+   "https://veja.abril.com.br/coluna/tela-plana/wandinha-quem-e-o-ator-por-tras-da-maozinha-na-serie-da-netflix/",
+   "https://en.wikipedia.org/wiki/Christopher_Hart_(actor)"
+  ],
+  "conhecida": 18
+ },
+ {
+  "id": "pm-03",
+  "cat": "pessoa",
+  "r": "Seu Barriga",
+  "ac": [
+   "Seu Barriga",
+   "Senhor Barriga",
+   "Sr. Barriga",
+   "Zenón Barriga y Pesado",
+   "Seu Zenon",
+   "Barriga",
+   "Zenon Barriga",
+   "Señor Barriga",
+   "seu barriga do chaves",
+   "senhor barriga do chaves",
+   "s. barriga",
+   "dom barriga"
+  ],
+  "tema": "personagem de TV",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sou personagem de um programa de humor mexicano.",
+    2
+   ],
+   [
+    "Quase sempre que chego, levo uma pancada de boas-vindas.",
+    3
+   ],
+   [
+    "Uso terno, gravata e ando de pasta na mão.",
+    1
+   ],
+   [
+    "Tenho imóvel alugado e sofro com calote.",
+    2
+   ],
+   [
+    "Tem gente que me deve mais de um ano de aluguel.",
+    3
+   ],
+   [
+    "Meu filho é a minha cara, porque o ator é o mesmo.",
+    2
+   ],
+   [
+    "O ator que me interpreta se formou em medicina.",
+    1
+   ],
+   [
+    "Tenho fama de bravo, mas o coração é mole.",
+    1
+   ],
+   [
+    "Já ameacei despejar um homem muitas vezes, e sempre acabo com pena.",
+    2
+   ],
+   [
+    "Levei um menino pobre comigo para passear em Acapulco.",
+    3
+   ],
+   [
+    "O dono do lugar sou eu, mas lá ninguém me respeita.",
+    2
+   ],
+   [
+    "Meu filho estuda na sala do Professor Girafales.",
+    3
+   ],
+   [
+    "No Brasil, fiquei famoso nas tardes do SBT.",
+    2
+   ],
+   [
+    "Nasci na televisão nos anos 1970.",
+    1
+   ],
+   [
+    "Quando me veem chegar, tem gente que se esconde ou finge que saiu.",
+    2
+   ],
+   [
+    "Trabalho com cobrança: cobrar é fácil, receber é que são elas.",
+    1
+   ],
+   [
+    "Meu filho vive comendo e adora exibir os doces para um menino faminto.",
+    2
+   ],
+   [
+    "No papel, vivo de renda. Na prática, vivo de promessa.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Seu_Barriga",
+   "https://pt.wikipedia.org/wiki/%C3%89dgar_Vivar",
+   "https://pt.wikipedia.org/wiki/Vacaciones_en_Acapulco",
+   "https://portalchespirito.com.br/destaque/especial-acapulco/",
+   "https://en.wikipedia.org/wiki/List_of_El_Chavo_del_Ocho_characters",
+   "https://chaves.fandom.com/pt-br/wiki/Nhonho"
+  ],
+  "conhecida": 19,
+  "ax": [
+   "seu barriga dono da vila"
+  ]
+ },
+ {
+  "id": "pm-04",
+  "cat": "pessoa",
+  "r": "Scrat, de A Era do Gelo",
+  "ac": [
+   "Scrat",
+   "Skrat",
+   "Esquilo da Era do Gelo",
+   "Esquilinho da Era do Gelo",
+   "Esquilo do Gelo",
+   "O esquilo da Era do Gelo",
+   "Escrat",
+   "Scratch",
+   "esquilo",
+   "esquilinho",
+   "esquilo da noz",
+   "esquilo da bolota",
+   "esquilinho da noz"
+  ],
+  "tema": "personagem de animação",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sou baixinho, nervoso e muito azarado.",
+    1
+   ],
+   [
+    "Passo a vida correndo atrás da mesma comida.",
+    2
+   ],
+   [
+    "Vivo agarrado a uma noz que sempre escapa de mim.",
+    3
+   ],
+   [
+    "Não falo: grito, gemo e arregalo os olhos.",
+    2
+   ],
+   [
+    "Quem faz a minha voz é o próprio diretor do meu primeiro filme.",
+    1
+   ],
+   [
+    "Estreei no cinema em 2002.",
+    1
+   ],
+   [
+    "O brasileiro Carlos Saldanha dirigiu alguns dos meus filmes.",
+    2
+   ],
+   [
+    "Sem querer, já separei os continentes do planeta num desenho.",
+    3
+   ],
+   [
+    "Meus colegas de elenco são um mamute, uma preguiça e um tigre.",
+    3
+   ],
+   [
+    "Onde eu piso, costuma aparecer uma rachadura ou uma avalanche.",
+    2
+   ],
+   [
+    "Nunca existi na natureza, mas acharam na Argentina um fóssil parecido comigo.",
+    2
+   ],
+   [
+    "Só consegui comer em paz em 2022, num vídeo de despedida do estúdio.",
+    2
+   ],
+   [
+    "Tenho focinho comprido, rabo peludo e duas presas enormes.",
+    2
+   ],
+   [
+    "Meu nome junta, em inglês, o nome de dois roedores.",
+    2
+   ],
+   [
+    "Já fui parar no espaço por causa de comida.",
+    1
+   ],
+   [
+    "Cada vez que tento enterrar meu tesouro, acontece um desastre.",
+    2
+   ],
+   [
+    "Não sou o protagonista, mas costumo roubar a cena.",
+    1
+   ],
+   [
+    "Numa série de curtas, virei pai de primeira viagem.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Scrat",
+   "https://en.wikipedia.org/wiki/Cronopio_dentiacutus",
+   "https://www.vulture.com/2022/04/ice-age-squirrel-scrat-gets-acorn-blue-sky.html",
+   "https://www.imdb.com/title/tt1791596/",
+   "https://en.wikipedia.org/wiki/Carlos_Saldanha"
+  ],
+  "conhecida": 18,
+  "ax": [
+   "esquilo que corre atras da noz"
+  ]
+ },
+ {
+  "id": "pm-05",
+  "cat": "pessoa",
+  "r": "Sr. Miyagi",
+  "ac": [
+   "Sr. Miyagi",
+   "Senhor Miyagi",
+   "Seu Miyagi",
+   "Miyagi",
+   "Mestre Miyagi",
+   "Mr. Miyagi",
+   "Miyagi do Karatê Kid",
+   "Senhor Miagi",
+   "Sr. Miagi",
+   "Seu Miagi",
+   "Miagi",
+   "seu miagui",
+   "mestre do karate kid",
+   "sr. miagui",
+   "Miyagi-san",
+   "Mister Miagi",
+   "Professor Miyagi",
+   "Miyague",
+   "Miague"
+  ],
+  "tema": "personagem de cinema",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci em Okinawa, no Japão, mas fiz a vida nos Estados Unidos.",
+    2
+   ],
+   [
+    "Trabalho como zelador de um condomínio.",
+    1
+   ],
+   [
+    "Cuido de bonsais com toda a paciência do mundo.",
+    2
+   ],
+   [
+    "Dou aula de luta sem avisar que é aula.",
+    2
+   ],
+   [
+    "Meu aluno achou que estava só encerando meus carros.",
+    3
+   ],
+   [
+    "Na minha boca, o nome do meu aluno sempre termina em san.",
+    3
+   ],
+   [
+    "Apareci nos cinemas em 1984.",
+    1
+   ],
+   [
+    "Já me viram tentando pegar mosca com pauzinhos de comer.",
+    3
+   ],
+   [
+    "O ator que me viveu foi indicado ao Oscar por esse papel.",
+    1
+   ],
+   [
+    "Comigo, quem pinta a cerca ganha aula de defesa.",
+    2
+   ],
+   [
+    "Meu nome homenageia o fundador de um estilo de luta japonês.",
+    2
+   ],
+   [
+    "Prefiro evitar briga, mas é melhor não me provocar.",
+    1
+   ],
+   [
+    "Dei um carro antigo de presente de aniversário a um adolescente.",
+    2
+   ],
+   [
+    "Sou viúvo e de poucas palavras.",
+    1
+   ],
+   [
+    "Ensino que equilíbrio vale para a luta e para a vida.",
+    1
+   ],
+   [
+    "O golpe mais famoso do meu aluno imita uma garça, numa perna só.",
+    3
+   ],
+   [
+    "Tenho uma medalha de guerra que quase nunca mostro.",
+    2
+   ],
+   [
+    "Décadas depois, uma série com nome de cobra ainda cita meus ensinamentos.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Mr._Miyagi",
+   "https://en.wikipedia.org/wiki/The_Karate_Kid"
+  ],
+  "conhecida": 17
+ },
+ {
+  "id": "pm-06",
+  "cat": "pessoa",
+  "r": "Luigi",
+  "ac": [
+   "Luigi",
+   "Luigi Mario",
+   "Luigi do Mario Bros",
+   "Luigi do Super Mario",
+   "Luiji",
+   "Luidi",
+   "Luigi Bros"
+  ],
+  "tema": "personagem de videogame",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sou italiano no nome e japonês de criação.",
+    2
+   ],
+   [
+    "Sou encanador, mas ninguém me chama para consertar a pia.",
+    3
+   ],
+   [
+    "Tenho um irmão gêmeo, e ele ficou com quase toda a fama.",
+    2
+   ],
+   [
+    "Estreei em 1983.",
+    1
+   ],
+   [
+    "Meu boné traz uma letra só: a primeira do meu nome.",
+    2
+   ],
+   [
+    "Sou mais alto que o meu irmão e pulo mais do que ele.",
+    2
+   ],
+   [
+    "Já limpei uma mansão assombrada usando um aspirador de pó.",
+    3
+   ],
+   [
+    "Em 2013, a empresa que me criou me dedicou um ano inteiro de homenagens.",
+    1
+   ],
+   [
+    "Meu guarda-roupa é quase todo verde.",
+    2
+   ],
+   [
+    "Na sala de muita gente, eu era o personagem do segundo controle.",
+    3
+   ],
+   [
+    "Nasci como cópia do meu irmão, só que com as cores trocadas.",
+    2
+   ],
+   [
+    "Já ganhei corrida de kart com a ajuda de casca de banana.",
+    2
+   ],
+   [
+    "No meu mundo tem cogumelo gigante, cano verde e tartaruga brava.",
+    3
+   ],
+   [
+    "No cinema, já tive o rosto de um ator nascido na Colômbia.",
+    1
+   ],
+   [
+    "Sou medroso, mas nunca deixei a família na mão.",
+    1
+   ],
+   [
+    "Um carrinho italiano de um filme da Pixar tem o mesmo nome que eu.",
+    2
+   ],
+   [
+    "Já fui parar nos Jogos Olímpicos, no videogame, ao lado de um ouriço azul.",
+    1
+   ],
+   [
+    "Já joguei tênis e golfe, sempre de bigode.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Luigi_(character)",
+   "https://en.wikipedia.org/wiki/Year_of_Luigi",
+   "https://en.wikipedia.org/wiki/Luigi",
+   "https://en.wikipedia.org/wiki/John_Leguizamo",
+   "https://www.mariowiki.com/History_of_Luigi"
+  ],
+  "conhecida": 17,
+  "ax": [
+   "luigi irmao do mario",
+   "irmao do mario",
+   "irmão do mário",
+   "luigi verde",
+   "irmão do super mario"
+  ]
+ },
+ {
+  "id": "pm-07",
+  "cat": "pessoa",
+  "r": "Onze, de Stranger Things",
+  "ac": [
+   "Onze",
+   "Eleven",
+   "Onze de Stranger Things",
+   "Eleven de Stranger Things",
+   "Jane Hopper",
+   "A menina de Stranger Things",
+   "011",
+   "Jane Ives",
+   "Jane",
+   "eleven (onze)",
+   "11",
+   "Elevem"
+  ],
+  "tema": "personagem de série",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Meu nome é um número.",
+    3
+   ],
+   [
+    "Passei a infância dentro de um laboratório.",
+    2
+   ],
+   [
+    "Sou doida por waffle congelado.",
+    3
+   ],
+   [
+    "Quando faço muita força com a mente, meu nariz sangra.",
+    3
+   ],
+   [
+    "Movo objetos sem encostar neles.",
+    2
+   ],
+   [
+    "Comecei minha história de cabeça raspada.",
+    2
+   ],
+   [
+    "Minha aventura se passa nos anos 1980.",
+    2
+   ],
+   [
+    "Cheguei à televisão em 2016.",
+    1
+   ],
+   [
+    "O capítulo final da minha série saiu na noite de 31 de dezembro de 2025.",
+    2
+   ],
+   [
+    "Meus amigos andam de bicicleta e jogam RPG no porão.",
+    2
+   ],
+   [
+    "Um chefe de polícia me adotou.",
+    2
+   ],
+   [
+    "Falo pouco, mas presto atenção em tudo.",
+    1
+   ],
+   [
+    "A atriz que me interpreta é britânica, mas nasceu na Espanha.",
+    1
+   ],
+   [
+    "Enfrento monstros que vêm de um mundo de cabeça para baixo.",
+    3
+   ],
+   [
+    "Passei quase um ano escondida numa cabana no mato.",
+    1
+   ],
+   [
+    "Já abri portal sem chave e fechei sem maçaneta.",
+    2
+   ],
+   [
+    "Tenho uma tatuagem no braço que serve de crachá.",
+    2
+   ],
+   [
+    "Já usei peruca loira e vestido rosa para passar por uma garota comum.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Eleven_(Stranger_Things)",
+   "https://en.wikipedia.org/wiki/The_Rightside_Up",
+   "https://www.cnnbrasil.com.br/pop/tv/stranger-things-que-horas-estreia-o-episodio-final-da-serie/",
+   "https://en.wikipedia.org/wiki/Millie_Bobby_Brown"
+  ],
+  "conhecida": 12
+ },
+ {
+  "id": "pm-08",
+  "cat": "pessoa",
+  "r": "Obelix",
+  "ac": [
+   "Obelix",
+   "Obélix",
+   "Obelix do Asterix",
+   "Obelics",
+   "Obeliks",
+   "obelicks"
+  ],
+  "tema": "personagem de quadrinhos",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Nasci nos quadrinhos franceses em 1959.",
+    2
+   ],
+   [
+    "Quando pequeno, caí num caldeirão.",
+    3
+   ],
+   [
+    "Meu trabalho é entregar pedras enormes em domicílio.",
+    3
+   ],
+   [
+    "Uso calça listrada de azul e branco.",
+    2
+   ],
+   [
+    "Tenho tranças ruivas e bigode.",
+    2
+   ],
+   [
+    "Meu prato preferido é javali assado.",
+    2
+   ],
+   [
+    "Meu cachorrinho chora quando derrubam uma árvore.",
+    2
+   ],
+   [
+    "Meu melhor amigo é baixinho, esperto e usa capacete com asinhas.",
+    3
+   ],
+   [
+    "Adoro distribuir sopapos em soldado romano.",
+    2
+   ],
+   [
+    "Sou proibido de tomar a bebida que todos os meus vizinhos tomam.",
+    2
+   ],
+   [
+    "Não sou gordo, e ai de quem disser o contrário.",
+    2
+   ],
+   [
+    "Sou muito forte e nada delicado: as portas sofrem comigo.",
+    1
+   ],
+   [
+    "Acho que os estrangeiros são todos meio malucos.",
+    1
+   ],
+   [
+    "Perto de Paris, há um parque de diversões com a minha turma.",
+    1
+   ],
+   [
+    "Vivo no ano 50 antes de Cristo, mas só fiquei famoso no século vinte.",
+    1
+   ],
+   [
+    "Meu nome lembra um monumento pontudo de pedra.",
+    2
+   ],
+   [
+    "Tenho força de sobra e jeito nenhum para fazer dieta.",
+    1
+   ],
+   [
+    "Já visitei Cleópatra no Egito e voltei com histórias para contar.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Obelix",
+   "https://en.wikipedia.org/wiki/Asterix",
+   "https://pt.wikipedia.org/wiki/Asterix",
+   "https://pt.wikipedia.org/wiki/Ideiafix",
+   "https://leitura.com.br/produto/como-obelix-caiu-no-caldeirao-do-druida-quando-era-pequeno-re-tabary-goscinny-9788501088413"
+  ],
+  "conhecida": 15,
+  "ax": [
+   "amigo do asterix",
+   "gordo do asterix"
+  ]
+ },
+ {
+  "id": "pm-09",
+  "cat": "pessoa",
+  "r": "Popeye",
+  "ac": [
+   "Popeye",
+   "Marinheiro Popeye",
+   "O Marinheiro Popeye",
+   "Popeye, o marinheiro",
+   "Popai",
+   "Popei",
+   "Popay",
+   "Pop Eye",
+   "Marinheiro Popai",
+   "Popaye"
+  ],
+  "tema": "personagem de desenho e quadrinhos",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci numa tira de jornal americana, em janeiro de 1929.",
+    1
+   ],
+   [
+    "Muita mãe já usou meu exemplo para a criança comer verdura.",
+    2
+   ],
+   [
+    "O sobrenome da minha namorada costuma estar no paliteiro do restaurante.",
+    3
+   ],
+   [
+    "Tenho âncora tatuada no braço.",
+    2
+   ],
+   [
+    "Vivo com um olho fechado.",
+    1
+   ],
+   [
+    "Abro lata de verdura só no aperto da mão.",
+    3
+   ],
+   [
+    "Tenho estátua no Texas, e não sou caubói.",
+    1
+   ],
+   [
+    "Robin Williams me interpretou no cinema em 1980.",
+    2
+   ],
+   [
+    "Vivo brigando com um barbudo grandalhão que quer roubar minha namorada.",
+    3
+   ],
+   [
+    "O jogo Donkey Kong ia ser meu, mas acabou revelando o Mario.",
+    2
+   ],
+   [
+    "A vila construída para o meu filme virou ponto turístico na ilha de Malta.",
+    1
+   ],
+   [
+    "Meu cachimbo é feito de sabugo de milho.",
+    2
+   ],
+   [
+    "Meu dublador americano casou na vida real com a dubladora da minha namorada.",
+    1
+   ],
+   [
+    "Meus antebraços são bem mais grossos que o resto dos braços.",
+    2
+   ],
+   [
+    "No primeiro dia de 2025, minha primeira versão caiu em domínio público nos Estados Unidos.",
+    1
+   ],
+   [
+    "Um amigo meu come hambúrguer agora e promete pagar na terça-feira.",
+    2
+   ],
+   [
+    "Nos desenhos, eu apanho, apanho, faço um lanche e viro o jogo.",
+    2
+   ],
+   [
+    "Nas primeiras histórias, quem me dava sorte era uma galinha mágica.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Popeye",
+   "https://pt.wikipedia.org/wiki/Popeye",
+   "https://en.wikipedia.org/wiki/Popeye_Village",
+   "https://en.wikipedia.org/wiki/Jack_Mercer",
+   "https://www.cnnbrasil.com.br/pop/cinema/popeye-e-mais-veja-obras-que-entram-em-dominio-publico-em-2025/",
+   "https://nintendolife.com/news/2023/01/early-donkey-kong-design-document-from-miyamoto-showcases-popeye-origin"
+  ],
+  "nota": "Conferida em 31/12/2026. Resposta já usada em Perfil antigo (permitido); dicas novas.",
+  "conhecida": 19
+ },
+ {
+  "id": "pm-10",
+  "cat": "pessoa",
+  "r": "Mr. Bean",
+  "ac": [
+   "Mr. Bean",
+   "Mister Bean",
+   "Míster Bean",
+   "Senhor Bean",
+   "Sr. Bean",
+   "Bean",
+   "Mister Bin",
+   "Mr. Bin",
+   "Misterbin",
+   "Mister Been",
+   "Mr. Been",
+   "Mister Bim",
+   "Mister Beam",
+   "Mr. Beam"
+  ],
+  "tema": "personagem de TV e cinema",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Estreei na televisão britânica no primeiro dia de 1990.",
+    1
+   ],
+   [
+    "Falo pouquíssimo, e quase sempre resmungando.",
+    2
+   ],
+   [
+    "Meu melhor amigo é um ursinho chamado Teddy.",
+    3
+   ],
+   [
+    "O ator que me interpreta é formado em engenharia elétrica.",
+    1
+   ],
+   [
+    "Meu carrinho verde-limão tem capô preto e tranca de cadeado.",
+    3
+   ],
+   [
+    "Antes de me batizarem, pensaram num nome que era couve-flor em inglês.",
+    1
+   ],
+   [
+    "Já entalei a cabeça dentro de um peru de Natal.",
+    3
+   ],
+   [
+    "Uso paletó marrom e gravata vermelha fininha.",
+    2
+   ],
+   [
+    "Minha série original tem menos de vinte episódios, e rodou o mundo.",
+    1
+   ],
+   [
+    "Na abertura da minha série, caio do céu num facho de luz.",
+    2
+   ],
+   [
+    "Já dei uma festa de Ano-Novo tão chata que os convidados adiantaram o relógio para ir embora.",
+    2
+   ],
+   [
+    "Sou adulto na idade e criança em todo o resto.",
+    1
+   ],
+   [
+    "Já dirigi sentado numa poltrona amarrada no teto do carro.",
+    3
+   ],
+   [
+    "Toquei teclado com uma orquestra na abertura da Olimpíada de Londres.",
+    2
+   ],
+   [
+    "Traduzido para o português, meu nome combina com arroz.",
+    2
+   ],
+   [
+    "Num filme, estraguei um quadro famoso e botei um pôster no lugar.",
+    2
+   ],
+   [
+    "Depois de anos em carne e osso, virei desenho animado em 2002.",
+    1
+   ],
+   [
+    "Ganhei uma viagem para a França num sorteio e fui parar no Festival de Cannes.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Mr._Bean",
+   "https://en.wikipedia.org/wiki/Mr._Bean_(character)",
+   "https://en.wikipedia.org/wiki/List_of_Mr._Bean_episodes",
+   "https://en.wikipedia.org/wiki/Do-It-Yourself_Mr._Bean",
+   "https://en.wikipedia.org/wiki/Merry_Christmas,_Mr._Bean",
+   "https://en.wikipedia.org/wiki/Bean_(film)",
+   "https://en.wikipedia.org/wiki/Mr._Bean%27s_Holiday",
+   "https://en.wikipedia.org/wiki/Mr._Bean:_The_Animated_Series",
+   "https://en.wikipedia.org/wiki/Rowan_Atkinson"
+  ],
+  "nota": "Conferida em 31/12/2026. Resposta já usada em Perfil antigo (permitido); dicas novas.",
+  "conhecida": 19
+ },
+ {
+  "id": "pm-11",
+  "cat": "pessoa",
+  "r": "Lamine Yamal",
+  "ac": [
+   "Lamine Yamal",
+   "Yamal",
+   "Lamine",
+   "Lamine Iamal",
+   "Iamal",
+   "Jamal",
+   "Lamine Jamal",
+   "jogador yamal",
+   "yamal da espanha"
+  ],
+  "tema": "esporte mundial",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci em 2007, ano em que saiu o primeiro iPhone.",
+    2
+   ],
+   [
+    "Fui campeão do mundo em 2026, com 19 anos.",
+    3
+   ],
+   [
+    "Quando eu era bebê, Messi me deu banho para uma foto beneficente.",
+    3
+   ],
+   [
+    "Comemoro gol formando com os dedos o número 304.",
+    3
+   ],
+   [
+    "Levei lição de casa para a Eurocopa.",
+    2
+   ],
+   [
+    "Meu pai nasceu no Marrocos e minha mãe, na Guiné Equatorial.",
+    2
+   ],
+   [
+    "Jogo pela ponta direita, mas minha perna boa é a esquerda.",
+    2
+   ],
+   [
+    "Um clube gigante me descobriu quando eu tinha seis anos.",
+    1
+   ],
+   [
+    "Em 2025, herdei no Barcelona a camisa 10 que foi de Messi.",
+    3
+   ],
+   [
+    "Cresci admirando Neymar e Ronaldinho Gaúcho.",
+    2
+   ],
+   [
+    "Faço aniversário em 13 de julho, Dia Mundial do Rock.",
+    1
+   ],
+   [
+    "Aos 16 anos, fiz gol em semifinal de Eurocopa.",
+    2
+   ],
+   [
+    "Completei 17 anos na véspera de uma final e ganhei a taça de presente.",
+    2
+   ],
+   [
+    "Minha avó ajudou a me criar enquanto eu corria atrás do meu sonho.",
+    1
+   ],
+   [
+    "Visto vermelho pela seleção e azul com grená pelo clube.",
+    2
+   ],
+   [
+    "Meu nome homenageia dois amigos dos meus pais.",
+    1
+   ],
+   [
+    "Fui campeão da Europa antes de ter idade para dirigir.",
+    1
+   ],
+   [
+    "Meu expediente dura noventa minutos, fora os acréscimos.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Lamine_Yamal",
+   "https://www.espn.com/football/story/_/id/40451339/euro-2024-spain-teenager-lamine-yamal-passes-school-exams",
+   "https://www.publico.pt/2024/06/28/desporto/noticia/descansos-euro-yamal-passou-exames-escola-2095634"
+  ],
+  "conhecida": 17,
+  "ax": [
+   "yamal do barcelona",
+   "lamine yamal barcelona"
+  ]
+ },
+ {
+  "id": "pm-12",
+  "cat": "pessoa",
+  "r": "Nadia Comăneci",
+  "ac": [
+   "Nadia Comaneci",
+   "Nádia Comaneci",
+   "Comaneci",
+   "Nadia",
+   "Comanechi",
+   "Nadia Comanechi",
+   "Nadia Comanesci",
+   "Comanesci",
+   "Nadia Komaneci",
+   "Komaneci",
+   "ginasta nadia comaneci",
+   "ginasta romena"
+  ],
+  "tema": "esporte mundial",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Nasci na Romênia, em 1961.",
+    2
+   ],
+   [
+    "Fiquei famosa no mundo todo aos 14 anos.",
+    1
+   ],
+   [
+    "Meu grande momento foi em Montreal, no Canadá, em 1976.",
+    3
+   ],
+   [
+    "Fui a primeira mulher a tirar nota dez na ginástica dos Jogos Olímpicos.",
+    3
+   ],
+   [
+    "O placar mostrou 1,00 porque não estava preparado para a minha nota.",
+    3
+   ],
+   [
+    "Um dos meus locais de trabalho tem só dez centímetros de largura.",
+    2
+   ],
+   [
+    "Eu voava entre duas barras de alturas diferentes.",
+    2
+   ],
+   [
+    "Competia de rabo de cavalo e quase não sorria.",
+    1
+   ],
+   [
+    "Casei com um campeão americano do mesmo esporte.",
+    2
+   ],
+   [
+    "Uma música instrumental de novela americana ganhou o meu nome.",
+    1
+   ],
+   [
+    "Fui morar nos Estados Unidos em 1989.",
+    1
+   ],
+   [
+    "Pelas regras de idade que vieram depois, eu seria nova demais para a Olimpíada que me consagrou.",
+    2
+   ],
+   [
+    "Rebeca Andrade e Daiane dos Santos brilharam no mesmo esporte que eu.",
+    2
+   ],
+   [
+    "Somei sete notas perfeitas numa só edição dos Jogos.",
+    2
+   ],
+   [
+    "Escrevi minhas memórias em forma de cartas a uma jovem atleta.",
+    1
+   ],
+   [
+    "Meu esporte mistura força, equilíbrio e pó branco nas mãos.",
+    2
+   ],
+   [
+    "Aos sete anos, eu já treinava a sério.",
+    1
+   ],
+   [
+    "Meu primeiro nome é comum no Brasil, mas sou do Leste Europeu.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Nadia_Com%C4%83neci",
+   "https://humanitas.ro/assets/media/scrisori-catre-o-tanara-gimnasta-2026.pdf",
+   "https://www.olympics.com/en/athletes/nadia-comaneci"
+  ],
+  "conhecida": 9,
+  "ax": [
+   "nadia da romenia",
+   "ginasta nota 10"
+  ]
+ },
+ {
+  "id": "pm-13",
+  "cat": "pessoa",
+  "r": "Arquimedes",
+  "ac": [
+   "Arquimedes",
+   "Arquimedes de Siracusa",
+   "Archimedes",
+   "Arquimides",
+   "eureka arquimedes"
+  ],
+  "tema": "ciência",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Sou grego, mas nasci numa ilha que agora pertence à Itália.",
+    2
+   ],
+   [
+    "Conta a lenda que uma ideia me fez sair pelado pela rua.",
+    3
+   ],
+   [
+    "A palavra Eureca ficou famosa por minha causa.",
+    3
+   ],
+   [
+    "Vivi no século três antes de Cristo.",
+    1
+   ],
+   [
+    "Para mim, banheira era laboratório.",
+    2
+   ],
+   [
+    "Segundo a lenda, um rei me pediu para descobrir se a coroa dele era mesmo de ouro puro.",
+    3
+   ],
+   [
+    "Meu princípio explica por que um navio de ferro não afunda.",
+    3
+   ],
+   [
+    "Com uma alavanca e um ponto de apoio, eu prometia mover a Terra.",
+    2
+   ],
+   [
+    "O brasileiro Artur Avila ganhou em 2014 uma medalha com o meu rosto.",
+    2
+   ],
+   [
+    "Meu pai era astrônomo.",
+    1
+   ],
+   [
+    "Existe um parafuso com o meu nome, e ele serve para puxar água.",
+    2
+   ],
+   [
+    "Cheguei bem perto do valor de pi sem ter calculadora.",
+    2
+   ],
+   [
+    "Um religioso apagou um livro meu para escrever orações. Séculos depois, raios X leram o que sumiu.",
+    2
+   ],
+   [
+    "Inventei máquinas de guerra para defender minha cidade.",
+    1
+   ],
+   [
+    "Fui matemático, inventor e engenheiro, tudo no mesmo currículo.",
+    1
+   ],
+   [
+    "Quando você entra na piscina de plástico e a água transborda, a culpa é da minha descoberta.",
+    2
+   ],
+   [
+    "Tenho estátua e busto, mas ninguém sabe direito como era meu rosto.",
+    1
+   ],
+   [
+    "Meu nome começa com A e aparece em prova de física.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Archimedes",
+   "https://en.wikipedia.org/wiki/Fields_Medal",
+   "https://revistapesquisa.fapesp.br/pela-primeira-vez-brasileiro-ganha-maior-premio-da-matematica/",
+   "https://slac.stanford.edu/gen/com/slac_pr.html",
+   "https://www-ssrl.slac.stanford.edu/research/archimedes_summary.html",
+   "https://www.slac.stanford.edu/gen/com/slac_pr.html"
+  ],
+  "conhecida": 14,
+  "ax": [
+   "arquimedes da banheira",
+   "arquimedes o matemático",
+   "arquimedes grego"
+  ]
+ },
+ {
+  "id": "pm-14",
+  "cat": "pessoa",
+  "r": "Louis Braille",
+  "ac": [
+   "Louis Braille",
+   "Braille",
+   "Braile",
+   "Luis Braille",
+   "Luiz Braille",
+   "Luís Braille",
+   "Louis Braile",
+   "Brayle",
+   "Criador do braille",
+   "inventor do braille",
+   "criador do braile",
+   "inventor do braile",
+   "Louis Braille (frança)",
+   "Inventor da escrita dos cegos"
+  ],
+  "tema": "invenção",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci em 4 de janeiro.",
+    1
+   ],
+   [
+    "Nasci perto de Paris, em 1809.",
+    1
+   ],
+   [
+    "Minha invenção fez o dedo trabalhar no lugar do olho.",
+    3
+   ],
+   [
+    "Com seis pontinhos, escrevo o alfabeto inteiro.",
+    3
+   ],
+   [
+    "Minha invenção costuma estar no botão do elevador, bem ao lado do número.",
+    3
+   ],
+   [
+    "Um acidente na oficina do meu pai, aos três anos, mudou a minha vida.",
+    1
+   ],
+   [
+    "Criei minha grande obra ainda adolescente.",
+    1
+   ],
+   [
+    "Eu tocava órgão em igrejas.",
+    1
+   ],
+   [
+    "Meu sobrenome virou nome de um sistema.",
+    2
+   ],
+   [
+    "No Brasil, caixa de remédio traz a minha invenção em relevo.",
+    2
+   ],
+   [
+    "Aperfeiçoei um código de pontos inventado por um antigo capitão do exército.",
+    2
+   ],
+   [
+    "A Lego já fez pecinhas com a minha invenção.",
+    2
+   ],
+   [
+    "Fui aluno e depois professor da mesma escola.",
+    1
+   ],
+   [
+    "Com a minha invenção dá para ler até partitura de música.",
+    2
+   ],
+   [
+    "Graças a mim, dá para ler no escuro sem gastar luz.",
+    2
+   ],
+   [
+    "Minha invenção aparece em cardápio de restaurante e em placa de museu.",
+    2
+   ],
+   [
+    "Quem trouxe meu sistema ao Brasil foi um rapaz, José Álvares de Azevedo.",
+    2
+   ],
+   [
+    "A ONU criou um dia mundial para celebrar o que eu inventei.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Louis_Braille",
+   "https://www.museelouisbraille.com/en/biographie",
+   "https://en.wikipedia.org/wiki/World_Braille_Day",
+   "https://bvsms.saude.gov.br/bvs/saudelegis/anvisa/2009/res0071_22_12_2009.html",
+   "https://fundacaodorina.org.br/braille-bricks/sobre/",
+   "https://www.gov.br/ibc/pt-br/centrais-de-conteudos/projetos/memoria-ibc/memoria-institucional/historia-do-ibc",
+   "https://www.avh.asso.fr/sites/default/files/files_imported/catalogue_exposition_tactile_francais.pdf",
+   "https://www.gov.br/ibc/pt-br/centrais-de-conteudos/noticias/dia-mundial-do-braille"
+  ],
+  "conhecida": 16,
+  "ax": [
+   "quem inventou o braille"
+  ]
+ },
+ {
+  "id": "pm-15",
+  "cat": "pessoa",
+  "r": "Yuri Gagarin",
+  "ac": [
+   "Yuri Gagarin",
+   "Iuri Gagarin",
+   "Gagarin",
+   "Yuri",
+   "Iuri",
+   "Gagárin",
+   "Yuri Gagárin",
+   "Iuri Gagárin",
+   "Yury Gagarin",
+   "Yuri Gagarim",
+   "Gagarim",
+   "Yuri Gagari",
+   "astronauta yuri gagarin",
+   "gagarin astronauta",
+   "cosmonauta gagarin"
+  ],
+  "tema": "ciência e espaço",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Meu pai era carpinteiro.",
+    1
+   ],
+   [
+    "Trabalhei em fundição antes de aprender a voar.",
+    1
+   ],
+   [
+    "Minha viagem mais famosa durou menos de duas horas.",
+    2
+   ],
+   [
+    "Fui o primeiro ser humano a ver a Terra lá do espaço.",
+    3
+   ],
+   [
+    "Meu grande dia foi 12 de abril de 1961.",
+    2
+   ],
+   [
+    "Dei a volta ao mundo e voltei antes do almoço.",
+    2
+   ],
+   [
+    "Na minha cabine apertada, ser baixinho era vantagem.",
+    2
+   ],
+   [
+    "Viajei sozinho numa nave chamada Vostok.",
+    3
+   ],
+   [
+    "Terminei minha maior viagem de paraquedas, separado do veículo.",
+    2
+   ],
+   [
+    "Vim ao Brasil em 1961 e fui condecorado por Jânio Quadros.",
+    2
+   ],
+   [
+    "Na partida, soltei um vamos lá que ficou famoso na minha língua.",
+    2
+   ],
+   [
+    "Uma cratera do lado escondido da Lua tem o meu nome.",
+    1
+   ],
+   [
+    "Nasci na União Soviética.",
+    2
+   ],
+   [
+    "Cheguei ao espaço oito anos antes de alguém pisar na Lua.",
+    3
+   ],
+   [
+    "Depois da fama, visitei dezenas de países.",
+    1
+   ],
+   [
+    "Passei por cima de oceanos sem mostrar passaporte.",
+    1
+   ],
+   [
+    "Uma cidade trocou de nome para me homenagear.",
+    1
+   ],
+   [
+    "A frase de que a Terra é azul ficou na minha conta.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Yuri_Gagarin",
+   "https://pt.wikipedia.org/wiki/Iuri_Gagarin",
+   "https://iki.cosmos.ru/popular/articles/106-ili-108-minuty-izmenivshie-mir-analiziruem-kak-schitali-vremya-poleta-yuriya"
+  ],
+  "nota": "A frase da Terra azul é atribuída a ele com variações; a dica diz só que ficou na conta dele.",
+  "conhecida": 13,
+  "ax": [
+   "primeiro homem no espaço",
+   "primeiro astronauta"
+  ]
+ },
+ {
+  "id": "pm-16",
+  "cat": "pessoa",
+  "r": "Nostradamus",
+  "ac": [
+   "Nostradamus",
+   "Michel de Nostredame",
+   "Nostredame",
+   "Nostradamos",
+   "Nostradamo",
+   "Nostra Damus",
+   "Nostradamus o profeta",
+   "Michel de Nostradamus",
+   "Miguel de Nostradamus",
+   "nostradamus profeta",
+   "nostradamus o vidente",
+   "profeta nostradamus"
+  ],
+  "tema": "história",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Nasci na França, em dezembro de 1503.",
+    1
+   ],
+   [
+    "Em 1980, Eduardo Dussek levou meu nome a um festival de música da Globo.",
+    2
+   ],
+   [
+    "Escrevi em versos o que achava que ia acontecer no mundo.",
+    3
+   ],
+   [
+    "Antes da fama, eu era boticário.",
+    2
+   ],
+   [
+    "Publiquei receitas de geleia e de fruta em calda.",
+    1
+   ],
+   [
+    "Todo ano eu lançava um almanaque com o que viria no ano seguinte.",
+    2
+   ],
+   [
+    "A rainha Catarina de Médici era minha fã.",
+    2
+   ],
+   [
+    "Fui expulso da faculdade de medicina.",
+    1
+   ],
+   [
+    "Meu livro mais famoso se chama As Profecias.",
+    3
+   ],
+   [
+    "Quando anunciam o fim do mundo e ele não vem, a culpa sobra para mim.",
+    3
+   ],
+   [
+    "Escrevia em estrofes de quatro linhas, enroladas de propósito.",
+    2
+   ],
+   [
+    "Troquei meu sobrenome por uma versão em latim, mais chique.",
+    1
+   ],
+   [
+    "Tem gente que jura que eu anunciei Napoleão e Hitler.",
+    2
+   ],
+   [
+    "Se meu talento funcionasse mesmo, eu ganharia a Mega da Virada todo ano.",
+    2
+   ],
+   [
+    "Nos retratos, apareço de barba branca e chapéu.",
+    1
+   ],
+   [
+    "Nasci na cidade onde, séculos depois, Van Gogh pintou A Noite Estrelada.",
+    1
+   ],
+   [
+    "Fiz horóscopo para os filhos de um rei.",
+    1
+   ],
+   [
+    "Para meus fãs, eu acerto tudo, desde que já tenha acontecido.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Nostradamus",
+   "https://www.moma.org/collection/works/79802",
+   "https://en.wikipedia.org/wiki/Trait%C3%A9_des_fardemens",
+   "https://www.atlasobscura.com/articles/nostradamus-jelly-maker-book-recipe",
+   "https://memoriaglobo.globo.com/entretenimento/musicais-e-shows/festival-da-nova-musica-popular-brasileira-mpb-80/noticia/festival-da-nova-musica-popular-brasileira-mpb-80.ghtml",
+   "https://www.institutcalvet.fr/fr/les-oeuvres/portrait-de-lastrologue-et-medecin-michel-de-nostre-dame-dit-nostradamus-1503-1566"
+  ],
+  "conhecida": 17
+ },
+ {
+  "id": "pm-17",
+  "cat": "pessoa",
+  "r": "Malala",
+  "ac": [
+   "Malala",
+   "Malala Yousafzai",
+   "Malala Iousafzai",
+   "Malala Yousafzay",
+   "Malala Iusafzai",
+   "Malala Yusafzai",
+   "Malála",
+   "malala yusuf"
+  ],
+  "tema": "história",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci no Paquistão, em 1997.",
+    2
+   ],
+   [
+    "Ganhei o Nobel da Paz aos 17 anos.",
+    3
+   ],
+   [
+    "Minha luta é para que toda menina possa estudar.",
+    3
+   ],
+   [
+    "Aos 11 anos, eu escrevia um diário na internet com nome falso.",
+    2
+   ],
+   [
+    "Meu pai era professor e dono de escola.",
+    1
+   ],
+   [
+    "Minha primeira autobiografia se chama Eu Sou, seguido do meu nome.",
+    3
+   ],
+   [
+    "Estudei em Oxford, na Inglaterra.",
+    1
+   ],
+   [
+    "Completei 21 anos durante uma visita ao Brasil.",
+    1
+   ],
+   [
+    "Toquei tambor com o Olodum, em Salvador.",
+    2
+   ],
+   [
+    "Apareço em muitas fotos com um lenço colorido sobre o cabelo.",
+    2
+   ],
+   [
+    "Dividi meu prêmio mais famoso com um ativista indiano.",
+    2
+   ],
+   [
+    "Um asteroide leva o meu nome.",
+    1
+   ],
+   [
+    "Meu aniversário, 12 de julho, virou um dia em defesa da educação.",
+    2
+   ],
+   [
+    "Falo pashto, urdu e inglês.",
+    1
+   ],
+   [
+    "Meu pai escolheu meu nome por causa de uma heroína afegã.",
+    1
+   ],
+   [
+    "Fiz 16 anos discursando na ONU.",
+    2
+   ],
+   [
+    "Livro e caneta são as minhas armas.",
+    2
+   ],
+   [
+    "Muito aluno reza para não ter aula. Eu enfrentei gente perigosa para poder ter.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Malala_Yousafzai",
+   "https://pt.wikipedia.org/wiki/Malala_Yousafzai",
+   "https://g1.globo.com/ba/bahia/noticia/malala-visita-centro-historico-de-salvador.ghtml",
+   "https://agenciabrasil.ebc.com.br/geral/noticia/2018-07/no-rio-malala-visita-projeto-de-grafite-e-assiste-futebol-na-praia",
+   "https://malala.org/news-and-voices/new-gulmakai-champions-brazil",
+   "https://www.nasa.gov/image-article/asteroid-named-nobel-prize-winner-joins-historic-lineup/",
+   "https://news.un.org/en/story/2013/07/444472",
+   "https://blog.companhiadasletras.com.br/malala-yousafzai-publica-novo-livro-de-memorias-no-meu-caminho/",
+   "https://malala.org/news-and-voices/ziauddin-yousafzai-ted-talk"
+  ],
+  "conhecida": 16,
+  "ax": [
+   "malala paquistao",
+   "menina malala",
+   "malala do nobel",
+   "ativista malala",
+   "malala do paquistão"
+  ]
+ },
+ {
+  "id": "pm-18",
+  "cat": "pessoa",
+  "r": "Banksy",
+  "ac": [
+   "Banksy",
+   "Banksi",
+   "Bansky",
+   "Benksy",
+   "Banski",
+   "Banksky",
+   "Banksie",
+   "Benksi",
+   "banqsy",
+   "artista banksy",
+   "banksy artista de rua",
+   "Banksy (artista)"
+  ],
+  "tema": "arte",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Nunca confirmei em público quem eu sou.",
+    2
+   ],
+   [
+    "Meu trabalho aparece de surpresa, e não peço licença ao dono do muro.",
+    2
+   ],
+   [
+    "Um quadro meu se picotou sozinho logo depois de ser vendido num leilão.",
+    3
+   ],
+   [
+    "Minha história artística começou em Bristol, na Inglaterra.",
+    2
+   ],
+   [
+    "Uso moldes para pintar depressa.",
+    2
+   ],
+   [
+    "Desenho ratos com frequência.",
+    2
+   ],
+   [
+    "Montei um parque de diversões deprimente, com um nome que brincava com o da Disneylândia.",
+    2
+   ],
+   [
+    "Pintei uma menina e um balão vermelho em forma de coração.",
+    3
+   ],
+   [
+    "Concorri ao Oscar com um documentário.",
+    1
+   ],
+   [
+    "Ajudei a criar um hotel com vista para um muro.",
+    1
+   ],
+   [
+    "Em Nova York, pus telas originais à venda por 60 dólares, e quase ninguém parou.",
+    2
+   ],
+   [
+    "Já pendurei obra minha em museu famoso sem ser convidado.",
+    2
+   ],
+   [
+    "Se eu pintar o seu muro, não apague: chame um avaliador.",
+    2
+   ],
+   [
+    "Meu nome artístico tem seis letras.",
+    1
+   ],
+   [
+    "Para uns, sou vândalo. Para outros, gênio.",
+    1
+   ],
+   [
+    "Minha obra costuma criticar a guerra e o consumismo.",
+    1
+   ],
+   [
+    "O escritório que cuida das minhas obras se chama Controle de Pragas.",
+    1
+   ],
+   [
+    "Sou grafiteiro conhecido no mundo todo, mas passo despercebido na fila do pão.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Banksy",
+   "https://en.wikipedia.org/wiki/Love_Is_in_the_Bin",
+   "https://www.theguardian.com/artanddesign/2015/aug/20/banksy-dismaland-amusements-anarchism-weston-super-mare"
+  ],
+  "nota": "Há reportagens que apontam uma identidade; a dica diz só que nunca houve confirmação pública dele.",
+  "conhecida": 9,
+  "ax": [
+   "banksy grafiteiro",
+   "grafiteiro banksy"
+  ]
+ },
+ {
+  "id": "pm-19",
+  "cat": "pessoa",
+  "r": "ABBA",
+  "ac": [
+   "ABBA",
+   "Aba",
+   "Banda ABBA",
+   "Grupo ABBA",
+   "Conjunto ABBA",
+   "Os ABBA",
+   "O ABBA",
+   "Abba da Suécia",
+   "abba suecia",
+   "abba do mamma mia",
+   "quarteto abba"
+  ],
+  "tema": "música",
+  "v": 1,
+  "dif": 1,
+  "d": [
+   [
+    "Viemos de um país famoso por móveis de montar e almôndegas.",
+    2
+   ],
+   [
+    "Éramos quatro, formando dois casais.",
+    2
+   ],
+   [
+    "Nosso nome junta a primeira letra do nome de cada um.",
+    2
+   ],
+   [
+    "Nosso nome fica igual se for lido de trás para a frente.",
+    3
+   ],
+   [
+    "Ganhamos um festival europeu em 1974 com uma canção que leva o nome de uma derrota de Napoleão.",
+    2
+   ],
+   [
+    "Nossas músicas viraram filme com Meryl Streep numa ilha grega.",
+    3
+   ],
+   [
+    "Temos uma canção em inglês que deseja feliz ano-novo já no título.",
+    3
+   ],
+   [
+    "Uma fábrica sueca de peixe em conserva já usava o nosso nome.",
+    1
+   ],
+   [
+    "Um sucesso nosso fala de uma rainha que não tem trono, tem pista.",
+    3
+   ],
+   [
+    "Nossas roupas de palco eram tão malucas que davam desconto no imposto.",
+    1
+   ],
+   [
+    "Desde 2022, nossas versões digitais fazem show em Londres por nós.",
+    2
+   ],
+   [
+    "No nosso museu há um telefone, e só nós quatro sabemos o número.",
+    1
+   ],
+   [
+    "Ficamos quarenta anos sem lançar disco de inéditas.",
+    1
+   ],
+   [
+    "Começamos em 1972 e paramos dez anos depois.",
+    1
+   ],
+   [
+    "Brilho e bota de plataforma eram o nosso uniforme.",
+    2
+   ],
+   [
+    "Éramos duas cantoras na frente e dois compositores atrás.",
+    2
+   ],
+   [
+    "Em festa de casamento, nossa música tira até a tia da cadeira.",
+    2
+   ],
+   [
+    "Somos europeus, mas nossos sucessos são quase todos em inglês.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/ABBA",
+   "https://en.wikipedia.org/wiki/Happy_New_Year_(song)",
+   "https://www.bbc.com/news/world-europe-21923649",
+   "https://www.theguardian.com/music/2014/feb/16/abba-outfits-tax-deduction-bjorn-ulvaeus",
+   "https://en.wikipedia.org/wiki/Waterloo_(ABBA_song)"
+  ],
+  "conhecida": 19,
+  "ax": [
+   "abba banda sueca"
+  ]
+ },
+ {
+  "id": "pm-20",
+  "cat": "pessoa",
+  "r": "Psy",
+  "ac": [
+   "Psy",
+   "Psi",
+   "Park Jae-sang",
+   "Cantor de Gangnam Style",
+   "Gangnam Style",
+   "Cantor do Gangnam Style",
+   "Oppa Gangnam Style",
+   "Gangnam",
+   "Psy Gangnam Style",
+   "Pessi",
+   "psay",
+   "cantor psy",
+   "sai",
+   "psy cantor"
+  ],
+  "tema": "música",
+  "v": 1,
+  "dif": 1,
+  "d": [
+   [
+    "Faço aniversário em 31 de dezembro.",
+    1
+   ],
+   [
+    "Nasci em Seul, na Coreia do Sul.",
+    2
+   ],
+   [
+    "Fiz o mundo inteiro galopar sem cavalo.",
+    3
+   ],
+   [
+    "Meu clipe foi o primeiro a passar de um bilhão de visualizações no YouTube.",
+    3
+   ],
+   [
+    "Uso óculos escuros até onde não tem sol.",
+    2
+   ],
+   [
+    "Estourei no mundo em 2012.",
+    2
+   ],
+   [
+    "Subi no trio de Claudia Leitte no Carnaval de Salvador.",
+    2
+   ],
+   [
+    "Passei a virada para 2013 no palco da Times Square, em Nova York.",
+    1
+   ],
+   [
+    "Meu nome artístico vem de uma palavra inglesa para maluco.",
+    1
+   ],
+   [
+    "Meu maior sucesso leva o nome de um bairro chique da minha cidade.",
+    2
+   ],
+   [
+    "Estudei música nos Estados Unidos e larguei o curso no meio.",
+    1
+   ],
+   [
+    "Terno colorido e gravata-borboleta fazem parte do meu figurino mais famoso.",
+    2
+   ],
+   [
+    "Fui o coreano que todo mundo imitava nas festas antes de o k-pop virar febre.",
+    3
+   ],
+   [
+    "Tenho filhas gêmeas.",
+    1
+   ],
+   [
+    "Virei patrão: abri a minha própria empresa de artistas.",
+    1
+   ],
+   [
+    "Quase ninguém no Brasil entendia minha letra, mas todo mundo sabia o passo.",
+    2
+   ],
+   [
+    "Já fiz noiva, garçom e vovó dançarem a mesma coreografia.",
+    2
+   ],
+   [
+    "Sou artista solo, num país famoso por bandas de muitos integrantes.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Psy",
+   "https://g1.globo.com/bahia/carnaval/2013/noticia/2013/02/psy-claudia-leitte-e-sabrina-sato-dancam-no-fim-do-circuito-dodo.html",
+   "https://www.billboard.com/music/music-news/psy-brings-hammer-video-actors-in-for-finale-of-gangnam-style-1481642/",
+   "https://www.hollywoodreporter.com/news/general-news/psy-new-years-eve-gangnam-style-407152/"
+  ],
+  "nota": "Faz aniversário no dia da festa: bom para abrir perto da meia-noite.",
+  "conhecida": 16,
+  "ax": [
+   "cantor coreano psy",
+   "psy coreano",
+   "coreano do gangnam style"
+  ]
+ },
+ {
+  "id": "pm-21",
+  "cat": "pessoa",
+  "r": "Andrea Bocelli",
+  "ac": [
+   "Andrea Bocelli",
+   "Bocelli",
+   "Andréa Bocelli",
+   "Bocceli",
+   "Andrea Boceli",
+   "Andreia Bocelli",
+   "André Bocelli",
+   "Boceli",
+   "Botelli",
+   "Tenor Andrea Bocelli",
+   "cantor andrea bocelli",
+   "Botcheli"
+  ],
+  "tema": "música",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci na Toscana, na Itália, em 1958.",
+    2
+   ],
+   [
+    "Gravei Vivo por Ella com Sandy quando ela tinha 14 anos.",
+    3
+   ],
+   [
+    "Sou formado em direito e cheguei a trabalhar como advogado.",
+    1
+   ],
+   [
+    "Toquei em piano-bar para ganhar um dinheiro na faculdade.",
+    1
+   ],
+   [
+    "Perdi a visão aos 12 anos, depois de uma bolada.",
+    3
+   ],
+   [
+    "Na Páscoa de 2020, cantei na catedral de Milão sem plateia.",
+    2
+   ],
+   [
+    "Minha voz faz convidado chorar em casamento.",
+    2
+   ],
+   [
+    "Meu primeiro nome, no Brasil, costuma ser de mulher.",
+    2
+   ],
+   [
+    "Canto ópera e música romântica no mesmo show.",
+    2
+   ],
+   [
+    "Quando criança, aprendi piano, flauta e saxofone.",
+    1
+   ],
+   [
+    "Minha música mais famosa é uma despedida em italiano.",
+    3
+   ],
+   [
+    "Minha família tinha uma fazenda e fazia vinho.",
+    1
+   ],
+   [
+    "Minha cidade natal tem um teatro ao ar livre onde costumo cantar no verão de lá.",
+    2
+   ],
+   [
+    "Em 2026, cantei na abertura dos Jogos de Inverno, em Milão.",
+    2
+   ],
+   [
+    "Meu filho Matteo já gravou dueto comigo.",
+    2
+   ],
+   [
+    "Já cantei para papas e para presidentes.",
+    1
+   ],
+   [
+    "Costumo entrar no palco de braço dado com alguém.",
+    1
+   ],
+   [
+    "Fui revelado no festival de Sanremo, em 1994.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Andrea_Bocelli",
+   "https://pt.wikipedia.org/wiki/Andrea_Bocelli",
+   "https://www1.folha.uol.com.br/fsp/ilustrad/fq061113.htm",
+   "https://en.wikipedia.org/wiki/Teatro_del_Silenzio",
+   "https://andreabocelli.com/about/",
+   "https://dovevado.net/teatro-del-silenzio-lajatico/"
+  ],
+  "conhecida": 17
+ },
+ {
+  "id": "pm-22",
+  "cat": "pessoa",
+  "r": "Reis Magos",
+  "ac": [
+   "Reis Magos",
+   "Os Reis Magos",
+   "Três Reis Magos",
+   "Os três Reis Magos",
+   "3 Reis Magos",
+   "Os 3 Reis Magos",
+   "Três Reis",
+   "Os três reis",
+   "Santos Reis",
+   "Magos do Oriente",
+   "Os magos",
+   "Magos",
+   "Reis do Oriente",
+   "Gaspar, Belchior e Baltazar",
+   "Gaspar, Melchior e Baltazar",
+   "Belchior, Gaspar e Baltazar",
+   "Melchior, Gaspar e Baltazar",
+   "Três Magos",
+   "Os três magos",
+   "Reis Magos do Oriente",
+   "Três Reis do Oriente",
+   "Baltazar, Gaspar e Belchior",
+   "Baltazar, Belchior e Gaspar",
+   "Gaspar, Baltazar e Belchior",
+   "Belchior, Baltazar e Gaspar",
+   "Baltazar, Gaspar e Melchior",
+   "Baltazar, Melchior e Gaspar",
+   "Gaspar, Baltazar e Melchior",
+   "Melchior, Baltazar e Gaspar"
+  ],
+  "tema": "festas de fim de ano",
+  "v": 1,
+  "dif": 1,
+  "d": [
+   [
+    "Viemos de longe, lá do lado onde o sol nasce.",
+    1
+   ],
+   [
+    "Nosso GPS foi uma estrela.",
+    3
+   ],
+   [
+    "Demos presentes a um bebê: um valioso, um cheiroso e um que quase ninguém sabe o que é.",
+    3
+   ],
+   [
+    "Muita gente desmonta a árvore de Natal no nosso dia.",
+    3
+   ],
+   [
+    "Nosso dia cai na primeira semana de janeiro.",
+    2
+   ],
+   [
+    "No presépio, somos os visitantes mais bem-vestidos.",
+    3
+   ],
+   [
+    "A Bíblia não conta quantos éramos, mas a tradição fechou num trio.",
+    2
+   ],
+   [
+    "Na Espanha, a criançada escreve carta para a gente pedindo presente.",
+    2
+   ],
+   [
+    "No México, as estrelas do cinturão de Órion são chamadas pelo nosso nome.",
+    1
+   ],
+   [
+    "Grupos com viola e sanfona cantam de casa em casa em nossa homenagem.",
+    2
+   ],
+   [
+    "No nosso dia, há quem guarde sementes de romã na carteira para atrair dinheiro.",
+    2
+   ],
+   [
+    "Um forte em Natal, no Rio Grande do Norte, leva o nosso nome.",
+    2
+   ],
+   [
+    "Um de nós tem o mesmo nome de um famoso cantor cearense.",
+    1
+   ],
+   [
+    "A catedral de Colônia, na Alemanha, guarda um relicário dourado dedicado a nós.",
+    1
+   ],
+   [
+    "Um governante pediu que a gente voltasse com o endereço. Fomos embora por outro caminho.",
+    2
+   ],
+   [
+    "Em cartão de Natal, quase sempre aparecemos com camelos.",
+    2
+   ],
+   [
+    "Fomos visitar um recém-nascido e não levamos nem uma fralda.",
+    1
+   ],
+   [
+    "Marco Polo contou ter passado pela cidade da Pérsia onde estaríamos enterrados.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://www.nationalgeographic.pt/historia/havia-tres-reis-magos-na-natividade-ou-doze_6694",
+   "https://www.cnbb.org.br/festa-dos-reis-magos-hora-de-desmontar-a-arvore-de-natal/",
+   "https://www.irishcatholic.com/the-long-journey-through-the-history-of-the-three-kings/",
+   "https://www.eurodicas.com.br/dia-de-reis-na-espanha/",
+   "https://www.barcelona.cat/nadal/en/traditions/three-kings-traditions",
+   "https://en.wikipedia.org/wiki/Orion%27s_Belt",
+   "https://agenciabrasil.ebc.com.br/geral/noticia/2022-01/dia-de-reis-marca-o-reconhecimento-das-folias-como-patrimonio-cultural",
+   "https://diariodonordeste.verdesmares.com.br/verso/belchior-completaria-80-anos-nesta-segunda-26-relembre-trajetoria-e-legado-do-cantor-cearense-1.3801610",
+   "https://pesquisaescolar.fundaj.gov.br/pt-br/artigo/forte-dos-tres-reis-magos-natal-rn/",
+   "https://citytudo.com/relacionamento/dia-de-reis-2027-o-que-e-quando-desmontar-arvore/2026-11-28/"
+  ],
+  "nota": "Os túmulos na Pérsia e o relicário de Colônia são tradições; as dicas dizem só o que Marco Polo contou e o que a catedral guarda.",
+  "conhecida": 20
+ },
+ {
+  "id": "pm-23",
+  "cat": "pessoa",
+  "r": "Xerazade",
+  "ac": [
+   "Xerazade",
+   "Sherazade",
+   "Sheherazade",
+   "Scheherazade",
+   "Xeherazade",
+   "Xerezade",
+   "Sherezade",
+   "Cherazade",
+   "Xarazade",
+   "Shahrazad",
+   "Rainha Xerazade",
+   "Cheherazade",
+   "Sherazad",
+   "Xerazad",
+   "Cherezade",
+   "Princesa Xerazade",
+   "Princesa Sherazade",
+   "Rainha Sherazade"
+  ],
+  "tema": "conto das Arábias",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Sou filha de um alto funcionário do reino.",
+    1
+   ],
+   [
+    "Casei com um rei que tinha péssima fama de marido.",
+    2
+   ],
+   [
+    "Salvei a minha pele só na conversa.",
+    2
+   ],
+   [
+    "Quem conta as histórias de As Mil e Uma Noites sou eu.",
+    3
+   ],
+   [
+    "Usei o \"continua no próximo capítulo\" antes de existir novela.",
+    2
+   ],
+   [
+    "Todo amanhecer eu parava a história na melhor parte, de propósito.",
+    3
+   ],
+   [
+    "Trabalhava no turno da noite.",
+    1
+   ],
+   [
+    "Tenho uma irmã mais nova que me ajudou no plano.",
+    1
+   ],
+   [
+    "Meu nome tem origem persa.",
+    1
+   ],
+   [
+    "Um compositor russo fez uma obra para orquestra com o meu nome, em 1888.",
+    2
+   ],
+   [
+    "Se eu contasse tudo de uma vez, não teria tido final feliz.",
+    2
+   ],
+   [
+    "Simbá, o marujo, aparece nas minhas histórias.",
+    2
+   ],
+   [
+    "Aladim e Ali Babá só entraram no meu repertório na tradução francesa.",
+    2
+   ],
+   [
+    "Fiz um rei trocar a raiva pela curiosidade.",
+    2
+   ],
+   [
+    "Levei quase três anos para terminar o serviço.",
+    2
+   ],
+   [
+    "Sou personagem de contos muito antigos do Oriente.",
+    1
+   ],
+   [
+    "Com o meu talento, eu teria um podcast de sucesso.",
+    1
+   ],
+   [
+    "A jornalista Rachel, que foi âncora do SBT, tem o meu nome por ideia da avó.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Scheherazade",
+   "https://en.wikipedia.org/wiki/One_Thousand_and_One_Nights",
+   "https://en.wikipedia.org/wiki/Scheherazade_(Rimsky-Korsakov)",
+   "https://play.ig.com.br/fundo-do-bau/2023-10-27/rachel-sheherazade-revela-origem-do-proprio-nome.html"
+  ],
+  "conhecida": 10,
+  "ax": [
+   "sherazade das mil e uma noites",
+   "as mil e uma noites sherazade"
+  ]
+ },
+ {
+  "id": "pm-24",
+  "cat": "pessoa",
+  "r": "Time de trenó da Jamaica",
+  "ac": [
+   "Equipe jamaicana de bobsled",
+   "Time jamaicano de bobsled",
+   "Time de bobsled da Jamaica",
+   "Seleção jamaicana de bobsled",
+   "Equipe de bobsled da Jamaica",
+   "Jamaicanos do bobsled",
+   "Jamaicanos do trenó",
+   "Equipe jamaicana de trenó",
+   "Jamaica Abaixo de Zero",
+   "Bobsled jamaicano",
+   "Equipe de trenó da Jamaica",
+   "Time jamaicano de trenó",
+   "Seleção jamaicana de trenó",
+   "Seleção de trenó da Jamaica",
+   "Trenó da Jamaica",
+   "Time de trenó jamaicano",
+   "Equipe jamaicana de bobsleigh",
+   "Cool Runnings",
+   "equipe jamaicana",
+   "Time de bobsleigh da Jamaica",
+   "Bobsled da Jamaica",
+   "Bobsleigh da Jamaica",
+   "Time jamaicano"
+  ],
+  "tema": "turma do esporte e do cinema",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Somos um grupo de atletas, e nossa história virou comédia da Disney em 1993.",
+    3
+   ],
+   [
+    "Saímos de uma ilha tropical para competir no gelo.",
+    3
+   ],
+   [
+    "Nossa estreia foi no Canadá, em 1988.",
+    2
+   ],
+   [
+    "Na estreia, capotamos no meio da descida.",
+    2
+   ],
+   [
+    "Nossa prova começa com uma corrida e termina com todo mundo sentado.",
+    2
+   ],
+   [
+    "Descemos uma pista congelada, quatro pessoas dentro do mesmo carrinho.",
+    3
+   ],
+   [
+    "Passamos dos 100 quilômetros por hora sem usar motor.",
+    2
+   ],
+   [
+    "Estreamos nos Jogos só quatro meses depois da primeira descida no gelo.",
+    2
+   ],
+   [
+    "Nossa terra é famosa por praia, reggae e corredores velozes.",
+    3
+   ],
+   [
+    "Em 1994, na Noruega, chegamos na frente dos americanos.",
+    2
+   ],
+   [
+    "Voltamos aos Jogos em 2026, na Itália.",
+    1
+   ],
+   [
+    "Chegamos como zebra e saímos queridinhos do público.",
+    1
+   ],
+   [
+    "Nosso uniforme não combina com sandália.",
+    1
+   ],
+   [
+    "No cinema, o ator John Candy fez o papel do nosso treinador.",
+    2
+   ],
+   [
+    "No nosso esporte, saber frear é tão importante quanto correr.",
+    1
+   ],
+   [
+    "Nossa bandeira não tem vermelho, azul nem branco.",
+    2
+   ],
+   [
+    "Usamos capacete, e logo na estreia todo mundo entendeu por quê.",
+    1
+   ],
+   [
+    "No nosso país, neve só no congelador.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Jamaica_national_bobsleigh_team",
+   "https://en.wikipedia.org/wiki/Cool_Runnings",
+   "https://devonharris.com/bobsled-history/"
+  ],
+  "conhecida": 13,
+  "ax": [
+   "jamaica no gelo",
+   "jamaicanos no gelo",
+   "corredores de treno da jamaica"
+  ]
+ },
+ {
+  "id": "pm-25",
+  "cat": "pessoa",
+  "r": "Vikings",
+  "ac": [
+   "Vikings",
+   "Viking",
+   "Os vikings",
+   "Povo viking",
+   "Viquingues",
+   "Viquingue",
+   "Nórdicos",
+   "Um viking",
+   "Vikingues",
+   "Povos nórdicos",
+   "Guerreiros vikings",
+   "Viquings",
+   "vikinks",
+   "vikings noruegueses"
+  ],
+  "tema": "povo",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Quem se fantasia de nós usa na cabeça uma invenção do século dezenove.",
+    2
+   ],
+   [
+    "Viemos de onde ficam Dinamarca, Noruega e Suécia.",
+    3
+   ],
+   [
+    "Chegamos à América uns cinco séculos antes de Colombo.",
+    2
+   ],
+   [
+    "O Bluetooth do seu celular leva o apelido de um rei nosso.",
+    2
+   ],
+   [
+    "Na Inglaterra, tínhamos fama de limpinhos: banho todo sábado e cabelo penteado.",
+    2
+   ],
+   [
+    "Alguns dos nossos barcos tinham cabeça de dragão na proa.",
+    3
+   ],
+   [
+    "Thor e Odin eram nossos deuses.",
+    3
+   ],
+   [
+    "Hagar, o Horrível, dos quadrinhos, é um de nós.",
+    2
+   ],
+   [
+    "Soluço, de Como Treinar o Seu Dragão, é dos nossos.",
+    2
+   ],
+   [
+    "Quinta-feira, em inglês, homenageia um dos nossos deuses.",
+    2
+   ],
+   [
+    "Nossa época foi do fim do século oito ao século onze.",
+    1
+   ],
+   [
+    "Muitos de nós eram agricultores e pescadores.",
+    1
+   ],
+   [
+    "Escrevíamos em pedras, com letras chamadas runas.",
+    2
+   ],
+   [
+    "A Normandia, na França, tem esse nome por causa da nossa gente.",
+    1
+   ],
+   [
+    "Éramos péssimas visitas, principalmente quando chegávamos de barco sem avisar.",
+    2
+   ],
+   [
+    "Colonizamos a Islândia quando quase ninguém morava lá.",
+    1
+   ],
+   [
+    "Viramos série de TV, jogo e até nome de equipe de futebol americano.",
+    1
+   ],
+   [
+    "Para uns, fomos piratas. Para outros, bons comerciantes.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Vikings",
+   "https://en.wikipedia.org/wiki/Bluetooth",
+   "https://pt.wikipedia.org/wiki/Hagar,_o_Horr%C3%ADvel",
+   "https://en.natmus.dk/historical-knowledge/denmark/prehistoric-period-until-1050-ad/the-viking-age/the-people/appearance/",
+   "https://www.historyextra.com/period/viking/historical-fact-check-vikings-myths-busted-did-wear-horned-helmets-violent-barbarians/",
+   "https://www.vikingeskibsmuseet.dk/en/professions/education/viking-age-people/the-names-of-the-weekdays"
+  ],
+  "conhecida": 18
+ }
+]
