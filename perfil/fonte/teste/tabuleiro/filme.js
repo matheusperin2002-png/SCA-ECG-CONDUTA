@@ -21,7 +21,7 @@ const cameras = JSON.parse(fs.readFileSync(PASTA + '/cameras.json', 'utf8')).fil
 const vazias = (T) => ({ grupo: new T.Group(), anda(f) { assert(f >= 0 && f <= 1); }, para() {}, festeja() {}, solta() {} });
 let demora = 0;
 const imagens = { pega: () => { const c = document.createElement('canvas'); c.width = 96; c.height = 128; c.interno.getContext('2d').fillRect(0, 0, 96, 128); return demora ? new Promise((r) => setTimeout(() => r({ imagem: c }), demora)) : Promise.resolve({ imagem: c }); } };
-const EQ = ['#ffffff', '#ff8a1f', '#ffdd3c', '#ff6fae', '#7cc8ff', '#b9e62a'].map((cor, i) => ({ nome: 'E' + i, cor }));
+const EQ = ['#ffffff', '#ff8a1f', '#ffdd3c', '#ff6fae', '#7cc8ff', '#b9e62a', '#a884ff', '#f0413a'].map((cor, i) => ({ nome: 'E' + i, cor }));
 const novo = (casas, pos, op) => { const el = amb.elemento(390, 640); return { el, T: Tabuleiro.criar(el, Object.assign({ casas, interroga: [7, 16], equipes: EQ.slice(0, pos.length), pos, modo: 'foto', foto: { cameras, traco: 'real', Gente: { PASSO: 0.62, cria: vazias }, imagens } }, op)) }; };
 const folego = async () => { for (let i = 0; i < 4; i++) await new Promise((r) => setImmediate(r)); };
 const passa = async (ms, q) => { for (let i = 0; i < ms; i += q || 33) { amb.passa(q || 33, q || 33); await folego(); } };
@@ -83,6 +83,40 @@ const caso = async (nome, f) => { if (process.env.CASO && !new RegExp(process.en
       await passa(1500);
       assert(/perto/.test(v.info().camera));
       assert(G[0].esc <= 1.001 && G[0].esc > 0.6);
+      T.destroi();
+    }
+  });
+
+  await caso('com 7 e 8: quem anda aparece no fim, ninguém sai da trilha, as plaquinhas não se cobrem', async () => {
+    for (const casas of [50, 80, 120]) for (const n of [7, 8]) {
+      const conferePlacas = (T, onde) => {
+        const v = T.depura().vista, P = v._.placas._pts.filter((p) => !p.fora);
+        let pior = 0;
+        P.forEach((a, i) => P.forEach((b, j) => { if (j < i) pior = Math.max(pior, a.r + b.r - Math.hypot(a.x - b.x, a.y - b.y)); }));
+        assert(pior < 4, `${casas} casas, ${n} pessoas, ${onde}: plaquinhas cobertas em ${pior.toFixed(1)} pontos`);
+        return P.length;
+      };
+      for (const casa of [0, Math.round(casas * 0.3), Math.round(casas * 0.45), Math.round(casas * 0.7), casas]) {
+        const { T } = novo(casas, Array(n).fill(casa));
+        await passa(600);
+        assert.strictEqual(conferePlacas(T, 'geral, casa ' + casa), n, 'faltou plaquinha na geral');
+        T.foca(n - 1);
+        await passa(2500);
+        assert(T.depura().vista.info().camera !== 'geral');
+        assert.strictEqual(conferePlacas(T, 'perto, casa ' + casa), n, 'faltou plaquinha de perto na casa ' + casa);
+        const G = T.depura().vista._.gente, lug = () => G.map((g) => g.lugarP).join(), era = lug();
+        for (let i = 0; i < 12; i++) { await passa(33); assert.strictEqual(lug(), era, `plaquinha pulando com todo mundo parado: ${casas} casas, casa ${casa}`); }
+        T.destroi();
+      }
+      const pos = Array(n).fill(casas - 6);
+      const { T } = novo(casas, pos);
+      await passa(400);
+      for (let eq = 0; eq < n; eq++) { let ok = false; T.anda([{ eq, de: casas - 6, para: casas }], { destaque: eq }).then(() => { ok = true; }); for (let i = 0; i < 300 && !ok; i++) await passa(33); assert(ok); }
+      await passa(900);
+      assert.strictEqual(T.depura().vista.info().camera, 'chegada');
+      conferePlacas(T, 'na chegada, depois de andar');
+      const f = T.depura().jogo.traco.lista[casas];
+      T.depura().vista._.gente.forEach((g) => assert(Math.hypot(g.x - f.x, g.z - f.z) < 1.25, 'fora da praça'));
       T.destroi();
     }
   });

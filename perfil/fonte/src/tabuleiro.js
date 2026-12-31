@@ -38,14 +38,14 @@
     };
   }
 
-  const SIMBOLOS = ['circulo', 'quadrado', 'triangulo', 'estrela', 'cruz', 'losango'];
+  const SIMBOLOS = ['circulo', 'quadrado', 'triangulo', 'estrela', 'cruz', 'losango', 'coracao', 'lua'];
   /** A equipe pode dizer a própria `forma` (um dos nomes acima); sem isso vale a ordem. */
-  const formaDe = (equipe, i) => { const k = SIMBOLOS.indexOf(equipe && equipe.forma); return k >= 0 ? k : i % 6; };
+  const formaDe = (equipe, i) => { const k = SIMBOLOS.indexOf(equipe && equipe.forma); return k >= 0 ? k : i % SIMBOLOS.length; };
 
   /** Símbolo de cada equipe (para quem não distingue as cores). Serve ao 3D, ao plano e à página. */
   function desenhaSimbolo(ctx, indice, x, y, r) {
     ctx.beginPath();
-    switch (SIMBOLOS[((indice % 6) + 6) % 6]) {
+    switch (SIMBOLOS[((indice % SIMBOLOS.length) + SIMBOLOS.length) % SIMBOLOS.length]) {
       case 'circulo':
         ctx.arc(x, y, r * 0.82, 0, VOLTA);
         break;
@@ -69,6 +69,21 @@
         const c = r * 0.96;
         [[-b, -c], [b, -c], [b, -b], [c, -b], [c, b], [b, b], [b, c], [-b, c], [-b, b], [-c, b], [-c, -b], [-b, -b]]
           .forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](x + p[0], y + p[1]));
+        break;
+      }
+      case 'coracao':
+        ctx.moveTo(x, y + r);
+        ctx.bezierCurveTo(x - r * 0.62, y + r * 0.52, x - r * 1.06, y + r * 0.08, x - r * 1.06, y - r * 0.36);
+        ctx.bezierCurveTo(x - r * 1.06, y - r * 1.02, x - r * 0.22, y - r * 1.14, x, y - r * 0.46);
+        ctx.bezierCurveTo(x + r * 0.22, y - r * 1.14, x + r * 1.06, y - r * 1.02, x + r * 1.06, y - r * 0.36);
+        ctx.bezierCurveTo(x + r * 1.06, y + r * 0.08, x + r * 0.62, y + r * 0.52, x, y + r);
+        break;
+      case 'lua': { // crescente aberta para a direita e para cima: disco menos outro disco, deslocado para lá
+        const a = -Math.PI / 4, d = r * 0.5, R = r * 0.98, q = r * 0.76, cx = x - r * 0.07, cy = y + r * 0.07;
+        const c = (d * d + R * R - q * q) / (2 * d); // distância do centro até a corda que liga as pontas
+        const b1 = Math.acos(c / R), b2 = Math.acos((c - d) / q);
+        ctx.arc(cx, cy, R, a + b1, a - b1 + VOLTA);
+        ctx.arc(cx + Math.cos(a) * d, cy + Math.sin(a) * d, q, a - b2, a + b2, true);
         break;
       }
       default:
@@ -251,6 +266,15 @@
     const W = c.larg;
     if (casa === traco.casas) {
       if (n === 1) return { esc: 1.12, v: [[0, 0]] };
+      if (n > 6) { // foto de turma: fila de trás e fila da frente, desencontradas, de cara para a câmera; ninguém some atrás de ninguém
+        const a = traco.real ? -1.25 : -0.48, ca = Math.cos(a), sa = Math.sin(a), tras = Math.ceil(n / 2), v = [];
+        for (let i = 0; i < n; i++) {
+          const x = (i < tras ? i - (n - 1) / 4 : i - tras - (n - 3) / 4) * 0.62;
+          const f = (0.58 - 0.2 * Math.min(1, Math.abs(x))) * (i < tras ? -1 : 1);
+          v.push([ca * f - sa * x, sa * f + ca * x]);
+        }
+        return { esc: 0.78, v };
+      }
       const r = n <= 3 ? 0.62 : 0.86;
       const v = [];
       for (let i = 0; i < n; i++) {
@@ -258,6 +282,12 @@
         v.push([Math.cos(a) * r, Math.sin(a) * r]);
       }
       return { esc: n <= 3 ? 1 : 0.92, v };
+    }
+    if (n > 6) { // três filas desencontradas: 2-3-2 e 3-2-3
+      const a = (casa ? 0.35 : 0.37) * W, b = a / 2, c = (casa ? 0.335 : 0.3) * L;
+      return { esc: casa ? 0.6 : 0.78, v: n === 7
+        ? [[-b, -c], [b, -c], [-a, 0], [0, 0], [a, 0], [-b, c], [b, c]]
+        : [[-a, -c], [0, -c], [a, -c], [-b, 0], [b, 0], [-a, c], [0, c], [a, c]] };
     }
     if (casa === 0) {
       if (n === 1) return { esc: 1, v: [[0, 0]] };
@@ -1718,7 +1748,7 @@
     })();
     const matAnel = guarda(new THREE.MeshLambertMaterial({ vertexColors: true, emissive: 0x303030 }));
     const aneis = new THREE.InstancedMesh(aneisGeo, matAnel, nEq);
-    const ehClara = (hex) => { const c = new THREE.Color(hex); return c.r * 0.3 + c.g * 0.59 + c.b * 0.11 > 0.62; };
+    const ehClara = (hex) => { const c = new THREE.Color(hex); return c.r * 0.3 + c.g * 0.59 + c.b * 0.11 > 0.6; };
     jogo.equipes.forEach((e, i) => {
       corpos.setColorAt(i, cor(e.cor));
       aneis.setColorAt(i, ehClara(e.cor) ? cor('#17454f') : new THREE.Color(1, 1, 1)); // contraste sobre casa branca
@@ -2851,7 +2881,7 @@
       const larg = 1 + (1 - p.estica) * 0.6;
       const cor = jogo.equipes[i].cor;
       const c3 = rgb(cor);
-      const clara = c3[0] * 0.3 + c3[1] * 0.59 + c3[2] * 0.11 > 158;
+      const clara = c3[0] * 0.3 + c3[1] * 0.59 + c3[2] * 0.11 > 153;
       const contorno = clara ? '#17454f' : '#ffffff'; // peão claro não some em casa branca
       if (daVez) {
         ctx.globalCompositeOperation = 'lighter';
@@ -3570,9 +3600,9 @@
     return T;
   }
 
-  /** Cores fora do formato #rrggbb: tenta o navegador; senão usa uma das seis de reserva. */
+  /** Cores fora do formato #rrggbb: tenta o navegador; senão usa uma das oito de reserva. */
   function corDeReserva(texto, i) {
-    const reserva = ['#e8412c', '#ffc62e', '#2f7fe0', '#2fae5b', '#f4f1e8', '#1c2b33'];
+    const reserva = ['#e8412c', '#ffc62e', '#2f7fe0', '#2fae5b', '#f4f1e8', '#1c2b33', '#a884ff', '#f0413a'];
     try {
       const c = raiz.document.createElement('canvas').getContext('2d');
       c.fillStyle = '#010203';

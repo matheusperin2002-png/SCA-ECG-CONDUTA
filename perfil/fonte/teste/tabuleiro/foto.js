@@ -13,6 +13,7 @@ const REAL = /cenario2\/?$/.test(CEN);
 const EQ = [
   { nome: 'Branco', cor: '#ffffff', forma: 'circulo' }, { nome: 'Laranja', cor: '#ff8a1f', forma: 'quadrado' }, { nome: 'Amarelo', cor: '#ffdd3c', forma: 'triangulo' },
   { nome: 'Rosa', cor: '#ff6fae', forma: 'estrela' }, { nome: 'Azul-claro', cor: '#7cc8ff', forma: 'cruz' }, { nome: 'Verde-limão', cor: '#b9e62a', forma: 'losango' },
+  { nome: 'Roxo', cor: '#a884ff', forma: 'coracao' }, { nome: 'Vermelho', cor: '#f0413a', forma: 'lua' },
 ];
 const inter = (n) => { const l = []; for (let i = 7; i < n - 2; i += 9) l.push(i); return l; };
 const anda = (m, ms) => async (T, amb, passa) => { T.anda(m); await passa(ms); };
@@ -29,6 +30,20 @@ const CENAS = {
   saida6: { l: 390, a: 640, casas: 80, pos: [0, 0, 0, 0, 0, 0] },
   junto6: { l: 390, a: 640, casas: 80, pos: [23, 23, 23, 23, 23, 23], f: async (T, amb, passa) => { T.foca(2); await passa(1500); } },
   junto120: { l: 390, a: 640, casas: 120, pos: [23, 23, 23, 23, 23, 23], f: async (T, amb, passa) => { T.foca(2); await passa(1500); } },
+  // com oito (e sete) participantes
+  geral8: { l: 390, a: 640, casas: 80, pos: [4, 12, 27, 33, 41, 52, 60, 71] },
+  geral8x120: { l: 390, a: 640, casas: 120, pos: [6, 14, 30, 52, 60, 77, 96, 111] },
+  saida8: { l: 390, a: 640, casas: 80, pos: [0, 0, 0, 0, 0, 0, 0, 0] },
+  saida8perto: { l: 390, a: 640, casas: 80, pos: [0, 0, 0, 0, 0, 0, 0, 0], f: async (T, amb, passa) => { T.foca(7); await passa(1500); } },
+  junto8: { l: 390, a: 640, casas: 80, pos: [33, 33, 33, 33, 33, 33, 33, 33], f: async (T, amb, passa) => { T.foca(6); await passa(1500); } },
+  junto8x50: { l: 390, a: 640, casas: 50, pos: [21, 21, 21, 21, 21, 21, 21, 21], f: async (T, amb, passa) => { T.foca(6); await passa(1500); } },
+  junto8x120: { l: 390, a: 640, casas: 120, pos: [50, 50, 50, 50, 50, 50, 50, 50], f: async (T, amb, passa) => { T.foca(6); await passa(1500); } },
+  junto7: { l: 390, a: 640, casas: 80, pos: [55, 55, 55, 55, 55, 55, 55], f: async (T, amb, passa) => { T.foca(6); await passa(1500); } },
+  juntoGeral8: { l: 390, a: 640, casas: 80, pos: [54, 54, 54, 54, 54, 54, 54, 54] },
+  fila8: { l: 390, a: 640, casas: 80, pos: [33, 33, 33, 34, 34, 34, 35, 35], f: async (T, amb, passa) => { T.foca(3); await passa(1500); } },
+  chega8: { l: 390, a: 640, casas: 80, pos: [80, 80, 80, 80, 80, 80, 80, 80], f: async (T, amb, passa) => { T.festa(6); await passa(8900); } },
+  chega7: { l: 390, a: 640, casas: 80, pos: [80, 80, 80, 80, 80, 80, 80], f: async (T, amb, passa) => { T.festa(6); await passa(8900); } },
+  chegaAnda8: { l: 390, a: 640, casas: 80, pos: [80, 80, 80, 80, 80, 80, 80, 74], f: anda([{ eq: 7, de: 74, para: 80 }], 2500) },
   perto1: { l: 390, a: 640, casas: 80, pos: [3], f: anda([{ eq: 0, de: 3, para: 10 }], 1300) },
   perto4: { l: 390, a: 500, casas: 80, pos: [30, 33, 36, 36], f: anda([{ eq: 0, de: 30, para: 38 }], 1500) },
   perto6: { l: 390, a: 640, casas: 80, pos: [50, 53, 55, 55, 55, 60], f: anda([{ eq: 0, de: 50, para: 57 }], 1600) },

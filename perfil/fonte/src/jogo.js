@@ -25,13 +25,15 @@ const quieto = () => { try { return matchMedia('(prefers-reduced-motion: reduce)
 const SOU = { pessoa: 'Sou uma pessoa', lugar: 'Sou um lugar', coisa: 'Sou uma coisa', ano: 'Sou um ano', digital: 'Sou digital' };
 const NOME_CAT = { pessoa: 'Pessoa', lugar: 'Lugar', coisa: 'Coisa', ano: 'Ano', digital: 'Digital' };
 // nenhum destes pode ser resposta nem aparecer em dica: o placar mostraria a resposta (teste/ontem.js confere com as cartas)
-const EQUIPES = ['Pé Quente', 'Pé Direito', 'Trovão', 'Girassol', 'Rojão', 'Maré Alta'];
+const EQUIPES = ['Pé Quente', 'Pé Direito', 'Trovão', 'Girassol', 'Rojão', 'Maré Alta', 'Ventania', 'Turbilhão'];
+const MIN = M.MIN_PARTICIPANTES;
+const MAX = M.MAX_PARTICIPANTES;
 const TAM = { curta: 'Curta', normal: 'Normal', longa: 'Longa' };
 // rodadas que cada tabuleiro costuma durar, por número de participantes (medido em teste/ajuste.js)
 const DURACAO = {
-  curta: { 2: [4, 5], 3: [5, 7], 4: [6, 9], 5: [7, 10], 6: [8, 12] },
-  normal: { 2: [7, 8], 3: [9, 11], 4: [11, 14], 5: [12, 17], 6: [14, 20] },
-  longa: { 2: [10, 12], 3: [14, 17], 4: [18, 22], 5: [21, 26], 6: [24, 31] },
+  curta: { 2: [4, 5], 3: [5, 7], 4: [6, 9], 5: [7, 10], 6: [8, 12], 7: [8, 13], 8: [9, 14] },
+  normal: { 2: [7, 8], 3: [9, 11], 4: [11, 14], 5: [12, 17], 6: [14, 20], 7: [16, 22], 8: [18, 25] },
+  longa: { 2: [10, 12], 3: [14, 17], 4: [18, 22], 5: [21, 26], 6: [24, 31], 7: [27, 35], 8: [30, 39] },
 };
 
 /* ---------- o que este aparelho guarda ---------- */
@@ -58,8 +60,8 @@ const cfg = Object.assign({ n: 4, nomes: [], tamanho: 'normal', cats: M.CATEGORI
 const naEpoca = (d = new Date()) => (d.getMonth() === 11 && d.getDate() >= 20) || (d.getMonth() === 0 && d.getDate() <= 6);
 (function arrumaCfg() {
   if (!cfg.quisVirada) cfg.virada = naEpoca();
-  cfg.n = Math.max(2, Math.min(6, cfg.n | 0 || 4));
-  cfg.robos = Math.max(1, Math.min(5, cfg.robos | 0 || 3));
+  cfg.n = Math.max(MIN, Math.min(MAX, cfg.n | 0 || 4));
+  cfg.robos = Math.max(1, Math.min(MAX - 1, cfg.robos | 0 || 3));
   if (!Array.isArray(cfg.nomes)) cfg.nomes = [];
   cfg.nomes = cfg.nomes.map(x => String(x || ''));
   if (!TAM[cfg.tamanho]) cfg.tamanho = 'normal';
@@ -364,7 +366,8 @@ function paraAba() {                                           // para sem mexer
 
 const eDaVista = () => aVista && !document.hidden;
 const euNaMesa = () => ({ id: meuId, cod, dono: idDono, P, ...papel });
-const oQueVejo = () => ({ agora: Date.now(), visivel: eDaVista() && temAsCartas(), escondidoEm, prova: ligacao ? ligacao.prova() : 0, pares });
+const naMesa = () => Sala.ouvidos(P, pares);                   // numa sala com mais de 6, quem está com a página antiga não conta
+const oQueVejo = () => ({ agora: Date.now(), visivel: eDaVista() && temAsCartas(), escondidoEm, prova: ligacao ? ligacao.prova() : 0, pares: naMesa() });
 const guardo = () => modo === 'rede' && !!P && Sala.guarda(euNaMesa(), oQueVejo());
 const mando = () => souDono && guardo();
 const voltando = () => modo === 'rede' && papel.sinc > 0;
@@ -411,7 +414,7 @@ function liga() {
   if (ligacao.vigia) ligacao.vigia(() => { relogioParou(); return abaVale(); });
   ligacao.onPeers(({ peers }) => {
     if (relogioParou()) return;
-    pares = Sala.filtraPares(peers, cod, meuId, donosDeId).map(p => p.P && !formaBoa(p.P) ? { ...p, P: null } : p);
+    pares = Sala.filtraPares(peers, cod, meuId, donosDeId).map(Sala.desembrulha).map(p => p.P && !formaBoa(p.P) ? { ...p, P: null } : p);
     processa();
   });
   ligacao.onConnection(v => { ligado = v; processa(); });
@@ -424,27 +427,28 @@ function formaBoa(X) {
 }
 function anuncia() {
   if (!ligacao) return;
-  if (!cod) { ligacao.presence({ j: null, id: null, nm: null, h: null, P: null, a: null, t: null, x: null, o: null, s: null, fora: null, f: null }); return; }
+  if (!cod) { ligacao.presence({ j: null, id: null, nm: null, h: null, P: null, a: null, t: null, x: null, o: null, s: null, fora: null, f: null, mx: null, G: null }); return; }
   const p = presenca();
   dito = resumo(p);
   ligacao.presence(p);
 }
 // t = a qual entrada na sala esta mensagem pertence; x = a mesa mais nova que este aparelho já viu; o = o guardião que ele ouve à vista;
 // s = está voltando; fora = saiu da tela; a = a jogada que quer fazer;
-// f = quem ele dá por fora, e há quanto tempo; P = a mesa inteira, só de quem deve mandá-la
+// f = quem ele dá por fora, e há quanto tempo; P = a mesa inteira, só de quem deve mandá-la (com mais de 6 participantes ela vai em G:
+// veja Sala.embrulha); mx = até quantos participantes esta página entende
 function presenca() {
   const E = euNaMesa();
   const R = oQueVejo();
   return { j: cod, id: meuId, nm: nome, h: souDono ? 1 : null, t: entrouEm, x: P ? Sala.chave(P) : null, o: Sala.ouve(E, R), s: voltando() ? 1 : null,
-    fora: eDaVista() ? null : 1, a: minhaAcao, f: Sala.contaSumidos(sumiuEm, R.agora), P: Sala.publica(E, R) ? P : null };
+    fora: eDaVista() ? null : 1, a: minhaAcao, f: Sala.contaSumidos(sumiuEm, R.agora), mx: MAX, ...(Sala.publica(E, R) ? Sala.embrulha(P, pares) : { P: null, G: null }) };
 }
-const resumo = p => JSON.stringify([p.x, p.o, p.s, p.fora, p.a, p.f, !!p.P]);
+const resumo = p => JSON.stringify([p.x, p.o, p.s, p.fora, p.a, p.f, !!p.P, !!p.G, p.P && p.P.aviso ? [p.P.m, p.P.assentos] : 0]);
 const foraDoAr = i => modo === 'rede' && !!P && !!P.assentos && sumiuEm.has(P.assentos[i]);
 function anotaAusencias() {
   const prova = ligacao ? ligacao.prova() : 0;
   if (modo !== 'rede' || !P || !prova) { sumiuEm.clear(); return; }      // quem está sem internet é este aparelho
   if (voltando() || Date.now() - prova < 3000) return;
-  const agora = Sala.sumidos(sumiuEm, P, meuId, pares, Date.now());
+  const agora = Sala.sumidos(sumiuEm, P, meuId, naMesa(), Date.now());
   sumiuEm.clear();
   for (const [id, desde] of agora) sumiuEm.set(id, desde);
 }
@@ -472,10 +476,11 @@ function adota(N) {
   // só vale a recusa desta entrada: a de antes de trocar o nome pode chegar atrasada
   if (P.recusas && P.recusas[meuId] && P.tentativas && P.tentativas[meuId] === entrouEm) {
     const motivo = P.recusas[meuId];
+    const total = Sala.total(P);
     codDigitado = cod;
     saiDaRede(true);
     tela = 'rede';
-    ui.erro = motivo === 'cheia' ? 'Essa sala já está completa, com 6 participantes.' : motivo === 'tirado' ? 'Quem criou a sala tirou este celular da lista. Se foi engano, entre de novo com o código.' : `Já tem alguém com o nome ${nome} nessa sala. Escolha outro nome e entre de novo.`;
+    ui.erro = motivo === 'cheia' ? `Essa sala já está completa, com ${total} participantes.` : motivo === 'antiga' ? `Por enquanto essa sala só aceita ${Sala.MAX_ANTIGO} participantes: um dos celulares dela está com a página antiga do jogo. Quem criou a sala sabe qual é.` : motivo === 'tirado' ? 'Quem criou a sala tirou este celular da lista. Se foi engano, entre de novo com o código.' : `Já tem alguém com o nome ${nome} nessa sala. Escolha outro nome e entre de novo.`;
     ui.campoErro = motivo === 'nome' ? 'nome' : '';
     desenha();
     return false;
@@ -501,7 +506,7 @@ function processa() {
   if (guardando) {
     // o relógio de quem pega a mesa na espera começa agora: quem estava sumindo ganha o tempo inteiro
     if (!guardava && !P.S && P.gente.some(g => g.fora)) trocaP({ ...P, gente: P.gente.map(g => g.fora ? { ...g, fora: Date.now() } : g) });
-    const o = { id: meuId, nome, t: entrouEm, minha: minhaAcao, pares, sumidos: (P.assentos || []).map(id => sumiuEm.get(id) || 0), agora: Date.now(), ligado: P.gente.length < 2 ? ligado : !!ligacao.prova() };
+    const o = { id: meuId, nome, t: entrouEm, minha: minhaAcao, pares: P.S ? naMesa() : pares, sumidos: (P.assentos || []).map(id => sumiuEm.get(id) || 0), agora: Date.now(), ligado: P.gente.length < 2 ? ligado : !!ligacao.prova() };
     const N = Sala.trabalha(P, o, ctx);
     if (N !== P) { trocaP(N); if (modo !== 'rede') return; }
   }
@@ -513,10 +518,10 @@ function processa() {
 function formaCerta(X) {
   const int = v => Number.isInteger(v);
   const ints = v => Array.isArray(v) && v.length < 700 && v.every(int);
-  if (!X || typeof X !== 'object' || ![X.g, X.m, X.r].every(x => int(x) && x >= 0) || typeof X.h !== 'string' || typeof X.gu !== 'string' || !Array.isArray(X.gente) || X.gente.length > 6 || !X.gente.every(g => g && typeof g.id === 'string' && typeof g.nome === 'string') || !int(X.maquinas) || !X.op || !TAM[X.op.tamanho]) return false;
+  if (!X || typeof X !== 'object' || ![X.g, X.m, X.r].every(x => int(x) && x >= 0) || typeof X.h !== 'string' || typeof X.gu !== 'string' || !Array.isArray(X.gente) || X.aviso || X.gente.length > MAX || !X.gente.every(g => g && typeof g.id === 'string' && typeof g.nome === 'string') || !int(X.maquinas) || !X.op || !TAM[X.op.tamanho]) return false;
   const E = X.S;
   if (!E) return true;
-  if (!Array.isArray(X.assentos) || !Array.isArray(E.eq) || E.eq.length < 2 || E.eq.length > 6 || !E.eq.every(e => e && typeof e.nome === 'string')) return false;
+  if (!Array.isArray(X.assentos) || !Array.isArray(E.eq) || E.eq.length < MIN || E.eq.length > MAX || !E.eq.every(e => e && typeof e.nome === 'string')) return false;
   if (![E.v, E.casas, E.rod, E.med, E.vez, E.nivel, E.fichaDe].every(int) || !ints(E.pos) || !ints(E.fichas) || !ints(E.interroga) || E.pos.length !== E.eq.length || E.fichas.length !== E.eq.length) return false;
   if (!E.eq[E.med] || !E.eq[E.vez] || typeof E.fase !== 'string' || !Array.isArray(E.monte) || !Array.isArray(E.hist)) return false;
   if (E.carta && !(typeof E.carta.id === 'string' && ints(E.carta.abertas) && Array.isArray(E.carta.ordem) && E.carta.ordem.length === 20 && Array.isArray(E.carta.palpites))) return false;
@@ -607,7 +612,7 @@ function comecaMesa() {
 }
 function comecaSolo() {
   const eu = nome || EQUIPES[0];
-  const robos = R.NOMES.concat(['Bem-te-vi']).filter(x => chaveNome(x) !== chaveNome(eu)).slice(0, cfg.robos);
+  const robos = R.NOMES.filter(x => chaveNome(x) !== chaveNome(eu)).slice(0, cfg.robos);
   comeca('solo', participantes([eu, ...robos], i => i ? 'maquina' : 'gente'), opcoesDaCfg());
 }
 function continua(m) {
@@ -712,7 +717,7 @@ function escolheCartas(o = cfg) {
 function tMesa() {
   const linhas = Array.from({ length: cfg.n }, (_, i) => `<li>${Arte.peao(i)}<input class="campo" id="campo-n${i}" data-i="n${i}" maxlength="14" placeholder="${EQUIPES[i]}" value="${esc(cfg.nomes[i] || '')}" autocomplete="off" autocorrect="off" enterkeyhint="done" aria-label="Nome do participante ${i + 1}, peão ${Arte.PEOES[i].nome}"${ui.campoErro === 'n' + i && ui.erro ? ` aria-invalid="true" aria-describedby="erro-n${i}"` : ''}></li>${erroHTML('n' + i)}`).join('');
   return topoSimples('Num celular só') + `<fieldset class="bloco"><legend>Quem joga</legend>
-  <div class="passo"><button type="button" data-a="menos" aria-label="Tirar um participante"${cfg.n <= 2 ? ' disabled' : ''}>${Arte.traco('menos')}</button><b>${cfg.n} participantes</b><button type="button" data-a="mais" aria-label="Pôr mais um participante"${cfg.n >= 6 ? ' disabled' : ''}>${Arte.traco('mais')}</button></div>
+  <div class="passo"><button type="button" data-a="menos" aria-label="Tirar um participante"${cfg.n <= MIN ? ' disabled' : ''}>${Arte.traco('menos')}</button><b>${cfg.n} participantes</b><button type="button" data-a="mais" aria-label="Pôr mais um participante"${cfg.n >= MAX ? ' disabled' : ''}>${Arte.traco('mais')}</button></div>
   <ul class="nomes">${linhas}</ul>
   <p class="nota">Cada peão é uma pessoa ou uma equipe. Escrevam na ordem em que estão na roda. Sem nome escrito, vale o sugerido.</p></fieldset>
   ${escolheTamanho(cfg.n)}${escolheCartas()}
@@ -720,7 +725,7 @@ function tMesa() {
 }
 function tSolo() {
   return topoSimples('Contra a máquina') + `<fieldset class="bloco"><legend>Seu nome</legend><input class="campo" id="campo-nome" data-i="nome" maxlength="14" placeholder="${EQUIPES[0]}" value="${esc(nome)}" autocomplete="off" autocorrect="off" enterkeyhint="done" aria-label="Seu nome"><p class="nota">Sem nome escrito, vale o sugerido.</p></fieldset>
-  <fieldset class="bloco"><legend>Adversários</legend><div class="cinco">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="op" data-a="robos" data-x="${n}" aria-pressed="${cfg.robos === n}"><b>${n}</b></button>`).join('')}</div></fieldset>
+  <fieldset class="bloco"><legend>Adversários</legend><div class="quatro">${Array.from({ length: MAX - 1 }, (_, i) => i + 1).map(n => `<button type="button" class="op" data-a="robos" data-x="${n}" aria-pressed="${cfg.robos === n}"><b>${n}</b></button>`).join('')}</div></fieldset>
   <fieldset class="bloco"><legend>Dificuldade</legend><div class="tres">${R.NIVEIS.map((x, i) => `<button type="button" class="op" data-a="nivel" data-x="${i}" aria-pressed="${cfg.nivel === i}"><b>${x.nome}</b></button>`).join('')}</div><p class="nota">${NIVEL_TXT[cfg.nivel]} Ela não joga sabendo a resposta.</p></fieldset>
   ${escolheTamanho(cfg.robos + 1)}${escolheCartas()}
   <button type="button" class="b prim" data-a="comeca-solo"${cartasQueEntram() < M.MIN_CARTAS ? ' disabled' : ''}>Começar a partida</button>`;
@@ -752,6 +757,8 @@ function tSala() {
   }
   const total = P.gente.length + P.maquinas;
   const dentro = P.gente.some(g => g.id === meuId);
+  const limite = Sala.limite(P);
+  const antigas = limite < MAX ? P.gente.filter(g => !Sala.entende(g)) : [];      // quem ainda está com a página de antes, que só vai até 6
   const robos = Sala.nomesDeMaquina(P.gente.map(g => g.nome), P.maquinas);
   const sumiu = g => souDono && sumiuEm.has(g.id);              // só quem criou a sala sabe quem saiu
   const quem = `<ul class="sala-lista">${P.gente.map((g, i) => `<li${sumiu(g) ? ' class="fora"' : ''}>${Arte.peao(i)}<b>${esc(g.nome)}</b><span>${[i === 0 ? 'criou a sala' : '', g.id === meuId ? 'este celular' : '', sumiu(g) ? 'fora' : ''].filter(Boolean).join(', ')}</span>${mando() && i ? `<button type="button" class="tirar" data-a="tira" data-x="${esc(g.id)}" aria-label="Tirar ${esc(g.nome)} da sala">Tirar</button>` : ''}</li>`).join('')}${robos.map((x, i) => `<li>${Arte.peao(P.gente.length + i)}<b>${esc(x)}</b><span>máquina</span></li>`).join('')}</ul>`;
@@ -759,9 +766,9 @@ function tSala() {
   if (!souDono) {
     return barra + codigo + `<div class="bloco"><h2>Na sala</h2>${quem}<p class="nota">Tabuleiro ${TAM[P.op.tamanho].toLowerCase()}, ${M.TAMANHOS[P.op.tamanho]} casas.</p></div><p class="espera">${dentro ? `Esperando ${quemCriou()} começar.` : 'Entrando na sala.'}</p>`;
   }
-  if (!mando()) return barra + codigo + `<div class="bloco"><h2>Na sala, ${total} de 6</h2>${quem}</div><p class="espera">Voltando para a sala.</p>`;
-  return barra + codigo + `<div class="bloco"><h2>Na sala, ${total} de 6</h2>${quem}${P.gente.some(sumiu) ? '<p class="nota">O lugar de quem está fora fica guardado. Se a partida começar antes, a pessoa entra quando voltar.</p>' : ''}
-  <div class="passo"><button type="button" data-a="sala-robo" data-x="-1" aria-label="Tirar uma máquina"${P.maquinas < 1 ? ' disabled' : ''}>${Arte.traco('menos')}</button><b>${P.maquinas} ${plural(P.maquinas, 'máquina', 'máquinas')}</b><button type="button" data-a="sala-robo" data-x="1" aria-label="Pôr uma máquina"${total >= 6 ? ' disabled' : ''}>${Arte.traco('mais')}</button></div></div>
+  if (!mando()) return barra + codigo + `<div class="bloco"><h2>Na sala, ${total} de ${limite}</h2>${quem}</div><p class="espera">Voltando para a sala.</p>`;
+  return barra + codigo + `<div class="bloco"><h2>Na sala, ${total} de ${limite}</h2>${quem}${antigas.length && total >= limite ? `<p class="nota"><strong>Para passar de ${limite}:</strong> a página do jogo está antiga no celular de ${lista(antigas.map(g => esc(g.nome)))}. Peça para recarregar a página.</p>` : ''}${P.gente.some(sumiu) ? '<p class="nota">O lugar de quem está fora fica guardado. Se a partida começar antes, a pessoa entra quando voltar.</p>' : ''}
+  <div class="passo"><button type="button" data-a="sala-robo" data-x="-1" aria-label="Tirar uma máquina"${P.maquinas < 1 ? ' disabled' : ''}>${Arte.traco('menos')}</button><b>${P.maquinas} ${plural(P.maquinas, 'máquina', 'máquinas')}</b><button type="button" data-a="sala-robo" data-x="1" aria-label="Pôr uma máquina"${total >= limite ? ' disabled' : ''}>${Arte.traco('mais')}</button></div></div>
   ${escolheTamanho(Math.max(2, total), P.op.tamanho)}
   ${P.maquinas ? `<fieldset class="bloco"><legend>Dificuldade da máquina</legend><div class="tres">${R.NIVEIS.map((x, i) => `<button type="button" class="op" data-a="nivel" data-x="${i}" aria-pressed="${P.op.nivel === i}"><b>${x.nome}</b></button>`).join('')}</div></fieldset>` : ''}
   ${escolheCartas(P.op)}
@@ -780,8 +787,9 @@ function topoDoJogo() {
   const barra = `<div class="barra"><button type="button" class="ic" data-a="menu" aria-label="Menu">${Arte.traco('menu')}</button><div class="barra-meio"><b>${titulo}</b>${S.fase === 'fim' ? '' : `<span>Lê as dicas: ${nm(S.med)}</span>`}</div><button type="button" class="ic texto" data-a="palco">${Arte.traco('mapa')}Tabuleiro</button></div>`;
   if (S.fase === 'fim') return barra;
   const daVez = ['numero', 'escolha', 'perdeu', 'palpite', 'palpiteFicha', 'julga', 'bonusNumero', 'bonusJulga'].includes(S.fase) ? agindo() : -1;
-  const cols = S.eq.length === 4 ? 4 : S.eq.length < 4 ? S.eq.length : 3;
-  return barra + `<ul class="placar" style="--cols:${cols}" aria-label="Posições no tabuleiro de ${S.casas} casas">${S.eq.map((e, i) => `<li class="${i === daVez ? 'vez' : ''}${souDono && foraDoAr(i) ? ' fora' : ''}${S.fichas[i] ? ' comficha' : ''}">${Arte.peao(i)}<b><em>casa</em> ${S.pos[i]}</b>${S.fichas[i] ? `<i class="azul" aria-label="${S.fichas[i]} ${plural(S.fichas[i], 'ficha azul', 'fichas azuis')}">${S.fichas[i] > 1 ? S.fichas[i] : ''}</i>` : ''}<span>${nm(i)}</span>${souDono && foraDoAr(i) ? '<small class="sumiu">fora</small>' : ''}</li>`).join('')}</ul>`;
+  const n = S.eq.length;
+  const cols = n < 5 ? n : n < 7 ? 3 : 4;                      // 7 e 8: quatro por linha, em duas linhas mais baixas
+  return barra + `<ul class="placar${n > 6 ? ' muitos' : ''}" style="--cols:${cols}" aria-label="Posições no tabuleiro de ${S.casas} casas">${S.eq.map((e, i) => `<li class="${i === daVez ? 'vez' : ''}${souDono && foraDoAr(i) ? ' fora' : ''}${S.fichas[i] ? ' comficha' : ''}">${Arte.peao(i)}<b><em>casa</em> ${S.pos[i]}</b>${S.fichas[i] ? `<i class="azul" aria-label="${S.fichas[i]} ${plural(S.fichas[i], 'ficha azul', 'fichas azuis')}">${S.fichas[i] > 1 ? S.fichas[i] : ''}</i>` : ''}<span${n > 6 && /\S{13}/.test(e.nome) ? ' class="fino"' : ''}>${nm(i)}</span>${souDono && foraDoAr(i) ? '<small class="sumiu">fora</small>' : ''}</li>`).join('')}</ul>`;
 }
 
 function avisos() {
@@ -795,7 +803,7 @@ function avisos() {
   if (mando() && S.fase !== 'fim') {                           // só quem criou a sala sabe quem saiu
     const fora = ausentes().filter(i => S.eq[i].tipo === 'gente' || S.eq[i].piloto);
     if (fora.length) h += `<div class="aviso"><p>${nm(fora[0])} está fora.</p><button type="button" class="b prim" data-a="assume" data-x="${fora[0]}">A máquina assume o lugar de ${nm(fora[0])}</button></div>`;
-    const outro = pares.find(p => p.id && !P.assentos.includes(p.id) && P.gente.some((g, i) => i > 0 && Sala.mesmoNome(g.nome, p.nm) && foraDoAr(i)));
+    const outro = naMesa().find(p => p.id && !P.assentos.includes(p.id) && P.gente.some((g, i) => i > 0 && Sala.mesmoNome(g.nome, p.nm) && foraDoAr(i)));
     if (outro) h += `<div class="aviso"><p>Outro celular entrou com o nome ${esc(Sala.limpaNome(outro.nm))}. É a mesma pessoa?</p><button type="button" class="b prim" data-a="outro-aparelho" data-x="${esc(outro.id)}">Devolver o lugar de ${esc(Sala.limpaNome(outro.nm))}</button></div>`;
     const novo = !outro && chegouDepois();
     if (novo) h += `<div class="aviso"><p>${esc(novo.nome)} chegou com a partida andando.</p><button type="button" class="b prim" data-a="da-lugar" data-x="${esc(novo.id)}">Dar o lugar de ${nm(novo.i)}${S.eq[novo.i].tipo === 'maquina' && !S.eq[novo.i].era ? ' (máquina)' : ''}</button><button type="button" class="b liso" data-a="so-assiste" data-x="${esc(novo.id)}">Deixar só assistindo</button></div>`;
@@ -807,8 +815,8 @@ function avisos() {
 function chegouDepois() {
   const i = Sala.lugarLivre(P, ausentes());
   if (i < 0) return null;
-  const p = pares.find(q => !q.h && !P.assentos.includes(q.id) && !soAssistem.has(q.id) && Sala.daLugar(P, meuId, i, q.id, q.nm, ausentes()) !== P);
-  return p ? { id: p.id, nome: Sala.limpaNome(p.nm), i } : null;
+  const p = naMesa().find(q => !q.h && !P.assentos.includes(q.id) && !soAssistem.has(q.id) && Sala.daLugar(P, meuId, i, q.id, q.nm, ausentes(), q.mx) !== P);
+  return p ? { id: p.id, nome: Sala.limpaNome(p.nm), i, mx: p.mx } : null;
 }
 
 // O que a última laranja trouxe: dica ou instrução.
@@ -971,7 +979,7 @@ function fNumero() {
   if (meu) {
     const titulo = modo === 'mesa' ? `Vez de ${nm(S.vez)}` : 'Sua vez';
     const guia = modo === 'mesa' ? (primeira ? `Leia em voz alta: <b>${SOU[c.cat].toLowerCase()}</b>. O primeiro número é de ${nm(S.vez)}.` : 'Pergunte o número e colha a laranja.') : 'Colha uma laranja para abrir a dica.';
-    const usar = modo === 'mesa' && fichas.length ? `<div class="fichas"><span>Ficha azul, antes deste número:</span>${fichas.map(i => `<button type="button" class="b azulada" data-a="ficha" data-x="${i}">Palpite de ${nm(i)}</button>`).join('')}</div>` : '';
+    const usar = modo === 'mesa' && fichas.length ? `<div class="fichas${fichas.length > 3 ? ' muitos' : ''}"><span>Ficha azul, antes deste número:</span>${fichas.map(i => `<button type="button" class="b azulada" data-a="ficha" data-x="${i}">Palpite de ${nm(i)}</button>`).join('')}</div>` : '';
     return faixa(c) + ultimoLance() + `<div class="chamada"><h1>${titulo}</h1><p>${guia}</p></div>${valor()}${minhaAcao ? enviando : usar + pomar()}${respostaCoberta()}${pe()}`;
   }
   const comFicha = modo !== 'mesa' && fichas.includes(eu) && posso('ficha');
@@ -991,7 +999,7 @@ function fEscolha() {
   if (!posso('escolher')) return cartaoAberto() + `<div class="acoes">${espera(`Vez de ${nm(S.vez)} escolher quem ${avanca ? 'avança' : 'volta'}.`)}</div>${respostaCoberta()}`;
   if (minhaAcao) return cartaoAberto() + enviando;
   return cartaoAberto() + `<div class="chamada"><h1>${modo === 'mesa' ? `Escolha de ${nm(S.vez)}:` : 'Escolha'} quem ${avanca ? 'avança' : 'volta'} ${casas(item.n)}${modo === 'mesa' ? '?' : ''}</h1></div>
-  <div class="alvos">${S.eq.map((e, i) => i === S.vez ? '' : `<button type="button" class="b claro" data-a="escolher" data-x="${i}">${Arte.peao(i)}<span>${nm(i)}</span><small>casa ${S.pos[i]}</small></button>`).join('')}</div>${respostaCoberta()}${pe()}`;
+  <div class="alvos${S.eq.length > 6 ? ' muitos' : ''}">${S.eq.map((e, i) => i === S.vez ? '' : `<button type="button" class="b claro" data-a="escolher" data-x="${i}">${Arte.peao(i)}<span>${nm(i)}</span><small>casa ${S.pos[i]}</small></button>`).join('')}</div>${respostaCoberta()}${pe()}`;
 }
 function fPerdeu() {
   return cartaoAberto() + (posso('ok') ? `<div class="acoes">${minhaAcao ? enviando : '<button type="button" class="b prim" data-a="ok">Passar a vez</button>'}</div>` : `<div class="acoes">${espera(`Vez perdida de ${nm(S.vez)}.`)}</div>`) + valor() + respostaCoberta() + pe();
@@ -1084,7 +1092,7 @@ function fFim() {
 function tRegras() {
   return `<div class="barra"><button type="button" class="ic" data-a="fecha-regras" aria-label="Voltar">${Arte.traco('volta')}</button><h1>Como jogar</h1></div>
   <article class="regras">
-  <h2>A ideia</h2><p>Cada carta esconde uma pessoa, um lugar, uma coisa, um ano ou algo digital. Descubra a resposta pelas dicas. Quanto menos dicas abertas, mais casas o seu peão anda. Ganha quem chegar primeiro à última casa.</p>
+  <h2>A ideia</h2><p>Cada carta esconde uma pessoa, um lugar, uma coisa, um ano ou algo digital. Descubra a resposta pelas dicas. Quanto menos dicas abertas, mais casas o seu peão anda. Ganha quem chegar primeiro à última casa. Jogam de ${MIN} a ${MAX} participantes: pessoas ou equipes.</p>
   <h2>Uma rodada</h2><ol>
   <li>Uma pessoa fica na mediação: sorteia a carta, diz a categoria e lê as dicas. A cada rodada, a mediação passa para o próximo.</li>
   <li>Quem está na vez escolhe um número de 1 a 20 e ouve a dica.</li>
@@ -1230,7 +1238,7 @@ function desenhaPalco() {
   if (!anda) botao = `<button type="button" class="b prim" data-a="fecha-palco">${S.fase === 'fim' ? 'Voltar ao resultado' : 'Voltar ao jogo'}</button>`;
   else if (posso('seguir')) botao = minhaAcao ? enviando : `<button type="button" class="b prim" data-a="seguir">${rotuloSeguir()}</button>`;
   else botao = voltando() ? espera('') : `<p class="espera">Falta ${nm(M.quemSegue(S))} tocar em ${rotuloSeguir()}.</p>`;
-  pinta($('#palco-baixo'), `<ul class="lugares">${ordem.map(i => `<li>${Arte.peao(i)}<b>${nm(i)}</b><span>${passo(i)}</span></li>`).join('')}</ul><div class="acoes">${botao}</div>`);
+  pinta($('#palco-baixo'), `<ul class="lugares${S.eq.length > 6 ? ' muitos' : ''}">${ordem.map(i => `<li>${Arte.peao(i)}<b>${nm(i)}</b><span>${passo(i)}</span></li>`).join('')}</ul><div class="acoes">${botao}</div>`);
 }
 
 /* ---------- toques ---------- */
@@ -1266,8 +1274,8 @@ const mexeNaTela = new Set(['mais', 'menos', 'tam', 'cat', 'virada', 'robos', 'n
 const TOQUES = {
   ir(x) { vai(x); },
   'fecha-regras'() { const t = modo === 'rede' ? (S ? 'jogo' : 'sala') : telaAntes; telaAntes = 'inicio'; vai(t === 'regras' ? 'inicio' : t); },
-  mais() { cfg.n = Math.min(6, cfg.n + 1); salvaCfg(); desenha(); },
-  menos() { cfg.n = Math.max(2, cfg.n - 1); ui.erro = ''; salvaCfg(); desenha(); },
+  mais() { cfg.n = Math.min(MAX, cfg.n + 1); salvaCfg(); desenha(); },
+  menos() { cfg.n = Math.max(MIN, cfg.n - 1); ui.erro = ''; salvaCfg(); desenha(); },
   tam(x) { if (!TAM[x]) return; cfg.tamanho = x; salvaCfg(); atualizaSala({ tamanho: x }); desenha(); },
   cat(x) {
     const tem = cfg.cats.includes(x);
@@ -1276,7 +1284,7 @@ const TOQUES = {
     salvaCfg(); atualizaSala({ cats: cfg.cats.slice() }); desenha();
   },
   virada() { cfg.virada = !cfg.virada; cfg.quisVirada = true; salvaCfg(); atualizaSala({ virada: cfg.virada }); desenha(); },
-  robos(x) { cfg.robos = Math.max(1, Math.min(5, +x || 1)); salvaCfg(); desenha(); },
+  robos(x) { cfg.robos = Math.max(1, Math.min(MAX - 1, +x || 1)); salvaCfg(); desenha(); },
   nivel(x) { cfg.nivel = [0, 1, 2].includes(+x) ? +x : 1; salvaCfg(); atualizaSala({ nivel: cfg.nivel }); desenha(); },
   'sala-robo'(x) { if (mando() && P && !P.S) trocaP(Sala.comMaquinas(P, P.maquinas + (+x > 0 ? 1 : -1))); },
   som() { comSom = !comSom; guarda.poe('som', comSom); som('colhe'); desenha(); },
@@ -1308,7 +1316,7 @@ const TOQUES = {
   },
   convida(x, b) { convida(b); },
   'comeca-rede'() {
-    if (!mando() || P.S || P.gente.length + P.maquinas < 2) return;
+    if (!mando() || P.S || Sala.total(P) < MIN) return;
     desfazTabuleiro();
     tela = 'jogo';
     trocaP(Sala.comeca(P, Arte.PEOES.map(p => p.cor), novaSemente(), vistas(), ctx));
@@ -1326,17 +1334,17 @@ const TOQUES = {
   'da-lugar'(x) {
     const n = mando() && S && chegouDepois();
     if (!n || n.id !== x) return;
-    trocaP(Sala.daLugar(P, meuId, n.i, n.id, n.nome, ausentes()));
+    trocaP(Sala.daLugar(P, meuId, n.i, n.id, n.nome, ausentes(), n.mx));
     processa();                                                // a pessoa está presente: o motor passa o lugar da máquina para gente
   },
   'so-assiste'(x) { soAssistem.add(x); desenha(); },
   'usa-aqui'() { nome = Sala.limpaNome(guarda.le('nome')) || nome; const r = redeGuardada(); if (r) voltaParaRede(r); else vai('inicio'); },
   assume(x) { if (mando()) trocaP(Sala.troca(P, meuId, 'assumir', +x, ausentes(), ctx)); },
   'outro-aparelho'(x) {
-    const p = mando() && pares.find(q => q.id === x);
+    const p = mando() && naMesa().find(q => q.id === x);
     if (!p) return;
     const i = P.gente.findIndex((g, k) => k > 0 && Sala.mesmoNome(g.nome, p.nm) && foraDoAr(k));
-    if (i > 0) { trocaP(Sala.outroAparelho(P, meuId, i, x, pares.filter(q => !q.fora).map(q => q.id))); processa(); }
+    if (i > 0) { trocaP(Sala.outroAparelho(P, meuId, i, x, naMesa().filter(q => !q.fora).map(q => q.id), p.mx)); processa(); }
   },
   recarrega() { location.reload(); },
 
@@ -1416,7 +1424,7 @@ document.addEventListener('input', e => {
   else if (i === 'cod') {
     codDigitado = e.target.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
     if (e.target.value !== codDigitado) e.target.value = codDigitado;
-  } else if (/^n[0-5]$/.test(i)) { cfg.nomes[+i[1]] = Sala.corta(e.target.value, 14); salvaCfg(); }
+  } else if (/^n\d$/.test(i) && +i[1] < MAX) { cfg.nomes[+i[1]] = Sala.corta(e.target.value, 14); salvaCfg(); }
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { if (ui.dlg) TOQUES.fecha(); else if (ui.palco) fechaPalco(); return; }

@@ -90,7 +90,7 @@ async function celular(chave, o = {}) {
 }
 const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const hexid = i => (i + 1).toString(16).padStart(2, '0').repeat(6);
-const NOMES = ['Ana', 'Beto', 'Caio', 'Dora', 'Édu', 'Flávia'];
+const NOMES = ['Ana', 'Beto', 'Caio', 'Dora', 'Édu', 'Flávia', 'Gil', 'Hugo'];
 let nSala = 0;
 const novoCod = () => { let n = nSala++, s = ''; for (let i = 0; i < 4; i++) { s = Sala.LETRAS[n % 24] + s; n = n / 24 | 0; } return s; };
 

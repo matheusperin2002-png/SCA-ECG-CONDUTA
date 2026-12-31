@@ -110,13 +110,15 @@ function juizRodada(antes, S, rodPos) {
 
 const tams = ['curta', 'normal', 'longa'];
 const t0 = Date.now();
+const porTamanho = {};
 for (let g = 0; g < N; g++) {
   const rnd = M.sorteador('sim' + g);
-  const n = 2 + g % 5;
+  const n = M.MIN_PARTICIPANTES + g % (M.MAX_PARTICIPANTES - 1);
+  porTamanho[n] = (porTamanho[n] || 0) + 1;
   burra = g % 10 === 9;
   const oral = g % 3 === 0;
   const eq = Array.from({ length: n }, (_, i) => ({ nome: 'E' + i, cor: '#fff', tipo: oral || burra ? 'gente' : g % 3 === 1 ? (i ? 'maquina' : 'gente') : rnd() < 0.5 ? 'gente' : 'maquina' }));
-  let S = M.nova({ eq, oral, tamanho: tams[g % 3 === 0 ? (g / 3) % 3 : Math.floor(rnd() * 3)], semente: 's' + g, nivel: g % 3, virada: g % 2 === 0, cats: g % 7 === 0 ? ['coisa', 'lugar'] : undefined }, ctx);
+  let S = M.nova({ eq, oral, tamanho: tams[g % 3 === 0 ? (g / 3) % 3 : Math.floor(rnd() * 3)], semente: 's' + g, nivel: g % 3, virada: g % 2 === 0, cats: g % 11 === 0 ? ['coisa', 'lugar'] : undefined }, ctx);
   const espera = JSON.parse(JSON.stringify(S));
   let passos = 0;
   const saiu = new Set();
@@ -152,9 +154,12 @@ for (let g = 0; g < N; g++) {
   if (M.placar(S)[0].eq !== S.fim.quem) falha('placar não começa pelo vencedor');
   M.curiosidades(S);
   // mesma semente, mesma mesa
-  if (JSON.stringify(M.nova({ eq, oral, tamanho: Object.keys(M.TAMANHOS).find(k => M.TAMANHOS[k] === S.casas), semente: 's' + g, nivel: g % 3, virada: g % 2 === 0, cats: g % 7 === 0 ? ['coisa', 'lugar'] : undefined }, ctx)) !== JSON.stringify(espera)) falha('semente não repete');
+  if (JSON.stringify(M.nova({ eq, oral, tamanho: Object.keys(M.TAMANHOS).find(k => M.TAMANHOS[k] === S.casas), semente: 's' + g, nivel: g % 3, virada: g % 2 === 0, cats: g % 11 === 0 ? ['coisa', 'lugar'] : undefined }, ctx)) !== JSON.stringify(espera)) falha('semente não repete');
   conta.partidas++;
 }
+for (const n of [1, M.MAX_PARTICIPANTES + 1]) try { M.nova({ eq: Array.from({ length: n }, (_, i) => ({ nome: 'E' + i, tipo: 'gente' })), oral: true, semente: 'x' }, ctx); falha('aceitou ' + n + ' participantes'); } catch (e) { if (!/^participantes/.test(e.message)) throw e; }
+console.log('partidas por número de participantes', JSON.stringify(porTamanho));
+if (N >= 50 && Object.keys(porTamanho).length !== 7) falha('faltou tamanho de mesa');
 console.log(JSON.stringify(conta), ((Date.now() - t0) / 1000).toFixed(1) + ' s');
 console.log(falhas.length ? 'FALHAS ' + falhas.length : 'SIMULAÇÃO OK');
 process.exit(falhas.length ? 1 : 0);

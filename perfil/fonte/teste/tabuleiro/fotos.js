@@ -11,6 +11,7 @@ const PASTA = process.env.PASTA || path.join(__dirname, 'img');
 const EQ = [
   { nome: 'Branco', cor: '#ffffff', forma: 'circulo' }, { nome: 'Laranja', cor: '#ff8a1f', forma: 'quadrado' }, { nome: 'Amarelo', cor: '#ffdd3c', forma: 'triangulo' },
   { nome: 'Rosa', cor: '#ff6fae', forma: 'estrela' }, { nome: 'Azul-claro', cor: '#7cc8ff', forma: 'cruz' }, { nome: 'Verde-limão', cor: '#b9e62a', forma: 'losango' },
+  { nome: 'Roxo', cor: '#a884ff', forma: 'coracao' }, { nome: 'Vermelho', cor: '#f0413a', forma: 'lua' },
 ];
 const inter = (n) => { const l = []; for (let i = 7; i < n - 2; i += 9) l.push(i); return l; };
 const CENAS = {
@@ -26,6 +27,10 @@ const CENAS = {
   palco80: { l: 390, a: 540, casas: 80, pos: [12, 27, 33, 41, 52, 66] },
   seis: { l: 390, a: 420, casas: 80, pos: [23, 23, 23, 23, 23, 23], f: (T, amb) => { T.foca(2); amb.passa(2500); } },
   seisSaida: { l: 390, a: 420, casas: 80, pos: [0, 0, 0, 0, 0, 0], f: (T, amb) => { T.foca(0); amb.passa(2500); } },
+  geral8: { l: 390, a: 420, casas: 80, pos: [4, 12, 27, 33, 41, 52, 60, 71] },
+  oito: { l: 390, a: 420, casas: 80, pos: [23, 23, 23, 23, 23, 23, 23, 23], f: (T, amb) => { T.foca(6); amb.passa(2500); } },
+  oitoSaida: { l: 390, a: 420, casas: 80, pos: [0, 0, 0, 0, 0, 0, 0, 0], f: (T, amb) => { T.foca(7); amb.passa(2500); } },
+  oitoChegada: { l: 390, a: 420, casas: 80, pos: [80, 80, 80, 80, 80, 80, 80, 80], f: (T, amb) => { T.foca(6); amb.passa(2500); } },
   pulo: { l: 390, a: 420, casas: 80, pos: [10, 13, 14, 41, 52, 66], f: (T, amb) => { T.foca(0); amb.passa(1500); T.anda([{ eq: 0, de: 10, para: 17 }]); amb.passa(16 + 300 * 3 + 160); } },
   fogos120: { l: 390, a: 420, casas: 120, pos: [120, 72, 60, 41, 52, 66], f: (T, amb) => { T.festa(0); amb.passa(5200); } },
   subida: { l: 390, a: 420, casas: 80, pos: [70, 71, 74, 41, 52, 66], f: (T, amb) => { T.foca(1); amb.passa(2500); } },
@@ -43,6 +48,10 @@ const CENAS = {
   planoAlto: { l: 390, a: 640, casas: 80, modo: 'plano', pos: [12, 27, 33, 41, 52, 66] },
   planoLargo: { l: 800, a: 600, casas: 80, modo: 'plano', pos: [12, 27, 33, 41, 52, 66] },
   planoSeis: { l: 390, a: 420, casas: 80, modo: 'plano', pos: [23, 23, 23, 23, 23, 23], f: (T, amb) => { T.foca(2); amb.passa(2500); } },
+  planoGeral8: { l: 390, a: 420, casas: 80, modo: 'plano', pos: [4, 12, 27, 33, 41, 52, 60, 71] },
+  planoOito: { l: 390, a: 420, casas: 80, modo: 'plano', pos: [23, 23, 23, 23, 23, 23, 23, 23], f: (T, amb) => { T.foca(6); amb.passa(2500); } },
+  planoOitoSaida: { l: 390, a: 420, casas: 80, modo: 'plano', pos: [0, 0, 0, 0, 0, 0, 0, 0], f: (T, amb) => { T.foca(6); amb.passa(2500); } },
+  planoOitoChegada: { l: 390, a: 420, casas: 80, modo: 'plano', pos: [80, 80, 80, 80, 80, 80, 80, 80], f: (T, amb) => { T.foca(6); amb.passa(2500); } },
   planoPulo: { l: 390, a: 420, casas: 80, modo: 'plano', pos: [10, 13, 14, 41, 52, 66], f: (T, amb) => { T.foca(0); amb.passa(1500); T.anda([{ eq: 0, de: 10, para: 17 }]); amb.passa(16 + 300 * 3 + 160); } },
   planoFogos: { l: 390, a: 420, casas: 80, modo: 'plano', pos: [80, 72, 60, 41, 52, 66], f: (T, amb) => { T.festa(0); amb.passa(8900); } },
   // o Cristo da chegada, no tamanho em que o quadro aparece no celular
@@ -69,7 +78,7 @@ if (process.env.CENA) {
   const Tabuleiro = require('../../src/tabuleiro.js');
   const el = amb.elemento(cena.l, cena.a);
   const inicio = process.hrtime.bigint();
-  const T = Tabuleiro.criar(el, { casas: cena.casas, interroga: inter(cena.casas), equipes: EQ, pos: cena.pos, modo: cena.modo || '3d', quieto: !!cena.quieto });
+  const T = Tabuleiro.criar(el, { casas: cena.casas, interroga: inter(cena.casas), equipes: EQ.slice(0, cena.pos.length), pos: cena.pos, modo: cena.modo || '3d', quieto: !!cena.quieto });
   const montagem = Number(process.hrtime.bigint() - inicio) / 1e6;
   amb.passa(400, 50);
   if (cena.f) cena.f(T, amb);

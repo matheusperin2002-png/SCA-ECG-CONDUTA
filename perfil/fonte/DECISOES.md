@@ -121,3 +121,5 @@ Para mostrar o link da versão da internet na página do claude.ai: `ENDERECO_PU
 - Capa: foto do Lago Municipal, de SamirNosteb (Wikimedia Commons, CC BY-SA 3.0), dentro da própria página. O crédito curto fica na foto e o completo em "Como jogar".
 - Cartas de Ano-Novo (as 28 com `v`): entram sozinhas de 20 de dezembro a 6 de janeiro. No resto do ano só se alguém ligar a chave.
 - O pórtico da chegada diz LAGO, no lugar de 2027 (`PLACA`, em `cenario/obras.py`).
+- Limite de 8 participantes (era 6), em `Motor.MAX_PARTICIPANTES`. A página nova manda `mx` na sala; a antiga não. Com página antiga na lista, a sala para em 6 e quem criou lê quem precisa recarregar; em sala com mais de 6, a antiga não entra e mostra o aviso de recarregar (`teste/antiga.js`).
+- No tabuleiro, 7 e 8 têm arrumação própria em `lugares()`; o ângulo das filas da chegada (-1,25 na foto e -0,48 no 3D) depende da câmera `chegada`: se ela mudar, reveja.

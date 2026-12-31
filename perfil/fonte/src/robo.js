@@ -5,7 +5,8 @@
 'use strict';
 const M = typeof module !== 'undefined' && module.exports ? require('./motor.js') : raiz.Motor;
 
-const NOMES = ['Capivara', 'Garça', 'Tucano', 'Tamanduá', 'Lontra', 'Jacaré'];
+// Tem de haver ao menos M.MAX_PARTICIPANTES nomes: cada pessoa da mesa pode ter pegado um deles, e nenhum vale como resposta (o build confere).
+const NOMES = ['Capivara', 'Garça', 'Tucano', 'Tamanduá', 'Lontra', 'Jacaré', 'Bem-te-vi', 'Sabiá', 'Arara', 'Seriema'];
 const VALOR = [0, 1, 2.4, 5];                                  // quanto cada força de dica ensina
 // limiar = base + sorteio de 0 a variação, ajustado pela dificuldade da carta. Em parte das cartas (branco) deu branco: demora bem mais.
 // chute = chance de arriscar um palpite errado quando ainda não sabe.

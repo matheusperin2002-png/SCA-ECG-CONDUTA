@@ -16,13 +16,13 @@ function joga(n, nivel, tamanho, semente) {
 console.log('Números abertos por rodada (média), por nível e quantidade de adivinhadores');
 for (let nivel = 0; nivel < 3; nivel++) {
   const l = [];
-  for (let n = 2; n <= 6; n++) { const u = []; for (let g = 0; g < N; g++) for (const h of joga(n, nivel, 'normal', `a${g}`).hist) if (!h.b && !h.i) u.push(h.u); l.push(`${n}: ${media(u).toFixed(1)}`); }
+  for (let n = 2; n <= M.MAX_PARTICIPANTES; n++) { const u = []; for (let g = 0; g < N; g++) for (const h of joga(n, nivel, 'normal', `a${g}`).hist) if (!h.b && !h.i) u.push(h.u); l.push(`${n}: ${media(u).toFixed(1)}`); }
   console.log(' ', R.NIVEIS[nivel].nome, l.join('   '));
 }
 console.log('Rodadas por partida (nível médio), faixa de 70% das partidas e média');
 for (const t of Object.keys(M.TAMANHOS)) {
   const l = [];
-  for (let n = 2; n <= 6; n++) { const r = []; for (let g = 0; g < N; g++) r.push(joga(n, 1, t, `b${g}`).rod); const [a, b] = faixa(r); l.push(`${n}: ${a} a ${b} (${media(r).toFixed(1)})`); }
+  for (let n = 2; n <= M.MAX_PARTICIPANTES; n++) { const r = []; for (let g = 0; g < N; g++) r.push(joga(n, 1, t, `b${g}`).rod); const [a, b] = faixa(r); l.push(`${n}: ${a} a ${b} (${media(r).toFixed(1)})`); }
   console.log(' ', t, l.join('   '));
 }
 let certos = 0, tot = 0;
@@ -54,5 +54,5 @@ function duelo(n, nivel, base, variacao) {
   return (100 * v / N).toFixed(0) + '%';
 }
 for (const [nome, b, vr] of [['craque', 5, 18], ['boa', 6, 26], ['mediana', 10, 30]]) {
-  console.log('Vitórias de uma pessoa', nome + ':', R.NIVEIS.map((x, i) => `${x.nome} 1x1 ${duelo(2, i, b, vr)}, 1x3 ${duelo(4, i, b, vr)}, 1x5 ${duelo(6, i, b, vr)}`).join(' | '));
+  console.log('Vitórias de uma pessoa', nome + ':', R.NIVEIS.map((x, i) => `${x.nome} 1x1 ${duelo(2, i, b, vr)}, 1x3 ${duelo(4, i, b, vr)}, 1x5 ${duelo(6, i, b, vr)}, 1x7 ${duelo(8, i, b, vr)}`).join(' | '));
 }

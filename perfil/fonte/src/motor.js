@@ -10,6 +10,8 @@ const TAMANHOS = { curta: 50, normal: 80, longa: 120 };
 const CATEGORIAS = ['pessoa', 'lugar', 'coisa', 'ano', 'digital'];
 const NUMEROS = 20;
 const DICAS = 18;
+const MIN_PARTICIPANTES = 2;
+const MAX_PARTICIPANTES = 8;                                   // o número mora só aqui: telas, rede, máquinas e peões contam por ele
 const TOTAL_FICHAS = 5;
 const MAX_TEXTO = 60;
 const MIN_CARTAS = 15;
@@ -89,8 +91,8 @@ function montaMonte(ctx, ids, virada, vistas, rnd) {
 }
 
 // Cartas que se ajudam (campo lg: uma dica de uma cita a resposta da outra) não saem na mesma partida: a segunda troca de lugar
-// com outra do mesmo tipo (da virada ou não), mais adiante. LONGE cobre a partida mais comprida que se espera.
-const LONGE = 45;
+// com outra do mesmo tipo (da virada ou não), mais adiante. LONGE cobre a partida mais comprida que se espera (8 na longa: até umas 50 cartas).
+const LONGE = 60;
 function afasta(ctx, monte) {
   const m = monte.slice();
   const briga = (id, i) => { for (let j = Math.max(0, i - LONGE); j < i; j++) if ((ctx.cartas[id].lg || []).includes(m[j])) return true; return false; };
@@ -109,7 +111,7 @@ function afasta(ctx, monte) {
 // opcoes: {eq:[{nome,cor,tipo}], oral, tamanho | casas, semente, nivel, cats, virada, vistas, med, anf}
 function nova(opcoes, ctx) {
   const n = opcoes.eq.length;
-  if (n < 2 || n > 6) throw new Error('participantes: de 2 a 6');
+  if (n < MIN_PARTICIPANTES || n > MAX_PARTICIPANTES) throw new Error(`participantes: de ${MIN_PARTICIPANTES} a ${MAX_PARTICIPANTES}`);
   const eq = opcoes.eq.map(e => ({ nome: String(e.nome), cor: e.cor, tipo: e.tipo === 'maquina' ? 'maquina' : 'gente' }));
   const oral = !!opcoes.oral;
   if (oral && eq.some(e => e.tipo !== 'gente')) throw new Error('num celular só, todos são gente');
@@ -733,7 +735,7 @@ function confere(texto, carta, ctx) {
 }
 
 const api = {
-  TAMANHOS, CATEGORIAS, NUMEROS, DICAS, TOTAL_FICHAS, MAX_TEXTO, MIN_CARTAS, MAX_BONUS, ACOES,
+  TAMANHOS, CATEGORIAS, NUMEROS, DICAS, TOTAL_FICHAS, MIN_PARTICIPANTES, MAX_PARTICIPANTES, MAX_TEXTO, MIN_CARTAS, MAX_BONUS, ACOES,
   sorteador, embaralha, nova, pode, aplica, desfaz, quemAge, quemSegue, donos, donosDeFicha, depoisDe,
   usadas, valeAgora, premioBonus, fichasLivres, cartasDoJogo, placar, curiosidades, confere, normaliza,
 };

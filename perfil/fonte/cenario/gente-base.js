@@ -1,7 +1,7 @@
 /*
- * Gente: seis pessoas de corpo inteiro para andar na trilha (three.js r128, sem dependências).
+ * Gente: oito pessoas de corpo inteiro para andar na trilha (three.js r128, sem dependências).
  * Malhas esculpidas por gente-molde.py, embutidas aqui comprimidas; ossos e passo calculados na hora.
- *   var p = Gente.cria(THREE, indice 0..5, corHex);  cena.add(p.grupo);
+ *   var p = Gente.cria(THREE, indice 0..7, corHex);  cena.add(p.grupo);
  *   p.anda(fase 0..1)  avance o grupo Gente.PASSO por ciclo (para +z do grupo) e o pé não patina
  *   p.para(seg)  p.festeja(seg)  p.solta()
  * Cores já em espaço linear (o jogo usa outputEncoding = sRGB). Gente.LINEAR = false para mandar sRGB cru.
@@ -18,7 +18,9 @@ var GENTE = [
   { nome: 'avó', tam: 0.94, pele: 0xe8bfa2, cabelo: 0xe4e1dc, sobr: 0xa39a90, boca: 0xb8685e, sapato: 0xd8cbb6 },
   { nome: 'avô', tam: 0.985, pele: 0xdaa683, cabelo: 0xd9d6d0, sobr: 0xb4aca2, boca: 0xa8655a, sapato: 0x9a6b42 },
   { nome: 'moça', tam: 0.965, pele: 0xa86f49, cabelo: 0x3a2014, sobr: 0x23140c, boca: 0x9a4c42, sapato: 0xd9c3a0 },
-  { nome: 'rapaz', tam: 1.03, pele: 0x784c33, cabelo: 0x17100c, sobr: 0x120c08, boca: 0x7d4438, sapato: 0x7e8b99 }
+  { nome: 'rapaz', tam: 1.03, pele: 0x784c33, cabelo: 0x17100c, sobr: 0x120c08, boca: 0x7d4438, sapato: 0x7e8b99 },
+  { nome: 'moça de cabelo preso', tam: 0.975, pele: 0xd8a47f, cabelo: 0x7a4a26, sobr: 0x54331c, boca: 0xb5625a, sapato: 0xd9b48a, claro: 0xe6dcc6 },
+  { nome: 'menino', tam: 0.825, alto: 0.84, pele: 0xdfab88, cabelo: 0x54361f, sobr: 0x3c2716, boca: 0xb06a5c, sapato: 0xe9e4da, claro: 0x6f8fb8 }
 ];
 
 /* ---- descompressão (deflate cru), só o necessário ---- */
@@ -100,7 +102,7 @@ function ossos(o) {
 var suave = function (t) { return t * t * (3 - 2 * t); }, sen = Math.sin, cosn = Math.cos;
 
 function cria(T, indice, cor) {
-  var i = ((indice | 0) % 6 + 6) % 6, G = GENTE[i], M = malha(i), D = DADOS[i], n = M.n, k;
+  var i = ((indice | 0) % GENTE.length + GENTE.length) % GENTE.length, G = GENTE[i], M = malha(i), D = DADOS[i], n = M.n, k;
   var geo = new T.BufferGeometry(), col = new Float32Array(n * 3), pal = CORES.map(function (nome) {
     var c = new T.Color(nome === 'cor' ? cor : G[nome] !== undefined ? G[nome] : COMUM[nome]); if (api.LINEAR && c.convertSRGBToLinear) c.convertSRGBToLinear(); return c;
   });
@@ -121,7 +123,7 @@ function cria(T, indice, cor) {
   malhaT.updateMatrixWorld(true); malhaT.bind(new T.Skeleton(B)); malhaT.frustumCulled = false; malhaT.castShadow = true;
   dentro.add(malhaT); grupo.add(dentro);
   var esc = ALT / 1.72 * G.tam; dentro.scale.setScalar(esc);
-  var saia = i === 0 || i === 2, L1 = .4252, L2 = .4007, idoso = i === 2 || i === 3, eixo = new T.Vector3(), giro = new T.Quaternion(), H0 = .91;
+  var saia = i === 0 || i === 2 || i === 6, crianca = i === 7, L1 = .4252, L2 = .4007, idoso = i === 2 || i === 3, eixo = new T.Vector3(), giro = new T.Quaternion(), H0 = .91;
 
   /* perna: o tornozelo vai para (x, y, z) no espaço do corpo, seja como for que o quadril gire; pe = inclinação do pé */
   var alvo = new T.Vector3(), quad = new T.Vector3(), inv = new T.Quaternion(), qa = new T.Quaternion(), EX = new T.Vector3(1, 0, 0);
@@ -149,7 +151,7 @@ function cria(T, indice, cor) {
 
   function anda(f) {
     zera(); f = f - Math.floor(f);
-    var P = PASSO / esc, ap = .60, A = P * ap / 2, w = TAU * f, desce = saia ? .028 : .030, l;
+    var P = PASSO / esc, ap = .60, A = P * ap / 2, w = TAU * f, desce = crianca ? .066 : saia ? .028 : .030, l; // o passo é o mesmo para todos: perna curta dobra mais o joelho
     var bob = -desce - .014 * cosn(2 * w + .5), gira = (saia ? .10 : .13) * cosn(w);
     B[0].position.y = .95 + bob; B[0].position.x = .016 * sen(w); B[0].rotation.set(.02, -gira, .035 * sen(w) * (saia ? 1.2 : 1));
     B[1].rotation.set(idoso ? .06 : .015, gira * .8, -.03 * sen(w)); B[2].rotation.set(idoso ? .07 : .02, gira * 1.0, -.018 * sen(w)); B[3].rotation.set(idoso ? -.10 : -.03, -gira * .75, .01 * sen(w));
@@ -164,7 +166,7 @@ function cria(T, indice, cor) {
       }
       perna(l, .068, y, z - .012, pe);
       var ba = cosn(w + (l ? 0 : Math.PI) + .15); // braço oposto à perna
-      braco(l, i === 0 || i === 4 ? .16 : .13, ba * (idoso ? .24 : .34) - .02, .30 + .24 * Math.max(0, ba) + (idoso ? .10 : 0), .25, .12);
+      braco(l, i === 0 || i === 4 || i === 6 ? .16 : .13, ba * (idoso ? .24 : .34) - .02, .30 + .24 * Math.max(0, ba) + (idoso ? .10 : 0), .25, .12);
     }
   }
   function para(s) {
@@ -187,7 +189,7 @@ function cria(T, indice, cor) {
   }
   function solta() { if (grupo.parent) grupo.parent.remove(grupo); geo.dispose(); mat.dispose(); if (malhaT.skeleton.dispose) malhaT.skeleton.dispose(); }
   para(0);
-  return { grupo: grupo, anda: anda, para: para, festeja: festeja, solta: solta, malha: malhaT, material: mat, nome: G.nome, triangulos: D.nf };
+  return { grupo: grupo, anda: anda, para: para, festeja: festeja, solta: solta, malha: malhaT, material: mat, nome: G.nome, alto: G.alto || ALT, triangulos: D.nf };
 }
 var api = { cria: cria, PASSO: PASSO, ALTURA: ALT, LINEAR: true, NOMES: GENTE.map(function (g) { return g.nome; }) };
 return api;

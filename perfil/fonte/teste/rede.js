@@ -1,6 +1,6 @@
 // Partidas inteiras com cada participante num celular simulado, ligados por um serviço de mensagens local (aedes).
 // Confere que todos veem a mesma mesa, que só quem está na vez tem botão, e aguenta queda, recarga, impostor e quem criou a sala saindo.
-// uso: node teste/rede.js [partidas] [semente] [--dist]
+// uso: node teste/rede.js [partidas] [semente] [--dist]      a 1ª partida é com 8 celulares; a 2ª, 3 celulares e 5 máquinas
 const path = require('path');
 const http = require('http');
 const { abre, dorme, NM } = require('./arnes.js');
@@ -8,12 +8,13 @@ const M = require('../src/motor.js');
 const { WebSocketServer, createWebSocketStream } = require(path.join(NM, 'ws'));
 const mqtt = require(path.join(NM, 'mqtt'));
 const N = +process.argv[2] || 2;
+const PLANOS = [[8, 0], [3, 5], [5, 1], [2, 0], [6, 2], [4, 1], [7, 1], [3, 1]];      // [celulares, máquinas]
 const SEM = process.argv[3] || '1';
 const pasta = process.argv.includes('--dist') ? path.join(__dirname, '../dist/unico') : path.join(__dirname, 'saida/unico');
 const F = 5;                                                   // o relógio dos celulares anda 5 vezes mais depressa
 const falhas = [];
 const falha = m => { falhas.push(m); if (falhas.length < 25) console.log('FALHA', m); };
-const conta = { partidas: 0, rodadas: 0, jogadas: 0, recargasConvidado: 0, recargasDono: 0, quedas: 0, assumiu: 0, voltou: 0, forjadas: 0, simultaneos: 0, duplos: 0, saidasDono: 0 };
+const conta = { partidas: 0, rodadas: 0, jogadas: 0, recargasConvidado: 0, recargasDono: 0, quedas: 0, assumiu: 0, voltou: 0, forjadas: 0, simultaneos: 0, duplos: 0, saidasDono: 0, recusadas: 0, mesas: '' };
 const CONTROLES = '[data-a=numero],[data-a=ficha],[data-a=escolher],[data-a=ok],[data-a=passar],[data-a=desistir],[data-a=julgar],[data-a=seguir],[data-a=sortear],#palpite,form.palpite';
 const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -42,9 +43,8 @@ async function espera(f, ms, msg) {
 
   for (let g = 0; g < N; g++) {
     const rnd = M.sorteador('rede' + SEM + g);
-    const ng = 2 + (g + +SEM) % 4;                             // gente
-    const nm = Math.min(6 - ng, (g + 1) % 3);                  // máquinas
-    const nomes = ['Ana', 'Beto', 'Caio', 'Dora', 'Édu'].slice(0, ng);
+    const [ng, nm] = PLANOS[(g + +SEM - 1) % PLANOS.length];
+    const nomes = ['Ana', 'Beto', 'Caio', 'Dora', 'Édu', 'Flávia', 'Gil', 'Constantinopla'].slice(0, ng);
     const c = [];
     /* ---------- sala ---------- */
     c[0] = await novo();
@@ -79,6 +79,17 @@ async function espera(f, ms, msg) {
     for (let k = 0; k < nm; k++) await c[0].toca('[data-a=sala-robo][data-x="1"]');
     if (!igual(c[0].sala().gente.map(x => x.nome), nomes) || c[0].sala().maquinas !== nm) falha('lista da sala ' + JSON.stringify(c[0].sala().gente));
     for (let i = 1; i < ng; i++) if (c[i].d.querySelector('[data-a=comeca-rede],[data-a=sala-robo]')) falha('convidado pode começar ou mexer na sala');
+    if (ng + nm === 8) {                                       // sala cheia: a nona pessoa é recusada, e ninguém perde o lugar
+      if (!/Na sala, 8 de 8/.test(c[0].texto())) falha('a sala não diz 8 de 8: ' + c[0].texto().slice(0, 200));
+      if (!c[0].um('[data-a=sala-robo][data-x="1"]').disabled) falha('dá para pôr a nona máquina');
+      const nona = await novo(cod);
+      nona.escreve('#campo-nome', 'Nona');
+      await nona.toca('[data-a=entra]');
+      await espera(() => nona.tela() === 'rede' && /já está completa, com 8 participantes/.test(nona.texto()), 5000, 'a nona pessoa não foi recusada: ' + nona.texto().slice(0, 200));
+      nona.fecha();
+      if (!igual(c[0].sala().gente.map(x => x.nome), nomes)) falha('a recusa mexeu na lista');
+      conta.recusadas++;
+    }
     await c[0].toca('[data-a=comeca-rede]');
     const vivos = () => c.filter(p => p && !p.morto);
     const est = p => p.estado();
@@ -263,7 +274,7 @@ async function espera(f, ms, msg) {
     const semente = est(c[0]).semente;
     await c[0].toca('[data-a=denovo]');
     await espera(() => c.every(p => est(p) && est(p).semente !== semente && est(p).fase === 'sorteio' && est(p).eq.every((e, i) => e.nome === est(c[0]).eq[i].nome)), 6000, 'jogar de novo não chegou em todos');
-    conta.partidas++;
+    conta.partidas++; conta.mesas += `${ng}+${nm} `;
     c.forEach(p => p.fecha());
     await dorme(50);
   }

@@ -37,8 +37,8 @@ const VEZES = Number(process.env.VEZES) || (usaFoto ? 12 : usa3d ? 60 : 500); //
 let semente = 12345 + (Number(process.env.SEMENTE) || 0) * 777;
 const acaso = () => { semente = (semente * 1103515245 + 12345) & 0x7fffffff; return semente / 0x7fffffff; };
 const ate = (n) => Math.floor(acaso() * n);
-const EQ = ['#e8412c', '#ffc62e', '#2f7fe0', '#2fae5b', '#f4f1e8', '#26343c'].map((cor, i) => ({ nome: 'E' + i, cor }));
-const novo = (op) => { const el = amb.elemento(op.l || 96, op.a || 96); return { el, T: Tabuleiro.criar(el, Object.assign({ casas: 80, interroga: [7, 16], equipes: EQ, pos: [0, 0, 0, 0, 0, 0], modo: VISTA, foto: foto() }, op)) }; };
+const EQ = ['#e8412c', '#ffc62e', '#2f7fe0', '#2fae5b', '#f4f1e8', '#26343c', '#a884ff', '#f0413a'].map((cor, i) => ({ nome: 'E' + i, cor }));
+const novo = (op) => { const el = amb.elemento(op.l || 96, op.a || 96); return { el, T: Tabuleiro.criar(el, Object.assign({ casas: 80, interroga: [7, 16], equipes: EQ.slice(0, (op.pos || EQ.slice(2)).length), pos: [0, 0, 0, 0, 0, 0], modo: VISTA, foto: foto() }, op)) }; };
 const folego = () => new Promise((r) => setImmediate(r));
 let feitos = 0;
 const caso = async (nome, f) => { if (process.env.CASO && !new RegExp(process.env.CASO).test(nome)) return; await f(); feitos++; console.log('ok  ' + nome); };
@@ -60,13 +60,14 @@ const noLugar = (T) => T.depura().peoes.every((p) => Math.abs(p.x - p.alvo.x) + 
     });
   });
 
-  await caso('1 a 6 peões na mesma casa nunca se tocam', () => {
+  await caso('1 a 8 peões na mesma casa nunca se tocam nem saem da casa', () => {
     [50, 80, 120].forEach((n) => {
       const t = criaTracado(n);
       [0, 1, 25, n - 1, n].forEach((casa) => {
-        for (let q = 2; q <= 6; q++) {
+        for (let q = 2; q <= 8; q++) {
           const l = lugares(t, casa, q);
           assert.strictEqual(l.v.length, q);
+          l.v.forEach(([u, v]) => { if (casa === n) assert(Math.hypot(u, v) < t.RAIO_MIRANTE - 0.4, 'fora da praça'); else assert(Math.abs(u) <= t.lista[casa].larg * 0.4 && Math.abs(v) <= t.lista[casa].compr * 0.4, 'fora da casa'); });
           const d0 = 2 * RAIO_BASE * t.tamanhoPeao * l.esc;
           for (let i = 0; i < q; i++) for (let j = 0; j < i; j++) {
             const d = Math.hypot(l.v[i][0] - l.v[j][0], l.v[i][1] - l.v[j][1]);
@@ -77,10 +78,10 @@ const noLugar = (T) => T.depura().peoes.every((p) => Math.abs(p.x - p.alvo.x) + 
     });
   });
 
-  await caso(VEZES + ' sequências aleatórias de anda: posição final exata, promessa sempre cumprida', async () => {
-    const { T } = novo({ pos: [0, 3, 9, 20, 41, 77] });
+  for (const inicio of [[0, 3, 9, 20, 41, 77], [0, 0, 3, 9, 20, 41, 60, 77]]) await caso(VEZES + ' sequências aleatórias de anda com ' + inicio.length + ' equipes: posição final exata, promessa sempre cumprida', async () => {
+    const { T } = novo({ pos: inicio });
     assert.strictEqual(T.modo, VISTA, T.motivo);
-    const pos = [0, 3, 9, 20, 41, 77];
+    const pos = inicio.slice();
     let maior = 0;
     for (let r = 0; r < VEZES; r++) {
       const chamadas = 1 + (acaso() < 0.3 ? ate(4) : 0);
@@ -90,7 +91,7 @@ const noLugar = (T) => T.depura().peoes.every((p) => Math.abs(p.x - p.alvo.x) + 
       for (let c = 0; c < chamadas; c++) {
         const lista = [];
         for (let m = 0; m < 1 + ate(3); m++) {
-          const eq = ate(6);
+          const eq = ate(pos.length);
           const de = pos[eq];
           const para = Math.max(0, Math.min(80, de + (acaso() < 0.25 ? -ate(6) : ate(21))));
           lista.push({ eq, de, para });
@@ -108,6 +109,22 @@ const noLugar = (T) => T.depura().peoes.every((p) => Math.abs(p.x - p.alvo.x) + 
     }
     console.log('    chamada mais longa: ' + maior + ' ms');
     assert(maior <= (usaFoto ? 6900 : 6200), 'passou do limite: ' + maior); // a foto pode esperar até 1 s pelas imagens; a página espera 7,5 s
+    T.destroi();
+    assert.strictEqual(amb.pendentes().quadros, 0);
+  });
+
+  await caso('oito equipes juntas: saem da mesma casa, chegam todas à chegada, uma passa e as outras abrem lugar', async () => {
+    const { T } = novo({ pos: [0, 0, 0, 0, 0, 0, 0, 0] });
+    assert.strictEqual(T.modo, VISTA, T.motivo);
+    const anda = async (l) => { let ok = 0; T.anda(l).then(() => ok++); for (let i = 0; i < 60 && !ok; i++) { amb.passa(200, 16); await folego(); } assert.strictEqual(ok, 1); amb.passa(1500, 16); assert(noLugar(T)); };
+    const todas = [0, 1, 2, 3, 4, 5, 6, 7];
+    await anda(todas.map((eq) => ({ eq, de: 0, para: 12 })));
+    assert.deepStrictEqual(T.depura().casas, todas.map(() => 12));
+    await anda([{ eq: 7, de: 12, para: 15 }]);
+    T.posiciona(todas.map(() => 77));
+    for (const eq of todas) await anda([{ eq, de: 77, para: 80 }]);
+    assert.deepStrictEqual(T.depura().casas, todas.map(() => 80));
+    T.foca(7); T.festa(7); amb.passa(3000, 33);
     T.destroi();
     assert.strictEqual(amb.pendentes().quadros, 0);
   });
@@ -263,7 +280,7 @@ const noLugar = (T) => T.depura().peoes.every((p) => Math.abs(p.x - p.alvo.x) + 
     global.IntersectionObserver = function (f) { avisa = f; this.observe = () => {}; this.disconnect = () => {}; };
     const el = amb.elemento(96, 96);
     el.getBoundingClientRect = () => r;
-    const T = Tabuleiro.criar(el, { casas: 80, interroga: [], equipes: EQ, pos: [0, 0, 0, 0, 0, 0], modo: VISTA, foto: foto() });
+    const T = Tabuleiro.criar(el, { casas: 80, interroga: [], equipes: EQ.slice(0, 6), pos: [0, 0, 0, 0, 0, 0], modo: VISTA, foto: foto() });
     amb.passa(200, 16);
     r = { width: 0, height: 0, top: 0, left: 0, bottom: 0, right: 0 };
     T.pausa(true);

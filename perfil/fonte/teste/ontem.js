@@ -303,10 +303,10 @@ const batidas = async (p, n, ms) => { for (let k = 0; k < n; k++) { await p.anda
   /* ---------- achados de quem atacou o jogo (ataque/tela, ataque/vez, ataque/pontos) ---------- */
   await caso('nome sugerido não é resposta de carta nenhuma, e o de equipe nem aparece em dica', async (ok, abrir) => {
     const p = await abrir();
-    await p.toca('[data-a=ir][data-x=mesa]'); for (let k = 0; k < 4; k++) await p.toca('[data-a=mais]').catch(() => {});
+    await p.toca('[data-a=ir][data-x=mesa]'); for (let k = 0; k < 6; k++) await p.toca('[data-a=mais]').catch(() => {});
     const equipes = p.acha('.nomes input').map(e => e.placeholder);
     const nomes = equipes.concat(p.w.Robo.NOMES);
-    ok(nomes.length === 12, 'nomes: ' + nomes);
+    ok(equipes.length === M.MAX_PARTICIPANTES && p.w.Robo.NOMES.length >= M.MAX_PARTICIPANTES && new Set(nomes.map(M.normaliza)).size === nomes.length, 'nomes: ' + nomes);
     const verdade = JSON.parse(fs.readFileSync(path.join(__dirname, '../cartas/todas.json'), 'utf8'));
     const cx = { cartas: Object.fromEntries(verdade.map(c => [c.id, c])) };
     for (const n of nomes) for (const c of verdade) {

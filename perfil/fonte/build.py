@@ -80,7 +80,7 @@ const ctx = { cartas: Object.fromEntries(cartas.map(c => [c.id, c])) };
 const lista = /const EQUIPES = (\[[^\]]*\]);/.exec(fs.readFileSync(path.join(D, 'src', 'jogo.js'), 'utf8'));
 if (!lista) { console.log('não achei a lista EQUIPES em src/jogo.js'); process.exit(); }
 const equipes = [...lista[1].matchAll(/'((?:[^'\\]|\\.)*)'|"([^"]*)"/g)].map(m => m[1] !== undefined ? m[1] : m[2]);
-if (equipes.length < 6) console.log('a lista EQUIPES tem menos de 6 nomes: ' + equipes);
+if (equipes.length < 8) console.log('a lista EQUIPES tem menos de 8 nomes: ' + equipes);
 const nomes = equipes.map(n => ['equipe', n]).concat([...new Set(R.NOMES.concat(Sala.nomesDeMaquina([], 99)))].map(n => ['máquina', n]));
 for (const [de, n] of nomes) for (const c of cartas) if (M.confere(n, c, ctx)) console.log(`o nome sugerido de ${de} "${n}" vale como resposta de ${c.id} (${c.r})`);
 for (const a of cartas) for (const t of new Set([a.r, ...a.ac])) {

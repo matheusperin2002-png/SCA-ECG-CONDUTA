@@ -10,8 +10,10 @@ const PEOES = [
   { nome: 'rosa', cor: '#ff6fae', forma: 'estrela', d: '<path d="M12 1.6l3.1 6.9 7.5.8-5.6 5 1.6 7.4L12 17.9l-6.6 3.8L7 14.3l-5.6-5 7.5-.8z"/>' },
   { nome: 'azul-claro', cor: '#7cc8ff', forma: 'cruz', d: '<path d="M8.3 2.4h7.4v5.9h5.9v7.4h-5.9v5.9H8.3v-5.9H2.4V8.3h5.9z"/>' },
   { nome: 'verde-limão', cor: '#b9e62a', forma: 'losango', d: '<path d="M12 1.6L22.4 12 12 22.4 1.6 12z"/>' },
+  { nome: 'roxo', cor: '#a884ff', forma: 'coracao', d: '<path d="M12 21.6C5 16.4 1.6 12.7 1.6 8.4 1.6 5 4.2 2.6 7.2 2.6c2 0 3.8 1 4.8 2.8 1-1.8 2.8-2.8 4.8-2.8 3 0 5.6 2.4 5.6 5.8 0 4.3-3.4 8-10.4 13.2z"/>' },
+  { nome: 'vermelho', cor: '#f0413a', forma: 'lua', d: '<path d="M14.6 1.7A10.4 10.4 0 1 0 22.3 14.9 7.6 7.6 0 0 1 14.6 1.7z"/>' },
 ];
-const peao = (i, classe = '') => `<svg class="peao ${classe}" viewBox="0 0 24 24" aria-hidden="true" fill="${PEOES[i % 6].cor}" stroke="#042a30" stroke-width="1.6" stroke-linejoin="round">${PEOES[i % 6].d}</svg>`;
+const peao = (i, classe = '') => `<svg class="peao ${classe}" viewBox="0 0 24 24" aria-hidden="true" fill="${PEOES[i % PEOES.length].cor}" stroke="#042a30" stroke-width="1.6" stroke-linejoin="round">${PEOES[i % PEOES.length].d}</svg>`;
 
 const ICONES = {
   pessoa: '<circle cx="24" cy="15" r="10"/><path d="M4 45c0-11.5 8.5-17 20-17s20 5.5 20 17z"/>',

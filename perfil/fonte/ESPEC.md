@@ -4,7 +4,7 @@ Jogo caseiro, não oficial, em português do Brasil, de adivinhar por dicas, no 
 
 ## 1. Regras (fonte: vídeo oficial "PERFIL 8 - Como jogar?", canal da Grow, 6/3/2026; o que é decisão nossa está marcado [N])
 
-- 2 a 6 participantes (seis peões). Cada participante é uma pessoa, uma equipe (um peão só) ou a máquina.
+- 2 a 8 participantes (oito peões). Cada participante é uma pessoa, uma equipe (um peão só) ou a máquina.
 - Cada rodada tem um MEDIADOR. Ele sorteia a carta, anuncia a categoria e lê as dicas. Quem começa adivinhando é quem está à esquerda do mediador (assento seguinte), depois segue em ordem, pulando o mediador.
 - A carta tem 20 números. Quem está na vez escolhe um número ainda não usado, ouve o que há nele e pode dar UM palpite. Pode também não palpitar (passar). Errar não tem penalidade. Depois a vez passa.
 - [N] Em toda carta, 18 números são dicas e 2 são instruções. A ordem das dicas e a posição e o tipo das instruções são sorteadas a cada carta (com semente guardada no estado).
@@ -27,9 +27,9 @@ Jogo caseiro, não oficial, em português do Brasil, de adivinhar por dicas, no 
 
 ## 2. Modos
 
-1. **Num celular só** (`oral: true`): 2 a 6 equipes de gente. O aparelho fica com o mediador da rodada, que passa adiante a cada rodada. Palpites são falados; o mediador toca "Acertou" ou "Errou / passou". Só o mediador vê a resposta: ela fica coberta e aparece enquanto ele segura o botão ("Segure para ver a resposta"), com alternativa acessível de tocar para mostrar/esconder. Tem "Desfazer" (pilha de estados, ao menos 30).
-2. **Contra a máquina** (`oral: false`): 1 pessoa contra 1 a 5 adversários da máquina, em 3 dificuldades. A pessoa digita o palpite.
-3. **Cada um no seu celular** (`oral: false`): 2 a 6 assentos, cada um uma pessoa/equipe em um aparelho, e o anfitrião pode completar com máquinas. Quem está na vez digita o palpite no próprio aparelho.
+1. **Num celular só** (`oral: true`): 2 a 8 equipes de gente. O aparelho fica com o mediador da rodada, que passa adiante a cada rodada. Palpites são falados; o mediador toca "Acertou" ou "Errou / passou". Só o mediador vê a resposta: ela fica coberta e aparece enquanto ele segura o botão ("Segure para ver a resposta"), com alternativa acessível de tocar para mostrar/esconder. Tem "Desfazer" (pilha de estados, ao menos 30).
+2. **Contra a máquina** (`oral: false`): 1 pessoa contra 1 a 7 adversários da máquina, em 3 dificuldades. A pessoa digita o palpite.
+3. **Cada um no seu celular** (`oral: false`): 2 a 8 assentos, cada um uma pessoa/equipe em um aparelho, e o anfitrião pode completar com máquinas. Quem está na vez digita o palpite no próprio aparelho.
 
 Confirmação de palpite digitado: compara sem acento, caixa, pontuação e artigos com a resposta e as alternativas aceitas, tolerando erro pequeno de digitação e o que se costuma dizer em volta ("acho que é", "em 1994", "né", "cantora Simone") (sem deixar passar a resposta de outra carta; anos e números têm de ser exatos). Bateu: certo. Não bateu e o mediador é gente: fase `julga`, em que o mediador vê palpite e resposta e decide "Aceitar" ou "Está errado". Não bateu e o mediador é máquina: errado.
 

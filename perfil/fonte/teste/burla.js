@@ -48,7 +48,7 @@ const mesas = [];
 const contaFase = {};
 for (let g = 0; g < 260; g++) {
   const rnd = M.sorteador('burla' + g);
-  const n = 2 + g % 5;
+  const n = 2 + g % (M.MAX_PARTICIPANTES - 1);
   const oral = g % 4 === 0;
   let S = M.nova({ eq: Array.from({ length: n }, (_, i) => ({ nome: 'E' + i, cor: '#fff', tipo: oral || i === 0 || rnd() < 0.5 ? 'gente' : 'maquina' })), oral, tamanho: 'curta', semente: 'q' + g, nivel: 1, anf: oral ? -1 : 0 }, ctx);
   let k = 0;
@@ -114,7 +114,7 @@ for (const S of mesas) {
   for (const a of [null, undefined, 'sortear', 5, {}, { t: 5, v: S.v }, { t: 'fim', v: S.v }, { t: '__proto__', v: S.v }, { t: 'constructor', v: S.v }]) for (let q = 0; q < S.eq.length; q++) tenta(S, q, a, S.eq[q].tipo, false, 'ação sem sentido');
   // origem 'mesa' (o piloto de quem saiu): só assumir com mudo e devolver, sem assento nenhum, e só com a rede confirmando
   for (let quem = -1; quem < S.eq.length; quem++) {
-    for (const t of M.ACOES) tenta(S, quem, { ...boa(t), v: S.v, mudo: true }, 'mesa', false, `${S.fase}: ${t} com origem mesa`, { ...ctx, ausentes: [0, 1, 2, 3, 4, 5], presentes: [0, 1, 2, 3, 4, 5] });
+    for (const t of M.ACOES) tenta(S, quem, { ...boa(t), v: S.v, mudo: true }, 'mesa', false, `${S.fase}: ${t} com origem mesa`, { ...ctx, ausentes: [0, 1, 2, 3, 4, 5, 6, 7], presentes: [0, 1, 2, 3, 4, 5, 6, 7] });
     for (let alvo = -1; alvo <= S.eq.length; alvo++) for (const mudo of [true, undefined, 1]) for (const [t, c] of [['assumir', ctx], ['assumir', { ...ctx, ausentes: [alvo] }], ['assumir', { ...ctx, presentes: [alvo] }], ['devolver', { ...ctx, presentes: [alvo] }]]) for (const v of [S.v, S.v - 1]) {
       const e = S.eq[alvo];
       const vale = !S.oral && quem === -1 && mudo === true && v === S.v && !!e && t === 'assumir' && !!c.ausentes && e.tipo === 'gente' && S.fase !== 'fim';
@@ -150,9 +150,10 @@ const op = { tamanho: 'curta', cats: M.CATEGORIAS, virada: true, nivel: 1 };
 let mensagens = 0;
 for (let g = 0; g < 9; g++) {
   let P = Sala.nova('ABCD', ids[0], 'Ana', op);
-  P = Sala.atualiza(P, [{ id: ids[1], nm: 'Beto' }, { id: ids[2], nm: 'Caio' }]);
-  P = Sala.comMaquinas(P, 1 + g % 3);
-  P = Sala.comeca(P, ['#1', '#2', '#3', '#4', '#5', '#6'], 'rede' + g, [], ctx);
+  P = Sala.atualiza(P, [{ id: ids[1], nm: 'Beto', mx: 8 }, { id: ids[2], nm: 'Caio', mx: 8 }]);
+  P = Sala.comMaquinas(P, 1 + g % 5);
+  if (P.maquinas !== 1 + g % 5) falha('máquinas na sala: ' + P.maquinas);
+  P = Sala.comeca(P, ['#1', '#2', '#3', '#4', '#5', '#6', '#7', '#8'], 'rede' + g, [], ctx);
   const rnd = M.sorteador('msg' + g);
   for (let k = 0; k < 500 && P.S.fase !== 'fim'; k++) {
     const S = P.S;
@@ -243,9 +244,37 @@ for (let g = 0; g < 9; g++) {
   let P = Sala.nova('ABCD', ids[0], 'Ana', op);
   P = Sala.atualiza(P, [{ id: ids[1], nm: ' ána ' }, { id: ids[2], nm: 'Caio' }]);
   if (P.gente.length !== 2 || P.recusas[ids[1]] !== 'nome') falha('nome repetido entrou');
-  const muitos = Array.from({ length: 9 }, (_, i) => ({ id: String(i).repeat(12), nm: 'J' + i }));
-  P = Sala.atualiza(Sala.nova('ABCD', ids[0], 'Ana', op), muitos);
-  if (P.gente.length !== 6 || Object.values(P.recusas).filter(x => x === 'cheia').length !== 4) falha('sala com mais de 6');
+  const nova = () => Sala.nova('ABCD', ids[0], 'Ana', op);
+  const gente = (n, mx) => Array.from({ length: n }, (_, i) => ({ id: String(i).repeat(12), nm: 'J' + i, ...(mx ? { mx } : {}) }));
+  const quantas = (P, motivo) => Object.values(P.recusas).filter(x => x === motivo).length;
+  P = Sala.atualiza(nova(), gente(9, 8));
+  if (P.gente.length !== 8 || quantas(P, 'cheia') !== 2) falha('sala de 8: ' + P.gente.length + JSON.stringify(P.recusas));
+  if (Sala.comMaquinas(P, 3).maquinas !== 0) falha('máquina na sala cheia');
+  P = Sala.comMaquinas(nova(), 99);
+  if (P.maquinas !== 7 || Sala.comeca(P, [], 'x', [], ctx).S.eq.length !== 8) falha('uma pessoa e 7 máquinas');
+  if (quantas(Sala.atualiza(P, gente(1, 8)), 'cheia') !== 1) falha('entrou na sala cheia de máquinas');
+  // página antiga (não manda mx): com ela na lista a sala fica em 6; numa sala maior ela não entra e não é ouvida
+  P = Sala.atualiza(nova(), gente(9));
+  if (P.gente.length !== 6 || quantas(P, 'cheia') !== 4) falha('só páginas antigas: ' + P.gente.length + JSON.stringify(P.recusas));
+  if (Sala.embrulha(P, gente(9)).P !== P) falha('sala de até 6 tem de ir como a página antiga conhece');
+  P = Sala.atualiza(P, gente(5).concat({ id: '9'.repeat(12), nm: 'Nova', mx: 8 }));
+  if (P.recusas['9'.repeat(12)] !== 'antiga' || Sala.limite(P) !== 6 || Sala.comMaquinas(P, 2).maquinas !== 0) falha('com página antiga na lista a sala passou de 6');
+  P = Sala.atualiza(P, gente(5, 8).concat({ id: '9'.repeat(12), nm: 'Nova', mx: 8 }));       // todos recarregaram: agora cabe
+  if (P.gente.length !== 7 || Sala.limite(P) !== 8) falha('recarregaram e a sala não cresceu');
+  const velha = { id: 'e'.repeat(12), nm: 'Velha', t: 1 };
+  let V = Sala.atualiza(P, gente(5, 8).concat({ id: '9'.repeat(12), nm: 'Nova', mx: 8 }, velha));
+  if (V.recusas[velha.id] !== 'velha' || V.gente.length !== 7) falha('página antiga entrou numa sala de 7');
+  let E = Sala.embrulha(V, [velha]);
+  if (E.G !== V || !E.P.aviso || E.P.gente.length > 6 || !E.P.assentos.includes(velha.id)) falha('aviso para a página antiga');
+  if (Sala.embrulha(V, gente(5, 8)).P !== null) falha('aviso sem ninguém de página antiga');
+  if (Sala.ouvidos(V, [velha, ...gente(5, 8)]).length !== 5) falha('página antiga ouvida numa sala de 7');
+  // seis páginas novas e chega uma antiga: ela recebe o aviso, os seis seguem
+  P = Sala.atualiza(nova(), gente(5, 8)); V = Sala.atualiza(P, gente(5, 8).concat(velha)); E = Sala.embrulha(V, [velha, ...gente(5, 8)]);
+  if (V.recusas[velha.id] !== 'velha' || E.G !== V || !E.P.aviso) falha('sétima com página antiga');
+  // quem está fora guarda o lugar numa sala de 8, também depois de uma partida
+  P = Sala.atualiza(nova(), gente(7, 8)); P = Sala.voltaParaSala(Sala.comeca(P, [], 'y', [], ctx));
+  V = Sala.atualiza(P, gente(7, 8).filter((_, i) => i !== 3));
+  if (V.gente.length !== 8 || !V.gente[4].fora || Object.keys(V.recusas).length) falha('sala de 8 perdeu gente quando um saiu: ' + JSON.stringify(V.recusas));
   const donos = new Map();
   const par = (peer, id, a) => ({ peer, isMe: false, presence: { j: 'ABCD', id, nm: 'X', a } });
   Sala.filtraPares([par('p1', ids[1])], 'ABCD', ids[0], donos);

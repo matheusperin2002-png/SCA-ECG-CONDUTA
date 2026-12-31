@@ -636,7 +636,7 @@
     };
 
     /* ---------- pessoinhas ---------- */
-    const claraDemais = (hex) => { const c = new THREE.Color(hex); return c.r * 0.3 + c.g * 0.59 + c.b * 0.11 > 0.62; };
+    const claraDemais = (hex) => { const c = new THREE.Color(hex); return c.r * 0.3 + c.g * 0.59 + c.b * 0.11 > 0.6; };
     const chapa = guarda(new THREE.PlaneGeometry(2, 2));
     chapa.rotateX(-Math.PI / 2);
     // no chão, numa chapa só: a sombra de contato, o anel de luz na cor do jogador e, para quem é a vez, uma onda que se abre
@@ -1102,7 +1102,7 @@
         if (!longe) { g.quer = natural; return; }
         let h = Math.max(NA_GERAL, natural * 0.95 * pm);
         if (!g.andando) pes.forEach((q, j) => { if (j !== i && !gente[j].andando) h = Math.min(h, Math.max(Math.abs(q.x - pes[i].x) / 0.40, Math.abs(q.y - pes[i].y) / 0.60) * atual.esc); });
-        h = Math.max(h, vizinhos > 4 ? 25 : vizinhos > 1 ? 30 : 34); // mais do que isso ninguém encolhe
+        h = Math.max(h, vizinhos > 6 ? 23 : vizinhos > 4 ? 25 : vizinhos > 1 ? 30 : 34); // mais do que isso ninguém encolhe
         g.quer = limita(h / (0.95 * pm), Math.min(natural, 1), traco.real ? 3.8 : 2.7);
       });
     };
@@ -1185,7 +1185,7 @@
         g.sombra.scale.set(0.34 * g.esc, 1, cv / 2);
         g.sombra.material.uniforms.uForca.value = 0.9 * limita(1.25 - pl.d / 7, 0.5, 1);
         g.raio = r;
-        g.topo = 0.95 * g.esc;
+        g.topo = (b.alto || 0.95) * g.esc; // a plaquinha do menino fica mais baixa
       });
       const foco = gente[olhado !== null && ativa !== 'geral' ? olhado : jogo.vez !== null ? jogo.vez : 0] || gente[0];
       const pf = posteDe(foco.x, foco.z);
@@ -1200,6 +1200,8 @@
     const LUGARES_P = [];
     [0, 7, 15, 24, 34, 46].forEach((d) => [0, 18, -18, 36, -36, 54, -54, 74, -74].forEach((g) => { if (d || !g) LUGARES_P.push([Math.sin((g * Math.PI) / 180), -Math.cos((g * Math.PI) / 180), d]); }));
     LUGARES_P.push([1, -0.1, 3], [-1, -0.1, 3], [1, -0.1, 14], [-1, -0.1, 14]);
+    const POUCOS_P = LUGARES_P.length; // com 7 ou 8 na tela valem também os de mais longe
+    [60, 78].forEach((d) => [0, 18, -18, 36, -36, 54, -54, 74, -74].forEach((g) => LUGARES_P.push([Math.sin((g * Math.PI) / 180), -Math.cos((g * Math.PI) / 180), d])));
     const cobreRet = (x, y, r, q) => Math.max(0, Math.min(x + r, q.x1) - Math.max(x - r, q.x0)) * Math.max(0, Math.min(y + r, q.y1) - Math.max(y - r, q.y0));
     const lado = (ax, ay, bx, by, cx, cy) => (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
     const cruza = (ax, ay, bx, by, cx, cy, dx, dy) => lado(ax, ay, bx, by, cx, cy) * lado(ax, ay, bx, by, dx, dy) < 0 && lado(cx, cy, dx, dy, ax, ay) * lado(cx, cy, dx, dy, bx, by) < 0;
@@ -1224,24 +1226,30 @@
         nums.push({ x0: q.x - m, x1: q.x + m, y0: q.y - m * 0.6, y1: q.y + m * 0.6 });
       });
       const postas = [];
-      dentro.slice().sort((a, b) => (b.vez - a.vez) || a.ay - b.ay).forEach((p) => {
-        const g = gente[p.i];
-        const area = 4 * p.r * p.r;
+      const muitos = dentro.length > 6, quantos = muitos ? LUGARES_P.length : POUCOS_P;
+      const onde = (p, k) => { const [dx, dy, d] = LUGARES_P[k]; return [limita(p.ax + dx * (p.r + 4 + d), p.r + 1, L - p.r - 1), Math.max(p.r + 1, p.ay + dy * (p.r + 4 + d))]; };
+      const escolhe = (p, outras) => {
+        const antes = gente[p.i].lugarP, area = 4 * p.r * p.r;
         let melhor = 0, menor = 1e9;
-        LUGARES_P.forEach(([dx, dy, d], k) => {
-          const x = limita(p.ax + dx * (p.r + 4 + d), p.r + 1, L - p.r - 1), y = Math.max(p.r + 1, p.ay + dy * (p.r + 4 + d));
-          let custo = d * 0.35 + Math.abs(dx) * 2 - (g.lugarP === k ? 6 : 0);
-          for (const q of postas) if (cruza(p.ax, p.ay, x, y, q.ax, q.ay, q.x, q.y)) custo += 45; // hastes que se cruzam confundem de quem é cada uma
-          for (const q of postas) { const falta = p.r + q.r + 1.5 - Math.hypot(q.x - x, q.y - y); if (falta > 0) custo += 60 + falta * 12; }
+        for (let k = 0; k < quantos; k++) {
+          const [x, y] = onde(p, k);
+          let custo = LUGARES_P[k][2] * 0.35 + Math.abs(LUGARES_P[k][0]) * 2 - (antes === k ? 6 : 0);
+          for (const q of outras) if (cruza(p.ax, p.ay, x, y, q.ax, q.ay, q.x, q.y)) custo += 45; // hastes que se cruzam confundem de quem é cada uma
+          for (const q of outras) { const falta = p.r + q.r + 1.5 - Math.hypot(q.x - x, q.y - y); if (falta > 0) custo += 60 + falta * 12; }
           for (const q of dentro) { if (q !== p) custo += (cobreRet(x, y, p.r, q.corpo) / area) * 80 + (cobreRet(x, y, p.r, q.cara) / area) * 260; else custo += (cobreRet(x, y, p.r * 0.9, p.cara) / area) * 200; }
           for (const q of nums) custo += (cobreRet(x, y, p.r, q) / area) * 26;
           if (custo < menor) { menor = custo; melhor = k; }
-        });
-        g.lugarP = melhor;
-        const [dx, dy, d] = LUGARES_P[melhor];
-        p.x = limita(p.ax + dx * (p.r + 4 + d), p.r + 1, L - p.r - 1); p.y = Math.max(p.r + 1, p.ay + dy * (p.r + 4 + d));
-        postas.push({ x: p.x, y: p.y, r: p.r, ax: p.ax, ay: p.ay });
-        const ox = p.x - p.ax, oy = p.y - p.ay; // desliza até o lugar escolhido
+        }
+        const [x, y] = onde(p, melhor);
+        return { k: melhor, x, y, r: p.r, ax: p.ax, ay: p.ay };
+      };
+      const ordem = dentro.slice().sort((a, b) => (b.vez - a.vez) || a.ay - b.ay);
+      ordem.forEach((p) => { postas.push(escolhe(p, postas)); });
+      if (muitos) for (let v = 0; v < 2; v++) ordem.forEach((p, n) => { postas[n] = escolhe(p, postas.filter((q, m) => m !== n)); }); // com muita gente, quem escolheu primeiro escolhe de novo
+      ordem.forEach((p, n) => {
+        const g = gente[p.i];
+        g.lugarP = postas[n].k;
+        const ox = postas[n].x - p.ax, oy = postas[n].y - p.ay; // desliza até o lugar escolhido
         if (crava || jogo.quieto || !g.desvio) g.desvio = [ox, oy];
         else { g.desvio[0] += (ox - g.desvio[0]) * 0.2; g.desvio[1] += (oy - g.desvio[1]) * 0.2; }
         p.x = p.ax + g.desvio[0]; p.y = p.ay + g.desvio[1];

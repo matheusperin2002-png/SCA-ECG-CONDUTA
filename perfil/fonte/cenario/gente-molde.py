@@ -1,8 +1,8 @@
-# Esculpe as seis pessoas por campos de distância (metros reais, y para cima, olhando +z), tira a malha,
+# Esculpe as oito pessoas por campos de distância (metros reais, y para cima, olhando +z), tira a malha,
 # simplifica no Blender e grava gente-malha.bin (depois gente-monta.js embute no gente.js).
 import sys, struct, json, time, os
 import numpy as np, bpy
-QUAIS=[int(c) for c in (sys.argv[1] if len(sys.argv)>1 else '012345')]
+QUAIS=[int(c) for c in (sys.argv[1] if len(sys.argv)>1 else '01234567')]
 AQUI=os.path.dirname(os.path.abspath(__file__))
 V=lambda *a: np.array(a,float)
 RU=[1.]   # as dobras do pano contam mais na normal do que na forma
@@ -50,6 +50,7 @@ def espelha(P): Q=P.copy(); Q[:,0]=np.abs(Q[:,0]); return Q
 def eixo_braco(P,o): d=P-o['ombro']; return d@V(S2,-S2,0)
 TM=[(.80,.140,.092,-.004),(.92,.166,.110,-.008),(1.02,.150,.100,0),(1.10,.143,.097,.004),(1.20,.158,.106,.004),(1.30,.172,.112,0),(1.37,.160,.097,-.008),(1.425,.105,.070,-.014),(1.47,.058,.054,-.016)]
 TF=[(.80,.150,.098,-.008),(.92,.172,.114,-.012),(1.02,.142,.094,-.002),(1.10,.122,.084,.002),(1.20,.130,.092,.004),(1.28,.142,.099,.004),(1.36,.138,.082,-.008),(1.415,.092,.060,-.014),(1.46,.050,.048,-.016)]
+TC=[(.80,.136,.094,-.004),(.92,.154,.106,-.008),(1.02,.142,.097,0),(1.10,.137,.093,.004),(1.20,.140,.097,.004),(1.28,.146,.101,.002),(1.36,.140,.085,-.008),(1.415,.094,.061,-.014),(1.46,.052,.049,-.016)]   # menino
 def folga(T,da,reto=None,y0=None,y1=None):
     r=[]
     for (y,a,b,c) in T:
@@ -196,11 +197,11 @@ def monta(i):
     def cam(nome,cor,f,bb,h,tris,esp=False,peso='corpo',cobre=True,tom=None): C.append(dict(nome=nome,cor=cor,f=f,bb=bb,h=h,tris=tris,esp=esp,peso=peso,cobre=cobre,tom=tom))
     BT=((-.42,.74,-.22),(.42,1.52,.24)); BB=((.02,.70,-.13),(.62,1.47,.13)); BP=((.0,-.01,-.16),(.24,1.0,.22)); BC=((-.12,1.22,-.15),(.12,1.76,.15))
     BL=((-.30,.05,-.20),(.30,1.03,.22)); BS=((.0,-.01,-.12),(.20,.12,.23)); BH=((-.20,1.10,-.26),(.20,1.84,.17))
-    sexo='fmfmfm'[i]; o=osso(sexo); T=TF if sexo=='f' else TM
-    g=[1,1,1.04,1.02,.98,1.06][i]
-    cam('cab','pele',cabeca(o,dict(esconde=i in(0,4),queixo=[.83,1.06,.93,1.04,.86,1.07][i])),BC,.0045,1000,peso='cab',cobre=False)
-    cam('braco','pele',braco(o,g,[.13,.34,.42,.17,.10,.15][i]),BB,.0052,[520,420,400,500,520,520][i],True,'braco',False)
-    if i in(0,2,4,5): cam('perna','pele',perna(o,g,.006 if i==0 else (.056 if i==2 else .074),[.30,0,.50,0,.72,.60][i]),BP,.0065,[330,0,300,0,440,360][i],True,'perna',False)
+    sexo='fmfmfmfc'[i]; o=osso(sexo); T=dict(f=TF,m=TM,c=TC)[sexo]   # c = criança: traços e braços finos
+    g=[1,1,1.04,1.02,.98,1.06,.98,.98][i]
+    cam('cab','pele',cabeca(o,dict(esconde=i in(0,4),queixo=[.83,1.06,.93,1.04,.86,1.07,.84,.93][i])),BC,.0045,1000,peso='cab',cobre=False)
+    cam('braco','pele',braco(o,g,[.13,.34,.42,.17,.10,.15,.13,.11][i]),BB,.0052,[520,420,400,500,520,520,480,520][i],True,'braco',False)
+    if i in(0,2,4,5,6,7): cam('perna','pele',perna(o,g*(.90 if i==7 else 1),.006 if i==0 else (.056 if i in(2,6) else .074),[.30,0,.50,0,.72,.60,.62,.60][i]),BP,.0065,[330,0,300,0,440,360,360,360][i],True,'perna',False)
     fr=lambda larg,y0=0.: (lambda P: np.maximum(np.abs(P[:,0])-larg-.10*np.clip(P[:,1]-1.18,0,.3)-.10*np.clip(1.0-P[:,1],0,.3), .0-P[:,2]))
     fio=lambda fr_,s=0: (lambda P: .86+.22*ruido(P*V(1,.25,1),fr_,s))
     if i==0:
@@ -301,7 +302,37 @@ def monta(i):
         cam('bermuda','branco',CA,((-.24,.43,-.18),(.24,1.0,.2)),.008,650,peso='perna2')
         cam('cabelo','cabelo',lambda P: smax(smaxc(cranio(P,.004+.016*ss(1.655,1.70,P[:,1])),-testa(P,1.688,.036)),1.585-P[:,1],.01)+.0025*ruido(P,190),BH,.0055,480,peso='cab',tom=lambda P:.9+.2*ruido(P,190))
         cam('sapato','sapato',sola(o,1 if i==2 else 2),BS,.006,170,True,'perna')
-    if i in(4,5):
+    if i==6:   # moça de cabelo preso: blusa da cor do peão, saia clara rodada até o joelho
+        L6,p6=saia(.47,1.045,.222,.200,T,8,.055,.012)
+        cam('saia','claro',lambda P: loft(P,L6,p6),((-.32,.42,-.26),(.32,1.08,.26)),.0085,800,peso='saia')
+        SA=C[-1]['f']
+        cam('blusa','cor',camisa(o,T,.965,.225,.044,.060,.017,(.140,.104),1.45,1.,None,1.,.12,sobre=SA,fg=.010,ks=.03),((-.44,.92,-.2),(.44,1.51,.2)),.008,1200,peso='roupa')
+        def cabelo(P):
+            y,z=P[:,1],P[:,2]
+            d=smaxc(cranio(P,.012+.004*ss(1.66,1.74,y)),-testa(P,1.692,.040))
+            d=smax(d,1.560+.55*np.clip(z+.09,0,.12)-y,.012)
+            d=d+.0026*np.sin(np.arctan2(P[:,0],y-1.70)*15)*ss(.05,-.03,z)   # penteado para trás
+            q=P.copy(); q[:,0]=q[:,0]+.010*np.sin(17*y+1)
+            r=tubo(q,(0,1.700,-.118),(0,1.470,-.158),[.020,.037,.040,.032,.010],1.,(0,.022,-.050))
+            r=r+.0040*np.sin(np.arctan2(q[:,0],-(z+.15))*8+20*y)
+            return smin(d,r,.014)
+        cam('cabelo','cabelo',cabelo,((-.12,1.42,-.27),(.12,1.80,.14)),.006,860,peso='cab',tom=fio(120,1))
+        cam('laco','cor',lambda P: np.sqrt((np.sqrt(P[:,0]**2+((P[:,1]-1.706)*.94-(P[:,2]+.122)*.34)**2)-.0215)**2+((P[:,1]-1.706)*.34+(P[:,2]+.122)*.94)**2)-.0085,((-.05,1.66,-.17),(.05,1.75,-.07)),.0045,160,peso='cab')
+        cam('sapato','sapato',sola(o,1),BS,.006,170,True,'perna')
+    if i==7:   # menino de uns 12 anos: camiseta e boné da cor do peão, bermuda jeans
+        cam('camiseta','cor',camisa(o,T,.865,.165,.048,.066,.018,(.164,.118),1.448,1.,sobre=lambda P:CA(P),fg=.011),((-.4,.82,-.2),(.4,1.52,.2)),.008,1050,peso='roupa')
+        CA=calca(o,.46,.096,.086,.082,1.1,.98,T)
+        cam('bermuda','claro',CA,((-.24,.42,-.18),(.24,1.0,.2)),.008,650,peso='perna2')
+        cam('cabelo','cabelo',lambda P: smax(smaxc(cranio(P,.011),-testa(P,1.672,.040)),1.572+.15*np.clip(P[:,2]+.09,0,.1)-P[:,1],.01)+.003*ruido(P,120),BH,.0055,380,peso='cab',tom=fio(140,1))
+        def bone(P):
+            x,y,z=P.T
+            copa=smax(cranio(P,.021),1.667+.10*z-y,.006)
+            ab=np.abs(y-(1.683-.20*(z-.08)-2.6*x*x))-.0042
+            ab=smax(ab,smax((np.sqrt((x/.080)**2+((z-.070)/.118)**2)-1)*.085,.045-z,.004),.004)
+            return smin(smin(copa,ab,.007),elip(P,(0,1.7435,-.012),(.011,.006,.011)),.003)
+        cam('bone','cor',bone,((-.12,1.62,-.14),(.12,1.79,.21)),.0055,760,peso='cab')
+        cam('sapato','sapato',sola(o,2),BS,.006,170,True,'perna')
+    if i in(4,5,7):
         so=sola(o,False); cam('solado','branco',lambda P: smax(so(P*V(1,.75,1))-.003,-P[:,1],.004),BS,.006,90,True,'perna')
     # traços do rosto
     olh=lambda P: elip(P,(.0305,1.6160,.0735),(.0140,.0068,.0115))
@@ -321,6 +352,13 @@ def monta(i):
         return np.maximum(CB(P)-.0016,np.maximum(np.abs(P[:,1]-ymeio(x)+.0008)-gb*k,x-largb))
     cam('boca','boca',fboca,((-.034,1.54,.05),(.034,1.58,.11)),.0021,150,False,'cab',False)
     cam('riso','boca',lambda P: np.maximum(CB(P)-.0022,np.maximum(np.abs(P[:,1]-ymeio(P[:,0]))-.0009,np.abs(P[:,0])-largb*1.12)),((-.034,1.545,.05),(.034,1.58,.11)),.0016,70,False,'cab',False,lambda P:.42+0*P[:,0])
+    if i==7:   # cabeça de criança: um pouco maior que a de adulto, crescendo a partir do pescoço
+        K=.13; inv=lambda P: np.c_[P[:,0],P[:,1]-1.49,P[:,2]+.010]/(1+K*ss(1.45,1.56,P[:,1]))[:,None]+V(0,1.49,-.010)
+        for c in C:
+            if c['peso']!='cab': continue
+            c['f']=lambda P,f=c['f']: f(inv(P))*(1+K*ss(1.45,1.56,P[:,1])); c['inv']=inv
+            if c['tom']: c['tom']=lambda P,f=c['tom']: f(inv(P))
+            c['bb']=tuple(tuple((q-m)*(1+K)+m if k!=1 or q>m else q for k,(q,m) in enumerate(zip(b,(0,1.49,-.010)))) for b in c['bb'])
     return o,C
 
 # ---------- malha: redes de superfície
@@ -437,7 +475,7 @@ def faz(i):
         tom=c['tom'](v) if c['tom'] else 1.
         if c['nome']=='olho': tom=tom_olho_(v)
         if c['nome']=='cab':  # rosado leve nas faces, sombra na órbita
-            x=np.abs(v[:,0]); tom=1-.10*np.exp(-(((x-.031)/.017)**2+((v[:,1]-1.622)/.012)**2))*(v[:,2]>.04)
+            u=c['inv'](v) if 'inv' in c else v; x=np.abs(u[:,0]); tom=1-.10*np.exp(-(((x-.031)/.017)**2+((u[:,1]-1.622)/.012)**2))*(u[:,2]>.04)
         if c['nome']=='cab': ao=ao**.55
         VT.append(v);FT.append(f+b);NT.append(n);TT.append(np.clip(ao*tom,0,1.3));RT.append(np.full(len(v),CORES.index(c['cor'])))
         WT.append(pesos(v,o,c['peso'])); b+=len(v); print(i,c['nome'],len(f),end=' | ')
