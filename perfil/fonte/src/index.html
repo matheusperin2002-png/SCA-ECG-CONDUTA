@@ -67,7 +67,7 @@
   window.addEventListener('error', function (e) {
     var onde = String(e.filename || '') + ' ' + String(e.error && e.error.stack || '');
     if (/ResizeObserver/.test(e.message || '')) return;
-    if (/tabuleiro\.js|three(\.min)?\.js/.test(onde)) { if (window.PERFIL_TABULEIRO_FALHOU) window.PERFIL_TABULEIRO_FALHOU(); return; }
+    if (/tabuleiro\.js|vista-?foto\.js|gente\.js|three(\.min)?\.js/.test(onde)) { if (window.PERFIL_TABULEIRO_FALHOU) window.PERFIL_TABULEIRO_FALHOU(); return; }
     if (e.target && e.target !== window && e.target.tagName) { if (e.target.tagName === 'SCRIPT' && !/tabuleiro|three/.test(e.target.src || '')) mostra(); return; }
     if (doJogo(e, onde)) mostra();
   }, true);

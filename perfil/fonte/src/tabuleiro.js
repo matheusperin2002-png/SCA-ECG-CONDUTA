@@ -1,7 +1,7 @@
 /*
  * Tabuleiro da "Perfil da Virada": o lago à noite, a trilha que sobe em volta dele e os peões.
  *
- *   const T = Tabuleiro.criar(elemento, {casas, interroga, equipes, pos, modo:'3d'|'plano', quieto});
+ *   const T = Tabuleiro.criar(elemento, {casas, interroga, equipes, pos, modo:'foto'|'3d'|'plano', quieto});
  *   T.posiciona(pos)   T.anda([{eq,de,para}]) -> Promise   T.foca(eq)   T.festa(eq)
  *   T.redimensiona()   T.pausa(bool)   T.destroi()   T.modo
  *
@@ -9,7 +9,8 @@
  * fica o troféu: o Cristo de Laranjeiras do Sul, de braços abertos sobre os dois anéis de granito.
  * O arquivo tem quatro partes: contas do traçado, vista 3D (three.js r128), vista plana (Canvas 2D)
  * e o condutor, que guarda as posições, a fila de movimentos e o relógio. As vistas só desenham:
- * se uma falhar, o condutor continua e troca pela outra.
+ * se uma falhar, o condutor continua e troca pela outra. A ordem é foto (vista-foto.js), 3D e plana;
+ * modo '3d' pula a foto e modo 'plano' pula as duas.
  */
 (function (raiz) {
   'use strict';
@@ -84,8 +85,10 @@
    * O traçado: margem do lago, espiral da trilha, altura do terreno e lugar de cada casa.
    * Coordenadas: x para a direita, z para perto de quem olha, y para cima; a água fica em y = 0.
    * A trilha é uma curva em função de t (ângulo acumulado): r(t) cresce um "passo" por volta.
+   * `divide` parte a mesma curva em outro número de casas: a vista de foto usa sempre a curva de 80.
    */
-  function criaTracado(casas) {
+  function criaTracado(base, divide) {
+    let casas = base;
     const voltas = casas <= 90 ? 1.5 : 2.5;
     const larg = casas <= 60 ? 1.5 : casas <= 90 ? 1.32 : 1.18;
     const vao = casas <= 90 ? 0.7 : 0.58;
@@ -168,6 +171,7 @@
 
     const total = sBruto(T) - s0;
     const util = total - RAIO_MIRANTE - 0.12;
+    if (divide) casas = divide;
     const compr = util / (casas - 1);
     const SAIDA = 2.7;
     const lista = [];
@@ -3061,11 +3065,13 @@
     const naFaixa = (v) => limita(inteiro(v), 0, casas);
     const equipes = (op.equipes && op.equipes.length ? op.equipes : [{ nome: 'Equipe 1', cor: '#e8412c' }]).slice(0, 8)
       .map((e, i) => ({ nome: String((e && e.nome) || 'Equipe ' + (i + 1)), cor: /^#[0-9a-f]{6}$/i.test(e && e.cor) ? e.cor : corDeReserva(e && e.cor, i), simbolo: formaDe(e, i) }));
-    const traco = criaTracado(casas);
+    const tracoComum = criaTracado(casas);
+    let traco = tracoComum;
     const jogo = {
       traco, casas, equipes, quieto: !!op.quieto, vez: null,
       interroga: (op.interroga || []).map(inteiro).filter((n) => n > 0 && n < casas),
       peoes: equipes.map((e, i) => novoPeao(i)),
+      viagem: null, // o `anda` que está acontecendo, com os horários dos saltos (a vista de foto faz dele um filme)
     };
 
     const doc = raiz.document;
@@ -3130,6 +3136,7 @@
     const conclui = (t) => {
       if (t.pronta) return;
       t.pronta = true;
+      if (jogo.viagem === t) jogo.viagem = null;
       raiz.clearTimeout(t.guarda);
       t.movimentos.forEach((m) => { jogo.peoes[m.eq].casa = m.para; });
       if (tarefa === t) tarefa = null;
@@ -3162,6 +3169,7 @@
       });
       t.inicio = agora;
       t.dura = quando;
+      jogo.viagem = t;
       t.i = -1;
       raiz.clearTimeout(t.guarda);
       t.guarda = raiz.setTimeout(() => { if (!t.pronta) { conclui(t); cravaTodos(); encerraSemRepetir(t); acorda(); } }, quando + 1500);
@@ -3296,7 +3304,57 @@
       Object.assign(c.style, { display: 'block', position: 'absolute', left: '0', top: '0', width: '100%', height: '100%', outline: 'none', userSelect: 'none', webkitUserSelect: 'none', webkitTapHighlightColor: 'transparent' });
       return c;
     };
-    const aoPerder = (e) => { if (e && e.preventDefault) e.preventDefault(); if (!destruido) trocaParaPlano(new Error('contexto perdido')); };
+    let fotosPerdidas = 0;
+    const aoPerder = (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      if (destruido || (e && e.target && tela && e.target !== tela)) return;
+      // o iPhone tira o desenho de abas que ficaram um tempo escondidas: a foto volta num quadro novo, até duas vezes
+      if (vista && vista.tipo === 'foto' && ++fotosPerdidas <= 2 && tentaFoto()) { acorda(); return; }
+      if (vista) trocaParaPlano(new Error('contexto perdido'));
+    };
+    /** Troca a curva da trilha e leva os peões, até quem está no meio de um salto, para os lugares novos. */
+    const trocaTraco = (novo) => {
+      if (traco === novo) return;
+      traco = jogo.traco = novo;
+      cravaTodos();
+      const s = tarefa && tarefa.saltos[tarefa.i];
+      if (s) { const p = jogo.peoes[s.eq]; s.x = p.x; s.y = p.y; s.z = p.z; s.esc = p.esc; }
+    };
+    let tracoFoto = null;
+    /** O que a vista de foto precisa, ou null quando não há cenário fotografado. */
+    const materialDaFoto = () => {
+      const V = raiz.VistaFoto;
+      if (!V || op.modo === '3d' || op.modo === 'plano') return null;
+      return op.foto || V.daPagina();
+    };
+    let vezesDaFoto = 0;
+    /** Devolve true se a vista de foto entrou no ar. */
+    function tentaFoto() {
+      let m = null;
+      try { m = materialDaFoto(); } catch (e) { /* sem cenário */ }
+      if (!m || vezesDaFoto >= 5) return false;
+      vezesDaFoto++;
+      const eraTraco = traco;
+      try {
+        if (!tracoFoto) tracoFoto = criaTracado(80, casas);
+        trocaTraco(tracoFoto);
+        ligaVista((j, el, c) => {
+          const v = raiz.VistaFoto.cria(j, el, c, Object.assign({
+            desenhaSimbolo, lugares, lugarDoMonumento,
+            avisa: () => { if (vista === v) acorda(); },
+            desiste: (motivo) => { if (vista === v) trocaParaPlano(motivo); },
+          }, m));
+          return v;
+        });
+        T.motivo = '';
+        return true;
+      } catch (e) {
+        T.motivo = String((e && e.message) || e);
+        if (vista && vista.tipo === 'foto') desligaVista();
+        trocaTraco(vista ? eraTraco : tracoComum);
+        return false;
+      }
+    }
     const ligaVista = (criaVista) => {
       const c = novaTela();
       const v = criaVista(jogo, elemento, c); // se der erro, nada foi trocado
@@ -3305,7 +3363,7 @@
       vista = v;
       if (raiz.getComputedStyle && raiz.getComputedStyle(elemento).position === 'static') elemento.style.position = 'relative';
       elemento.appendChild(c);
-      if (v.tipo === '3d') c.addEventListener('webglcontextlost', aoPerder, false);
+      if (v.tipo !== 'plano') c.addEventListener('webglcontextlost', aoPerder, false);
       soltaGestos = ligaGestos(c, {
         arrasta: (dx, dy, inclina) => { if (vista) { vista.gesto('arrasta', dx, dy, inclina); acorda(); } },
         aproxima: (f) => { if (vista && Number.isFinite(f) && f > 0) { vista.gesto('aproxima', f); acorda(); } },
@@ -3331,14 +3389,20 @@
       tela = null;
     }
     let emFesta = null;
+    let fotoCaiu = false; // a foto saiu do ar; quando o tabuleiro reabrir com as imagens prontas, tenta de novo
     function trocaParaPlano(motivo) {
       if (destruido) return;
       T.motivo = String((motivo && motivo.message) || motivo || '');
       if (vista && vista.tipo === 'plano') { desligaVista(); return; } // nem o plano deu: o jogo segue pelo texto
       const vez = jogo.vez;
       const ia = !!tarefa;
+      const eraFoto = !!vista && vista.tipo === 'foto';
+      if (eraFoto) fotoCaiu = true;
       try {
-        ligaVista(criaVistaPlana);
+        if (eraFoto) { desligaVista(); trocaTraco(tracoComum); }
+        let deu = false;
+        if (eraFoto) { try { ligaVista(criaVista3D); deu = true; } catch (e) { T.motivo += ' / ' + ((e && e.message) || e); if (tela) desligaVista(); } }
+        if (!deu) ligaVista(criaVistaPlana);
         if (vez !== null && ia) vista.foca(vez, false);
         if (emFesta) vista.festa(emFesta.t0, emFesta.roteiro);
       } catch (e) {
@@ -3385,7 +3449,7 @@
             const ultimo = lista[lista.length - 1].eq;
             concluiTudo();
             jogo.vez = ultimo;
-            if (vista) { try { vista.foca(ultimo, false); } catch (e) { trocaParaPlano(e); } }
+            if (vista) { try { vista.foca(ultimo, false, true); } catch (e) { trocaParaPlano(e); } }
             acorda();
             return;
           }
@@ -3418,7 +3482,11 @@
       pausa(sim) {
         if (destruido) return;
         pausado = !!sim;
-        if (pausado) { concluiTudo(); cancelaLaco(); } else { antes = agoraMs(); acorda(); }
+        if (pausado) { concluiTudo(); cancelaLaco(); } else {
+          antes = agoraMs();
+          if (vista && vista.tipo !== 'foto' && fotoCaiu && raiz.VistaFoto && raiz.VistaFoto.chegou && raiz.VistaFoto.chegou() && tentaFoto()) fotoCaiu = false;
+          acorda();
+        }
       },
       destroi() {
         if (destruido) return;
@@ -3431,7 +3499,7 @@
         desligaVista();
       },
       /** Para conferência e testes. */
-      depura: () => ({ casas: jogo.peoes.map((p) => p.casa), peoes: jogo.peoes, traco, vista, fila: fila.length + (tarefa ? 1 : 0), quadroPendente: !!(idQuadro || idEspera) }),
+      depura: () => ({ casas: jogo.peoes.map((p) => p.casa), peoes: jogo.peoes, traco, jogo, vista, fila: fila.length + (tarefa ? 1 : 0), quadroPendente: !!(idQuadro || idEspera) }),
     };
 
     const aoMudarAba = () => {
@@ -3444,7 +3512,7 @@
     cravaTodos();
     antes = agoraMs();
     if (op.modo !== 'plano') {
-      try { ligaVista(criaVista3D); } catch (e) { T.motivo = String((e && e.message) || e); if (tela) desligaVista(); }
+      if (!tentaFoto()) try { ligaVista(criaVista3D); } catch (e) { T.motivo = String((e && e.message) || e); if (tela) desligaVista(); }
     }
     if (!vista) { try { ligaVista(criaVistaPlana); } catch (e) { T.motivo += ' / ' + ((e && e.message) || e); if (tela) desligaVista(); } }
 

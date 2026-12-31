@@ -661,7 +661,10 @@ function vai(t) {
   tela = t;
   if (t !== 'inicio') guardaVolta();
   desenha();
+  if (t === 'jogo' && !cfg.plano) aqueceCenario();
 }
+// as fotos do cenário baixam por trás do jogo, sem pressa, depois que a primeira tela da partida apareceu
+function aqueceCenario() { setTimeout(() => { try { if (window.VistaFoto) window.VistaFoto.aquece(); } catch { /* sem cenário: o tabuleiro usa o 3D */ } }, 1200); }
 const NIVEL_TXT = ['A máquina demora a descobrir e chuta errado com frequência.', 'A máquina descobre no meio da carta.', 'A máquina descobre cedo, mas dá branco em algumas cartas.'];
 
 function tInicio() {
@@ -690,7 +693,7 @@ const erroHTML = campo => ui.erro && ui.campoErro === campo ? `<p class="erro" i
 function focaErro() { const e = document.getElementById('campo-' + ui.campoErro); if (e) e.focus(); }
 
 function escolheTamanho(n, atual = cfg.tamanho) {
-  return `<fieldset class="bloco"><legend>Tamanho do tabuleiro</legend><div class="tres">${Object.keys(TAM).map(t => {
+  return `<fieldset class="bloco"><legend>Tamanho da partida</legend><div class="tres">${Object.keys(TAM).map(t => {
     const [a, b] = DURACAO[t][n];
     return `<button type="button" class="op" data-a="tam" data-x="${t}" aria-pressed="${atual === t}"><b>${TAM[t]}</b><span>${M.TAMANHOS[t]} casas</span><span>${a} a ${b} rodadas</span></button>`;
   }).join('')}</div><p class="nota">Com ${n} participantes. Com pouco tempo, escolha a curta.</p></fieldset>`;
@@ -824,12 +827,14 @@ function cartaoAberto() {
   const item = itemDe(n);
   if (item.d !== undefined) return `<article class="cartao">${faixa(c, `<span>Dica ${n}</span>`)}<p class="dica">${esc(textoItem(c, item))}</p></article>`;
   const m = S.evento && S.evento.mov && S.evento.mov[0];
-  const quem = S.bonus ? S.bonus.de : S.vez;
+  // quem abriu este número: depois que a vez passa, já não é quem está na vez
+  const passou = !S.bonus && ['numero', 'palpiteFicha'].includes(S.fase);
+  const quem = S.bonus ? S.bonus.de : passou ? S.eq.findIndex((_, i) => i !== S.med && M.depoisDe(S, i) === S.vez) : S.vez;
   const texto = {
     perca: S.bonus ? 'O bônus acaba aqui.' : `Sem palpite agora. A vez de ${nm(quem)} termina aqui.`,
     avance: m ? andouTxt(m) : '', volte: m ? andouTxt(m) : '',
     ficha: `Uma ficha azul para ${nm(quem)}: um palpite extra, logo antes da vez de outra pessoa.`,
-    outroAvanca: m ? andouTxt(m) : `A escolha é de ${nm(quem)}.`, outroVolta: m ? andouTxt(m) : `A escolha é de ${nm(quem)}.`,
+    outroAvanca: m ? andouTxt(m) : passou ? '' : `A escolha é de ${nm(quem)}.`, outroVolta: m ? andouTxt(m) : passou ? '' : `A escolha é de ${nm(quem)}.`,
   }[item.i];
   return `<article class="cartao especial">${faixa(c, `<span>Número ${n}</span>`)}<div class="instrucao">${item.i === 'ficha' ? '<i class="azul grande" aria-hidden="true"></i>' : Arte.gomo}<div><h2>${INSTRUCAO[item.i](item.n)}</h2><p>${texto}</p></div></div></article>`;
 }
@@ -837,7 +842,7 @@ function valor() {
   const n = usadasDe(S);
   const max = S.bonus ? 5 : 20;
   // Antes de abrir um número não há palpite: o que vale é o prêmio com mais um aberto.
-  const falta = ['numero', 'bonusNumero', 'perdeu', 'escolha'].includes(S.fase) && n < max;
+  const falta = (['numero', 'perdeu', 'escolha'].includes(S.fase) || (S.fase === 'bonusNumero' && !n)) && n < max;
   const k = falta ? n + 1 : n;
   const premio = casas(S.bonus ? M.premioBonus(k) : 20 - k);
   return `<p class="valor"><span>${falta ? `Acertar com ${k} ${plural(k, 'número', 'números')}` : 'Acertar agora'} vale <b>${premio}</b></span><span class="quantos">${n} de ${max} abertos</span></p>`;
@@ -962,7 +967,7 @@ function fNumero() {
     const titulo = modo === 'mesa' ? `Vez de ${nm(S.vez)}` : 'Sua vez';
     const guia = modo === 'mesa' ? (primeira ? `Leia em voz alta: <b>${SOU[c.cat].toLowerCase()}</b>. O primeiro número é de ${nm(S.vez)}.` : 'Pergunte o número e colha a laranja.') : 'Colha uma laranja para abrir a dica.';
     const usar = modo === 'mesa' && fichas.length ? `<div class="fichas"><span>Ficha azul, antes deste número:</span>${fichas.map(i => `<button type="button" class="b azulada" data-a="ficha" data-x="${i}">Palpite de ${nm(i)}</button>`).join('')}</div>` : '';
-    return faixa(c) + ultimoLance() + `<div class="chamada"><h1>${titulo}</h1><p>${guia}</p></div>${valor()}${minhaAcao ? enviando : pomar() + usar}${respostaCoberta()}${pe()}`;
+    return faixa(c) + ultimoLance() + `<div class="chamada"><h1>${titulo}</h1><p>${guia}</p></div>${valor()}${minhaAcao ? enviando : usar + pomar()}${respostaCoberta()}${pe()}`;
   }
   const comFicha = modo !== 'mesa' && fichas.includes(eu) && posso('ficha');
   return ultimoLance() + cartaoAberto() + valor()
@@ -1006,7 +1011,7 @@ function fJulga() {
   const c = cartaDe(S.carta.id);
   const frase = `<div class="cartao dito">${faixa(c)}<p class="dica"><small>Palpite de ${nm(p.quem)}</small>${esc(p.texto)}</p></div>`;
   if (!posso('julgar')) return frase + `<div class="acoes">${espera(`Falta ${nm(S.med)} conferir com a resposta.`)}</div>` + valor() + anteriores();
-  return frase + `<p class="resposta aberta"><span>A resposta é</span><b>${esc(c.r)}</b></p><div class="chamada"><p>É a mesma coisa?</p></div>${minhaAcao ? enviando : '<div class="acoes julgar"><button type="button" class="b prim" data-a="julgar" data-x="0">Está errado</button><button type="button" class="b claro" data-a="julgar" data-x="1">Aceitar</button></div>'}${valor()}`;
+  return frase + `<p class="resposta aberta"><span>A resposta é</span><b>${esc(c.r)}</b></p><div class="chamada"><p>É a mesma coisa?</p></div>${minhaAcao ? enviando : '<div class="acoes julgar"><button type="button" class="b claro" data-a="julgar" data-x="0">Está errado</button><button type="button" class="b claro" data-a="julgar" data-x="1">Aceitar</button></div>'}${valor()}`;
 }
 
 function fBonus() {
@@ -1169,7 +1174,7 @@ function montaTabuleiro(pos) {
   if (T && tDe === S.semente) { semQuebrar(() => { T.pausa(false); T.redimensiona(); T.posiciona(pos.slice()); }); return; }
   desfazTabuleiro();
   T = semQuebrar(() => window.Tabuleiro.criar($('#tabuleiro'), {
-    casas: S.casas, interroga: S.interroga.slice(), pos: pos.slice(), modo: cfg.plano ? 'plano' : '3d', quieto: quieto(),
+    casas: S.casas, interroga: S.interroga.slice(), pos: pos.slice(), modo: cfg.plano ? 'plano' : 'foto', quieto: quieto(),
     equipes: S.eq.map((e, i) => ({ nome: e.nome, cor: Arte.PEOES[i].cor, forma: Arte.PEOES[i].forma })),
   }));
   tDe = S.semente;

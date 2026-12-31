@@ -115,8 +115,21 @@ if not endereco and os.path.exists(os.path.join(D, 'endereco.txt')):
 if endereco and not re.fullmatch(r'https://[^\s"\'<>]+', endereco):
     sys.exit('PAROU: ENDERECO_PUBLICO tem de começar com https://')
 
+# segunda casa das imagens do cenário, se as que estão ao lado da página não abrirem: a pasta crua no GitHub, ou ENDERECO_CENARIO
+cenario_fora = os.environ.get('ENDERECO_CENARIO', '').strip()
+gh = re.search(r'github\.com/([^/?#]+/[^/?#]+)/blob/([^?#]*/)', endereco)
+if not cenario_fora and gh:
+    cenario_fora = f'https://raw.githubusercontent.com/{gh.group(1)}/{gh.group(2)}'
+if cenario_fora and not re.fullmatch(r'https://[^\s"\'<>]+/', cenario_fora):
+    sys.exit('PAROU: ENDERECO_CENARIO tem de começar com https:// e terminar com /')
+
 def config(rede):
-    return 'window.PERFIL_CONFIG = ' + json.dumps({'rede': rede, 'enderecoPublico': '' if rede else endereco}, ensure_ascii=False) + ';'
+    c = {'rede': rede, 'enderecoPublico': '' if rede else endereco}
+    if cenario_fora and rede:
+        c['cenario'] = cenario_fora
+    if os.environ.get('SEM_FOTO'):  # desliga o tabuleiro fotografado
+        c['foto'] = False
+    return 'window.PERFIL_CONFIG = ' + json.dumps(c, ensure_ascii=False) + ';'
 
 pagina = le(D, 'src', 'index.html')
 for marca in ('<!--SOCIAL-->', '<!--ESTILO-->', '<!--SCRIPTS-->'):
@@ -131,17 +144,66 @@ def embute(nome, texto):
     texto = re.sub(r'</(script)', r'<\\/\1', texto, flags=re.I).replace('<!--', '<\\!--')
     return f'<script>\n{texto.rstrip()}\n//# sourceURL={nome}\n</script>'
 
+# ---------- cenário fotografado ----------
+# As imagens vão como arquivos ao lado (cenario/img/); as câmeras e as pessoinhas vão dentro do código.
+# Sem imagem da câmera geral, PERFIL_CENARIO fica null e o tabuleiro é o 3D de sempre.
+CEN = os.path.join(D, 'cenario')
+def monta_cenario():
+    caminho = os.path.join(CEN, 'cameras.json')
+    gente = os.path.join(CEN, 'gente.js')
+    if not os.path.exists(caminho) or not os.path.exists(gente):
+        return None, [], ''
+    try:
+        lista = json.loads(le(caminho))
+    except ValueError as e:
+        problemas.append(f'cenario/cameras.json com erro ({e}): o tabuleiro fica no 3D')
+        return None, [], ''
+    tem = lambda a: bool(a) and os.path.isfile(os.path.join(CEN, a)) and os.path.getsize(os.path.join(CEN, a)) > 200
+    cams, arquivos = [], []
+    for c in lista:
+        if not tem(c.get('arquivo')):
+            problemas.append(f"cenário: falta a imagem {c.get('arquivo')} (câmera {c.get('nome')})")
+            continue
+        c = {k: c[k] for k in ('nome', 'arquivo', 'pos', 'alvo', 'fov', 'larg', 'alt', 's0', 's1', 'agua') if c.get(k) not in (None, '')}
+        if not tem(c.get('agua')):
+            c.pop('agua', None)
+        cams.append(c)
+        arquivos += [a for a in (c['arquivo'], c.get('agua')) if a]
+    if not any(c['nome'] == 'geral' for c in cams):
+        return None, [], ''
+    return {'cameras': cams}, arquivos, le(gente)
+
+def copia_cenario(destino):
+    shutil.rmtree(os.path.join(destino, 'cenario'), ignore_errors=True)
+    for a in arquivos_cenario:
+        alvo = os.path.join(destino, 'cenario', a)
+        os.makedirs(os.path.dirname(alvo), exist_ok=True)
+        shutil.copyfile(os.path.join(CEN, a), alvo)
+    if cenario:
+        shutil.copyfile(os.path.join(CEN, 'cameras.json'), os.path.join(destino, 'cenario', 'cameras.json'))
+
+cenario, arquivos_cenario, js_gente = monta_cenario()
+js_cenario = '// Câmeras do cenário fotografado, de cenario/cameras.json. null = sem cenário: vale o tabuleiro 3D.\nwindow.PERFIL_CENARIO = ' + json.dumps(cenario, ensure_ascii=False) + ';\n'
+vista_foto = le(D, 'src', 'vista-foto.js') if usa_three else ''
+assert not vista_foto or vista_foto.count('/* fim da rede */') == 1, 'marcas de rede em vista-foto.js'
+
 # saída 1: um arquivo só, com rede
 partes = [f'<script>{config(True)}</script>', embute('cartas.js', js_cartas)]
 if usa_three:
     partes.append(embute('three.min.js', le(three)))
 partes.append(embute('mqtt.min.js', le(mqtt)))
 partes += [embute(n, le(D, 'src', n)) for n in proprios]
+if vista_foto:
+    partes.append(embute('cenario.js', js_cenario))
+    if js_gente:
+        partes.append(embute('gente.js', js_gente))
+    partes.append(embute('vista-foto.js', vista_foto))
 partes.append(embute('tabuleiro.js', fonte_tab))
 partes.append(embute('jogo.js', le(D, 'src', 'jogo.js')))
 social = '<meta property="og:title" content="Perfil da Virada">\n<meta property="og:description" content="Adivinhe pelas dicas. Quanto menos dicas, mais casas. Edição caseira para jogar em família.">\n<meta name="robots" content="noindex">'
 unico = pagina.replace('<!--SOCIAL-->', social).replace('<!--ESTILO-->', f'<style>\n{estilo}</style>').replace('<!--SCRIPTS-->', '\n'.join(partes))
 grava(os.path.join(SAIDA, 'unico', 'index.html'), unico)
+copia_cenario(os.path.join(SAIDA, 'unico'))
 
 # saída 2: arquivos ao lado, sem rede
 art = os.path.join(SAIDA, 'artefato')
@@ -155,6 +217,12 @@ if usa_three:
 for n in proprios:
     grava(os.path.join(art, n), le(D, 'src', n))
     nomes.append(n)
+if vista_foto:
+    for n, texto in (('cenario.js', js_cenario), ('gente.js', js_gente), ('vistafoto.js', re.sub(r'(?s)/\* rede: .*?/\* fim da rede \*/', '', vista_foto))):
+        if texto:
+            grava(os.path.join(art, n), texto)
+            nomes.append(n)
+    copia_cenario(art)
 grava(os.path.join(art, 'tabuleiro.js'), fonte_tab)
 grava(os.path.join(art, 'jogo.js'), le(D, 'src', 'jogo.js'))
 nomes += ['tabuleiro.js', 'jogo.js']
@@ -166,7 +234,8 @@ for c in cartas:
     por_cat[c['cat']] = por_cat.get(c['cat'], 0) + 1
 print(f"cartas {len(cartas)} {por_cat}, da virada {sum(1 for c in cartas if c['v'])}")
 print(f"unico/index.html {len(unico.encode()) // 1024} KB")
-print('artefato ' + ', '.join(f"{f} {os.path.getsize(os.path.join(art, f)) // 1024} KB" for f in sorted(os.listdir(art))))
+print('artefato ' + ', '.join(f"{f} {os.path.getsize(os.path.join(art, f)) // 1024} KB" for f in sorted(os.listdir(art)) if f != 'cenario'))
+print(f"cenário: {len(cenario['cameras']) if cenario else 0} câmeras, {sum(os.path.getsize(os.path.join(CEN, a)) for a in arquivos_cenario) // 1024} KB de imagens")
 if TESTE:
     print('SAÍDA DE TESTE, com cartas falsas, em', SAIDA)
 for p in problemas:
