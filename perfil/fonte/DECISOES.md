@@ -85,6 +85,17 @@ O que a ESPEC deixava em aberto, e como ficou.
 - `src/arte.js` é um arquivo a mais: todos os desenhos em SVG, separados das telas.
 - Duração mostrada em cada tamanho: faixa em que caem 70% das partidas entre máquinas médias (`teste/ajuste.js`).
 
+## Tabuleiro fotografado
+- **O que é.** O cenário (lago, Cristo, trilha de pedra, cidade à noite) foi fotografado antes, no Blender, de 12 câmeras paradas: `geral`, `perto-1` a `perto-10` e `chegada`. Por cima, na mesma câmera, `src/vista-foto.js` desenha ao vivo só o que muda: marcas das casas, pessoinhas, brilho da água e fogos. Aproximar e arrastar é recortar a imagem; a câmera nunca se mexe.
+- **Uma curva só** para 50, 80 e 120 casas: a foto tem a pedra lisa e o jogo pinta as divisões. Por isso `cenario/cameras.json` e a imagem andam juntos: mudou a câmera, a imagem tem de ser refeita (o build avisa).
+- **Refazer as imagens:** `cd cenario && mkdir -p /tmp/desenho && nice -n 5 bash desenha-tudo.sh | tee /tmp/desenho/log` (termina com `acabou`; uns 80 s por câmera). Só refaz a que falta ou é mais velha que `cena.py`; para refazer uma, apague o `.jpg` dela. Uma só: `/home/user/bl/bin/python cena.py perto-4 13 1 img/perto-4.jpg`. Depois, `python3 build.py`, que copia as imagens para `cenario/` ao lado da página.
+- **Publicar** é a página e a pasta `cenario/` juntas. Se as imagens não abrirem ao lado da página, o jogo procura na pasta crua do GitHub ou em `ENDERECO_CENARIO`.
+- **Desligar:** `SEM_FOTO=1 python3 build.py`. A página sai igual, sem usar foto nenhuma, no tabuleiro 3D de antes.
+- **O que cai para o quê:** foto → 3D → plano → só o texto. Sem a imagem geral em 8 s, ou se ela falhar, vale o 3D; quando ela chega, a foto volta na próxima vez que o tabuleiro abrir. Sem uma câmera de perto, a caminhada segue na geral. Sem a máscara da água, a água fica parada. Se o iPhone derrubar o desenho, a foto renasce; na terceira vez em 20 s, vale o 3D. No menu, "Trocar para plano" vai direto ao plano e não baixa imagem.
+- **Download:** ao abrir o jogo, só a página. As imagens descem uma por vez, a geral primeiro, 1,2 s depois de a partida começar.
+- **Água:** só treme onde a máscara é água pura (os cisnes e as lâmpadas ficam parados), e o brilho dança nos reflexos, quase nada na água escura, senão aparece uma trama.
+- **Conferir com os olhos:** `xvfb-run -a -s "-ac -screen 0 1600x1024x24" node teste/tabuleiro/foto.js geral80 cam1 chega6` (as cenas `cam1` a `cam10` põem gente andando em cada câmera; `cam1x50` e `cam1x120`, nos outros tamanhos). As fotos saem em `teste/tabuleiro/img-foto/`.
+
 ## Rodar
 ```
 python3 build.py            # cartas de verdade -> dist/unico e dist/artefato

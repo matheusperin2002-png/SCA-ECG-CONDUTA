@@ -411,7 +411,7 @@ body[data-semtab="1"] .lugares span { font-size: 17px; }
   }, true);
 })();
 </script>
-<script>window.PERFIL_CONFIG = {"rede": true, "enderecoPublico": "", "foto": false};</script>
+<script>window.PERFIL_CONFIG = {"rede": true, "enderecoPublico": "", "cenario": "https://raw.githubusercontent.com/matheusperin2002-png/SCA-ECG-CONDUTA/trunfo/perfil/"};</script>
 <script>
 // Cartas do jogo, geradas por build.py a partir de cartas/lote-*.json. Formato: r = resposta, ac = também vale, d = [dica, força].
 window.CARTAS = [
@@ -1634,29 +1634,32 @@ const Sala = {
     const meuLugar = Sala.pos(P, id);
     const xs = R.pares.filter(p => Sala.pos(P, p.id) < 9 && Sala.chaveCerta(p.x));      // quem só assiste não repete a mesa: não se espera por ele
     const maior = xs.reduce((m, p) => Sala.compara(p.x, m) > 0 ? p.x : m, minha);
-    const haNova = maior !== minha;
+    // quem volta com a mesa velha de um mandato alto não passa na frente do jogo de quem está na tela, nem do de quem volta com mais
+    const jogo = (a, b) => a.g - b.g || a.v - b.v;
+    const haNova = xs.some(p => Sala.compara(p.x, minha) > 0 && !(p.s && jogo(p.x, minha) < 0));
+    const adiante = xs.some(p => !p.fora && jogo(p.x, minha) > 0);
     const visto = guardiaoVisto(P);
     const provado = R.prova > 0;
     // 2. voltando: só escuta, até saber que a mesa que tem é a que vale
     if (sinc) {
       if (P.gente.length < 2) sinc = 0;                        // ninguém mais podia estar com a mesa
       else if (!eu && provado && visto && visto.P && !visto.s && (!haNova || agora - sinc >= T.DESISTE)) sinc = 0;
-      else if (provado && agora - R.prova >= T.VOLTA && agora - sinc >= T.VOLTA && (!haNova || agora - sinc >= T.DESISTE)) {
+      else if (provado && agora - R.prova >= T.VOLTA && agora - sinc >= T.VOLTA && (!(haNova || adiante) || agora - sinc >= T.DESISTE)) {
         sinc = 0;
-        if (eu) { guardaEm = agora; if (haNova) P = { ...P, m: maior.m + 1, r: P.r + 1 }; }
+        if (eu) { guardaEm = agora; if (maior !== minha) P = { ...P, m: maior.m + 1, r: P.r + 1 }; }
       }
     }
     if (eu && !sinc) {
       const alta = R.pares.filter(p => p.s && !p.fora && Sala.pos(P, p.id) < 9 && Sala.chaveCerta(p.x)).reduce((m, p) => Sala.compara(p.x, m) > 0 ? p.x : m, Sala.chave(P));
       const c = Sala.chave(P);
-      if (alta.m > c.m && (alta.g - c.g || alta.v - c.v) <= 0) P = { ...P, m: alta.m + 1, r: P.r + 1 };
+      if (Sala.compara(alta, c) > 0 && jogo(alta, c) <= 0) P = { ...P, m: alta.m + 1, r: P.r + 1 };
     }
     // 3. falta guardião: o primeiro da lista à vista assume, se ninguém disser que ainda ouve o guardião
     const falta = P.gu !== id && !visto;
     semEm = falta ? semEm || agora : 0;
     if (falta && !sinc && R.visivel && provado && agora - R.prova >= T.ESTAVEL && meuLugar < 9) {
       const outros = R.pares.filter(p => !p.fora);
-      const ouvem = outros.some(p => p.o && (p.o === P.gu || (Sala.chaveCerta(p.x) && Sala.compara(p.x, minha) >= 0)));
+      const ouvem = outros.some(p => p.o && (p.o === P.gu || (Sala.chaveCerta(p.x) && Sala.compara(p.x, minha) >= 0 && !(p.s && jogo(p.x, minha) < 0))));
       const naFrente = outros.filter(p => Sala.pos(P, p.id) < meuLugar).length;
       if (!ouvem && agora - semEm >= T.FILA * naFrente && (!haNova || agora - semEm >= T.DESISTE)) {
         P = { ...P, m: Math.max(P.m, maior.m) + 1, gu: id, r: P.r + 1 };
@@ -2158,7 +2161,7 @@ raiz.Arte = { PEOES, peao, icone, traco, laranja, soFolha, gomo, galhos, cartaz,
 </script>
 <script>
 // Câmeras do cenário fotografado, de cenario/cameras.json. null = sem cenário: vale o tabuleiro 3D.
-window.PERFIL_CENARIO = {"cameras": [{"nome": "geral", "arquivo": "img/geral.jpg", "pos": [1.2, 16.8, 23.4], "alvo": [1.2, 7.473, 3.4], "fov": 61, "larg": 1800, "alt": 2400, "agua": "img/geral-agua.png"}, {"nome": "perto-3", "arquivo": "img/perto-3.jpg", "pos": [8.414, 7.574, 6.085], "alvo": [6.355, 0.653, -2.866], "fov": 52, "larg": 1100, "alt": 1500, "s0": 13.74, "s1": 24.96}, {"nome": "chegada", "arquivo": "img/chegada.jpg", "pos": [4.0, 9.8, 1.6], "alvo": [5.3, 7.7, -14.0], "fov": 56, "larg": 1100, "alt": 1500, "s0": 83.0, "s1": 87.0}]};
+window.PERFIL_CENARIO = {"cameras": [{"nome": "geral", "arquivo": "img/geral.jpg", "pos": [1.2, 16.8, 23.4], "alvo": [1.2, 7.473, 3.4], "fov": 75.4, "larg": 1600, "alt": 2800, "agua": "img/geral-agua.png"}, {"nome": "perto-1", "arquivo": "img/perto-1.jpg", "pos": [-7.989, 3.786, 5.482], "alvo": [-2.879, 0.473, 6.459], "fov": 52, "larg": 880, "alt": 1200, "s0": -2.7, "s1": 7.25}, {"nome": "perto-2", "arquivo": "img/perto-2.jpg", "pos": [1.647, 3.432, 10.277], "alvo": [4.459, 0.421, 5.843], "fov": 52, "larg": 880, "alt": 1200, "s0": 5.75, "s1": 16.05}, {"nome": "perto-3", "arquivo": "img/perto-3.jpg", "pos": [8.287, 3.664, 3.318], "alvo": [7.09, 0.132, -2.528], "fov": 52, "larg": 880, "alt": 1200, "s0": 14.55, "s1": 25.05}, {"nome": "perto-4", "arquivo": "img/perto-4.jpg", "pos": [6.744, 3.794, -6.342], "alvo": [2.569, 1.152, -7.855], "fov": 52, "larg": 880, "alt": 1200, "s0": 23.55, "s1": 34.35}, {"nome": "perto-5", "arquivo": "img/perto-5.jpg", "pos": [-8.905, 4.014, 3.436], "alvo": [-7.964, 0.062, -2.927], "fov": 52, "larg": 880, "alt": 1200, "s0": 32.85, "s1": 43.75}, {"nome": "perto-6", "arquivo": "img/perto-6.jpg", "pos": [-3.31, 4.034, 11.199], "alvo": [-5.747, 0.666, 6.109], "fov": 52, "larg": 880, "alt": 1200, "s0": 42.25, "s1": 52.75}, {"nome": "perto-7", "arquivo": "img/perto-7.jpg", "pos": [7.187, 4.349, 10.189], "alvo": [1.019, 0.478, 9.283], "fov": 52, "larg": 880, "alt": 1200, "s0": 51.25, "s1": 61.75}, {"nome": "perto-8", "arquivo": "img/perto-8.jpg", "pos": [1.905, 4.175, 12.347], "alvo": [5.184, 1.691, 7.935], "fov": 52, "larg": 880, "alt": 1200, "s0": 60.25, "s1": 70.95}, {"nome": "perto-9", "arquivo": "img/perto-9.jpg", "pos": [9.637, 5.299, 6.195], "alvo": [10.206, 2.776, 0.775], "fov": 52, "larg": 880, "alt": 1200, "s0": 69.45, "s1": 79.75}, {"nome": "perto-10", "arquivo": "img/perto-10.jpg", "pos": [11.443, 6.781, -2.969], "alvo": [8.697, 2.67, -9.414], "fov": 52, "larg": 880, "alt": 1200, "s0": 78.25, "s1": 86.25}, {"nome": "chegada", "arquivo": "img/chegada.jpg", "pos": [4.0, 9.8, 1.6], "alvo": [5.3, 7.7, -14.0], "fov": 50, "larg": 880, "alt": 1200, "s0": 83.0, "s1": 87.0}]};
 //# sourceURL=cenario.js
 </script>
 <script>
@@ -2418,41 +2421,61 @@ return api;
   function criaImagens(op) {
     const guardadas = new Map(); // arquivo -> promessa de {blob} ou {url}
     const prontas = new Set();
+    const ESPERA_CASA = (op && op.esperaCasa) || 3500; // ms sem resposta até tentar também a casa seguinte
+    const ESPERA_FIM = 25000;
     const lista = () => pastas(op && op.alternativa);
-    const abre = (url, cors) => new Promise((ok, nao) => {
+    const comPrazo = (p, ms, erro) => new Promise((ok, nao) => {
+      const r = raiz.setTimeout(() => (erro ? nao(new Error(erro)) : ok()), ms);
+      p.then((v) => { raiz.clearTimeout(r); ok(v); }, (e) => { raiz.clearTimeout(r); nao(e); });
+    });
+    const abre = (url, cors) => comPrazo(new Promise((ok, nao) => {
       const im = new raiz.Image();
       if (cors) im.crossOrigin = 'anonymous';
-      im.onload = () => { const d = im.decode ? im.decode().catch(() => {}) : null; if (d) d.then(() => ok(im)); else ok(im); };
+      im.onload = () => { // decode() às vezes nunca responde numa aba escondida do Safari: a imagem vale assim mesmo
+        const d = im.decode ? comPrazo(im.decode().catch(() => {}), 1500) : null;
+        if (d) d.then(() => ok(im)); else ok(im);
+      };
       im.onerror = () => nao(new Error('imagem não abriu'));
       im.src = url;
-    });
+    }), ESPERA_FIM, 'imagem demorou');
     /* rede: build.py tira este pedaço da página do claude.ai, que não pode usar fetch; lá as imagens abrem por <img> */
     const busca = async (url) => {
       const corta = raiz.AbortController ? new raiz.AbortController() : null;
-      const relogio = corta ? raiz.setTimeout(() => corta.abort(), 25000) : 0;
+      const relogio = corta ? raiz.setTimeout(() => corta.abort(), ESPERA_FIM) : 0;
       try {
         const r = await raiz.fetch(url, corta ? { signal: corta.signal } : {});
         if (!r.ok) throw new Error('resposta ' + r.status);
         const b = await r.blob();
-        if (b.size < 200) throw new Error('imagem vazia');
+        if (b.size < 200 || /^text\//.test(b.type || '')) throw new Error('não veio uma imagem');
         return { blob: b };
       } finally { raiz.clearTimeout(relogio); }
     };
     /* fim da rede */
+    const deUma = async (url) => {
+      if (raiz.fetch && typeof busca === 'function') { try { return await busca(url); } catch (e) { /* a página pode proibir fetch e aceitar <img> */ } }
+      await abre(url, true);
+      return { url };
+    };
+    /** Tenta as casas em ordem; a seguinte entra quando a anterior falha ou passa do prazo. Vale a primeira que responder. */
+    const corrida = (arquivo) => new Promise((ok, nao) => {
+      const casas = lista().map((b) => new raiz.URL(arquivo, b).href);
+      let i = 0, abertas = 0, acabou = false, relogio = 0, erro = new Error('sem endereço para ' + arquivo);
+      const proxima = () => {
+        raiz.clearTimeout(relogio);
+        if (acabou) return;
+        if (i >= casas.length) { if (!abertas) { acabou = true; nao(erro); } return; }
+        const url = casas[i++];
+        abertas++;
+        if (i < casas.length) relogio = raiz.setTimeout(proxima, ESPERA_CASA);
+        deUma(url).then((g) => { abertas--; if (!acabou) { acabou = true; raiz.clearTimeout(relogio); ok(g); } }, (e) => { abertas--; erro = e; proxima(); });
+      };
+      proxima();
+    });
     const baixa = (arquivo) => {
       if (guardadas.has(arquivo)) return guardadas.get(arquivo);
-      const p = (async () => {
-        let erro = new Error('sem endereço para ' + arquivo);
-        for (const base of lista()) {
-          const url = new raiz.URL(arquivo, base).href;
-          if (raiz.fetch && typeof busca === 'function') { try { return await busca(url); } catch (e) { erro = e; } }
-          try { await abre(url, true); return { url }; } catch (e) { erro = e; } // a página pode proibir fetch e aceitar <img>
-        }
-        throw erro;
-      })();
+      const p = corrida(arquivo);
       guardadas.set(arquivo, p);
-      p.then(() => prontas.add(arquivo), () => {});
-      p.catch(() => { if (guardadas.get(arquivo) === p) guardadas.delete(arquivo); }); // pode tentar de novo depois
+      p.then(() => prontas.add(arquivo), () => { if (guardadas.get(arquivo) === p) guardadas.delete(arquivo); }); // pode tentar de novo depois
       return p;
     };
     return {
@@ -2550,28 +2573,50 @@ return api;
       t.needsUpdate = true;
       return guarda(t);
     })();
-    const fotos = new Map(); // nome -> {estado:'vindo'|'pronta'|'falhou', foto, agua, uso, quando}
+    const fotos = new Map(); // nome -> {estado:'vindo'|'pronta'|'falhou', foto, agua, mini, borrao, uso, quando}
     let destruida = false;
     let conta = 0;
-    const fazTextura = (g) => {
-      const im = g.imagem;
-      const t = new THREE.Texture(im);
+    const LADO_MAX = Math.min(4096, renderer.capabilities.maxTextureSize || 4096);
+    const reduz = (im, l, a) => {
+      const c = novaTela(Math.max(1, Math.round(l)), Math.max(1, Math.round(a)));
+      const x = c.getContext('2d');
+      if ('imageSmoothingQuality' in x) x.imageSmoothingQuality = 'high';
+      x.drawImage(im, 0, 0, c.width, c.height);
+      return c;
+    };
+    const medeImagem = (im) => [im.naturalWidth || im.width, im.naturalHeight || im.height];
+    const fazTextura = (im, lado) => {
+      const [l, a] = medeImagem(im);
+      if (!(l > 0 && a > 0)) throw new Error('imagem sem tamanho');
+      const q = Math.min(1, Math.min(lado, LADO_MAX) / Math.max(l, a));
+      const t = new THREE.Texture(q < 1 ? reduz(im, l * q, a * q) : im);
       t.flipY = false; // a primeira linha é o alto da imagem
-      t.generateMipmaps = mips;
+      t.generateMipmaps = mips; // sem WebGL2, imagem que não é potência de 2 fica sem mipmap
       t.minFilter = mips ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter;
       t.magFilter = THREE.LinearFilter;
       t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
       t.needsUpdate = true;
       renderer.initTexture(t);
-      t.image = { width: im.width, height: im.height }; // já está na placa: não segura a imagem aberta
-      if (g.solta) g.solta();
+      t.image = { width: l, height: a }; // já está na placa: não segura a imagem aberta
       return t;
+    };
+    /** Uma cópia pequena: serve de borrão para as sobras da tela e diz quanta luz cai em cada ponto da cena. */
+    const fazMini = (im, f) => {
+      try {
+        const [l, a] = medeImagem(im);
+        const meio = reduz(im, 256, (256 * a) / l);
+        const c = reduz(meio, 64, (64 * a) / l);
+        f.mini = { l: c.width, a: c.height, d: c.getContext('2d').getImageData(0, 0, c.width, c.height).data };
+        f.borrao = fazTextura(reduz(reduz(c, 14, (14 * a) / l), 56, (56 * a) / l), 256);
+        let s = 0;
+        for (let i = 0; i < f.mini.d.length; i += 4) s += f.mini.d[i] + f.mini.d[i + 1] + f.mini.d[i + 2];
+        f.mini.media = s / f.mini.d.length / 0.75;
+      } catch (e) { f.mini = null; } // sem leitura de pixels a cena fica com a luz padrão
     };
     const soltaFoto = (n) => {
       const f = fotos.get(n);
       if (!f) return;
-      if (f.foto) f.foto.dispose();
-      if (f.agua) f.agua.dispose();
+      ['foto', 'agua', 'borrao'].forEach((k) => { if (f[k]) f[k].dispose(); });
       fotos.delete(n);
     };
     let segura = []; // nomes que não podem sair da memória agora
@@ -2591,16 +2636,18 @@ return api;
       const f = { estado: 'vindo', foto: null, agua: null, uso: ++conta, quando: agoraMs() };
       fotos.set(n, f);
       imagens.pega(c.arquivo).then((g) => {
-        if (destruida || fotos.get(n) !== f) { if (g.solta) g.solta(); return null; }
-        f.foto = fazTextura(g);
+        try {
+          if (destruida || fotos.get(n) !== f) return null;
+          f.foto = fazTextura(g.imagem, 4096);
+          fazMini(g.imagem, f);
+        } finally { if (g.solta) g.solta(); }
         f.estado = 'pronta';
         enxuga();
         sujo = true;
         avisa();
         if (!c.agua || jogo.quieto) return null;
         return imagens.pega(c.agua).then((m) => { // a máscara é enfeite: sem ela, a água fica parada
-          if (destruida || fotos.get(n) !== f) { if (m.solta) m.solta(); return; }
-          f.agua = fazTextura(m);
+          try { if (!destruida && fotos.get(n) === f) f.agua = fazTextura(m.imagem, 1024); } finally { if (m.solta) m.solta(); }
           sujo = true;
           avisa();
         }).catch(() => {});
@@ -2615,7 +2662,9 @@ return api;
     let desistiu = false;
     const abandona = (motivo) => { if (desistiu || destruida || pronta('geral')) return; desistiu = true; raiz.clearTimeout(relogioGeral); desiste(motivo); };
     const falhouGeral = (e) => abandona(new Error('a imagem do cenário não carregou: ' + ((e && e.message) || e)));
-    const relogioGeral = raiz.setTimeout(() => abandona(new Error('a imagem do cenário demorou')), ESPERA_GERAL);
+    let relogioGeral = 0;
+    const contaGeral = () => { relogioGeral = raiz.setTimeout(() => { if (doc.visibilityState === 'hidden') contaGeral(); else abandona(new Error('a imagem do cenário demorou')); }, ESPERA_GERAL); };
+    contaGeral(); // com a página escondida o prazo recomeça
 
     /* ---------- o fundo ---------- */
     let ativa = 'geral';
@@ -2624,7 +2673,10 @@ return api;
     const uTem = { value: 0 };
     const uClarao = { value: new THREE.Color(0, 0, 0) };
     const uPxm = { value: 20 };
-    const uFundo = { tFoto: uFoto, tAgua: { value: branco }, uRec, uT: { value: 0 }, uOnda: { value: 0 }, uTem, uClarao };
+    const uFundo = {
+      tFoto: uFoto, tAgua: { value: branco }, tBorrao: { value: branco }, uRec, uT: { value: 0 }, uOnda: { value: 0 }, uTem, uClarao,
+      uRef: { value: [0, 1, 2].map(() => new THREE.Vector4(0, 1, 0, 0)) }, uRefCor: { value: [0, 1, 2].map(() => new THREE.Vector3()) },
+    };
     const quadro2 = guarda(new THREE.BufferGeometry());
     quadro2.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3));
     quadro2.setIndex([0, 1, 2, 0, 2, 3]);
@@ -2632,32 +2684,42 @@ return api;
       uniforms: uFundo, depthTest: false, depthWrite: false,
       vertexShader: 'uniform vec4 uRec; varying vec2 vU; void main(){ vU = uRec.xy + vec2(position.x * 0.5 + 0.5, 0.5 - position.y * 0.5) * uRec.zw; gl_Position = vec4(position.xy, 1.0, 1.0); }',
       fragmentShader: [
-        'uniform sampler2D tFoto, tAgua; uniform float uT, uOnda, uTem; uniform vec3 uClarao; uniform vec4 uRec; varying vec2 vU;',
+        'uniform sampler2D tFoto, tAgua, tBorrao; uniform float uT, uOnda, uTem; uniform vec3 uClarao, uRefCor[3]; uniform vec4 uRec, uRef[3]; varying vec2 vU;',
+        'vec3 borrao(vec2 u){ vec2 d = vec2(0.035, 0.022); return 0.25 * (texture2D(tBorrao, u + d).rgb + texture2D(tBorrao, u - d).rgb + texture2D(tBorrao, u + vec2(d.x, -d.y)).rgb + texture2D(tBorrao, u + vec2(-d.x, d.y)).rgb); }',
         'void main(){',
         '  vec3 noite = mix(vec3(0.03,0.07,0.15), vec3(0.05,0.17,0.21), smoothstep(0.0, 0.35, vU.y));',
         '  if (uTem < 0.001) { gl_FragColor = vec4(noite, 1.0); return; }',
-        '  float fora = max(max(-vU.x, vU.x - 1.0), max(-vU.y, vU.y - 1.0));',
-        '  bool sobra = uRec.x < -0.001 || uRec.y < -0.001; vec3 c, resto = vec3(0.0); float troca = sobra ? smoothstep(-0.055, -0.004, fora) : 0.0;',
-        '  if (troca > 0.0) {', // tela de outra proporção: a cor da borda continua, cada vez mais desfocada e escura
-        '    float r = 0.014 + clamp(fora, 0.0, 0.5) * 0.35; vec2 b = clamp(vU, 0.014, 0.986);',
-        '    for (int i = 0; i < 12; i++) { float a = float(i) * 2.4; resto += texture2D(tFoto, clamp(b + vec2(cos(a), sin(a)) * r * sqrt((float(i) + 0.5) / 12.0), 0.002, 0.998)).rgb; }',
-        '    resto *= mix(1.0, 0.14, smoothstep(0.0, 0.3, fora)) / 12.0; c = resto;',
+        '  vec2 passa = max(max(-vU, vU - 1.0), 0.0); vec2 perto = max(-vU, vU - 1.0);',
+        '  bvec2 sobra = bvec2(uRec.x < -0.001, uRec.y < -0.001);', // só derrete a borda no lado em que a foto não cobre a tela
+        '  float troca = max(sobra.x ? smoothstep(-0.075, 0.0, perto.x) : 0.0, sobra.y ? smoothstep(-0.045, 0.0, perto.y) : 0.0);',
+        '  vec3 c = vec3(0.0), resto = vec3(0.0);',
+        '  if (troca > 0.0) {', // a sobra é o reflexo da própria foto, muito desfocado e escurecendo: sem riscos esticados
+        '    vec2 e = clamp(1.0 - abs(1.0 - abs(vU)), 0.03, 0.97);',
+        '    resto = borrao(e) * mix(1.0, 0.36, smoothstep(0.0, 0.22, passa.x)) * mix(1.0, 0.55, smoothstep(0.0, 0.16, passa.y)); c = resto;',
         '  }',
         '  if (troca < 1.0) {',
         '    vec2 p = vU; float m = texture2D(tAgua, p).r * uOnda;',
         '    if (m > 0.02) {',
         '      float q = mix(0.4, 1.0, p.y);',
         '      vec2 d = vec2(sin(p.y * 520.0 / q + uT * 1.9 + 2.6 * sin(p.x * 27.0 + uT * 0.6)) * 0.0021, sin(p.y * 330.0 / q - uT * 1.4 + p.x * 38.0) * 0.0012) * m * q;',
-        '      d *= step(0.4, texture2D(tAgua, p + d).r);',
+        '      d *= smoothstep(0.8, 0.97, m) * smoothstep(0.8, 0.97, texture2D(tAgua, p + d).r) * smoothstep(0.8, 0.97, texture2D(tAgua, p + d * 2.0).r);', // só água pura treme: o contorno dos cisnes e das lâmpadas fica parado
         '      p += d;',
         '    }',
-        '    c = texture2D(tFoto, p).rgb;',
-        '    float g = sin(vU.y * 700.0 + uT * 2.1 + 5.0 * sin(vU.x * 41.0 - uT * 0.8)) * sin(vU.x * 260.0 + uT * 1.3 + 3.0 * sin(vU.y * 90.0));',
-        '    c *= 1.0 + m * 0.13 * g;',
-        '    c += uClarao * (m * (0.10 + 0.10 * max(0.0, g)));',
+        '    c = texture2D(tFoto, p, -0.7).rgb;', // puxa para o mipmap mais nítido
+        '    if (m > 0.02) {',
+        '      float g = 0.6 * sin(vU.y * 610.0 + uT * 2.1 + 4.0 * sin(vU.x * 31.0 - uT * 0.8) + 2.2 * sin(vU.x * 83.0 + vU.y * 61.0)) + 0.4 * sin(vU.y * 370.0 - uT * 1.3 + 5.0 * sin(vU.x * 19.0 + vU.y * 23.0 + uT * 0.5));',
+        '      float onda = 0.5 * sin(vU.y * 760.0 - uT * 2.4 + 3.4 * sin(vU.x * 47.0 + uT * 0.9) + 2.4 * sin(vU.x * 131.0 + vU.y * 173.0)) + 0.28 * sin(vU.x * 150.0 + vU.y * 310.0 + uT * 1.7 + 2.0 * sin(vU.y * 57.0)) + 0.3 * sin(vU.x * 63.0 - vU.y * 97.0 + 3.0 * sin(vU.y * 211.0 + uT * 0.7));',
+        '      c *= 1.0 + m * g * mix(0.035, 0.17, smoothstep(0.08, 0.5, c.r));', // o brilho dança nos reflexos; na água escura, quase nada (senão aparece uma trama)
+        '      vec3 r = uClarao * 0.05;',
+        '      for (int i = 0; i < 3; i++) {', // cada estouro deixa uma coluna de luz tremida no lago
+        '        float dx = (vU.x + onda * 0.012 - uRef[i].x) / uRef[i].y;',
+        '        r += uRefCor[i] * (uRef[i].z * exp(-dx * dx) * (0.22 + 0.78 * smoothstep(-0.1, 0.9, onda)));',
+        '      }',
+        '      c += r * m;',
+        '    }',
         '    c = mix(c, resto, troca);',
         '  }',
-        '  c = c * (1.0 + 0.35 * uClarao) + uClarao * 0.012;',
+        '  c = c * (1.0 + 0.32 * uClarao) + uClarao * 0.010;',
         '  gl_FragColor = vec4(mix(noite, c, uTem), 1.0);',
         '}'].join('\n'),
     })));
@@ -2703,6 +2765,9 @@ return api;
       'vec2 naFoto(){ return uRec.xy + (vClip.xy / vClip.w * vec2(0.5, -0.5) + 0.5) * uRec.zw; }',
       'vec3 foto(vec2 u){ return mix(vec3(0.13, 0.13, 0.14), lin(texture2D(tFoto, u).rgb), uTem); }',
       'vec3 luz(vec2 u, vec3 f){ vec3 b = f; float r = 0.006; b += foto(u + vec2(r, 0.0)) + foto(u - vec2(r, 0.0)) + foto(u + vec2(0.0, r)) + foto(u - vec2(0.0, r)); return clamp(mix(b / 5.0, f, 0.45) / 0.3, 0.05, 2.6); }',
+      // o desenho da pedra naquele ponto: rejunte escuro, face clara
+      'vec3 pedra(vec3 f, vec3 l){ return clamp(f / max(l * 0.3, 0.012), 0.35, 1.7); }',
+      'float face(vec3 p){ return smoothstep(0.50, 0.92, dot(p, vec3(0.33))); }',
       'float gasta(){ return texture2D(tRuido, vM * 0.31).r * 0.6 + texture2D(tRuido, vM * 1.13 + 0.37).r * 0.4; }',
       'vec4 sai(vec3 c, float a){ return vec4(pow(max(c, 0.0), vec3(1.0 / 2.2)), a); }',
     ].join('\n');
@@ -2750,16 +2815,17 @@ return api;
           '  float beira = 1.0 - smoothstep(w, w + 0.7 * px + 0.012, lado);',
           '  float traco = max(risco * 0.92, beira * 0.62);',
           '  float falha = smoothstep(0.24, 0.42, g);', // tinta gasta
+          '  vec3 pd = pedra(f, l); float fc = face(pd);',
           '  vec3 piso; float a;',
           '  if (vD.z > 3.5) {',
           '    float q = mod(floor(vD.x / 0.17) + floor((vD.y + meia) / 0.165), 2.0);',
-          '    piso = mix(vec3(0.03), vec3(0.95), q) * (l + 0.10); a = 0.93; traco = 0.0;',
-          '  } else if (vD.z > 2.5) { piso = vec3(0.10, 0.62, 0.52) * l + vec3(0.0, 0.035, 0.03); a = 0.5 * mix(0.7, 1.0, falha);',
-          '  } else if (vD.z > 1.5) { piso = vec3(1.0, 0.30, 0.015) * (l * 1.1 + 0.10); a = 0.90 * mix(0.62, 1.0, falha);',
-          '  } else if (vD.z > 0.5) { piso = f * 0.62; a = 0.85;',
-          '  } else { piso = f * 1.22 + vec3(0.62) * l * 0.07; a = 0.85; }',
-          '  vec3 risca = vec3(0.90, 0.88, 0.82) * l + 0.03;',
-          '  float t = traco * mix(0.35, 1.0, falha);',
+          '    piso = mix(vec3(0.03), vec3(0.88, 0.86, 0.80), q) * (l + 0.06) * mix(vec3(1.0), pd, 0.6); a = 0.88 * mix(0.75, 1.0, fc); traco = 0.0;',
+          '  } else if (vD.z > 2.5) { piso = vec3(0.10, 0.56, 0.47) * l * pd + vec3(0.0, 0.02, 0.018); a = 0.52 * mix(0.6, 1.0, falha) * mix(0.55, 1.0, fc);',
+          '  } else if (vD.z > 1.5) { piso = vec3(1.0, 0.27, 0.02) * (l * 1.05 + 0.10) * mix(vec3(1.0), pd, 0.75); a = 0.84 * mix(0.66, 1.0, falha) * mix(0.62, 1.0, fc);',
+          '  } else if (vD.z > 0.5) { piso = f * 0.70; a = 0.85;',
+          '  } else { piso = f * 1.14 + vec3(0.62) * l * 0.04; a = 0.85; }',
+          '  vec3 risca = vec3(0.86, 0.83, 0.75) * (l + 0.03) * mix(vec3(1.0), pd, 0.55);',
+          '  float t = traco * mix(0.30, 0.92, falha) * mix(0.45, 1.0, fc);',
           '  gl_FragColor = sai(mix(piso, risca, t), max(a, t));',
           '}'].join('\n'),
       })));
@@ -2791,7 +2857,7 @@ return api;
     })();
 
     /* ---------- números, interrogações e palavras: de pé para quem olha ---------- */
-    const FONTE = '"Arial Black", "Helvetica Neue", Arial, sans-serif';
+    const FONTE = '"Avenir Next", "Arial Black", "Helvetica Neue", Arial, sans-serif';
     const letreiros = [];
     (function () {
       const inter = new Set(jogo.interroga);
@@ -2818,7 +2884,7 @@ return api;
       x.textAlign = 'center';
       x.textBaseline = 'middle';
       x.lineJoin = 'round';
-      // vermelho = tinta clara; verde = contorno escuro
+      // vermelho = tinta clara; verde = escuro em volta
       const escreve = (t, cx, cy, corpo, largMax) => {
         x.font = '900 ' + corpo + 'px ' + FONTE;
         const w = x.measureText(t).width;
@@ -2827,14 +2893,14 @@ return api;
         x.translate(cx, cy + corpo * 0.04);
         x.scale(q, 1);
         x.globalCompositeOperation = 'lighter';
-        x.strokeStyle = '#00ff00'; x.fillStyle = '#ff0000'; x.lineWidth = corpo * 0.2;
-        x.strokeText(t, 0, 0);
+        x.fillStyle = '#ff0000';
+        for (let k = 1; k <= 12; k++) { x.strokeStyle = 'rgba(0,255,0,0.085)'; x.lineWidth = corpo * 0.36 * (k / 12); x.strokeText(t, 0, 0); } // escuro que se perde na pedra, sem contorno duro
         x.fillText(t, 0, 0);
         x.restore();
       };
       curtos.forEach((t, i) => {
         const c = i % COLS, l = Math.floor(i / COLS);
-        escreve(t, c * CEL + CEL / 2, l * CEL + CEL / 2, t.length > 2 ? 74 : 92, CEL - 18);
+        escreve(t, c * CEL + CEL / 2, l * CEL + CEL / 2, t.length > 2 ? 70 : 90, CEL - 32);
         cel[t] = { u0: c / COLS, u1: (c + 1) / COLS, v0: (l * CEL) / altAtlas, v1: ((l + 1) * CEL) / altAtlas, asp: 1 };
       });
       const base = Math.ceil(curtos.length / COLS);
@@ -2867,10 +2933,10 @@ return api;
           'void main(){',
           '  vec4 t = texture2D(tLetra, vL); if (t.r + t.g < 0.02) discard;',
           '  vec2 u = naFoto(); vec3 f = foto(u); vec3 l = luz(u, f);',
-          '  float falha = mix(0.72, 1.0, smoothstep(0.2, 0.42, gasta()));',
-          '  vec3 claro = vec3(1.0, 0.97, 0.88) * (l * 0.95 + 0.20);',
-          '  float a = max(t.r * falha, t.g * 0.78);',
-          '  gl_FragColor = sai(mix(f * 0.12, claro, t.r * falha), a);',
+          '  float falha = mix(0.70, 1.0, smoothstep(0.2, 0.42, gasta())); vec3 pd = pedra(f, l);',
+          '  vec3 claro = vec3(1.0, 0.95, 0.84) * (l * 0.92 + 0.20) * mix(vec3(1.0), pd, 0.55);',
+          '  float tinta = t.r * falha * mix(0.72, 1.0, face(pd)); float sombra = t.g * 0.72;',
+          '  gl_FragColor = sai(mix(f * 0.22, claro, tinta / max(0.001, max(tinta, sombra * (1.0 - tinta)))), max(tinta, sombra));',
           '}'].join('\n'),
       })));
       m.frustumCulled = false;
@@ -2885,6 +2951,7 @@ return api;
       const F = new THREE.Vector3(0, 0, -1).applyQuaternion(c.k.quaternion);
       const cosP = Math.hypot(F.x, F.z) || 1;
       const Fh = { x: F.x / cosP, z: F.z / cosP };
+      const teto = traco.compr < 0.9 ? traco.compr * 1.4 : 9; // casas curtas: o número não invade a casa vizinha
       letreiros.forEach((l, i) => {
         const w = cel[l.t];
         let fx = l.x - cx, fz = l.z - cz;
@@ -2896,8 +2963,8 @@ return api;
         const el = Math.atan2(cy - l.y, h);
         const pxm = c.projeta(l.x, l.y, l.z).f * escTela; // pontos de tela por metro ali
         const longo = w.asp > 1;
-        const largura = longo ? limita(54 / pxm, 2.2, 3.5) * l.k : limita(21 / pxm, 1.05, 1.5) * l.k;
-        const altura = longo ? limita((largura / w.asp) / Math.max(0.35, Math.sin(el)), 0.45, 1.2) : limita(largura / Math.max(0.5, Math.sin(el)), 1.05, 1.9);
+        const largura = longo ? limita(54 / pxm, 2.2, 3.5) * l.k : Math.min(limita(24 / pxm, 1.15, 1.6) * l.k, teto);
+        const altura = longo ? limita((largura / w.asp) / Math.max(0.35, Math.sin(el)), 0.45, 1.2) : Math.min(limita(largura / Math.max(0.5, Math.sin(el)), 1.05, 1.9), teto * 1.12);
         const ox = l.x - fx * (l.frente || 0), oz = l.z - fz * (l.frente || 0);
         const y = l.y + 0.02;
         const rx = R.x, rz = R.z; // horizontal da tela
@@ -2910,66 +2977,76 @@ return api;
       numeros.geometry.attributes.position.needsUpdate = true;
     };
 
-    /* ---------- luz das pessoinhas: luar frio da esquerda, poste quente da direita ---------- */
-    const ceuLuz = new THREE.HemisphereLight(0x9db8ff, 0x7a5a3c, 0.85);
-    const luar = new THREE.DirectionalLight(0xbcd2ff, 0.75);
+    /* ---------- luz das pessoinhas: a da foto naquele ponto, com o poste mais próximo de lado ---------- */
+    const ceuLuz = new THREE.HemisphereLight(0x8fa6dc, 0x6b4a2c, 0.62);
+    const luar = new THREE.DirectionalLight(0xaec6ff, 0.3);
     luar.position.set(-6, 7, 4);
-    const poste = new THREE.DirectionalLight(0xffb868, 1.0);
+    const poste = new THREE.DirectionalLight(0xffb566, 1.15);
     poste.position.set(5, 4, 5);
     cena.add(ceuLuz, luar, luar.target, poste, poste.target);
+    const postes = (op.postes || []).filter((p) => p && Number.isFinite(p.x) && Number.isFinite(p.z));
+    const ALTO_POSTE = 2.2;
+    const posteDe = (x, z) => { let m = null, d = 1e9; postes.forEach((p) => { const q = Math.hypot(p.x - x, p.z - z); if (q < d) { d = q; m = p; } }); return m ? { x: m.x, z: m.z, d } : { x: x + 2.5, z: z + 1.5, d: 2.9 }; };
+    /** Luz que a foto tem no chão em volta do ponto: {forca perto de 1, cor}. */
+    const luzNaFoto = (x, y, z, alvo) => {
+      const f = fotos.get(ativa), m = f && f.mini;
+      if (!m) { alvo.setRGB(0.82, 0.76, 0.68); return; }
+      const c = cams[ativa], q = c.projeta(x, y, z);
+      const cx = Math.round((q.x / c.larg) * m.l), cy = Math.round((q.y / c.alt) * m.a);
+      let r = 0, g = 0, b = 0, n = 0;
+      for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const u = limita(cx + i, 0, m.l - 1), v = limita(cy + j, 0, m.a - 1), k = (v * m.l + u) * 4; r += m.d[k]; g += m.d[k + 1]; b += m.d[k + 2]; n += 255; }
+      r /= n; g /= n; b /= n;
+      const lum = r * 0.3 + g * 0.59 + b * 0.11;
+      const forca = limita(0.42 + lum * 0.95, 0.5, 0.98); // no escuro a pessoa escurece, sem sumir
+      const q2 = 0.45 / Math.max(0.06, lum);
+      alvo.setRGB(forca * mistura(1.05, limita(r * q2 + 0.55, 0.7, 1.25), 0.5), forca * mistura(0.96, limita(g * q2 + 0.55, 0.7, 1.2), 0.5), forca * mistura(0.84, limita(b * q2 + 0.5, 0.6, 1.1), 0.5));
+    };
+    const graoNaPessoa = (sh) => {
+      sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n  gl_FragColor.rgb *= 0.95 + 0.10 * fract(sin(dot(floor(gl_FragCoord.xy), vec2(12.9898, 78.233))) * 43758.5453);');
+    };
 
     /* ---------- pessoinhas ---------- */
     const claraDemais = (hex) => { const c = new THREE.Color(hex); return c.r * 0.3 + c.g * 0.59 + c.b * 0.11 > 0.62; };
-    const texSombra = (function () {
-      const c = novaTela(64, 64), x = c.getContext('2d');
-      const g = x.createRadialGradient(32, 32, 2, 32, 32, 31);
-      g.addColorStop(0, 'rgba(2,6,10,0.85)'); g.addColorStop(0.45, 'rgba(2,6,10,0.5)'); g.addColorStop(1, 'rgba(2,6,10,0)');
-      x.fillStyle = g; x.fillRect(0, 0, 64, 64);
-      return texAtlas(c);
-    })();
     const chapa = guarda(new THREE.PlaneGeometry(2, 2));
     chapa.rotateX(-Math.PI / 2);
-    const matSombra = guarda(new THREE.MeshBasicMaterial({ map: texSombra, transparent: true, depthWrite: false }));
-    const discoDe = (hex) => {
-      const pos = [], cr = [], idx = [];
-      const N = 36;
-      const c = new THREE.Color(hex).convertSRGBToLinear().multiplyScalar(claraDemais(hex) ? 0.72 : 0.9);
-      const borda = claraDemais(hex) ? new THREE.Color(0x0a1c24).convertSRGBToLinear() : new THREE.Color(1, 1, 1);
-      const escuro = new THREE.Color(0x04090c).convertSRGBToLinear();
-      const anel = (r0, r1, q) => { const b = pos.length / 3; for (let i = 0; i <= N; i++) { const a = (i / N) * VOLTA; [r0, r1].forEach((r) => { pos.push(Math.cos(a) * r, 0, Math.sin(a) * r); cr.push(q.r, q.g, q.b); }); if (i < N) { const k = b + i * 2; idx.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); } } };
-      anel(0, 0.8, c); anel(0.8, 0.92, borda); anel(0.92, 1, escuro);
-      const g = guarda(new THREE.BufferGeometry());
-      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-      g.setAttribute('color', new THREE.Float32BufferAttribute(cr, 3));
-      g.setIndex(idx);
-      return g;
+    // no chão, numa chapa só: a sombra de contato, o anel de luz na cor do jogador e, para quem é a vez, uma onda que se abre
+    const matAnel = (hex) => {
+      const c = new THREE.Color(hex);
+      return guarda(new THREE.ShaderMaterial({
+        uniforms: { uCor: { value: new THREE.Vector3(c.r, c.g, c.b) }, uVez: { value: 0 }, uFase: { value: 0 }, uFio: { value: 0.05 } }, transparent: true, depthWrite: false,
+        vertexShader: 'varying vec2 vP; void main(){ vP = position.xz * 2.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+        fragmentShader: [ // vP: 1 = o anel; a chapa vai até 2
+          'uniform vec3 uCor; uniform float uVez, uFase, uFio; varying vec2 vP;',
+          'void main(){',
+          '  float d = length(vP); if (d > 2.0) discard;',
+          '  float fio = 1.0 - smoothstep(uFio * 0.55, uFio * 1.35, abs(d - 1.0));',
+          '  float brilho = exp(-abs(d - 1.0) * 6.5) * (0.42 + 0.45 * uVez) + (d < 1.0 ? 0.07 : 0.0);',
+          '  float r = 1.0 + 0.85 * uFase; float onda = uVez * (1.0 - uFase) * (1.0 - uFase) * exp(-abs(d - r) * 11.0) * smoothstep(0.0, 0.12, uFase) * 0.95;',
+          '  float escuro = 0.80 * exp(-d * d * 5.5) + 0.26 * exp(-abs(d - 1.0) * 5.0);',
+          '  vec3 luz = mix(uCor, vec3(1.0), 0.16 * fio);',
+          '  float aLuz = clamp(max(fio * 0.86, max(brilho, onda)), 0.0, 1.0);',
+          '  float a = aLuz + (1.0 - aLuz) * escuro; a *= 1.0 - smoothstep(1.7, 2.0, d);',
+          '  gl_FragColor = vec4(luz * aLuz / max(0.001, aLuz + (1.0 - aLuz) * escuro), a);',
+          '}'].join('\n'),
+      }));
     };
-    const matDisco = guarda(new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
+    // sombra comprida: nasce nos pés e se desfaz para longe do poste
+    const matSombra = () => guarda(new THREE.ShaderMaterial({
+      uniforms: { uForca: { value: 0.5 } }, transparent: true, depthWrite: false,
+      vertexShader: 'varying vec2 vP; void main(){ vP = vec2(position.x, position.z * 0.5 + 0.5); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: 'uniform float uForca; varying vec2 vP; void main(){ float k = vP.y; float l = mix(0.46, 0.95, k); float x = abs(vP.x) / l; float a = (1.0 - smoothstep(mix(0.45, 0.0, k), 1.0, x)) * smoothstep(0.0, 0.05, k) * (1.0 - k) * (1.0 - 0.25 * k); gl_FragColor = vec4(0.012, 0.016, 0.03, a * uForca); }',
+    }));
     const gente = jogo.equipes.map((e, i) => {
       const b = Gente.cria(THREE, i, e.cor);
       b.grupo.traverse((o) => { if (o.isMesh) o.renderOrder = 5; });
-      const disco = new THREE.Mesh(discoDe(e.cor), matDisco);
+      if (b.material) b.material.onBeforeCompile = graoNaPessoa;
+      const disco = new THREE.Mesh(chapa, matAnel(e.cor));
       disco.renderOrder = 4;
-      const sombra = new THREE.Mesh(chapa, matSombra);
+      const sombra = new THREE.Mesh(chapa, matSombra());
       sombra.renderOrder = 3;
       [b.grupo, disco, sombra].forEach((m) => { m.frustumCulled = false; cena.add(m); });
-      return { b, disco, sombra, ry: null, fase: 0, x: 0, y: 0, z: 0, esc: 1, alegre: -1, andando: false, topo: 1 };
+      return { b, disco, sombra, ry: null, fase: 0, x: 0, y: 0, z: 0, esc: 1, raio: 0.3, alegre: -1, andando: false, topo: 1, luz: new THREE.Color(0.8, 0.75, 0.68) };
     });
-    // brilho no chão de quem é a vez
-    const halo = new THREE.Mesh((function () {
-      const pos = [], cr = [], idx = [], N = 40;
-      [[1.05, 0], [1.22, 1], [1.36, 1], [2.0, 0]].forEach(([r, f]) => { for (let i = 0; i <= N; i++) { const a = (i / N) * VOLTA; pos.push(Math.cos(a) * r, 0, Math.sin(a) * r); cr.push(0.62 * f, 0.33 * f, 0.07 * f); } });
-      for (let l = 0; l < 3; l++) for (let i = 0; i < N; i++) { const k = l * (N + 1) + i; idx.push(k, k + 1, k + N + 1, k + 1, k + N + 2, k + N + 1); }
-      const g = guarda(new THREE.BufferGeometry());
-      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-      g.setAttribute('color', new THREE.Float32BufferAttribute(cr, 3));
-      g.setIndex(idx);
-      return g;
-    })(), guarda(new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide })));
-    halo.renderOrder = 3.5;
-    halo.frustumCulled = false;
-    halo.visible = false;
-    cena.add(halo);
 
     /* ---------- plaquinhas com o símbolo, em pontos de tela, sem se cobrirem ---------- */
     const atlasP = novaTela(1024, 256);
@@ -3005,34 +3082,61 @@ return api;
       return m;
     })();
 
-    /* ---------- fogos ---------- */
-    const FOGOS = 4600;
+    /* ---------- fogos: cada estrela é um risco fino que cai e se apaga, com a ponta branca ---------- */
+    const FOGOS = 1500;
     const LONGE = 46;
     const fogos = (function () {
-      const g = guarda(new THREE.BufferGeometry());
-      const at = (n) => { const a = new THREE.BufferAttribute(new Float32Array(FOGOS * n), n); a.setUsage(THREE.DynamicDrawUsage); return a; };
-      const A = { position: at(3), vel: at(3), cor: at(3), tempo: at(4) };
+      const N = 9; // pedaços do risco
+      const g = guarda(new THREE.InstancedBufferGeometry());
+      const pos = [], idx = [];
+      for (let i = 0; i <= N; i++) { pos.push(i / N, -1, 0, i / N, 1, 0); if (i < N) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      g.setIndex(idx);
+      const at = (n) => { const a = new THREE.InstancedBufferAttribute(new Float32Array(FOGOS * n), n); a.setUsage(THREE.DynamicDrawUsage); return a; };
+      const A = { orig: at(3), vel: at(3), cor: at(3), tempo: at(4), jeito: at(4) };
       Object.keys(A).forEach((k) => g.setAttribute(k, A[k]));
       for (let i = 0; i < FOGOS; i++) A.tempo.array[i * 4] = -1e6;
-      const u = { uT: { value: 0 }, uEsc: { value: 400 }, uDpr: { value: 1 } };
+      g.instanceCount = 0;
+      const u = { uT: { value: 0 }, uTela: { value: new THREE.Vector2(390, 640) }, uDpr: { value: 1 }, uHoriz: { value: -2 } };
       const m = guarda(new THREE.ShaderMaterial({
-        uniforms: u, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending,
-        vertexShader: [ // tempo = (nascimento, duração, tamanho, peso)
-          'attribute vec3 vel, cor; attribute vec4 tempo; uniform float uT, uEsc, uDpr; varying vec3 vC;',
+        uniforms: u, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+        // tempo = (nascimento, duração, grossura em pontos ou raio em metros, rastro em segundos); jeito = (arrasto, peso, tipo, sorteio)
+        // tipo: 0 estrela, 1 estrela que cintila, 2 clarão redondo
+        vertexShader: [
+          'attribute vec3 orig, vel, cor; attribute vec4 tempo, jeito; uniform float uT, uDpr, uHoriz; uniform vec2 uTela;',
+          'varying vec4 vC; varying vec3 vP;', // vC = cor e tipo; vP = (posição no risco, lado, brancura da ponta)
+          'vec3 onde(float t){ float a = jeito.x; float e = (1.0 - exp(-a * t)) / a; return orig + vel * e - vec3(0.0, jeito.y * (t - e) / a, 0.0); }',
           'void main(){',
-          '  float t = uT - tempo.x;',
-          '  if (t < 0.0 || t > tempo.y) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); gl_PointSize = 0.0; vC = vec3(0.0); return; }',
-          '  vec3 p = position + vel * (1.0 - exp(-1.9 * t)) / 1.9; p.y -= tempo.w * t * t * 0.5;',
-          '  vec4 mv = viewMatrix * vec4(p, 1.0); float vida = t / tempo.y;',
-          '  float apaga = pow(max(1.0 - vida, 0.0), 1.25);',
-          '  float cintila = mix(1.0, 0.55 + 0.75 * sin(uT * 31.0 + vel.x * 57.0 + vel.y * 91.0), smoothstep(0.55, 0.9, vida));',
-          '  vC = cor * apaga * max(cintila, 0.0) * (1.0 + 0.9 * exp(-t * 7.0));',
-          '  gl_PointSize = clamp(tempo.z * uEsc / max(0.1, -mv.z) * (0.65 + 0.35 * apaga), 1.6 * uDpr, 80.0);',
-          '  gl_Position = projectionMatrix * mv;',
+          '  float t = uT - tempo.x; vC = vec4(0.0); vP = vec3(0.0); gl_Position = vec4(2.0, 2.0, 2.0, 1.0);',
+          '  if (t <= 0.0 || t >= tempo.y) return;',
+          '  float vida = t / tempo.y; mat4 pv = projectionMatrix * viewMatrix;',
+          '  if (jeito.z > 1.5) {',
+          '    vec4 c = pv * vec4(orig, 1.0); float r = tempo.z * (0.55 + 0.45 * (1.0 - exp(-t * 9.0)));',
+          '    vP = vec3(position.x * 2.0 - 1.0, position.y, 0.0); vC = vec4(cor * pow(1.0 - vida, 2.2), 2.0);',
+          '    c.xy += vP.xy * r * vec2(projectionMatrix[0][0], projectionMatrix[1][1]); gl_Position = c; return;',
+          '  }',
+          '  float k = position.x; float antes = max(0.0, t - tempo.w * min(1.0, t * 2.2 + 0.12));',
+          '  float tk = mix(t, antes, k);',
+          '  vec4 p = pv * vec4(onde(tk), 1.0), q = pv * vec4(onde(tk + 0.03), 1.0);',
+          '  vec2 dir = (q.xy / q.w - p.xy / p.w) * uTela; float cp = length(dir); dir = cp > 0.0001 ? dir / cp : vec2(0.0, 1.0);',
+          '  float larg = tempo.z * 1.18 * uDpr * mix(1.0, 0.45, k) * (0.75 + 0.45 * exp(-t * 3.0));',
+          '  vec2 sai = vec2(-dir.y, dir.x) * position.y * larg + dir * (k < 0.001 ? larg * 0.9 : 0.0);',
+          '  gl_Position = p; gl_Position.xy += sai / uTela * 2.0 * p.w;',
+          '  float apaga = pow(1.0 - vida, 0.85) * smoothstep(0.0, 0.03, t);',
+          '  float treme = jeito.z > 0.5 ? 0.62 + 0.55 * sin(uT * 37.0 + jeito.w * 60.0 + k * 21.0) * sin(uT * 23.0 + jeito.w * 91.0 - k * 34.0) : mix(1.0, 0.65 + 0.6 * sin(uT * 33.0 + jeito.w * 70.0), smoothstep(0.62, 0.95, vida));',
+          '  float ceu = uHoriz < -1.5 ? 1.0 : smoothstep(uHoriz - 0.05, uHoriz + 0.12, p.y / p.w);', // some por trás das árvores
+          '  vC = vec4(mix(cor, cor * vec3(1.0, 0.62, 0.36), k * smoothstep(0.2, 0.9, vida)) * apaga * max(treme, 0.05) * ceu, 0.0);',
+          '  vP = vec3(k, position.y, (0.22 + 0.78 * exp(-t * 2.8)) * apaga * ceu);',
           '}'].join('\n'),
-        fragmentShader: 'varying vec3 vC; void main(){ float d = length(gl_PointCoord - 0.5) * 2.0; float f = max(0.0, 1.0 - d); gl_FragColor = vec4(vC * (f * f * 0.8 + 0.85 * (1.0 - smoothstep(0.0, 0.5, d))), 1.0); }',
+        fragmentShader: [
+          'varying vec4 vC; varying vec3 vP;',
+          'void main(){',
+          '  if (vC.a > 1.0) { float d = dot(vP.xy, vP.xy); gl_FragColor = vec4(vC.rgb * max(0.0, exp(-d * 4.2) - 0.015), 1.0); return; }',
+          '  float s = vP.y * vP.y, r = 1.0 - vP.x; float corpo = r * sqrt(r);',
+          '  gl_FragColor = vec4(vC.rgb * corpo * exp(-s * 2.4) * (1.0 - s) * 1.75 + vec3(1.0, 0.95, 0.86) * vP.z * corpo * corpo * r * exp(-s * 7.0), 1.0);',
+          '}'].join('\n'),
       }));
-      const malha = new THREE.Points(g, m);
+      const malha = new THREE.Mesh(g, m);
       malha.frustumCulled = false;
       malha.renderOrder = 8;
       malha.visible = false;
@@ -3040,40 +3144,51 @@ return api;
       let livre = 0;
       let ultimoFim = -1;
       const vivos = [];
-      const poe = (p, v, c, nasce, dura, tam, peso) => {
+      const poe = (o, v, c, nasce, dura, grossura, rastro, arrasto, peso, tipo, sorte) => {
         const i = livre;
         livre = (livre + 1) % FOGOS;
-        A.position.array.set(p, i * 3); A.vel.array.set(v, i * 3); A.cor.array.set(c, i * 3); A.tempo.array.set([nasce, dura, tam, peso], i * 4);
+        A.orig.array.set(o, i * 3); A.vel.array.set(v, i * 3); A.cor.array.set(c, i * 3);
+        A.tempo.array.set([nasce, dura, grossura, rastro], i * 4); A.jeito.array.set([arrasto, peso, tipo, sorte], i * 4);
+        g.instanceCount = Math.max(g.instanceCount, i + 1);
         ultimoFim = Math.max(ultimoFim, nasce + dura);
       };
       const cor3 = (h) => new THREE.Color(h);
-      /** o = centro, R = raio final, base = de onde sobe o risco, t = hora do estouro. */
-      const estoura = (o, R, base, t, tipo, cor, cor2, semente) => {
+      const TIPOS = { // estrelas, duração, rastro (s), arrasto, peso (em raios), grossura (pontos), cintila
+        peonia: [84, 1.9, 0.34, 2.5, 0.62, 1.25, 0], crisantemo: [96, 2.3, 0.62, 2.2, 0.62, 1.15, 0], salgueiro: [66, 3.3, 1.15, 1.75, 0.66, 1.05, 1],
+        palmeira: [20, 2.5, 0.85, 2.0, 0.85, 1.9, 1], aro: [54, 1.9, 0.5, 2.4, 0.5, 1.05, 0],
+      };
+      /** o = centro, R = raio final, base = de onde sobe o risco, t = hora do estouro, lugar = {x, r} na foto, para o reflexo. */
+      const estoura = (o, R, base, t, tipo, cor, cor2, semente, lugar) => {
         const s = sorteador(semente);
-        const c1 = cor3(cor), c2 = cor3(cor2), ouro = cor3('#ffc46a');
-        const tam = R * 0.125;
+        const c1 = cor3(cor), c2 = cor3(cor2), ouro = cor3('#ffbe5c');
+        const [n, dura, rastro, arrasto, peso, grosso, cint] = TIPOS[tipo] || TIPOS.peonia;
+        const fino = limita(R / 6, 0.7, 1.25);
         const sobe = 0.85, kv = 1.9 / (1 - Math.exp(-1.9 * sobe));
-        for (let k = 0; k < 16; k++) { const q = 1 - k / 16; poe(base, [(o[0] - base[0]) * kv, (o[1] - base[1]) * kv, (o[2] - base[2]) * kv], [0.8 * q, 0.55 * q, 0.28 * q], t - sobe + k * 0.022, sobe, tam * (0.6 * q + 0.15), 0); }
-        const n = tipo === 'aro' ? 46 : tipo === 'palmeira' ? 22 : tipo === 'salgueiro' ? 54 : 72;
-        const rep = tipo === 'palmeira' ? 9 : tipo === 'salgueiro' ? 7 : 4;
-        const dura = tipo === 'salgueiro' ? 2.9 : tipo === 'palmeira' ? 2.3 : 1.9;
-        const V = R * 1.95;
-        const peso = R * (tipo === 'salgueiro' ? 0.36 : tipo === 'palmeira' ? 0.33 : 0.22);
-        const g1 = s() * 3, g2 = s() * 0.9 + 0.3;
+        poe(base, [(o[0] - base[0]) * kv, (o[1] - base[1]) * kv, (o[2] - base[2]) * kv], [0.75, 0.5, 0.26], t - sobe, sobe + 0.02, 1.1 * fino, 0.34, 1.9, 0, 1, s());
+        const V = R * arrasto * 0.98;
+        const giro = s() * 6, tomba = s() * 0.9 + 0.35, tomba2 = s() * 3;
         for (let i = 0; i < n; i++) {
-          let x, y, z, vel = V * (0.9 + s() * 0.2);
-          if (tipo === 'aro') { const a = (i / n) * VOLTA; x = Math.cos(a); y = Math.sin(a) * Math.sin(g2 + 0.5); z = Math.sin(a) * 0.4; } else {
-            y = 1 - ((i + 0.5) / n) * 2;
-            const r = Math.sqrt(1 - y * y), a = i * 2.39996 + g1;
+          let x, y, z, vel = V * (0.86 + s() * 0.2);
+          if (tipo === 'aro') { const a = (i / n) * VOLTA, X = Math.cos(a), Y = Math.sin(a) * Math.sin(tomba); x = X * Math.cos(tomba2) - Y * Math.sin(tomba2); y = X * Math.sin(tomba2) + Y * Math.cos(tomba2); z = Math.sin(a) * 0.4; vel = V * (0.95 + s() * 0.04); } else {
+            y = 1 - ((i + 0.5) / n) * 2 + (s() - 0.5) * 0.07;
+            const r = Math.sqrt(Math.max(0, 1 - y * y)), a = i * 2.39996 + giro + (s() - 0.5) * 0.16;
             x = Math.cos(a) * r; z = Math.sin(a) * r;
-            if (tipo === 'peonia' && i % 3 === 0) vel *= 0.55;
-            if (tipo === 'palmeira') y = y * 0.6 + 0.35;
+            if (tipo === 'peonia' && i % 4 === 0) vel *= 0.5;
+            if (tipo === 'palmeira') y = y * 0.55 + 0.4;
           }
-          const c = tipo === 'peonia' && i % 3 === 0 ? c2 : tipo === 'salgueiro' ? ouro : c1;
-          for (let k = 0; k < rep; k++) { const q = Math.pow(1 - k / rep, 1.4); poe(o, [x * vel, y * vel, z * vel], [c.r * q * 1.25, c.g * q * 1.25, c.b * q * 1.25], t + k * 0.045, dura - k * 0.04, tam * (0.55 + 0.45 * q), peso); }
+          const c = tipo === 'peonia' && i % 4 === 0 ? c2 : tipo === 'salgueiro' ? ouro : c1;
+          const q = 0.72 + s() * 0.4;
+          poe(o, [x * vel, y * vel, z * vel], [c.r * q, c.g * q, c.b * q], t, dura * (0.78 + s() * 0.3), grosso * fino * (0.7 + s() * 0.6), rastro * (0.8 + s() * 0.4), arrasto, R * peso, cint, s());
         }
-        poe(o, [0, 0, 0], [0.5 + c1.r * 0.5, 0.42 + c1.g * 0.5, 0.34 + c1.b * 0.5], t, 0.26, R * 0.75, 0);
-        vivos.push({ t, c: tipo === 'salgueiro' ? ouro : c1 });
+        if (tipo === 'aro') for (let i = 0; i < 18; i++) { const a = s() * VOLTA, y = s() * 2 - 1, r = Math.sqrt(1 - y * y) * V * 0.4; poe(o, [Math.cos(a) * r, y * V * 0.4, Math.sin(a) * r], [c2.r, c2.g, c2.b], t, 1.3 * (0.8 + s() * 0.3), fino, 0.2, arrasto, R * peso, 1, s()); }
+        if (tipo === 'crisantemo' || tipo === 'peonia') for (let i = 0; i < 22; i++) { // faíscas que estalam no fim
+          const a = s() * VOLTA, y = s() * 2 - 1, r = Math.sqrt(1 - y * y) * R * (0.55 + s() * 0.4);
+          poe([o[0] + Math.cos(a) * r, o[1] + y * R * 0.7 - R * 0.18, o[2]], [0, -0.01, 0], [1, 0.9, 0.7], t + 1.05 + s() * 0.65, 0.10 + s() * 0.14, 1.0 * fino, 0.01, 1.5, R * 0.2, 0, s());
+        }
+        const claro = [0.55 + c1.r * 0.45, 0.48 + c1.g * 0.45, 0.42 + c1.b * 0.45];
+        poe(o, [0, 0, 0], claro, t, 0.42, R * 0.62, 0, 1, 0, 2, 0); // o estouro
+        poe(o, [0, 0, 0], [c1.r * 0.26 + 0.03, c1.g * 0.26 + 0.03, c1.b * 0.26 + 0.03], t, 1.7, R * 1.7, 0, 1, 0, 2, 0); // a fumaça acesa em volta
+        vivos.push({ t, c: tipo === 'salgueiro' ? ouro : c1, x: lugar ? lugar.x : 0.5, r: lugar ? lugar.r : 0.1 });
         if (vivos.length > 14) vivos.shift();
         Object.keys(A).forEach((k) => { A[k].needsUpdate = true; });
         malha.visible = true;
@@ -3084,21 +3199,32 @@ return api;
         clarao(t, alvo) {
           alvo.setRGB(0, 0, 0);
           let tudo = 0;
-          vivos.forEach((v) => { const d = t - v.t; if (d < 0 || d > 1.6) return; const q = Math.exp(-d * 3.4) * Math.min(1, d * 22); alvo.r += v.c.r * q; alvo.g += v.c.g * q; alvo.b += v.c.b * q; tudo += q; });
+          const luz = [];
+          vivos.forEach((v) => {
+            const d = t - v.t;
+            if (d < 0 || d > 2.4) return;
+            const q = Math.exp(-d * 3.0) * Math.min(1, d * 22);
+            alvo.r += v.c.r * q; alvo.g += v.c.g * q; alvo.b += v.c.b * q; tudo += q;
+            luz.push([Math.min(1, d * 14) * Math.exp(-d * 1.3) * (1 - suave(1.9, 2.4, d)), v]);
+          });
+          luz.sort((a, b) => b[0] - a[0]);
+          for (let i = 0; i < 3; i++) { const l = luz[i]; uFundo.uRef.value[i].set(l ? l[1].x : 0, l ? l[1].r : 1, l ? l[0] * 0.8 : 0, 0); if (l) uFundo.uRefCor.value[i].set(l[1].c.r, l[1].c.g, l[1].c.b); }
           const m = Math.max(1, alvo.r, alvo.g, alvo.b);
           alvo.multiplyScalar(1 / m);
           return Math.min(1.6, tudo);
         },
-        limpa() { for (let i = 0; i < FOGOS; i++) A.tempo.array[i * 4] = -1e6; A.tempo.needsUpdate = true; vivos.length = 0; ultimoFim = -1; malha.visible = false; },
+        limpa() { for (let i = 0; i < FOGOS; i++) A.tempo.array[i * 4] = -1e6; A.tempo.needsUpdate = true; vivos.length = 0; livre = 0; g.instanceCount = 0; ultimoFim = -1; malha.visible = false; uFundo.uRef.value.forEach((r) => { r.z = 0; }); },
       };
     })();
     const CORES = ['#ffa726', '#ff5a13', '#22dcc0', '#ffd77a', '#ff2f2f', '#3fb4ff', '#ff4f7b', '#a4ee3c'];
+    /** Onde o céu começa na foto: sete graus acima do horizonte, por cima dos morros; com pouco céu, logo acima dele. */
+    const morros = (c) => { const acima = (g) => c.projeta(c.pos[0], c.pos[1] + g * 40, c.pos[2] - 40).y; const y = acima(0.12); return y > c.alt * 0.12 ? y : acima(0.02); };
     /** Um estouro no pedaço de céu que está na tela agora, sem passar na frente do Cristo. fx de -1 a 1, fy de 0 (morros) a 1 (alto). */
     const soltaNoCeu = (t, fx, fy, tam, tipo, i1, i2, semente) => {
       const c = cams[ativa];
       const r = recorte(c, atual);
       const x0 = Math.max(0, r.x), x1 = Math.min(c.larg, r.x + r.l), y0 = Math.max(0, r.y);
-      const horiz = c.projeta(c.pos[0], c.pos[1] + 0.12 * 40, c.pos[2] - 40).y; // sete graus acima do horizonte: por cima dos morros
+      const horiz = morros(c);
       const L = x1 - x0;
       let R = tam * L;
       const ceuAlt = horiz - y0;
@@ -3110,7 +3236,7 @@ return api;
       if (m0.d > 1 && py + R > m0.y && Math.abs(px - m0.x) < meiaLarg + R * 0.8) px = m0.x + (px < m0.x ? -1 : 1) * (meiaLarg + R * 0.8);
       const mundo = (x, y) => { v3.set((x - c.larg / 2) / (c.alt / 2) * c.tg * LONGE, (c.alt / 2 - y) / (c.alt / 2) * c.tg * LONGE, -LONGE).applyMatrix4(c.k.matrixWorld); return [v3.x, v3.y, v3.z]; };
       const pm = c.alt / 2 / c.tg / LONGE;
-      fogos.estoura(mundo(px, py), R / pm, mundo(px + (px - (x0 + x1) / 2) * -0.15, Math.max(horiz, py + R)), t, tipo, CORES[i1 % 8], CORES[i2 % 8], semente);
+      fogos.estoura(mundo(px, py), R / pm, mundo(px + (px - (x0 + x1) / 2) * -0.15, Math.max(horiz, py + R)), t, tipo, CORES[i1 % 8], CORES[i2 % 8], semente, { x: mistura(0.46, px / c.larg, 0.62), r: limita(R / c.larg, 0.07, 0.2) });
     };
 
     /* ---------- passagem de uma câmera para a outra ---------- */
@@ -3143,7 +3269,7 @@ return api;
       if (!c.caixa) return k;
       const b = c.caixa;
       const cabe = Math.min((largTela - 6) / (b.x1 - b.x0), (altTela - 12) / (b.y1 - b.y0));
-      if (cabe < k && cabe > k * 0.975) return k; // falta pouco: melhor a foto cobrir a tela inteira
+      if (cabe < k && cabe > k * 0.95) return k; // falta só a folga da beirada: melhor a foto cobrir a tela inteira
       return limita(cabe, Math.min(k, Math.min(largTela / c.larg, altTela / c.alt)), k * 1.5);
     };
     const recorte = (c, e) => { const l = largTela / e.esc, a = altTela / e.esc; return { x: e.x - l / 2, y: e.y - a / 2, l, a }; };
@@ -3168,7 +3294,7 @@ return api;
       const q = c.projeta(g.x, g.y + 0.5, g.z);
       const k = cobre(c);
       // a pessoa fica com uns 58 pontos de altura, dentro do que a imagem aguenta
-      if (!mao) e.esc = limita(58 / (0.95 * g.esc * q.f), c.nome === 'geral' ? k * 1.9 : k, k * (c.nome === 'geral' ? 2.6 : 2));
+      if (!mao) e.esc = limita(64 / (0.95 * g.esc * q.f), c.nome === 'geral' ? k * 1.9 : k, k * (c.nome === 'geral' ? 2.6 : 2));
       e.x = q.x;
       e.y = q.y - (altTela / e.esc) * 0.08;
       return prende(c, e);
@@ -3188,6 +3314,7 @@ return api;
       if (tem) f.uso = ++conta;
       uFoto.value = tem ? f.foto : branco;
       uFundo.tAgua.value = tem && f.agua ? f.agua : branco;
+      uFundo.tBorrao.value = tem && f.borrao ? f.borrao : branco;
       uFundo.uOnda.value = tem && f.agua && !jogo.quieto ? 1 : 0;
       const alvo = c.projeta(...(ativa === 'geral' ? [0, 1, 0] : c.alvo));
       uPxm.value = Math.max(4, alvo.f * atual.esc);
@@ -3224,59 +3351,66 @@ return api;
         } catch (e) { corteEm = -1e9; }
       }
       ativa = n;
+      crava = true;
       sujo = true;
     };
 
     /* ---------- o filme de quem anda ---------- */
     const JUNTA = 0.3; // sobra nas pontas do trecho de cada câmera
+    const TOMADA = 850; // ms: nenhuma tomada dura menos do que isso no meio da caminhada
+    /**
+     * As tomadas de uma caminhada, no máximo três: uma câmera só, se ela vê tudo; senão começa de perto,
+     * passa pela vista geral e termina de perto na chegada. Trecho rápido demais perde o começo de perto.
+     */
     const planoDe = (sA, sB, dura, noFim) => {
       const dir = sB >= sA ? 1 : -1;
+      const d = Math.max(0.01, Math.abs(sB - sA));
+      const naPraca = noFim && dir > 0 && cams.chegada && !(fotos.get('chegada') && fotos.get('chegada').estado === 'falhou');
       const nomes = perto.filter((n) => n !== 'chegada' && !(fotos.get(n) && fotos.get(n).estado === 'falhou'));
+      const tudo = [{ cam: 'geral', a: sA, b: sB }];
+      if (!nomes.length && !naPraca) return tudo;
       const minS = Math.min(...nomes.map((n) => cams[n].s0)), maxS = Math.max(...nomes.map((n) => cams[n].s1));
-      const faixa = (n) => { const c = cams[n]; return [c.s0 <= minS ? -99 : c.s0 + JUNTA, c.s1 >= maxS ? 999 : c.s1 - JUNTA]; };
-      const segs = [];
-      let s = sA;
-      for (let volta = 0; volta < 20; volta++) {
-        let melhor = null, ate = 0;
-        nomes.forEach((n) => { const [a, b] = faixa(n); if (s >= a && s <= b) { const q = dir > 0 ? b : a; if (melhor === null || (q - ate) * dir > 0) { melhor = n; ate = q; } } });
-        if (!melhor) return [{ cam: 'geral', a: sA, b: sB }];
-        const f = (ate - sB) * dir >= 0 ? sB : ate;
-        segs.push({ cam: melhor, a: s, b: f });
-        if (f === sB) break;
-        s = f + dir * 0.01;
+      const de = (n) => (cams[n].s0 <= minS ? -99 : cams[n].s0 + JUNTA), ate = (n) => (cams[n].s1 >= maxS ? 999 : cams[n].s1 - JUNTA);
+      const ve = (n, s) => s >= de(n) && s <= ate(n);
+      /** Quão bem a câmera mostra quem está em s: grande e longe das beiradas da foto. */
+      const mostra = (n, s) => {
+        const p = traco.naTrilha(s, 0), c = cams[n], q = c.projeta(p.x, p.y + 0.7, p.z);
+        return q.d < 0.5 ? 0 : Math.sqrt(q.f / c.alt) * limita(Math.min(q.x, c.larg - q.x) / c.larg / 0.2, 0.01, 1) * limita(Math.min(q.y, c.alt - q.y) / c.alt / 0.16, 0.01, 1);
+      };
+      const anda = (s) => (s - sA) * dir; // metros andados até s
+      const pior = (lista, nota) => lista.reduce((m, n) => (m === null || nota(n) > nota(m) ? n : m), null);
+      if (!naPraca) { const uma = pior(nomes.filter((n) => ve(n, sA) && ve(n, sB)), (n) => Math.min(mostra(n, sA), mostra(n, sB) * 0.8)); if (uma) return [{ cam: uma, a: sA, b: sB }]; }
+      const entrada = (n) => anda(dir > 0 ? de(n) : ate(n)), saida = (n) => anda(dir > 0 ? ate(n) : de(n));
+      const ult = naPraca ? 'chegada' : pior(nomes.filter((n) => ve(n, sB)), (n) => mostra(n, sB));
+      const pri = pior(nomes.filter((n) => ve(n, sA)), (n) => Math.min(saida(n), d * 0.4) + mostra(n, sA));
+      if (!ult && !pri) return tudo;
+      const min = (TOMADA / Math.max(1, dura)) * d; // metros que cabem numa tomada curta
+      const ponto = (m) => sA + dir * m;
+      const monta = (partes) => { let a = sA; return partes.filter((p) => p[1] > 0).map(([cam, m], i, l) => { const b = i === l.length - 1 ? sB : ponto(m); const g = { cam, a, b }; a = b; return g; }); };
+      const entra = ult ? limita(naPraca ? anda(cams.chegada.s0 + JUNTA) : entrada(ult), 0, d * 0.98) : d;
+      const sai = pri ? Math.min(d, saida(pri)) : 0;
+      if (!ult) return sai > min && d - sai > min * 0.6 ? monta([[pri, sai], ['geral', d]]) : tudo;
+      if (entra <= 0.01) return [{ cam: ult, a: sA, b: sB }];
+      if (sai >= entra) { // a primeira entrega direto para a última
+        const m = limita(d * 0.5, entra, sai);
+        if (m >= min * 0.8) return monta([[pri, m], [ult, d]]);
       }
-      const ms = (g) => (Math.abs(g.b - g.a) / Math.max(0.01, Math.abs(sB - sA))) * dura;
-      // um resto curto no fim fica na câmera anterior
-      if (segs.length > 1 && !noFim) { const u = segs[segs.length - 1]; if (ms(u) < 650 && Math.abs(u.b - u.a) < 1.6) { segs.pop(); segs[segs.length - 1].b = u.b; } }
-      if (noFim && cams.chegada && dir > 0) {
-        const c0 = Math.max(cams.chegada.s0 + JUNTA, sA);
-        const antesDele = segs.filter((g) => g.a < c0 - 0.5);
-        if (antesDele.length) antesDele[antesDele.length - 1].b = Math.min(antesDele[antesDele.length - 1].b, c0);
-        segs.length = 0;
-        segs.push(...antesDele, { cam: 'chegada', a: antesDele.length ? c0 : sA, b: sB });
-      }
-      if (segs.length > 1 && segs.some((g) => ms(g) < 600)) {
-        // rápido demais para tantos cortes: junta em uma ou fica na geral, acompanhando
-        const ult = segs[segs.length - 1];
-        return noFim && ms(ult) > 450 ? [{ cam: 'geral', a: sA, b: ult.a }, ult] : [{ cam: 'geral', a: sA, b: sB }];
-      }
-      return segs;
+      const fimEm = Math.max(entra, d - Math.max(d * 0.4, min));
+      let comeco = pri ? Math.min(sai, Math.max(d * 0.34, min), fimEm - min) : 0;
+      if (comeco < min * 0.8) comeco = 0;
+      return monta([[pri, comeco], ['geral', fimEm], [ult, d]]);
     };
-    let filme = null; // {v: viagem, trechos:[{eq, ini, fim, sA, sB, u..., segs}]}
+    let filme = null; // {v: viagem, lista:[{eq, ini, fim, sA, sB, u..., segs}], astro: quem o filme acompanha, cams: câmeras de perto do filme}
     let voltaEm = 0; // hora de voltar à geral depois do filme
     const PASSO = (Gente.PASSO || 0.74);
-    const preparaFilme = (v, agora) => {
+    const preparaFilme = (v) => {
       const casaDe = jogo.peoes.map((p) => p.casa);
       const primeiro = v.movimentos[0];
       if (primeiro) casaDe[primeiro.eq] = primeiro.de;
-      const trechos = v.movimentos.map((m) => {
-        const saltos = v.saltos.filter((s) => s.eq === m.eq && !s.usado);
-        return { m, saltos };
-      });
       // cada movimento fica com os próprios saltos, na ordem
       let k = 0;
       const lista = [];
-      trechos.forEach(({ m }) => {
+      v.movimentos.forEach((m) => {
         const n = Math.abs(m.para - m.de);
         const meus = v.saltos.slice(k, k + n);
         k += n;
@@ -3285,15 +3419,20 @@ return api;
         casaDe[m.eq] = m.para;
         const juntos = casaDe.map((c, i) => (c === m.para ? i : -1)).filter((i) => i >= 0);
         const [u, w] = lugares(traco, m.para, juntos.length).v[juntos.indexOf(m.eq)];
-        const ini = meus[0].ini, fimT = meus[n - 1].fim;
         const noFim = m.para === traco.casas;
         lista.push({
-          eq: m.eq, ini, fim: fimT, sA: A.s, sB: B.s, uA: null, uB: noFim ? 0 : u, noFim,
+          eq: m.eq, ini: meus[0].ini, fim: meus[n - 1].fim, sA: A.s, sB: B.s, uA: null, uB: noFim ? 0 : u, noFim,
           x: B.x + B.nx * u + B.tx * w, z: B.z + B.nz * u + B.tz * w, y: B.topo, vB: noFim ? 0 : w,
-          de: m.de, para: m.para, segs: jogo.quieto ? [] : planoDe(A.s, B.s, fimT - ini, noFim), partiu: false,
+          de: m.de, para: m.para, segs: [], partiu: false,
         });
       });
-      return { v, lista };
+      // o filme é de uma pessoa só: quem acertou ou, sem essa informação, quem anda por último. Os outros andam na vista geral
+      let astro = -1;
+      lista.forEach((t, i) => { if (t.eq === v.destaque) astro = i; });
+      if (astro < 0) astro = lista.length - 1;
+      lista.forEach((t, i) => { if (!jogo.quieto && i <= astro) t.segs = i < astro ? [{ cam: 'geral', a: t.sA, b: t.sB }] : planoDe(t.sA, t.sB, t.fim - t.ini, t.noFim); });
+      const a = lista[astro];
+      return { v, lista, astro: a ? a.eq : null, cams: a ? [...new Set(a.segs.map((g) => g.cam))].filter((n) => n !== 'geral') : [] };
     };
     const ondeAnda = (tr, q) => {
       const s = mistura(tr.s0, tr.sB + tr.vB, q);
@@ -3317,9 +3456,29 @@ return api;
     let proximoFogo = 6;
     let sorteFogo = sorteador(2027);
 
-    /** Põe cada pessoinha no lugar. Devolve true se alguém está andando ou festejando. */
-    const poeGente = (agora, dt) => {
-      const c = cams[ativa];
+    /** Altura de cada um: natural de perto; na vista geral, bem maior, até onde não cobre quem está ao lado. */
+    const NA_GERAL = 50; // pontos
+    const medidas = () => {
+      const c = cams[ativa], longe = ativa === 'geral';
+      const pes = gente.map((g) => c.projeta(g.x, g.y, g.z));
+      gente.forEach((g, i) => {
+        const p = jogo.peoes[i];
+        let folga = 9, vizinhos = 1; // vizinhos na mesma casa não se tocam
+        jogo.peoes.forEach((q, j) => { if (j !== i && q.casa === p.casa) { vizinhos++; folga = Math.min(folga, Math.hypot(q.alvo.x - p.alvo.x, q.alvo.z - p.alvo.z)); } });
+        const natural = Math.min(p.casa === traco.casas && ativa === 'chegada' ? (vizinhos > 3 ? 1.22 : 1.5) : 1, g.andando ? 1.5 : folga / 0.45); // na praça cabe gente maior
+        g.folga = g.andando ? 9 : folga;
+        const pm = pes[i].f * atual.esc; // pontos por metro ali
+        g.pm = pm;
+        if (!longe) { g.quer = natural; return; }
+        let h = Math.max(NA_GERAL, natural * 0.95 * pm);
+        if (!g.andando) pes.forEach((q, j) => { if (j !== i && !gente[j].andando) h = Math.min(h, Math.max(Math.abs(q.x - pes[i].x) / 0.40, Math.abs(q.y - pes[i].y) / 0.60) * atual.esc); });
+        h = Math.max(h, vizinhos > 4 ? 25 : vizinhos > 1 ? 30 : 34); // mais do que isso ninguém encolhe
+        g.quer = limita(h / (0.95 * pm), Math.min(natural, 1), 2.7);
+      });
+    };
+    const corLuz = new THREE.Color();
+    /** Põe cada pessoinha no lugar. Devolve quem está andando, se houver, e se alguém se mexe. */
+    const poeGente = (agora, dt, deUmaVez) => {
       const viagem = jogo.viagem || null;
       const d = viagem ? agora - viagem.inicio : 0;
       let vivo = false;
@@ -3327,8 +3486,8 @@ return api;
       jogo.peoes.forEach((p, i) => {
         const g = gente[i];
         g.andando = false;
-        let x = p.x, y = p.chao, z = p.z, esc = p.esc;
-        let dirX = 0, dirZ = 0;
+        g.dirX = g.dirZ = 0;
+        let x = p.x, y = p.chao, z = p.z;
         const tr = filme && filme.v === viagem && viagem ? filme.lista.find((q) => q.eq === i && d < q.fim && d >= q.ini) : null;
         if (tr) {
           if (!tr.partiu) {
@@ -3344,7 +3503,7 @@ return api;
           const f = limita((d - tr.ini) / (tr.fim - tr.ini), 0, 1);
           const q = mistura(f, f * f * (3 - 2 * f), 0.35);
           const o = ondeAnda(tr, q);
-          x = o.x; y = o.y; z = o.z; dirX = o.tx; dirZ = o.tz;
+          x = o.x; y = o.y; z = o.z; g.dirX = o.tx; g.dirZ = o.tz;
           tr.s = o.s;
           const andou = Math.abs(q * o.total - tr.feito);
           tr.feito = q * o.total;
@@ -3353,17 +3512,19 @@ return api;
           g.andando = true;
           andante = tr;
           vivo = true;
-          if (f > 0.97 && tr.noFim) g.alegre = agora + 5000;
+          if (f > 0.97 && filme.astro === i) g.alegre = agora + (tr.noFim ? 5000 : 2200); // quem acertou comemora
         }
-        // de longe, a pessoa cresce para continuar visível; em casa cheia, menos
-        const pm = c.projeta(x, y + 0.5, z).f * atual.esc;
-        const cresce = limita(36 / (0.95 * Math.max(1, pm)), 1, 1.9);
-        const quer = esc * mistura(Math.min(cresce, 1.32), cresce, suave(0.62, 0.95, esc));
-        g.esc = g.esc === 1 && g.ry === null ? quer : mistura(g.esc, quer, 1 - Math.exp(-dt * 9));
-        if (sujo && !vivo) g.esc = quer;
-        const rumo = g.andando ? Math.atan2(dirX, dirZ) : Math.atan2(c.pos[0] - x, c.pos[2] - z) + (i % 2 ? 0.28 : -0.28);
-        g.ry = g.ry === null || jogo.quieto ? rumo : vira(g.ry, rumo, 1 - Math.exp(-dt * (g.andando ? 14 : 6)));
         g.x = x; g.y = y; g.z = z;
+      });
+      medidas();
+      const c = cams[ativa];
+      const firme = deUmaVez || crava || jogo.quieto || (sujo && !vivo);
+      jogo.peoes.forEach((p, i) => {
+        const g = gente[i];
+        const { x, y, z } = g;
+        g.esc = firme || g.ry === null ? g.quer : mistura(g.esc, g.quer, 1 - Math.exp(-dt * 6));
+        const rumo = g.andando ? Math.atan2(g.dirX, g.dirZ) : Math.atan2(c.pos[0] - x, c.pos[2] - z) + (i % 2 ? 0.28 : -0.28);
+        g.ry = g.ry === null || jogo.quieto || (deUmaVez && !g.andando) ? rumo : vira(g.ry, rumo, 1 - Math.exp(-dt * (g.andando ? 14 : 6)));
         const b = g.b;
         b.grupo.position.set(x, y, z);
         b.grupo.rotation.y = g.ry;
@@ -3371,55 +3532,92 @@ return api;
         const alegre = !g.andando && (agora < g.alegre || (festa && p.casa === traco.casas));
         if (g.andando) b.anda(g.fase);
         else if (alegre) { b.festeja(agora / 1000 + i * 0.4); vivo = vivo || agora < g.alegre; } else b.para(agora / 1000 + i * 1.7);
-        // disco e sombra; vizinhos na mesma casa não se tocam
-        let folga = 9;
-        jogo.peoes.forEach((q, j) => { if (j !== i && q.casa === p.casa) folga = Math.min(folga, Math.hypot(q.alvo.x - p.alvo.x, q.alvo.z - p.alvo.z)); });
-        const r = g.andando ? 0.32 * g.esc : Math.min(0.34 * g.esc, folga * 0.48);
+        luzNaFoto(x, y, z, corLuz);
+        if (firme) g.luz.copy(corLuz); else g.luz.lerp(corLuz, 1 - Math.exp(-dt * 5));
+        if (b.material) b.material.color.copy(g.luz);
+        /* no chão: anel, sombra de contato e a sombra comprida, para o lado oposto ao do poste */
+        const vez = jogo.vez === i;
+        const r = Math.min(0.31 * g.esc, traco.compr * 0.5, traco.larg * 0.41, g.folga * 0.5) * (vez && !jogo.quieto ? 1.03 + 0.05 * Math.sin(tAgua * 4.2) : 1);
         g.disco.position.set(x, y + 0.03, z);
-        g.disco.scale.set(r, 1, r);
-        g.sombra.position.set(x + 0.13 * g.esc, y + 0.025, z - 0.04);
-        g.sombra.scale.set(r * 1.75, 1, r * 1.35);
+        g.disco.scale.set(r * 2, 1, r * 2);
+        const uA = g.disco.material.uniforms;
+        uA.uFio.value = limita(1.15 / Math.max(1, r * g.pm), 0.055, 0.19);
+        uA.uVez.value = vez ? 1 : 0;
+        if (vez) uA.uFio.value *= 1.5;
+        uA.uFase.value = jogo.quieto ? 0.4 : (tAgua * 0.62) % 1;
+        const pl = posteDe(x, z), h = 0.95 * g.esc;
+        const comp = limita((Math.min(h, 1.5) * pl.d) / (ALTO_POSTE - Math.min(h, 1.5) * 0.75), 0.75 * h, 1.4 * h);
+        const sx = ((x - pl.x) / (pl.d || 1)) * comp, sz = ((z - pl.z) / (pl.d || 1)) * comp;
+        if (firme || !g.sombraV) g.sombraV = [sx, sz]; else { const q = 1 - Math.exp(-dt * 7); g.sombraV[0] += (sx - g.sombraV[0]) * q; g.sombraV[1] += (sz - g.sombraV[1]) * q; }
+        const [vx, vz] = g.sombraV, cv = Math.max(0.05, Math.hypot(vx, vz));
+        g.sombra.position.set(x + vx / 2, y + 0.025, z + vz / 2);
+        g.sombra.rotation.y = Math.atan2(vx, vz);
+        g.sombra.scale.set(0.34 * g.esc, 1, cv / 2);
+        g.sombra.material.uniforms.uForca.value = 0.9 * limita(1.25 - pl.d / 7, 0.5, 1);
         g.raio = r;
         g.topo = 0.95 * g.esc;
       });
-      const vez = jogo.vez === null ? null : gente[jogo.vez];
-      halo.visible = !!vez;
-      if (vez) { const r = vez.raio * (1.0 + 0.05 * Math.sin(tAgua * 3.2)); halo.position.set(vez.x, vez.y + 0.028, vez.z); halo.scale.set(r, 1, r); }
+      const foco = gente[olhado !== null && ativa !== 'geral' ? olhado : jogo.vez !== null ? jogo.vez : 0] || gente[0];
+      const pf = posteDe(foco.x, foco.z);
+      poste.position.set(((pf.x - foco.x) / (pf.d || 1)) * 5, 4.2, ((pf.z - foco.z) / (pf.d || 1)) * 5 + 1.5);
       return { vivo, andante };
     };
 
+    /**
+     * Cada plaquinha experimenta lugares em volta da cabeça e fica com o mais barato: longe das outras plaquinhas,
+     * das pessoas e dos números. O lugar de antes tem desconto, para ela não ficar pulando.
+     */
+    const LUGARES_P = [];
+    [0, 7, 15, 24, 34, 46].forEach((d) => [0, 18, -18, 36, -36, 54, -54, 74, -74].forEach((g) => { if (d || !g) LUGARES_P.push([Math.sin((g * Math.PI) / 180), -Math.cos((g * Math.PI) / 180), d]); }));
+    LUGARES_P.push([1, -0.1, 3], [-1, -0.1, 3], [1, -0.1, 14], [-1, -0.1, 14]);
+    const cobreRet = (x, y, r, q) => Math.max(0, Math.min(x + r, q.x1) - Math.max(x - r, q.x0)) * Math.max(0, Math.min(y + r, q.y1) - Math.max(y - r, q.y0));
+    const lado = (ax, ay, bx, by, cx, cy) => (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+    const cruza = (ax, ay, bx, by, cx, cy, dx, dy) => lado(ax, ay, bx, by, cx, cy) * lado(ax, ay, bx, by, dx, dy) < 0 && lado(cx, cy, dx, dy, ax, ay) * lado(cx, cy, dx, dy, bx, by) < 0;
+    let crava = true; // sem deslizar neste quadro (a câmera acabou de cortar)
     const poePlacas = () => {
       const P = placas.geometry.attributes.position.array, U = placas.geometry.attributes.uv.array;
-      const L = largTela, A = altTela;
+      const L = largTela, A = altTela, c = cams[ativa];
+      const naTela = (x, y, z) => { v3.set(x, y, z).project(camera); return { x: (v3.x * 0.5 + 0.5) * L, y: (0.5 - v3.y * 0.5) * A, z: v3.z }; };
       const pts = gente.map((g, i) => {
-        v3.set(g.x, g.y + g.topo, g.z).project(camera);
-        const nx = v3.x, ny = v3.y, nz = v3.z; // `projeta` usa o mesmo vetor
+        const q = naTela(g.x, g.y + g.topo, g.z), pe = naTela(g.x, g.y, g.z);
         const vez = jogo.vez === i;
-        const f = cams[ativa].projeta(g.x, g.y, g.z).f * atual.esc * g.topo; // altura da pessoa, em pontos
-        const r = limita(f * 0.3, 11.5, 19) + (vez ? 2.5 : 0);
-        const x = (nx * 0.5 + 0.5) * L, y = (0.5 - ny * 0.5) * A;
-        return { i, r, vez, ax: x, ay: y, x: x + (i - (nEq - 1) / 2) * 0.01, y: y - r - 4, ox: x, oy: y - r - 4, fora: nz > 1 || x < -30 || x > L + 30 || y < -10 || y > A + 60 };
+        const f = Math.max(4, pe.y - q.y); // altura da pessoa, em pontos
+        const r = limita(f * 0.27, 11, ativa === 'geral' ? 12.5 : 17) + (vez ? 3 : 0);
+        return { i, r, vez, ax: q.x, ay: q.y, x: q.x, y: q.y - r - 4, corpo: { x0: q.x - f * 0.17, x1: q.x + f * 0.17, y0: q.y, y1: pe.y }, cara: { x0: q.x - f * 0.12, x1: q.x + f * 0.12, y0: q.y - 1, y1: q.y + f * 0.22 }, fora: q.z > 1 || q.x < -30 || q.x > L + 30 || q.y < -10 || q.y > A + 60 };
       });
       const dentro = pts.filter((p) => !p.fora);
-      dentro.forEach((p) => {
-        dentro.forEach((q) => { if (q !== p && jogo.peoes[q.i].casa === jogo.peoes[p.i].casa && Math.abs(q.ax - p.ax) < 70 && Math.abs(q.ay - p.ay) < 70) p.oy = Math.min(p.oy, q.ay - p.r - 4); });
-        p.y = p.oy;
+      const nums = [];
+      letreiros.forEach((l) => {
+        const q = naTela(l.x, l.y, l.z);
+        if (q.z > 1 || q.x < -30 || q.x > L + 30 || q.y < -30 || q.y > A + 30) return;
+        const m = c.projeta(l.x, l.y, l.z).f * atual.esc * 0.5;
+        nums.push({ x0: q.x - m, x1: q.x + m, y0: q.y - m * 0.6, y1: q.y + m * 0.6 });
       });
-      for (let k = 0; k < 40; k++) {
-        for (let a = 0; a < dentro.length; a++) for (let b = a + 1; b < dentro.length; b++) {
-          const p = dentro[a], q = dentro[b];
-          let dx = q.x - p.x, dy = (q.y - p.y) || 0.01;
-          const d = Math.hypot(dx, dy) || 0.01, falta = p.r + q.r + 1.5 - d;
-          if (falta <= 0) continue;
-          dx /= d; dy /= d;
-          p.x -= dx * falta * 0.5; p.y -= dy * falta * 0.5; q.x += dx * falta * 0.5; q.y += dy * falta * 0.5;
-        }
-        dentro.forEach((p) => {
-          if (k < 28) { p.x += (p.ox - p.x) * 0.06; p.y += (p.oy - p.y) * 0.06; }
-          p.y = Math.min(p.y, p.ay - p.r * 0.9); // nunca em cima do próprio rosto
-          p.x = limita(p.x, p.r + 1, L - p.r - 1); p.y = Math.max(p.y, p.r + 1);
+      const postas = [];
+      dentro.slice().sort((a, b) => (b.vez - a.vez) || a.ay - b.ay).forEach((p) => {
+        const g = gente[p.i];
+        const area = 4 * p.r * p.r;
+        let melhor = 0, menor = 1e9;
+        LUGARES_P.forEach(([dx, dy, d], k) => {
+          const x = limita(p.ax + dx * (p.r + 4 + d), p.r + 1, L - p.r - 1), y = Math.max(p.r + 1, p.ay + dy * (p.r + 4 + d));
+          let custo = d * 0.35 + Math.abs(dx) * 2 - (g.lugarP === k ? 6 : 0);
+          for (const q of postas) if (cruza(p.ax, p.ay, x, y, q.ax, q.ay, q.x, q.y)) custo += 45; // hastes que se cruzam confundem de quem é cada uma
+          for (const q of postas) { const falta = p.r + q.r + 1.5 - Math.hypot(q.x - x, q.y - y); if (falta > 0) custo += 60 + falta * 12; }
+          for (const q of dentro) { if (q !== p) custo += (cobreRet(x, y, p.r, q.corpo) / area) * 80 + (cobreRet(x, y, p.r, q.cara) / area) * 260; else custo += (cobreRet(x, y, p.r * 0.9, p.cara) / area) * 200; }
+          for (const q of nums) custo += (cobreRet(x, y, p.r, q) / area) * 26;
+          if (custo < menor) { menor = custo; melhor = k; }
         });
-      }
+        g.lugarP = melhor;
+        const [dx, dy, d] = LUGARES_P[melhor];
+        p.x = limita(p.ax + dx * (p.r + 4 + d), p.r + 1, L - p.r - 1); p.y = Math.max(p.r + 1, p.ay + dy * (p.r + 4 + d));
+        postas.push({ x: p.x, y: p.y, r: p.r, ax: p.ax, ay: p.ay });
+        const ox = p.x - p.ax, oy = p.y - p.ay; // desliza até o lugar escolhido
+        if (crava || jogo.quieto || !g.desvio) g.desvio = [ox, oy];
+        else { g.desvio[0] += (ox - g.desvio[0]) * 0.2; g.desvio[1] += (oy - g.desvio[1]) * 0.2; }
+        p.x = p.ax + g.desvio[0]; p.y = p.ay + g.desvio[1];
+      });
+      pts.forEach((p) => { if (p.fora) gente[p.i].desvio = null; });
+      crava = false;
       const X = (x) => (x / L) * 2 - 1, Y = (y) => 1 - (y / A) * 2;
       const poe = (n, qs, us) => qs.forEach(([x, y], j) => { P[n * 12 + j * 3] = X(x); P[n * 12 + j * 3 + 1] = Y(y); U[n * 8 + j * 2] = us[j][0]; U[n * 8 + j * 2 + 1] = us[j][1]; });
       const haste = [[-1, 0], [-1, 0], [-1, 0], [-1, 0]];
@@ -3443,7 +3641,8 @@ return api;
       poePlacas();
       uFundo.uT.value = tAgua;
       fogos.u.uT.value = relogioFogo;
-      fogos.u.uEsc.value = altTela * pontoPx * 0.5 * camera.projectionMatrix.elements[5];
+      fogos.u.uTela.value.set(largTela * pontoPx, altTela * pontoPx);
+      { const r = recorte(cams[ativa], atual); fogos.u.uHoriz.value = 1 - ((morros(cams[ativa]) - r.y) / r.a) * 2; }
       fogos.u.uDpr.value = pontoPx;
       pedraLisa.visible = uTem.value < 0.999;
       renderer.render(cena, camera);
@@ -3472,6 +3671,7 @@ return api;
       perto.forEach((n) => { if (n === 'chegada') return; const c = cams[n]; const m = Math.abs((c.s0 + c.s1) / 2 - s); if (s >= c.s0 && s <= c.s1 && m < dist) { dist = m; melhor = n; } });
       return melhor;
     };
+    let esperadas = ['geral'];
     const paraGeral = () => { modoCam = 'geral'; mao = false; olhado = null; };
     prepara('geral');
 
@@ -3493,6 +3693,29 @@ return api;
         sujo = true;
       },
       acorda(agora) { ultimaAtividade = agora; sujo = true; },
+      /** Alguém vai andar: já pede as imagens do filme. */
+      antecipa(movs, destaque) {
+        const m = movs.find((q) => q.eq === destaque) || movs[movs.length - 1];
+        if (!m || jogo.quieto || m.de === m.para) { esperadas = ['geral']; return; }
+        const n = Math.abs(m.para - m.de);
+        const segs = planoDe(traco.lista[m.de].s, traco.lista[m.para].s, Math.min(5000, n * 300), m.para === traco.casas);
+        esperadas = ['geral'].concat(segs.length ? [segs[0].cam] : []);
+        segura = segs.map((g) => g.cam);
+        segura.forEach(prepara);
+      },
+      /** As imagens do começo do filme já estão na placa (ou não virão)? */
+      pronto: () => esperadas.every((n) => { const f = fotos.get(n); return !!f && f.estado !== 'vindo'; }),
+      /** O tabuleiro fechou: devolve a memória das câmeras de perto. */
+      dorme() {
+        if (modoCam !== 'festa') { paraGeral(); ativa = 'geral'; }
+        filme = null; voltaEm = 0; segura = []; crava = true; pano.visible = false; corteEm = -1e9;
+        [...fotos.keys()].forEach((n) => { if (n !== 'geral' && n !== ativa) soltaFoto(n); });
+        if (copiaTela) { copiaTela.dispose(); copiaTela = null; }
+        numerosDe = '';
+        if (medida) { poeGeral(cams[ativa], meta); Object.assign(atual, meta); }
+        sujo = true;
+      },
+      perdido: () => { try { return renderer.getContext().isContextLost(); } catch (e) { return true; } },
       foca(i, jaEstava, semFilme) {
         if (jogo.viagem && i !== null && !semFilme) return; // andando: quem manda é o filme
         if (i === null || semFilme || jogo.quieto) paraGeral();
@@ -3536,22 +3759,24 @@ return api;
 
         /* filme de quem anda */
         const v = jogo.viagem || null;
-        if (v && (!filme || filme.v !== v)) { filme = preparaFilme(v, agora); if (!jogo.quieto) { modoCam = 'filme'; mao = false; } }
-        const { vivo, andante } = poeGente(agora, dt);
+        if (v && (!filme || filme.v !== v)) { filme = preparaFilme(v); if (!jogo.quieto) { modoCam = 'filme'; mao = false; } }
+        const { vivo, andante } = poeGente(agora, dt, false);
         let quer = 'geral';
         segura = [];
         if (modoCam === 'filme') {
           if (andante) {
-            olhado = andante.eq;
-            const s = limita(andante.s, Math.min(andante.sA, andante.sB), Math.max(andante.sA, andante.sB));
-            const dir = andante.sB >= andante.sA ? 1 : -1;
-            const k = Math.max(0, andante.segs.findIndex((g) => (g.b - s) * dir >= -0.001));
-            quer = andante.segs[k] ? andante.segs[k].cam : 'geral';
-            const depois = andante.segs[k + 1] || (filme.lista[filme.lista.indexOf(andante) + 1] || { segs: [] }).segs[0];
-            segura = [quer].concat(depois ? [depois.cam] : []);
+            const doAstro = andante.eq === filme.astro;
+            olhado = filme.astro;
+            if (andante.segs.length) {
+              const s = limita(andante.s, Math.min(andante.sA, andante.sB), Math.max(andante.sA, andante.sB));
+              const dir = andante.sB >= andante.sA ? 1 : -1;
+              const k = Math.max(0, andante.segs.findIndex((g) => (g.b - s) * dir >= -0.001));
+              quer = andante.segs[k].cam;
+            } else quer = doAstro ? 'geral' : ativa; // quem anda depois do astro não puxa a câmera
+            segura = filme.cams.concat(quer === 'geral' ? [] : [quer]);
             segura.forEach(prepara);
-            voltaEm = agora + (andante.noFim ? 2600 : 950);
-          } else if (agora < voltaEm || v) quer = ativa;
+            voltaEm = agora + (andante.noFim ? 3200 : 2400); // fica com quem acertou
+          } else if (agora < voltaEm || v) { quer = ativa; if (filme) segura = filme.cams; }
           else paraGeral();
         } else if (modoCam === 'peao' && olhado !== null) { quer = camDe(olhado); prepara(quer); segura = [quer]; } else if (modoCam === 'festa') quer = cams.chegada ? 'chegada' : 'geral';
         else if (modoCam === 'livre') quer = ativa;
@@ -3564,11 +3789,12 @@ return api;
           quer = serve ? ativa : 'geral';
         }
         const cortou = quer !== ativa;
-        if (cortou) corta(quer, agora);
+        if (cortou) { corta(quer, agora); poeGente(agora, 0, true); }
 
         /* enquadramento */
         const c = cams[ativa];
-        const seguindo = olhado !== null && (modoCam === 'filme' || modoCam === 'peao') && !(modoCam === 'filme' && ativa === 'chegada');
+        // no filme, a geral aparece inteira; só acompanha de perto nela quando não há nenhuma câmera de perto
+        const seguindo = olhado !== null && (modoCam === 'peao' || (modoCam === 'filme' && ativa !== 'chegada' && (ativa !== 'geral' || (!!filme && !filme.cams.length))));
         if (seguindo) poePerto(c, gente[olhado], meta);
         else if (!mao && modoCam !== 'livre') poeGeral(c, meta);
         let camAnda = false;
@@ -3601,7 +3827,8 @@ return api;
         if (festa) {
           const L = festa.roteiro.lista;
           if (jogo.quieto) {
-            if (festa.i === 0) { // um quadro parado e bonito
+            const espera = cams.chegada && ativa !== 'chegada' && !(fotos.get('chegada') && fotos.get('chegada').estado === 'falhou') && agora - festa.t0 < 4000;
+            if (festa.i === 0 && !espera) { // um quadro parado e bonito, já na câmera da chegada
               festa.i = 1;
               [[-0.75, 0.75, 0.2, 'peonia', 0.62], [0.72, 0.9, 0.22, 'salgueiro', 0.95], [-0.15, 1, 0.15, 'peonia', 0.5], [0.9, 0.4, 0.14, 'peonia', 0.45], [-0.95, 0.3, 0.15, 'palmeira', 0.8]].forEach((f, k) => soltaNoCeu(10 - f[4], f[0], f[1], f[2], f[3], [1, 3, 2, 5, 0][k], 3, 11 + k));
               relogioFogo = 10;
@@ -3612,7 +3839,7 @@ return api;
             const aqui = ativa === 'chegada' || !cams.chegada || relogioFogo > 1.2;
             while (festa.i < L.length && L[festa.i].t <= relogioFogo + 0.9) {
               const f = L[festa.i++];
-              if (aqui || f.t > relogioFogo) soltaNoCeu(Math.max(f.t, relogioFogo + 0.1), limita(f.x / 8.5, -1, 1), limita((f.y - 8.2) / 4.4, 0, 1), 0.1 + f.raio * 0.04, f.tipo, festa.i * 3, festa.i * 5 + 2, f.semente);
+              if (aqui || f.t > relogioFogo) soltaNoCeu(Math.max(f.t, relogioFogo + 0.1), limita(f.x / 8.5, -1, 1), limita((f.y - 8.2) / 4.4, 0, 1), (0.1 + f.raio * 0.04) * (0.72 + ((festa.i * 7) % 5) * 0.14), f.tipo === 'peonia' && festa.i % 3 === 0 ? 'crisantemo' : f.tipo, festa.i * 3, festa.i * 5 + 2, f.semente);
             }
             comFogo = true;
             if (relogioFogo > festa.roteiro.fim) { festa = null; }
@@ -3622,13 +3849,13 @@ return api;
           relogioFogo += dt;
           if (relogioFogo > proximoFogo) {
             proximoFogo = relogioFogo + 5 + sorteFogo() * 6;
-            if ((ativa === 'geral' || ativa === 'chegada') && pronta(ativa)) for (let k = 0, n = 1 + (sorteFogo() > 0.55 ? 1 : 0); k < n; k++) soltaNoCeu(relogioFogo + 0.9 + k * 0.5, sorteFogo() * 2 - 1, sorteFogo(), 0.1 + sorteFogo() * 0.05, ['peonia', 'salgueiro', 'aro', 'palmeira'][Math.floor(sorteFogo() * 4)], Math.floor(sorteFogo() * 8), Math.floor(sorteFogo() * 8), 1 + Math.floor(sorteFogo() * 1e6));
+            if ((ativa === 'geral' || ativa === 'chegada') && pronta(ativa)) for (let k = 0, n = 1 + (sorteFogo() > 0.55 ? 1 : 0); k < n; k++) soltaNoCeu(relogioFogo + 0.9 + k * 0.5, sorteFogo() * 2 - 1, sorteFogo(), 0.1 + sorteFogo() * 0.05, ['peonia', 'crisantemo', 'salgueiro', 'aro', 'palmeira'][Math.floor(sorteFogo() * 5)], Math.floor(sorteFogo() * 8), Math.floor(sorteFogo() * 8), 1 + Math.floor(sorteFogo() * 1e6));
           }
           comFogo = fogos.malha.visible && !fogos.acabou(relogioFogo);
         }
         if (fogos.malha.visible) {
           if (!jogo.quieto && fogos.acabou(relogioFogo) && !festa) { fogos.malha.visible = false; uClarao.value.setRGB(0, 0, 0); sujo = true; }
-          else { const q = fogos.clarao(jogo.quieto ? 9.5 : relogioFogo, uClarao.value); uClarao.value.multiplyScalar(Math.min(1, q)); ceuLuz.intensity = ceuNormal * (1 + 0.3 * Math.min(1.2, q)); }
+          else { const q = fogos.clarao(relogioFogo, uClarao.value); uClarao.value.multiplyScalar(Math.min(1, q)); ceuLuz.intensity = ceuNormal * (1 + 0.3 * Math.min(1.2, q)); }
         }
 
         const animado = vivo || camAnda || mexendo || comFogo || pano.visible || revela;
@@ -3648,7 +3875,7 @@ return api;
         renderer.dispose();
         if (renderer.forceContextLoss) { try { renderer.forceContextLoss(); } catch (e) { /* sem a extensão */ } }
       },
-      _: { cena, camera, atual, meta, renderer, cams, fotos, gente, placas, planoDe, pronta, recorte: () => recorte(cams[ativa], atual), ativa: () => ativa, filme: () => filme, modo: () => modoCam, uTem },
+      _: { cena, camera, atual, meta, renderer, cams, fotos, gente, placas, planoDe, pronta, recorte: () => recorte(cams[ativa], atual), ativa: () => ativa, filme: () => filme, fogos, soltaNoCeu, relogio: () => relogioFogo, modo: () => modoCam, uTem },
     };
     return vista;
   }
@@ -6746,6 +6973,7 @@ return api;
   const PASSO_MAX = 300; // ms por casa, quando são poucas
   const TEMPO_MAX = 5400; // ms por chamada de anda, somados todos os peões
   const PAUSA = 240; // entre um peão e o seguinte
+  const ESPERA_FOTO = 1000; // ms que uma caminhada espera as imagens do começo do filme; depois sai assim mesmo
 
   function criar(elemento, opcoes) {
     const op = opcoes || {};
@@ -6832,7 +7060,7 @@ return api;
       const i = fila.indexOf(t);
       if (i >= 0) fila.splice(i, 1);
     };
-    const encerra = (t) => { conclui(t); try { rotula(); } catch (e) { /* só o rótulo */ } t.resolve(); };
+    const encerra = (t) => { conclui(t); if (t.destaque !== undefined) jogo.vez = t.destaque; try { rotula(); } catch (e) { /* só o rótulo */ } t.resolve(); };
     const concluiTudo = () => {
       const lista = (tarefa ? [tarefa] : []).concat(fila);
       lista.forEach(conclui);
@@ -6883,7 +7111,11 @@ return api;
     const avanca = (agora) => {
       const dt = limita((agora - antes) / 1000, 0, 0.05);
       antes = agora;
-      if (!tarefa && fila.length) comeca(fila.shift(), agora);
+      if (!tarefa && fila.length) {
+        const t = fila[0];
+        if (t.desde === undefined) t.desde = agora;
+        if (!(vista && vista.pronto && agora - t.desde < ESPERA_FOTO && !vista.pronto())) comeca(fila.shift(), agora);
+      }
       let saltando = null;
       const t = tarefa;
       if (t) {
@@ -6993,13 +7225,34 @@ return api;
       Object.assign(c.style, { display: 'block', position: 'absolute', left: '0', top: '0', width: '100%', height: '100%', outline: 'none', userSelect: 'none', webkitUserSelect: 'none', webkitTapHighlightColor: 'transparent' });
       return c;
     };
-    let fotosPerdidas = 0;
+    let perdas = []; // horas em que o desenho da foto se perdeu
+    let perdeuFora = false; // perdeu com a página ou o tabuleiro escondidos: refaz só na volta
     const aoPerder = (e) => {
       if (e && e.preventDefault) e.preventDefault();
       if (destruido || (e && e.target && tela && e.target !== tela)) return;
-      // o iPhone tira o desenho de abas que ficaram um tempo escondidas: a foto volta num quadro novo, até duas vezes
-      if (vista && vista.tipo === 'foto' && ++fotosPerdidas <= 2 && tentaFoto()) { acorda(); return; }
-      if (vista) trocaParaPlano(new Error('contexto perdido'));
+      if (vista && vista.tipo === 'foto' && !visivel()) { perdeuFora = true; return; }
+      recupera();
+    };
+    /** O iPhone tira o desenho de quem sai para outro aplicativo e volta: a foto renasce num quadro novo. Três perdas em 20 s: vale o 3D. */
+    function recupera() {
+      perdeuFora = false;
+      if (destruido || !vista) return;
+      if (vista.tipo === 'foto') {
+        const agora = agoraMs();
+        perdas = perdas.filter((t) => agora - t < 20000).concat(agora);
+        if (perdas.length === 1) vezesDaFoto = 0;
+        if (perdas.length <= 2 && tentaFoto()) {
+          if (emFesta) { try { vista.festa(emFesta.t0, emFesta.roteiro); } catch (e) { trocaParaPlano(e); } }
+          acorda();
+          return;
+        }
+      }
+      trocaParaPlano(new Error('contexto perdido'));
+    }
+    /** Na volta, o aviso de perda às vezes atrasa ou nem vem: pergunta à placa. */
+    const confereDesenho = () => {
+      if (destruido || !vista || vista.tipo !== 'foto' || !visivel()) return;
+      if (perdeuFora || (vista.perdido && vista.perdido())) recupera();
     };
     /** Troca a curva da trilha e leva os peões, até quem está no meio de um salto, para os lugares novos. */
     const trocaTraco = (novo) => {
@@ -7029,7 +7282,7 @@ return api;
         trocaTraco(tracoFoto);
         ligaVista((j, el, c) => {
           const v = raiz.VistaFoto.cria(j, el, c, Object.assign({
-            desenhaSimbolo, lugares, lugarDoMonumento,
+            desenhaSimbolo, lugares, lugarDoMonumento, postes: lugaresDosPostes(tracoFoto),
             avisa: () => { if (vista === v) acorda(); },
             desiste: (motivo) => { if (vista === v) trocaParaPlano(motivo); },
           }, m));
@@ -7124,18 +7377,24 @@ return api;
         espera.forEach((t) => t.resolve());
         acorda();
       },
-      anda(movimentos) {
+      /** `opcoes.destaque` = a equipe que acertou: anda por último e o filme termina nela. */
+      anda(movimentos, opcoes) {
         return new Promise((resolve) => {
           const lista = (Array.isArray(movimentos) ? movimentos : [movimentos])
             .filter((m) => m && Number.isInteger(Number(m.eq)) && jogo.peoes[Number(m.eq)])
             .map((m) => ({ eq: Number(m.eq), de: naFaixa(m.de === undefined || m.de === null ? jogo.peoes[Number(m.eq)].casa : m.de), para: naFaixa(m.para) }));
           if (destruido || !lista.length) { resolve(); return; }
-          const t = { movimentos: lista, resolve, pronta: false, saltos: [], guarda: 0 };
+          const destaque = opcoes && lista.some((m) => m.eq === opcoes.destaque && m.de !== m.para) ? opcoes.destaque : undefined;
+          // dois na última casa: a ordem é a da regra, quem venceu chega primeiro
+          if (destaque !== undefined && new Set(lista.map((m) => m.eq)).size === lista.length && lista.filter((m) => m.para === casas).length < 2) lista.sort((a, b) => (a.eq === destaque) - (b.eq === destaque));
+          const t = { movimentos: lista, destaque, resolve, pronta: false, saltos: [], guarda: 0 };
           fila.push(t);
           confereNaTela();
+          confereDesenho();
+          if (vista && vista.antecipa && fila.length === 1 && !tarefa) { try { vista.antecipa(lista, destaque); } catch (e) { trocaParaPlano(e); } }
           if (tamanho[0] === 0) { try { mede(); } catch (e) { trocaParaPlano(e); } }
           if (jogo.quieto || !vista || !visivel() || tamanho[0] === 0) {
-            const ultimo = lista[lista.length - 1].eq;
+            const ultimo = destaque === undefined ? lista[lista.length - 1].eq : destaque;
             concluiTudo();
             jogo.vez = ultimo;
             if (vista) { try { vista.foca(ultimo, false, true); } catch (e) { trocaParaPlano(e); } }
@@ -7171,8 +7430,13 @@ return api;
       pausa(sim) {
         if (destruido) return;
         pausado = !!sim;
-        if (pausado) { concluiTudo(); cancelaLaco(); } else {
+        if (pausado) {
+          concluiTudo();
+          cancelaLaco();
+          if (vista && vista.dorme) { try { vista.dorme(); } catch (e) { perdeuFora = vista.tipo === 'foto'; } }
+        } else {
           antes = agoraMs();
+          confereDesenho();
           if (vista && vista.tipo !== 'foto' && fotoCaiu && raiz.VistaFoto && raiz.VistaFoto.chegou && raiz.VistaFoto.chegou() && tentaFoto()) fotoCaiu = false;
           acorda();
         }
@@ -7192,7 +7456,7 @@ return api;
     };
 
     const aoMudarAba = () => {
-      if (doc.visibilityState === 'hidden') { concluiTudo(); cancelaLaco(); } else { antes = agoraMs(); acorda(); }
+      if (doc.visibilityState === 'hidden') { concluiTudo(); cancelaLaco(); } else { antes = agoraMs(); confereDesenho(); acorda(); }
     };
     let observaTamanho = null;
     let observaTela = null;
@@ -8434,7 +8698,7 @@ async function abrePalco(como) {
   montaTabuleiro(ui.andou ? r.para : r.de);
   if (!ui.andou && T && r.mov.length) {
     const limite = new Promise(ok => setTimeout(ok, 7500));
-    const anda = semQuebrar(() => T.anda(r.mov.map(m => ({ eq: m.eq, de: m.de, para: m.para }))));
+    const anda = semQuebrar(() => T.anda(r.mov.map(m => ({ eq: m.eq, de: m.de, para: m.para })), { destaque: r.quem }));   // o filme termina em quem acertou
     await Promise.race([Promise.resolve(anda).catch(() => {}), limite]);
   }
   if (!S || S.v !== v || ui.palco !== 'anda') return;

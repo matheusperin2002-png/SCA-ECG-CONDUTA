@@ -159,11 +159,34 @@ def monta_cenario():
         problemas.append(f'cenario/cameras.json com erro ({e}): o tabuleiro fica no 3D')
         return None, [], ''
     tem = lambda a: bool(a) and os.path.isfile(os.path.join(CEN, a)) and os.path.getsize(os.path.join(CEN, a)) > 200
+    def medida(caminho):  # largura e altura de um JPEG ou PNG
+        with open(caminho, 'rb') as f:
+            d = f.read()
+        if d[:4] == b'\x89PNG':
+            return int.from_bytes(d[16:20], 'big'), int.from_bytes(d[20:24], 'big')
+        i = 2
+        while d[:2] == b'\xff\xd8' and i + 9 < len(d):
+            if d[i] != 0xff:
+                break
+            if d[i + 1] in (0xc0, 0xc1, 0xc2):
+                return int.from_bytes(d[i + 7:i + 9], 'big'), int.from_bytes(d[i + 5:i + 7], 'big')
+            i += 2 + int.from_bytes(d[i + 2:i + 4], 'big')
+        return 0, 0
+    def combina(c, a):  # imagem de outra proporção é de uma câmera antiga: as casas ficariam fora da trilha
+        l, h = medida(os.path.join(CEN, a))
+        return l > 0 and h > 0 and abs(l / h - c['larg'] / c['alt']) < 0.012
     cams, arquivos = [], []
     for c in lista:
         if not tem(c.get('arquivo')):
             problemas.append(f"cenário: falta a imagem {c.get('arquivo')} (câmera {c.get('nome')})")
             continue
+        if not combina(c, c['arquivo']):
+            problemas.append(f"cenário: a imagem {c['arquivo']} não tem a proporção da câmera {c['nome']}; ficou de fora")
+            continue
+        if os.path.getmtime(os.path.join(CEN, c['arquivo'])) < os.path.getmtime(caminho) - 5:
+            problemas.append(f"cenário: {c['arquivo']} é mais velha que cameras.json; confira se é da câmera nova")
+        if tem(c.get('agua')) and not combina(c, c['agua']):
+            c = dict(c, agua='')
         c = {k: c[k] for k in ('nome', 'arquivo', 'pos', 'alvo', 'fov', 'larg', 'alt', 's0', 's1', 'agua') if c.get(k) not in (None, '')}
         if not tem(c.get('agua')):
             c.pop('agua', None)

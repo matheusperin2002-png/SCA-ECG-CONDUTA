@@ -73,17 +73,17 @@ def cisne(mats, col=None):
     q = Peca(); q.poe(*tubo([c + [0, 0, .14], c + [0, -.01, .2], c + [0, -.035, .27]], [.045, .036, .012], 10), 0, (.95, .3, .03)); q.poe(*esferas([c + [s * .068, .03, .1] for s in (-1, 1)], .017), 0, (.01, .01, .01)); q.poe(*caixa((0, .3, -.12), (.5, .1, .62), 0, .04), 0, (.05, .18, .38)); q.poe(*caixa((0, .36, -.42), (.5, .28, .07), 0, .03), 0, (.05, .18, .38))
     return o, q.objeto('cisne-b', [mats[1]], True, col)
 def cristo(mat, h=2.25):
-    k = h / 2.25; p = Peca(); n = 72; zz = np.linspace(0, 1.8, 46); a = np.arange(n) / n * PI2
+    k = h / 2.25; p = Peca(); n = 160; zz = np.linspace(0, 1.8, 46); a = np.arange(n) / n * PI2
     rx = np.interp(zz, [0, .3, .8, 1.1, 1.4, 1.6, 1.7, 1.8], [.30, .265, .23, .225, .26, .3, .22, .085]); rz = np.interp(zz, [0, .3, .8, 1.1, 1.4, 1.6, 1.7, 1.8], [.24, .215, .185, .18, .175, .16, .125, .08])
-    am = .1 * suave(1.55, .5, zz) + .025; dob = np.sin(a[:, None] * 11 + np.sin(zz * 2.2) * 1.2) * .6 + np.sin(a[:, None] * 6 + 1 + zz * 1.6) * .5 + np.sin(a[:, None] * 19 + zz) * .2; fa = 1 + am * dob
-    manto = .035 * suave(.0, .5, np.sin(a[:, None] - zz * 1.9 - .4)) * suave(1.7, 1.2, zz); X = np.cos(a)[:, None] * (rx * fa + manto); Z = np.sin(a)[:, None] * (rz * fa + manto); p.poe(np.stack([X, np.broadcast_to(zz, X.shape), Z], -1).reshape(-1, 3), [grade(n, 46, True), np.arange(n)[None] * 46, np.arange(n)[::-1][None] * 46 + 45])
+    am = .15 * suave(1.6, .55, zz) + .05; dob = (.75 - 1.7 * np.abs(np.sin(a[:, None] * 6.5 + np.sin(zz * 2.2) * 1.1 + zz * .5)) ** .8) * .75 + np.sin(a[:, None] * 4 + 1 + zz * 1.9) * .4 + np.sin(a[:, None] * 19 + zz) * .15; fa = 1 + am * dob
+    manto = .06 * suave(.0, .35, np.sin(a[:, None] - zz * 1.9 - .4)) * suave(1.7, 1.2, zz); X = np.cos(a)[:, None] * (rx * fa + manto); Z = np.sin(a)[:, None] * (rz * fa + manto); p.poe(np.stack([X, np.broadcast_to(zz, X.shape), Z], -1).reshape(-1, 3), [grade(n, 46, True), np.arange(n)[None] * 46, np.arange(n)[::-1][None] * 46 + 45])
     for s in (-1, 1):
         m = 24; x = np.linspace(.12, .86, m); c = 36; b = np.arange(c) / c * PI2; cima = np.interp(x, [.12, .4, .86], [.12, .1, .075]); baixo = np.interp(x, [.12, .35, .7, .86], [.2, .2, .2, .16]); pr = np.interp(x, [.12, .5, .86], [.13, .105, .085]); se = np.sin(b)[:, None]
-        Y = 1.585 + np.where(se > 0, se * cima, se * baixo * (1 + .12 * np.sin(x * 34))); Z = np.cos(b)[:, None] * pr * (1 + .1 * np.sin(x * 30 + b[:, None] * 2)); p.poe(np.stack([np.broadcast_to(x * s, Y.shape), Y, Z], -1).reshape(-1, 3), [grade(c, m, True), np.arange(c)[None] * m, np.arange(c)[::-1][None] * m + m - 1])
+        Y = 1.585 + np.where(se > 0, se * cima, se * baixo * (1 + .2 * np.sin(x * 34))); Z = np.cos(b)[:, None] * pr * (1 + .2 * np.sin(x * 30 + b[:, None] * 2)); p.poe(np.stack([np.broadcast_to(x * s, Y.shape), Y, Z], -1).reshape(-1, 3), [grade(c, m, True), np.arange(c)[None] * m, np.arange(c)[::-1][None] * m + m - 1])
         p.poe(*esfera((s * .95, 1.6, .01), (.13, .032, .05), 14, 9)); p.poe(*esfera((s * .93, 1.625, .05), (.05, .02, .02), 8, 6))
         p.poe(*esfera((s * .1, .02, .24), (.06, .045, .1), 10, 7))
-    p.poe(*esfera((0, 1.99, .02), (.098, .135, .115), 20, 14)); p.poe(*esfera((0, 2.02, -.025), (.118, .14, .12), 20, 14)); p.poe(*esfera((0, 1.86, -.05), (.125, .13, .09), 16, 10)); p.poe(*esfera((0, 1.89, .09), (.05, .075, .05), 12, 8)); p.poe(*esfera((0, 1.985, .135), (.018, .03, .022), 8, 6))
-    p.V = [v * k for v in p.V]; return _funde(p.objeto('cristo', [mat]), .0135 * k, 2)
+    p.poe(*esfera((0, 1.99, .02), (.098, .135, .115), 20, 14)); p.poe(*esfera((0, 2.02, -.025), (.118, .14, .12), 20, 14)); p.poe(*esfera((0, 1.86, -.05), (.125, .13, .09), 16, 10)); p.poe(*esfera((0, 1.89, .09), (.05, .075, .05), 12, 8)); p.poe(*esfera((0, 1.985, .14), (.018, .034, .028), 8, 6)); [p.poe(*esfera((s * .04, 2.02, .128), (.032, .012, .016), 8, 6)) for s in (-1, 1)]
+    p.V = [v * k for v in p.V]; return _funde(p.objeto('cristo', [mat]), .0105 * k, 1)
 TRACOS = {'2': [(0, .76), (.04, .9), (.16, .99), (.3, 1), (.44, .95), (.53, .83), (.53, .7), (.46, .56), (.3, .36), (.12, .15), (0, .02), (.28, .0), (.56, .0)], '0': [(.29 + .29 * math.sin(i / 24 * PI2), .5 + .5 * math.cos(i / 24 * PI2)) for i in range(25)], '7': [(0, 1), (.28, 1), (.56, 1), (.46, .75), (.33, .45), (.24, .2), (.19, 0)]}
 def reamostra(P, passo):
     P = np.asarray(P, float); d = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]); s = np.linspace(0, d[-1], max(2, int(round(d[-1] / passo)) + 1)); return np.stack([np.interp(s, d, P[:, i]) for i in range(P.shape[1])], -1)
@@ -97,6 +97,20 @@ def portico(mats, meia=1.95, alt=2.15, dig=.86):
     for s in (-1, 1): p.poe(*giro([(.0, -.8), (.3, -.8), (.3, .1), (.24, .14), (.21, .5), (.25, .54), (.25, .6), (0, .62)], 24, (s * meia, 0, 0)), 2, (.75, .71, .64)); L.append(reamostra([(s * meia, .66, .12), (s * meia, alt, .12)], .1))
     L.append(reamostra(arco(0, .12), .1)); x = -(4 * .58 * dig + 3 * .2 * dig) / 2
     for c in '2027':
-        q = np.array(TRACOS[c]) * dig; f = reamostra(np.concatenate([q[:1] + (q[:1] - q[1:2]) * .01, q]), .03); y0 = alt + .62 + .16; P = np.stack([f[:, 0] + x, f[:, 1] + y0, f[:, 0] * 0], -1)
+        q = np.array(TRACOS[c]) * dig; f = reamostra(np.concatenate([q[:1] + (q[:1] - q[1:2]) * .01, q]), .03); y0 = alt + .62 + .11; P = np.stack([f[:, 0] + x, f[:, 1] + y0, f[:, 0] * 0], -1)
         v, g = tubo(P, .085, 12); v[:, 2] *= .55; p.poe(v, g, 0, (.55, .1, .04)); L.append(reamostra(P + [0, 0, .055], .085)); x += .78 * dig
     L = np.concatenate(L); V, F = esferas(L, .026, 8, 6); p.poe(V, F, 1, (1, .72, .36)); return p.malha('portico', mats), L
+
+def carro(seed, mats, cor):
+    """carro pequeno estacionado, frente em +z. mats = [lataria, vidro escuro, lampada]"""
+    p = Peca(); n = 26; a = np.arange(n) / n * PI2; sq = lambda v, e: np.sign(v) * np.abs(v) ** e
+    def casco(zz, meia, y0, y1, e=.42):
+        V = np.stack([np.stack([sq(np.cos(a), e) * m, (b + t) / 2 + sq(np.sin(a), e) * (t - b) / 2, a * 0 + z], -1) for z, m, b, t in zip(zz, meia, y0, y1)], 1).reshape(-1, 3); k = len(zz)
+        return V, [grade(n, k, True), np.arange(n)[None] * k, np.arange(n)[::-1][None] * k + k - 1]
+    z = np.array([-.88, -.86, -.78, -.5, 0, .5, .74, .85, .88]); p.poe(*casco(z, [.24, .29, .325, .335, .335, .33, .31, .27, .2], [.15, .12, .1, .1, .1, .1, .1, .12, .15], [.3, .345, .37, .375, .375, .355, .325, .28, .24]), 0, cor)
+    z = np.array([-.8, -.6, -.4, 0, .2, .46]); p.poe(*casco(z, [.24, .255, .265, .27, .265, .24], [.3] * 6, [.36, .5, .565, .575, .55, .35], .5), 1, (.012, .014, .018)); z = np.array([-.52, -.4, 0, .13]); p.poe(*casco(z, [.2, .235, .24, .2], [.5] * 4, [.548, .582, .592, .572], .5), 0, cor)
+    for zc in (-.55, .56):
+        for s in (-1, 1):
+            t = np.array([[s * .25, .12, zc], [s * .33, .12, zc], [s * .342, .12, zc]]); p.poe(*tubo(t, [.12, .12, .1], 20), 1, (.012, .012, .012)); p.poe(*tubo(t + [s * .006, 0, 0], [.07, .07, .055], 14), 0, (.45, .45, .47))
+    for s in (-1, 1): p.poe(*esfera((s * .21, .27, .83), (.06, .03, .03), 8, 6), 0, (.85, .85, .8)); p.poe(*esfera((s * .24, .3, -.85), (.05, .035, .03), 8, 6), 2, (.35, .012, .006))
+    return p.malha(f'carro{seed}', mats)

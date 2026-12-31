@@ -37,8 +37,8 @@ def araucaria(seed, mats, alt=9.):
             tuf += [B_[-1], B_[-2] + rng.normal(0, .07, 3)] + [B_[-1] + rng.normal(0, .16, 3) + [0, .04, 0] for _ in range(3)]
     _pufe(rng, np.array(tuf), .27, 170, .13, (.035, .085, .035), p, .6, .22); return p.malha(f'arauc{seed}', mats)
 def palmeira(seed, mats, alt=3.4, nf=20, L=1.35):
-    rng = np.random.default_rng(seed); p = Peca(); u = np.linspace(0, 1, 14); cur = rng.uniform(.1, .35)
-    P = np.stack([cur * u ** 2, alt * u, .1 * np.sin(u * 2)], -1); p.poe(*tubo(P, .085 * (1.35 - .5 * u + .05 * (np.arange(14) % 2)), 10), 1, (.24, .19, .14)); topo = P[-1]
+    rng = np.random.default_rng(seed); p = Peca(); m = 108; u = np.linspace(0, 1, m); cur = rng.uniform(.1, .35); an = np.arange(m) % 4; ra = .043 + .02 * (1 - u) + .03 * np.exp(-u * 16) + .0055 * (an == 3) - .003 * (an == 0)
+    P = np.stack([cur * u ** 2, alt * u, .1 * np.sin(u * 2)], -1); p.poe(*tubo(P, ra, 12), 1, np.tile(np.array([.17, .145, .115]) * (np.array([.5, .95, 1.08, 1.15])[an] * rng.uniform(.8, 1.15, m))[:, None], (12, 1))); p.poe(*tubo(np.stack([P[-1] + [0, y, 0] for y in (-.34, -.2, -.05, .06)]), [.046, .058, .05, .02], 10), 1, (.12, .2, .05)); topo = P[-1]
     for i in range(nf):
         a = i * 2.39996 + rng.uniform(-.2, .2); el = 1.25 - 1.55 * (i / nf) + rng.uniform(-.1, .1); l = L * rng.uniform(.85, 1.1); q = 34; w = np.linspace(0, 1, q); ang = el - 1.5 * w ** 1.35
         dx = np.cumsum(np.cos(ang)) / q * l; dy = np.cumsum(np.sin(ang)) / q * l; d = np.array([math.cos(a), 0, math.sin(a)]); lado = np.array([-math.sin(a), 0, math.cos(a)])

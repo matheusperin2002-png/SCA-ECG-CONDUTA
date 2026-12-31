@@ -2,13 +2,13 @@
  * Imagens e provas da vista de foto, sem navegador:
  *   xvfb-run -a -s "-ac -screen 0 1600x1024x24" node teste/tabuleiro/foto.js [filtro]
  * Se cenario/img/ ainda não tem a imagem de uma câmera, usa um fundo provisório desenhado com a mesma câmera.
- * Cada cena roda num processo à parte. PASTA muda o lugar das imagens.
+ * Cada cena roda num processo à parte. PASTA muda o lugar das imagens; CENARIO, a pasta das câmeras.
  */
 const path = require('path');
 const fs = require('fs');
 const { spawnSync } = require('child_process');
 const PASTA = process.env.PASTA || path.join(__dirname, 'img-foto');
-const CEN = path.join(__dirname, '../../cenario');
+const CEN = process.env.CENARIO || path.join(__dirname, '../../cenario'); // CENARIO: outra pasta com cameras.json e img/
 const EQ = [
   { nome: 'Branco', cor: '#ffffff', forma: 'circulo' }, { nome: 'Laranja', cor: '#ff8a1f', forma: 'quadrado' }, { nome: 'Amarelo', cor: '#ffdd3c', forma: 'triangulo' },
   { nome: 'Rosa', cor: '#ff6fae', forma: 'estrela' }, { nome: 'Azul-claro', cor: '#7cc8ff', forma: 'cruz' }, { nome: 'Verde-limão', cor: '#b9e62a', forma: 'losango' },
@@ -39,7 +39,14 @@ const CENAS = {
   chega6: { l: 390, a: 640, casas: 80, pos: [80, 80, 80, 80, 80, 80], f: async (T, amb, passa) => { T.festa(3); await passa(8900); } },
   chegaLargo: { l: 1200, a: 600, casas: 80, pos: [80, 72, 60], f: async (T, amb, passa) => { T.festa(0); await passa(6000); } },
   quietoFesta: { l: 390, a: 640, casas: 80, quieto: true, pos: [80, 72, 60], f: async (T, amb, passa) => { T.festa(0); await passa(300); } },
-  fogoGeral: { l: 390, a: 640, casas: 80, pos: [12, 27, 33], f: async (T, amb, passa) => { await passa(7600); } },
+  fogoGeral: { l: 390, a: 640, casas: 80, pos: [12, 27, 33], f: async (T, amb, passa) => { const v = T.depura().vista._, t = v.relogio(); v.soltaNoCeu(t + 0.9, -0.75, 0.6, 0.15, 'crisantemo', 4, 3, 5); v.soltaNoCeu(t + 1.2, 0.7, 0.8, 0.13, 'peonia', 2, 1, 9); await passa(1900); } },
+  baixo: { l: 390, a: 520, casas: 80, pos: [12, 27, 33, 41, 52, 66], f: async (T, amb, passa) => { T.foca(1); T.depura().vista.foca(null); await passa(900); } },
+  alto: { l: 390, a: 700, casas: 80, pos: [12, 13, 33, 33, 52, 80], f: async (T, amb, passa) => { T.foca(1); T.depura().vista.foca(null); await passa(900); } },
+  protagonista: { l: 390, a: 640, casas: 80, pos: [12, 27, 33], f: async (T, amb, passa) => { T.anda([{ eq: 1, de: 27, para: 41 }, { eq: 2, de: 33, para: 39 }], { destaque: 1 }); await passa(6600); } },
+  meio: { l: 390, a: 640, casas: 80, pos: [12, 27, 33], f: async (T, amb, passa) => { T.anda([{ eq: 1, de: 27, para: 46 }], { destaque: 1 }); await passa(2900); } },
+  pertoFila: { l: 390, a: 640, casas: 80, pos: [15, 17, 17, 18, 20, 16], f: async (T, amb, passa) => { T.foca(1); await passa(1800); } },
+  pertoAnda: { l: 390, a: 640, casas: 80, pos: [15, 17, 14, 18, 20, 21], f: async (T, amb, passa) => { T.anda([{ eq: 2, de: 14, para: 19 }], { destaque: 2 }); await passa(1100); } },
+  juntoGeral: { l: 390, a: 640, casas: 80, pos: [54, 54, 54, 54, 54, 54] },
   zoom: { l: 390, a: 640, casas: 80, pos: [12, 27, 33, 41, 52, 66], f: async (T, amb, passa) => { const v = T.depura().vista; v.gesto('aproxima', 2.2); v.gesto('arrasta', 160, 0, true); await passa(1500); } },
   semFoto: { l: 390, a: 640, casas: 80, pos: [12, 27, 33, 41, 52, 66], semImagem: true },
   provaGeral: { l: 390, a: 520, casas: 80, pos: [40], prova: 'geral' },
@@ -82,6 +89,32 @@ function provisorio(c, traco, createCanvas) {
   return cv;
 }
 
+/** cam1..camN (e cam1x50, cam1x120): alguém atravessa o trecho da câmera perto-N; a foto sai com ela no ar, sem passagem no meio. */
+const camerasDoArquivo = () => JSON.parse(fs.readFileSync(path.join(CEN, 'cameras.json'), 'utf8'));
+camerasDoArquivo().filter((c) => /^perto-/.test(c.nome)).forEach((c) => [80, 50, 120].forEach((casas) => {
+  const Tab = require('../../src/tabuleiro.js'); // só as contas do traçado
+  const compr = Tab._teste.criaTracado(80, casas).lista[1].compr; // a foto usa a curva de 80 nos três tamanhos
+  const casa = (s) => Math.max(0, Math.min(casas, Math.round(s / compr + 0.5)));
+  const meio = (c.s0 + c.s1) / 2, de = casa(meio - 3.2), para = casa(meio + 3.2);
+  const vizinha = casa(meio + 1.2), outra = casa(meio - 0.6);
+  CENAS[c.nome.replace('perto-', 'cam') + (casas === 80 ? '' : 'x' + casas)] = { l: 390, a: 640, casas, pos: [de, vizinha, vizinha, outra], f: async (T, amb, passa) => {
+    T.anda([{ eq: 0, de, para }], { destaque: 0 });
+    for (let i = 0; i < 300 && T.depura().vista.info().camera !== c.nome; i++) await passa(33);
+    if (T.depura().vista.info().camera !== c.nome) console.log(c.nome, 'NÃO ENTROU no ar; ficou', T.depura().vista.info().camera);
+    await passa(900);
+  } };
+}));
+
+
+/** tira e tiraFim: um quadro a cada tanto da caminhada inteira, em tira/ e tiraFim/, para ver cortes, gente duplicada e saltos. */
+const emTira = (nome, movs, destaque, cada, quantos) => async (T, amb, passa, el) => {
+  const dir = path.join(PASTA, nome); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
+  T.anda(movs, { destaque });
+  for (let i = 0; i < quantos; i++) { await passa(cada); amb.foto(el, path.join(dir, String(i).padStart(2, '0') + '-' + T.depura().vista.info().camera + '.png')); }
+};
+CENAS.tira = { l: 390, a: 640, casas: 80, pos: [12, 27, 33, 40], f: emTira('tira', [{ eq: 1, de: 27, para: 46 }, { eq: 2, de: 33, para: 38 }], 1, 420, 24) };
+CENAS.tiraFim = { l: 390, a: 640, casas: 80, pos: [68, 74, 79], f: emTira('tiraFim', [{ eq: 0, de: 68, para: 80 }], 0, 420, 16) };
+
 async function roda(nome) {
   const cena = CENAS[nome];
   const { monta, NM } = require('./ambiente.js');
@@ -117,7 +150,7 @@ async function roda(nome) {
   const passa = async (ms) => { const n = Math.ceil(ms / 33); for (let i = 0; i < n; i++) { amb.passa(ms / n, 33); await folego(); } };
   await folego();
   await passa(600);
-  if (cena.f) await cena.f(T, amb, passa);
+  if (cena.f) await cena.f(T, amb, passa, el);
   amb.foto(el, path.join(PASTA, nome + '.png'));
   if (T.motivo) console.log(nome, 'MOTIVO:', T.motivo);
   if (process.env.PLACAS) { const q = T.depura().vista._.placas; console.log(JSON.stringify(q._pts), Array.from(q.geometry.attributes.position.array).slice(0, 48).map((v) => +v.toFixed(2)).join(' '), Array.from(q.geometry.attributes.uv.array).join(' ')); }

@@ -125,7 +125,7 @@ def material(nome, f, amostra_luz=None, nevoa=True):
     if amostra_luz: m.cycles.emission_sampling = amostra_luz
     return m
 
-def espalha(nome, moldes, P, rot, esc, idx):
+def espalha(nome, moldes, P, rot, esc, idx, tom=None):
     """instancia moldes (malhas) nos pontos P (jogo). rot: (inclina_x, giro_y, inclina_z)"""
     P = np.asarray(P, float).reshape(-1, 3)
     if not len(P): return
@@ -135,6 +135,7 @@ def espalha(nome, moldes, P, rot, esc, idx):
     n = len(P); rot = np.broadcast_to(np.asarray(rot, float), (n, 3)); e = np.asarray(esc, float); e = np.broadcast_to(e[:, None] if e.ndim == 1 else e, (n, 3))
     for k, t, d, c in (('rot', 'FLOAT_VECTOR', np.stack([rot[:, 0], -rot[:, 2], rot[:, 1]], -1), 'vector'), ('esc', 'FLOAT_VECTOR', e[:, [0, 2, 1]], 'vector'), ('qual', 'INT', np.broadcast_to(idx, (n,)), 'value')):
         a = me.attributes.new(k, t, 'POINT'); a.data.foreach_set(c, np.ascontiguousarray(d, dtype='i' if t == 'INT' else 'f').ravel())
+    if tom is not None: a = me.attributes.new('tom', 'FLOAT_COLOR', 'POINT'); a.data.foreach_set('color', np.concatenate([np.asarray(tom, float), np.ones((n, 1))], 1).astype('f').ravel())
     o = poe_obj(nome, me); g = bpy.data.node_groups.new(nome, 'GeometryNodeTree')
     g.interface.new_socket('G', in_out='INPUT', socket_type='NodeSocketGeometry'); g.interface.new_socket('G', in_out='OUTPUT', socket_type='NodeSocketGeometry')
     N = g.nodes; i = N.new('NodeGroupInput'); s = N.new('NodeGroupOutput'); p = N.new('GeometryNodeInstanceOnPoints'); c = N.new('GeometryNodeCollectionInfo')

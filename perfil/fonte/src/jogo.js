@@ -1193,7 +1193,7 @@ async function abrePalco(como) {
   montaTabuleiro(ui.andou ? r.para : r.de);
   if (!ui.andou && T && r.mov.length) {
     const limite = new Promise(ok => setTimeout(ok, 7500));
-    const anda = semQuebrar(() => T.anda(r.mov.map(m => ({ eq: m.eq, de: m.de, para: m.para }))));
+    const anda = semQuebrar(() => T.anda(r.mov.map(m => ({ eq: m.eq, de: m.de, para: m.para })), { destaque: r.quem }));   // o filme termina em quem acertou
     await Promise.race([Promise.resolve(anda).catch(() => {}), limite]);
   }
   if (!S || S.v !== v || ui.palco !== 'anda') return;

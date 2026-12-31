@@ -100,29 +100,32 @@ const Sala = {
     const meuLugar = Sala.pos(P, id);
     const xs = R.pares.filter(p => Sala.pos(P, p.id) < 9 && Sala.chaveCerta(p.x));      // quem só assiste não repete a mesa: não se espera por ele
     const maior = xs.reduce((m, p) => Sala.compara(p.x, m) > 0 ? p.x : m, minha);
-    const haNova = maior !== minha;
+    // quem volta com a mesa velha de um mandato alto não passa na frente do jogo de quem está na tela, nem do de quem volta com mais
+    const jogo = (a, b) => a.g - b.g || a.v - b.v;
+    const haNova = xs.some(p => Sala.compara(p.x, minha) > 0 && !(p.s && jogo(p.x, minha) < 0));
+    const adiante = xs.some(p => !p.fora && jogo(p.x, minha) > 0);
     const visto = guardiaoVisto(P);
     const provado = R.prova > 0;
     // 2. voltando: só escuta, até saber que a mesa que tem é a que vale
     if (sinc) {
       if (P.gente.length < 2) sinc = 0;                        // ninguém mais podia estar com a mesa
       else if (!eu && provado && visto && visto.P && !visto.s && (!haNova || agora - sinc >= T.DESISTE)) sinc = 0;
-      else if (provado && agora - R.prova >= T.VOLTA && agora - sinc >= T.VOLTA && (!haNova || agora - sinc >= T.DESISTE)) {
+      else if (provado && agora - R.prova >= T.VOLTA && agora - sinc >= T.VOLTA && (!(haNova || adiante) || agora - sinc >= T.DESISTE)) {
         sinc = 0;
-        if (eu) { guardaEm = agora; if (haNova) P = { ...P, m: maior.m + 1, r: P.r + 1 }; }
+        if (eu) { guardaEm = agora; if (maior !== minha) P = { ...P, m: maior.m + 1, r: P.r + 1 }; }
       }
     }
     if (eu && !sinc) {
       const alta = R.pares.filter(p => p.s && !p.fora && Sala.pos(P, p.id) < 9 && Sala.chaveCerta(p.x)).reduce((m, p) => Sala.compara(p.x, m) > 0 ? p.x : m, Sala.chave(P));
       const c = Sala.chave(P);
-      if (alta.m > c.m && (alta.g - c.g || alta.v - c.v) <= 0) P = { ...P, m: alta.m + 1, r: P.r + 1 };
+      if (Sala.compara(alta, c) > 0 && jogo(alta, c) <= 0) P = { ...P, m: alta.m + 1, r: P.r + 1 };
     }
     // 3. falta guardião: o primeiro da lista à vista assume, se ninguém disser que ainda ouve o guardião
     const falta = P.gu !== id && !visto;
     semEm = falta ? semEm || agora : 0;
     if (falta && !sinc && R.visivel && provado && agora - R.prova >= T.ESTAVEL && meuLugar < 9) {
       const outros = R.pares.filter(p => !p.fora);
-      const ouvem = outros.some(p => p.o && (p.o === P.gu || (Sala.chaveCerta(p.x) && Sala.compara(p.x, minha) >= 0)));
+      const ouvem = outros.some(p => p.o && (p.o === P.gu || (Sala.chaveCerta(p.x) && Sala.compara(p.x, minha) >= 0 && !(p.s && jogo(p.x, minha) < 0))));
       const naFrente = outros.filter(p => Sala.pos(P, p.id) < meuLugar).length;
       if (!ouvem && agora - semEm >= T.FILA * naFrente && (!haNova || agora - semEm >= T.DESISTE)) {
         P = { ...P, m: Math.max(P.m, maior.m) + 1, gu: id, r: P.r + 1 };

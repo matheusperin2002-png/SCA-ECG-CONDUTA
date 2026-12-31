@@ -31,7 +31,8 @@ const foto = () => {
 };
 const { lugares, criaTracado, RAIO_BASE } = Tabuleiro._teste;
 
-let semente = 12345;
+const VEZES = Number(process.env.VEZES) || (usaFoto ? 12 : usa3d ? 60 : 500); // com --foto, em partes: SEMENTE=2 VEZES=15 CASO=aleat
+let semente = 12345 + (Number(process.env.SEMENTE) || 0) * 777;
 const acaso = () => { semente = (semente * 1103515245 + 12345) & 0x7fffffff; return semente / 0x7fffffff; };
 const ate = (n) => Math.floor(acaso() * n);
 const EQ = ['#e8412c', '#ffc62e', '#2f7fe0', '#2fae5b', '#f4f1e8', '#26343c'].map((cor, i) => ({ nome: 'E' + i, cor }));
@@ -74,12 +75,12 @@ const noLugar = (T) => T.depura().peoes.every((p) => Math.abs(p.x - p.alvo.x) + 
     });
   });
 
-  await caso((usaFoto ? 12 : usa3d ? 60 : 500) + ' sequências aleatórias de anda: posição final exata, promessa sempre cumprida', async () => {
+  await caso(VEZES + ' sequências aleatórias de anda: posição final exata, promessa sempre cumprida', async () => {
     const { T } = novo({ pos: [0, 3, 9, 20, 41, 77] });
     assert.strictEqual(T.modo, VISTA, T.motivo);
     const pos = [0, 3, 9, 20, 41, 77];
     let maior = 0;
-    for (let r = 0; r < (usaFoto ? 12 : usa3d ? 60 : 500); r++) {
+    for (let r = 0; r < VEZES; r++) {
       const chamadas = 1 + (acaso() < 0.3 ? ate(4) : 0);
       const promessas = [];
       let prontas = 0;
@@ -104,7 +105,7 @@ const noLugar = (T) => T.depura().peoes.every((p) => Math.abs(p.x - p.alvo.x) + 
       if (acaso() < 0.2) { amb.passa(1500, 16); assert(noLugar(T), 'peão fora do lugar na rodada ' + r); }
     }
     console.log('    chamada mais longa: ' + maior + ' ms');
-    assert(maior <= 6200, 'passou de 6 s: ' + maior);
+    assert(maior <= (usaFoto ? 6900 : 6200), 'passou do limite: ' + maior); // a foto pode esperar até 1 s pelas imagens; a página espera 7,5 s
     T.destroi();
     assert.strictEqual(amb.pendentes().quadros, 0);
   });

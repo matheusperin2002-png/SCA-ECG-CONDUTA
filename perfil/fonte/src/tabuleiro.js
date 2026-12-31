@@ -3057,6 +3057,7 @@
   const PASSO_MAX = 300; // ms por casa, quando são poucas
   const TEMPO_MAX = 5400; // ms por chamada de anda, somados todos os peões
   const PAUSA = 240; // entre um peão e o seguinte
+  const ESPERA_FOTO = 1000; // ms que uma caminhada espera as imagens do começo do filme; depois sai assim mesmo
 
   function criar(elemento, opcoes) {
     const op = opcoes || {};
@@ -3143,7 +3144,7 @@
       const i = fila.indexOf(t);
       if (i >= 0) fila.splice(i, 1);
     };
-    const encerra = (t) => { conclui(t); try { rotula(); } catch (e) { /* só o rótulo */ } t.resolve(); };
+    const encerra = (t) => { conclui(t); if (t.destaque !== undefined) jogo.vez = t.destaque; try { rotula(); } catch (e) { /* só o rótulo */ } t.resolve(); };
     const concluiTudo = () => {
       const lista = (tarefa ? [tarefa] : []).concat(fila);
       lista.forEach(conclui);
@@ -3194,7 +3195,11 @@
     const avanca = (agora) => {
       const dt = limita((agora - antes) / 1000, 0, 0.05);
       antes = agora;
-      if (!tarefa && fila.length) comeca(fila.shift(), agora);
+      if (!tarefa && fila.length) {
+        const t = fila[0];
+        if (t.desde === undefined) t.desde = agora;
+        if (!(vista && vista.pronto && agora - t.desde < ESPERA_FOTO && !vista.pronto())) comeca(fila.shift(), agora);
+      }
       let saltando = null;
       const t = tarefa;
       if (t) {
@@ -3304,13 +3309,34 @@
       Object.assign(c.style, { display: 'block', position: 'absolute', left: '0', top: '0', width: '100%', height: '100%', outline: 'none', userSelect: 'none', webkitUserSelect: 'none', webkitTapHighlightColor: 'transparent' });
       return c;
     };
-    let fotosPerdidas = 0;
+    let perdas = []; // horas em que o desenho da foto se perdeu
+    let perdeuFora = false; // perdeu com a página ou o tabuleiro escondidos: refaz só na volta
     const aoPerder = (e) => {
       if (e && e.preventDefault) e.preventDefault();
       if (destruido || (e && e.target && tela && e.target !== tela)) return;
-      // o iPhone tira o desenho de abas que ficaram um tempo escondidas: a foto volta num quadro novo, até duas vezes
-      if (vista && vista.tipo === 'foto' && ++fotosPerdidas <= 2 && tentaFoto()) { acorda(); return; }
-      if (vista) trocaParaPlano(new Error('contexto perdido'));
+      if (vista && vista.tipo === 'foto' && !visivel()) { perdeuFora = true; return; }
+      recupera();
+    };
+    /** O iPhone tira o desenho de quem sai para outro aplicativo e volta: a foto renasce num quadro novo. Três perdas em 20 s: vale o 3D. */
+    function recupera() {
+      perdeuFora = false;
+      if (destruido || !vista) return;
+      if (vista.tipo === 'foto') {
+        const agora = agoraMs();
+        perdas = perdas.filter((t) => agora - t < 20000).concat(agora);
+        if (perdas.length === 1) vezesDaFoto = 0;
+        if (perdas.length <= 2 && tentaFoto()) {
+          if (emFesta) { try { vista.festa(emFesta.t0, emFesta.roteiro); } catch (e) { trocaParaPlano(e); } }
+          acorda();
+          return;
+        }
+      }
+      trocaParaPlano(new Error('contexto perdido'));
+    }
+    /** Na volta, o aviso de perda às vezes atrasa ou nem vem: pergunta à placa. */
+    const confereDesenho = () => {
+      if (destruido || !vista || vista.tipo !== 'foto' || !visivel()) return;
+      if (perdeuFora || (vista.perdido && vista.perdido())) recupera();
     };
     /** Troca a curva da trilha e leva os peões, até quem está no meio de um salto, para os lugares novos. */
     const trocaTraco = (novo) => {
@@ -3340,7 +3366,7 @@
         trocaTraco(tracoFoto);
         ligaVista((j, el, c) => {
           const v = raiz.VistaFoto.cria(j, el, c, Object.assign({
-            desenhaSimbolo, lugares, lugarDoMonumento,
+            desenhaSimbolo, lugares, lugarDoMonumento, postes: lugaresDosPostes(tracoFoto),
             avisa: () => { if (vista === v) acorda(); },
             desiste: (motivo) => { if (vista === v) trocaParaPlano(motivo); },
           }, m));
@@ -3435,18 +3461,24 @@
         espera.forEach((t) => t.resolve());
         acorda();
       },
-      anda(movimentos) {
+      /** `opcoes.destaque` = a equipe que acertou: anda por último e o filme termina nela. */
+      anda(movimentos, opcoes) {
         return new Promise((resolve) => {
           const lista = (Array.isArray(movimentos) ? movimentos : [movimentos])
             .filter((m) => m && Number.isInteger(Number(m.eq)) && jogo.peoes[Number(m.eq)])
             .map((m) => ({ eq: Number(m.eq), de: naFaixa(m.de === undefined || m.de === null ? jogo.peoes[Number(m.eq)].casa : m.de), para: naFaixa(m.para) }));
           if (destruido || !lista.length) { resolve(); return; }
-          const t = { movimentos: lista, resolve, pronta: false, saltos: [], guarda: 0 };
+          const destaque = opcoes && lista.some((m) => m.eq === opcoes.destaque && m.de !== m.para) ? opcoes.destaque : undefined;
+          // dois na última casa: a ordem é a da regra, quem venceu chega primeiro
+          if (destaque !== undefined && new Set(lista.map((m) => m.eq)).size === lista.length && lista.filter((m) => m.para === casas).length < 2) lista.sort((a, b) => (a.eq === destaque) - (b.eq === destaque));
+          const t = { movimentos: lista, destaque, resolve, pronta: false, saltos: [], guarda: 0 };
           fila.push(t);
           confereNaTela();
+          confereDesenho();
+          if (vista && vista.antecipa && fila.length === 1 && !tarefa) { try { vista.antecipa(lista, destaque); } catch (e) { trocaParaPlano(e); } }
           if (tamanho[0] === 0) { try { mede(); } catch (e) { trocaParaPlano(e); } }
           if (jogo.quieto || !vista || !visivel() || tamanho[0] === 0) {
-            const ultimo = lista[lista.length - 1].eq;
+            const ultimo = destaque === undefined ? lista[lista.length - 1].eq : destaque;
             concluiTudo();
             jogo.vez = ultimo;
             if (vista) { try { vista.foca(ultimo, false, true); } catch (e) { trocaParaPlano(e); } }
@@ -3482,8 +3514,13 @@
       pausa(sim) {
         if (destruido) return;
         pausado = !!sim;
-        if (pausado) { concluiTudo(); cancelaLaco(); } else {
+        if (pausado) {
+          concluiTudo();
+          cancelaLaco();
+          if (vista && vista.dorme) { try { vista.dorme(); } catch (e) { perdeuFora = vista.tipo === 'foto'; } }
+        } else {
           antes = agoraMs();
+          confereDesenho();
           if (vista && vista.tipo !== 'foto' && fotoCaiu && raiz.VistaFoto && raiz.VistaFoto.chegou && raiz.VistaFoto.chegou() && tentaFoto()) fotoCaiu = false;
           acorda();
         }
@@ -3503,7 +3540,7 @@
     };
 
     const aoMudarAba = () => {
-      if (doc.visibilityState === 'hidden') { concluiTudo(); cancelaLaco(); } else { antes = agoraMs(); acorda(); }
+      if (doc.visibilityState === 'hidden') { concluiTudo(); cancelaLaco(); } else { antes = agoraMs(); confereDesenho(); acorda(); }
     };
     let observaTamanho = null;
     let observaTela = null;
