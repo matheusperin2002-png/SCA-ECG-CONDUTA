@@ -3,6 +3,7 @@ const M = require('../src/motor.js');
 const { carregaCartas } = require('./cartas.js');
 const cartas = carregaCartas();
 const ctx = { cartas: Object.fromEntries(cartas.map(c => [c.id, c])) };
+const DOIS_DONOS = [['dg-18', 'cv-23']];                       // o mesmo par aceito em build.py: "dinossauro" cabe nas duas, e a categoria separa
 const falhas = [];
 const falha = m => { falhas.push(m); if (falhas.length < 40) console.log('FALHA', m); };
 const vale = (t, c) => M.confere(t, c, ctx);
@@ -28,7 +29,7 @@ for (const c of cartas) {
     n++;
     // duas cartas podem aceitar a mesma palavra de propósito ("branco"); isso é das cartas, não da comparação
     const nu = t => M.normaliza(t).split(' ').filter(x => !['o', 'a', 'um', 'uma', 'de', 'da', 'do'].includes(x)).join('');
-    if (vale(f, c) && ![c.r, ...c.ac].some(x => nu(x) === nu(f))) falha(`"${f}", de ${o.r}, vale para ${c.r}`);
+    if (vale(f, c) && !DOIS_DONOS.some(d => d.includes(c.id) && d.includes(o.id)) && ![c.r, ...c.ac].some(x => nu(x) === nu(f))) falha(`"${f}", de ${o.r}, vale para ${c.r}`);
   }
   if (c.cat === 'ano') for (const d of [-1, 1, 10, 100]) { n++; if (vale(String(+c.r + d), c)) falha(`ano ${+c.r + d} vale para ${c.r}`); }
   if (c.cat === 'ano') for (const t of [`${c.r} ou ${+c.r + 1}`, c.r + '0', c.r.slice(2), 'ano']) { if (c.ac.includes(t)) continue; n++; if (vale(t, c)) falha(`"${t}" vale para ${c.r}`); }

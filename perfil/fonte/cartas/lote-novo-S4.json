@@ -1,0 +1,1213 @@
+[
+ {
+  "id": "pm-50",
+  "cat": "pessoa",
+  "r": "Homem de Ferro",
+  "ac": [
+   "Homem de Ferro",
+   "O Homem de Ferro",
+   "Tony Stark",
+   "Toni Stark",
+   "Iron Man",
+   "Ironman",
+   "Airon Man",
+   "Anthony Stark"
+  ],
+  "tema": "herói de quadrinhos e cinema",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Quem cuida da minha casa é um computador com voz de mordomo inglês.",
+    2
+   ],
+   [
+    "O quartel-general dos Vingadores já foi um prédio meu, em Nova York.",
+    2
+   ],
+   [
+    "Montei a minha primeira armadura preso numa caverna.",
+    3
+   ],
+   [
+    "Carrego no peito um reator redondo que brilha.",
+    3
+   ],
+   [
+    "Meu criador se inspirou num milionário de verdade, do ramo da aviação e do cinema.",
+    1
+   ],
+   [
+    "Herdei a empresa da família.",
+    1
+   ],
+   [
+    "Voo com jatos que saem das botas e das palmas das mãos.",
+    3
+   ],
+   [
+    "Em 2008, foi um filme meu que abriu a grande série da Marvel no cinema.",
+    2
+   ],
+   [
+    "O Black Sabbath tem uma música com o meu nome, mas ela não fala de mim.",
+    2
+   ],
+   [
+    "Já ganhei uma estátua numa cidade de praia da Itália.",
+    1
+   ],
+   [
+    "Assim que voltei do cativeiro, pedi um cheeseburger.",
+    2
+   ],
+   [
+    "No cinema, em 2019, derrotei o vilão Thanos.",
+    3
+   ],
+   [
+    "Estreei nos quadrinhos no fim de 1962.",
+    1
+   ],
+   [
+    "Muito herói esconde quem é; eu contei tudo numa entrevista coletiva.",
+    2
+   ],
+   [
+    "Modéstia nunca foi o meu forte.",
+    1
+   ],
+   [
+    "A assistente que virou o amor da minha vida tem nome de pimenta em inglês.",
+    2
+   ],
+   [
+    "Meu nome fala de um metal, mas no cinema a minha roupa leva ouro e titânio.",
+    3
+   ],
+   [
+    "Já corri de carro em Mônaco e fui atacado no meio da pista.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Iron_Man",
+   "https://en.wikipedia.org/wiki/Iron_Man_(2008_film)",
+   "https://en.wikipedia.org/wiki/Iron_Man_2",
+   "https://en.wikipedia.org/wiki/Iron_Man_(song)",
+   "https://www.loudersound.com/features/the-story-behind-the-song-black-sabbath-s-iron-man"
+  ],
+  "nota": "Conferidas só de memória, sem página aberta: dicas 9."
+ },
+ {
+  "id": "pm-51",
+  "cat": "pessoa",
+  "r": "Batman",
+  "ac": [
+   "Batman",
+   "O Batman",
+   "Bruce Wayne",
+   "Homem-Morcego",
+   "Homem Morcego",
+   "Cavaleiro das Trevas",
+   "Betman",
+   "Bátima",
+   "Batmam",
+   "Bat Man"
+  ],
+  "tema": "herói de quadrinhos e cinema",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "No Brasil, uma redublagem caseira e desbocada da minha série virou clássico da internet.",
+    2
+   ],
+   [
+    "Rendo muito mais no turno da noite.",
+    1
+   ],
+   [
+    "Meu ajudante usa máscara e tem nome de passarinho em inglês.",
+    3
+   ],
+   [
+    "Não tenho superpoder nenhum e trabalho no meio de quem tem.",
+    1
+   ],
+   [
+    "Guardo o carro numa caverna embaixo da mansão.",
+    3
+   ],
+   [
+    "Uma cidade da Turquia tem o mesmo nome que eu, por causa de um rio.",
+    1
+   ],
+   [
+    "Meu pior inimigo tem cara de palhaço e nome de carta de baralho.",
+    3
+   ],
+   [
+    "Em 2024, fui o primeiro super-herói a ganhar estrela na Calçada da Fama de Hollywood.",
+    2
+   ],
+   [
+    "O vampiro galã de Crepúsculo me interpretou num filme de 2022.",
+    2
+   ],
+   [
+    "Tenho uma queda por uma ladra que se veste de gato.",
+    2
+   ],
+   [
+    "Moro numa cidade que só existe nas histórias, sempre escura e cheia de bandido.",
+    1
+   ],
+   [
+    "Meu mordomo me criou, faz o meu jantar e cuida dos meus curativos.",
+    2
+   ],
+   [
+    "Meu símbolo é um bicho que dorme de cabeça para baixo.",
+    3
+   ],
+   [
+    "Na minha série dos anos 1960, cada soco vinha com uma palavra colorida na tela.",
+    2
+   ],
+   [
+    "Meu primeiro nome civil homenageia um rei da Escócia.",
+    1
+   ],
+   [
+    "Prince gravou um disco inteiro para um filme meu, em 1989.",
+    2
+   ],
+   [
+    "Apareci pela primeira vez em 1939, numa revista de detetives.",
+    2
+   ],
+   [
+    "Quando a polícia precisa de mim, acende uma luz com o meu símbolo no céu.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Batman",
+   "https://en.wikipedia.org/wiki/Batman,_Turkey",
+   "https://en.wikipedia.org/wiki/Batman_(album)",
+   "https://www.vice.com/pt/article/feira-da-fruta-hq/"
+  ],
+  "nota": "Conferidas só de memória, sem página aberta: dicas 6, 9, 16."
+ },
+ {
+  "id": "pm-52",
+  "cat": "pessoa",
+  "r": "Homem-Aranha",
+  "ac": [
+   "Homem-Aranha",
+   "Homem Aranha",
+   "O Homem-Aranha",
+   "Peter Parker",
+   "Piter Parker",
+   "Spider-Man",
+   "Spiderman",
+   "Spider Man",
+   "Espaiderman",
+   "Miranha"
+  ],
+  "tema": "herói de quadrinhos e cinema",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Minha primeira história chegou às bancas americanas em junho de 1962.",
+    1
+   ],
+   [
+    "Bono e The Edge, do U2, fizeram as músicas do meu musical na Broadway.",
+    2
+   ],
+   [
+    "Num filme de 2002, dei um beijo na chuva pendurado de cabeça para baixo.",
+    3
+   ],
+   [
+    "Fui criado pelos meus tios no Queens, em Nova York.",
+    2
+   ],
+   [
+    "Um desenho meu ganhou o Oscar de melhor animação em 2019.",
+    2
+   ],
+   [
+    "Vivo apertado de dinheiro e atrasado para os compromissos.",
+    1
+   ],
+   [
+    "Já vendi fotos de mim mesmo para um jornal que só me criticava.",
+    3
+   ],
+   [
+    "No Japão dos anos 1970, ganhei uma série que tinha até robô gigante.",
+    2
+   ],
+   [
+    "Minha máscara não deixa nem a boca de fora.",
+    1
+   ],
+   [
+    "Um inimigo meu tem quatro braços mecânicos presos nas costas.",
+    2
+   ],
+   [
+    "Minha vida mudou por causa de uma picada.",
+    3
+   ],
+   [
+    "Já desfilei como balão gigante numa parada de Nova York.",
+    1
+   ],
+   [
+    "Os Ramones regravaram a música do meu desenho dos anos 1960.",
+    2
+   ],
+   [
+    "Num meme famoso, aponto o dedo para um sujeito vestido igualzinho a mim.",
+    3
+   ],
+   [
+    "O dono da editora torceu o nariz para a ideia de me lançar.",
+    1
+   ],
+   [
+    "Subo pelo lado de fora dos prédios sem escada e sem corda de alpinista.",
+    3
+   ],
+   [
+    "Num filme de 2021, três atores que já tinham me vivido no cinema apareceram juntos.",
+    2
+   ],
+   [
+    "Comecei a salvar gente quando ainda estava na escola.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Spider-Man",
+   "https://en.wikipedia.org/wiki/Spider-Man_(1967_TV_series)",
+   "https://en.wikipedia.org/wiki/Spider-Man:_Turn_Off_the_Dark",
+   "https://en.wikipedia.org/wiki/Spider-Man:_Into_the_Spider-Verse",
+   "https://en.wikipedia.org/wiki/Spider-Man_(Japanese_TV_series)",
+   "https://cinemablend.com/superheroes/spider-man/spider-man-no-way-homes-trio-of-peter-parkers-reenacted-that-infamous-pointing-meme-and-i-cant-look-away"
+  ],
+  "nota": "Conferidas só de memória, sem página aberta: dicas 2, 5, 8, 13."
+ },
+ {
+  "id": "pm-53",
+  "cat": "pessoa",
+  "r": "Super-Homem",
+  "ac": [
+   "Super-Homem",
+   "Super Homem",
+   "O Super-Homem",
+   "Superman",
+   "Super Man",
+   "Supermen",
+   "Super-Man",
+   "Clark Kent",
+   "Clarque Kent",
+   "Kal-El",
+   "Kal El",
+   "Homem de Aço"
+  ],
+  "tema": "herói de quadrinhos e cinema",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Fui adotado por um casal e cresci numa fazenda do Kansas.",
+    2
+   ],
+   [
+    "Meu nome civil foi tirado de dois galãs do cinema dos anos 1930.",
+    1
+   ],
+   [
+    "Uma cidade do estado de Illinois ergueu uma estátua minha de mais de quatro metros.",
+    2
+   ],
+   [
+    "No começo eu não voava, só pulava por cima dos prédios.",
+    2
+   ],
+   [
+    "Sou repórter e me apaixonei por uma colega da redação.",
+    2
+   ],
+   [
+    "Vim de outro planeta ainda bebê, sozinho numa nave.",
+    3
+   ],
+   [
+    "Levo no peito uma única letra, bem grande.",
+    3
+   ],
+   [
+    "Até o meu cachorro usa capa e voa.",
+    2
+   ],
+   [
+    "Perto de uma pedra verde, eu perco as forças.",
+    3
+   ],
+   [
+    "Tenho fama de certinho demais.",
+    1
+   ],
+   [
+    "Meu maior inimigo é um ricaço careca.",
+    2
+   ],
+   [
+    "Pela minha primeira história, meus criadores receberam 130 dólares.",
+    1
+   ],
+   [
+    "Tenho um cachinho que insiste em cair na testa.",
+    1
+   ],
+   [
+    "Estreei em 1938, numa revista de dez centavos de dólar.",
+    1
+   ],
+   [
+    "Passei décadas usando a cueca por cima da calça.",
+    1
+   ],
+   [
+    "Uso óculos sem precisar, e com eles ninguém me reconhece.",
+    3
+   ],
+   [
+    "Minha maior fraqueza surgiu num programa de rádio, antes de ir para os gibis.",
+    1
+   ],
+   [
+    "Gilberto Gil gravou uma canção com o meu nome em 1979.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Superman",
+   "https://en.wikipedia.org/wiki/Superman_Celebration",
+   "https://www.inkl.com/news/original-superman-comic-bought-for-10-cents-set-to-sell-for-millions"
+  ],
+  "nota": "Conferidas só de memória, sem página aberta: dicas 14, 18."
+ },
+ {
+  "id": "pm-54",
+  "cat": "pessoa",
+  "r": "Mulher-Maravilha",
+  "ac": [
+   "Mulher-Maravilha",
+   "Mulher Maravilha",
+   "A Mulher-Maravilha",
+   "Diana Prince",
+   "Diana Prins",
+   "Wonder Woman",
+   "Wonderwoman",
+   "Princesa Diana de Temiscira",
+   "Diana de Temiscira"
+  ],
+  "tema": "heroína de quadrinhos e cinema",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Brigo com vilão e não desmancho o penteado.",
+    1
+   ],
+   [
+    "Cresci numa ilha onde homem não mora.",
+    2
+   ],
+   [
+    "Tenho parentes entre os deuses gregos.",
+    1
+   ],
+   [
+    "Um piloto caiu na minha ilha e mudou a minha vida.",
+    2
+   ],
+   [
+    "Numa das versões da minha história, minha mãe me moldou no barro.",
+    2
+   ],
+   [
+    "Duas atrizes que me viveram foram misses, uma dos Estados Unidos e outra de Israel.",
+    2
+   ],
+   [
+    "Na série de TV dos anos 1970, eu dava um giro e já aparecia com a roupa de heroína.",
+    3
+   ],
+   [
+    "Uso as cores e as estrelas da bandeira americana, mas não nasci lá.",
+    2
+   ],
+   [
+    "Entrei para um time de heróis nos anos 1940, e me deram o cargo de secretária.",
+    2
+   ],
+   [
+    "Meu criador era psicólogo e ajudou a criar o detector de mentiras.",
+    2
+   ],
+   [
+    "Cheguei às bancas americanas em outubro de 1941, em plena guerra na Europa.",
+    1
+   ],
+   [
+    "No meu filme de 2017, vou parar na Primeira Guerra Mundial.",
+    2
+   ],
+   [
+    "Meu avião é invisível, e eu sempre lembro onde estacionei.",
+    3
+   ],
+   [
+    "Na minha editora, formo o trio principal com dois colegas que usam capa.",
+    1
+   ],
+   [
+    "Quem eu amarro com o meu laço só consegue dizer a verdade.",
+    3
+   ],
+   [
+    "Quem me criou assinava as histórias com outro nome.",
+    1
+   ],
+   [
+    "Rebato bala com as pulseiras.",
+    3
+   ],
+   [
+    "Minha mãe é rainha, mas eu não fico parada em trono.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Wonder_Woman",
+   "https://en.wikipedia.org/wiki/Lynda_Carter",
+   "https://en.wikipedia.org/wiki/Gal_Gadot"
+  ],
+  "nota": "Conferidas só de memória, sem página aberta: dicas 6, 12."
+ },
+ {
+  "id": "pm-55",
+  "cat": "pessoa",
+  "r": "Hulk",
+  "ac": [
+   "Hulk",
+   "O Hulk",
+   "O Incrível Hulk",
+   "Incrível Hulk",
+   "Bruce Banner",
+   "Rulk",
+   "Rulque",
+   "The Hulk",
+   "Robert Bruce Banner",
+   "Doutor Banner"
+  ],
+  "tema": "herói de quadrinhos e cinema",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Meu criador se inspirou no Frankenstein e em O Médico e o Monstro.",
+    2
+   ],
+   [
+    "Minha prima é advogada e ficou da minha cor depois de receber sangue meu.",
+    2
+   ],
+   [
+    "Gasto uma fortuna com camisas.",
+    2
+   ],
+   [
+    "Quando cresço, rasgo a roupa toda, mas a calça sempre aguenta.",
+    3
+   ],
+   [
+    "O artilheiro do Brasileirão de 2021 ganhou o meu nome como apelido.",
+    3
+   ],
+   [
+    "Não voo, mas chego longe num pulo só.",
+    1
+   ],
+   [
+    "Nasci em 1962, já com revista própria.",
+    1
+   ],
+   [
+    "Ajudo a salvar o mundo, e a conta do conserto é sempre alta.",
+    1
+   ],
+   [
+    "Quanto mais raiva eu sinto, mais forte eu fico.",
+    3
+   ],
+   [
+    "Tenho a cor do abacate e a delicadeza de um trator.",
+    3
+   ],
+   [
+    "Na minha primeira revista, eu era cinza.",
+    2
+   ],
+   [
+    "Nas horas calmas, sou um cientista tímido.",
+    2
+   ],
+   [
+    "Fiquei assim depois de levar um banho de raios gama.",
+    3
+   ],
+   [
+    "Um lutador americano de bigode loiro pegou o meu nome emprestado.",
+    1
+   ],
+   [
+    "Na minha série dos anos 1970, dois atores dividiam o meu papel.",
+    2
+   ],
+   [
+    "Entre 2003 e 2012, tive três atores diferentes no cinema.",
+    1
+   ],
+   [
+    "Num filme de 2008, eu me escondia no Rio e trabalhava numa fábrica de refrigerante.",
+    2
+   ],
+   [
+    "Se eu respirar fundo e contar até dez, a vizinhança inteira agradece.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Hulk",
+   "https://en.wikipedia.org/wiki/The_Incredible_Hulk_(film)",
+   "https://en.wikipedia.org/wiki/Hulk_(footballer)",
+   "https://en.wikipedia.org/wiki/Hulk_Hogan",
+   "https://en.wikipedia.org/wiki/She-Hulk"
+  ],
+  "nota": "Conferidas só de memória, sem página aberta: dicas 2, 14, 17."
+ },
+ {
+  "id": "pm-56",
+  "cat": "pessoa",
+  "r": "Chapolin Colorado",
+  "ac": [
+   "Chapolin Colorado",
+   "Chapolin",
+   "Chapolim Colorado",
+   "Chapolim",
+   "Polegar Vermelho",
+   "El Chapulín Colorado",
+   "Chapulín Colorado",
+   "Chapulin",
+   "Xapolin",
+   "Xapolin Colorado",
+   "Chapulim"
+  ],
+  "tema": "herói de humor da TV",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Quase sempre que chego, tropeço em alguma coisa.",
+    1
+   ],
+   [
+    "Tenho um concorrente americano que usa um saco de dólares como arma.",
+    2
+   ],
+   [
+    "Em 2015, virei desenho animado.",
+    1
+   ],
+   [
+    "Minhas anteninhas me avisam quando o inimigo está por perto.",
+    3
+   ],
+   [
+    "Tenho uma corneta que paralisa quem está na frente.",
+    2
+   ],
+   [
+    "Era para a minha roupa ser verde, mas acabou saindo de outra cor.",
+    2
+   ],
+   [
+    "Minha série foi ao ar no México de 1973 a 1979.",
+    1
+   ],
+   [
+    "Tomo uma pastilha e fico bem miudinho.",
+    3
+   ],
+   [
+    "Trago um coração amarelo no peito.",
+    3
+   ],
+   [
+    "Nos Simpsons, um ator vestido de abelha foi inspirado em mim.",
+    2
+   ],
+   [
+    "Meu nome quer dizer gafanhoto, numa palavra que vem da língua dos astecas.",
+    2
+   ],
+   [
+    "Nasci para fazer graça dos heróis americanos.",
+    2
+   ],
+   [
+    "O jogo de futebol FIFA 20 teve um uniforme inspirado no meu.",
+    1
+   ],
+   [
+    "Enfrento bandido com uma marreta que parece de brinquedo.",
+    3
+   ],
+   [
+    "Já enfrentei pirata, fantasma, múmia e até o Abominável Homem das Neves.",
+    1
+   ],
+   [
+    "Sou herói, morro de medo de quase tudo e vou assim mesmo.",
+    2
+   ],
+   [
+    "Na minha propaganda, garanto que ganho de uma tartaruga na corrida.",
+    3
+   ],
+   [
+    "O apelido do meu criador quer dizer pequeno Shakespeare.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/El_Chapulin_Colorado",
+   "https://ovicio.com.br/10-fatos-sobre-o-chapolin-colorado/",
+   "https://slashfilm.com/1556443/the-simpsons-bumblee-man-inspiration-el-chapulin-colorado",
+   "https://www.elfinanciero.com.mx/after-office/el-pequeno-cheakespeare/"
+  ],
+  "nota": "Conferidas só de memória, sem página aberta: dicas 18."
+ },
+ {
+  "id": "pm-57",
+  "cat": "pessoa",
+  "r": "Mario, da Nintendo",
+  "ac": [
+   "Mario",
+   "Mário",
+   "Mario da Nintendo",
+   "Super Mario",
+   "Super Mário",
+   "Mario Bros",
+   "Super Mario Bros",
+   "Mario do videogame",
+   "Mário Bros",
+   "Mario Mario"
+  ],
+  "tema": "personagem de videogame",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "No meu serviço, o que mais atrapalha é buraco no chão.",
+    1
+   ],
+   [
+    "Para mim, cogumelo é fermento: encosto nele e cresço na hora.",
+    1
+   ],
+   [
+    "Um mesmo ator fez a minha voz por mais de vinte e cinco anos, até 2023.",
+    1
+   ],
+   [
+    "Numa pesquisa de 1990, a criançada americana me reconheceu mais que o Mickey.",
+    2
+   ],
+   [
+    "Antes de ganhar nome próprio, eu era chamado, em inglês, de homem que pula.",
+    2
+   ],
+   [
+    "Meu irmão gêmeo é mais alto, usa verde e ficou com menos fama que eu.",
+    3
+   ],
+   [
+    "Em 2021, meu mundo virou área de um parque de diversões em Osaka.",
+    1
+   ],
+   [
+    "Vivo salvando a mesma princesa das garras do mesmo tartarugão.",
+    3
+   ],
+   [
+    "Meu bigode foi um truque: assim ninguém precisava desenhar a minha boca.",
+    2
+   ],
+   [
+    "Já perdi a conta de quantas vidas eu gastei.",
+    1
+   ],
+   [
+    "Sou baixinho, barrigudo e pulo como poucos.",
+    2
+   ],
+   [
+    "Fui batizado com o nome do dono do imóvel que a minha empresa alugava.",
+    1
+   ],
+   [
+    "O primeiro-ministro do Japão apareceu vestido de mim no Maracanã, em 2016.",
+    3
+   ],
+   [
+    "Em 2003, ganhei boneco num museu de cera em Hollywood.",
+    1
+   ],
+   [
+    "Uso boné vermelho com a primeira letra do meu nome.",
+    2
+   ],
+   [
+    "Já fui médico, juiz de boxe e operário de demolição, tudo na mesma carreira.",
+    2
+   ],
+   [
+    "Minha festa é dia 10 de março, porque a data abreviada em inglês lembra o meu nome.",
+    3
+   ],
+   [
+    "Num filme de 2023, quem me dublou em inglês foi o ator do Senhor das Estrelas, da Marvel.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Mario",
+   "https://www.cnnbrasil.com.br/internacional/ex-premie-do-japao-shinzo-abe-se-vestiu-de-mario-bros-nas-olimpiadas-do-rio/",
+   "https://www.mariowiki.com/MAR10_DAY",
+   "https://corporate.comcast.com/press/releases/super-nintendo-world-grand-opening-march-18-2021"
+  ],
+  "nota": "Conferidas só de memória, sem página aberta: dicas 7."
+ },
+ {
+  "id": "pm-58",
+  "cat": "pessoa",
+  "r": "Harry Potter",
+  "ac": [
+   "Harry Potter",
+   "Harry",
+   "Harry James Potter",
+   "O bruxo Harry Potter",
+   "Harry Poter",
+   "Hary Potter",
+   "Herry Potter",
+   "Harri Potter",
+   "Réri Póter"
+  ],
+  "tema": "personagem de livro e cinema",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Tenho na testa uma cicatriz em forma de raio.",
+    3
+   ],
+   [
+    "O esporte da minha escola se joga voando em vassouras.",
+    3
+   ],
+   [
+    "Meus livros foram traduzidos para mais de oitenta línguas.",
+    1
+   ],
+   [
+    "Meu quarto era o armário embaixo da escada.",
+    3
+   ],
+   [
+    "Faço aniversário em 31 de julho, no mesmo dia que a minha autora.",
+    1
+   ],
+   [
+    "Meus melhores amigos são um ruivo e uma menina que estuda por três.",
+    2
+   ],
+   [
+    "Tenho os olhos da minha mãe, e todo mundo comenta.",
+    1
+   ],
+   [
+    "No aniversário de onze anos, descobri que eu não era um menino comum.",
+    2
+   ],
+   [
+    "Passei a infância com tios que não me queriam por perto.",
+    2
+   ],
+   [
+    "Quem leva as minhas cartas é uma coruja branca.",
+    3
+   ],
+   [
+    "Uso óculos redondos desde pequeno.",
+    2
+   ],
+   [
+    "Em 2010, um parque da Flórida abriu uma área inteira do meu mundo.",
+    2
+   ],
+   [
+    "Entendo a língua das cobras.",
+    2
+   ],
+   [
+    "Doze editoras me recusaram antes de uma dizer sim.",
+    1
+   ],
+   [
+    "Meus sete livros viraram oito filmes.",
+    2
+   ],
+   [
+    "Minha autora me imaginou durante uma viagem num trem lotado.",
+    1
+   ],
+   [
+    "Por minha causa, o New York Times criou em 2000 uma lista só de livros infantis mais vendidos.",
+    2
+   ],
+   [
+    "Numa peça de teatro de 2016, apareço já pai de família e funcionário público.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Harry_Potter_(character)",
+   "https://en.wikipedia.org/wiki/Harry_Potter",
+   "https://fortune.com/2018/07/31/happy-birthday-harry-potter/",
+   "https://rollingstone.com.br/noticia/5-fatos-sobre-edwiges-coruja-de-harry-potter-que-voce-nao-sabia-lista/"
+  ],
+  "nota": "Conferidas só de memória, sem página aberta: dicas 5."
+ },
+ {
+  "id": "pm-59",
+  "cat": "pessoa",
+  "r": "Rocky Balboa",
+  "ac": [
+   "Rocky Balboa",
+   "Rocky",
+   "Balboa",
+   "Rocky, um Lutador",
+   "Roque Balboa",
+   "Roqui Balboa",
+   "Rock Balboa",
+   "Robert Balboa"
+  ],
+  "tema": "personagem de cinema",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Já fui cobrador de um agiota, mas tinha dó de quem devia.",
+    1
+   ],
+   [
+    "Treinei dando soco em peça de carne no frigorífico.",
+    3
+   ],
+   [
+    "Meu primeiro encontro com a mulher da minha vida foi numa pista de patinação vazia.",
+    1
+   ],
+   [
+    "Subo correndo a escadaria de um museu da Filadélfia e levanto os braços.",
+    3
+   ],
+   [
+    "No meu primeiro filme, perdi a decisão por pontos e saí como herói.",
+    2
+   ],
+   [
+    "Abri um restaurante com o nome da minha esposa.",
+    1
+   ],
+   [
+    "Crio duas tartarugas em casa.",
+    2
+   ],
+   [
+    "Meu nome foi inspirado no de um campeão de verdade.",
+    1
+   ],
+   [
+    "Já aposentado, treinei o filho do meu maior rival.",
+    2
+   ],
+   [
+    "Cheguei aos cinemas em novembro de 1976.",
+    1
+   ],
+   [
+    "Passei um Natal em Moscou, trocando soco com um russo gigante.",
+    3
+   ],
+   [
+    "Meu apelido é Garanhão Italiano.",
+    2
+   ],
+   [
+    "No meu café da manhã de treino tem copo cheio de ovo cru.",
+    3
+   ],
+   [
+    "Por minha causa, uma música com tigre no nome virou hino de academia.",
+    3
+   ],
+   [
+    "A estátua feita para um filme meu virou ponto turístico.",
+    2
+   ],
+   [
+    "Meu primeiro filme levou o Oscar de melhor filme.",
+    2
+   ],
+   [
+    "O diretor do meu primeiro filme fez depois Karatê Kid.",
+    2
+   ],
+   [
+    "Quem me interpretou escreveu o roteiro em menos de quatro dias.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Rocky_Balboa",
+   "https://en.wikipedia.org/wiki/Rocky",
+   "https://en.wikipedia.org/wiki/Rocky_III",
+   "https://www.snopes.com/fact-check/stallone-keep-rocky-turtles/",
+   "https://slate.com/news-and-politics/2006/12/do-real-boxers-drink-raw-eggs.html"
+  ],
+  "nota": "Conferidas só de memória, sem página aberta: dicas 17."
+ },
+ {
+  "id": "pm-60",
+  "cat": "pessoa",
+  "r": "Leonardo DiCaprio",
+  "ac": [
+   "Leonardo DiCaprio",
+   "DiCaprio",
+   "Di Caprio",
+   "Leonardo di Caprio",
+   "Leo DiCaprio",
+   "Leo di Caprio",
+   "Leonardo Wilhelm DiCaprio",
+   "Leonardo de Caprio",
+   "Leonardo Dicáprio"
+  ],
+  "tema": "cinema",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Um agente quis trocar o meu nome para Lenny Williams, e eu não deixei.",
+    2
+   ],
+   [
+    "Robert De Niro me escolheu entre centenas de garotos para um filme.",
+    1
+   ],
+   [
+    "Nasci em Los Angeles em 11 de novembro de 1974.",
+    1
+   ],
+   [
+    "Aos 19 anos, recebi a primeira indicação ao Oscar.",
+    2
+   ],
+   [
+    "Para um papel, comi fígado cru de bisão.",
+    2
+   ],
+   [
+    "Virei meme sentado na poltrona, apontando para a televisão.",
+    3
+   ],
+   [
+    "Fui o lobo de Wall Street no cinema.",
+    3
+   ],
+   [
+    "Até 2013, Martin Scorsese já tinha me dirigido em cinco filmes.",
+    2
+   ],
+   [
+    "Em 1998, criei uma fundação para cuidar do meio ambiente.",
+    1
+   ],
+   [
+    "Em 1996, fui Romeu no cinema.",
+    2
+   ],
+   [
+    "Ganhei o primeiro nome por causa do quadro de um pintor italiano.",
+    2
+   ],
+   [
+    "Em 2014, a ONU me nomeou mensageiro da paz para falar do clima.",
+    2
+   ],
+   [
+    "Antes da fama no cinema, fiz um menino de rua numa série de TV.",
+    1
+   ],
+   [
+    "Num filme de 2010, eu roubava segredos entrando no sonho dos outros.",
+    2
+   ],
+   [
+    "Ganhei um Oscar em 2016 com um filme em que um urso me ataca.",
+    3
+   ],
+   [
+    "Um besouro da Malásia foi batizado em minha homenagem em 2018.",
+    1
+   ],
+   [
+    "Num filme só, fingi ser piloto, médico e advogado.",
+    2
+   ],
+   [
+    "Num filme, ganhei no pôquer a passagem para um navio famoso.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Leonardo_DiCaprio",
+   "https://news.mongabay.com/2018/04/new-species-of-malaysian-water-beetle-named-after-leonardo-dicaprio",
+   "https://fortune.com/2025/09/26/leonardo-dicaprio-lenny-williams-agent-name-too-ethnic-new-heights-podcast",
+   "https://knowyourmeme.com/memes/pointing-rick-dalton"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "pm-61",
+  "cat": "pessoa",
+  "r": "The Rock",
+  "ac": [
+   "The Rock",
+   "Dwayne Johnson",
+   "Dwayne The Rock Johnson",
+   "Rock Johnson",
+   "Duane Johnson",
+   "Dwane Johnson",
+   "Duayne Johnson",
+   "De Rock",
+   "Dwayne Rock Johnson",
+   "Dwayne"
+  ],
+  "tema": "cinema e luta livre",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Meu apelido, em inglês, quer dizer rocha.",
+    3
+   ],
+   [
+    "Em 1991, fui campeão universitário de futebol americano.",
+    1
+   ],
+   [
+    "Em 2026, fiz em carne e osso um papel que antes era só a minha voz.",
+    2
+   ],
+   [
+    "Em 2015, tirei 105 selfies em três minutos e entrei para o Guinness.",
+    2
+   ],
+   [
+    "Ganhei estrela na Calçada da Fama de Hollywood em dezembro de 2017.",
+    1
+   ],
+   [
+    "No cinema, já fui um rei com nome de escorpião.",
+    3
+   ],
+   [
+    "Meu pai e meu avô viviam de subir no ringue, e eu segui a tradição.",
+    2
+   ],
+   [
+    "Levantar uma sobrancelha só é a minha marca registrada.",
+    3
+   ],
+   [
+    "Fui dispensado de um time do Canadá e precisei recomeçar a vida.",
+    1
+   ],
+   [
+    "No cinema, já escapei de terremoto e fiz amizade com um gorila gigante.",
+    2
+   ],
+   [
+    "Em 2011, entrei para Velozes e Furiosos num filme passado no Rio de Janeiro.",
+    2
+   ],
+   [
+    "Já fiz um extraterrestre num episódio de Jornada nas Estrelas.",
+    1
+   ],
+   [
+    "Dei voz a um semideus tatuado num desenho da Disney sobre o mar.",
+    3
+   ],
+   [
+    "Quando criança, morei um tempo na Nova Zelândia.",
+    1
+   ],
+   [
+    "Minha produtora se chama Sete Dólares, o que eu tinha no bolso num dia ruim.",
+    2
+   ],
+   [
+    "Uma expressão que eu vivia repetindo deu nome a um programa de luta livre.",
+    2
+   ],
+   [
+    "Em 2010, usei asas e fui fada do dente no cinema.",
+    2
+   ],
+   [
+    "Nasci na Califórnia em 2 de maio de 1972.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Dwayne_Johnson",
+   "https://www.guinnessworldrecords.com/news/2015/5/dwayne-the-rock-johnson-sets-selfie-record-with-fans-at-san-andreas-premiere-in",
+   "https://essence.com/video/dwayne-johnson-career-story-millionaire-success",
+   "https://www.thejakartapost.com/life/2017/12/14/dwayne-the-rock-johnson-honored-with-hollywood-star.html"
+  ],
+  "nota": "Conferidas só de memória, sem página aberta: dicas 5, 11, 15."
+ }
+]

@@ -1,0 +1,1265 @@
+[
+ {
+  "id": "lm-36",
+  "cat": "lugar",
+  "r": "Lisboa",
+  "ac": [
+   "Lisboa",
+   "Cidade de Lisboa",
+   "Lisboa, em Portugal",
+   "Lisboa Portugal",
+   "Lisbon",
+   "Lisbôa"
+  ],
+  "tema": "Europa: cidade",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Leve tênis confortável: em mim, quase toda rua sobe ou desce.",
+    1
+   ],
+   [
+    "Tenho um elevador de ferro, no meio da rua, que liga um bairro baixo a um alto.",
+    1
+   ],
+   [
+    "Minhas calçadas são desenhadas com pedrinhas pretas e brancas.",
+    1
+   ],
+   [
+    "Em mim, azulejo não fica só no banheiro: cobre fachada inteira.",
+    1
+   ],
+   [
+    "Uma lenda antiga conta que Ulisses, o herói grego, foi quem me fundou.",
+    1
+   ],
+   [
+    "Meu bonde amarelo passa tão rente às casas que quase dá para pegar a roupa do varal.",
+    2
+   ],
+   [
+    "Quem nasce em mim ganha o apelido de alfacinha.",
+    2
+   ],
+   [
+    "Em junho, minhas ruas cheiram a sardinha na brasa.",
+    2
+   ],
+   [
+    "Santo Antônio, o casamenteiro, nasceu aqui.",
+    2
+   ],
+   [
+    "Abriu em mim, em 1732, uma livraria que chegou ao século vinte e um vendendo livros.",
+    2
+   ],
+   [
+    "Em 1998, fiz uma exposição mundial com o tema dos oceanos.",
+    2
+   ],
+   [
+    "Tenho uma ponte pênsil de 1966 que lembra a Golden Gate, de São Francisco, até na cor.",
+    2
+   ],
+   [
+    "O poeta Fernando Pessoa virou estátua sentada na frente de um café meu.",
+    2
+   ],
+   [
+    "Em 2018, recebi o festival de música Eurovision.",
+    2
+   ],
+   [
+    "A frota de Pedro Álvares Cabral saiu de mim rumo à Índia e, no caminho, parou no Brasil.",
+    3
+   ],
+   [
+    "Aqui saem do forno, desde 1837, os famosos pastéis de Belém.",
+    3
+   ],
+   [
+    "Benfica e Sporting são os meus times rivais.",
+    3
+   ],
+   [
+    "Sou a capital do país do fado e do bacalhau.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Lisbon",
+   "https://en.wikipedia.org/wiki/Livraria_Bertrand",
+   "https://pasteisdebelem.pt/en/history/",
+   "https://www.visitlisboa.com/pt-pt/locais/ponte-25-de-abril",
+   "https://kqed.org/news/11951820/whats-with-the-golden-gate-bridge-lookalike-in-lisbon"
+  ],
+  "nota": "Fatos mantidos por conhecimento geral, sem página aberta na conferência (cota da web acabou): dicas 9, 10, 11, 12, 13, 14, 15, 16."
+ },
+ {
+  "id": "lb-24",
+  "cat": "lugar",
+  "r": "Rio de Janeiro",
+  "ac": [
+   "Rio de Janeiro",
+   "Rio",
+   "Cidade Maravilhosa",
+   "Cidade do Rio de Janeiro",
+   "Rio de Janeiro RJ",
+   "O Rio",
+   "rio de janero"
+  ],
+  "tema": "cidade do Sudeste",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Faço aniversário em primeiro de março.",
+    1
+   ],
+   [
+    "Em mim, praia e montanha brigam para sair na mesma foto.",
+    1
+   ],
+   [
+    "Aqui, ninguém estranha gente de chinelo e sunga na padaria.",
+    1
+   ],
+   [
+    "Meu povo tem fama de chiar no S.",
+    2
+   ],
+   [
+    "Tenho morro para todo lado, e o GPS que se vire.",
+    1
+   ],
+   [
+    "Levo fama de festeira, mas às seis da manhã já tem gente correndo na minha orla.",
+    1
+   ],
+   [
+    "Mate gelado e biscoito de polvilho formam o lanche clássico da minha areia.",
+    2
+   ],
+   [
+    "Em 1960, perdi o posto de capital do país, mas não perdi a pose.",
+    2
+   ],
+   [
+    "Vi a bossa nova nascer em apartamento e o samba crescer em quintal.",
+    2
+   ],
+   [
+    "Tenho um bondinho que nunca viu trilho: anda pendurado num cabo de aço.",
+    2
+   ],
+   [
+    "Uma floresta inteira foi replantada em mim no século dezenove, muda por muda.",
+    2
+   ],
+   [
+    "O frescobol foi inventado nas minhas praias.",
+    1
+   ],
+   [
+    "Em 2025, fui a Capital Mundial do Livro, título dado pela Unesco.",
+    2
+   ],
+   [
+    "Em 2025, Lady Gaga cantou de graça para uma multidão na minha areia.",
+    2
+   ],
+   [
+    "O primeiro mês do ano está no meu nome.",
+    3
+   ],
+   [
+    "Tenho um Pão de Açúcar que ninguém consegue comer.",
+    3
+   ],
+   [
+    "Flamengo, Vasco, Fluminense e Botafogo são todos meus.",
+    3
+   ],
+   [
+    "Em 2016, fui a primeira sede de Olimpíada na América do Sul.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Rio_de_Janeiro",
+   "https://www.nationalgeographicbrasil.com/viagem/2023/10/as-4-curiosidades-sobre-o-bondinho-do-pao-de-acucar-um-dos-simbolos-do-rio-de-janeiro",
+   "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2025-05/placa-homenageia-11-escravizados-que-reflorestaram-floresta-da-tijuca",
+   "https://diariodorio.com/futevolei-e-frescobol-as-historias-dos-dois-esportes-inventados-no-rio-de-janeiro/"
+  ],
+  "nota": "Fatos mantidos por conhecimento geral, sem página aberta na conferência (cota da web acabou): dicas 1, 8, 10, 11, 12, 13, 14, 18."
+ },
+ {
+  "id": "lm-37",
+  "cat": "lugar",
+  "r": "Machu Picchu",
+  "ac": [
+   "Machu Picchu",
+   "Machu Pichu",
+   "Macchu Picchu",
+   "Matchu Pitchu",
+   "Machu Pitchu",
+   "Matchu Picchu",
+   "Matchu Pichu",
+   "Machupicchu",
+   "Machupichu",
+   "Cidade perdida dos incas"
+  ],
+  "tema": "América Latina: história",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Quem vem me ver acorda de madrugada e torce para a neblina ir embora.",
+    1
+   ],
+   [
+    "Passei uns bons séculos coberta de mato.",
+    1
+   ],
+   [
+    "Tenho escada que não acaba mais e nenhum elevador.",
+    1
+   ],
+   [
+    "Calcula-se que só umas 750 pessoas moravam em mim.",
+    1
+   ],
+   [
+    "Recebo milhares de visitas por dia, mas não tenho padaria, farmácia nem morador.",
+    1
+   ],
+   [
+    "Pareço antiquíssima, mas, perto das pirâmides do Egito, sou uma menina.",
+    1
+   ],
+   [
+    "Lhama passeia em mim com pose de dona.",
+    2
+   ],
+   [
+    "Minhas paredes mais caprichadas têm pedras encaixadas sem massa nenhuma.",
+    2
+   ],
+   [
+    "Em 1911, um professor americano me tornou famosa.",
+    2
+   ],
+   [
+    "Em 2007, entrei na lista das novas sete maravilhas.",
+    2
+   ],
+   [
+    "Para a maioria dos arqueólogos, fui a propriedade de campo de um imperador do século quinze.",
+    2
+   ],
+   [
+    "Muita gente chega perto de mim de trem, por um vale apertado entre montanhas.",
+    2
+   ],
+   [
+    "O jeito mais famoso de chegar a mim a pé é uma trilha de quatro dias.",
+    2
+   ],
+   [
+    "Na minha foto clássica, um morro pontudo aparece bem atrás.",
+    2
+   ],
+   [
+    "Tenho fama de alta, mas quem vem de Cusco desce mais do que sobe.",
+    3
+   ],
+   [
+    "Na língua quéchua, meu nome quer dizer algo como montanha velha.",
+    3
+   ],
+   [
+    "Sou o cartão-postal do Peru.",
+    3
+   ],
+   [
+    "Meu segundo nome parece um espirro.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Machu_Picchu"
+  ],
+  "nota": "Fatos mantidos por conhecimento geral, sem página aberta na conferência (cota da web acabou): dicas 13."
+ },
+ {
+  "id": "lb-25",
+  "cat": "lugar",
+  "r": "Gramado",
+  "ac": [
+   "Gramado",
+   "Gramado RS",
+   "Gramado, na Serra Gaúcha",
+   "Cidade de Gramado",
+   "Gramado Rio Grande do Sul"
+  ],
+  "tema": "cidade do frio",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Casaco, cachecol e foto de casal formam o meu uniforme.",
+    1
+   ],
+   [
+    "Minhas casas têm telhado pontudo e jeito de filme europeu.",
+    1
+   ],
+   [
+    "No inverno, meu visitante torce por neve e quase sempre volta só com doce.",
+    1
+   ],
+   [
+    "Virei município em dezembro de 1954.",
+    1
+   ],
+   [
+    "Meu café colonial derruba qualquer promessa de dieta.",
+    1
+   ],
+   [
+    "Tenho uma rua torta de propósito e outra com teto.",
+    2
+   ],
+   [
+    "Um avô montou em mim prédios em miniatura para os netos, e aquilo virou atração.",
+    2
+   ],
+   [
+    "Os pinheiros do meu lago famoso vieram em mudas da Floresta Negra, na Alemanha.",
+    2
+   ],
+   [
+    "Em 1975, abriu em mim uma fábrica pioneira de chocolate artesanal no Brasil.",
+    2
+   ],
+   [
+    "Nos anos cinquenta, dava para chegar a mim de trem, morro acima.",
+    2
+   ],
+   [
+    "Aqui, fondue é quase jantar obrigatório.",
+    2
+   ],
+   [
+    "A hortênsia dá nome à região onde eu fico.",
+    2
+   ],
+   [
+    "Fico a uns 115 quilômetros de Porto Alegre.",
+    2
+   ],
+   [
+    "Meu troféu de cinema se chama Kikito.",
+    3
+   ],
+   [
+    "Faço um festival de cinema desde 1973, com artista famoso e tapete vermelho.",
+    3
+   ],
+   [
+    "Em 1986, começou em mim um Natal cheio de luzes que ganhou fama no Brasil todo.",
+    3
+   ],
+   [
+    "Meu nome lembra o chão do campo de futebol.",
+    3
+   ],
+   [
+    "Canela é a minha vizinha, e não estou falando de tempero.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Gramado",
+   "https://www.viajenaviagem.com/destino/gramado/o-que-fazer-gramado",
+   "https://festivaldecinemadegramado.com/en/historia/",
+   "https://en.wikipedia.org/wiki/Natal_Luz",
+   "https://catracalivre.com.br/viagem-livre/gramado-abriga-a-1a-fabrica-de-chocolate-artesanal-do-brasil/"
+  ],
+  "nota": "Fatos mantidos por conhecimento geral, sem página aberta na conferência (cota da web acabou): dicas 7, 8, 9, 15, 16."
+ },
+ {
+  "id": "lb-26",
+  "cat": "lugar",
+  "r": "Fernando de Noronha",
+  "ac": [
+   "Fernando de Noronha",
+   "Noronha",
+   "Ilha de Fernando de Noronha",
+   "Arquipélago de Fernando de Noronha",
+   "Ilha de Noronha",
+   "Fernando Noronha"
+  ],
+  "tema": "natureza: mar",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci de vulcão, mas não solto nem fumacinha.",
+    1
+   ],
+   [
+    "Fazer compras em mim sai caro: quase tudo chega de barco ou de avião.",
+    1
+   ],
+   [
+    "Quem mergulha em mim enxerga longe debaixo da água.",
+    1
+   ],
+   [
+    "Bugue é o meu carro de passeio mais famoso.",
+    1
+   ],
+   [
+    "Tartaruga marinha escolhe as minhas praias para fazer ninho.",
+    1
+   ],
+   [
+    "Aqui, o turista paga uma taxa por cada dia que passa comigo.",
+    2
+   ],
+   [
+    "Já fui presídio, e a terra firme ficava a mais de trezentos quilômetros de nado.",
+    2
+   ],
+   [
+    "No mapa dos fusos horários, estou uma hora à frente de Brasília.",
+    2
+   ],
+   [
+    "Em 1832, o naturalista Charles Darwin desceu do navio para me conhecer.",
+    2
+   ],
+   [
+    "Conte comigo: sou formada por 21 pedaços de rocha no meio do Atlântico.",
+    2
+   ],
+   [
+    "Meus vizinhos mais simpáticos são golfinhos que saltam girando no ar.",
+    2
+   ],
+   [
+    "De 1942 a 1988, fui território federal.",
+    2
+   ],
+   [
+    "Tenho uma rodovia federal curtinha, e ela não me liga a lugar nenhum.",
+    2
+   ],
+   [
+    "Recebi da Unesco um título que divido com o Atol das Rocas.",
+    2
+   ],
+   [
+    "A Baía do Sancho é a minha praia mais premiada.",
+    3
+   ],
+   [
+    "Pertenço a Pernambuco, mas moro bem longe dele, no meio do mar.",
+    3
+   ],
+   [
+    "Meu nome completo parece o de um senhor na fila do banco.",
+    3
+   ],
+   [
+    "Cacimba do Padre e Praia do Leão ficam em mim.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Fernando_de_Noronha",
+   "https://www.gazetadopovo.com.br/vida-e-cidadania/um-paraiso-de-prisao-13grkhz6d2yn7v8j71fye79se",
+   "https://www.correiobraziliense.com.br/cbradar/fernando-noronha-arquipelago-limita-numero-turistas-cobra-taxa/",
+   "https://www.diariodepernambuco.com.br/noticia/vidaurbana/2017/03/principal-rodovia-de-fernando-de-noronha-br-363-sera-requalificada.html",
+   "https://catracalivre.com.br/viagem-livre/pela-3a-vez-consecutiva-baia-do-sancho-e-declarada-uma-das-melhores-praias-do-mundo/"
+  ],
+  "nota": "Fatos mantidos por conhecimento geral, sem página aberta na conferência (cota da web acabou): dicas 5, 6, 13, 15."
+ },
+ {
+  "id": "lb-27",
+  "cat": "lugar",
+  "r": "Maringá",
+  "ac": [
+   "Maringá",
+   "Cidade Canção",
+   "Cidade de Maringá",
+   "Maringá, no Paraná",
+   "Maringá PR"
+  ],
+  "tema": "cidade do Paraná",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Tenho tanta árvore na rua que vassoura não tira folga.",
+    1
+   ],
+   [
+    "Passei dos quatrocentos mil moradores no censo de 2022.",
+    1
+   ],
+   [
+    "Um urbanista me desenhou nos anos quarenta e guardou grandes pedaços de mata no meio das casas.",
+    1
+   ],
+   [
+    "Famílias japonesas, italianas e alemãs ajudaram a me formar.",
+    1
+   ],
+   [
+    "Muito estudante do interior faz as malas para morar comigo.",
+    1
+   ],
+   [
+    "Minha terra é vermelha, daquela que nunca mais sai da meia branca.",
+    1
+   ],
+   [
+    "O Trópico de Capricórnio passa por mim, e ninguém tropeça nele.",
+    1
+   ],
+   [
+    "Meu lanche típico é o cachorrão, um cachorro-quente prensado.",
+    2
+   ],
+   [
+    "Todo mês de maio, faço aniversário e uma grande feira agropecuária.",
+    2
+   ],
+   [
+    "O desenho da minha catedral foi inspirado num satélite soviético.",
+    2
+   ],
+   [
+    "Em 1978, ganhei um jardim japonês que homenageia a visita do príncipe Akihito.",
+    2
+   ],
+   [
+    "Fui distrito de Mandaguari antes de virar município, em 1951.",
+    2
+   ],
+   [
+    "Da capital do meu estado até mim são mais de quatrocentos quilômetros de estrada.",
+    2
+   ],
+   [
+    "Meu nome junta uma Maria com um lugar da Paraíba.",
+    2
+   ],
+   [
+    "Meu cartão-postal é uma igreja em forma de cone, com 124 metros de altura.",
+    3
+   ],
+   [
+    "Fui batizada com o título de uma música de Joubert de Carvalho.",
+    3
+   ],
+   [
+    "No censo de 2022, só a capital e Londrina tinham mais gente do que eu no meu estado.",
+    3
+   ],
+   [
+    "Sarandi e Paiçandu fazem divisa comigo.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://biblioteca.ibge.gov.br/visualizacao/dtb/parana/maringa.pdf",
+   "https://en.wikipedia.org/wiki/Maring%C3%A1",
+   "https://pt.wikipedia.org/wiki/Maring%C3%A1",
+   "https://en.wikipedia.org/wiki/Cathedral_of_Maring%C3%A1",
+   "https://www.emsampa.com.br/rotas_rodoviarias/maringa_curitiba.htm",
+   "https://www.canalrural.com.br/alem-do-agro/2026/12/21/batizada-com-o-nome-de-uma-cancao-de-1935-esta-cidade-planejada-do-parana-tem-a-15a-melhor-qualidade-de-vida-entre-todos-os-municipios-do-brasil/",
+   "https://www.quintoandar.com.br/guias/?p=2476025",
+   "https://www.bemparana.com.br/noticias/parana/cidade-do-interior-do-parana-promove-o-festival-do-cachorrao",
+   "https://lyricalbrazil.com/2013/11/19/maringa/",
+   "https://www.cidade-brasil.com.br/municipio-maringa.html"
+  ],
+  "nota": "Fatos mantidos por conhecimento geral, sem página aberta na conferência (cota da web acabou): dicas 7, 8, 10, 11, 13, 14, 18."
+ },
+ {
+  "id": "lb-28",
+  "cat": "lugar",
+  "r": "Casa da vó",
+  "ac": [
+   "Casa da vó",
+   "Casa da avó",
+   "Casa de vó",
+   "Casa da vovó",
+   "Casa dos avós",
+   "Casa de avó",
+   "Casa da vovozinha",
+   "Casa da nona",
+   "Casa da vó e do vô",
+   "Casa do vô e da vó",
+   "Casa da minha vó",
+   "Casa da minha avó",
+   "Casa da vovó e do vovô",
+   "Casa da oma"
+  ],
+  "tema": "lugar do dia a dia",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "O relógio em mim anda mais devagar, principalmente depois do almoço.",
+    1
+   ],
+   [
+    "Tenho um cheiro que você reconheceria de olhos fechados.",
+    1
+   ],
+   [
+    "Quem passa só para dar um oi acaba ficando para o café.",
+    1
+   ],
+   [
+    "Nas férias, colchão espalhado pela sala vira acampamento.",
+    1
+   ],
+   [
+    "Meu corredor já foi pista de corrida e campo de futebol.",
+    1
+   ],
+   [
+    "Meu portão conhece o barulho do seu carro.",
+    1
+   ],
+   [
+    "Em mim, repetir o prato só uma vez é quase falta de educação.",
+    2
+   ],
+   [
+    "A lata bonita de biscoito, aqui, costuma guardar linha e agulha.",
+    2
+   ],
+   [
+    "No meu congelador, pote de sorvete quase sempre tem feijão.",
+    2
+   ],
+   [
+    "Em mim, até o botijão de gás ganha roupinha de crochê.",
+    2
+   ],
+   [
+    "Guardo em lugar de honra aquela sua foto de escola sem dente.",
+    2
+   ],
+   [
+    "Ninguém vai embora de mim sem levar uma sacola de comida.",
+    2
+   ],
+   [
+    "Primo que você só vê em festa vira melhor amigo dentro de mim.",
+    2
+   ],
+   [
+    "Meus panos de prato têm galinha pintada ou o dia da semana.",
+    2
+   ],
+   [
+    "Quem manda em mim é a mãe da sua mãe ou do seu pai.",
+    3
+   ],
+   [
+    "Chapeuzinho Vermelho vinha para mim quando encontrou o lobo.",
+    3
+   ],
+   [
+    "Em mim, o não dos seus pais costuma virar sim.",
+    3
+   ],
+   [
+    "Quem é neto aqui come a sobremesa antes do almoço, e ninguém conta.",
+    3
+   ]
+  ],
+  "fontes": [],
+  "nota": "Carta de memória e costume, sem fato para conferir."
+ },
+ {
+  "id": "lb-29",
+  "cat": "lugar",
+  "r": "Cartório",
+  "ac": [
+   "Cartório",
+   "Tabelionato",
+   "Cartório de notas",
+   "Cartório de registro civil",
+   "Registro civil",
+   "Cartório de registro",
+   "Tabelionato de notas",
+   "Cartório de registro de imóveis",
+   "Cartório de imóveis",
+   "Cartório civil"
+  ],
+  "tema": "lugar do dia a dia",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Ninguém me visita a passeio.",
+    1
+   ],
+   [
+    "Quem chega pega uma senha e procura uma cadeira.",
+    1
+   ],
+   [
+    "Apelido aqui não vale: preciso do nome completo.",
+    1
+   ],
+   [
+    "Minha caneta costuma morar amarrada no balcão.",
+    1
+   ],
+   [
+    "Guardo história de família em livros enormes.",
+    1
+   ],
+   [
+    "Em mim, carimbo trabalha mais do que muita gente.",
+    2
+   ],
+   [
+    "Posso recusar nome de bebê que faça a criança passar vergonha.",
+    2
+   ],
+   [
+    "Garanto que a cópia é igualzinha ao original.",
+    2
+   ],
+   [
+    "Muito casal já disse sim em mim, sem padre, sem bolo e sem banda.",
+    2
+   ],
+   [
+    "Vender terreno só no aperto de mão não basta: o negócio tem de passar por mim.",
+    2
+   ],
+   [
+    "Preparo um papel para outra pessoa poder assinar no seu lugar.",
+    2
+   ],
+   [
+    "Perdeu a certidão? Eu faço outra, sem dar bronca.",
+    2
+   ],
+   [
+    "Comparo a sua assinatura com a que você deixou numa fichinha.",
+    2
+   ],
+   [
+    "Uma lei de 1994 manda que toda cidade do Brasil tenha pelo menos um de mim.",
+    1
+   ],
+   [
+    "Reconheço firma o dia inteiro, e não estou falando de empresa.",
+    3
+   ],
+   [
+    "A primeira certidão de nascimento sai de graça em mim.",
+    3
+   ],
+   [
+    "Você só virou gente no papel quando alguém veio me contar que você nasceu.",
+    3
+   ],
+   [
+    "Nasceu, casou ou comprou imóvel? Uma hora você acaba no meu balcão.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://planalto.gov.br/ccivil_03/leis/L9534.htm"
+  ],
+  "nota": "Fatos mantidos por conhecimento geral, sem página aberta na conferência (cota da web acabou): dicas 7, 14, 16."
+ },
+ {
+  "id": "lm-38",
+  "cat": "lugar",
+  "r": "Fenda do Biquíni",
+  "ac": [
+   "Fenda do Biquíni",
+   "Fenda do Biquini",
+   "Fenda do Biquine",
+   "Fenda de Biquíni",
+   "A Fenda do Biquíni",
+   "Cidade do Bob Esponja",
+   "Bikini Bottom"
+  ],
+  "tema": "Fictício: desenho",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Aqui, guarda-chuva não serve para nada.",
+    1
+   ],
+   [
+    "Meus moradores dirigem barcos como se fossem carros.",
+    1
+   ],
+   [
+    "Virei cenário de musical da Broadway em 2017.",
+    1
+   ],
+   [
+    "Apareci na televisão americana pela primeira vez em 1999.",
+    1
+   ],
+   [
+    "No meu céu, as nuvens parecem flores.",
+    1
+   ],
+   [
+    "Tenho escola, cadeia, hospital e trânsito, como qualquer lugar grande.",
+    1
+   ],
+   [
+    "Quem me inventou dava aula sobre a vida no mar.",
+    2
+   ],
+   [
+    "Tenho praia com salva-vidas, mesmo já ficando debaixo da água.",
+    2
+   ],
+   [
+    "Um vizinho ranzinza toca clarinete em mim e só queria sossego.",
+    2
+   ],
+   [
+    "Um morador meu já perdeu a conta de quantas vezes foi reprovado na prova de direção.",
+    2
+   ],
+   [
+    "Pegar água-viva com redinha é passatempo por aqui.",
+    2
+   ],
+   [
+    "Duas lanchonetes brigam em mim, e só uma tem freguês.",
+    2
+   ],
+   [
+    "Fico no fundo do oceano Pacífico.",
+    2
+   ],
+   [
+    "Uma receita secreta de sanduíche é o meu maior tesouro.",
+    2
+   ],
+   [
+    "Em mim, um abacaxi tem porta, janela e morador.",
+    3
+   ],
+   [
+    "Patrick mora em mim, embaixo de uma pedra.",
+    3
+   ],
+   [
+    "Sandy, que é um esquilo do Texas, vive em mim numa redoma cheia de ar.",
+    3
+   ],
+   [
+    "Lula Molusco e Seu Sirigueijo são moradores meus.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/SpongeBob",
+   "https://nickelodeon.fandom.com/wiki/Bikini_Bottom",
+   "https://spongebob.fandom.com/wiki/Bob_Esponja_Cal%C3%A7a_Quadrada"
+  ],
+  "nota": "Fatos mantidos por conhecimento geral, sem página aberta na conferência (cota da web acabou): dicas 3, 4, 7, 13."
+ },
+ {
+  "id": "lm-39",
+  "cat": "lugar",
+  "r": "Marte",
+  "ac": [
+   "Marte",
+   "Planeta Marte",
+   "Planeta Vermelho",
+   "O planeta vermelho",
+   "Mars"
+  ],
+  "tema": "Espaço",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Quem tem vinte anos aí só teria completado dez em mim.",
+    1
+   ],
+   [
+    "Vivo coberto de pó e nunca vi uma vassoura.",
+    1
+   ],
+   [
+    "Dá para me ver sem telescópio, para quem sabe onde olhar.",
+    1
+   ],
+   [
+    "A viagem até mim leva meses, sem parada para lanche.",
+    1
+   ],
+   [
+    "Tenho mais ou menos a metade da largura da Terra.",
+    1
+   ],
+   [
+    "Muita gente já fez plano de se mudar para mim, e não é pelo clima.",
+    1
+   ],
+   [
+    "Em mim, o pôr do sol puxa para o azul.",
+    2
+   ],
+   [
+    "Meu dia é quase igual ao seu: dura só uns quarenta minutos a mais.",
+    2
+   ],
+   [
+    "Meus jipes andam sem motorista dentro.",
+    2
+   ],
+   [
+    "Na Roma antiga, meu xará era o deus da guerra.",
+    2
+   ],
+   [
+    "Um mês do seu calendário e eu temos o nome do mesmo deus.",
+    2
+   ],
+   [
+    "Tenho um vulcão com mais que o dobro da altura do Everest.",
+    2
+   ],
+   [
+    "Em 2013, um robô solitário tocou Parabéns a Você para si mesmo aqui.",
+    2
+   ],
+   [
+    "Em 2021, um helicóptero de menos de dois quilos voou em mim.",
+    2
+   ],
+   [
+    "Minha cor vem da ferrugem.",
+    3
+   ],
+   [
+    "Homenzinho verde de filme antigo costuma ter o meu endereço.",
+    3
+   ],
+   [
+    "No cinema, Matt Damon plantou batata em mim.",
+    3
+   ],
+   [
+    "Um cantor havaiano chamado Bruno usa o meu nome em inglês.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://science.nasa.gov/mars/facts/"
+  ],
+  "nota": "Fatos mantidos por conhecimento geral, sem página aberta na conferência (cota da web acabou): dicas 1, 5, 8, 12, 13, 14, 17, 18."
+ },
+ {
+  "id": "lm-40",
+  "cat": "lugar",
+  "r": "Saturno",
+  "ac": [
+   "Saturno",
+   "Planeta Saturno",
+   "Planeta dos anéis",
+   "O planeta dos anéis",
+   "Saturn"
+  ],
+  "tema": "Espaço",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sou enorme e feito quase todo de gás.",
+    1
+   ],
+   [
+    "Moro bem longe: uma sonda levou quase sete anos para chegar até mim.",
+    1
+   ],
+   [
+    "Ninguém conseguiria pisar em mim, porque não tenho chão.",
+    1
+   ],
+   [
+    "Muita gente se apaixona por telescópio na primeira vez que me vê.",
+    1
+   ],
+   [
+    "Durante muitos séculos, fui o fim da fila conhecida.",
+    1
+   ],
+   [
+    "Enquanto dou uma volta no Sol, passam mais de 29 anos aí.",
+    2
+   ],
+   [
+    "Se existisse uma banheira do meu tamanho, eu boiaria.",
+    2
+   ],
+   [
+    "No meu polo norte, os ventos desenham uma figura de seis lados.",
+    2
+   ],
+   [
+    "Os romanos me deram o nome do deus que cuidava das plantações.",
+    2
+   ],
+   [
+    "Meu nome está escondido no sábado dos ingleses.",
+    2
+   ],
+   [
+    "Uma sonda passou treze anos comigo e se despediu em 2017.",
+    2
+   ],
+   [
+    "Em março de 2025, meu enfeite ficou de perfil para vocês e quase sumiu da vista.",
+    2
+   ],
+   [
+    "Galileu me olhou pela luneta em 1610 e achou que eu fosse três astros juntinhos.",
+    2
+   ],
+   [
+    "Um videogame da Sega, dos anos noventa, ganhou o meu nome.",
+    2
+   ],
+   [
+    "Uso o bambolê mais bonito do Sistema Solar.",
+    3
+   ],
+   [
+    "Quando criança desenha o espaço, sou eu que ganho a argola em volta.",
+    3
+   ],
+   [
+    "Do Sol para fora, cinco vêm antes de mim e dois vêm depois.",
+    3
+   ],
+   [
+    "Meu enfeite parece um disco, mas é feito de pedaços de gelo e rocha.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://science.nasa.gov/saturn/facts/",
+   "https://www.astronomy.com/today-in-the-history-of-astronomy/july-30-1610-galileo-sees-saturns-rings/",
+   "https://en.wikipedia.org/wiki/Saturn"
+  ],
+  "nota": "Fatos mantidos por conhecimento geral, sem página aberta na conferência (cota da web acabou): dicas 2, 8, 12, 13, 14."
+ },
+ {
+  "id": "lm-41",
+  "cat": "lugar",
+  "r": "Júpiter",
+  "ac": [
+   "Júpiter",
+   "Planeta Júpiter",
+   "Jupiter",
+   "O planeta Júpiter"
+  ],
+  "tema": "Espaço",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Em algumas noites, brilho mais que qualquer estrela do céu.",
+    1
+   ],
+   [
+    "Nunca recebi visita de gente, só de sonda.",
+    1
+   ],
+   [
+    "Na astrologia, levo fama de trazer sorte.",
+    1
+   ],
+   [
+    "Os antigos já me viam a olho nu e nem imaginavam o meu tamanho.",
+    1
+   ],
+   [
+    "Tenho raio, nuvem e vendaval, e nenhuma previsão do tempo.",
+    1
+   ],
+   [
+    "Sou grandalhão, mas rodopio depressa: meu dia não chega a dez horas.",
+    2
+   ],
+   [
+    "Sou famoso pelas listras e não torço para time nenhum.",
+    2
+   ],
+   [
+    "Em 1610, Galileu descobriu quatro companheiras girando em volta de mim.",
+    2
+   ],
+   [
+    "Em julho de 1994, pedaços de um cometa caíram em mim.",
+    2
+   ],
+   [
+    "A sinfonia número 41 de Mozart é conhecida pelo meu nome.",
+    2
+   ],
+   [
+    "No filme 2001, de Stanley Kubrick, a nave viaja na minha direção.",
+    2
+   ],
+   [
+    "Em 2016, chegou a mim uma sonda com o nome da minha esposa na mitologia.",
+    2
+   ],
+   [
+    "Se a Terra fosse uma uva, eu seria uma bola de basquete.",
+    2
+   ],
+   [
+    "Em mim, você só faria aniversário de doze em doze anos, mais ou menos.",
+    2
+   ],
+   [
+    "Tenho uma mancha famosa que é, na verdade, uma tempestade gigante.",
+    3
+   ],
+   [
+    "Meu xará mandava em todos os deuses de Roma e atirava raios.",
+    3
+   ],
+   [
+    "Na fila que começa no Sol, sou o quinto.",
+    3
+   ],
+   [
+    "Sozinho, peso mais que o dobro de todos os meus irmãos juntos.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://science.nasa.gov/jupiter/jupiter-facts/"
+  ],
+  "nota": "Fatos mantidos por conhecimento geral, sem página aberta na conferência (cota da web acabou): dicas 6, 8, 9, 10, 11, 12, 13, 14, 17, 18."
+ },
+ {
+  "id": "lm-42",
+  "cat": "lugar",
+  "r": "Terra, o planeta",
+  "ac": [
+   "Terra",
+   "A Terra",
+   "Planeta Terra",
+   "O planeta Terra",
+   "Planeta Azul",
+   "Nosso planeta",
+   "Mundo",
+   "O mundo",
+   "Globo terrestre"
+  ],
+  "tema": "Espaço",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Você pisa em mim todo dia e nunca pediu desculpa.",
+    1
+   ],
+   [
+    "Vivo rodando e não fico tonta.",
+    1
+   ],
+   [
+    "Meu bolo de aniversário teria mais de quatro bilhões de velinhas.",
+    2
+   ],
+   [
+    "Não tenho teto, mas me enrolo num cobertor de ar.",
+    1
+   ],
+   [
+    "Trabalho em dois turnos: enquanto um lado meu dorme, o outro acorda.",
+    1
+   ],
+   [
+    "Sou meio inclinada, e é por isso que você troca o casaco pelo ventilador.",
+    2
+   ],
+   [
+    "Tenho um coração de ferro, e é por causa dele que a bússola funciona.",
+    2
+   ],
+   [
+    "Minha companheira muda de cara toda semana e puxa as minhas marés.",
+    2
+   ],
+   [
+    "Em 1990, uma sonda que ia embora olhou para trás e me viu como um pontinho.",
+    2
+   ],
+   [
+    "Astronautas a caminho da Lua tiraram um retrato famoso meu em 1972.",
+    2
+   ],
+   [
+    "Moro na distância certa do fogão: nem torro, nem congelo.",
+    2
+   ],
+   [
+    "Tenho crosta e manto, mas não sou pão nem rainha.",
+    1
+   ],
+   [
+    "Meu dia é 22 de abril, o mesmo da chegada de Cabral ao Brasil.",
+    2
+   ],
+   [
+    "Todas as pessoas que você já abraçou nasceram em mim.",
+    3
+   ],
+   [
+    "Em 2022, pelas contas da ONU, cheguei a oito bilhões de moradores.",
+    3
+   ],
+   [
+    "Meu nome fala de chão, mas a água cobre mais de dois terços de mim.",
+    3
+   ],
+   [
+    "De oito irmãos, sou a terceira mais perto do Sol.",
+    3
+   ],
+   [
+    "Minhas rugas têm nome: Andes, Alpes, Himalaia.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://science.nasa.gov/earth/facts/"
+  ],
+  "nota": "Fatos mantidos por conhecimento geral, sem página aberta na conferência (cota da web acabou): dicas 3, 9, 10, 13, 15, 16, 17."
+ }
+]

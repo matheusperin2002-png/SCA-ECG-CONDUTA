@@ -1,10 +1,10 @@
-# Guia das cartas do Perfil da Virada (leia inteiro)
+# Guia das cartas do Perfil do Lago (leia inteiro)
 
-Você escreve cartas ORIGINAIS para um jogo caseiro de adivinhar por dicas, em português do Brasil, jogado hoje, 31/12/2026, numa ceia de cerca de 20 pessoas, de 12 a 80 anos, no interior do Paraná. Quem está na vez pede um número de 1 a 20, o mediador lê a dica em voz alta e a pessoa dá um palpite. As dicas saem em ORDEM ALEATÓRIA.
+Você escreve cartas ORIGINAIS para um jogo caseiro de adivinhar por dicas, em português do Brasil, jogado em família, de 12 a 80 anos, no interior do Paraná, em QUALQUER época do ano e por vários anos. Nada pode depender de ser hoje, desta ceia ou de 2026. Quem está na vez pede um número de 1 a 20, o mediador lê a dica em voz alta e a pessoa dá um palpite. As dicas saem em ORDEM ALEATÓRIA.
 
 ## O que o dono pediu, nas palavras dele
-- "Não quero que repita nada", porque muita gente já decorou os Perfis antigos; "coisas que sejam interessantes".
-- Brasil todo e o mundo, além do Paraná e do interior; algo da virada do ano.
+- "Não tem problema repetir alguma coisa, tanto que as dicas não sejam as mesmas"; "Priorize também cartas que as pessoas conheçam"; "coisas que sejam interessantes".
+- Brasil todo e o mundo, além do Paraná e do interior. "Não coloque muito de tv brasileira" (nem nas dicas).
 - "NÃO ERRE."
 
 ## Respostas

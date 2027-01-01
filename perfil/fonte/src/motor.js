@@ -560,10 +560,10 @@ const RABICHO = /( (eu acho|acho( (eu|que sim))?|ne|neh|hein|viu|(com )?certeza|
 const ENFEITES = (() => {
   const listas = {
     todas: 'em no na eu acho mesmo aquele aquela esse essa famoso famosa brasileiro brasileira brasil',
-    pessoa: 'cantor cantora ator atriz jogador jogadora atacante craque goleiro ginasta surfista atleta corredor maratonista medico medica cientista psiquiatra engenheira locutor apresentador apresentadora astronauta cosmonauta tenor profeta vidente artista pintor grafiteiro humorista comediante desenhista cartunista marinheiro personagem dj banda dupla conjunto grupo povo',
+    pessoa: 'cantor cantora ator atriz jogador jogadora atacante craque goleiro ginasta surfista atleta corredor maratonista medico medica cientista psiquiatra engenheira locutor apresentador apresentadora astronauta cosmonauta tenor profeta vidente artista pintor pintora piloto lutador ditador imperador time grafiteiro humorista comediante desenhista cartunista marinheiro personagem dj banda dupla conjunto grupo povo',
     lugar: 'cidade municipio estado pais ilha praia torre edificio predio planeta estadio rio lago',
-    coisa: 'musica cancao seriado serie novela programa instrumento fruta planta passaro ave bicho bichinho inseto jogo jogar joguinho brincadeira brincar comida comer doce esporte simpatia tenis',
-    digital: 'meme jogo jogar joguinho whatsapp whats zap celular computador pc internet aplicativo app video',
+    coisa: 'filme musica cancao seriado serie novela programa instrumento fruta planta passaro ave bicho bichinho inseto jogo jogar joguinho brincadeira brincar comida comer doce esporte simpatia tenis',
+    digital: 'meme jogo jogar joguinho whatsapp whats zap celular computador pc internet aplicativo app video site rede social',
   };
   const de = t => new Set(t.split(' '));
   return Object.fromEntries(CATEGORIAS.map(c => [c, de(listas.todas + ' ' + (listas[c] || ''))]));
@@ -571,7 +571,7 @@ const ENFEITES = (() => {
 // Palavras de verdade parecidas com alguma resposta: não podem passar por erro de digitação.
 const OUTRAS_PALAVRAS = ('brocha escorregador loiro coqueiro caruru calda sinopse titica lasca vietna simon marisa bombardi lombada vanderleia tronco bronco nadja luana mimeografar sucia binoculo banksia pular ' +
   'birita bucha casquinha mantilha centelha cupom tacada cacada brincar escalar estrado sensacao separacao narracao geracao coracao aquecimento milicia residencia correio corredor pequim luva cabra ' +
-  'cristiana cristiane cristina patricio fabricio maurilio simoes elton milton hilton nelson maezinha bebedeira dentista esquimo').split(' ');
+  'cristiana cristiane cristina patricio fabricio maurilio simoes elton milton hilton nelson maezinha bebedeira dentista esquimo caramujo').split(' ');
 const singular = p => p.length > 6 && p.endsWith('ais') ? p.slice(0, -2) + 'l' : p.length > 3 && p.endsWith('s') ? p.slice(0, -1) : p;   // digitais -> digital
 const POR_EXTENSO = { 2: 'dois', 3: 'tres', 4: 'quatro', 5: 'cinco', 6: 'seis', 7: 'sete', 8: 'oito', 9: 'nove', 10: 'dez', 11: 'onze', 12: 'doze' };   // "3 reis" = "três reis"
 function pecas(t) {

@@ -69,8 +69,8 @@ if len(cartas) < 15:
     sys.exit(f'PAROU: só {len(cartas)} cartas em cartas/lote-*.json; o jogo precisa de 15 ou mais. Para testar sem elas: python3 build.py --teste')
 # ---------- respostas que não podem vazar ----------
 # Com o próprio Motor.confere: nome sugerido de equipe ou de máquina não pode valer como resposta (o placar mostraria a resposta),
-# e o que está em r/ac de uma carta não pode valer em outra. "branco" cabe mesmo nas duas cartas do branco: é o único par aceito.
-DOIS_DONOS = [['cm-08', 'cv-20']]
+# e o que está em r/ac de uma carta não pode valer em outra. "branco" cabe mesmo nas duas cartas do branco: e "dinossauro", nas duas do dinossauro (a categoria separa): são os únicos pares aceitos.
+DOIS_DONOS = [['cm-08', 'cv-20'], ['dg-18', 'cv-23']]
 CONFERE = r'''
 const fs = require('fs'), path = require('path');
 const [D, dois] = [process.argv[1], JSON.parse(process.argv[2])];

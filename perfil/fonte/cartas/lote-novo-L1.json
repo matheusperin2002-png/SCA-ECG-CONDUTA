@@ -1,0 +1,1277 @@
+[
+ {
+  "id": "lm-24",
+  "cat": "lugar",
+  "r": "Paris",
+  "ac": [
+   "Paris",
+   "Cidade Luz",
+   "Pariz"
+  ],
+  "tema": "Europa: cidade",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "A maioria dos meus telhados é de zinco, e por isso pareço cinza vista de cima.",
+    1
+   ],
+   [
+    "Café na calçada, com as cadeiras viradas para a rua, é um costume meu.",
+    1
+   ],
+   [
+    "Debaixo de mim há uns trezentos quilômetros de túneis, de onde saiu pedra para os meus prédios.",
+    1
+   ],
+   [
+    "Ganhei avenidas largas no século 19, numa reforma que durou quase vinte anos.",
+    1
+   ],
+   [
+    "Meu metrô é de 1900, e algumas entradas dele, de ferro verde, parecem plantas.",
+    1
+   ],
+   [
+    "Todo ano faço um concurso de pão, e o vencedor abastece o palácio do presidente.",
+    2
+   ],
+   [
+    "Meus vinte distritos são numerados em espiral, como um caracol.",
+    2
+   ],
+   [
+    "Namorados prenderam tanto cadeado numa ponte minha que um pedaço da grade caiu, em 2014.",
+    2
+   ],
+   [
+    "Tenho uma cópia pequena da Estátua da Liberdade, numa ilha do meu rio.",
+    2
+   ],
+   [
+    "O filme Carruagens de Fogo conta a Olimpíada que eu recebi em 1924.",
+    2
+   ],
+   [
+    "No filme Casablanca, sou a boa lembrança do casal.",
+    2
+   ],
+   [
+    "Proibi nadar no meu rio em 1923 e só reabri para banho em 2025.",
+    2
+   ],
+   [
+    "Messi, Neymar e Mbappé já jogaram juntos no meu time.",
+    2
+   ],
+   [
+    "Num desenho da Pixar, um ratinho vira cozinheiro num restaurante meu.",
+    3
+   ],
+   [
+    "O corcunda mais famoso dos livros toca os sinos da minha catedral.",
+    3
+   ],
+   [
+    "Numa série, uma americana chamada Emily troca Chicago por mim.",
+    3
+   ],
+   [
+    "Minha torre de ferro tinha licença para ficar em pé só vinte anos.",
+    3
+   ],
+   [
+    "No Texas, uma xará minha fez uma cópia da minha torre e pôs nela um chapéu de caubói.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Paris",
+   "https://en.wikipedia.org/wiki/Concours_de_la_meilleure_baguette_de_Paris",
+   "https://ich.unesco.org/en/RL/skills-of-parisian-zinc-roofers-and-ornamentalists-02105?RL=02105",
+   "https://www.sortiraparis.com/en/what-to-visit-in-paris/history-heritage/articles/251018-under-paris-a-team-surveys-300-kilometres-of-tunnels-to-avert-collapses",
+   "https://www.guinnessworldrecords.com/news/2026/4/how-a-paris-bridge-nearly-collapsed-under-45-tonnes-of-love",
+   "https://www.cbsnews.com/news/paris-france-seine-river-opens-swimming-century-long-ban",
+   "https://en.wikipedia.org/wiki/Eiffel_Tower_(Paris,_Texas)",
+   "https://en.wikipedia.org/wiki/%C3%8Ele_aux_Cygnes",
+   "https://aapnews.aap.com.au/news/paris-and-chariots-of-fire-games-made-for-each-other"
+  ],
+  "nota": "Dicas com data, número ou nome que a conferência não abriu em página (cota de web acabou): 1, 3, 5, 6, 8, 9, 13, 17, 18.",
+  "ax": [
+   "cidade de Paris",
+   "Paris, na França",
+   "Paris França",
+   "capital da França",
+   "cidade das luzes"
+  ]
+ },
+ {
+  "id": "lm-25",
+  "cat": "lugar",
+  "r": "Nova York",
+  "ac": [
+   "Nova York",
+   "Nova Iorque",
+   "New York",
+   "New York City",
+   "Big Apple",
+   "Grande Maçã",
+   "NY"
+  ],
+  "tema": "América do Norte: cidade",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Meu metrô funciona de madrugada, todos os dias.",
+    1
+   ],
+   [
+    "Faça sinal na rua: meu táxi é amarelo.",
+    2
+   ],
+   [
+    "Meus moradores falam mais de setecentas línguas.",
+    1
+   ],
+   [
+    "Vendo cachorro-quente e rosquinha salgada em carrinho na calçada.",
+    1
+   ],
+   [
+    "Fui fundada por holandeses e mudei de nome quando os ingleses chegaram.",
+    2
+   ],
+   [
+    "Tenho milhares de caixas-d'água de madeira em cima dos prédios.",
+    1
+   ],
+   [
+    "Aqui, pizza se compra em fatia e se come andando, dobrada ao meio.",
+    2
+   ],
+   [
+    "Já fui capital do meu país, por poucos anos, no século 18.",
+    1
+   ],
+   [
+    "Um prédio meu de 1902 ficou famoso por ter formato de ferro de passar roupa.",
+    2
+   ],
+   [
+    "O Chris, aquele que todo mundo odeia na série, cresceu num bairro meu.",
+    2
+   ],
+   [
+    "No teto da minha estação de trem, há um céu pintado com constelações ao contrário.",
+    2
+   ],
+   [
+    "Em 1975, Pelé saiu da aposentadoria para jogar num time meu.",
+    2
+   ],
+   [
+    "O hip-hop nasceu numa festa num bairro meu, em 1973.",
+    2
+   ],
+   [
+    "O Central Park, cercado de prédios por todos os lados, é o meu quintal.",
+    3
+   ],
+   [
+    "No cinema, em 1933, um gorila gigante subiu no meu prédio mais famoso.",
+    3
+   ],
+   [
+    "Meu apelido em inglês fala de uma fruta.",
+    3
+   ],
+   [
+    "O título de uma música famosa na voz de Frank Sinatra diz o meu nome duas vezes.",
+    3
+   ],
+   [
+    "Quem chegava de navio como imigrante logo via a minha estátua com a tocha na mão.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://www.nationalgeographic.com/culture/article/new-york-city-700-languages",
+   "https://www.vitalcitynyc.org/nyc-wooden-water-tanks-architecture-history/",
+   "https://www.untappedcities.com/the-hidden-history-of-grand-central-terminals-celestial-ceiling/",
+   "https://en.wikipedia.org/wiki/Flatiron_Building",
+   "https://www.history.com/this-day-in-history/august-11/hip-hop-is-born-at-a-birthday-party-in-the-bronx",
+   "https://americanhistory.si.edu/explore/stories/pele-and-rise-american-league-soccer",
+   "https://www.nyc.gov/site/dcas/about/green-book-important-nyc-dates.page",
+   "https://en.wikipedia.org/wiki/New_York_City"
+  ],
+  "nota": "Dicas com data, número ou nome que a conferência não abriu em página (cota de web acabou): 6, 9, 11, 12, 13, 15.",
+  "ax": [
+   "cidade de Nova York",
+   "Nova York, nos Estados Unidos",
+   "Nova York Estados Unidos",
+   "NYC"
+  ]
+ },
+ {
+  "id": "lm-26",
+  "cat": "lugar",
+  "r": "Londres",
+  "ac": [
+   "Londres",
+   "London"
+  ],
+  "tema": "Europa: cidade",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Os romanos me fundaram há quase dois mil anos.",
+    1
+   ],
+   [
+    "Meus grandes museus nacionais não cobram entrada.",
+    1
+   ],
+   [
+    "Na escada rolante do meu metrô, quem fica parado fica à direita.",
+    1
+   ],
+   [
+    "Raposas passeiam à noite pelos meus quintais.",
+    1
+   ],
+   [
+    "No inverno de 1814, meu rio congelou e montaram uma feira em cima dele.",
+    1
+   ],
+   [
+    "Meu metrô foi o primeiro do mundo, em 1863.",
+    2
+   ],
+   [
+    "Para tirar a licença, taxista meu precisa decorar uns vinte e cinco mil nomes de rua.",
+    2
+   ],
+   [
+    "Tenho fama de chuvosa, mas chove menos em mim do que em Curitiba.",
+    2
+   ],
+   [
+    "Peixe frito com batata frita é meu prato de rua mais famoso.",
+    2
+   ],
+   [
+    "Corvos moram num castelo meu, e a lenda diz que o reino cai se eles forem embora.",
+    2
+   ],
+   [
+    "Já vendi uma ponte antiga, e as pedras dela foram remontadas no deserto dos Estados Unidos.",
+    2
+   ],
+   [
+    "Minha roda-gigante foi feita para festejar o ano 2000 e era para durar poucos anos.",
+    2
+   ],
+   [
+    "Um ursinho de chapéu, vindo do Peru, ganhou o nome de uma estação minha.",
+    2
+   ],
+   [
+    "Arsenal, Chelsea e Tottenham são times meus.",
+    3
+   ],
+   [
+    "Sherlock Holmes tem endereço em mim, na rua Baker.",
+    3
+   ],
+   [
+    "Meus ônibus vermelhos têm dois andares.",
+    3
+   ],
+   [
+    "A troca da guarda no Palácio de Buckingham, com aquele chapéu alto de pelo, é atração minha.",
+    3
+   ],
+   [
+    "De uma estação minha sai o trem dos bruxos, entre as plataformas nove e dez.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://www.nationalgeographic.com/culture/article/140808-london-cabbies-knowledge-cabs-hansom-uber-hippocampus-livery",
+   "https://www.hrp.org.uk/tower-of-london/explore/the-ravens/",
+   "https://en.wikipedia.org/wiki/London_Bridge_(Lake_Havasu_City)",
+   "https://londonmuseum.org.uk/collections/london-stories/frost-fairs-festivities-frozen-river-thames",
+   "https://www.londonmuseum.org.uk/collections/london-stories/london-eye-one-big-skyline-revolution/",
+   "https://phys.org/news/2013-08-london-playground-urban-foxes.html",
+   "https://currentresults.com/Weather/Europe/Cities/precipitation-annual-average.php",
+   "https://www.climatempo.com.br/climatologia/271/curitiba-br",
+   "https://en.wikipedia.org/wiki/London"
+  ],
+  "nota": "Dicas com data, número ou nome que a conferência não abriu em página (cota de web acabou): 2, 5, 8, 12, 13.",
+  "ax": [
+   "cidade de Londres",
+   "Londres, na Inglaterra",
+   "Londres Inglaterra",
+   "capital da Inglaterra",
+   "capital do Reino Unido"
+  ]
+ },
+ {
+  "id": "lm-27",
+  "cat": "lugar",
+  "r": "Roma",
+  "ac": [
+   "Roma",
+   "Rome",
+   "Cidade Eterna"
+  ],
+  "tema": "Europa: cidade",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Faço aniversário em 21 de abril, o mesmo dia de Brasília.",
+    1
+   ],
+   [
+    "Tenho cerca de novecentas igrejas.",
+    1
+   ],
+   [
+    "Meu metrô demora a crescer: a cada buraco, aparece uma ruína.",
+    1
+   ],
+   [
+    "Tenho mais de dois mil bebedouros de ferro na rua, apelidados de narigões.",
+    1
+   ],
+   [
+    "Aqui, pedir cappuccino depois do almoço entrega que você é turista.",
+    1
+   ],
+   [
+    "Desde 2019, sentar na minha escadaria mais famosa pode dar multa.",
+    1
+   ],
+   [
+    "Nas minhas tampas de bueiro aparecem as letras S, P, Q e R.",
+    2
+   ],
+   [
+    "Audrey Hepburn passeou por mim de lambreta, num filme de 1953.",
+    2
+   ],
+   [
+    "Espaguete à carbonara é prato clássico meu: ovo, queijo e nada de creme de leite.",
+    2
+   ],
+   [
+    "Gatos têm abrigo entre as ruínas de uma praça minha.",
+    2
+   ],
+   [
+    "Falcão trocou o Internacional por um time meu e ganhou apelido de rei.",
+    2
+   ],
+   [
+    "Tenho um templo antigo com um buraco redondo no teto, e a chuva cai lá dentro.",
+    2
+   ],
+   [
+    "Na minha Olimpíada, em 1960, o campeão da maratona correu descalço.",
+    2
+   ],
+   [
+    "Na minha lenda de fundação, uma loba amamenta dois irmãos.",
+    3
+   ],
+   [
+    "Quem tem boca, diz o ditado, chega até mim.",
+    3
+   ],
+   [
+    "Jogue uma moeda de costas na minha fonte: a crença garante que você volta.",
+    3
+   ],
+   [
+    "Tenho um país inteiro dentro de mim, e é lá que mora o papa.",
+    3
+   ],
+   [
+    "Gladiadores lutavam no meu anfiteatro, que tem mais de mil e novecentos anos.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://ansa.it/english/news/2019/08/06/sitting-on-romes-spanish-steps-banned_6d9d8906-4ed8-478e-9ea3-fd46f956eeb4.html",
+   "https://www.turismoroma.it/en/page/nasoni-fountains-rome",
+   "https://trivela.com.br/italia/como-falcao-conquistou-roma-e-abriu-a-italia-para-os-brasileiros/",
+   "https://ilfoglio.it/terrazzo/2019/08/09/news/ottavo-re-di-roma--188624",
+   "https://worldathletics.org/heritage/news/abebe-bikila-1960-olympic-marathon-victory",
+   "https://www.npr.org/2018/07/22/630532760/romes-subway-expansion-reveals-artifacts-from-the-ancient-past",
+   "https://www.bfi.org.uk/features/roman-holiday-rome-locations-audrey-hepburn-gregory-peck",
+   "https://www.wantedinrome.com/news/what-does-rome-do-with-all-the-trevi-fountain-coins.html",
+   "https://en.wikipedia.org/wiki/Rome"
+  ],
+  "nota": "Dicas com data, número ou nome que a conferência não abriu em página (cota de web acabou): 6, 11, 13, 18.",
+  "ax": [
+   "cidade de Roma",
+   "Roma, na Itália",
+   "Roma Itália",
+   "capital da Itália"
+  ]
+ },
+ {
+  "id": "lm-28",
+  "cat": "lugar",
+  "r": "Tóquio",
+  "ac": [
+   "Tóquio",
+   "Tokyo",
+   "Tokio"
+  ],
+  "tema": "Ásia: cidade",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Aqui, gorjeta costuma ser recusada com educação.",
+    1
+   ],
+   [
+    "Dá para dormir em mim numa cápsula pouco maior que a cama.",
+    1
+   ],
+   [
+    "Tenho cafés em que se paga para fazer carinho em gato.",
+    1
+   ],
+   [
+    "Aqui, fazer barulho ao chupar o macarrão não é falta de educação.",
+    1
+   ],
+   [
+    "Em 2017, uma linha de trem que me serve pediu desculpas por sair vinte segundos adiantada.",
+    1
+   ],
+   [
+    "Eu me chamava Edo até 1868.",
+    2
+   ],
+   [
+    "Em 2020, ganhei um banheiro público de vidro que fica opaco quando se tranca a porta.",
+    2
+   ],
+   [
+    "Em 2019, um atum foi vendido em mim por mais de três milhões de dólares.",
+    2
+   ],
+   [
+    "Flamengo, Grêmio e São Paulo foram campeões mundiais jogando em mim.",
+    2
+   ],
+   [
+    "O judô e o vôlei estrearam em Olimpíada na minha edição de 1964.",
+    2
+   ],
+   [
+    "Na hora do aperto, já tive funcionário de luva branca só para empurrar gente no trem.",
+    2
+   ],
+   [
+    "Tenho uma torre laranja e branca inspirada na Eiffel, e um pouco mais alta que ela.",
+    2
+   ],
+   [
+    "A Disney que leva o meu nome, aberta em 1983, fica na cidade vizinha.",
+    2
+   ],
+   [
+    "Um cachorro esperava o dono todo dia numa estação minha e ganhou estátua.",
+    3
+   ],
+   [
+    "Godzilla me pisoteou no cinema pela primeira vez em 1954.",
+    3
+   ],
+   [
+    "Num cruzamento meu, uma multidão de pedestres atravessa para todos os lados de uma vez.",
+    3
+   ],
+   [
+    "O terceiro Velozes e Furiosos derrapa pelas minhas ruas.",
+    3
+   ],
+   [
+    "Sou a capital do país do sol nascente.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://www.npr.org/sections/thetwo-way/2017/11/16/564558279/after-tokyo-commuter-train-leaves-20-seconds-early-company-apologizes",
+   "https://www.npr.org/2020/08/19/903840575/transparent-public-toilets-unveiled-in-tokyo-parks-but-they-also-offer-privacy",
+   "https://www.cnbc.com/2019/01/05/tuna-sells-for-record-3-million-in-auction-at-tokyos-new-fish-market.html",
+   "https://en.wikipedia.org/wiki/Judo_at_the_1964_Summer_Olympics",
+   "https://www.olympedia.org/editions/16/sports/VVO",
+   "https://d23.com/disneyland-goes-international-the-opening-day-of-tokyo-disneyland/",
+   "https://www.japan.travel/en/spot/1709/",
+   "https://trivela.com.br/asia-oceania/o-estadio-nacional-de-toquio-sera-reinaugurado-e-relembramos-sua-historia-com-uma-colecao-de-fotos-antigas/",
+   "https://en.japantravel.com/places/tokyo/hachiko-statue/792",
+   "https://japantimes.co.jp/community/2008/11/18/how-tos/escalator-etiquette-tv-tours",
+   "https://en.wikipedia.org/wiki/Tokyo",
+   "https://en.wikipedia.org/wiki/The_Tokyo_Toilet",
+   "https://en.wikipedia.org/wiki/1964_Summer_Olympics"
+  ],
+  "nota": "Dicas com data, número ou nome que a conferência não abriu em página (cota de web acabou): 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16.",
+  "ax": [
+   "cidade de Tóquio",
+   "Tóquio, no Japão",
+   "Tóquio Japão",
+   "capital do Japão"
+  ]
+ },
+ {
+  "id": "lm-29",
+  "cat": "lugar",
+  "r": "Veneza",
+  "ac": [
+   "Veneza",
+   "Venezia",
+   "Venice"
+  ],
+  "tema": "Europa: cidade",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "No mapa, meu contorno parece um peixe.",
+    1
+   ],
+   [
+    "Por cerca de mil anos, fui uma república independente.",
+    2
+   ],
+   [
+    "Minha rua mais estreita tem pouco mais de meio metro de largura.",
+    1
+   ],
+   [
+    "Desde 2008, é proibido dar milho aos pombos na minha praça principal.",
+    1
+   ],
+   [
+    "No cinema, Indiana Jones saiu de um bueiro no meio das mesas de um café meu.",
+    1
+   ],
+   [
+    "Risoto preto, tingido com tinta de molusco, é prato típico meu.",
+    1
+   ],
+   [
+    "O tchau dos brasileiros veio de uma palavra do meu dialeto, que queria dizer: sou seu servo.",
+    2
+   ],
+   [
+    "Meus vidros coloridos são famosos há séculos e vêm de uma ilha vizinha.",
+    2
+   ],
+   [
+    "Fui construída sobre milhões de estacas de madeira.",
+    1
+   ],
+   [
+    "Meu festival de cinema nasceu em 1932, e o prêmio principal é um leão de ouro.",
+    2
+   ],
+   [
+    "Em 2024, comecei a cobrar entrada, em certos dias, de quem vem só passear e ir embora.",
+    2
+   ],
+   [
+    "Vivaldi, o das Quatro Estações, nasceu aqui.",
+    2
+   ],
+   [
+    "Quem chega a mim de avião desembarca no aeroporto Marco Polo.",
+    2
+   ],
+   [
+    "Minha serenata é num barco preto e fininho, com remador de camisa listrada.",
+    3
+   ],
+   [
+    "Shakespeare escreveu uma peça sobre um mercador meu.",
+    3
+   ],
+   [
+    "Meu Carnaval é famoso pelas máscaras.",
+    3
+   ],
+   [
+    "Recife ganhou o apelido de minha versão brasileira.",
+    3
+   ],
+   [
+    "Aqui, ônibus é barco, e carro não passa da entrada.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://www.npr.org/2024/04/25/1247162570/venice-entry-fee-day-trippers-tourists",
+   "https://www.nbcnews.com/id/wbna24390018",
+   "https://en.wikipedia.org/wiki/Campo_San_Barnaba",
+   "https://en.wikipedia.org/wiki/Ciao",
+   "https://www.labiennale.org/en/history-venice-film-festival",
+   "https://venicexplorer.com/the-city/explore-venice/venetian-foods/risotto-al-nero-di-seppia",
+   "https://wanderlog.com/place/details/8883600/calle-varisco-the-narrowest-street-in-venice",
+   "https://olhardigital.com.br/2025/12/29/curiosidades/por-que-recife-e-considerada-a-veneza-brasileira/",
+   "https://www.visititaly.eu/places-and-tours/how-venice-was-built",
+   "https://en.wikipedia.org/wiki/Venice",
+   "https://en.wikipedia.org/wiki/Venice_Film_Festival"
+  ],
+  "nota": "Dicas com data, número ou nome que a conferência não abriu em página (cota de web acabou): 1, 4, 5, 9, 10.",
+  "ax": [
+   "cidade de Veneza",
+   "Veneza, na Itália",
+   "Veneza Itália"
+  ]
+ },
+ {
+  "id": "lm-30",
+  "cat": "lugar",
+  "r": "Orlando",
+  "ac": [
+   "Orlando"
+  ],
+  "tema": "América do Norte: cidade",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Antes de viver de turista, vivi de laranja.",
+    1
+   ],
+   [
+    "Não tenho praia: o mar fica a cerca de uma hora de carro.",
+    1
+   ],
+   [
+    "Tenho mais de cem lagos, e jacaré é vizinho.",
+    1
+   ],
+   [
+    "Quando sobe foguete no litoral, dá para ver o risco no meu céu.",
+    1
+   ],
+   [
+    "Tenho um prédio construído de cabeça para baixo, só para divertir turista.",
+    1
+   ],
+   [
+    "No lago do meu centro, dá para pedalar dentro de um cisne.",
+    1
+   ],
+   [
+    "Kaká jogou no meu time, que veste roxo.",
+    2
+   ],
+   [
+    "Shaquille O'Neal começou na NBA num time meu que tem nome de mágica.",
+    2
+   ],
+   [
+    "Na etiqueta da mala, minha sigla é M, C e O.",
+    2
+   ],
+   [
+    "Nos anos 60, um homem famoso comprou terras perto de mim em segredo, em nome de várias empresas.",
+    2
+   ],
+   [
+    "Coxa de peru enorme, comida com a mão, é lanche clássico por aqui.",
+    2
+   ],
+   [
+    "Muita brasileira trocou a festa de quinze anos por uma viagem até mim.",
+    2
+   ],
+   [
+    "Brasileiro chega com uma mala e volta com três.",
+    1
+   ],
+   [
+    "Em 2010, abri um castelo para estudantes de bruxaria.",
+    2
+   ],
+   [
+    "Perto de mim, a Cinderela tem castelo desde 1971.",
+    3
+   ],
+   [
+    "Por aqui, adulto usa orelha de rato na cabeça sem vergonha nenhuma.",
+    3
+   ],
+   [
+    "Tenho o mesmo nome do ator que fez o elfo Legolas.",
+    3
+   ],
+   [
+    "Tenho o nome do cantor das multidões, sucesso do rádio nos anos 30.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://www.orlando.gov/News/40-Fun-Orlando-Facts",
+   "https://www.mentalfloss.com/geography/cities/25-things-you-should-know-about-orlando",
+   "https://www.orlandocitysc.com/news/looking-back-one-year-inking-kaka",
+   "https://en.wikipedia.org/wiki/Orlando_International_Airport",
+   "https://thewaltdisneycompany.com/origins-disney-parks-expansion-florida-project-press-conference/",
+   "https://www.mentalfloss.com/food/turkey-leg-food-history",
+   "https://tolkiengateway.net/wiki/Orlando_Bloom",
+   "https://en.wikipedia.org/wiki/Orlando,_Florida"
+  ],
+  "nota": "Dicas com data, número ou nome que a conferência não abriu em página (cota de web acabou): 3, 5, 7, 8, 10, 14, 15, 18.",
+  "ax": [
+   "cidade de Orlando",
+   "Orlando, na Flórida",
+   "Orlando Flórida",
+   "Orlando, nos Estados Unidos",
+   "Disney de Orlando",
+   "Disney em Orlando"
+  ]
+ },
+ {
+  "id": "lm-31",
+  "cat": "lugar",
+  "r": "Buenos Aires",
+  "ac": [
+   "Buenos Aires",
+   "Bueno Aires",
+   "Baires",
+   "Buenos Ares"
+  ],
+  "tema": "América Latina: cidade",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Fui fundada duas vezes: em 1536 e, de novo, em 1580.",
+    1
+   ],
+   [
+    "Aqui, jantar às dez da noite é normal.",
+    1
+   ],
+   [
+    "Passeador meu leva um monte de cachorro de uma vez, todos na coleira.",
+    1
+   ],
+   [
+    "Um pedaço meu ganhou o apelido de Vila Freud, de tanto consultório de psicólogo.",
+    1
+   ],
+   [
+    "Tenho uma flor de metal gigante, feita para abrir de dia e fechar à noite.",
+    1
+   ],
+   [
+    "Minha pizza é alta, transborda queijo e tem até versão só de cebola.",
+    1
+   ],
+   [
+    "Meu metrô é de 1913, o primeiro da América Latina.",
+    2
+   ],
+   [
+    "Um teatro meu virou livraria, e dá para tomar café no palco.",
+    2
+   ],
+   [
+    "Em 1936, ergui um obelisco para festejar os meus quatrocentos anos.",
+    2
+   ],
+   [
+    "O papa Francisco nasceu em mim e andava de metrô quando era arcebispo.",
+    2
+   ],
+   [
+    "Mafalda, a menina dos quadrinhos, tem estátua num banquinho meu.",
+    2
+   ],
+   [
+    "Nas minhas padarias, o croissant se chama meia-lua.",
+    2
+   ],
+   [
+    "O Segredo dos Seus Olhos, filme que ganhou o Oscar em 2010, se passa em mim.",
+    2
+   ],
+   [
+    "Do outro lado do meu rio, que parece mar, fica o Uruguai.",
+    2
+   ],
+   [
+    "Carlos Gardel me chamou de querida no título de um tango.",
+    3
+   ],
+   [
+    "Meu palácio do governo é cor-de-rosa.",
+    3
+   ],
+   [
+    "Pelo meu nome, eu devia ser ótima para respirar.",
+    3
+   ],
+   [
+    "River Plate, Boca Juniors e San Lorenzo são times meus.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://turismo.buenosaires.gob.ar/es/article/historia-de-buenos-aires",
+   "https://buenosaires.gob.ar/jefaturadegabinete/movilidad/subte/nuestra-historia/nuestra-historia/linea-a",
+   "https://turismo.buenosaires.gob.ar/es/article/mafalda-de-hoy-y-de-siempre",
+   "https://www.atlasobscura.com/places/villa-freud",
+   "https://buenosaires.gob.ar/biografiapapafrancisco",
+   "https://turismo.buenosaires.gob.ar/es/article/6-pel%C3%ADculas-filmadas-en-buenos-aires",
+   "https://en.wikipedia.com/wiki/Mi_Buenos_Aires_querido_(song)",
+   "https://en.wikipedia.org/wiki/Obelisco_de_Buenos_Aires",
+   "https://en.wikipedia.org/wiki/Buenos_Aires"
+  ],
+  "nota": "Dicas com data, número ou nome que a conferência não abriu em página (cota de web acabou): 4, 5, 8, 10, 11, 13, 15.",
+  "ax": [
+   "cidade de Buenos Aires",
+   "Buenos Aires, na Argentina",
+   "Buenos Aires Argentina",
+   "capital da Argentina"
+  ]
+ },
+ {
+  "id": "lm-32",
+  "cat": "lugar",
+  "r": "Dubai",
+  "ac": [
+   "Dubai",
+   "Dubái",
+   "Dubay"
+  ],
+  "tema": "Oriente Médio: cidade",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Antes dos arranha-céus, eu vivia de pesca e de pérola.",
+    1
+   ],
+   [
+    "Meu metrô anda sem motorista e abriu no dia 9 do 9 de 2009.",
+    1
+   ],
+   [
+    "Tenho ponto de ônibus com ar-condicionado.",
+    1
+   ],
+   [
+    "Nas minhas corridas de camelo, o jóquei é um robozinho.",
+    2
+   ],
+   [
+    "Uma marca minha vende chocolate feito com leite de camela.",
+    1
+   ],
+   [
+    "De cada dez moradores meus, uns nove vieram de outro país.",
+    1
+   ],
+   [
+    "O filme Star Trek Sem Fronteiras usou meus prédios como cidade do futuro.",
+    2
+   ],
+   [
+    "Minha polícia já teve viatura Lamborghini.",
+    2
+   ],
+   [
+    "Tenho um mercado só de ouro, com vitrine de doer o olho.",
+    2
+   ],
+   [
+    "Ergui uma moldura de cento e cinquenta metros, e a paisagem é o quadro.",
+    2
+   ],
+   [
+    "Meu hotel mais famoso tem forma de vela de barco.",
+    2
+   ],
+   [
+    "Em 2022, troquei o fim de semana: antes ele era na sexta e no sábado.",
+    2
+   ],
+   [
+    "Em 2016, um jardim meu montou um avião em tamanho real, todo coberto de flores.",
+    2
+   ],
+   [
+    "Minha feira mundial levava o ano 2020 no nome, mas só abriu em 2021.",
+    2
+   ],
+   [
+    "Fiz uma ilha artificial em forma de palmeira.",
+    3
+   ],
+   [
+    "Em 2024, um chocolate recheado com pistache levou o meu nome pelo mundo.",
+    3
+   ],
+   [
+    "Muita gente acha que sou um país, mas sou um dos sete emirados.",
+    3
+   ],
+   [
+    "Dá para esquiar na neve dentro de um shopping meu, com deserto lá fora.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Dubai_Metro",
+   "https://gulfnews.com/uae/cool-news-for-rta-bus-riders-in-dubai-around-900-air-conditioned-bus-shelters-ready-for-summer-1.500146638",
+   "https://whatson.ae/2021/08/meet-the-tiny-robot-jockeys-riding-dubais-racing-camels/",
+   "https://en.wikipedia.org/wiki/Al_Nassma_Chocolate",
+   "https://www.thenationalnews.com/arts-culture/film-tv/2024/09/27/timeframe-when-the-cast-of-star-trek-beyond-were-beamed-down-to-dubai",
+   "https://gulfnews.com/business/the-complete-list-of-dubai-polices-luxury-cars-1.1835500",
+   "https://www.emirates.com/media-centre/the-emirates-a380-blossoms-at-dubai-miracle-garden",
+   "https://www.khaleejtimes.com/uae/government/dubai-announces-longer-weekend-shorter-working-hours",
+   "https://www.npr.org/2024/11/21/nx-s1-5182873/a-viral-chocolate-bar-from-dubai-is-here-to-stay",
+   "https://en.wikipedia.org/wiki/Ski_Dubai",
+   "https://en.wikipedia.org/wiki/Dubai",
+   "https://en.wikipedia.org/wiki/Dubai_Police_Force"
+  ],
+  "nota": "Dicas com data, número ou nome que a conferência não abriu em página (cota de web acabou): 4, 5, 7, 8, 11, 16, 18.",
+  "ax": [
+   "cidade de Dubai",
+   "emirado de Dubai",
+   "Dubai, nos Emirados Árabes",
+   "Dubai Emirados Árabes"
+  ]
+ },
+ {
+  "id": "lm-33",
+  "cat": "lugar",
+  "r": "Cancún",
+  "ac": [
+   "Cancún",
+   "Cancum"
+  ],
+  "tema": "América Latina: praia",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Em 1970, minha ilha tinha três moradores, que cuidavam de um coqueiral.",
+    1
+   ],
+   [
+    "Em 2015, mudei de fuso horário para o turista aproveitar mais sol.",
+    1
+   ],
+   [
+    "Em certos meses, uma alga marrom invade a praia e dá trabalho.",
+    1
+   ],
+   [
+    "Minha areia é tão branca e fininha que lembra farinha.",
+    1
+   ],
+   [
+    "Aqui, até a fruta leva limão e pimenta.",
+    1
+   ],
+   [
+    "Fui planejada do zero, e um computador ajudou a escolher o lugar onde eu ia nascer.",
+    2
+   ],
+   [
+    "Tenho um museu debaixo d'água, com centenas de esculturas.",
+    2
+   ],
+   [
+    "Minha faixa de hotéis tem o formato do número sete.",
+    2
+   ],
+   [
+    "Meu nome costuma ser traduzido como ninho de cobras.",
+    2
+   ],
+   [
+    "Entre junho e setembro, dá para nadar com tubarão-baleia perto de mim.",
+    2
+   ],
+   [
+    "Em março, universitários americanos lotam minhas praias.",
+    2
+   ],
+   [
+    "Muito hotel meu é tudo incluído: pulseirinha no braço e prato cheio.",
+    2
+   ],
+   [
+    "O passeio famoso do Chaves foi em Acapulco, não em mim, mas ficamos as duas no mesmo país.",
+    2
+   ],
+   [
+    "Em dezembro de 2023, ganhei um trem que passa perto de pirâmides.",
+    2
+   ],
+   [
+    "De mim saem excursões de um dia para a pirâmide de Chichén Itzá.",
+    3
+   ],
+   [
+    "Sou a praia mexicana mais famosa do Caribe.",
+    3
+   ],
+   [
+    "Bem em frente a mim fica a Ilha das Mulheres.",
+    3
+   ],
+   [
+    "Tenho seis letras, um acento no u e um mar azul-turquesa.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Cancun",
+   "https://earthobservatory.nasa.gov/images/146194/how-cancun-grew-into-a-major-resort",
+   "https://caribjournal.com/2015/02/01/cancun-just-changed-its-time-zone",
+   "https://underwatersculpture.com/projects/musa-mexico/",
+   "https://www.poresto.com/quintana-roo/cancun/2026/4/24/por-que-cancun-recibe-este-nombre-conoce-su-significado.html",
+   "https://programadestinosmexico.com/nado-con-tiburon-ballena-en-cancun",
+   "https://www.nmas.com.mx/politica/tren-maya-inauguracion-hoy-15-de-diciembre-2023-amlo-tramo-campeche-cancun/",
+   "https://www.adorocinema.com/noticias/series/noticia-161488/",
+   "https://en.wikipedia.org/wiki/Hotel_Zone_(Canc%C3%BAn)",
+   "https://en.wikipedia.org/wiki/Canc%C3%BAn_Underwater_Museum"
+  ],
+  "nota": "Dicas com data, número ou nome que a conferência não abriu em página (cota de web acabou): 7, 10.",
+  "ax": [
+   "cidade de Cancún",
+   "Cancún, no México",
+   "Cancún México",
+   "praia de Cancún"
+  ]
+ },
+ {
+  "id": "lm-34",
+  "cat": "lugar",
+  "r": "Las Vegas",
+  "ac": [
+   "Las Vegas",
+   "Vegas"
+  ],
+  "tema": "América do Norte: cidade",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci em 1905, num leilão de terrenos ao lado da ferrovia.",
+    1
+   ],
+   [
+    "Fiquei famosa por bufê de comer até não aguentar.",
+    1
+   ],
+   [
+    "Um hotel meu, sozinho, tem mais de quatro mil quartos.",
+    1
+   ],
+   [
+    "Muito cinturão de boxe já trocou de dono em mim.",
+    1
+   ],
+   [
+    "O pedaço mais famoso da minha avenida principal fica, no papel, fora dos meus limites.",
+    1
+   ],
+   [
+    "Astronautas me fotografam à noite: sou um clarão no meio do nada.",
+    1
+   ],
+   [
+    "Meu nome, em espanhol, quer dizer campinas, mas eu fico no deserto.",
+    2
+   ],
+   [
+    "A autora da minha placa de boas-vindas, de 1959, deixou o desenho livre para todo mundo usar.",
+    2
+   ],
+   [
+    "Tenho um museu de letreiros de neon aposentados.",
+    2
+   ],
+   [
+    "Em 2023, ganhei uma esfera gigante coberta de luzes, e o U2 fez o show de estreia.",
+    2
+   ],
+   [
+    "No meu aeroporto, há caça-níquel perto do portão de embarque.",
+    2
+   ],
+   [
+    "No cinema, onze homens roubaram três cassinos meus numa noite só.",
+    2
+   ],
+   [
+    "Nos meus salões de jogo, é difícil achar relógio na parede.",
+    2
+   ],
+   [
+    "O Cirque du Soleil tem espetáculo fixo em mim desde 1993.",
+    2
+   ],
+   [
+    "Um sósia do Elvis pode celebrar o seu casamento aqui.",
+    3
+   ],
+   [
+    "Num filme, três amigos perdem o noivo na despedida de solteiro feita em mim.",
+    3
+   ],
+   [
+    "O que acontece em mim, diz o ditado, fica em mim.",
+    3
+   ],
+   [
+    "Na mesma avenida, tenho Torre Eiffel, pirâmide e esfinge, tudo de imitação.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://www.lasvegasnevada.gov/Residents/History/Timeline",
+   "https://shpo.nv.gov/nevadas-historical-markers/historical-markers/las-vegas-the-meadows-1",
+   "https://en.wikipedia.org/wiki/Welcome_to_Fabulous_Las_Vegas_sign",
+   "https://thenevadaindependent.com/article/fact-brief-is-the-las-vegas-strip-located-in-las-vegas",
+   "https://science.nasa.gov/earth/earth-observatory/las-vegas-at-night-47687/",
+   "https://www.fox5vegas.com/2023/10/02/u2-concert-uses-stunning-visuals-open-massive-sphere-venue-las-vegas/?outputType=amp",
+   "https://www.casino.org/news/las-vegas-airport-slot-machines-hit-1b-milestone/",
+   "https://lasvegasweekly.com/news/2023/nov/30/mystre-cirque-du-soleils-vegas-original-30-years/",
+   "https://weddings.vegas/archived-content/how-elvis-became-the-king-of-las-vegas-weddings/",
+   "https://en.wikipedia.org/wiki/Las_Vegas",
+   "https://en.wikipedia.org/wiki/List_of_largest_hotels"
+  ],
+  "nota": "Dicas com data, número ou nome que a conferência não abriu em página (cota de web acabou): 6, 8, 10, 11, 12, 14.",
+  "ax": [
+   "cidade de Las Vegas",
+   "Las Vegas, nos Estados Unidos",
+   "Las Vegas Nevada",
+   "Las Vegas Estados Unidos"
+  ]
+ },
+ {
+  "id": "lm-35",
+  "cat": "lugar",
+  "r": "Amsterdã",
+  "ac": [
+   "Amsterdã",
+   "Amsterdam",
+   "Amsterdão"
+  ],
+  "tema": "Europa: cidade",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "É costume aqui deixar a janela da sala sem cortina.",
+    1
+   ],
+   [
+    "Aqui, biscoito de caramelo esquenta em cima da xícara, como se fosse tampa.",
+    1
+   ],
+   [
+    "Meu aeroporto fica onde antes havia um lago.",
+    1
+   ],
+   [
+    "A primeira bolsa de valores do mundo nasceu em mim, no século 17.",
+    1
+   ],
+   [
+    "Minhas escadas são tão estreitas que sofá costuma entrar pela janela.",
+    1
+   ],
+   [
+    "Minhas casas antigas são fininhas, meio tortas e têm um gancho no alto.",
+    2
+   ],
+   [
+    "Todo ano, tiro milhares de bicicletas do fundo da água.",
+    2
+   ],
+   [
+    "No século 19, ganhei um mercado de flores montado em cima de barcos.",
+    2
+   ],
+   [
+    "Meu brasão tem três cruzes em forma de xis.",
+    2
+   ],
+   [
+    "Em 1928, acendi a primeira chama olímpica dos tempos modernos.",
+    2
+   ],
+   [
+    "Hazel e Gus, de A Culpa É das Estrelas, viajaram até mim para conhecer um escritor.",
+    2
+   ],
+   [
+    "Boa parte de mim fica abaixo do nível do mar.",
+    2
+   ],
+   [
+    "Muita família minha mora em barco, com endereço e caixa de correio.",
+    2
+   ],
+   [
+    "O diário de Anne Frank foi escrito em mim.",
+    3
+   ],
+   [
+    "Sou a capital, mas o governo do meu país trabalha em Haia.",
+    3
+   ],
+   [
+    "Sou cheia de canais, e meus moradores vivem em cima da bicicleta.",
+    3
+   ],
+   [
+    "O museu com mais quadros de Van Gogh fica em mim.",
+    3
+   ],
+   [
+    "O Ajax, time de Cruyff, é meu.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://dutchreview.com/culture/dutchness/why-dont-the-dutch-like-to-use-curtains/",
+   "https://en.wikipedia.org/wiki/Amsterdam_Airport_Schiphol",
+   "https://www.guinnessworldrecords.com/world-records/oldest-stock-exchange",
+   "https://dutchreview.com/culture/amsterdam-canal-houses/",
+   "https://en.wikipedia.org/wiki/Cycling_in_Amsterdam",
+   "https://en.wikipedia.org/wiki/Bloemenmarkt",
+   "https://en.wikipedia.org/wiki/Coat_of_arms_of_Amsterdam",
+   "https://olympics.com/en/news/the-amazing-story-of-the-olympic-flame",
+   "https://en.wikipedia.org/wiki/The_Fault_in_Our_Stars_(film)",
+   "https://en.wikipedia.org/wiki/Amsterdam"
+  ],
+  "nota": "Dicas com data, número ou nome que a conferência não abriu em página (cota de web acabou): 3, 8, 9, 11, 17.",
+  "ax": [
+   "cidade de Amsterdã",
+   "Amsterdã, na Holanda",
+   "Amsterdã Holanda",
+   "capital da Holanda",
+   "capital dos Países Baixos"
+  ]
+ }
+]

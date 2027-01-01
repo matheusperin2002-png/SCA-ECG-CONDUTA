@@ -1,0 +1,1176 @@
+[
+ {
+  "id": "cm-22",
+  "cat": "coisa",
+  "r": "Estrogonofe",
+  "ac": [
+   "Strogonoff",
+   "Strogonofe",
+   "Estrogonoff",
+   "Stroganoff",
+   "Estrogonofe de frango",
+   "Estrogonofe de carne",
+   "Strogonof",
+   "Estroganofe",
+   "Estrogonofre"
+  ],
+  "tema": "comida do dia a dia",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sou prato de garfo: a faca pode ficar na gaveta.",
+    1
+   ],
+   [
+    "No dia seguinte, viro recheio de batata ou de panqueca.",
+    1
+   ],
+   [
+    "Fico pronto depressa e já salvei muito almoço de semana.",
+    1
+   ],
+   [
+    "Criança enjoada costuma limpar o prato quando sou eu.",
+    1
+   ],
+   [
+    "Se eu ferver demais no fim, posso talhar.",
+    1
+   ],
+   [
+    "Sou de um cor-de-rosa meio alaranjado, e ninguém estranha.",
+    2
+   ],
+   [
+    "Cada cardápio escreve meu nome de um jeito, e ninguém sabe se começo com E ou com S.",
+    2
+   ],
+   [
+    "Meu nome é o sobrenome de uma família nobre.",
+    2
+   ],
+   [
+    "Corre a lenda de que me inventaram para um nobre velhinho que mal conseguia mastigar.",
+    2
+   ],
+   [
+    "Minha receita mais antiga conhecida, do século 19, levava mostarda e nenhum cogumelo.",
+    2
+   ],
+   [
+    "Na Suécia, uma versão minha bem popular leva salsichão.",
+    2
+   ],
+   [
+    "Americano costuma me comer com macarrão, e brasileiro estranha.",
+    1
+   ],
+   [
+    "No Japão, meu molho ficou popular em cubinhos prontos.",
+    2
+   ],
+   [
+    "Tenho até uma versão de sobremesa, com nozes.",
+    2
+   ],
+   [
+    "Champignon costuma boiar no meu molho.",
+    2
+   ],
+   [
+    "Sou de origem russa, mas no Brasil fiquei amigo do ketchup.",
+    3
+   ],
+   [
+    "Batata palha é a minha coroa, e arroz branco é o meu trono.",
+    3
+   ],
+   [
+    "Creme de leite no fim, arroz branco do lado, e estou pronto.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Beef_Stroganoff",
+   "https://www.themoscowtimes.com/2022/12/03/the-history-and-mystery-of-beef-stroganoff-a79582",
+   "https://www.tudogostoso.com.br/noticias/estrogonozes-como-fazer-a1938.htm"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "cm-23",
+  "cat": "coisa",
+  "r": "Churrasco",
+  "ac": [
+   "Churras",
+   "Churrasco gaúcho",
+   "Churrascada",
+   "Assado na brasa",
+   "O churrasco",
+   "Churrascos",
+   "Churrasquinho"
+  ],
+  "tema": "comida e festa",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Tenho hora para começar, mas nunca para acabar.",
+    1
+   ],
+   [
+    "Deixo meu cheiro na roupa e no cabelo de todo mundo.",
+    1
+   ],
+   [
+    "Cachorro da casa não sai de perto de mim.",
+    1
+   ],
+   [
+    "Chuva me atrapalha, mas não me cancela.",
+    1
+   ],
+   [
+    "Quem me comanda passa horas em pé e jura que está descansando.",
+    1
+   ],
+   [
+    "Aniversário, feriado, vitória do time: qualquer desculpa serve para me fazer.",
+    1
+   ],
+   [
+    "Muitas vezes começo com uma vaquinha, nos dois sentidos.",
+    2
+   ],
+   [
+    "Divido com o chimarrão a data de 24 de abril.",
+    2
+   ],
+   [
+    "No Chile, quem pede por mim recebe um sanduíche.",
+    2
+   ],
+   [
+    "Até coração entra em mim, espetado em fila.",
+    2
+   ],
+   [
+    "Farofa e vinagrete vivem ao meu lado.",
+    2
+   ],
+   [
+    "Em mim, todo mundo dá palpite no ponto, mas só um segura o garfo comprido.",
+    2
+   ],
+   [
+    "Em rodízio, um cartãozinho verde manda vir mais, e o vermelho pede trégua.",
+    2
+   ],
+   [
+    "Muito apartamento ganhou varanda maior só por minha causa.",
+    2
+   ],
+   [
+    "Minha fumaça avisa o bairro inteiro que tem festa.",
+    2
+   ],
+   [
+    "Sal grosso, carvão e espeto: comigo, isso basta.",
+    3
+   ],
+   [
+    "Uma lei de 2003 me fez prato típico do Rio Grande do Sul.",
+    3
+   ],
+   [
+    "Costela em fogo de chão é a minha versão mais demorada.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://estado.rs.gov.br/governador-sanciona-projeto-que-institui-o-churrasco-como-prato-tipico-e-o-chimarrao-como-bebida-simbolo-do-rs",
+   "https://www.estado.rs.gov.br/pampa-gaucho-celebra-o-dia-nacional-do-churrasco-e-do-chimarrao",
+   "https://www.meteored.cl/noticias/actualidad/dia-del-churrasco-2025-promociones-historia-y-donde-disfrutar-el-clasico-sandwich-chileno.html"
+  ],
+  "nota": "Dicas 9: falta abrir página que confirme (cota esgotada na conferência)."
+ },
+ {
+  "id": "cm-24",
+  "cat": "coisa",
+  "r": "Wagyu",
+  "ac": [
+   "Carne wagyu",
+   "Waguyi",
+   "Uagyu",
+   "Boi wagyu",
+   "Kobe beef",
+   "Carne de Kobe",
+   "Gado wagyu",
+   "Wagiu",
+   "Uaguiu",
+   "Vagyu",
+   "Wagyo",
+   "Kobe"
+  ],
+  "tema": "comida do mundo",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Sou caro até em fatia fina.",
+    1
+   ],
+   [
+    "Quem me serve costuma pôr só sal, para não me atrapalhar.",
+    1
+   ],
+   [
+    "Muita gente já ouviu falar de mim; pouca gente já me provou.",
+    1
+   ],
+   [
+    "Meus fãs dizem que derreto na boca.",
+    1
+   ],
+   [
+    "Costumo vir com certificado, feito joia.",
+    1
+   ],
+   [
+    "Sou macio por natureza, sem precisar de martelada.",
+    1
+   ],
+   [
+    "Ao pé da letra, meu nome só diz de que país eu sou e que bicho eu sou.",
+    2
+   ],
+   [
+    "Sou o nome de quatro raças, e não de uma só.",
+    2
+   ],
+   [
+    "Meu país de origem faz uma espécie de olimpíada só para mim.",
+    2
+   ],
+   [
+    "Antes da fama, minha família trabalhava na roça e puxava carga.",
+    2
+   ],
+   [
+    "Na Austrália e nos Estados Unidos, fazem até teste de DNA para confirmar quem são os meus pais.",
+    2
+   ],
+   [
+    "Hamburgueria chique adora pôr meu nome no cardápio, e o preço sobe junto.",
+    2
+   ],
+   [
+    "Começo com W, coisa rara em cardápio brasileiro.",
+    2
+   ],
+   [
+    "Existe até tabela de notas para os risquinhos brancos que me atravessam.",
+    2
+   ],
+   [
+    "Corre a fama de que sou criado com massagem e música clássica.",
+    3
+   ],
+   [
+    "Minha gordura não fica na beirada: ela se espalha por dentro e lembra mármore.",
+    3
+   ],
+   [
+    "No Japão, minha nota máxima é A5.",
+    3
+   ],
+   [
+    "Sou o bife japonês que deixa a picanha com ciúme.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Wagyu",
+   "https://www.japan.travel/en/guide/wagyu-all-you-need-to-know/",
+   "https://exame.com/agro/boi-wagyu-conheca-a-origem-da-carne-mais-cara-do-mundo/"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "cm-25",
+  "cat": "coisa",
+  "r": "Feijoada",
+  "ac": [
+   "Feijoada completa",
+   "Feijuca",
+   "A feijoada",
+   "Feijoadas",
+   "Feijoada de sábado"
+  ],
+  "tema": "comida do Brasil",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Muita gente me prefere requentada.",
+    1
+   ],
+   [
+    "Depois de mim, a rede da varanda fica disputada.",
+    1
+   ],
+   [
+    "Passo horas no fogo baixo, e ninguém reclama de esperar.",
+    1
+   ],
+   [
+    "Não me recomendam antes da piscina.",
+    1
+   ],
+   [
+    "Roda de samba e eu formamos um casal antigo.",
+    1
+   ],
+   [
+    "Quase ninguém me faz para uma pessoa só.",
+    1
+   ],
+   [
+    "Chegou mais gente? Basta pôr água em mim.",
+    2
+   ],
+   [
+    "Vinicius de Moraes escreveu minha receita em versos.",
+    2
+   ],
+   [
+    "Chico Buarque fez um samba que ensina a me preparar.",
+    2
+   ],
+   [
+    "Tem quem jure que nasci na senzala, mas pesquisadores dizem que isso é lenda.",
+    2
+   ],
+   [
+    "No século 19, um jornal do Recife já trazia anúncio meu.",
+    2
+   ],
+   [
+    "Tenho um parente francês, de grão branco, chamado cassoulet.",
+    2
+   ],
+   [
+    "A laranja vem comigo, e não é para a sobremesa.",
+    2
+   ],
+   [
+    "Couve bem fininha e farofa não saem do meu lado.",
+    2
+   ],
+   [
+    "Em São Paulo, quarta-feira é dia de me achar no restaurante.",
+    3
+   ],
+   [
+    "Levo pé, orelha e rabo, e ainda me chamam de prato nacional.",
+    3
+   ],
+   [
+    "Sou preta, fumegante e costumo chegar numa cumbuca.",
+    3
+   ],
+   [
+    "Paio, costelinha e carne-seca nadam juntos no meu caldo escuro.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Feijoada_(Brazilian_dish)",
+   "https://portaldeprefeitura.com.br/curiosidades/origem-da-feijoada-desmistifica-lenda-sobre-restos-de-comida-da-epoca/612063/",
+   "https://www.portalsaofrancisco.com.br/?p=122025",
+   "https://catracalivre.com.br/samba-em-rede/escute-3-sambas-que-falam-sobre-feijoada-2/"
+  ],
+  "nota": "Dicas 8: falta abrir página que confirme (cota esgotada na conferência)."
+ },
+ {
+  "id": "cm-26",
+  "cat": "coisa",
+  "r": "Pizza",
+  "ac": [
+   "Pizzas",
+   "Redonda",
+   "A pizza",
+   "Pitza",
+   "Pitsa"
+  ],
+  "tema": "comida do mundo",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Posso ser salgada ou doce.",
+    1
+   ],
+   [
+    "Fria, no café da manhã seguinte, tenho fãs fiéis.",
+    1
+   ],
+   [
+    "Viro motivo de briga quando sobra um pedaço só.",
+    1
+   ],
+   [
+    "Chego de moto.",
+    2
+   ],
+   [
+    "Garfo e faca ou mão? Comigo, cada família tem a sua lei.",
+    1
+   ],
+   [
+    "Salvo a noite em que ninguém quer cozinhar.",
+    1
+   ],
+   [
+    "Aceito ser metade de um jeito e metade de outro.",
+    2
+   ],
+   [
+    "Em 2001, fui entregue na Estação Espacial Internacional.",
+    1
+   ],
+   [
+    "Meu sabor com abacaxi é atribuído a um grego que vivia no Canadá.",
+    2
+   ],
+   [
+    "Em 2010, duas de mim custaram dez mil bitcoins.",
+    2
+   ],
+   [
+    "No Brasil, meu dia é 10 de julho.",
+    2
+   ],
+   [
+    "No rodízio, passo de mesa em mesa, em fatias.",
+    2
+   ],
+   [
+    "Tem gente que só me quer pela borda recheada.",
+    2
+   ],
+   [
+    "Meu queijo estica quando alguém puxa a primeira fatia.",
+    2
+   ],
+   [
+    "Viajo numa caixa quadrada, embora eu não tenha canto nenhum.",
+    3
+   ],
+   [
+    "Quando ninguém é punido, o brasileiro diz que tudo acabou em mim.",
+    3
+   ],
+   [
+    "Posso ser portuguesa, calabresa e napolitana sem sair do mesmo forno.",
+    3
+   ],
+   [
+    "Quatro tartarugas ninjas são loucas por mim.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://www.mentalfloss.com/science/space/brief-history-pizza-space",
+   "https://thecanadianencyclopedia.ca/en/article/hawaiian-pizza",
+   "https://guinnessworldrecords.com/world-records/696240-first-commercial-bitcoin-transaction",
+   "https://www.tudogostoso.com.br/noticias/dia-da-pizza-7-fatos-que-voce-nao-sabia-sobre-um-dos-pratos-mais-iconicos-do-mundo-a13907.htm",
+   "https://trivela.com.br/brasil/como-o-palmeiras-ajudou-criar-um-dos-bordoes-mais-utilizados-da-politica-brasileira/"
+  ],
+  "nota": "Dicas 8, 9, 10, 11: falta abrir página que confirme (cota esgotada na conferência)."
+ },
+ {
+  "id": "cm-27",
+  "cat": "coisa",
+  "r": "Sushi",
+  "ac": [
+   "Suchi",
+   "Sushis",
+   "O sushi",
+   "Sushi japonês",
+   "Suxi"
+  ],
+  "tema": "comida do mundo",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sou pequeno, e tem quem me conte um por um.",
+    1
+   ],
+   [
+    "Para muita gente, sou um gosto que se aprende.",
+    1
+   ],
+   [
+    "Micro-ondas comigo? Nem pense.",
+    1
+   ],
+   [
+    "Tem quem passe mais tempo me fotografando do que me comendo.",
+    1
+   ],
+   [
+    "O ideal é me comer de uma bocada só.",
+    1
+   ],
+   [
+    "Quem me prepara passa anos treinando a mão e a faca.",
+    2
+   ],
+   [
+    "Meu nome vem de uma palavra antiga que queria dizer azedo.",
+    1
+   ],
+   [
+    "Na origem, eu era peixe conservado em arroz fermentado, e o arroz ia para o lixo.",
+    2
+   ],
+   [
+    "Foi a Noruega que me convenceu, nos anos 1980, a usar salmão cru.",
+    2
+   ],
+   [
+    "Pela tradição, podem me pegar com os dedos, sem vergonha nenhuma.",
+    2
+   ],
+   [
+    "No Brasil, ganhei cream cheese e até fritura.",
+    2
+   ],
+   [
+    "Às vezes chego à mesa de barco.",
+    2
+   ],
+   [
+    "Uma pastinha verde ao meu lado já fez muito valente chorar.",
+    2
+   ],
+   [
+    "Gengibre em conserva limpa a boca entre um de mim e outro.",
+    2
+   ],
+   [
+    "Meu arroz leva vinagre.",
+    2
+   ],
+   [
+    "Em 1958, na região de Osaka, comecei a passear numa esteira diante dos fregueses.",
+    3
+   ],
+   [
+    "Visto alga e tomo banho de shoyu.",
+    3
+   ],
+   [
+    "Meu colega sashimi dispensa o arroz; eu, não.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Sushi",
+   "https://www.nippon.com/en/japan-topics/g02601/",
+   "https://thefishsite.com/articles/raw-talent-how-the-advent-of-salmon-sushi-in-japan-created-a-global-megatrend",
+   "https://www.mynewsdesk.com/seafood/pressreleases/norwegian-salmon-continues-to-lead-global-sushi-category-40-years-on-from-its-introduction-to-japan-3392003"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "cm-28",
+  "cat": "coisa",
+  "r": "Pão de queijo",
+  "ac": [
+   "Pãozinho de queijo",
+   "Pães de queijo",
+   "O pão de queijo",
+   "Pão de queijo mineiro",
+   "Pãezinhos de queijo"
+  ],
+  "tema": "comida do Brasil",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Quando saio quentinho, desapareço da cesta em minutos.",
+    1
+   ],
+   [
+    "Depois de frio, viro borracha.",
+    1
+   ],
+   [
+    "Pequeno, ando em turma; grande, já valho um lanche.",
+    1
+   ],
+   [
+    "Meu cheiro junta gente na porta da cozinha.",
+    1
+   ],
+   [
+    "Aeroporto, rodoviária, posto de estrada: sempre tem uma estufa comigo dentro.",
+    1
+   ],
+   [
+    "Café coado é meu melhor amigo.",
+    1
+   ],
+   [
+    "Meu nome engana: minha massa tradicional não leva trigo.",
+    3
+   ],
+   [
+    "Cresço no forno sem precisar de fermento.",
+    2
+   ],
+   [
+    "Há quem me abra ao meio para pôr requeijão, goiabada ou pernil.",
+    2
+   ],
+   [
+    "Quem não pode comer glúten costuma me adorar.",
+    2
+   ],
+   [
+    "Vou direto do freezer para o forno, sem descongelar.",
+    2
+   ],
+   [
+    "Por dentro, sou cheio de buracos e estico quando me abrem.",
+    2
+   ],
+   [
+    "Quem me faz em casa costuma escaldar a massa com leite ou água quente.",
+    2
+   ],
+   [
+    "A história mais contada diz que nasci em fazenda, aproveitando sobra endurecida.",
+    2
+   ],
+   [
+    "Na Colômbia, tenho um primo chamado pandebono.",
+    2
+   ],
+   [
+    "Meu primo paraguaio se chama chipa.",
+    3
+   ],
+   [
+    "Polvilho é a minha alma.",
+    3
+   ],
+   [
+    "Em Minas Gerais, sou tratado como gente da família, uai.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://www.nationalgeographicbrasil.com/cultura/2024/08/qual-e-a-origem-do-pao-de-queijo",
+   "https://guide.michelin.com/br/pt_BR/article/news-and-views/uma-paixao-chamada-pao-de-queijo",
+   "https://en.wikipedia.org/wiki/Pão_de_queijo"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "cm-29",
+  "cat": "coisa",
+  "r": "Brigadeiro",
+  "ac": [
+   "Brigadeiros",
+   "Docinho de chocolate",
+   "Negrinho",
+   "O brigadeiro",
+   "Brigadeirinho",
+   "Doce de brigadeiro"
+  ],
+  "tema": "doce de festa",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sempre tem um dedo que me prova antes da hora.",
+    1
+   ],
+   [
+    "Três ingredientes bastam para me fazer.",
+    1
+   ],
+   [
+    "Sou pequeno, e quase ninguém confessa quantos de mim comeu.",
+    1
+   ],
+   [
+    "Coração partido me come de colher, no sofá.",
+    1
+   ],
+   [
+    "Quem me faz mexe sem parar, senão eu queimo.",
+    1
+   ],
+   [
+    "Sem uma certa lata de leite, eu não existiria.",
+    2
+   ],
+   [
+    "Manteiga na mão é o segredo para me enrolar.",
+    2
+   ],
+   [
+    "No Rio Grande do Sul, costumo atender por outro nome.",
+    2
+   ],
+   [
+    "Fico em fila na mesa, vestido de forminha de papel.",
+    2
+   ],
+   [
+    "Roubar um de mim antes do parabéns é quase tradição.",
+    2
+   ],
+   [
+    "Viro recheio e cobertura de bolo sem mudar de receita.",
+    2
+   ],
+   [
+    "Já fiquei chique, com pistache e caixa de presente.",
+    2
+   ],
+   [
+    "Uma lata rende uns trinta de mim, se ninguém atacar a panela.",
+    2
+   ],
+   [
+    "Quem me faz ganha o direito de raspar a panela.",
+    2
+   ],
+   [
+    "Meu nome é uma patente da Aeronáutica.",
+    3
+   ],
+   [
+    "Só fico pronto quando desgrudo do fundo da panela.",
+    3
+   ],
+   [
+    "Uso casaco de granulado.",
+    3
+   ],
+   [
+    "Nas festas, divido a mesa com o beijinho, meu primo de coco.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Brigadeiro",
+   "https://www.em.com.br/emfoco/2026/12/21/o-brigadeiro-tem-nome-de-patente-militar-e-a-historia-do-doce-esta-ligada-a-uma-eleicao/",
+   "https://www.atlasobscura.com/articles/how-did-the-brigadeiro-become-popular.amp"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "cm-30",
+  "cat": "coisa",
+  "r": "Coxinha",
+  "ac": [
+   "Coxinha de frango",
+   "Coxinha de galinha",
+   "Coxinhas",
+   "A coxinha",
+   "Cochinha",
+   "Coxinha frita",
+   "Coxinha com catupiry",
+   "Coxinha de frango com catupiry"
+  ],
+  "tema": "salgado de festa",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Deixo o guardanapo transparente.",
+    1
+   ],
+   [
+    "Moro em estufa, mas não sou planta.",
+    1
+   ],
+   [
+    "Em festa, encolho; na lanchonete, cresço.",
+    1
+   ],
+   [
+    "Com um refrigerante, já fui almoço de muito estudante.",
+    1
+   ],
+   [
+    "Quem me come de garfo e faca costuma ouvir piada.",
+    1
+   ],
+   [
+    "Brasileiro que mora fora sente saudade de mim.",
+    1
+   ],
+   [
+    "Uns me começam pela ponta, outros pela base, e cada lado acha o outro esquisito.",
+    2
+   ],
+   [
+    "Passo na farinha de rosca antes do mergulho no óleo.",
+    2
+   ],
+   [
+    "Minha massa é cozida na panela, com caldo, antes de ganhar recheio.",
+    2
+   ],
+   [
+    "Tenho até uma versão doce, com um morango inteiro por dentro.",
+    2
+   ],
+   [
+    "Uma lenda sem prova diz que nasci para agradar um neto enjoado de Dom Pedro II.",
+    2
+   ],
+   [
+    "Fiz a fama de Bueno de Andrada, um distrito de Araraquara.",
+    2
+   ],
+   [
+    "Já ganhei versão vegetariana, com recheio de jaca.",
+    2
+   ],
+   [
+    "Divido a bandeja com o quibe e a bolinha de queijo.",
+    2
+   ],
+   [
+    "Tenho formato de gota.",
+    2
+   ],
+   [
+    "Meu nome fala de um pedaço da ave, mas meu recheio costuma ser de outro.",
+    3
+   ],
+   [
+    "Meu nome é o diminutivo de uma parte da perna.",
+    3
+   ],
+   [
+    "Meu recheio é uma penosa desfiada e bem temperada.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Coxinha",
+   "https://www.em.com.br/emfoco/2026/12/22/a-coxinha-carrega-uma-historia-de-origem-ligada-a-familia-imperial-e-os-historiadores-foram-atras-de-provas/",
+   "https://www.al.sp.gov.br/noticia/?id=514925"
+  ],
+  "nota": "Dicas 12: falta abrir página que confirme (cota esgotada na conferência)."
+ },
+ {
+  "id": "cm-31",
+  "cat": "coisa",
+  "r": "Açaí",
+  "ac": [
+   "Assaí",
+   "Açaí na tigela",
+   "Açaizeiro",
+   "O açaí",
+   "Assai",
+   "Açai",
+   "Acaí"
+  ],
+  "tema": "comida do Brasil",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Posso ser almoço ou sobremesa: depende de onde você mora.",
+    1
+   ],
+   [
+    "Mancho camisa branca sem dó.",
+    1
+   ],
+   [
+    "Sou fruta, mas quase ninguém me morde.",
+    1
+   ],
+   [
+    "Tem quem ponha tanta coisa por cima que eu desapareço.",
+    1
+   ],
+   [
+    "Sou pequeno, escuro e cresço em cacho.",
+    1
+   ],
+   [
+    "Em dia de calor, minha fila aumenta.",
+    1
+   ],
+   [
+    "Tenho muito mais caroço do que polpa.",
+    2
+   ],
+   [
+    "Nasço numa palmeira que gosta de beira de rio.",
+    2
+   ],
+   [
+    "A palmeira que me dá é uma das que dão palmito.",
+    2
+   ],
+   [
+    "Numa lenda amazônica, sou o nome de uma moça lido de trás para a frente.",
+    2
+   ],
+   [
+    "Meu nome vem do tupi, e a tradução mais conhecida é fruto que chora.",
+    2
+   ],
+   [
+    "Uma lei de janeiro de 2026 me reconheceu como fruta nacional.",
+    2
+   ],
+   [
+    "Djavan me pôs no título de uma música famosa.",
+    2
+   ],
+   [
+    "Virei queridinho de quem sai da academia.",
+    2
+   ],
+   [
+    "Xarope de guaraná costuma me adoçar.",
+    3
+   ],
+   [
+    "No Pará, vou com farinha; no Sudeste, com granola e banana.",
+    3
+   ],
+   [
+    "Deixo a língua roxa.",
+    2
+   ],
+   [
+    "Falado em voz alta, sou igual ao nome de uma cidade do Paraná de colônia japonesa.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://planalto.gov.br/ccivil_03/_Ato2023-2026/2026/Lei/L15330.htm",
+   "https://www.auditorioibirapuera.com.br/o-que-significa-o-nome-acai/",
+   "https://www.todamateria.com.br/lenda-acai/",
+   "https://info.assai.pr.gov.br/historia",
+   "https://www.infoteca.cnptia.embrapa.br/bitstream/doc/405768/1/Circ.tec.26.pdf",
+   "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1091354/1/Importanciadoacaizeiro.pdf"
+  ],
+  "nota": "Dicas 11: falta abrir página que confirme (cota esgotada na conferência)."
+ },
+ {
+  "id": "cm-32",
+  "cat": "coisa",
+  "r": "Hambúrguer",
+  "ac": [
+   "Hamburguer",
+   "Hamburger",
+   "Burger",
+   "Lanche de hambúrguer",
+   "Burguer",
+   "X-burguer",
+   "Cheeseburger",
+   "Hamburgão",
+   "Hambúrgueres"
+  ],
+  "tema": "comida do mundo",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Quem me come precisa abrir bem a boca.",
+    1
+   ],
+   [
+    "Sempre pingo em alguém.",
+    1
+   ],
+   [
+    "Sou mais alto na foto do que na vida real.",
+    1
+   ],
+   [
+    "Já fui feito até de soja e de grão-de-bico.",
+    1
+   ],
+   [
+    "Posso ser barato no carrinho da esquina ou caro no restaurante.",
+    1
+   ],
+   [
+    "Tem quem tire o picles de mim antes da primeira mordida.",
+    1
+   ],
+   [
+    "Várias cidades americanas disputam a minha invenção.",
+    2
+   ],
+   [
+    "Uma revista inglesa ficou conhecida por comparar moedas do mundo pelo preço de uma versão minha.",
+    2
+   ],
+   [
+    "Em 2013, provaram em Londres um de mim criado em laboratório.",
+    2
+   ],
+   [
+    "Na chapa, tem quem me amasse de propósito.",
+    2
+   ],
+   [
+    "Quando sou artesanal, às vezes venho com luva para você não se sujar.",
+    2
+   ],
+   [
+    "Em inglês, meu nome parece falar de presunto, mas presunto não entra na receita.",
+    2
+   ],
+   [
+    "Combino com batata frita desde que me entendo por gente.",
+    2
+   ],
+   [
+    "Com brinquedo na caixa, virei pedido de criança.",
+    2
+   ],
+   [
+    "Meu nome vem de uma cidade da Alemanha.",
+    3
+   ],
+   [
+    "Aquele botão de três risquinhos dos aplicativos ganhou meu nome por parecer comigo.",
+    3
+   ],
+   [
+    "No Brasil, um X no cardápio costuma avisar que venho com queijo.",
+    3
+   ],
+   [
+    "Moro entre duas metades de pão com gergelim.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Hamburger",
+   "https://www.cbc.ca/lite/story/1.1337857",
+   "https://en.wikipedia.org/wiki/Hamburger_button",
+   "https://en.wikipedia.org/wiki/Big_Mac_Index"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "cm-33",
+  "cat": "coisa",
+  "r": "Bala 7 Belo",
+  "ac": [
+   "7 Belo",
+   "Sete Belo",
+   "Bala Sete Belo",
+   "Balinha 7 Belo",
+   "7Belo",
+   "Bala 7Belo",
+   "A bala 7 Belo",
+   "Balinha Sete Belo"
+  ],
+  "tema": "doce de infância",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Moro no fundo da bolsa da avó.",
+    1
+   ],
+   [
+    "Quem me abre no meio da aula é entregue pelo barulho da embalagem.",
+    1
+   ],
+   [
+    "Grudo no dente.",
+    1
+   ],
+   [
+    "Quem ganha uma pede duas.",
+    1
+   ],
+   [
+    "Vivo em pote de balcão, perto do caixa.",
+    1
+   ],
+   [
+    "Já caí do balão surpresa em muita festa de criança.",
+    1
+   ],
+   [
+    "Já fui troco quando faltou moeda.",
+    2
+   ],
+   [
+    "Nasci no Brasil, e em 2001 passei para as mãos de um grupo argentino.",
+    2
+   ],
+   [
+    "Já virei coleção de maquiagem, e dava vontade de morder.",
+    2
+   ],
+   [
+    "Já virei sorvete, gelatina e pirulito.",
+    2
+   ],
+   [
+    "Sou macia: mais me mastigam do que me chupam.",
+    2
+   ],
+   [
+    "Sou rosada e cheirosa.",
+    2
+   ],
+   [
+    "Tenho mais de 60 anos de mercado e continuo com cara de recreio.",
+    2
+   ],
+   [
+    "Costumo entrar nos saquinhos de Cosme e Damião.",
+    2
+   ],
+   [
+    "Framboesa é o meu sabor mais famoso.",
+    3
+   ],
+   [
+    "Tenho o nome de uma carta de ouros que vale ponto na escopa.",
+    3
+   ],
+   [
+    "Metade do meu nome é número; a outra metade é elogio.",
+    3
+   ],
+   [
+    "Uso no nome o número que é conta de mentiroso.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://mundodomarketing.com.br/como-a-7belo-conquistou-geracoes-e-virou-lider-em-collabs-da-arcor",
+   "https://marcaspelomundo.com.br/anunciantes/quem-disse-berenice-e-7-belo-se-unem-para-criar-colecao-de-maquiagens/",
+   "https://en.wikipedia.org/wiki/Escopa"
+  ],
+  "nota": ""
+ }
+]

@@ -19,4 +19,6 @@ passo node teste/papeis.js 1500 1
 passo node teste/troca.js convite,cadeia,instante,isolado,ruim,maquinas,piloto,poderes,dono
 passo node teste/troca.js fases 0 1
 passo node teste/abas.js
+passo node teste/antiga.js                                   # sala entre a página de 6 e a de 8 (pula se /tmp/antes-8 não existir)
+passo node teste/baralho.js                                  # partida e sala entre a página de 202 e a de 350 cartas (pula se /tmp/antes-350 não existir)
 echo; echo "TUDO OK"

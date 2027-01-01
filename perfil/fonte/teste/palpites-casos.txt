@@ -200,3 +200,151 @@ pm-23|xerazade;sherazade;scheherazade;sheherazade;cherazade;xerazadi;sherazad;xa
 pm-24|time de trenó da jamaica;equipe jamaicana de bobsled;jamaica abaixo de zero;time jamaicano de trenó;trenó da jamaica;equipe jamaicana de treno;os jamaicanos do trenó|usain bolt;bob marley;time de futebol da jamaica;reggae;papai noel;trenó;seleção brasileira;jamaica
 pm-25|vikings;viking;os vikings;viquingues;vikins;vikingues;povo viking;os viking;vickings;vikinks;vickingues;nordicos;povos vikings;guerreiros vikings;Vikings!;um viking;viqingues;povos nórdicos;vikings noruegueses|bárbaros;romanos;ragnar;hagar;gladiadores;piratas;thor;normandos;celtas;gregos;spikings;espartanos;gauleses;godos;visigodos;king;walking dead
 pm-26|cristiano ronaldo;Cristiano Ronaldo;cristiano;cr7;CR7;cr 7;c. ronaldo;cris ronaldo;cristiano ronald;cristiano ronado;cristianoronaldo;o cristiano ronaldo;jogador cristiano ronaldo|Ronaldo;ronaldo;jogador ronaldo;o ronaldo;ronaldo fenômeno;ronaldinho;ronaldinho gaúcho;messi;cristiano araújo;cristiane;cristina;neymar;robinho;ronaldo nazário
+an-15|1492;em 1492;ano de 1492;foi em 1492;1.492;acho que foi 1492;mil quatrocentos e noventa e dois;1492 né|1491;1493;1500;1429;492;1942;14922
+an-16|1500;em 1500;ano 1500;1.500;foi em 1500;acho que é 1500;mil e quinhentos;mil quinhentos|1501;1499;1492;1550;500;15000;1822
+an-17|1789;em 1789;ano de 1789;1.789;foi 1789;mil setecentos e oitenta e nove;acho que foi em 1789|1788;1790;1798;1879;1989;789;1799
+an-18|1822;em 1822;ano 1822;1.822;foi em 1822;mil oitocentos e vinte e dois;acho que 1822|1821;1823;1808;1889;1922;1882;22 mil
+an-19|1888;em 1888;ano de 1888;1.888;foi 1888;mil oitocentos e oitenta e oito;1888 né|1887;1889;1988;1808;188;1868;18888
+an-20|1912;em 1912;ano 1912;1.912;foi em 1912;mil novecentos e doze;acho que é 1912|1911;1913;1921;1812;2012;1914;191
+an-21|1914;em 1914;ano 1914;1.914;foi em 1914;mil novecentos e quatorze;mil novecentos e catorze|1915;1913;1941;1814;2014;1918;194
+an-22|1939;em 1939;ano 1939;1.939;foi 1939;mil novecentos e trinta e nove;acho que em 1939|1938;1940;1945;1993;1929;1839;139
+an-23|1945;em 1945;ano de 1945;1.945;foi em 1945;mil novecentos e quarenta e cinco;1945 eu acho|1944;1946;1939;1954;1995;1845;145
+an-24|1969;em 1969;ano 1969;1.969;foi 1969;mil novecentos e sessenta e nove;acho que foi em 1969|1968;1970;1996;1959;1979;969;1961
+an-25|1989;em 1989;ano 1989;1.989;foi em 1989;mil novecentos e oitenta e nove;1989 né|1988;1990;1998;1889;1979;989;1985
+an-26|1994;em 1994;ano 1994;1.994;foi 1994;mil novecentos e noventa e quatro;ano do 1994|1993;1995;1949;2002;1998;1894;994
+an-27|2002;em 2002;ano 2002;2.002;foi em 2002;dois mil e dois;dois mil dois|2001;2003;2012;2020;1994;2022;202
+an-28|2020;em 2020;ano 2020;2.020;foi em 2020;dois mil e vinte;acho que é 2020|2019;2021;2002;2012;1920;220;2022
+cm-22|estrogonofe;strogonoff;strogonof;estrogonofe de frango;estrogonof;stroganof;o estrogonofe|lasanha;macarrão;frango;bife acebolado;risoto;fricassê
+cm-23|churrasco;churrasquinho;churras;um churrasco;xurrasco;churasco|picanha;feijoada;linguiça;espetinho;carne;fogueira;churros
+cm-24|wagyu;carne wagyu;wagiu;uagiu;kobe;carne de kobe;boi wagyu|picanha;angus;nelore;carne;boi;filé mignon
+cm-25|feijoada;feijoada completa;feijuada;a feijoada;feijoada de sábado;fejoada|feijão;feijão tropeiro;tutu;arroz e feijão;churrasco;feira
+cm-26|pizza;piza;pitza;uma pizza;a pizza|lasanha;esfiha;calzone;massa;queijo;pastel
+cm-27|sushi;suchi;sushis;sushi japonês;um sushi|sashimi;temaki;peixe;yakisoba;arroz;japão
+cm-28|pão de queijo;pao de queijo;pãozinho de queijo;pãodequeijo;pão de queijo mineiro;pao de quejo;pães de queijo|pão;queijo;biscoito de polvilho;pão francês;broa;pão de batata;pão de alho
+cm-29|brigadeiro;brigadeiros;brigaderio;um brigadeiro;docinho de chocolate;doce brigadeiro|beijinho;cajuzinho;chocolate;trufa;bolo;quindim
+cm-30|coxinha;coxinha de frango;coxinhas;a coxinha;cochinha|kibe;pastel;risole;coxa;empada;frango
+cm-31|açaí;açai;acai;assaí;açaí na tigela;o açaí|acerola;cupuaçu;guaraná;jabuticaba;uva;assar
+cm-32|hambúrguer;hamburguer;hamburger;hamburgue;amburguer;um hambúrguer;x burguer;cheeseburger|sanduíche;misto quente;cachorro quente;hamburgo;bife;pão
+cm-33|7 belo;sete belo;bala 7 belo;bala sete belo;a bala 7 belo;balinha 7 belo;7belo|bala;bala juquinha;belo;halls;sete;bala de goma;bala soft
+cm-34|halls;hals;bala halls;halls preto;rols;uma bala halls|bala;tic tac;trident;mentos;menta;chiclete
+cm-35|pedra papel e tesoura;pedra papel tesoura;jokenpo;joquempo;jokenpô;pedra papel ou tesoura;jo ken po|par ou ímpar;pedra;tesoura;papel;zerinho ou um;cinco marias
+cm-36|esconde esconde;esconde-esconde;pique esconde;brincar de esconder;escondeesconde;brincadeira de esconde esconde|pega pega;cabra cega;esconder;queimada;polícia e ladrão;pique bandeira
+cm-37|amarelinha;amarelinhas;pular amarelinha;jogo da amarelinha;marelinha;brincar de amarelinha|corda;elástico;amarelo;cinco marias;bambolê;pega pega
+cc-21|iphone;iphones;aifone;um iphone;celular da apple;i phone|ipad;samsung;android;celular;smartphone;apple;ipod
+cc-22|samsung;sansung;samsumg;a samsung;marca samsung|apple;lg;sony;motorola;iphone;xiaomi;philips
+cc-23|lego;legos;pecinhas de lego;blocos de lego;o lego;peça de lego|playmobil;quebra cabeça;massinha;pipa;blocos;lago
+cc-24|album da copa;álbum de figurinhas da copa;album de figurinhas;figurinhas da copa;álbum da copa do mundo;album de copa;album da panini|copa do mundo;álbum de fotos;copa;taça;figurinha;livro
+cc-25|filtro de barro;filtro;filtro de água;o filtro de barro;filtro são joão;talha de barro|moringa;pote de barro;geladeira;barro;bebedouro;garrafão;torneira
+cc-26|boleto;boletos;boleto bancário;um boleto;pagar boleto;buleto|pix;cheque;cartão;conta;imposto;nota fiscal;carnê
+cc-27|kombi;kombis;perua kombi;a kombi;combi;kombi da volkswagen|fusca;van;brasília;ônibus;furgão;topic
+cc-28|friends;série friends;frends;a série friends;seriado friends;friends a serie|how i met your mother;the big bang theory;seinfeld;chaves;amigos;um maluco no pedaço
+cc-29|how i met your mother;himym;como eu conheci sua mãe;como eu conheci a sua mae;how i met your mothe;série how i met your mother|friends;the big bang theory;two and a half men;modern family;mãe;todo mundo odeia o chris
+cv-23|dinossauros;dinossauro;dinosauro;os dinossauros;dino;dinosauros|dragão;lagarto;mamute;crocodilo;fóssil;tubarão
+cv-24|big bang;o big bang;teoria do big bang;bigbang;grande explosão;origem do universo;a teoria do big bang|big ben;universo;buraco negro;meteoro;sol;the big bang theory;bomba atômica
+cc-30|titanic;o titanic;filme titanic;titanique;titanic filme;o filme titanic;titanik|navio;iceberg;avatar;poseidon;náufrago;barco
+cc-31|o rei leão;rei leão;rei leao;filme rei leão;the lion king;o rei leao;desenho do rei leão|leão;madagascar;tarzan;simba safari;bambi;mogli
+cc-32|de volta para o futuro;de volta pro futuro;de volta ao futuro;back to the future;filme de volta para o futuro|exterminador do futuro;futuro;a máquina do tempo;e.t.;blade runner;de volta à lagoa azul
+cc-33|esqueceram de mim;esqueceram de min;filme esqueceram de mim;home alone;se esqueceram de mim|curtindo a vida adoidado;o pestinha;grinch;esqueci;milagre na rua 34
+cc-34|star wars;guerra nas estrelas;starwars;star war;saga star wars;filme star wars;guerra nas estrelas filme|star trek;jornada nas estrelas;guerra dos mundos;estrela;darth vader;perdidos no espaço
+dg-29|gta;gta 5;gta 6;gta san andreas;grand theft auto;jogo gta;g t a;gta v|need for speed;free fire;mafia;counter strike;minecraft;carro
+dg-30|pokemon;pokémon;pokemons;pokemon go;jogo pokemon;desenho pokemon;pokémom|digimon;pikachu;dragon ball;yu-gi-oh;tamagotchi;mario
+dg-31|minecraft;maincraft;minecraf;jogo minecraft;minecraft jogo;mine craft;maine craft;mine|roblox;terraria;lego;mina;the sims;fortnite
+dg-32|free fire;freefire;frifas;jogo free fire;fri fire;free fire max;garena free fire;ff|fortnite;call of duty;counter strike;gta;pubg;fogo
+dg-33|roblox;robloks;jogo roblox;roblocks;o roblox;robloxs|minecraft;lego;fortnite;robô;the sims;among us
+dg-34|pac man;pacman;pac-man;come come;jogo do come come;jogo pac man;packman|tetris;mario;sonic;space invaders;donkey kong;snake
+dg-35|tetris;tetriz;jogo tetris;tétris;tetrix;o tetris|pac man;dominó;jogo da memória;candy crush;xadrez;paciência
+dg-36|candy crush;candycrush;candy crush saga;candy crash;jogo candy crush;kandy crush;jogo das balinhas|angry birds;tetris;subway surfers;balas;doce;fruit ninja
+dg-37|the sims;sims;os sims;the sims 4;jogo the sims;de sims;the sins|minecraft;simcity;second life;habbo;simpsons;roblox
+dg-38|esqueci minha senha;esqueci a senha;esqueci a minha senha;esqueceu a senha;recuperar senha;redefinir senha;esqueci senha|senha;login;dar branco;usuário;cadastro;captcha;trocar de conta
+dg-39|youtube;you tube;o youtube;iutube;yutube;site youtube;youtub|netflix;tiktok;spotify;google;twitch;vídeo
+dg-40|chatgpt;chat gpt;chat gpt da openai;gpt;chatgtp;o chat gpt;chat jpt|claude;gemini;siri;alexa;google;copilot;whatsapp
+dg-41|claude;claude ai;claude ia;o claude;claude da anthropic;claud;cloude|chatgpt;gemini;siri;alexa;cláudia;copilot
+dg-42|instagram;insta;instagran;o instagram;instagram app;intagram|facebook;tiktok;snapchat;whatsapp;twitter;telegram
+dg-43|tiktok;tik tok;tictoc;tic toc;o tiktok;tik toc;tique toque|instagram;kwai;youtube;reels;relógio;snapchat
+dg-44|whatsapp;whats;zap;zap zap;whatsap;watsapp;whats app;zapzap|telegram;instagram;messenger;facebook;sms;celular
+dg-45|facebook;face;feicebuque;facebok;o facebook;feice|instagram;orkut;twitter;linkedin;myspace;livro
+dg-46|orkut;o orkut;orcut;orkuti;orkute;rede social orkut|facebook;msn;myspace;fotolog;icq
+dg-47|msn;msn messenger;messenger;o msn;windows live messenger;msn do computador|icq;orkut;skype;whatsapp;bate papo uol;email
+dg-48|google maps;googlemaps;google mapa;google mapas;maps;gugou maps;google map|waze;gps;google;mapa;google earth;uber
+lm-24|paris;cidade de paris;paris frança;cidade luz;paris na frança;pariz;a cidade de paris|frança;londres;torre eiffel;roma;milão;lyon
+lm-25|nova york;nova iorque;new york;nova iorqui;ny;cidade de nova york;nova yorque|estados unidos;los angeles;chicago;miami;nova orleans;washington
+lm-26|londres;cidade de londres;london;londres inglaterra;londris;a cidade de londres|inglaterra;londrina;paris;liverpool;dublin;manchester
+lm-27|roma;cidade de roma;roma na itália;cidade eterna;roma italia|itália;milão;veneza;vaticano;atenas;florença
+lm-28|tóquio;tokio;toquio;tokyo;cidade de tóquio;toquio japao|japão;osaka;pequim;kyoto;seul;xangai
+lm-29|veneza;venesa;cidade de veneza;veneza na itália;veneza italia;venezia|itália;roma;amsterdã;recife;venezuela;florença
+lm-30|orlando;cidade de orlando;orlando na flórida;disney de orlando;orlandu|miami;disney;flórida;los angeles;beto carrero;rolando
+lm-31|buenos aires;bueno aires;buenos ares;cidade de buenos aires;buenos aires argentina;buenosaires|argentina;montevidéu;santiago;bariloche;rosário;lima
+lm-32|dubai;dubái;cidade de dubai;dubay;dubai emirados arabes|abu dhabi;catar;emirados árabes;balneário camboriú;arábia;doha
+lm-33|cancún;cancun;cidade de cancun;praia de cancun;cancum;cancun mexico|méxico;punta cana;acapulco;caribe;cuba;tulum
+lm-34|las vegas;lasvegas;vegas;cidade de las vegas;las vegas nevada;las vega|los angeles;nevada;miami;cassino;atlantic city;reno
+lm-35|amsterdã;amsterda;amsterdam;cidade de amsterda;amsterdã na holanda;amisterdã;amsterdan|holanda;bruxelas;roterdã;copenhague;berlim;veneza
+lm-36|lisboa;cidade de lisboa;lisboa portugal;lisboa em portugal;lisbôa|portugal;porto;coimbra;madri;sintra;fátima
+lm-37|machu picchu;machu pichu;matchu pitchu;machupicchu;matchu picchu|peru;cusco;lima;chichén itzá;andes;pirâmide
+lm-38|fenda do biquini;fenda do biquíni;a fenda do biquini;fenda do biquine;cidade do bob esponja;fenda do bikini|bob esponja;atlântida;siri cascudo;fundo do mar;springfield;praia
+lm-39|marte;planeta marte;planeta vermelho;o planeta marte;marti|vênus;júpiter;lua;saturno;mercúrio;martelo;netuno
+lm-40|saturno;planeta saturno;o planeta saturno;planeta dos aneis;saturnu|urano;júpiter;marte;netuno;sol;anel
+lm-41|jupiter;júpiter;planeta jupiter;o planeta júpiter;jupter|saturno;marte;zeus;urano;sol;netuno
+lm-42|terra;planeta terra;a terra;o planeta terra;planeta azul;nosso planeta;mundo|lua;marte;sol;vênus;universo;via láctea;netuno
+lb-24|rio de janeiro;rio;o rio de janeiro;cidade maravilhosa;rio de janero;cidade do rio de janeiro;riodejaneiro|são paulo;copacabana;niterói;rio grande do sul;salvador;janeiro;búzios
+lb-25|gramado;gramado rs;cidade de gramado;gramado rio grande do sul;gramadu;gramado na serra gaúcha|canela;campos do jordão;grama;bento gonçalves;caxias do sul;nova petrópolis
+lb-26|fernando de noronha;noronha;fernando noronha;ilha de fernando de noronha;fernando de noronia;arquipelago de fernando de noronha|ilha grande;porto de galinhas;fernando;abrolhos;ilhabela;recife
+lb-27|maringá;maringa;cidade de maringá;maringá paraná;maringá pr;cidade canção|londrina;campo mourão;cascavel;curitiba;marília;umuarama
+lb-28|casa da vó;casa da avó;casa da vovó;casa de vó;a casa da vó;casa da minha vó;casa da minha avó;casa dos avós|casa;casa da mãe;casa da sogra;asilo;sítio;vó;casa da tia
+lb-29|cartório;cartorio;cartório de registro;cartório de notas;o cartório;registro civil;tabelionato|prefeitura;fórum;igreja;correio;banco;detran;cartolina
+pb-27|luan santana;luan;cantor luan santana;luam santana;o luan santana;luansantana|gusttavo lima;michel teló;cristiano araújo;santana;zé neto
+pb-28|gusttavo lima;gustavo lima;embaixador;o embaixador;cantor gusttavo lima;gustavo limma;gusttavolima|gustavo mioto;luan santana;zezé di camargo;wesley safadão;lima duarte;eduardo costa
+pb-29|henrique e juliano;henrique juliano;henrique & juliano;juliano e henrique;dupla henrique e juliano;enrique e juliano|jorge e mateus;zé neto e cristiano;bruno e marrone;henrique;marcos e belutti;matheus e kauan
+pb-30|gustavo mioto;mioto;gustavo miotto;cantor gustavo mioto;gustavu mioto;gusttavo mioto|gusttavo lima;luan santana;lucas lucco;zé felipe;gustavo;murilo huff
+pb-31|mc livinho;livinho;emici livinho;o mc livinho;mclivinho;cantor mc livinho|mc kevinho;mc guimê;mc hariel;mc ryan;livro;mc daniel
+pb-32|jorge e mateus;jorge e matheus;jorge mateus;mateus e jorge;dupla jorge e mateus;jorge & mateus|henrique e juliano;matheus e kauan;jorge aragão;jorge ben jor;victor e leo;seu jorge
+pb-33|cristiano araújo;cristiano araujo;cantor cristiano araújo;cristiano de araújo;cristianno araujo|cristiano ronaldo;zé neto e cristiano;gabriel diniz;luan santana;marília mendonça;cristiano
+pb-34|anitta;anita;a anitta;cantora anitta;larissa machado|ludmilla;iza;luísa sonza;pabllo vittar;lexa
+pb-35|ivete sangalo;ivete;ivete sangallo;cantora ivete sangalo;a ivete sangalo;veveta;ivet sangalo|claudia leitte;daniela mercury;margareth menezes;elis regina;ivone lara;joelma
+pb-36|mamonas assassinas;os mamonas assassinas;mamonas;mamonas assasinas;banda mamonas assassinas;os mamonas|raimundos;titãs;charlie brown jr;dinho;legião urbana
+pm-27|michael jackson;maicon jackson;michael jacson;rei do pop;maikel jackson;cantor michael jackson;maicol jackson;michael|michael jordan;prince;elvis presley;janet jackson;samuel l jackson;freddie mercury
+pm-28|justin bieber;justin biber;bieber;cantor justin bieber;jastin bieber;justin biebe;justin|justin timberlake;shawn mendes;harry styles;ed sheeran;zac efron;nick jonas
+pm-29|katy perry;kate perry;katy perri;keiti perry;cantora katy perry;kety perry;katyperry|lady gaga;miley cyrus;rihanna;matthew perry;taylor swift;demi lovato
+pm-30|david guetta;guetta;david gueta;dj david guetta;deivid gueta;david guettta;davi guetta|alok;calvin harris;tiësto;avicii;david bowie;david beckham
+pm-31|one direction;1d;banda one direction;one dairection;one direction banda;uan direction;onedirection|backstreet boys;jonas brothers;bts;harry styles;now united;rbd
+pm-32|taylor swift;taylor;tailor swift;taylor suift;cantora taylor swift;taylorswift;teilor swift|elizabeth taylor;beyoncé;katy perry;taylor lautner;selena gomez;ariana grande
+pm-33|shakira;xaquira;chakira;cantora shakira;shaquira;a shakira|jennifer lopez;karol g;anitta;thalia;beyoncé;rihanna
+pm-34|elvis presley;elvis;elvis preslei;rei do rock;o elvis;elvis presly;cantor elvis presley|chuck berry;john lennon;michael jackson;elton john;raul seixas;johnny cash
+pm-35|beatles;the beatles;os beatles;bitols;banda beatles;de beatles;the beatle|rolling stones;queen;john lennon;abba;pink floyd;the doors
+pm-36|walt disney;disney;walt disnei;walter disney;o walt disney;waltdisney|mickey;steven spielberg;mauricio de sousa;stan lee;pixar;hanna barbera
+pm-37|charlie chaplin;chaplin;carlitos;charles chaplin;charli chaplin;charlie chapling;ator charlie chaplin|o gordo e o magro;buster keaton;mazzaropi;charlie brown;charlie sheen;mr bean
+pm-38|marilyn monroe;marilin monroe;marylin monroe;merilin monroe;marilyn monro;atriz marilyn monroe;marilyn|madonna;audrey hepburn;marilyn manson;grace kelly;brigitte bardot;james monroe
+pm-39|frida kahlo;frida;frida calo;frida kalo;pintora frida kahlo;frida khalo;fridakahlo|tarsila do amaral;diego rivera;salma hayek;anita malfatti;picasso
+pm-40|hitler;adolf hitler;adolfo hitler;hitller;ditador hitler;adolf hitle|mussolini;stalin;napoleão;himmler;franco;churchill
+pm-41|mussolini;benito mussolini;mussoline;benito musolini;musolini;ditador mussolini;o duce|hitler;franco;stalin;berlusconi;garibaldi;benito
+pm-42|astecas;os astecas;asteca;povo asteca;aztecas;império asteca|maias;incas;egípcios;mexicanos;índios;toltecas
+pm-43|maias;os maias;maia;povo maia;civilização maia;os maia|astecas;incas;egípcios;mexicanos;meias;fenícios
+pm-44|albert einstein;einstein;einstem;ainstein;cientista albert einstein;alberto einstein;eistein|isaac newton;stephen hawking;galileu;frankenstein;nikola tesla;thomas edison
+pm-45|cleopatra;cleópatra;rainha cleópatra;a cleópatra;cleopatria|nefertiti;tutancâmon;isis;helena de troia;elizabeth taylor;joana d'arc
+pb-37|santos dumont;alberto santos dumont;santos dumon;santo dumont;pai da aviação;santosdumont;o santos dumont|irmãos wright;padre bartolomeu;osvaldo cruz;barão do rio branco;thomas edison
+pm-46|napoleão;napoleão bonaparte;napoleao;napoleon bonaparte;bonaparte;napoliao;imperador napoleão|luís xvi;júlio césar;hitler;josefina;carlos magno;alexandre o grande
+pm-47|leonardo da vinci;da vinci;leonardo davinci;leonardo da vince;pintor leonardo da vinci;leonardo de vinci|michelangelo;leonardo dicaprio;rafael;donatello;leonardo;galileu
+pm-48|van gogh;vangog;vincent van gogh;van gog;pintor van gogh;vicent van gogh;van gohg|picasso;monet;rembrandt;gauguin;salvador dalí;van damme
+pm-49|elon musk;musk;elon mask;ilon musk;elom musk;elonmusk|bill gates;jeff bezos;mark zuckerberg;steve jobs;nikola tesla;donald trump
+pm-50|homem de ferro;o homem de ferro;tony stark;iron man;homen de ferro;toni stark;homemdeferro|capitão américa;robocop;homem de aço;thor;robert downey jr;homem formiga
+pm-51|batman;o batman;bruce wayne;homem morcego;bátman;batmam;bat man|robin;super homem;coringa;morcego;zorro;homem aranha
+pm-52|homem aranha;o homem aranha;homem-aranha;spider man;peter parker;homen aranha;miranha|homem formiga;aranha;venom;homem de ferro;batman;viúva negra
+pm-53|super homem;superman;super-homem;o super homem;clark kent;super homen;homem de aço|batman;super mario;super girl;shazam;capitão américa;thor
+pm-54|mulher maravilha;a mulher maravilha;mulher-maravilha;wonder woman;mulher maravilia;diana prince|mulher gato;supergirl;viúva negra;capitã marvel;maravilha;princesa diana
+pm-55|hulk;o hulk;incrível hulk;o incrivel hulk;bruce banner;rulk;incrivel hulk|shrek;thor;thanos;lanterna verde;o coisa;hulk hogan
+pm-56|chapolin;chapolin colorado;chapolim;chapolim colorado;xapolin;o chapolin colorado;el chapulin colorado|chaves;seu madruga;quico;homem formiga;super homem;roberto bolaños
+pm-57|mario;super mario;mario bros;super mario bros;mário;o mario da nintendo|luigi;sonic;donkey kong;wario;yoshi;bowser;mario de andrade
+pm-58|harry potter;harry poter;hary potter;o harry potter;harri potter;bruxo harry potter;harrypotter|hermione;rony weasley;dumbledore;voldemort;percy jackson;gandalf
+pm-59|rocky;rocky balboa;rock balboa;roque balboa;lutador rocky balboa;roqui balboa;rocky balbo|rambo;mike tyson;apollo creed;ivan drago;muhammad ali;the rock
+pm-60|leonardo dicaprio;leonardo di caprio;dicaprio;di caprio;ator leonardo dicaprio;leonardo de caprio;leonardo dicapro|leonardo da vinci;brad pitt;tom cruise;matt damon;johnny depp;leonardo
+pm-61|the rock;dwayne johnson;the rock johnson;de rock;duane johnson;dwayne the rock johnson;the rok|vin diesel;john cena;jason statham;rocky balboa;magic johnson
+pb-38|ronaldo fenômeno;ronaldo;ronaldo fenomeno;ronaldo nazário;fenômeno;o fenômeno;jogador ronaldo;r9|cristiano ronaldo;ronaldinho gaúcho;rivaldo;romário;adriano;roberto carlos
+pb-39|ronaldinho gaúcho;ronaldinho;ronaldinho gaucho;jogador ronaldinho gaúcho;r10;ronaldinhogaucho;ronaldino gaúcho|ronaldo fenômeno;cristiano ronaldo;rivaldo;neymar;robinho;ronaldo
+pb-40|internacional;inter;internacional de porto alegre;colorado;inter de porto alegre;sport club internacional;time do internacional|grêmio;inter de milão;inter de limeira;juventude;flamengo;inter de miami
+pm-62|real madrid;real madri;o real madrid;real;time real madrid;real madrid da espanha;realmadrid|barcelona;atlético de madrid;madri;real sociedad;manchester united;juventus
+pm-63|messi;lionel messi;leonel messi;leo messi;jogador messi;o messi;mesi|maradona;neymar;cristiano ronaldo;mbappé;di maria
+pb-41|pelé;pele;rei pelé;o pelé;edson arantes do nascimento;rei do futebol;jogador pelé|garrincha;zico;maradona;neymar;coutinho;romário
+pb-42|ayrton senna;airton senna;senna;ayrton sena;aírton senna;piloto ayrton senna;ayrton senna do brasil|nelson piquet;rubinho barrichello;emerson fittipaldi;alain prost;felipe massa;bruno senna
+pb-43|rebeca andrade;rebeca;rebecca andrade;ginasta rebeca andrade;rebecaandrade|simone biles;daiane dos santos;flávia saraiva;jade barbosa;rayssa leal;andrade
+pm-64|adam sandler;adan sandler;adam sendler;ator adam sandler;sandler;adam sander;adamsandler|ben stiller;jim carrey;will ferrell;rob schneider;adam levine;eddie murphy
+pm-65|bill gates;bil gates;gates;bill gates da microsoft;o bill gates;billgates;bill guates|steve jobs;mark zuckerberg;elon musk;jeff bezos;microsoft;paul allen;warren buffett
+cv-22|vira lata caramelo;vira-lata caramelo;caramelo;cachorro caramelo;viralata caramelo;o vira lata caramelo;cão caramelo;doguinho caramelo|vira lata;cachorro;pitbull;poodle;caramujo;bala de caramelo;gato
