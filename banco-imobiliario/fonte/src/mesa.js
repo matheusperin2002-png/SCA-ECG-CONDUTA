@@ -11,7 +11,7 @@
 const Arte = raiz.Arte;
 const TEMA = raiz.TEMA;
 const N = 60, H = 9;                                             // 60 casas; meia largura do tabuleiro
-const FUNDO_TELA = '#DFE6E8';
+const FUNDO_TELA = Arte.PAPEL.fundo;
 
 const mola = t => t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
 const agoraMs = () => raiz.performance && performance.now ? performance.now() : Date.now();
@@ -344,7 +344,7 @@ function cria3d(el, o) {
   const T = raiz.THREE;
   const r = new T.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'low-power', ...(o.contexto ? { context: o.contexto, canvas: o.tela } : {}) });
   const cena = new T.Scene();
-  cena.background = new T.Color(FUNDO_TELA);
+  cena.background = new T.Color(Arte.PAPEL.longe);
   const cam = new T.PerspectiveCamera(30, 1, .5, 120);
   cena.add(new T.HemisphereLight('#ffffff', '#c3ccd2', .82));
   const sol = new T.DirectionalLight('#ffffff', .55); sol.position.set(-6, 14, 9); cena.add(sol);
@@ -376,6 +376,8 @@ function cria3d(el, o) {
     x.shadowColor = 'rgba(21,32,43,.55)'; x.shadowBlur = 26; x.shadowOffsetX = 600; x.fillStyle = '#000'; x.beginPath(); Arte.cantos(x, 33 - 600, 36, 190, 190, 12); x.fill();
   }) }));
   sombraBase.position.y = -.53; cena.add(sombraBase);
+  const papel = textura(512, 512, x => Arte.desenhaPapel(x, 512)); papel.wrapS = papel.wrapT = T.RepeatWrapping; papel.repeat.set(80, 80);
+  const parede = plano(320, 320, new T.MeshBasicMaterial({ map: papel })); parede.position.y = -.56; cena.add(parede);
   const grande = Math.min(r.capabilities.maxTextureSize || 4096, 4096) >= 4096 && !o.leve ? 256 : 128;
   const faixas = [];
   const lados = [0, 1, 2, 3].map(s => {
@@ -385,7 +387,7 @@ function cria3d(el, o) {
     faixas.push(t);
     return G;
   });
-  const miolo = textura(1024, 1024, x => Arte.desenhaMiolo(x, 1024, true));
+  const ladoMiolo = grande * 8, miolo = textura(ladoMiolo, ladoMiolo, x => Arte.desenhaMiolo(x, ladoMiolo, true));
   const M0 = plano(14, 14, new T.MeshBasicMaterial({ map: miolo })); cena.add(M0);
   // no meio, a placa com o nome e o monte de cartas: viram para o lado de quem olha
   const meio = new T.Group(); cena.add(meio);
@@ -429,18 +431,22 @@ function cria3d(el, o) {
     const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(v, 3)); G.setAttribute('normal', new T.Float32BufferAttribute(n, 3)); G.setAttribute('color', new T.Float32BufferAttribute(cs, 3)); return G;
   }
   const casinhas = new T.InstancedMesh(predio(.18, .17, .22, .13, '#FFFFFF', '#D9622B'), branco, 132), hoteis = new T.InstancedMesh(predio(.6, .42, .26, .1, '#FFE9B8', '#C62828'), branco, 33);
-  for (const m of [casinhas, hoteis]) { m.frustumCulled = false; m.count = 0; cena.add(m); }
+  // onde há obra, a faixa fica lisa: o símbolo da casa não aparece picado entre as casinhas
+  const lisa = new T.PlaneGeometry(.965, .45); lisa.rotateX(-Math.PI / 2);
+  const tampas = new T.InstancedMesh(lisa, new T.MeshBasicMaterial({ polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), 33), tom = new T.Color();
+  for (const m of [casinhas, hoteis, tampas]) { m.frustumCulled = false; m.count = 0; cena.add(m); }
   const mx = new T.Matrix4(), qt = new T.Quaternion(), eixo = new T.Vector3(0, 1, 0), vp = new T.Vector3(), ve = new T.Vector3();
   function obras(V) {
-    let a = 0, b = 0;
+    let a = 0, b = 0, f = 0;
     for (let c = 0; c < N; c++) {
       const n = V.obra[c]; if (!n) continue;
       const [s] = centro(c); qt.setFromAxisAngle(eixo, -s * Math.PI / 2);
+      { const [x, z] = ponto(c, 1.77); tampas.setColorAt(f, tom.set(Arte.corDaCasa(c))); tampas.setMatrixAt(f++, mx.compose(vp.set(x, .006, z), qt, ve.set(1, 1, 1))); }
       const cresce = nasce && nasce.c === c ? nasce.k : 1;
       if (n === 5) { const [x, z] = ponto(c, 1.77); ve.set(1, cresce, 1); hoteis.setMatrixAt(b++, mx.compose(vp.set(x, 0, z), qt, ve)); continue; }
       for (let i = 0; i < n; i++) { const [x, z] = ponto(c + (i - (n - 1) / 2) * -.225, 1.77); ve.set(1, i === n - 1 ? cresce : 1, 1); casinhas.setMatrixAt(a++, mx.compose(vp.set(x, 0, z), qt, ve)); }
     }
-    casinhas.count = a; hoteis.count = b; casinhas.instanceMatrix.needsUpdate = hoteis.instanceMatrix.needsUpdate = true;
+    casinhas.count = a; hoteis.count = b; tampas.count = f; casinhas.instanceMatrix.needsUpdate = hoteis.instanceMatrix.needsUpdate = tampas.instanceMatrix.needsUpdate = true; if (tampas.instanceColor) tampas.instanceColor.needsUpdate = true;
   }
 
   /* peças */
@@ -480,7 +486,7 @@ function cria3d(el, o) {
     cam.up.set(...E.a);
     cam.position.set(P.x + E.f[0] * P.d, E.f[1] * P.d, P.z + E.f[2] * P.d);
     cam.lookAt(P.x, 0, P.z);
-    cam.near = Math.max(.5, P.d * .08); cam.far = P.d + 60;
+    cam.near = Math.max(.5, P.d * .08); cam.far = P.d + 170;
     cam.aspect = larg / alt; cam.updateProjectionMatrix();
     cam.projectionMatrix.elements[8] = -P.sx; cam.projectionMatrix.elements[9] = -P.sy;      // o meio da vista vai para o meio da parte livre da tela
     if (cam.projectionMatrixInverse) cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
@@ -573,7 +579,7 @@ function cria3d(el, o) {
     async cresce(c) { if (!V || morto) return; await anima(380, t => { nasce = t >= 1 ? null : { c, k: Math.max(.05, 1.15 * Math.sin(Math.min(1, t * 1.1) * Math.PI / 1.72)) }; obras(V); }); nasce = null; if (V) obras(V); },
     brilha(c) { if (c === null || c < 0) { luz.visible = false; suja(); return; } const [s] = centro(c), [x, z] = ponto(c, 1); luz.geometry = c % 15 ? gCasa : gCanto; luz.position.set(x, .008, z); luz.rotation.set(-Math.PI / 2, 0, -s * Math.PI / 2); luz.visible = true; suja(); },
     ...controles(vista),
-    redesenha() { [0, 1, 2, 3].forEach(s => { const c = faixas[s].image, x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height); Arte.desenhaLado(x, s, grande); faixas[s].needsUpdate = true; }); const x = miolo.image.getContext('2d'); Arte.desenhaMiolo(x, 1024, true); miolo.needsUpdate = true; for (const [t, f] of [[texPlaca, pintaPlaca], [texCarta, pintaCarta]]) { f(t.image.getContext('2d')); t.needsUpdate = true; } suja(); },
+    redesenha() { [0, 1, 2, 3].forEach(s => { const c = faixas[s].image, x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height); Arte.desenhaLado(x, s, grande); faixas[s].needsUpdate = true; }); const x = miolo.image.getContext('2d'); Arte.desenhaMiolo(x, ladoMiolo, true); miolo.needsUpdate = true; for (const [t, f] of [[texPlaca, pintaPlaca], [texCarta, pintaCarta]]) { f(t.image.getContext('2d')); t.needsUpdate = true; } suja(); },
     redimensiona,
     pausa(b) { parado = !!b; if (parado) { vista.largaDedos(); cancelAnimationFrame(quadro); quadro = 0; for (const a of [...filas]) a.fim(); } else { antes = agoraMs(); suja(); } },
     _desenha: () => { miraCamera(); r.render(cena, cam); }, _r: r, _cam: cam, _vista: vista,
@@ -603,6 +609,12 @@ function criaPlana(el, o) {
     b.save(); b.translate(2 * U, 2 * U); Arte.desenhaMiolo(b, 14 * U); b.restore();
     for (let s = 0; s < 4; s++) { b.save(); b.translate(9 * U, 9 * U); b.rotate(s * Math.PI / 2); b.translate(-7 * U, 7 * U); Arte.desenhaLado(b, s, U); b.restore(); }
   }
+  let papel = null;
+  function pintaPapel() {                                        // o papel de parede, por baixo, girando junto com a mesa
+    if (papel === null) { papel = 0; const c = document.createElement('canvas'); c.width = c.height = 256; const y = c.getContext('2d'); if (y) { Arte.desenhaPapel(y, 256); papel = x.createPattern(c, 'repeat') || 0; } }
+    if (!papel) return;
+    x.save(); x.scale(4 / 256, 4 / 256); x.fillStyle = papel; x.fillRect(-5120, -5120, 10240, 10240); x.restore();
+  }
   const voo = new Map();
   function desenha() {
     if (!x || morto || !V || parado) return;
@@ -611,13 +623,14 @@ function criaPlana(el, o) {
     x.setTransform(r, 0, 0, r, 0, 0); x.fillStyle = FUNDO_TELA; x.fillRect(0, 0, larg, alt);
     const P = vista.agora(), z = alt / 2 / (TG * P.d);           // pontos da tela por casa
     x.translate(larg / 2 * (1 + P.sx), alt / 2 * (1 - P.sy)); x.scale(z, z); x.rotate(P.az); x.translate(-P.x, -P.z);
+    pintaPapel();
     x.fillStyle = '#0A4DA0'; x.beginPath(); Arte.cantos(x, -10.2, -10.2, 20.4, 20.4, .9); x.fill();
     x.drawImage(base, -9, -9, 18, 18);
     const em = (c, d, f) => { const [l] = centro(c), [a, b] = ponto(c, d); x.save(); x.translate(a, b); x.rotate(l * Math.PI / 2); f(); x.restore(); };
     for (let k = 0; k < N; k++) {
       if (V.hip[k]) em(k, 1, () => { x.fillStyle = 'rgba(70,78,88,.72)'; x.fillRect(-.5, -1, 1, 2); x.rotate(-1.2); x.fillStyle = '#fff'; x.fillRect(-.72, -.15, 1.44, .3); x.fillStyle = '#15202B'; x.font = `800 .21px ${Arte.FONTE}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('Hipotecada', 0, .01); });
       if (V.dono[k] >= 0) em(k, -.5, () => { const p = V.eq[V.dono[k]].peca; x.fillStyle = '#fff'; x.fillRect(-.46, -.24, .92, .48); x.fillStyle = Arte.PECAS[p].cor; x.fillRect(-.42, -.2, .84, .4); icone(p, 0, 0, .34); });
-      if (V.obra[k]) em(k, 1.77, () => { const n = V.obra[k]; if (n === 5) { x.fillStyle = '#C62828'; x.fillRect(-.3, -.14, .6, .28); x.strokeStyle = '#fff'; x.lineWidth = .03; x.strokeRect(-.3, -.14, .6, .28); } else for (let i = 0; i < n; i++) { const a = (i - (n - 1) / 2) * .225; x.fillStyle = '#fff'; x.fillRect(a - .1, -.11, .2, .24); x.fillStyle = '#D9622B'; x.fillRect(a - .08, -.09, .16, .2); } });
+      if (V.obra[k]) em(k, 1.77, () => { const n = V.obra[k]; x.fillStyle = Arte.corDaCasa(k); x.fillRect(-.485, -.226, .97, .45); if (n === 5) { x.fillStyle = '#C62828'; x.fillRect(-.3, -.14, .6, .28); x.strokeStyle = '#fff'; x.lineWidth = .03; x.strokeRect(-.3, -.14, .6, .28); } else for (let i = 0; i < n; i++) { const a = (i - (n - 1) / 2) * .225; x.fillStyle = '#fff'; x.fillRect(a - .1, -.11, .2, .24); x.fillStyle = '#D9622B'; x.fillRect(a - .08, -.09, .16, .2); } });
       if (luz === k) em(k, 1, () => { x.fillStyle = 'rgba(255,196,0,.35)'; const w = k % 15 ? .5 : 1; x.fillRect(-w, -1, 2 * w, 2); });
     }
     V.eq.forEach((e, q) => {

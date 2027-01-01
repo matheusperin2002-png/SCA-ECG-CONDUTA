@@ -922,7 +922,7 @@ const passador = (menos, mais, x, txt, minimo, maximo, r1, r2) => `<div class="p
 const corFundo = c => { const k = CASAS[c]; return k.t === 'cidade' ? TEMA.grupos[k.g].hex : k.t === 'loja' ? '#20242B' : '#6C7480'; };
 const tipoTxt = c => { const k = CASAS[c]; return k.t === 'cidade' ? k.cidade : k.t === 'loja' ? 'Loja Fancar, ' + k.cidade : 'Empresa'; };
 // A casa do tabuleiro em miniatura: a mesma faixa de cor e o mesmo nome, para a pessoa achar na mesa o que lê no painel.
-const placa = (c, extra = '') => `<div class="placa" style="--c:${corFundo(c)};--t:${Arte.sobre(corFundo(c))}"><i>${esc(tipoTxt(c))}</i><b>${esc(casa0(c))}</b>${extra}</div>`;
+const placa = (c, extra = '') => `<div class="placa" style="--c:${corFundo(c)};--t:${Arte.sobre(corFundo(c))}">${Arte.simbolo(c, 28)}<i>${esc(tipoTxt(c))}</i><b>${esc(casa0(c))}</b>${extra}</div>`;
 
 // Quanto tempo leva, pelas partidas simuladas (em minutos, com gente jogando no ritmo de família).
 const DURA = { classica: [0, 0, 80, 85, 90, 105, 120, 140, 160, 170, 180], rapida: [0, 0, 40, 45, 50, 60, 65, 70, 75, 85, 90] };
@@ -949,7 +949,7 @@ function tInicio() {
   const abertas = saves.filter(s => !s.acabou);
   const botao = (s, c) => b(c, s.a, `${s.t}<small>${s.s}</small>`, s.x);
   return `<section class="capa"><div class="capa-topo"><div class="placa-nome"><h1>${esc(NOME)}</h1></div><p>Compre, construa, cobre aluguel e negocie com a família.</p>
-  <div class="tira" aria-hidden="true">${[6, 38, 13, 21, 52].map(c => `<span style="--c:${corFundo(c)};--t:${Arte.sobre(corFundo(c))}"><i>${CASAS[c].t === 'cidade' ? '' : 'Empresa'}</i><b>${esc(casa0(c))}</b><em>${rs(CASAS[c].preco)}</em></span>`).join('')}</div>
+  <div class="tira" aria-hidden="true">${[6, 38, 13, 21, 52].map(c => `<span style="--c:${corFundo(c)};--t:${Arte.sobre(corFundo(c))}"><i>${CASAS[c].t === 'cidade' ? Arte.simbolo(c, 20) : 'Empresa'}</i><b>${esc(casa0(c))}</b><em>${rs(CASAS[c].preco)}</em></span>`).join('')}</div>
   <div class="pecas" aria-hidden="true">${Arte.PECAS.map((_, i) => Arte.ficha(i, 30)).join('')}</div></div>
   <div class="capa-acoes">${abertas.map((s, i) => botao(s, i ? 'claro' : 'prim')).join('')}
   ${b(abertas.length ? 'claro' : 'prim', 'ir', 'Cada um no seu celular', CFG.rede ? 'rede' : 'foraDaRede')}${b('claro', 'ir', 'Todos num aparelho só', 'juntos')}${b('claro', 'ir', 'Contra a máquina', 'solo')}
@@ -1340,7 +1340,7 @@ function gCasa() {
   const extra = [['Preço', rs(k.preco)], ['Hipoteca', rs(M.valorHipoteca(c))], ['Resgate', rs(M.valorResgate(c))]].concat(k.casa ? [['Cada obra', rs(k.casa)]] : []);
   const meu = possoJogar(d);
   const quero = d >= 0 && !meu && q >= 0 && possoJogar(q) && S.fase !== 'fim' && !M.grupoComObra(S, c);
-  return { titulo: esc(casa0(c)), volta, corpo: `${placa(c, `<u>${dono}</u>`)}<table class="alugueis"><caption>Aluguel${M.multiplicador(S) > 1 ? ', já com o aumento da rodada' : ''}</caption><tbody>${tabela.map(([a, v, on]) => `<tr${on ? ' class="on"' : ''}><th scope="row">${a}${on ? '<span class="so-leitor">, vale agora</span>' : ''}</th><td>${v}</td></tr>`).join('')}</tbody></table><dl class="dados-casa">${extra.map(([a, v]) => `<div><dt>${a}</dt><dd>${v}</dd></div>`).join('')}</dl>`,
+  return { titulo: esc(casa0(c)), volta, corpo: `${k.t === 'loja' ? `<div class="da-fancar">${Arte.logoFancar(168)}</div>` : ''}${placa(c, `<u>${dono}</u>`)}<table class="alugueis"><caption>Aluguel${M.multiplicador(S) > 1 ? ', já com o aumento da rodada' : ''}</caption><tbody>${tabela.map(([a, v, on]) => `<tr${on ? ' class="on"' : ''}><th scope="row">${a}${on ? '<span class="so-leitor">, vale agora</span>' : ''}</th><td>${v}</td></tr>`).join('')}</tbody></table><dl class="dados-casa">${extra.map(([a, v]) => `<div><dt>${a}</dt><dd>${v}</dd></div>`).join('')}</dl>`,
     pe: meu ? b('claro', 'titulos-de', 'Construir, hipotecar ou resgatar', d) : quero ? b('prim', 'quero', `Fazer uma proposta a ${nm(d)}`, c) : '' };
 }
 
