@@ -1343,11 +1343,10 @@ function gMonta() {
   };
   const a = propostaDoRascunho();
   const e = M.pode(S, n.q, a, 'gente');
-  const vazio = M.nada(a.da) && M.nada(a.quer);
   const eu = modo === 'juntos' ? nm(n.q) : 'Você';
   return { titulo: `Proposta a ${nm(n.para)}`, volta: ['volta-neg'], corpo: `<section class="lado"><h3>${Arte.ficha(S.eq[n.para].peca, 22)}${nm(n.para)} dá</h3>${lista(n.para, n.quer, 'quer')}</section><section class="lado"><h3>${Arte.ficha(S.eq[n.q].peca, 22)}${eu} dá</h3>${lista(n.q, n.da, 'da')}</section>
   <section class="lado"><h3>Dinheiro</h3><p class="din-txt" role="status">${esc(dinTxt())}</p><div class="din-b">${[-100, -10, 10, 100].map(v => `<button type="button" class="op" data-a="din" data-x="${v}" data-repete="1" aria-label="${v > 0 ? 'Pagar' : 'Receber'} mais ${rs(Math.abs(v))}"><b>${v > 0 ? '+' : '−'}${Math.abs(v)}</b></button>`).join('')}</div><p class="nota">Com + você paga mais. Com − você recebe mais. ${eu === 'Você' ? 'Seu saldo livre' : 'Saldo livre de ' + eu}: ${rs(M.livre(S, n.q))}. De ${nm(n.para)}: ${rs(M.livre(S, n.para))}.</p></section>`,
-  pe: `${vazio || !e ? '' : `<p class="nota" role="status">${esc(e)}</p>`}${b('prim', 'mandar', `Mandar a proposta`, undefined, e || pedido ? ' disabled' : '')}` };
+  pe: `<p class="nota" role="status">${esc(e || 'A proposta vale por 3 voltas da mesa.')}</p>${b('prim', 'mandar', `Mandar a proposta`, undefined, e || pedido ? ' disabled' : '')}` };
 }
 
 /* ---------- placar, histórico, regras ---------- */

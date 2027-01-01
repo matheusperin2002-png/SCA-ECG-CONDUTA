@@ -233,7 +233,7 @@ em, i, u { font-style: normal; text-decoration: none; }
 .titulo b { display: block; font-size: 17px; }
 .titulo span { font-size: 15px; color: var(--tinta2); }
 .titulo.hipo b { color: var(--tinta2); }
-.titulo .mini { max-width: 124px; }
+.titulo .mini { max-width: 136px; }
 .obras { display: flex; gap: 1px; }
 .obrar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 9px 12px; }
 .obrar .mini { min-height: 46px; font-size: 16px; }
