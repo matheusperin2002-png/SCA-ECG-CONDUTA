@@ -1,0 +1,10 @@
+{
+  "name": "banco-imobiliario-claude",
+  "private": true,
+  "description": "Jogo caseiro de comprar, alugar e negociar. Dependências só para montar.",
+  "dependencies": {
+    "@fontsource-variable/overpass": "6.0.2",
+    "mqtt": "5.18.1",
+    "three": "0.128.0"
+  }
+}

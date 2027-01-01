@@ -1,0 +1,58 @@
+# Banco Imobiliário Claude: especificação
+O nome do jogo mora só em `ferramentas/nome.txt` (rode `python3 ferramentas/gera_tema.py` e `python3 build.py` depois de trocar).
+
+Jogo caseiro, não oficial, em português do Brasil, no estilo dos jogos de comprar, alugar e negociar. Para jogar em família (12 a 80 anos), quase sempre em iPhone.
+O nome é só texto, com letra própria. Nada de logotipo, arte, peças, cartas, textos ou mascote do Banco Imobiliário ou do Monopoly, nem do logotipo do Claude. Marcas de empresas só como texto. A abertura avisa: jogo caseiro, sem fins comerciais, sem ligação com a Estrela nem com a Anthropic.
+
+## 1. Tabuleiro
+60 casas em volta (casas.json, gerado e aprovado). 15 por lado. Cantos: 0 Partida, 15 Pátio do Detran, 30 Feriado, 45 Blitz.
+- 33 propriedades de cidade (`t:'cidade'`), 11 grupos de 3, `aluguel[0..5]` (0 = terreno, 1 a 4 casinhas, 5 hotel), `casa` = custo de cada obra.
+- 8 lojas Fancar (`t:'loja'`, R$ 200). Aluguel pelo número de lojas da mesma pessoa: 25, 50, 80, 120, 170, 230, 300, 400. Loja hipotecada conta no número, mas ela mesma não cobra.
+- 8 empresas (`t:'empresa'`, R$ 150). Aluguel: 9 vezes a soma dos dados (a última jogada, mesmo chegando por carta).
+- 4 cartas "Sorte na estrada", IPVA 150, IPTU 200, Restituição 100.
+
+## 2. Regras
+- 2 a 10 participantes, pessoa ou máquina. Saldo inicial R$ 1.500. Quem começa é sorteado; a ordem é a dos lugares.
+- **Vez:** joga dois dados, anda, resolve a casa. Dados iguais: joga de novo. Três iguais seguidas: vai para o Pátio sem andar. Resolvida a casa, a vez passa sozinha: não existe botão de encerrar, porque construir, hipotecar e negociar valem a qualquer hora.
+- **Partida:** R$ 200 ao passar ou parar.
+- **Propriedade sem dono:** comprar pelo preço ou mandar a leilão. Não comprar é sempre leilão.
+- **Leilão:** participa quem está no jogo com pelo menos R$ 10 livres, inclusive quem recusou. Lance mínimo R$ 10, e sobe de R$ 10 para cima. Cada lance diz o valor total. Quem sai não volta naquele leilão. Acaba quando só resta quem deu o maior lance, quando todos saem, ou no martelo. Ninguém deu lance: fica sem dono. Quem está na frente não pode gastar o dinheiro do lance em outra coisa.
+- **Aluguel:** cobrado sozinho, sem ninguém precisar pedir, também de quem é dono e está no Pátio. Terreno sem obra com o grupo inteiro da mesma pessoa vale o dobro. Propriedade hipotecada não cobra.
+- **Obras:** só com o grupo inteiro, sem hipoteca em nenhuma das três. Por igual: só constrói na que tem menos, só vende na que tem mais. Vender devolve metade do custo. Não há limite de peças no banco.
+- **Hipoteca:** metade do preço; só sem obra no grupo. Resgate: metade do preço mais 10%, arredondado para cima.
+- **Negociação:** entre dois, com propriedades, dinheiro e cartas de liberação dos dois lados. Propriedade de grupo com obra não entra. Hipotecada passa hipotecada, sem custo extra. Uma proposta aberta por pessoa (a nova troca a antiga); não para o jogo; cai sozinha se deixar de ser possível ou depois de 3 voltas de mesa. Vale a qualquer hora.
+- **Pátio do Detran:** chega por Blitz, carta ou três dados iguais. Para sair: pagar R$ 50 antes de jogar, usar a carta de liberação, ou tirar dados iguais (anda com eles e não joga de novo). Na terceira tentativa sem iguais, paga R$ 50 e anda. Preso recebe aluguel normalmente.
+- **Dívida:** quem não tem saldo para pagar precisa vender obra, hipotecar ou negociar. Quando o saldo alcança, paga sozinho. Se várias pessoas devem ao mesmo tempo (carta que cobra de cada um), quem tem saldo paga na hora, sem esperar quem não tem. Pode declarar falência a qualquer momento da dívida.
+- **Falência:** obras voltam ao banco por metade. Devendo a outra pessoa, ela fica com o dinheiro, as propriedades (hipotecadas seguem hipotecadas) e as cartas. Devendo ao banco, as propriedades ficam sem dono e sem hipoteca.
+- **Desistir:** vale como falência com o banco (ou com o credor, se houver dívida em aberto com alguém).
+- **Regra rápida** (`op.regra='rapida'`): cada um começa com 2 propriedades sorteadas, de graça. **Alta temporada:** da rodada 15 em diante os aluguéis são multiplicados por 1,5; rodada 20: 2; 25: 2,5; e assim por diante (arredonda para o inteiro mais próximo).
+- **Fim** (`op.fim`): `'ultimo'`, acaba quando resta um; `'tempo'`, com `op.minutos` de jogo: quando o tempo acaba, a rodada em curso termina (todos com o mesmo número de vezes) e vence o maior patrimônio. Nos dois, se não sobra nenhuma pessoa (só máquinas), acaba na hora pelo patrimônio; se resta um, acaba.
+- **Patrimônio:** saldo + preço das propriedades (metade, se hipotecada) + custo das obras.
+- **Tempo de jogo:** soma dos intervalos entre jogadas, cada um limitado a 2 minutos. Assim a partida guardada não gasta tempo.
+
+## 3. Quem pode o quê (o erro mais grave dos jogos anteriores)
+- Toda jogada passa por `Motor.tenta(S, quem, acao, origem, ctx)` e volta `{S, erro}`. Recusou: o MESMO S e um motivo em português. `origem`: 'gente', 'maquina' ou 'mesa'.
+- `quem` tem de ser o lugar certo, e `origem` tem de bater com o tipo do lugar. Ninguém joga pela máquina, nem quem criou a sala.
+- **Jogadas da vez** (`rolar`, `pagar`, `passe`, `comprar`, `leiloar`, `ok`, `falir`) levam `tk`, a ficha da decisão que a pessoa viu. `S.tk` muda a cada decisão nova. Ficha velha é recusada. Mata toque duplo.
+- **Jogadas de qualquer hora** (`construir`, `vender`, `hipotecar`, `resgatar`, `lance`, `sair`, `propor`, `aceitar`, `recusar`, `retirar`, `desistir`) NÃO dependem da vez, da fase nem de `tk`. Cada uma leva o que a pessoa viu: o nível da obra (`de`), o número do leilão e o valor, o número da proposta. O erro do jogo anterior foi uma jogada fora da vez que só existia por 1 segundo: aqui elas estão sempre na tela e sempre valem.
+- Jogada recusada sempre aparece para quem jogou, com o motivo. Nunca some calada (menos a repetida do toque duplo).
+
+## 4. Estado S (JSON puro)
+`{f, v, semente, rnd, op, eq:[{nome,cor,peca,tipo,era?,piloto?}], saldo, pos, preso, passes, vivo, saiu, dono[60], obra[60], hip[60], monte, mi, ini, rod, tn, vez, rep, duplas, tk, fase, dados, soma, carta, dividas, cont, leilao, nl, prop, np, ev, evn, jogado, ag, ultima, fim, est}`
+Fases: `rolar`, `comprar`, `leilao`, `carta`, `divida`, `fim`.
+`ev`: últimos acontecimentos numerados, para a tela animar e para o histórico.
+
+## 5. Modos
+1. **Num aparelho só:** 2 a 10 pessoas, e máquinas completando. O aparelho passa de mão. Tem Desfazer.
+2. **Contra a máquina:** 1 pessoa e 1 a 9 máquinas.
+3. **Cada um no seu celular:** sala com código de 4 letras, 2 a 10 lugares, máquinas completando. A mesa não para quando alguém sai, nem quando sai quem criou a sala.
+Em todos: regra clássica ou rápida, e até sobrar um ou com tempo.
+
+## 6. Sala entre celulares
+- Base: a do Perfil do Lago (dono, guardião, mandato, `Sala.passo`), sem a parte de páginas antigas.
+- **Pedido com número:** cada aparelho anuncia um pedido por vez, `a = {n, g, t, ...}`, com `n` sempre maior. O guardião processa cada `n` uma vez só e anota em `P.feito[id] = {n, e}` (`e` = motivo da recusa, ou ''). O aparelho repete o pedido até ver a resposta. Pedido feito sobrevive à troca de guardião, porque `feito` anda junto com a mesa.
+- **Martelo:** só quem está com a mesa bate, 15 s depois do último lance (25 s sem lance nenhum).
+- **Quem caiu:** depois de 60 s parado só por causa dele, a máquina joga no lugar (piloto), sem negociar nem construir. Voltou, o lugar é dele.
+
+## 7. Tela
+Tabuleiro limpo visto de cima, colorido, letra legível, sem cenário. Só peças, casinhas e hotéis em 3D. Dinheiro em cartão, com notinhas voando no aluguel. Sem WebGL, cai para o plano sozinho. Toda informação do tabuleiro existe também em texto.
