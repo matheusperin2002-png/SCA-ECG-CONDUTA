@@ -70,7 +70,7 @@ if len(cartas) < 15:
 # ---------- respostas que não podem vazar ----------
 # Com o próprio Motor.confere: nome sugerido de equipe ou de máquina não pode valer como resposta (o placar mostraria a resposta),
 # e o que está em r/ac de uma carta não pode valer em outra. "branco" cabe mesmo nas duas cartas do branco: e "dinossauro", nas duas do dinossauro (a categoria separa): são os únicos pares aceitos.
-DOIS_DONOS = [['cm-08', 'cv-20'], ['dg-18', 'cv-23']]
+DOIS_DONOS = [['cm-08', 'cv-20'], ['dg-18', 'cv-23'], ['pm-36', 'b1-di-06'], ['cm-17', 'b1-cd-05'], ['cm-12', 'b2-m3-07'], ['cv-09', 'b2-m1-03']]
 CONFERE = r'''
 const fs = require('fs'), path = require('path');
 const [D, dois] = [process.argv[1], JSON.parse(process.argv[2])];

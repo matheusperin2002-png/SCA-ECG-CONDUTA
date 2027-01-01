@@ -1,0 +1,466 @@
+[
+ {
+  "id": "b1-sb-01",
+  "cat": "pessoa",
+  "r": "Dr. House",
+  "ac": [
+   "House",
+   "Doutor House",
+   "Gregory House",
+   "Dr House"
+  ],
+  "tema": "personagem de série",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Falo várias línguas e não sou gentil em nenhuma.",
+    1
+   ],
+   [
+    "Toco piano e gaita, mas não sou de animar festa.",
+    1
+   ],
+   [
+    "Ando de moto, e nem o vento no rosto melhora o meu humor.",
+    1
+   ],
+   [
+    "Minha novela preferida se passa num hospital, como a minha vida.",
+    2
+   ],
+   [
+    "Roubo comida do prato do meu melhor amigo.",
+    1
+   ],
+   [
+    "Meu ator é inglês, mas comigo ele fala como americano.",
+    1
+   ],
+   [
+    "Adoro videogame portátil e show de caminhão monstro.",
+    1
+   ],
+   [
+    "Fui inspirado em Sherlock Holmes, e até o número da minha porta é o dele: 221B.",
+    2
+   ],
+   [
+    "Desconfio de tudo o que o paciente me conta.",
+    2
+   ],
+   [
+    "Prefiro descobrir a doença sem nem bater papo com o doente.",
+    2
+   ],
+   [
+    "Encho um quadro branco de sintomas, e a equipe de trabalho.",
+    2
+   ],
+   [
+    "Jaleco branco não é comigo: vou de tênis e barba por fazer.",
+    2
+   ],
+   [
+    "Minha equipe dá dez palpites, e eu debocho dos dez.",
+    2
+   ],
+   [
+    "A diretora do hospital tem mais trabalho comigo do que com os doentes.",
+    2
+   ],
+   [
+    "Hugh Laurie me emprestou os olhos azuis e a cara de poucos amigos.",
+    3
+   ],
+   [
+    "Meu sobrenome, em inglês, é o lugar onde a gente mora.",
+    3
+   ],
+   [
+    "Sou o médico rabugento da bengala que acerta o que ninguém acerta.",
+    3
+   ],
+   [
+    "Wilson é meu único amigo, e Cuddy é a chefe que me aguenta.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Gregory_House"
+  ],
+  "nota": "",
+  "ax": []
+ },
+ {
+  "id": "b1-sb-02",
+  "cat": "pessoa",
+  "r": "Wandinha Addams",
+  "ac": [
+   "Wandinha",
+   "Wednesday",
+   "Wandinha Adams",
+   "Wednesday Addams",
+   "Vandinha",
+   "Wandinha da Família Addams"
+  ],
+  "tema": "personagem de série",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Meu guarda-roupa dispensa escolha: preto combina com preto.",
+    1
+   ],
+   [
+    "Dia cinzento, para mim, é dia bonito.",
+    1
+   ],
+   [
+    "Encaro sem piscar, e os outros desviam primeiro.",
+    1
+   ],
+   [
+    "Sorrio tão pouco que, quando acontece, todo mundo estranha.",
+    1
+   ],
+   [
+    "Escrevo romance de mistério, e de mistério eu entendo.",
+    1
+   ],
+   [
+    "Meu irmão é minha cobaia preferida.",
+    1
+   ],
+   [
+    "Toco violoncelo, e já toquei até Rolling Stones nele.",
+    2
+   ],
+   [
+    "Tenho alergia a cor, e não é modo de dizer.",
+    2
+   ],
+   [
+    "Uso gola branca, vestido escuro e cara de segunda-feira.",
+    2
+   ],
+   [
+    "Meu tio careca acende lâmpada com a boca.",
+    3
+   ],
+   [
+    "O mordomo lá de casa é um gigante que mais resmunga do que fala.",
+    2
+   ],
+   [
+    "Meus pais vivem de namorico, e eu reviro os olhos.",
+    2
+   ],
+   [
+    "Minha colega de quarto é lobisomem e adora cor alegre.",
+    2
+   ],
+   [
+    "Christina Ricci foi a minha cara no cinema dos anos 1990.",
+    2
+   ],
+   [
+    "Em 2022, minha dancinha esquisita virou moda no celular.",
+    3
+   ],
+   [
+    "Em inglês, tenho nome de dia da semana.",
+    3
+   ],
+   [
+    "Sou filha de Mortícia e Gomez e irmã do Feioso.",
+    3
+   ],
+   [
+    "Jenna Ortega usou as minhas duas tranças pretas numa série.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Wednesday_Addams",
+   "https://en.wikipedia.org/wiki/Wednesday_(TV_series)"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-sb-03",
+  "cat": "coisa",
+  "r": "Um Maluco no Pedaço",
+  "ac": [
+   "Maluco no Pedaço",
+   "Fresh Prince",
+   "Um Maluco no Pedaco",
+   "The Fresh Prince of Bel-Air"
+  ],
+  "tema": "séries",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Minha música de abertura conta a história inteira.",
+    1
+   ],
+   [
+    "Tenho mordomo, e é dele a melhor resposta da casa.",
+    1
+   ],
+   [
+    "Comigo, boné se usa de lado ou para trás.",
+    1
+   ],
+   [
+    "Minhas roupas têm mais cor do que caixa de lápis.",
+    1
+   ],
+   [
+    "Quincy Jones, o produtor de Thriller, foi um dos meus produtores.",
+    1
+   ],
+   [
+    "Estreei em 1990, quando roupa discreta estava fora de moda.",
+    1
+   ],
+   [
+    "Faço rir quase sempre, mas um abraço de tio e sobrinho fez muita gente chorar.",
+    2
+   ],
+   [
+    "Tive duas atrizes no papel da mesma tia.",
+    2
+   ],
+   [
+    "Tenho um amigo da casa que vive saindo voando pela porta da frente.",
+    2
+   ],
+   [
+    "É o próprio astro quem canta a minha abertura, em forma de rap.",
+    2
+   ],
+   [
+    "Meu tio grandalhão é bravo por fora e paizão por dentro.",
+    2
+   ],
+   [
+    "Uma das primas só pensa em compras, e a outra adora o primo que chegou.",
+    2
+   ],
+   [
+    "Uma confusão no jogo de basquete fez a mãe do meu herói mandá-lo para longe.",
+    2
+   ],
+   [
+    "Tenho um primo certinho, de suéter, que dança balançando os braços.",
+    2
+   ],
+   [
+    "Will Smith usa em mim o próprio primeiro nome.",
+    3
+   ],
+   [
+    "Meu rapaz sai da Filadélfia para morar com os tios ricos na Califórnia.",
+    3
+   ],
+   [
+    "Tio Phil, tia Vivian, Carlton e Hilary moram em mim.",
+    3
+   ],
+   [
+    "Meu título brasileiro chama o sobrinho de doidinho do lugar.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/The_Fresh_Prince_of_Bel-Air"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-sb-04",
+  "cat": "coisa",
+  "r": "Black Mirror",
+  "ac": [
+   "Bleck Mirror",
+   "Black Mirrors",
+   "Espelho Negro"
+  ],
+  "tema": "séries",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Cada episódio meu tem elenco novo e história nova.",
+    1
+   ],
+   [
+    "Pode me ver fora de ordem, que não faz falta.",
+    1
+   ],
+   [
+    "Meu assunto preferido costuma estar na palma da sua mão.",
+    1
+   ],
+   [
+    "Minha inspiração foi uma série antiga, Além da Imaginação.",
+    1
+   ],
+   [
+    "Tenho fama de sombria, mas uma história de amor minha ganhou o Emmy.",
+    1
+   ],
+   [
+    "Nasci na televisão britânica e depois me mudei para a internet.",
+    1
+   ],
+   [
+    "Mostro um futuro tão perto que parece a semana que vem.",
+    2
+   ],
+   [
+    "Já viajei de nave espacial dentro de um videogame.",
+    2
+   ],
+   [
+    "Aparece uma invenção esquisita no jornal, e alguém logo se lembra de mim.",
+    2
+   ],
+   [
+    "Numa história minha, as pessoas dão nota umas às outras, de uma a cinco estrelas.",
+    2
+   ],
+   [
+    "Já inventei um aparelhinho que grava as lembranças da pessoa.",
+    2
+   ],
+   [
+    "Já tive abelha-robô e cachorro-robô, e nenhum era fofo.",
+    2
+   ],
+   [
+    "Miley Cyrus já foi estrela do pop dentro de mim.",
+    2
+   ],
+   [
+    "Num filme meu de 2018, quem está no sofá escolhe o que o personagem faz.",
+    2
+   ],
+   [
+    "Meu nome, em inglês, é a tela do celular apagada, mostrando a sua cara.",
+    3
+   ],
+   [
+    "Junto, em inglês, uma cor e um objeto que fica na parede do banheiro.",
+    3
+   ],
+   [
+    "Sou a série em que a tecnologia promete muito e quase sempre apronta.",
+    3
+   ],
+   [
+    "Charlie Brooker me inventou, e o filme Bandersnatch é da minha família.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Black_Mirror"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-sb-07",
+  "cat": "coisa",
+  "r": "Jeannie É um Gênio",
+  "ac": [
+   "Jeannie",
+   "Jeannie é um Genio",
+   "Jeanie é um Gênio",
+   "Gini é um Gênio",
+   "I Dream of Jeannie"
+  ],
+  "tema": "séries",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Comecei em preto e branco e ganhei cor no segundo ano.",
+    1
+   ],
+   [
+    "Minha abertura é um desenho animado, mas eu não sou.",
+    1
+   ],
+   [
+    "Comigo, todo pedido é atendido, e é aí que mora o problema.",
+    1
+   ],
+   [
+    "Meu mocinho vive inventando desculpa para o chefe.",
+    1
+   ],
+   [
+    "Fui criada para concorrer com A Feiticeira, que era de outro canal.",
+    2
+   ],
+   [
+    "Fiz sucesso nos anos 1960, em plena corrida para a Lua.",
+    1
+   ],
+   [
+    "Comigo, faxina se faz de braços cruzados.",
+    2
+   ],
+   [
+    "Sidney Sheldon me inventou antes de encher as livrarias de romance.",
+    2
+   ],
+   [
+    "Minha moça tem dois mil anos e não aparenta.",
+    2
+   ],
+   [
+    "Um médico desconfiado vê coisas estranhas e nunca consegue provar.",
+    2
+   ],
+   [
+    "O ator do meu mocinho foi, anos depois, o vilão J. R. de Dallas.",
+    2
+   ],
+   [
+    "Rabo de cavalo no alto da cabeça e roupa cor-de-rosa de odalisca são a minha marca.",
+    2
+   ],
+   [
+    "Minha história se passa na Flórida, perto de onde sobem os foguetes.",
+    2
+   ],
+   [
+    "Minha moça loira tem uma irmã gêmea morena e cheia de más ideias.",
+    2
+   ],
+   [
+    "Meu título parece bilhete de professora elogiando uma aluna brilhante.",
+    3
+   ],
+   [
+    "Um astronauta acha uma garrafa na praia, e a vida dele vira do avesso.",
+    3
+   ],
+   [
+    "Minha moça mora dentro de uma garrafa e se apaixona por quem a encontrou.",
+    3
+   ],
+   [
+    "Barbara Eden pisca, e o pedido acontece.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/I_Dream_of_Jeannie"
+  ],
+  "nota": ""
+ }
+]

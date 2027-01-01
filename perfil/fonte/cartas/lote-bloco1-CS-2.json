@@ -1,0 +1,580 @@
+[
+ {
+  "id": "b1-cs-01",
+  "cat": "coisa",
+  "r": "Porsche",
+  "ac": [
+   "Porshe",
+   "Porche",
+   "Porsche 911",
+   "Pórche",
+   "Porchê",
+   "Porsch",
+   "Porxe"
+  ],
+  "tema": "marca de carro e moto",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nos anos cinquenta, meu sobrenome foi para a roça, pintado de vermelho num trator.",
+    1
+   ],
+   [
+    "Tem quem me compre aos cinquenta anos e jure que não é crise de meia-idade.",
+    1
+   ],
+   [
+    "Meu banco de trás leva uma sacola, um casaco e muita boa vontade.",
+    1
+   ],
+   [
+    "Por volta de 1900, meu fundador já mexia com carro elétrico.",
+    1
+   ],
+   [
+    "Meu primeiro carro nasceu em 1948, na Áustria, numa antiga serraria.",
+    1
+   ],
+   [
+    "Já assinei óculos escuros, relógio e até móvel, tudo sem roda.",
+    1
+   ],
+   [
+    "Meu carro mais famoso ia ter um zero no meio do nome, mas a Peugeot reclamou.",
+    2
+   ],
+   [
+    "No meu carro mais famoso, o motor vai atrás e a mala vai na frente.",
+    2
+   ],
+   [
+    "Tenho a tradição de pôr a partida do lado esquerdo do volante.",
+    2
+   ],
+   [
+    "Em 1971, corri em Le Mans pintada de porquinho cor-de-rosa, com os cortes do açougue.",
+    2
+   ],
+   [
+    "Avô, pai e neto reconhecem a silhueta do meu carro mais famoso, nascido nos anos sessenta.",
+    2
+   ],
+   [
+    "Meu nome se fala com duas sílabas, mas muita gente engole a segunda.",
+    2
+   ],
+   [
+    "Em 2002, assustei os fãs com um carro alto, de família, que tem nome de pimenta.",
+    2
+   ],
+   [
+    "Em 1970, ganhei pela primeira vez as 24 Horas de Le Mans, na classificação geral.",
+    2
+   ],
+   [
+    "No filme Carros, sou a Sally, a namorada azul do Relâmpago McQueen.",
+    3
+   ],
+   [
+    "O número do meu carro mais famoso é o telefone de emergência dos Estados Unidos.",
+    3
+   ],
+   [
+    "Meu escudo tem chifres de veado, listras e, no centro, o cavalo da cidade de Stuttgart.",
+    3
+   ],
+   [
+    "O engenheiro que me deu o sobrenome projetou antes um carrinho em forma de besouro.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Porsche",
+   "https://24h-lemans.com/en/news/24-hours-of-le-mans-1970-2015-45-porsche-stories-10-20152",
+   "https://dealer.porsche.com/ca/quebec/en-CA/articles/porsche-diesel",
+   "https://wikipedia.com/wiki/Lohner_Porsche"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-cs-02",
+  "cat": "coisa",
+  "r": "Lamborghini",
+  "ac": [
+   "Lamborguini",
+   "Lamborgini",
+   "Lambo",
+   "Lamborguine"
+  ],
+  "tema": "marca de carro e moto",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci pertinho de Bolonha, terra do molho do macarrão de domingo.",
+    1
+   ],
+   [
+    "Meus esportivos são tão baixinhos que lombada de cidade do interior é pesadelo.",
+    1
+   ],
+   [
+    "Criança na calçada aponta para mim antes de eu terminar a curva.",
+    1
+   ],
+   [
+    "Meu fundador largou a fábrica, foi para o campo e acabou fazendo vinho.",
+    1
+   ],
+   [
+    "Laranja, verde-limão ou amarelo-gema: passo na rua feito marca-texto.",
+    1
+   ],
+   [
+    "Já fiz motor até para barco.",
+    1
+   ],
+   [
+    "Conta-se que nasci porque meu dono reclamou da embreagem de outro carro italiano.",
+    2
+   ],
+   [
+    "Minhas portas mais famosas não abrem para o lado: elas sobem, feito tesoura.",
+    2
+   ],
+   [
+    "Um carro meu tem nome de exclamação de espanto num dialeto do norte da Itália.",
+    2
+   ],
+   [
+    "Tenho um utilitário antigo, quadradão, que parece pronto para cruzar o deserto.",
+    2
+   ],
+   [
+    "Nos anos oitenta, fui pôster na parede de muito quarto de adolescente.",
+    2
+   ],
+   [
+    "Sou italiana, mas em 1998 fui parar no grupo alemão da Volkswagen.",
+    2
+   ],
+   [
+    "No cinema, o milionário Bruce Wayne já chegou comigo para o jantar.",
+    2
+   ],
+   [
+    "Um carro meu se chama morcego, em espanhol, em homenagem a um touro valente.",
+    2
+   ],
+   [
+    "Meu fundador fazia trator antes de fazer carro veloz.",
+    3
+   ],
+   [
+    "Meu símbolo é um touro, que era o signo do meu fundador.",
+    3
+   ],
+   [
+    "Miura, Diablo e Aventador são filhos meus.",
+    3
+   ],
+   [
+    "Meu nome é tão comprido que os íntimos cortaram para cinco letras.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Lamborghini",
+   "https://en.wikipedia.org/wiki/Ferruccio_Lamborghini"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-cs-05",
+  "cat": "coisa",
+  "r": "Rolls-Royce",
+  "ac": [
+   "Rolls Royce",
+   "Rolls",
+   "Rolisróis",
+   "Rolls-Roice",
+   "Rous Roice"
+  ],
+  "tema": "marca de carro e moto",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Em mim, o lugar do dono costuma ser o banco de trás.",
+    1
+   ],
+   [
+    "Noiva que quer chegar feito rainha me aluga por uma tarde.",
+    1
+   ],
+   [
+    "Já carreguei rei, sultão e astro do rock, todos sem pressa.",
+    1
+   ],
+   [
+    "Meu tapete é tão fofo que dá vontade de tirar o sapato.",
+    1
+   ],
+   [
+    "Nasci na Inglaterra, no começo do século vinte.",
+    1
+   ],
+   [
+    "Quem me encomenda escolhe tudo, da cor da linha ao desenho da madeira.",
+    1
+   ],
+   [
+    "Na minha fábrica já teve placa de aviso: cuidado, carros silenciosos.",
+    2
+   ],
+   [
+    "Meus fundadores se conheceram num hotel de Manchester, em 1904.",
+    2
+   ],
+   [
+    "Minha porta esconde um guarda-chuva, porque londrino prevenido vale por dois.",
+    2
+   ],
+   [
+    "Uma cliente encomendou meu couro da cor do pelo do cachorro dela.",
+    2
+   ],
+   [
+    "Meu teto por dentro pode virar céu estrelado, com centenas de luzinhas.",
+    2
+   ],
+   [
+    "John Lennon teve uma toda pintada, amarela e cheia de flores.",
+    2
+   ],
+   [
+    "Gosto de batizar carro com nome de assombração.",
+    2
+   ],
+   [
+    "Em inglês, meu nome virou elogio para o melhor de qualquer ramo.",
+    2
+   ],
+   [
+    "No Brasil, já levei muito presidente em dia de posse, de capota aberta.",
+    3
+   ],
+   [
+    "Uma mocinha prateada, de roupa esvoaçante, vai na ponta do meu capô.",
+    3
+   ],
+   [
+    "Meu sobrenome duplo aparece até em turbina de avião.",
+    3
+   ],
+   [
+    "Duas letras R, uma montada na outra, assinam a minha grade.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Rolls-Royce_Motor_Cars",
+   "https://www.carsales.com.au/editorial/details/14-interesting-facts-and-myths-rolls-royce-confirmed-about-their-cars-124947",
+   "https://www.cnnbrasil.com.br/politica/rolls-royce-presidencial-foi-encomendado-por-vargas-e-ja-levou-a-rainha-elizabeth/",
+   "https://EN.wikipedia.com/wiki/John_Lennon%27s_psychedelic_Rolls-Royce",
+   "https://www.rolls-roycemotorcars.com/en-US/house-of-rolls-royce/how-rolls-met-royce.html"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-cs-06",
+  "cat": "coisa",
+  "r": "BMW",
+  "ac": [
+   "Be-eme-vê",
+   "Bê eme dáblio",
+   "BM",
+   "Bê eme vê",
+   "Carro da BMW"
+  ],
+  "tema": "marca de carro e moto",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Em tempo de aperto, já ganhei a vida fazendo panela e bicicleta.",
+    1
+   ],
+   [
+    "Um rei do rock teve uma branca, e as fãs a enchiam de marca de batom.",
+    1
+   ],
+   [
+    "Antes de ter rodas, eu fazia motor de avião.",
+    1
+   ],
+   [
+    "Andy Warhol e outros artistas famosos já fizeram da minha lataria uma tela.",
+    1
+   ],
+   [
+    "Já fui sonho de recém-formado e susto de quem viu o preço da revisão.",
+    1
+   ],
+   [
+    "James Bond já me dirigiu no cinema, para ciúme da marca inglesa de sempre.",
+    1
+   ],
+   [
+    "Ando em duas e em quatro rodas, e as de duas nasceram primeiro.",
+    2
+   ],
+   [
+    "Nos anos cinquenta, fiz um carrinho em forma de bolha que abria pela frente, feito geladeira.",
+    2
+   ],
+   [
+    "Em 1983, meu motor empurrou Nelson Piquet até o bicampeonato mundial.",
+    2
+   ],
+   [
+    "Minha sede, em Munique, parece um motor de quatro cilindros em pé.",
+    2
+   ],
+   [
+    "Em 2014, abri fábrica em Araquari, Santa Catarina.",
+    2
+   ],
+   [
+    "Soletre meu nome: são três letras, e nenhuma delas é A, E, I, O ou U.",
+    2
+   ],
+   [
+    "Em 1994, comprei uma montadora inglesa. No fim, só fiquei com o carrinho Mini.",
+    2
+   ],
+   [
+    "Meus sedãs andam em séries, como a 3, a 5 e a 7.",
+    2
+   ],
+   [
+    "Minha grade tem duas aberturas que lembram um par de rins.",
+    3
+   ],
+   [
+    "Meu símbolo redondo é azul e branco. Dizem que é uma hélice, mas isso é lenda.",
+    3
+   ],
+   [
+    "Meu nome é a sigla de Fábrica de Motores da Baviera, em alemão.",
+    3
+   ],
+   [
+    "Uma letra M com três listrinhas coloridas marca meus modelos mais bravos.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/BMW",
+   "https://en.wikipedia.org/wiki/BMW_507",
+   "https://www.classicandsportscar.com/node/50464",
+   "https://www.bmwblog.com/2025/11/22/bmw-1983-formula-1-championship-history/"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-cs-07",
+  "cat": "coisa",
+  "r": "Mercedes-Benz",
+  "ac": [
+   "Mercedes",
+   "Mercedes Benz",
+   "Mercedez",
+   "Mercedez Benz",
+   "Mercedão"
+  ],
+  "tema": "marca de carro e moto",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Na Alemanha, sou tão comum na rua que sirvo até de táxi.",
+    1
+   ],
+   [
+    "Você já deve ter andado em mim e nem reparou: eu era o ônibus.",
+    1
+   ],
+   [
+    "Nasci em 1926, do casamento de duas fábricas concorrentes.",
+    1
+   ],
+   [
+    "O primeiro posto de combustível da minha história foi uma farmácia.",
+    1
+   ],
+   [
+    "Em 1981, comecei a oferecer airbag, quando quase ninguém sabia o que era isso.",
+    1
+   ],
+   [
+    "De dia levo executivo, de noite levo noiva e de madrugada levo repolho para a feira.",
+    1
+   ],
+   [
+    "Em 1888, a esposa de um dos meus pais saiu de carro com os filhos, sem avisar o marido.",
+    2
+   ],
+   [
+    "Já levei papa de pé, acenando para a multidão.",
+    2
+   ],
+   [
+    "Em 1956, abri fábrica de caminhão no Brasil.",
+    2
+   ],
+   [
+    "Em 1999, encolhi: comecei a fazer carro pequeno no Brasil.",
+    2
+   ],
+   [
+    "Em 1954, um esportivo meu abria as portas feito asa de gaivota.",
+    2
+   ],
+   [
+    "Lewis Hamilton foi campeão mundial seis vezes ao meu volante.",
+    3
+   ],
+   [
+    "Um dos meus pais patenteou, em 1886, um carrinho a gasolina de três rodas.",
+    2
+   ],
+   [
+    "Minha van já levou muita turma para excursão, com parada para o lanche.",
+    2
+   ],
+   [
+    "Tenho nome de menina: era a filha de um empresário apaixonado por carro.",
+    3
+   ],
+   [
+    "Meu símbolo é uma estrela de três pontas dentro de um círculo.",
+    3
+   ],
+   [
+    "Janis Joplin gravou uma música pedindo a Deus um carro meu.",
+    3
+   ],
+   [
+    "Todo caminhoneiro das antigas conhece meu caminhão Onze-Treze.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Mercedes-Benz",
+   "https://en.wikipedia.org/wiki/Bertha_Benz"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-cs-08",
+  "cat": "coisa",
+  "r": "Harley-Davidson",
+  "ac": [
+   "Harley Davidson",
+   "Harley",
+   "Rarlei",
+   "Rarlei Deividson",
+   "Harlei Davidson",
+   "Moto Harley",
+   "Moto Harley-Davidson",
+   "Rarley",
+   "Harlei"
+  ],
+  "tema": "marca de moto",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Minha equipe de corrida dava a volta da vitória com um porco de verdade a bordo.",
+    1
+   ],
+   [
+    "Já fiz até carrinho de golfe, para passear no gramado.",
+    1
+   ],
+   [
+    "Em 1917, comecei a vender bicicleta, dessas que só andam na perna.",
+    1
+   ],
+   [
+    "Em 2019, surpreendi os fãs com uma versão elétrica, bem mais quietinha.",
+    1
+   ],
+   [
+    "Jaqueta de couro em dia quente só se explica quando eu estou por perto.",
+    1
+   ],
+   [
+    "Muito senhor de barba branca vira menino quando me liga.",
+    1
+   ],
+   [
+    "Nasci em 1903 e dei os primeiros passos num barracãozinho de quintal, em Milwaukee.",
+    2
+   ],
+   [
+    "Nasci de dois amigos de infância que queriam pôr motor numa bicicleta.",
+    2
+   ],
+   [
+    "Para ouvido americano, meu ronco repete a palavra batata, em inglês.",
+    2
+   ],
+   [
+    "Em 1994, tentei registrar meu ronco como marca. Seis anos depois, desisti.",
+    2
+   ],
+   [
+    "Em inglês, meus fãs me chamam de porco, com o maior carinho.",
+    2
+   ],
+   [
+    "Em Sturgis, cidadezinha americana, agosto é mês de me ouvir passar aos milhares.",
+    2
+   ],
+   [
+    "Meu motor clássico tem dois cilindros em V.",
+    2
+   ],
+   [
+    "Em 1998, abri fábrica em Manaus.",
+    2
+   ],
+   [
+    "Em O Exterminador do Futuro 2, Schwarzenegger me pilota de couro e óculos escuros.",
+    3
+   ],
+   [
+    "No filme Sem Destino, de 1969, peguei a estrada com a bandeira americana pintada no tanque.",
+    3
+   ],
+   [
+    "Sou americana de duas rodas, cheia de cromado e de ronco grosso.",
+    3
+   ],
+   [
+    "Meu símbolo é um escudo atravessado por uma faixa com dois sobrenomes.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Harley-Davidson",
+   "https://www.golfcartgarage.com/blog/harley-davidson-golf-carts-a-quick-history",
+   "https://www.harley-davidson.com/us/en/content/stories/sturgis-2025-harley-davidson-rally-recap.html",
+   "https://www.chapmoto.com/blog/2013/09/17/harley-davidson-unveils-captain-america-motorcycle/"
+  ],
+  "nota": ""
+ }
+]

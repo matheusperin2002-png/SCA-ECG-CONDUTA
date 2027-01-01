@@ -25,15 +25,15 @@ const quieto = () => { try { return matchMedia('(prefers-reduced-motion: reduce)
 const SOU = { pessoa: 'Sou uma pessoa', lugar: 'Sou um lugar', coisa: 'Sou uma coisa', ano: 'Sou um ano', digital: 'Sou digital' };
 const NOME_CAT = { pessoa: 'Pessoa', lugar: 'Lugar', coisa: 'Coisa', ano: 'Ano', digital: 'Digital' };
 // nenhum destes pode ser resposta nem aparecer em dica: o placar mostraria a resposta (teste/ontem.js confere com as cartas)
-const EQUIPES = ['Pé Quente', 'Pé Direito', 'Trovão', 'Girassol', 'Rojão', 'Maré Alta', 'Ventania', 'Turbilhão'];
+const EQUIPES = ['Pé Quente', 'Pé Direito', 'Correnteza', 'Girassol', 'Rojão', 'Maré Alta', 'Ventania', 'Turbilhão', 'Jangada', 'Cascata'];
 const MIN = M.MIN_PARTICIPANTES;
 const MAX = M.MAX_PARTICIPANTES;
 const TAM = { curta: 'Curta', normal: 'Normal', longa: 'Longa' };
 // rodadas que cada tabuleiro costuma durar, por número de participantes (medido em teste/ajuste.js)
 const DURACAO = {
-  curta: { 2: [4, 5], 3: [5, 7], 4: [6, 9], 5: [7, 10], 6: [8, 12], 7: [8, 13], 8: [9, 14] },
-  normal: { 2: [7, 8], 3: [9, 11], 4: [11, 14], 5: [12, 17], 6: [14, 20], 7: [16, 22], 8: [18, 25] },
-  longa: { 2: [10, 12], 3: [14, 17], 4: [18, 22], 5: [21, 26], 6: [24, 31], 7: [27, 35], 8: [30, 39] },
+  curta: { 2: [4, 5], 3: [5, 7], 4: [6, 9], 5: [7, 10], 6: [8, 12], 7: [8, 13], 8: [9, 14], 9: [10, 15], 10: [10, 17] },
+  normal: { 2: [7, 8], 3: [9, 11], 4: [11, 14], 5: [12, 17], 6: [14, 20], 7: [16, 22], 8: [18, 25], 9: [19, 27], 10: [21, 29] },
+  longa: { 2: [10, 12], 3: [14, 17], 4: [18, 22], 5: [21, 26], 6: [24, 31], 7: [27, 35], 8: [30, 39], 9: [34, 45], 10: [36, 47] },
 };
 
 /* ---------- o que este aparelho guarda ---------- */
@@ -427,22 +427,22 @@ function formaBoa(X) {
 }
 function anuncia() {
   if (!ligacao) return;
-  if (!cod) { ligacao.presence({ j: null, id: null, nm: null, h: null, P: null, a: null, t: null, x: null, o: null, s: null, fora: null, f: null, mx: null, G: null }); return; }
+  if (!cod) { ligacao.presence({ j: null, id: null, nm: null, h: null, P: null, a: null, t: null, x: null, o: null, s: null, fora: null, f: null, mx: null, G: null, T: null }); return; }
   const p = presenca();
   dito = resumo(p);
   ligacao.presence(p);
 }
 // t = a qual entrada na sala esta mensagem pertence; x = a mesa mais nova que este aparelho já viu; o = o guardião que ele ouve à vista;
 // s = está voltando; fora = saiu da tela; a = a jogada que quer fazer;
-// f = quem ele dá por fora, e há quanto tempo; P = a mesa inteira, só de quem deve mandá-la (com mais de 6 participantes ela vai em G:
+// f = quem ele dá por fora, e há quanto tempo; P = a mesa inteira, só de quem deve mandá-la (com mais de 6 participantes ela vai em G, com mais de 8 em T:
 // veja Sala.embrulha); mx = até quantos participantes esta página entende
 function presenca() {
   const E = euNaMesa();
   const R = oQueVejo();
   return { j: cod, id: meuId, nm: nome, h: souDono ? 1 : null, t: entrouEm, x: P ? Sala.chave(P) : null, o: Sala.ouve(E, R), s: voltando() ? 1 : null,
-    fora: eDaVista() ? null : 1, a: minhaAcao, f: Sala.contaSumidos(sumiuEm, R.agora), mx: MAX, ...(Sala.publica(E, R) ? Sala.embrulha(P, pares) : { P: null, G: null }) };
+    fora: eDaVista() ? null : 1, a: minhaAcao, f: Sala.contaSumidos(sumiuEm, R.agora), mx: MAX, ...(Sala.publica(E, R) ? Sala.embrulha(P, pares) : { P: null, G: null, T: null }) };
 }
-const resumo = p => JSON.stringify([p.x, p.o, p.s, p.fora, p.a, p.f, !!p.P, !!p.G, p.P && p.P.aviso ? [p.P.m, p.P.assentos] : 0]);
+const resumo = p => JSON.stringify([p.x, p.o, p.s, p.fora, p.a, p.f, !!p.P, !!p.G, !!p.T, p.P && p.P.aviso ? [p.P.m, p.P.assentos] : 0, p.G && p.G.aviso8 ? [p.G.m, p.G.assentos] : 0]);
 const foraDoAr = i => modo === 'rede' && !!P && !!P.assentos && sumiuEm.has(P.assentos[i]);
 function anotaAusencias() {
   const prova = ligacao ? ligacao.prova() : 0;
@@ -476,11 +476,11 @@ function adota(N) {
   // só vale a recusa desta entrada: a de antes de trocar o nome pode chegar atrasada
   if (P.recusas && P.recusas[meuId] && P.tentativas && P.tentativas[meuId] === entrouEm) {
     const motivo = P.recusas[meuId];
-    const total = Sala.total(P);
+    const total = Sala.total(P), limite = Sala.limite(P);
     codDigitado = cod;
     saiDaRede(true);
     tela = 'rede';
-    ui.erro = motivo === 'cheia' ? `Essa sala já está completa, com ${total} participantes.` : motivo === 'antiga' ? `Por enquanto essa sala só aceita ${Sala.MAX_ANTIGO} participantes: um dos celulares dela está com a página antiga do jogo. Quem criou a sala sabe qual é.` : motivo === 'tirado' ? 'Quem criou a sala tirou este celular da lista. Se foi engano, entre de novo com o código.' : `Já tem alguém com o nome ${nome} nessa sala. Escolha outro nome e entre de novo.`;
+    ui.erro = motivo === 'cheia' ? `Essa sala já está completa, com ${total} participantes.` : motivo === 'antiga' ? `Por enquanto essa sala só aceita ${limite} participantes: um dos celulares dela está com a página antiga do jogo. Quem criou a sala sabe qual é.` : motivo === 'tirado' ? 'Quem criou a sala tirou este celular da lista. Se foi engano, entre de novo com o código.' : `Já tem alguém com o nome ${nome} nessa sala. Escolha outro nome e entre de novo.`;
     ui.campoErro = motivo === 'nome' ? 'nome' : '';
     desenha();
     return false;
@@ -518,7 +518,7 @@ function processa() {
 function formaCerta(X) {
   const int = v => Number.isInteger(v);
   const ints = v => Array.isArray(v) && v.length < 700 && v.every(int);
-  if (!X || typeof X !== 'object' || ![X.g, X.m, X.r].every(x => int(x) && x >= 0) || typeof X.h !== 'string' || typeof X.gu !== 'string' || !Array.isArray(X.gente) || X.aviso || X.gente.length > MAX || !X.gente.every(g => g && typeof g.id === 'string' && typeof g.nome === 'string') || !int(X.maquinas) || !X.op || !TAM[X.op.tamanho]) return false;
+  if (!X || typeof X !== 'object' || ![X.g, X.m, X.r].every(x => int(x) && x >= 0) || typeof X.h !== 'string' || typeof X.gu !== 'string' || !Array.isArray(X.gente) || X.aviso || X.aviso8 || X.gente.length > MAX || !X.gente.every(g => g && typeof g.id === 'string' && typeof g.nome === 'string') || !int(X.maquinas) || !X.op || !TAM[X.op.tamanho]) return false;
   const E = X.S;
   if (!E) return true;
   if (!Array.isArray(X.assentos) || !Array.isArray(E.eq) || E.eq.length < MIN || E.eq.length > MAX || !E.eq.every(e => e && typeof e.nome === 'string')) return false;
@@ -725,7 +725,7 @@ function tMesa() {
 }
 function tSolo() {
   return topoSimples('Contra a máquina') + `<fieldset class="bloco"><legend>Seu nome</legend><input class="campo" id="campo-nome" data-i="nome" maxlength="14" placeholder="${EQUIPES[0]}" value="${esc(nome)}" autocomplete="off" autocorrect="off" enterkeyhint="done" aria-label="Seu nome"><p class="nota">Sem nome escrito, vale o sugerido.</p></fieldset>
-  <fieldset class="bloco"><legend>Adversários</legend><div class="quatro">${Array.from({ length: MAX - 1 }, (_, i) => i + 1).map(n => `<button type="button" class="op" data-a="robos" data-x="${n}" aria-pressed="${cfg.robos === n}"><b>${n}</b></button>`).join('')}</div></fieldset>
+  <fieldset class="bloco"><legend>Adversários</legend><div class="cinco">${Array.from({ length: MAX - 1 }, (_, i) => i + 1).map(n => `<button type="button" class="op" data-a="robos" data-x="${n}" aria-pressed="${cfg.robos === n}"><b>${n}</b></button>`).join('')}</div></fieldset>
   <fieldset class="bloco"><legend>Dificuldade</legend><div class="tres">${R.NIVEIS.map((x, i) => `<button type="button" class="op" data-a="nivel" data-x="${i}" aria-pressed="${cfg.nivel === i}"><b>${x.nome}</b></button>`).join('')}</div><p class="nota">${NIVEL_TXT[cfg.nivel]} Ela não joga sabendo a resposta.</p></fieldset>
   ${escolheTamanho(cfg.robos + 1)}${escolheCartas()}
   <button type="button" class="b prim" data-a="comeca-solo"${cartasQueEntram() < M.MIN_CARTAS ? ' disabled' : ''}>Começar a partida</button>`;
@@ -758,7 +758,7 @@ function tSala() {
   const total = P.gente.length + P.maquinas;
   const dentro = P.gente.some(g => g.id === meuId);
   const limite = Sala.limite(P);
-  const antigas = limite < MAX ? P.gente.filter(g => !Sala.entende(g)) : [];      // quem ainda está com a página de antes, que só vai até 6
+  const antigas = limite < MAX ? P.gente.filter(g => Sala.nivel(g) < MAX) : [];  // quem ainda está com uma página de antes, que só vai até 6 ou até 8
   const robos = Sala.nomesDeMaquina(P.gente.map(g => g.nome), P.maquinas);
   const sumiu = g => souDono && sumiuEm.has(g.id);              // só quem criou a sala sabe quem saiu
   const quem = `<ul class="sala-lista">${P.gente.map((g, i) => `<li${sumiu(g) ? ' class="fora"' : ''}>${Arte.peao(i)}<b>${esc(g.nome)}</b><span>${[i === 0 ? 'criou a sala' : '', g.id === meuId ? 'este celular' : '', sumiu(g) ? 'fora' : ''].filter(Boolean).join(', ')}</span>${mando() && i ? `<button type="button" class="tirar" data-a="tira" data-x="${esc(g.id)}" aria-label="Tirar ${esc(g.nome)} da sala">Tirar</button>` : ''}</li>`).join('')}${robos.map((x, i) => `<li>${Arte.peao(P.gente.length + i)}<b>${esc(x)}</b><span>máquina</span></li>`).join('')}</ul>`;
@@ -788,8 +788,8 @@ function topoDoJogo() {
   if (S.fase === 'fim') return barra;
   const daVez = ['numero', 'escolha', 'perdeu', 'palpite', 'palpiteFicha', 'julga', 'bonusNumero', 'bonusJulga'].includes(S.fase) ? agindo() : -1;
   const n = S.eq.length;
-  const cols = n < 5 ? n : n < 7 ? 3 : 4;                      // 7 e 8: quatro por linha, em duas linhas mais baixas
-  return barra + `<ul class="placar${n > 6 ? ' muitos' : ''}" style="--cols:${cols}" aria-label="Posições no tabuleiro de ${S.casas} casas">${S.eq.map((e, i) => `<li class="${i === daVez ? 'vez' : ''}${souDono && foraDoAr(i) ? ' fora' : ''}${S.fichas[i] ? ' comficha' : ''}">${Arte.peao(i)}<b><em>casa</em> ${S.pos[i]}</b>${S.fichas[i] ? `<i class="azul" aria-label="${S.fichas[i]} ${plural(S.fichas[i], 'ficha azul', 'fichas azuis')}">${S.fichas[i] > 1 ? S.fichas[i] : ''}</i>` : ''}<span${n > 6 && /\S{13}/.test(e.nome) ? ' class="fino"' : ''}>${nm(i)}</span>${souDono && foraDoAr(i) ? '<small class="sumiu">fora</small>' : ''}</li>`).join('')}</ul>`;
+  const cols = n < 5 ? n : n < 7 ? 3 : n < 9 ? 4 : 5;          // de 7 a 10: duas linhas mais baixas, de quatro ou de cinco
+  return barra + `<ul class="placar${n > 6 ? ' muitos' : ''}${n > 8 ? ' dez' : ''}" style="--cols:${cols}" aria-label="Posições no tabuleiro de ${S.casas} casas">${S.eq.map((e, i) => `<li class="${i === daVez ? 'vez' : ''}${souDono && foraDoAr(i) ? ' fora' : ''}${S.fichas[i] ? ' comficha' : ''}">${Arte.peao(i)}<b><em>casa</em> ${S.pos[i]}</b>${S.fichas[i] ? `<i class="azul" aria-label="${S.fichas[i]} ${plural(S.fichas[i], 'ficha azul', 'fichas azuis')}">${S.fichas[i] > 1 ? S.fichas[i] : ''}</i>` : ''}<span${n > 6 && (n > 8 ? /\S{9}/ : /\S{13}/).test(e.nome) ? ' class="fino"' : ''}>${nm(i)}</span>${souDono && foraDoAr(i) ? '<small class="sumiu">fora</small>' : ''}</li>`).join('')}</ul>`;
 }
 
 function avisos() {

@@ -1,0 +1,382 @@
+[
+ {
+  "id": "b1-mb-01",
+  "cat": "coisa",
+  "r": "Lacoste",
+  "ac": [
+   "Lacost",
+   "Camisa Lacoste",
+   "Polo Lacoste",
+   "Marca Lacoste",
+   "Camisa polo da Lacoste",
+   "Jacaré da Lacoste"
+  ],
+  "tema": "marca famosa",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Nasci na França, em 1933.",
+    2
+   ],
+   [
+    "Meu fundador ficou famoso com uma raquete na mão.",
+    2
+   ],
+   [
+    "Moro no lado esquerdo do peito de muita gente, mas não sou coração.",
+    2
+   ],
+   [
+    "Meu bichinho bordado é um crocodilo, mas o brasileiro insiste em chamar de outra coisa.",
+    3
+   ],
+   [
+    "Saí da quadra de tênis e fui parar no churrasco de domingo.",
+    1
+   ],
+   [
+    "Em 2018, meu bicho cedeu o lugar no peito a dez animais ameaçados de extinção.",
+    2
+   ],
+   [
+    "Meu tecido é cheio de furinhos, para o calor achar a saída.",
+    1
+   ],
+   [
+    "Antes de ir para a roupa dos outros, meu bicho foi bordado no paletó branco do meu criador.",
+    2
+   ],
+   [
+    "Tenho gola e poucos botões, e deixo qualquer um com cara de sócio do clube.",
+    1
+   ],
+   [
+    "Um jornalista deu ao meu criador um apelido de réptil, e o bicho veio parar em mim.",
+    3
+   ],
+   [
+    "Meu símbolo vive de boca aberta e nunca mordeu ninguém.",
+    2
+   ],
+   [
+    "Em 2017, o tenista Novak Djokovic virou meu embaixador.",
+    2
+   ],
+   [
+    "Em 1971, comecei a patrocinar o torneio de Roland Garros, em Paris.",
+    2
+   ],
+   [
+    "Muito tio só me tira do armário em dia de almoço importante.",
+    1
+   ],
+   [
+    "Tenho perfume, tênis e bolsa, mas todo mundo lembra é da minha roupa de gola.",
+    2
+   ],
+   [
+    "Para me achar na gaveta, procure um réptil verde bordado, menor que um dedo.",
+    3
+   ],
+   [
+    "Tive dois pais: um entendia de saque, e o outro, de malha.",
+    1
+   ],
+   [
+    "Tem quem repare nos dentes do meu bichinho bordado para saber se sou original.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Lacoste",
+   "https://foxnews.com/lifestyle/lacoste-swaps-crocodile-logo-with-10-endangered-species-to-help-preservation-efforts.amp"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-mb-02",
+  "cat": "coisa",
+  "r": "O Boticário",
+  "ac": [
+   "Boticário",
+   "Boticario",
+   "Grupo Boticário"
+  ],
+  "tema": "marca do Paraná",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci em Curitiba, em 1977.",
+    2
+   ],
+   [
+    "Comecei como farmácia de manipulação, daquelas de balcão e fórmula.",
+    2
+   ],
+   [
+    "Meu nome é o jeito antigo de chamar o farmacêutico.",
+    3
+   ],
+   [
+    "Em 1979, abri loja no aeroporto Afonso Pena, e os passageiros espalharam minha fama.",
+    2
+   ],
+   [
+    "Em 1987, com dez anos de vida, inaugurei a minha loja de número mil.",
+    2
+   ],
+   [
+    "Sou o socorro de quem esqueceu o presente do Dia das Mães.",
+    1
+   ],
+   [
+    "Quem entra só para dar uma olhadinha sai com o pulso cheiroso.",
+    1
+   ],
+   [
+    "Meu perfume Malbec tem nome de uva, mas ninguém precisa de taça.",
+    3
+   ],
+   [
+    "Apareço em todo amigo secreto de firma.",
+    1
+   ],
+   [
+    "Minha colônia Acqua Fresca nasceu para encher frascos em forma de ânfora.",
+    3
+   ],
+   [
+    "Tenho até uma fundação para cuidar da natureza.",
+    1
+   ],
+   [
+    "Cuido de uma reserva com cachoeira em Guaraqueçaba, no litoral do Paraná.",
+    2
+   ],
+   [
+    "Na minha loja, depois da terceira fungada no papelzinho, o nariz já não sabe mais nada.",
+    1
+   ],
+   [
+    "Sou presente que não precisa acertar o tamanho.",
+    1
+   ],
+   [
+    "Meu fundador veio criança da Bolívia e estudou farmácia no Paraná.",
+    2
+   ],
+   [
+    "Floratta, Egeo e Quasar são perfumes da minha prateleira.",
+    3
+   ],
+   [
+    "O Silvio Santos desistiu de lançar um perfume, e eu comprei os 60 mil frascos dele.",
+    2
+   ],
+   [
+    "Nos anos oitenta, atravessei o mar e abri loja em Portugal.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/O_Boticário",
+   "https://clickpetroleoegas.com.br/o-boticario-como-o-boliviano-miguel-krigsner-pediu-60-mil-frascos-de-vidro-a-silvio-santos-e-criou-maiores-grupos-de-cosmeticos-do-brasil-vml97/",
+   "https://en.wikipedia.org/wiki/Salto_Morato_Private_Natural_Heritage_Reserve"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-mb-04",
+  "cat": "coisa",
+  "r": "Gillette",
+  "ac": [
+   "Gilete",
+   "Gilette",
+   "Lâmina de barbear",
+   "Barbeador",
+   "Aparelho de barbear"
+  ],
+  "tema": "marca famosa",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci em 1901 e me criei em Boston, nos Estados Unidos.",
+    2
+   ],
+   [
+    "Meu inventor tinha nome de majestade: ele se chamava King.",
+    2
+   ],
+   [
+    "Virei palavra de dicionário, e muita gente nem sabe que sou marca.",
+    2
+   ],
+   [
+    "Minha grande sacada foi ser jogada fora depois de usada.",
+    2
+   ],
+   [
+    "Meu inventor trabalhava numa firma de tampinhas de garrafa.",
+    1
+   ],
+   [
+    "Em 1903, meu primeiro ano na praça, vendi só 51 cabos. Depois, deslanchei.",
+    1
+   ],
+   [
+    "Moro no banheiro e pego no batente cedinho.",
+    1
+   ],
+   [
+    "Tem adolescente que me estreia antes mesmo de precisar de mim.",
+    2
+   ],
+   [
+    "Meu serviço é deixar o rosto liso, de preferência sem curativo de papel higiênico.",
+    3
+   ],
+   [
+    "Quando o barbudo entrou na moda, ganhei umas férias.",
+    3
+   ],
+   [
+    "Comecei sozinha, depois trabalhei em dupla, em trio e em quinteto.",
+    2
+   ],
+   [
+    "Em 2002, um estádio de futebol americano abriu as portas com o meu nome.",
+    1
+   ],
+   [
+    "Já apontei muito lápis na escola do tempo da vovó.",
+    1
+   ],
+   [
+    "Meu criador escreveu um livro sonhando com uma cidade gigante movida pelas cataratas do Niágara.",
+    1
+   ],
+   [
+    "Meu apelido em português perdeu um L e um T pelo caminho.",
+    3
+   ],
+   [
+    "Tenho uma irmã chamada Venus, feita para as mulheres.",
+    2
+   ],
+   [
+    "Sou fininha, de aço, e exijo respeito de quem pega em mim.",
+    2
+   ],
+   [
+    "O Mach3, de 1998, é da minha família.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Gillette",
+   "https://en.wikipedia.org/wiki/King_C._Gillette"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-mb-07",
+  "cat": "coisa",
+  "r": "Tupperware",
+  "ac": [
+   "Tapauer",
+   "Tupper",
+   "Tapoer",
+   "Potinho de plástico",
+   "Tapaué",
+   "Pote Tupperware",
+   "Pote de plástico",
+   "Taperware",
+   "Tupperwares"
+  ],
+  "tema": "marca famosa",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Meu inventor me batizou com o próprio sobrenome.",
+    1
+   ],
+   [
+    "Minha tampa solta um arrotinho quando fecha direito.",
+    3
+   ],
+   [
+    "Fiquei famosa em reunião de vizinhas na sala, com café, bolo e demonstração.",
+    3
+   ],
+   [
+    "Os papéis do meu inventor foram parar num museu de história em Washington.",
+    2
+   ],
+   [
+    "Em 1946, um químico americano me pôs no mundo.",
+    1
+   ],
+   [
+    "Minha tampa fecha no aperto, igualzinha à da lata de tinta.",
+    1
+   ],
+   [
+    "Nos anos cinquenta, minha chefe de vendas foi a primeira mulher na capa da revista Business Week.",
+    2
+   ],
+   [
+    "Quem me empresta com bolo dentro passa meses esperando a minha volta.",
+    2
+   ],
+   [
+    "Minha tampa tem o dom de sumir do armário.",
+    2
+   ],
+   [
+    "Um molho de tomate basta para me deixar alaranjada para sempre.",
+    3
+   ],
+   [
+    "Guardo a sobra do almoço de domingo e, no fundo da geladeira, um mistério de três semanas.",
+    1
+   ],
+   [
+    "Mãe sabe de cor quantas de mim existem na casa e quem está devendo.",
+    3
+   ],
+   [
+    "Me devolver vazia pega mal: o costume é voltar com um docinho dentro.",
+    2
+   ],
+   [
+    "Embalagem vazia de margarina vive fazendo o meu serviço de graça.",
+    2
+   ],
+   [
+    "Gosto de dormir empilhada, uma dentro da outra.",
+    1
+   ],
+   [
+    "Com a tampa bem fechada, aguento até ficar de cabeça para baixo.",
+    2
+   ],
+   [
+    "Cada família brasileira fala e escreve o meu nome de um jeito.",
+    3
+   ],
+   [
+    "Sou leve, colorida e caio no chão sem drama.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Tupperware",
+   "https://americacomesalive.com/first-woman-on-cover-of-business-week/"
+  ],
+  "nota": ""
+ }
+]

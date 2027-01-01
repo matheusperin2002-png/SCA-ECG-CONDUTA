@@ -1,0 +1,643 @@
+[
+ {
+  "id": "b3-139",
+  "cat": "pessoa",
+  "r": "Professor",
+  "ac": [
+   "Professor",
+   "Professora",
+   "Professores",
+   "Professoras",
+   "Professorinha",
+   "Profe",
+   "Prof",
+   "Fessor",
+   "Fessora",
+   "Psor",
+   "Psora",
+   "Sor",
+   "Sora",
+   "Prô",
+   "Mestre",
+   "Mestra",
+   "Docente",
+   "Educador",
+   "Educadora",
+   "Professor de escola",
+   "Professora de escola",
+   "Professor da escola",
+   "Professora da escola",
+   "Teacher",
+   "Tia da escola",
+   "Professor universitário",
+   "Professora primária"
+  ],
+  "tema": "profissão",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Falo tanto no trabalho que volto para casa rouco.",
+    1
+   ],
+   [
+    "Passo o dia em pé, e quem reclama de cansaço é quem está sentado.",
+    1
+   ],
+   [
+    "Tenho fama de enxergar até de costas.",
+    1
+   ],
+   [
+    "Levo serviço para casa no fim de semana.",
+    1
+   ],
+   [
+    "Todo começo de ano, aprendo dezenas de nomes novos.",
+    1
+   ],
+   [
+    "No interior americano de antigamente, as famílias me davam casa e comida.",
+    1
+   ],
+   [
+    "Repito a mesma piada todo ano, porque a plateia é sempre nova.",
+    2
+   ],
+   [
+    "Meu nome vem de um verbo em latim que quer dizer declarar abertamente.",
+    2
+   ],
+   [
+    "Faço pergunta já sabendo a resposta.",
+    2
+   ],
+   [
+    "Peço silêncio, mas adoro quando alguém levanta a mão.",
+    2
+   ],
+   [
+    "Quando eu falto, tem gente que comemora no corredor.",
+    2
+   ],
+   [
+    "Em 1994, a UNESCO criou um dia mundial para mim, 5 de outubro.",
+    2
+   ],
+   [
+    "Robin Williams viveu um colega meu que subia na mesa, em Sociedade dos Poetas Mortos.",
+    2
+   ],
+   [
+    "Nos Estados Unidos, é tradição me dar uma maçã de presente.",
+    3
+   ],
+   [
+    "Meu dia é 15 de outubro, data de uma lei assinada por Dom Pedro Primeiro.",
+    3
+   ],
+   [
+    "Já me chamaram de mãe sem querer, na frente de todo mundo.",
+    3
+   ],
+   [
+    "Minha caneta vermelha dá medo.",
+    3
+   ],
+   [
+    "Em La Casa de Papel, o cérebro do plano tem como apelido a minha profissão.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Dia_do_Professor",
+   "https://www.etymonline.com/fr/word/professor",
+   "https://www.smithsonianmag.com/arts-culture/why-do-students-give-teachers-apples-and-more-from-the-fruits-juicy-past-26381703/"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-140",
+  "cat": "pessoa",
+  "r": "Bombeiro",
+  "ac": [
+   "Bombeiro",
+   "Bombeira",
+   "Bombeiros",
+   "Bombeiras",
+   "Bombeiro militar",
+   "Bombeiro civil",
+   "Bombeiro voluntário",
+   "Bombeiros militares",
+   "Corpo de Bombeiros",
+   "Soldado do fogo",
+   "Soldado bombeiro"
+  ],
+  "tema": "profissão",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nunca sei a que horas o serviço vai começar.",
+    1
+   ],
+   [
+    "Treino muito para dias que eu preferia que nunca chegassem.",
+    1
+   ],
+   [
+    "Durmo no trabalho, e ninguém acha ruim.",
+    1
+   ],
+   [
+    "Não escolho o freguês: atendo quem chamar.",
+    1
+   ],
+   [
+    "Subo muita escada, e não é para consertar telhado.",
+    1
+   ],
+   [
+    "Na Roma antiga, gente do meu ofício vigiava as ruas à noite.",
+    1
+   ],
+   [
+    "Minha mangueira é tão forte que costuma pedir mais de uma pessoa para segurar.",
+    2
+   ],
+   [
+    "Em quartéis americanos antigos, minha escada era em caracol para os cavalos não subirem.",
+    2
+   ],
+   [
+    "No Rio de Janeiro, quem conserta cano é chamado pelo mesmo nome que eu.",
+    2
+   ],
+   [
+    "No aeroporto, faço um arco de água para batizar avião.",
+    2
+   ],
+   [
+    "Também apareço para tirar gente presa em elevador e em ferragem.",
+    2
+   ],
+   [
+    "No romance Fahrenheit 451, meus colegas queimam livros.",
+    2
+   ],
+   [
+    "Nos Estados Unidos, meu cachorro símbolo é branco de pintas pretas.",
+    2
+   ],
+   [
+    "Time campeão adora desfilar em cima do meu caminhão.",
+    2
+   ],
+   [
+    "Em 1878, em Chicago, um colega meu inventou de descer por um poste, e a moda pegou.",
+    3
+   ],
+   [
+    "Tenho fama de tirar gato de cima de árvore.",
+    3
+   ],
+   [
+    "Minha sirene faz todo mundo abrir caminho para o caminhão vermelho.",
+    3
+   ],
+   [
+    "Onde há fumaça, há serviço para mim.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://www.smithsonianmag.com/innovation/invention-firemans-pole-180975206/",
+   "https://en.wikipedia.org/wiki/History_of_firefighting",
+   "https://en.wikipedia.org/wiki/Firefighter",
+   "https://pt.wikipedia.org/wiki/Bombeiro",
+   "https://www.portalsaofrancisco.com.br/dia-do-bombeiro"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-141",
+  "cat": "pessoa",
+  "r": "Garçom",
+  "ac": [
+   "Garçom",
+   "Garçonete",
+   "Garçons",
+   "Garçonetes",
+   "Garçon",
+   "Garson",
+   "Garsom",
+   "Empregado de mesa",
+   "Empregada de mesa",
+   "Atendente de restaurante",
+   "Garçom de restaurante",
+   "Garçonete de restaurante",
+   "Moço do restaurante",
+   "Moça do restaurante",
+   "Garçom de festa",
+   "Garçom de bar",
+   "Garção"
+  ],
+  "tema": "profissão",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Ando quilômetros por dia sem sair do mesmo lugar.",
+    1
+   ],
+   [
+    "Trabalho mais quando os outros estão de folga.",
+    1
+   ],
+   [
+    "Levo bronca por atraso que não foi meu.",
+    1
+   ],
+   [
+    "Janto depois que todo mundo já jantou.",
+    1
+   ],
+   [
+    "Muita gente me chama levantando o dedo.",
+    1
+   ],
+   [
+    "Fico em volta de quem come, mas não como junto.",
+    1
+   ],
+   [
+    "Guardo na cabeça o pedido de muita gente ao mesmo tempo.",
+    2
+   ],
+   [
+    "Me chamam de campeão, chefe e amigo, e quase ninguém pergunta o meu nome.",
+    2
+   ],
+   [
+    "Sei de cor o prato do dia e o que acabou na cozinha.",
+    2
+   ],
+   [
+    "Meu nome veio do francês, língua em que quer dizer rapaz.",
+    2
+   ],
+   [
+    "Aviso que o prato está quente, e sempre tem quem encoste.",
+    2
+   ],
+   [
+    "No filme Tempos Modernos, Carlitos vira meu colega e canta uma música sem sentido.",
+    2
+   ],
+   [
+    "Equilibro numa mão só o que você derrubaria com as duas.",
+    2
+   ],
+   [
+    "Quando eu deixo cair um copo, o salão inteiro aplaude.",
+    2
+   ],
+   [
+    "No futebol, tem o meu nome quem dá o passe para o gol.",
+    3
+   ],
+   [
+    "Reginaldo Rossi fez sucesso desabafando comigo uma dor de amor.",
+    3
+   ],
+   [
+    "Você faz um rabisco no ar, e eu já sei o que trazer.",
+    3
+   ],
+   [
+    "No fim do nosso encontro, aparece a conversa da gorjeta.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Gar%C3%A7om",
+   "https://www.calendarr.com/brasil/dia-do-garcom/",
+   "https://npr.org/2024/03/25/1240667647/paris-waiters-race-tradition-cafe-olympics"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-142",
+  "cat": "pessoa",
+  "r": "Carteiro",
+  "ac": [
+   "Carteiro",
+   "Carteira",
+   "Carteiros",
+   "Carteiras",
+   "Entregador de cartas",
+   "Entregadora de cartas",
+   "Carteiro dos Correios",
+   "Carteiro do correio",
+   "Moço do correio",
+   "Moça do correio",
+   "Moço dos Correios",
+   "Homem do correio",
+   "Rapaz do correio",
+   "Entregador do correio",
+   "Entregador dos Correios",
+   "Funcionário dos Correios",
+   "Moço das cartas",
+   "Homem das cartas",
+   "Homem dos Correios",
+   "Moça das cartas",
+   "Rapaz dos Correios",
+   "Funcionário do correio",
+   "Entregador de correspondência"
+  ],
+  "tema": "profissão",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Gasto muita sola de sapato.",
+    1
+   ],
+   [
+    "Carrego no ombro coisas que não são minhas.",
+    1
+   ],
+   [
+    "Sei o nome completo de gente que nunca vi.",
+    1
+   ],
+   [
+    "Uso uniforme, boné e protetor solar.",
+    1
+   ],
+   [
+    "Letra feia é o meu quebra-cabeça.",
+    1
+   ],
+   [
+    "Descubro cedo quem se mudou da rua.",
+    1
+   ],
+   [
+    "Levo alegria e boleto na mesma bolsa.",
+    2
+   ],
+   [
+    "O e-mail me tirou um monte de serviço, e a compra pela internet devolveu.",
+    2
+   ],
+   [
+    "Caixinha entupida de propaganda é o meu pesadelo.",
+    2
+   ],
+   [
+    "Já trabalhei muito de bicicleta, apitando de portão em portão.",
+    2
+   ],
+   [
+    "Casa sem número na frente me faz bater na porta errada.",
+    2
+   ],
+   [
+    "Perto do Natal, minha bolsa parece a do Papai Noel.",
+    2
+   ],
+   [
+    "Já levei muita declaração de amor que não era minha.",
+    2
+   ],
+   [
+    "No cinema, fiz amizade com o poeta Pablo Neruda numa ilha italiana.",
+    2
+   ],
+   [
+    "O cachorro da casa late para mim todo dia, e eu nunca fiz nada para ele.",
+    3
+   ],
+   [
+    "Em 1913, um colega americano entregou um bebê na casa da avó, com selo pago.",
+    3
+   ],
+   [
+    "No Chaves, meu colega Jaiminho quer evitar a fadiga.",
+    3
+   ],
+   [
+    "O CEP me diz em que rua eu vou parar.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://www.portalsaofrancisco.com.br/dia-do-carteiro",
+   "https://www.correios.com.br/educacao-e-cultura/arquivos/carteiro-vestigios-da-historia",
+   "https://www.si.edu/stories/mules-still-deliver-mail-grand-canyon",
+   "https://news.usps.com/2016/06/22/tots-in-transit"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-143",
+  "cat": "pessoa",
+  "r": "Astronauta",
+  "ac": [
+   "Astronauta",
+   "Astronautas",
+   "Cosmonauta",
+   "Cosmonautas",
+   "Taikonauta",
+   "Astronauta da Nasa",
+   "Viajante espacial",
+   "Viajante do espaço",
+   "Astronalta",
+   "Homem do espaço"
+  ],
+  "tema": "profissão",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Treino muito tempo para uma viagem que pode nem sair.",
+    1
+   ],
+   [
+    "Preciso de ajuda para vestir a minha roupa de trabalho.",
+    1
+   ],
+   [
+    "Treino debaixo d'água sem ser nadador.",
+    1
+   ],
+   [
+    "Muita criança diz que vai ser como eu quando crescer.",
+    1
+   ],
+   [
+    "Faço exercício todo dia para os músculos não sumirem.",
+    1
+   ],
+   [
+    "Volto de viagem um pouquinho mais alto, e depois encolho de novo.",
+    2
+   ],
+   [
+    "Se eu choro no trabalho, a lágrima não escorre.",
+    2
+   ],
+   [
+    "Minha comida vem em saquinho, e migalha é proibida.",
+    2
+   ],
+   [
+    "Na chegada, mal consigo ficar em pé.",
+    2
+   ],
+   [
+    "Um colega já jogou golfe num lugar sem grama e sem vento.",
+    2
+   ],
+   [
+    "Tenho um colega famoso nascido em Bauru, no interior de São Paulo.",
+    2
+   ],
+   [
+    "Mauricio de Sousa criou um personagem que se chama como a minha profissão.",
+    2
+   ],
+   [
+    "Elton John cantou a saudade que um colega meu sentia de casa.",
+    2
+   ],
+   [
+    "Em alguns dias de serviço, uso fralda por baixo da roupa.",
+    2
+   ],
+   [
+    "Meu nome, em grego, quer dizer marinheiro das estrelas.",
+    3
+   ],
+   [
+    "Deixei pegadas que vento nenhum apaga.",
+    3
+   ],
+   [
+    "Se eu solto a caneta, ela fica boiando do meu lado.",
+    3
+   ],
+   [
+    "Na hora da minha partida, contam de trás para a frente.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Astronaut",
+   "https://www.space.com/19116-astronauts-taller-space-spines.html"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-144",
+  "cat": "pessoa",
+  "r": "Palhaço",
+  "ac": [
+   "Palhaço",
+   "Palhaça",
+   "Palhaços",
+   "Palhaças",
+   "Palhacinho",
+   "Palhaço de circo",
+   "Palhaça de circo",
+   "Palhaço do circo",
+   "Palhaço de festa",
+   "Clown",
+   "Palhasso"
+  ],
+  "tema": "profissão",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Demoro para me arrumar antes do trabalho.",
+    1
+   ],
+   [
+    "Levo tombo e me levanto sorrindo.",
+    1
+   ],
+   [
+    "Já trabalhei muito em aniversário de criança.",
+    1
+   ],
+   [
+    "Levo muito a sério um trabalho que ninguém leva a sério.",
+    1
+   ],
+   [
+    "Troco de nome para trabalhar.",
+    1
+   ],
+   [
+    "No Egito antigo, já havia gente com a minha profissão.",
+    1
+   ],
+   [
+    "Erro de propósito e ganho aplauso.",
+    2
+   ],
+   [
+    "Meu nome veio do italiano, do material que enchia colchões antigos.",
+    2
+   ],
+   [
+    "Em Londres, colegas meus têm o rosto registrado num ovo pintado.",
+    2
+   ],
+   [
+    "O medo de mim tem nome comprido: coulrofobia.",
+    2
+   ],
+   [
+    "Visito hospital, receito risada e não sou médico.",
+    2
+   ],
+   [
+    "Um colega meu de cabelo vermelho foi símbolo de uma rede de hambúrguer.",
+    2
+   ],
+   [
+    "Quem se sente enganado reclama que foi feito de mim.",
+    2
+   ],
+   [
+    "Uso sapato muito maior do que o meu pé.",
+    3
+   ],
+   [
+    "Pergunto se tem marmelada, e a plateia grita que tem.",
+    3
+   ],
+   [
+    "Meu nariz é vermelho, e não é gripe.",
+    3
+   ],
+   [
+    "Saio com a turma toda de dentro de um carro minúsculo.",
+    3
+   ],
+   [
+    "O peixinho Nemo é da espécie que leva o meu nome.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Palha%C3%A7o",
+   "https://en.wikipedia.org/wiki/Clown",
+   "https://www.euronews.com/2024/08/01/how-do-clowns-stop-people-stealing-their-look-they-paint-it-on-an-egg"
+  ],
+  "nota": ""
+ }
+]

@@ -1,0 +1,566 @@
+[
+ {
+  "id": "b1-bb-01",
+  "cat": "coisa",
+  "r": "Caldo de cana",
+  "ac": [
+   "Garapa",
+   "Caldo de cana com limão",
+   "Suco de cana",
+   "Garapa de cana"
+  ],
+  "tema": "bebida",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Combino com gelo, sombra e dia de calorão.",
+    1
+   ],
+   [
+    "Sou doce sem ninguém me adoçar: venho da mesma planta que dá o açúcar da cozinha.",
+    3
+   ],
+   [
+    "Faço um barulhão antes de chegar ao seu copo.",
+    1
+   ],
+   [
+    "Sou meio verde, meio amarelo, e não é por causa da Copa.",
+    2
+   ],
+   [
+    "Quase ninguém tem em casa a máquina que me faz.",
+    1
+   ],
+   [
+    "Abelha me adora e vive fazendo plantão na minha barraca.",
+    2
+   ],
+   [
+    "Nasço espremido entre rolos de ferro, na moenda, e vou direto para o copo.",
+    3
+   ],
+   [
+    "Muito carro brasileiro roda com um combustível que começa em mim.",
+    2
+   ],
+   [
+    "Moro na beira da estrada, atrás de uma placa escrita à mão.",
+    1
+   ],
+   [
+    "Criança pode me tomar; minha filha, que passa pelo alambique, não.",
+    3
+   ],
+   [
+    "Se me esquecem fervendo no tacho, viro melado e depois rapadura.",
+    3
+   ],
+   [
+    "Tem quem me peça com abacaxi, gengibre ou maracujá.",
+    2
+   ],
+   [
+    "Não gosto de esperar: em pouco tempo escureço e perco a graça.",
+    1
+   ],
+   [
+    "Na feira, sou a parte de beber da dupla: a outra é uma fritura cheia de vento.",
+    3
+   ],
+   [
+    "Em 2019, o Paquistão me escolheu como bebida nacional.",
+    2
+   ],
+   [
+    "Me vendem em copo, em jarra e em garrafa para quem quer levar.",
+    1
+   ],
+   [
+    "Deixo para trás uma montanha de bagaço.",
+    2
+   ],
+   [
+    "No Nordeste, faço um lanche e tanto ao lado de um pão doce.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Caldo_de_cana",
+   "https://en.wikipedia.org/wiki/Sugarcane_juice"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-bb-02",
+  "cat": "coisa",
+  "r": "Cerveja",
+  "ac": [
+   "Chope",
+   "Chopp",
+   "Cervejinha",
+   "Breja",
+   "Cervejas",
+   "Loira gelada",
+   "Ceva",
+   "Cerva"
+  ],
+  "tema": "bebida",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Em comercial, moro na praia, e todo mundo sorri à toa perto de mim.",
+    1
+   ],
+   [
+    "Uso colarinho sem nunca ter vestido camisa.",
+    3
+   ],
+   [
+    "No Egito das pirâmides, eu entrava na ração diária dos trabalhadores.",
+    1
+   ],
+   [
+    "Em 1516, uma lei da Baviera decidiu do que eu podia ser feita.",
+    2
+   ],
+   [
+    "Viajo de isopor em dia de praia e de pescaria.",
+    1
+   ],
+   [
+    "Meu amargo vem de uma flor.",
+    2
+   ],
+   [
+    "Minha receita básica cabe numa mão: água, malte, lúpulo e fermento.",
+    3
+   ],
+   [
+    "Sou feita de cereal, mas não combino com café da manhã.",
+    2
+   ],
+   [
+    "Um poema de quase quatro mil anos é, ao mesmo tempo, hino e receita minha.",
+    1
+   ],
+   [
+    "O inglês me pede por pint; o brasileiro, por garrafa com vários copinhos.",
+    2
+   ],
+   [
+    "Quem está com a chave do carro me deixa para outro dia.",
+    1
+   ],
+   [
+    "Em outubro, Blumenau faz uma festança em que eu sou a convidada de honra.",
+    3
+   ],
+   [
+    "Muito monge, lá na Idade Média, me fazia no mosteiro com todo o capricho.",
+    2
+   ],
+   [
+    "Na cozinha, entro na carne de panela e na massa de empanar.",
+    1
+   ],
+   [
+    "Minha garrafa marrom não é enfeite: ela me protege da luz.",
+    2
+   ],
+   [
+    "Posso ser pilsen, de trigo ou artesanal, feita na garagem do cunhado.",
+    3
+   ],
+   [
+    "Na Antiguidade, houve povo que me tomava de canudo.",
+    1
+   ],
+   [
+    "Tenho uma versão sem álcool, e ela brinda do mesmo jeito.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Beer"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-bb-03",
+  "cat": "coisa",
+  "r": "Milk-shake",
+  "ac": [
+   "Milk shake",
+   "Milkshake",
+   "Milque xeique",
+   "Milkshakes",
+   "Shake"
+  ],
+  "tema": "bebida",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sou grosso, mas ninguém acha falta de educação.",
+    1
+   ],
+   [
+    "Nasço no liquidificador, quando bolas geladas encontram o leite.",
+    3
+   ],
+   [
+    "Sou lanche, sou bebida e, para muita mãe, sou quem estraga o almoço.",
+    1
+   ],
+   [
+    "Canudo fino comigo passa vergonha.",
+    2
+   ],
+   [
+    "Em 1885, quando meu nome apareceu impresso, eu levava uísque e era coisa de adulto.",
+    1
+   ],
+   [
+    "Em 1922, numa rede de farmácias de Chicago, ganhei duas bolas de baunilha e virei sucesso.",
+    2
+   ],
+   [
+    "Costumo chegar à mesa de chapéu branco, feito de chantili.",
+    1
+   ],
+   [
+    "Meu nome é inglês e conta que o leite levou uma bela sacudida.",
+    3
+   ],
+   [
+    "Num estado pequenino dos Estados Unidos, meu apelido quer dizer armário.",
+    1
+   ],
+   [
+    "Tem quem mergulhe fritura salgada em mim e jure que é bom.",
+    2
+   ],
+   [
+    "Morango, chocolate e baunilha disputam quem manda em mim.",
+    1
+   ],
+   [
+    "Não moro em casquinha nem em palito: meu endereço é o copo alto.",
+    2
+   ],
+   [
+    "No Brasil, fiquei famoso misturado com Ovomaltine.",
+    3
+   ],
+   [
+    "Quem me toma com pressa sente a testa congelar.",
+    1
+   ],
+   [
+    "Quando estou acabando, faço um ronco feio, e ninguém para de puxar.",
+    2
+   ],
+   [
+    "Em filme antigo, o casal apaixonado me divide no mesmo copo, com dois canudos.",
+    2
+   ],
+   [
+    "Em 2003, a cantora Kelis fez o mundo dançar com uma música que tem meu nome.",
+    2
+   ],
+   [
+    "Ray Kroc vendia máquinas de me preparar antes de ficar famoso com lanchonete.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Milkshake",
+   "https://en.wikipedia.org/wiki/Ray_Kroc",
+   "https://en.wikipedia.org/wiki/Milkshake_(song)"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-bb-04",
+  "cat": "coisa",
+  "r": "Yakult",
+  "ac": [
+   "Iacult",
+   "Yakut",
+   "Iakult",
+   "Yacult",
+   "Leite fermentado"
+  ],
+  "tema": "marca de bebida",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Acabo em dois goles.",
+    1
+   ],
+   [
+    "Já fui levado de porta em porta por vendedoras que empurravam um carrinho.",
+    3
+   ],
+   [
+    "Venho em turma: quase ninguém compra um só.",
+    1
+   ],
+   [
+    "Nasci no Japão, em 1935.",
+    2
+   ],
+   [
+    "Meu gosto é difícil de explicar: a pessoa toma, pensa um pouco e quer outro.",
+    1
+   ],
+   [
+    "Meu nome foi inspirado no esperanto, a língua inventada para aproximar os povos.",
+    2
+   ],
+   [
+    "Foi comigo que muita criança aprendeu a palavra lactobacilo.",
+    3
+   ],
+   [
+    "Em Tóquio, dou nome a um time de beisebol que tem andorinha no apelido.",
+    3
+   ],
+   [
+    "Minha primeira fábrica brasileira nasceu em 1968, no ABC paulista.",
+    2
+   ],
+   [
+    "Carrego uma multidão viva dentro de mim e não cobro passagem.",
+    2
+   ],
+   [
+    "Moro na geladeira, quase sempre em fila.",
+    1
+   ],
+   [
+    "Criança sonha com uma garrafa de dois litros de mim.",
+    2
+   ],
+   [
+    "Tem adulto que me toma e volta a ter sete anos.",
+    1
+   ],
+   [
+    "Minha garrafinha de plástico tem cintura fina.",
+    2
+   ],
+   [
+    "Sou uma garrafinha de origem japonesa, e muita mãe só liberava uma por dia.",
+    3
+   ],
+   [
+    "Já fui furado no fundo por criança que queria me fazer durar.",
+    2
+   ],
+   [
+    "Sou marca, mas virei apelido de toda garrafinha parecida que promete cuidar da barriga.",
+    3
+   ],
+   [
+    "Quem me criou foi um cientista, não um cozinheiro.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Yakult",
+   "https://www.yakult-swallows.co.jp/en"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-bb-05",
+  "cat": "coisa",
+  "r": "Toddynho",
+  "ac": [
+   "Todinho",
+   "Toddinho",
+   "Todynho",
+   "Achocolatado de caixinha",
+   "Todinho de caixinha"
+  ],
+  "tema": "marca de bebida",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Já fui esquecido no fundo de muita mochila.",
+    1
+   ],
+   [
+    "Meu canudinho viaja colado nas minhas costas.",
+    2
+   ],
+   [
+    "Peço uma boa chacoalhada antes de qualquer conversa.",
+    1
+   ],
+   [
+    "Sou filho de um pó famoso, e por isso meu nome está no diminutivo.",
+    3
+   ],
+   [
+    "Tem adulto que me põe no carrinho e jura que é para o filho.",
+    1
+   ],
+   [
+    "Nasci em 1982, mas ninguém me dá mais de oito anos.",
+    2
+   ],
+   [
+    "Sou o encontro da vaca com o cacau, num gole só.",
+    2
+   ],
+   [
+    "Vivo bem fora da geladeira, mas fico melhor depois dela.",
+    1
+   ],
+   [
+    "Se um adulto faz birra, sempre tem alguém que manda ele me tomar e se acalmar.",
+    2
+   ],
+   [
+    "Já manchei de marrom muita camiseta branca de uniforme.",
+    1
+   ],
+   [
+    "Sou de chocolate, venho com canudo e moro na lancheira.",
+    3
+   ],
+   [
+    "Dispenso colher, copo e liquidificador: já chego pronto.",
+    2
+   ],
+   [
+    "Quando fico vazio, tem criança que me enche de ar e pisa em cima para ouvir o estouro.",
+    1
+   ],
+   [
+    "No recreio, faço dupla com a bisnaguinha.",
+    2
+   ],
+   [
+    "Virei apelido de qualquer leite com chocolate pronto para beber.",
+    3
+   ],
+   [
+    "Sou um tijolinho que mata a fome de muita gente pequena.",
+    2
+   ],
+   [
+    "Em viagem de carro com criança, ando sempre na sacola do lanche.",
+    1
+   ],
+   [
+    "Minha medida clássica é de 200 mililitros, o tamanho exato de um recreio.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Toddynho"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-bb-06",
+  "cat": "coisa",
+  "r": "Red Bull",
+  "ac": [
+   "Redbull",
+   "Red Bul",
+   "Energético Red Bull"
+  ],
+  "tema": "marca de bebida",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Comecei a ser vendido num primeiro de abril, e não era mentira.",
+    1
+   ],
+   [
+    "Minha propaganda fala em asas, mas eu mesmo viajo é de caminhão.",
+    3
+   ],
+   [
+    "Quem está com sono me procura; quem quer dormir foge de mim.",
+    1
+   ],
+   [
+    "Nasci na Áustria, mas minha receita foi inspirada numa bebida da Tailândia.",
+    2
+   ],
+   [
+    "Tem quem jure que eu tenho gosto de bala derretida.",
+    1
+   ],
+   [
+    "Dois bichos bravos se enfrentam no meu rótulo, na frente de um sol amarelo.",
+    3
+   ],
+   [
+    "Estudante em véspera de prova me conhece bem.",
+    1
+   ],
+   [
+    "Em 2012, dei nome a um salto de paraquedas que começou na estratosfera.",
+    3
+   ],
+   [
+    "Minha lata é a magrinha da geladeira.",
+    2
+   ],
+   [
+    "Sou bebida, mas pus na pista uma equipe de Fórmula 1, campeã mundial em 2010.",
+    3
+   ],
+   [
+    "Faço corrida de carrinho sem motor, ladeira abaixo.",
+    1
+   ],
+   [
+    "Organizo um campeonato de máquinas voadoras caseiras, e quase todas caem na água.",
+    2
+   ],
+   [
+    "Tenho cafeína, mas não tente me servir em xícara.",
+    2
+   ],
+   [
+    "Em 2019, adotei um time de futebol de Bragança Paulista, que depois ganhou meu nome.",
+    3
+   ],
+   [
+    "Não sou para criança, por mais que ela peça.",
+    1
+   ],
+   [
+    "Patrocino gente que pula, voa e escala; eu fico parado na lata.",
+    2
+   ],
+   [
+    "Quem me levou para a Europa antes cuidava da propaganda de uma pasta de dente.",
+    2
+   ],
+   [
+    "Nasci em 1987 e nunca tirei um cochilo.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Red_Bull",
+   "https://en.wikipedia.org/wiki/Dietrich_Mateschitz",
+   "https://en.wikipedia.org/wiki/Red_Bull_Flugtag"
+  ],
+  "nota": ""
+ }
+]

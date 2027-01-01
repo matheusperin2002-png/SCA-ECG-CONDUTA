@@ -1,0 +1,662 @@
+[
+ {
+  "id": "b1-mo-01",
+  "cat": "coisa",
+  "r": "Diesel, a marca",
+  "ac": [
+   "Diesel",
+   "Marca Diesel",
+   "Diesel jeans",
+   "Dísel",
+   "Calça Diesel",
+   "Jeans Diesel"
+  ],
+  "tema": "marca de moda",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Sou italiana e nasci nos anos setenta.",
+    1
+   ],
+   [
+    "Já fui a patrocinadora principal de um campeonato mundial de motos.",
+    1
+   ],
+   [
+    "Para festejar trinta anos, dei dezessete festas ao redor do mundo.",
+    1
+   ],
+   [
+    "Em 1997, comecei a vender pela internet na Finlândia e na Suécia.",
+    1
+   ],
+   [
+    "Em 2011, lancei uma bicicleta, dessas movidas a arroz com feijão.",
+    1
+   ],
+   [
+    "Gosto de roupa com cara de já usada: lavada, desbotada e até rasgada.",
+    1
+   ],
+   [
+    "Meu fundador começou aos quinze anos, na máquina de costura da mãe, vendendo roupa aos amigos.",
+    2
+   ],
+   [
+    "Meus donos gostaram do meu nome porque ele se fala igual em quase todo lugar.",
+    2
+   ],
+   [
+    "Já vesti personagens de videogame, no jogo Devil May Cry 2.",
+    2
+   ],
+   [
+    "Já transformei um Fiat 500 em edição especial com o meu nome.",
+    2
+   ],
+   [
+    "Já fiz uma campanha que pedia, em inglês, para todo mundo ser bobo.",
+    2
+   ],
+   [
+    "Minha especialidade é o brim azul, daquele que aguenta festa, moto e estrada.",
+    2
+   ],
+   [
+    "Em 2002, fiz uma coleção de brim com o estilista Karl Lagerfeld.",
+    2
+   ],
+   [
+    "Um perfume meu vem num frasco em forma de punho fechado.",
+    2
+   ],
+   [
+    "Trator e caminhão bebem o que leva o meu nome. Eu prefiro vestir gente.",
+    3
+   ],
+   [
+    "O ator que faz o Toretto, em Velozes e Furiosos, usa o meu nome como sobrenome.",
+    3
+   ],
+   [
+    "Fui batizada na crise do petróleo, com nome de combustível alternativo.",
+    3
+   ],
+   [
+    "Um perfume meu se chama, traduzindo do inglês, combustível para a vida.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Diesel_(brand)",
+   "https://en.wikipedia.org/wiki/Renzo_Rosso"
+  ],
+  "nota": "Conhecimento geral, sem página aberta: frasco em forma de punho (Only The Brave) e Vin Diesel como Toretto."
+ },
+ {
+  "id": "b1-mo-02",
+  "cat": "coisa",
+  "r": "Armani",
+  "ac": [
+   "Giorgio Armani",
+   "Armani Exchange",
+   "Emporio Armani",
+   "Marca Armani",
+   "Armane"
+  ],
+  "tema": "marca de moda",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Meu fundador começou a faculdade de medicina, mas acabou cuidando de paletó.",
+    1
+   ],
+   [
+    "Antes da fama, meu criador arrumava vitrine numa loja de departamentos.",
+    1
+   ],
+   [
+    "Já pus meu nome em geleia, flor, móvel e hotel.",
+    1
+   ],
+   [
+    "Em Milão, uma antiga fábrica de chocolate virou endereço meu.",
+    1
+   ],
+   [
+    "Já vesti time de basquete e time de futebol, sem largar o terno.",
+    1
+   ],
+   [
+    "Já fiz figurino de palco para Lady Gaga.",
+    1
+   ],
+   [
+    "Nasci em Milão, em 1975.",
+    2
+   ],
+   [
+    "Em 1980, vesti o galã Richard Gere no cinema.",
+    2
+   ],
+   [
+    "Fiz figurino para Os Intocáveis, filme policial de 1987.",
+    2
+   ],
+   [
+    "Em 2010, abri um hotel dentro do arranha-céu mais famoso de Dubai.",
+    2
+   ],
+   [
+    "Vesti a delegação da Itália na Olimpíada de Londres, em 2012.",
+    2
+   ],
+   [
+    "Em 2007, fui pioneira em mostrar desfile de alta-costura ao vivo pela internet.",
+    2
+   ],
+   [
+    "Tirei a dureza do paletó, e ele ficou leve como camisa.",
+    2
+   ],
+   [
+    "Sou a grife italiana em que muita gente pensa quando ouve falar de terno chique.",
+    3
+   ],
+   [
+    "Embaralhe as letras do meu nome e aparece Marina.",
+    3
+   ],
+   [
+    "Uma águia estilizada é meu símbolo em relógio, óculos e camiseta.",
+    3
+   ],
+   [
+    "O perfume Acqua di Giò, com cheiro de mar, é criação minha.",
+    3
+   ],
+   [
+    "Uma linha minha, mais jovem, assina com duas letras: A e X.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Armani",
+   "https://en.wikipedia.org/wiki/Giorgio_Armani"
+  ],
+  "nota": "Conhecimento geral, sem página aberta: águia da linha Emporio, Acqua di Giò e A|X."
+ },
+ {
+  "id": "b1-mo-03",
+  "cat": "coisa",
+  "r": "Calvin Klein",
+  "ac": [
+   "Calvin",
+   "CK",
+   "Calvin Clein",
+   "Kelvin Klein",
+   "Cueca Calvin Klein"
+  ],
+  "tema": "marca de moda",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Fui criada em 1968 por dois amigos de infância.",
+    1
+   ],
+   [
+    "Comecei vendendo casaco num hotel de Nova York.",
+    1
+   ],
+   [
+    "Em 1977, meu nome já estava em cinto, óculos escuros e lençol.",
+    1
+   ],
+   [
+    "Gosto de preto, branco e cinza, com pouco enfeite.",
+    1
+   ],
+   [
+    "Muita gente me ganha de presente em caixinha com três.",
+    1
+   ],
+   [
+    "Levo na etiqueta o nome e o sobrenome do meu fundador.",
+    1
+   ],
+   [
+    "Nos anos setenta, pus meu nome no bolso de trás do jeans, e virou mania.",
+    2
+   ],
+   [
+    "Em 1982, comecei a cuidar do que os homens vestem por baixo.",
+    2
+   ],
+   [
+    "Em 1992, Mark Wahlberg, que virou astro de cinema, estrelou uma campanha minha.",
+    2
+   ],
+   [
+    "Em 1994, lancei um perfume para homem e mulher dividirem o mesmo vidro.",
+    2
+   ],
+   [
+    "Em 2023, Jung Kook, do grupo BTS, virou meu embaixador.",
+    2
+   ],
+   [
+    "Uma das minhas iniciais só entrou de vez no alfabeto brasileiro com o acordo ortográfico.",
+    2
+   ],
+   [
+    "Passo o dia escondida, mas tem gente que faz questão de deixar um pedacinho aparecer.",
+    2
+   ],
+   [
+    "Nos anos noventa, ajudei a deixar famosa a boxer mais justa e comprida.",
+    2
+   ],
+   [
+    "Divido o primeiro nome com o garoto dos quadrinhos que tem um tigre de pelúcia.",
+    3
+   ],
+   [
+    "Eternity, Obsession e Euphoria são perfumes meus.",
+    3
+   ],
+   [
+    "Num filme de 1985, sobre viagem no tempo, a mocinha lê meu nome na roupa do rapaz e acha que é o dele.",
+    3
+   ],
+   [
+    "Meu nome aparece no elástico, quando o jeans desce um pouquinho.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Calvin_Klein_(company)",
+   "https://ca.style.yahoo.com/calvin-klein-history-timeline-050100820.html"
+  ],
+  "nota": "Conhecimento geral, sem página aberta: cena do filme de 1985, menino dos quadrinhos, letra K no acordo ortográfico."
+ },
+ {
+  "id": "b1-mo-04",
+  "cat": "coisa",
+  "r": "Osklen",
+  "ac": [
+   "Osklein",
+   "Osclen",
+   "Oskelen",
+   "Marca Osklen"
+  ],
+  "tema": "marca de moda",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Meu criador é formado em medicina e exerceu a profissão até 1997.",
+    1
+   ],
+   [
+    "O sobrenome do meu fundador quer dizer guardião da floresta.",
+    1
+   ],
+   [
+    "Em 1999, abri minha primeira loja em São Paulo.",
+    1
+   ],
+   [
+    "Em 2004, comecei a abrir lojas em Portugal.",
+    1
+   ],
+   [
+    "Meu criador já subiu ao pódio do snowboard no Chile, competindo pelo Brasil.",
+    1
+   ],
+   [
+    "Nos anos noventa, entrei num projeto de algodão orgânico no Nordeste.",
+    1
+   ],
+   [
+    "Nasci em 1989, numa lojinha de Búzios, no litoral do Rio.",
+    2
+   ],
+   [
+    "Meu nome mistura três: o do criador, o da namorada da época e o do irmão.",
+    2
+   ],
+   [
+    "Tudo começou com casacos feitos para aguentar o frio do Aconcágua, nos Andes.",
+    2
+   ],
+   [
+    "Comecei com roupa de neve e fiquei famosa pela cara de praia.",
+    2
+   ],
+   [
+    "Uma bolsa minha foi parar no museu Victoria and Albert, em Londres.",
+    2
+   ],
+   [
+    "Em 2012, a fabricante de um chinelo famoso comprou uma parte de mim.",
+    2
+   ],
+   [
+    "Meu criador ajudou a desenhar a roupa de cerimônia do Brasil na Olimpíada de Inverno de 2026.",
+    2
+   ],
+   [
+    "Camiseta simples, tênis confortável e pé no calçadão de Ipanema: esse é o meu jeito.",
+    2
+   ],
+   [
+    "Já fiz moda com couro de pirarucu, o peixão da Amazônia.",
+    3
+   ],
+   [
+    "Fui criada por Oskar Metsavaht, estilista gaúcho de Caxias do Sul.",
+    3
+   ],
+   [
+    "Meu nome parece de país gelado, mas sou grife carioca com o pé na areia.",
+    3
+   ],
+   [
+    "Tenho três consoantes grudadas no meio do nome: S, K e L.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://neofeed.com.br/insiders/oskar-metsavaht-o-guardiao-da-floresta-que-construiu-o-novo-luxo-a-partir-da-natureza/",
+   "https://en.wikipedia.org/wiki/Oskar_Metsavaht",
+   "https://braziljournal.com/na-collab-com-a-moncler-a-nova-osklen-volta-as-origens/"
+  ],
+  "nota": "Nome, Búzios e bolsa no museu vêm de entrevista do fundador."
+ },
+ {
+  "id": "b1-mo-05",
+  "cat": "coisa",
+  "r": "Chanel",
+  "ac": [
+   "Xanel",
+   "Channel",
+   "Marca Chanel",
+   "Coco Chanel",
+   "Chanel número 5",
+   "Chanel nº 5"
+  ],
+  "tema": "marca de moda",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Comecei em Paris, vendendo chapéu.",
+    1
+   ],
+   [
+    "Em 2012, fiz um desfile num cenário de avião em pleno voo.",
+    1
+   ],
+   [
+    "Ajudei a aposentar o espartilho.",
+    1
+   ],
+   [
+    "Em 1987, comecei a fazer relógio.",
+    1
+   ],
+   [
+    "Levei para a roupa feminina cores que eram de homem, como cinza e azul-marinho.",
+    1
+   ],
+   [
+    "Preto com branco é a minha combinação preferida.",
+    1
+   ],
+   [
+    "Meu endereço histórico fica na rua Cambon, em Paris.",
+    2
+   ],
+   [
+    "Colar de pérolas e sapato de duas cores são a minha cara.",
+    2
+   ],
+   [
+    "Em 2012, Brad Pitt virou o primeiro homem a anunciar meu perfume feminino mais famoso.",
+    2
+   ],
+   [
+    "Nos anos oitenta, o frasco do meu perfume virou obra de Andy Warhol.",
+    2
+   ],
+   [
+    "Uma bolsa minha se chama 2.55 porque nasceu em fevereiro de 1955.",
+    2
+   ],
+   [
+    "Meu casaquinho de tweed veste bem tanto a avó quanto a neta.",
+    2
+   ],
+   [
+    "Com mais um N, meu nome vira a palavra canal em inglês.",
+    2
+   ],
+   [
+    "No salão de beleza, sou um corte de cabelo na altura do queixo.",
+    3
+   ],
+   [
+    "Meu símbolo são duas letras C cruzadas, uma de costas para a outra.",
+    3
+   ],
+   [
+    "O apelido da minha fundadora é igual ao nome de uma fruta que se bebe na praia.",
+    3
+   ],
+   [
+    "Perguntaram a uma estrela loira de Hollywood o que ela usava para dormir: meu perfume.",
+    3
+   ],
+   [
+    "Meu perfume mais famoso leva o cinco no nome porque a quinta amostra foi a que agradou.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Chanel",
+   "https://en.wikipedia.org/wiki/Chanel_No._5"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-mo-06",
+  "cat": "coisa",
+  "r": "Gucci",
+  "ac": [
+   "Guci",
+   "Gutti",
+   "Guti",
+   "Marca Gucci"
+  ],
+  "tema": "marca de moda",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Meu fundador carregou mala de hóspede num hotel de Londres antes de me abrir.",
+    1
+   ],
+   [
+    "Quando faltou couro, improvisei com juta, vime, ráfia e madeira.",
+    1
+   ],
+   [
+    "Ganhei um museu só meu quando fiz noventa anos.",
+    1
+   ],
+   [
+    "No começo dos anos setenta, tive até uma perua com meu nome. Calma, perua era o carro.",
+    1
+   ],
+   [
+    "Meu lema antigo dizia que a qualidade fica na memória por mais tempo que o preço.",
+    1
+   ],
+   [
+    "Em Beverly Hills, cliente especial ganhava chave dourada para entrar na minha galeria de arte.",
+    1
+   ],
+   [
+    "Nasci em Florença, em 1921, vendendo malas de couro.",
+    2
+   ],
+   [
+    "Em 1947, pus alça de bambu numa bolsa, e ela virou clássico.",
+    2
+   ],
+   [
+    "Em 1985, um mocassim meu virou peça de museu em Nova York.",
+    2
+   ],
+   [
+    "Meu mocassim famoso leva no peito do pé um enfeite que imita freio de cavalo.",
+    2
+   ],
+   [
+    "Uma bolsa minha se chama Jackie, em homenagem a Jacqueline Kennedy.",
+    2
+   ],
+   [
+    "Em 1966, criei um lenço florido para a princesa Grace Kelly.",
+    2
+   ],
+   [
+    "Em 1994, o estilista Tom Ford assumiu a minha criação.",
+    2
+   ],
+   [
+    "Abelha, cobra e tigre já passearam pelas minhas roupas.",
+    2
+   ],
+   [
+    "Em inglês, meu nome virou gíria para dizer que uma coisa é boa ou chique.",
+    2
+   ],
+   [
+    "Uma faixa verde, vermelha e verde me entrega de longe.",
+    3
+   ],
+   [
+    "Meu símbolo são duas letras G entrelaçadas.",
+    3
+   ],
+   [
+    "Meu nome tem cinco letras: começa com G, termina com I e traz um casal de C no meio.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Gucci"
+  ],
+  "nota": "Conhecimento geral, sem página aberta: enfeite de freio de cavalo e bichos nas coleções."
+ },
+ {
+  "id": "b1-mo-07",
+  "cat": "coisa",
+  "r": "Louis Vuitton",
+  "ac": [
+   "Louis Viton",
+   "Luis Vuitton",
+   "Luis Viton",
+   "Loius Viton",
+   "Vuitton",
+   "LV",
+   "Lui Vitton",
+   "Bolsa Louis Vuitton"
+  ],
+  "tema": "marca de moda",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Fui feita para viajar: comecei no tempo da carruagem e do navio a vapor.",
+    1
+   ],
+   [
+    "Em 2012, uma artista japonesa me encheu de bolinhas.",
+    1
+   ],
+   [
+    "Já fiz um vestido com vinte e nove mil lantejoulas.",
+    1
+   ],
+   [
+    "O cantor do sucesso Happy já desenhou óculos para mim.",
+    1
+   ],
+   [
+    "Em 1885, abri uma loja em Londres.",
+    1
+   ],
+   [
+    "Tem dona que não me põe no chão do restaurante nem por decreto.",
+    1
+   ],
+   [
+    "Nasci em Paris, em 1854, fazendo baú de viagem.",
+    2
+   ],
+   [
+    "Fiz fama com baú de tampa reta, fácil de empilhar.",
+    2
+   ],
+   [
+    "Em 1888, criei uma estampa que parece tabuleiro de damas.",
+    2
+   ],
+   [
+    "Em 1983, dei nome a uma taça de corrida de barco a vela.",
+    2
+   ],
+   [
+    "Em 2019, fiz o estojo do troféu mundial do jogo League of Legends.",
+    2
+   ],
+   [
+    "Uma peça minha nasceu para carregar garrafas de champanhe.",
+    2
+   ],
+   [
+    "Meu primeiro nome é o mesmo de uma fila de reis da França.",
+    2
+   ],
+   [
+    "O artista japonês Takashi Murakami já pintou minhas letrinhas de várias cores.",
+    2
+   ],
+   [
+    "Já fiz um baú sob medida para carregar a taça da Copa do Mundo de futebol.",
+    3
+   ],
+   [
+    "Minhas iniciais, lidas como algarismo romano, dão cinquenta e cinco.",
+    3
+   ],
+   [
+    "Em 1896, espalhei minhas iniciais e umas florzinhas pela lona marrom.",
+    3
+   ],
+   [
+    "Na esteira do aeroporto, sou a mala marrom cheia de letrinhas em que todo mundo repara.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Louis_Vuitton"
+  ],
+  "nota": "Baú da taça da Copa: conhecimento geral, sem página aberta."
+ }
+]

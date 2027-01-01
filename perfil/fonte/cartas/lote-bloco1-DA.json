@@ -1,0 +1,561 @@
+[
+ {
+  "id": "b1-da-01",
+  "cat": "pessoa",
+  "r": "Bob Esponja",
+  "ac": [
+   "Bob Esponja Calça Quadrada",
+   "Bobesponja",
+   "Bob Sponja",
+   "SpongeBob"
+  ],
+  "tema": "desenho animado",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Vou para o trabalho cantando e acho segunda-feira uma maravilha.",
+    1
+   ],
+   [
+    "Em 2009, virei estátua de cera no museu Madame Tussauds.",
+    1
+   ],
+   [
+    "Em 2011, cientistas deram o meu nome a uma espécie nova de cogumelo.",
+    1
+   ],
+   [
+    "Meu vizinho é meu colega de trabalho, e nem assim ele me aguenta.",
+    1
+   ],
+   [
+    "Faço bolha de sabão com técnica própria, e a coreografia é comprida.",
+    1
+   ],
+   [
+    "Minha risada é tão aguda e tão repetida que o bairro inteiro já decorou.",
+    1
+   ],
+   [
+    "No Brasil, quem me dublou deu voz a um guerreiro de cabelo espetado que solta raio pela mão.",
+    2
+   ],
+   [
+    "Uso camisa branca e gravata vermelha até para encostar na chapa quente.",
+    2
+   ],
+   [
+    "Tenho dois dentões separados, sardas na bochecha e sapato sempre engraxado.",
+    2
+   ],
+   [
+    "Já enchi uma parede com quadros meus de funcionário do mês.",
+    2
+   ],
+   [
+    "Minha amiga do Texas usa capacete de astronauta para me visitar.",
+    2
+   ],
+   [
+    "No meu primeiro filme, de 2004, saí de casa para buscar uma coroa roubada.",
+    2
+   ],
+   [
+    "Virei meme com uma careta torta de quem imita galinha.",
+    2
+   ],
+   [
+    "Meu patrão é um caranguejo que ouve moeda caindo a quilômetros.",
+    3
+   ],
+   [
+    "Meu bichinho de estimação é um caracol, e ele mia.",
+    3
+   ],
+   [
+    "Sou amarelo, cheio de furinhos e moro no fundo do mar.",
+    3
+   ],
+   [
+    "Meu melhor amigo é uma estrela-do-mar cor-de-rosa de bermuda florida.",
+    3
+   ],
+   [
+    "Tenho parente em toda pia de cozinha, do lado do detergente.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/SpongeBob_SquarePants_(character)",
+   "https://www.folhape.com.br/cultura/dublador-de-bob-esponja-e-goku-e-atracao-na-power-kon-recife-deste/226853/",
+   "https://www.oliberal.com/cultura/cinema/dublador-de-goku-de-dragon-ball-e-bob-esponja-sera-a-voz-de-robert-pattinson-em-the-batman-1.302338",
+   "https://themoviedb.org/movie/11836-the-spongebob-squarepants-movie/watch?locale=NG"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-da-02",
+  "cat": "pessoa",
+  "r": "Homer Simpson",
+  "ac": [
+   "Homer",
+   "Homer Simpsom",
+   "Homer dos Simpsons",
+   "Homer J. Simpson",
+   "Omer Simpson"
+  ],
+  "tema": "desenho animado",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "O homem que me criou me deu o nome do próprio pai.",
+    1
+   ],
+   [
+    "Nasci na sala de espera de um produtor, enquanto o meu criador aguardava a vez.",
+    1
+   ],
+   [
+    "Meu pai conta histórias que não chegam a lugar nenhum.",
+    1
+   ],
+   [
+    "Já tive mais de cento e oitenta empregos, de astronauta a motorista de limpa-neve.",
+    1
+   ],
+   [
+    "Entra década, sai década, e os meus filhos nunca passam de ano.",
+    1
+   ],
+   [
+    "Uma cidade do Canadá me fez cidadão honorário, e eu nem existo.",
+    1
+   ],
+   [
+    "Em 2001, um resmungo meu entrou no dicionário Oxford.",
+    2
+   ],
+   [
+    "Meu criador escondeu as iniciais dele no meu cabelo e na minha orelha.",
+    2
+   ],
+   [
+    "Meu vizinho é tão bonzinho que me tira do sério.",
+    2
+   ],
+   [
+    "Minhas cunhadas são gêmeas e concordam numa coisa: não me suportam.",
+    2
+   ],
+   [
+    "No meu filme de 2007, adotei um porco e pus a cidade inteira em apuros.",
+    2
+   ],
+   [
+    "Minha cidade tem nome, escola e bar, mas ninguém descobre em que estado ela fica.",
+    2
+   ],
+   [
+    "Meu chefe é riquíssimo e vive esquecendo quem eu sou.",
+    2
+   ],
+   [
+    "Lá em casa, todo mundo corre para o sofá na abertura, e cada vez dá errado de um jeito.",
+    2
+   ],
+   [
+    "Cuido da segurança de uma usina nuclear. Durma com um barulho desses.",
+    3
+   ],
+   [
+    "Por uma rosquinha de cobertura cor-de-rosa, eu faço qualquer negócio.",
+    3
+   ],
+   [
+    "Minha mulher tem um cabelo azul que quase encosta no teto.",
+    3
+   ],
+   [
+    "Sou amarelo e tenho três filhos: um arteiro, uma sabichona e uma de chupeta.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Homer_Simpson"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-da-04",
+  "cat": "pessoa",
+  "r": "Scooby-Doo",
+  "ac": [
+   "Scooby",
+   "Scooby Doo",
+   "Scoobydoo",
+   "Escubidu",
+   "Scooby-Du"
+  ],
+  "tema": "desenho animado",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sou grandalhão e morro de cócegas.",
+    1
+   ],
+   [
+    "Tenho medo de tudo, e mesmo assim vivem me chamando para o serviço.",
+    1
+   ],
+   [
+    "Comecei na TV em 1969 e não envelheci um dia.",
+    1
+   ],
+   [
+    "No primeiro projeto, eu tinha outro nome e tocava bongô.",
+    1
+   ],
+   [
+    "Meu desenhista aprendeu como era o campeão perfeito da minha raça e fez tudo ao contrário.",
+    1
+   ],
+   [
+    "Falo enrolado, mas a turma inteira me entende.",
+    1
+   ],
+   [
+    "Sou um dogue alemão com coragem de pintinho.",
+    3
+   ],
+   [
+    "Tenho um sobrinho baixinho muito mais valente do que eu.",
+    2
+   ],
+   [
+    "Uma amiga da turma sempre perde os óculos na pior hora.",
+    2
+   ],
+   [
+    "Monto um sanduíche cheio de andares e acabo com ele numa mordida.",
+    2
+   ],
+   [
+    "Em 2002, contracenei com atores de verdade, e eu era feito no computador.",
+    2
+   ],
+   [
+    "No Brasil, o Seu Peru da Escolinha foi a minha voz por mais de trinta anos.",
+    2
+   ],
+   [
+    "Na minha história, o fantasma quase sempre é um adulto de máscara.",
+    2
+   ],
+   [
+    "Uso coleira azul com as minhas iniciais na plaquinha.",
+    2
+   ],
+   [
+    "Viajo numa van azul e verde, com flores pintadas na lataria.",
+    3
+   ],
+   [
+    "Por um biscoitinho que leva o meu nome, eu entro até em casa mal-assombrada.",
+    3
+   ],
+   [
+    "Meu melhor amigo tem cavanhaque, camisa verde e a mesma fome que eu.",
+    3
+   ],
+   [
+    "Fred, Daphne e Velma procuram pistas. Eu procuro a cozinha.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Scooby-Doo_(character)",
+   "https://pt.wikipedia.org/wiki/Orlando_Drummond"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-da-05",
+  "cat": "pessoa",
+  "r": "Pica-Pau",
+  "ac": [
+   "Pica Pau",
+   "O Pica-Pau",
+   "Woody Woodpecker"
+  ],
+  "tema": "desenho animado",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Estreei em 1940, como intruso no desenho de um panda.",
+    1
+   ],
+   [
+    "A mulher do meu criador fez a minha voz por anos, e quase ninguém sabia.",
+    1
+   ],
+   [
+    "Uma música feita com a minha risada concorreu ao Oscar.",
+    1
+   ],
+   [
+    "Quando eu fico quieto, é porque estou aprontando.",
+    1
+   ],
+   [
+    "Entro sem ser convidado, como de graça e deixo o dono da casa maluco.",
+    1
+   ],
+   [
+    "Em 1998 e 1999, corri na Fórmula 1 no bico dos carros da Williams.",
+    1
+   ],
+   [
+    "Bato a cabeça o dia inteiro e nunca precisei de capacete.",
+    2
+   ],
+   [
+    "Um guarda desceu as cataratas do Niágara no barril por minha causa.",
+    2
+   ],
+   [
+    "Por minha causa, uma bruxa testou vassoura atrás de vassoura, procurando a que voava.",
+    3
+   ],
+   [
+    "Muita criança já imitou a minha risada, e muita mãe mandou parar.",
+    2
+   ],
+   [
+    "Em 2017, meu filme com atores estreou no Brasil antes dos Estados Unidos.",
+    2
+   ],
+   [
+    "Tenho um sobrinho e uma sobrinha, tão terríveis quanto o tio.",
+    2
+   ],
+   [
+    "Fui o primeiro desenho animado a passar na televisão brasileira.",
+    2
+   ],
+   [
+    "Meu topete vermelho fica em pé sem um pingo de gel.",
+    2
+   ],
+   [
+    "O Leôncio só queria dormir, coitado. Comigo por perto, nem pensar.",
+    3
+   ],
+   [
+    "O Zeca Urubu vive me aplicando golpe e acaba depenado.",
+    3
+   ],
+   [
+    "Meu cavalo no faroeste se chama Pé de Pano.",
+    3
+   ],
+   [
+    "Toc, toc, toc na árvore e uma gargalhada de endoidar o vizinho: cheguei.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Pica-Pau_(personagem)",
+   "https://en.wikipedia.org/wiki/Woody_Woodpecker"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-da-06",
+  "cat": "pessoa",
+  "r": "Pernalonga",
+  "ac": [
+   "Perna Longa",
+   "Coelho Pernalonga",
+   "Bugs Bunny"
+  ],
+  "tema": "desenho animado",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Fico calmo justo quando qualquer um sairia correndo.",
+    1
+   ],
+   [
+    "Minha estreia para valer foi em julho de 1940, cara a cara com um caçador.",
+    1
+   ],
+   [
+    "Meu sotaque original mistura dois bairros de Nova York.",
+    1
+   ],
+   [
+    "Um desenho meu em que enfrento um cavaleiro ganhou o Oscar.",
+    1
+   ],
+   [
+    "Em 1997, fui o primeiro desenho animado a virar selo do correio dos Estados Unidos.",
+    1
+   ],
+   [
+    "Viajo por baixo da terra e vivo errando a mesma curva.",
+    1
+   ],
+   [
+    "Meu jeito de mastigar conversando veio de uma cena de Clark Gable, de 1934.",
+    2
+   ],
+   [
+    "Em 1996, joguei basquete no cinema contra um time de extraterrestres.",
+    2
+   ],
+   [
+    "Já fiz a barba de um caçador ao som de ópera.",
+    2
+   ],
+   [
+    "Ponho vestido e batom, e sempre tem um bobo que se apaixona.",
+    2
+   ],
+   [
+    "Convenci um caçador de que a temporada era de pato, e sobrou para um colega meu.",
+    2
+   ],
+   [
+    "Divido o estúdio com um pato que morre de inveja do meu cartaz.",
+    2
+   ],
+   [
+    "Moro num buraco no chão com conforto de hotel.",
+    2
+   ],
+   [
+    "Sou cinza e branco, e as minhas orelhas chegam antes de mim.",
+    2
+   ],
+   [
+    "Chamo todo mundo de velhinho, até quem quer me pôr na panela.",
+    3
+   ],
+   [
+    "O Hortelino Troca-Letras me caça há décadas e quase sempre volta de mãos vazias.",
+    3
+   ],
+   [
+    "Apareço mastigando cenoura no meio do perigo.",
+    3
+   ],
+   [
+    "Meu nome brasileiro é um elogio às minhas canelas.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Bugs_Bunny"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-da-07",
+  "cat": "pessoa",
+  "r": "Garfield",
+  "ac": [
+   "Garfild",
+   "Garfiudi",
+   "Garfiel"
+  ],
+  "tema": "desenho animado",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Levantar cedo, para mim, é falta de educação.",
+    1
+   ],
+   [
+    "Nasci na cozinha de um restaurante italiano.",
+    1
+   ],
+   [
+    "Ganhei o nome do avô do meu criador.",
+    1
+   ],
+   [
+    "Estreei em 41 jornais num mesmo dia de junho de 1978.",
+    1
+   ],
+   [
+    "No papel, tenho dono. Na prática, ele é que tem patrão.",
+    1
+   ],
+   [
+    "Por uns trinta anos, telefones com a minha cara apareceram em praias da França.",
+    1
+   ],
+   [
+    "Meu dono é um cartunista atrapalhado, e eu faço questão de lembrar isso a ele.",
+    2
+   ],
+   [
+    "Falo só em pensamento, e quase sempre é para reclamar.",
+    2
+   ],
+   [
+    "Meu ursinho de pelúcia é o único que nunca me contrariou.",
+    2
+   ],
+   [
+    "Já andei grudado em muito vidro de carro, com ventosa nas patas.",
+    2
+   ],
+   [
+    "Tem um filhote fofinho que eu vivo despachando pelo correio para Abu Dhabi.",
+    3
+   ],
+   [
+    "Empurro o cachorro da casa para fora da mesa, e ele volta abanando o rabo.",
+    2
+   ],
+   [
+    "Como quase tudo o que aparece, mas não me venha com uva-passa.",
+    2
+   ],
+   [
+    "Em 2004, no cinema, a minha voz em inglês era a de Bill Murray.",
+    2
+   ],
+   [
+    "Detesto segunda-feira, e olha que eu nem trabalho.",
+    3
+   ],
+   [
+    "Sou laranja com listras pretas e tenho preguiça até de miar.",
+    3
+   ],
+   [
+    "Troco qualquer ração por uma travessa de massa com molho e queijo derretido.",
+    3
+   ],
+   [
+    "Divido o teto com o Odie e o Jon, e a geladeira é só minha.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Garfield",
+   "https://en.wikipedia.org/wiki/Garfield_(character)",
+   "https://www.cbsnews.com/news/garfield-phones-mystery-devices-washing-up-on-beaches-france",
+   "https://www.smithsonianmag.com/smart-news/why-have-garfield-phones-been-washing-ashore-france-30-years-180971835/"
+  ],
+  "nota": ""
+ }
+]

@@ -1,0 +1,805 @@
+[
+ {
+  "id": "b2-l3-01",
+  "cat": "pessoa",
+  "r": "Rainha Elizabeth II",
+  "ac": [
+   "Elizabeth II",
+   "Elizabeth",
+   "Rainha Elizabeth",
+   "Elizabeth Segunda",
+   "Rainha Elizabeth Segunda",
+   "Elizabeth 2",
+   "Rainha da Inglaterra",
+   "Elisabeth",
+   "Rainha Elisabeth",
+   "Elizabete",
+   "Rainha Elizabete",
+   "Elisabete",
+   "Rainha Elisabete",
+   "Queen Elizabeth",
+   "Isabel II",
+   "Rainha Isabel II"
+  ],
+  "tema": "presidentes e líderes",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci em Londres, em abril de 1926.",
+    1
+   ],
+   [
+    "Não frequentei escola: estudei em casa, com professora particular.",
+    1
+   ],
+   [
+    "Falei no rádio pela primeira vez aos 14 anos, para as crianças.",
+    1
+   ],
+   [
+    "Mandei um e-mail nos anos 70, quando quase ninguém sabia o que era isso.",
+    1
+   ],
+   [
+    "Na infância, montaram um grupo de escoteiras no palácio só para eu conviver com meninas da minha idade.",
+    1
+   ],
+   [
+    "Durante a guerra, aprendi a dirigir e a consertar caminhão do exército.",
+    2
+   ],
+   [
+    "Precisei de cupons de racionamento para comprar o tecido do meu vestido de noiva.",
+    2
+   ],
+   [
+    "Em família, meu apelido era Lilibet.",
+    2
+   ],
+   [
+    "Meu tio largou o trono, meu pai virou rei, e a fila andou até mim.",
+    2
+   ],
+   [
+    "Vim ao Brasil uma vez só, no fim dos anos 60, e vi Pelé jogar no Maracanã.",
+    2
+   ],
+   [
+    "Numa viagem ao Brasil, ganhei de presente um casal de onças.",
+    2
+   ],
+   [
+    "Meu rosto já estampou dinheiro de vários países, do Canadá à Austrália.",
+    2
+   ],
+   [
+    "Eu estava no Quênia quando soube que o trono era meu.",
+    2
+   ],
+   [
+    "Reinei por mais de setenta anos.",
+    3
+   ],
+   [
+    "Meu reinado virou a série The Crown.",
+    3
+   ],
+   [
+    "Num filminho feito para abrir uma Olimpíada, James Bond foi me buscar no palácio.",
+    3
+   ],
+   [
+    "Tomei chá com o ursinho Paddington e tirei da bolsa um sanduíche de geleia de laranja.",
+    3
+   ],
+   [
+    "Vivi cercada de cachorros da raça corgi.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Elizabeth_II",
+   "https://royalcentral.co.uk/uk/milestones-of-a-monarch-the-queen-sends-the-first-royal-e-mail-174855/",
+   "https://trivela.com.br/brasil/como-o-canal-100-e-os-jornais-da-epoca-relataram-a-visita-de-elizabeth-ii-ao-maracana-em-1968/",
+   "https://diariodonordeste.verdesmares.com.br/ultima-hora/mundo/rainha-elizabeth-ii-veio-ao-brasil-em-1968-e-ganhou-de-presente-um-casal-de-oncas-entenda-1.3276049"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-l3-02",
+  "cat": "pessoa",
+  "r": "Princesa Diana",
+  "ac": [
+   "Diana",
+   "Lady Di",
+   "Lady Diana",
+   "Ledi Di",
+   "Leidi Di",
+   "Lady Dai",
+   "Diana Spencer",
+   "Lady Diana Spencer",
+   "Princesa Daiana",
+   "Princess Diana"
+  ],
+  "tema": "presidentes e líderes",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci em julho de 1961.",
+    1
+   ],
+   [
+    "Tive duas irmãs mais velhas e um irmão mais novo.",
+    1
+   ],
+   [
+    "Tocava piano e estudei balé e sapateado.",
+    1
+   ],
+   [
+    "Antes da fama, fui auxiliar num jardim de infância de Londres.",
+    1
+   ],
+   [
+    "Levei meus filhos, ainda meninos, para conhecer abrigos de pessoas sem teto.",
+    1
+   ],
+   [
+    "Em visita a hospital, eu fazia questão de pegar na mão dos pacientes.",
+    1
+   ],
+   [
+    "Nasci numa casa que minha família alugava da rainha.",
+    2
+   ],
+   [
+    "Dancei com John Travolta na Casa Branca, ao som da trilha de Os Embalos de Sábado à Noite.",
+    2
+   ],
+   [
+    "De capacete e colete, visitei um campo minado em Angola.",
+    2
+   ],
+   [
+    "Leiloei meus vestidos para caridade, e a ideia foi do meu filho mais velho.",
+    2
+   ],
+   [
+    "Meu corte de cabelo curto virou pedido em salão do mundo inteiro.",
+    2
+   ],
+   [
+    "Fazia mais de 300 anos que uma inglesa não se casava com o herdeiro do trono. Quebrei o jejum.",
+    2
+   ],
+   [
+    "Conheci de perto as Cataratas do Iguaçu.",
+    2
+   ],
+   [
+    "Em 2025, meu filho mais velho repetiu no Cristo Redentor uma foto que eu tinha tirado ali.",
+    2
+   ],
+   [
+    "Subi ao altar com uma cauda de mais de sete metros, e o noivo era o Charles.",
+    3
+   ],
+   [
+    "Meu anel de noivado, de safira azul, foi parar no dedo de Kate Middleton.",
+    3
+   ],
+   [
+    "Sou a mãe dos príncipes William e Harry.",
+    3
+   ],
+   [
+    "Kristen Stewart foi indicada ao Oscar por me viver num filme.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Diana,_Princess_of_Wales",
+   "https://en.wikipedia.org/wiki/Travolta_dress",
+   "https://www.opovo.com.br/agencia/bbc/2025/11/05/a-foto-do-principe-william-aos-pes-do-cristo-redentor-que-imita-cena-historica-de-sua-mae-diana.html"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-l3-03",
+  "cat": "pessoa",
+  "r": "Joana d'Arc",
+  "ac": [
+   "Joana Darc",
+   "Joana Dark",
+   "Joana de Arc",
+   "Joana",
+   "Joanna Darc",
+   "Santa Joana d'Arc",
+   "Santa Joana Darc",
+   "Jeanne d'Arc",
+   "Joan of Arc"
+  ],
+  "tema": "presidentes e líderes",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Nasci num vilarejo da França, por volta de 1412.",
+    1
+   ],
+   [
+    "Meu pai era lavrador, e eu ajudava em casa fiando lã.",
+    1
+   ],
+   [
+    "Não aprendi a ler quando criança, então eu ditava minhas cartas.",
+    1
+   ],
+   [
+    "Em agradecimento a mim, o rei deu título de nobreza à minha família.",
+    1
+   ],
+   [
+    "Mark Twain escreveu um romance sobre mim e achava que era o melhor livro dele.",
+    1
+   ],
+   [
+    "Verdi e Tchaikovsky fizeram óperas com a minha história.",
+    1
+   ],
+   [
+    "Ingrid Bergman e Milla Jovovich já me viveram no cinema.",
+    2
+   ],
+   [
+    "Vesti roupa de homem para viajar e ir falar com o futuro rei.",
+    2
+   ],
+   [
+    "Mandei procurar uma espada junto ao altar de uma igreja, e acharam mesmo.",
+    2
+   ],
+   [
+    "Em 1909, um cabeleireiro de Paris se inspirou em mim para criar o corte chanel.",
+    2
+   ],
+   [
+    "No jogo Age of Empires 2, tenho uma campanha só minha.",
+    2
+   ],
+   [
+    "Fiquei ao lado do rei Carlos Sétimo na coroação dele, em Reims.",
+    2
+   ],
+   [
+    "O papa me canonizou em 1920, quase cinco séculos depois da minha época.",
+    2
+   ],
+   [
+    "Em Paris, tenho uma estátua dourada, a cavalo, na Praça das Pirâmides.",
+    2
+   ],
+   [
+    "Contei que recebia mensagens do céu desde os 13 anos e que elas me mandavam salvar a França.",
+    3
+   ],
+   [
+    "Ajudei a livrar a cidade de Orléans do cerco dos ingleses, em 1429.",
+    3
+   ],
+   [
+    "Fiquei famosa na Guerra dos Cem Anos quando era só uma adolescente.",
+    3
+   ],
+   [
+    "Sou a moça de armadura que virou uma das padroeiras da França.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Joan_of_Arc",
+   "https://en.wikipedia.org/wiki/Cultural_depictions_of_Joan_of_Arc"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-l3-04",
+  "cat": "pessoa",
+  "r": "Júlio César",
+  "ac": [
+   "César",
+   "Julio Cesar",
+   "Caio Júlio César",
+   "Julius Caesar",
+   "Caesar",
+   "Gaius Julius Caesar",
+   "Júlio Cézar"
+  ],
+  "tema": "presidentes e líderes",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci em Roma, uns cem anos antes de Cristo.",
+    1
+   ],
+   [
+    "Fui eleito para o cargo mais alto da religião da minha cidade.",
+    1
+   ],
+   [
+    "Governei uma parte da Espanha antes das minhas guerras mais famosas.",
+    1
+   ],
+   [
+    "Meus soldados fizeram uma ponte sobre o rio Reno.",
+    1
+   ],
+   [
+    "Cruzei o mar com minhas tropas, duas vezes, para invadir a Grã-Bretanha.",
+    1
+   ],
+   [
+    "Fui sequestrado por piratas e, segundo Plutarco, achei pequeno o resgate que pediram.",
+    2
+   ],
+   [
+    "Nos recados secretos, eu trocava cada letra por outra, três casas adiante no alfabeto.",
+    2
+   ],
+   [
+    "Nos meus livros de guerra, falo de mim na terceira pessoa, igual jogador de futebol.",
+    2
+   ],
+   [
+    "Reformei o calendário e pus nele um dia a mais a cada quatro anos.",
+    2
+   ],
+   [
+    "Para acertar as datas, deixei um ano com 445 dias.",
+    2
+   ],
+   [
+    "Muita gente me chama de imperador de Roma, mas esse cargo só surgiu depois de mim.",
+    2
+   ],
+   [
+    "Ajudei Cleópatra a ficar com o trono do Egito.",
+    2
+   ],
+   [
+    "Nos quadrinhos do Asterix, uma aldeia de gauleses me tira do sério.",
+    2
+   ],
+   [
+    "Do meu nome vieram os títulos kaiser, na Alemanha, e czar, na Rússia.",
+    3
+   ],
+   [
+    "O mês das férias do meio do ano foi batizado em minha homenagem.",
+    3
+   ],
+   [
+    "Resumi uma vitória em três verbos curtos, todos começados com V.",
+    3
+   ],
+   [
+    "Atravessei o rio Rubicão com meu exército, e dali não tinha mais volta.",
+    3
+   ],
+   [
+    "Uma salada famosa lembra o meu nome, mas nasceu no México e não é homenagem a mim.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Julius_Caesar",
+   "https://en.wikipedia.org/wiki/Julian_calendar"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-l3-05",
+  "cat": "pessoa",
+  "r": "Alexandre, o Grande",
+  "ac": [
+   "Alexandre Magno",
+   "Alexandre",
+   "Alexandre Grande",
+   "Alexandre o Magno",
+   "Alexandre da Macedônia",
+   "Alexandre Terceiro da Macedônia",
+   "Alexandre III",
+   "Alexander the Great",
+   "Alexander",
+   "Alessandro Magno"
+  ],
+  "tema": "presidentes e líderes",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Nasci há mais de dois mil anos e virei rei aos vinte.",
+    1
+   ],
+   [
+    "Meu pai era rei e se chamava Filipe.",
+    1
+   ],
+   [
+    "Fundei mais de vinte cidades.",
+    1
+   ],
+   [
+    "Nas minhas viagens, eu levava um exemplar da Ilíada, minha história preferida.",
+    1
+   ],
+   [
+    "Comandei muitas batalhas e não perdi nenhuma.",
+    1
+   ],
+   [
+    "Na Índia, meus soldados cansaram e se recusaram a seguir em frente.",
+    2
+   ],
+   [
+    "Dei a uma cidade o nome do meu cavalo.",
+    2
+   ],
+   [
+    "Nasci em outro país, mas fui reconhecido como faraó no Egito.",
+    2
+   ],
+   [
+    "Conta-se que ofereci ajuda a um filósofo, e ele só pediu que eu saísse da frente do sol.",
+    2
+   ],
+   [
+    "Um mosaico achado em Pompeia me mostra a cavalo, no meio da batalha.",
+    2
+   ],
+   [
+    "Colin Farrell me viveu no cinema, de cabelo loiro.",
+    2
+   ],
+   [
+    "O Iron Maiden fez uma música bem comprida sobre mim.",
+    2
+   ],
+   [
+    "Um dos meus generais começou a família real de Cleópatra.",
+    2
+   ],
+   [
+    "Meu professor particular foi o filósofo Aristóteles.",
+    3
+   ],
+   [
+    "Conta a lenda que resolvi o nó górdio com um golpe de espada.",
+    3
+   ],
+   [
+    "Ainda menino, domei Bucéfalo, um cavalo que tinha medo da própria sombra.",
+    3
+   ],
+   [
+    "A cidade egípcia da biblioteca mais famosa da Antiguidade tem o meu nome.",
+    3
+   ],
+   [
+    "Derrotei Dario, o rei dos persas, e tomei o império dele.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Alexander_the_Great"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-l3-06",
+  "cat": "pessoa",
+  "r": "Gengis Khan",
+  "ac": [
+   "Genghis Khan",
+   "Gengis",
+   "Gêngis Khan",
+   "Gengis Kan",
+   "Gengis Cã",
+   "Gengis Can",
+   "Guengis Khan",
+   "Jengis Khan",
+   "Djengis Khan",
+   "Chinggis Khan",
+   "Gengiscão",
+   "Gengis Kahn"
+  ],
+  "tema": "presidentes e líderes",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Nasci por volta de 1162, numa terra que não tem mar.",
+    1
+   ],
+   [
+    "Perdi meu pai com oito ou nove anos, e a tribo abandonou a minha família.",
+    1
+   ],
+   [
+    "Um livro antigo do meu povo conta que eu, menino, tinha medo de cachorro.",
+    1
+   ],
+   [
+    "Quando jovem, tive cavalos roubados e fiz um grande amigo ao ir buscá-los.",
+    1
+   ],
+   [
+    "Meu irmão de juramento virou meu maior rival.",
+    1
+   ],
+   [
+    "Adotei o alfabeto de um povo vizinho para registrar a língua do meu.",
+    1
+   ],
+   [
+    "Meu povo morava em tendas redondas, fáceis de desmontar e levar embora.",
+    2
+   ],
+   [
+    "Meus guerreiros atiravam flechas com o cavalo a galope.",
+    2
+   ],
+   [
+    "Em 1215, minhas tropas tomaram a cidade que depois virou Pequim.",
+    2
+   ],
+   [
+    "John Wayne, o caubói do cinema, já me viveu num filme.",
+    2
+   ],
+   [
+    "Uma banda alemã com o meu nome cantou sobre mim no festival Eurovision.",
+    2
+   ],
+   [
+    "Um neto meu governou a China e aparece nas viagens de Marco Polo.",
+    2
+   ],
+   [
+    "Em 1206, uma assembleia de tribos me deu o título que virou meu nome.",
+    2
+   ],
+   [
+    "Meu rosto foi parar nas notas de tugrik, a moeda do meu país.",
+    2
+   ],
+   [
+    "Meu nome de nascença era Temujin.",
+    3
+   ],
+   [
+    "Uni as tribos da Mongólia e comecei um império.",
+    3
+   ],
+   [
+    "Perto da capital da Mongólia, tenho uma estátua de aço, a cavalo, com 40 metros de altura.",
+    3
+   ],
+   [
+    "No século 13, meus cavaleiros conquistaram terras da China até a Pérsia.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Genghis_Khan",
+   "https://en.wikipedia.org/wiki/Genghis_Khan_Equestrian_Statue"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-l3-07",
+  "cat": "pessoa",
+  "r": "Tutancâmon",
+  "ac": [
+   "Tutankamon",
+   "Tutancamon",
+   "Tutankhamon",
+   "Tutankhamun",
+   "Tutancamun",
+   "Tutankamun",
+   "Tutancamom",
+   "Tutankamom",
+   "Tutankhaton",
+   "Tutancaton",
+   "Faraó Tutancâmon",
+   "Faraó Tutankamon",
+   "Rei Tut",
+   "King Tut",
+   "Tut"
+  ],
+  "tema": "presidentes e líderes",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Virei rei ainda criança, com oito ou nove anos.",
+    1
+   ],
+   [
+    "Troquei de nome para homenagear outro deus.",
+    1
+   ],
+   [
+    "Eu tinha uma cama dobrável.",
+    1
+   ],
+   [
+    "Meus jarros de vinho traziam o ano da safra escrito.",
+    1
+   ],
+   [
+    "Eu tinha umas 130 bengalas e cajados.",
+    1
+   ],
+   [
+    "Entre as minhas coisas havia tabuleiro de jogo, luvas e bumerangues.",
+    1
+   ],
+   [
+    "Meu punhal de ferro foi feito com metal de meteorito.",
+    2
+   ],
+   [
+    "Trouxe de volta os deuses antigos do Egito, deixados de lado antes de mim.",
+    2
+   ],
+   [
+    "Meus três caixões ficavam um dentro do outro, como bonecas russas.",
+    2
+   ],
+   [
+    "No fim dos anos 30, uma rádio tocou para o mundo a minha trombeta de mais de 3 mil anos.",
+    2
+   ],
+   [
+    "Meu endereço no Vale dos Reis era apertado para quem usava coroa.",
+    2
+   ],
+   [
+    "Os arqueólogos levaram uns dez anos para esvaziar meu túmulo, de tanta coisa que havia lá.",
+    2
+   ],
+   [
+    "Steve Martin cantou uma música sobre mim na TV americana, vestido de egípcio.",
+    2
+   ],
+   [
+    "Na série de TV do Batman, um professor batia a cabeça e achava que era eu.",
+    2
+   ],
+   [
+    "Num mês de novembro, o arqueólogo Howard Carter achou meu túmulo quase intacto.",
+    3
+   ],
+   [
+    "Minha máscara de ouro, com listras azuis, é uma das peças mais famosas do Egito antigo.",
+    3
+   ],
+   [
+    "Os jornais espalharam que meu túmulo tinha uma maldição.",
+    3
+   ],
+   [
+    "Sou conhecido como o rei menino do Egito.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Tutankhamun",
+   "https://en.wikipedia.org/wiki/Tomb_of_Tutankhamun",
+   "https://en.wikipedia.org/wiki/Tutankhamun%27s_trumpets"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-l3-08",
+  "cat": "pessoa",
+  "r": "Cristóvão Colombo",
+  "ac": [
+   "Colombo",
+   "Cristovam Colombo",
+   "Cristovão Colombo",
+   "Cristóvão Colón",
+   "Cristóbal Colón",
+   "Colón",
+   "Christopher Columbus",
+   "Columbus",
+   "Cristoforo Colombo",
+   "Cristovo Colombo"
+  ],
+  "tema": "presidentes e líderes",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Meu pai era tecelão e tinha uma banca de queijo, onde eu ajudava.",
+    1
+   ],
+   [
+    "Morei em Lisboa, onde meu irmão fazia mapas.",
+    1
+   ],
+   [
+    "O rei de Portugal não quis saber do meu projeto.",
+    1
+   ],
+   [
+    "Antes de embarcar, combinei com os reis que ganharia o título de almirante.",
+    1
+   ],
+   [
+    "Escrevi no diário que vi sereias e que elas não eram tão bonitas quanto diziam.",
+    1
+   ],
+   [
+    "Meu maior navio encalhou num dia de Natal.",
+    1
+   ],
+   [
+    "Nasci em Gênova, por volta de 1451.",
+    2
+   ],
+   [
+    "Errei a conta: achei que a Terra era bem menor do que é.",
+    2
+   ],
+   [
+    "Atravessei o Atlântico em quatro viagens, e nenhuma foi de férias.",
+    2
+   ],
+   [
+    "Na Jamaica, consegui comida porque sabia que ia ter um eclipse da Lua.",
+    2
+   ],
+   [
+    "É mito que precisei provar que a Terra é redonda: os estudiosos já sabiam disso.",
+    2
+   ],
+   [
+    "Gérard Depardieu me viveu no cinema, com trilha de Vangelis.",
+    2
+   ],
+   [
+    "O continente aonde cheguei ganhou o nome de outro navegador, e não o meu.",
+    2
+   ],
+   [
+    "Niña, Pinta e Santa Maria foram os navios da minha primeira viagem.",
+    3
+   ],
+   [
+    "Cheguei à América num 12 de outubro.",
+    3
+   ],
+   [
+    "Chamei os nativos de índios, porque achava que tinha chegado às Índias.",
+    3
+   ],
+   [
+    "Conta a lenda que deixei um ovo em pé na mesa, e a façanha virou expressão popular.",
+    3
+   ],
+   [
+    "Uma cidade vizinha de Curitiba tem o meu nome.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Christopher_Columbus"
+  ],
+  "nota": ""
+ }
+]

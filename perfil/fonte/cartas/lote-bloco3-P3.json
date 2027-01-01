@@ -1,0 +1,568 @@
+[
+ {
+  "id": "b3-061",
+  "cat": "lugar",
+  "r": "Estados Unidos",
+  "ac": [
+   "Estados Unidos",
+   "Os Estados Unidos",
+   "Estados Unidos da América",
+   "EUA",
+   "E.U.A.",
+   "USA",
+   "US",
+   "United States",
+   "Estados Unidos da América do Norte"
+  ],
+  "tema": "país",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Tenho uma Roma, uma Atenas e uma Paris, e nenhuma delas fica na Europa.",
+    1
+   ],
+   [
+    "Encher de novo o copo de refrigerante costuma sair de graça nas minhas lanchonetes.",
+    1
+   ],
+   [
+    "Em mim, sair do restaurante sem deixar gorjeta é quase uma ofensa.",
+    1
+   ],
+   [
+    "Vendo leite e gasolina em galão.",
+    1
+   ],
+   [
+    "Meu dinheiro é quase todo verde, e de longe as notas parecem iguais.",
+    1
+   ],
+   [
+    "No mesmo mapa, tenho deserto, geleira, pântano e praia com vulcão.",
+    1
+   ],
+   [
+    "Meu termômetro fala Fahrenheit e confunde todo turista.",
+    2
+   ],
+   [
+    "Minha criançada vai para a escola em ônibus amarelo, igualzinho ao dos filmes.",
+    2
+   ],
+   [
+    "Todo 2 de fevereiro, uma marmota famosa sai da toca e dá a minha previsão do tempo.",
+    2
+   ],
+   [
+    "Tenho uma cidadezinha batizada de Papai Noel, onde voluntários respondem às cartinhas.",
+    2
+   ],
+   [
+    "Um gêiser meu é tão pontual que o parque avisa a hora do próximo jato.",
+    2
+   ],
+   [
+    "Numa quinta-feira de novembro, minhas famílias se juntam para comer peru e agradecer.",
+    2
+   ],
+   [
+    "A final do meu beisebol se chama Série Mundial.",
+    2
+   ],
+   [
+    "Em mim, o esporte chamado futebol se joga quase todo com as mãos.",
+    3
+   ],
+   [
+    "Minha bandeira é feita de listras e de um quadro azul cheio de estrelas.",
+    3
+   ],
+   [
+    "Faço aniversário em 4 de julho, com churrasco e fogos.",
+    3
+   ],
+   [
+    "Neil Armstrong e Buzz Aldrin são astronautas meus.",
+    3
+   ],
+   [
+    "Meu tio mais famoso usa cartola, tem barbicha branca e se chama Sam.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/United_States",
+   "https://en.wikipedia.org/wiki/Santa_Claus,_Indiana",
+   "https://en.wikipedia.org/wiki/Statue_of_Liberty"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-062",
+  "cat": "lugar",
+  "r": "Brasil",
+  "ac": [
+   "Brasil",
+   "O Brasil",
+   "Brazil",
+   "República Federativa do Brasil"
+  ],
+  "tema": "país",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Meu povo toma banho todo dia e estranha quem não toma.",
+    1
+   ],
+   [
+    "Tenho mais de um fuso horário, mas quase todo mundo só lembra do da capital.",
+    1
+   ],
+   [
+    "Muito estrangeiro erra o nome da minha capital.",
+    1
+   ],
+   [
+    "Em mim, quem diz que já está indo embora leva mais meia hora no portão.",
+    1
+   ],
+   [
+    "Tenho tanta família de origem japonesa que pastel e sushi dividem a mesma feira.",
+    1
+   ],
+   [
+    "Num mesmo dia de julho, tem canto meu com geada e canto meu com praia cheia.",
+    1
+   ],
+   [
+    "Tenho uma cidade chamada Não-Me-Toque.",
+    2
+   ],
+   [
+    "Minha tomada de três pinos faz turista do mundo todo procurar adaptador.",
+    2
+   ],
+   [
+    "Em mim, pizza pode vir com milho, com estrogonofe e até com chocolate.",
+    2
+   ],
+   [
+    "Meio mundo toma café plantado em mim.",
+    2
+   ],
+   [
+    "Já tive imperador chamado Pedro, e o filho dele também.",
+    2
+   ],
+   [
+    "Minha bandeira tem um céu estrelado com uma faixa escrita no meio.",
+    2
+   ],
+   [
+    "Estrangeiro acha que tenho macaco solto na rua, e de vez em quando tem mesmo.",
+    2
+   ],
+   [
+    "Tenho samba, feijoada e frevo no mesmo pacote.",
+    3
+   ],
+   [
+    "Encosto em quase todos os países da América do Sul.",
+    3
+   ],
+   [
+    "Pode conferir na carteira: o meu dinheiro é real.",
+    3
+   ],
+   [
+    "Uma árvore que dava tinta vermelha tem o mesmo nome que eu.",
+    3
+   ],
+   [
+    "Ganhei a Copa em 1958, 1962, 1970, 1994 e 2002.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Brazil",
+   "https://pt.wikipedia.org/wiki/Curitiba",
+   "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-063",
+  "cat": "lugar",
+  "r": "Argentina",
+  "ac": [
+   "Argentina",
+   "A Argentina",
+   "República Argentina"
+  ],
+  "tema": "país",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Tenho selva, deserto, vinhedo e geleira no mesmo mapa.",
+    1
+   ],
+   [
+    "Uma filha minha virou rainha na Europa.",
+    1
+   ],
+   [
+    "Manda a minha tradição: dia 29 do mês é dia de nhoque.",
+    1
+   ],
+   [
+    "No meu sul, pinguim e baleia são atração turística.",
+    1
+   ],
+   [
+    "Meu Dia do Inventor homenageia o pai da caneta esferográfica, que veio morar em mim.",
+    1
+   ],
+   [
+    "Meu povo fala com as mãos e discute política no café.",
+    1
+   ],
+   [
+    "Nas minhas praças, tem casal dançando tango por gorjeta.",
+    2
+   ],
+   [
+    "Doce de leite é assunto sério em mim: vai no pão, na panqueca e entre dois biscoitos.",
+    2
+   ],
+   [
+    "Uma cidade minha vive de se anunciar como o fim do mundo, com trenzinho e tudo.",
+    2
+   ],
+   [
+    "Uma geleira minha ficou famosa por soltar blocos de gelo com estrondo, na frente dos turistas.",
+    2
+   ],
+   [
+    "O Aconcágua, gigante dos Andes, fica em mim.",
+    2
+   ],
+   [
+    "Tenho fama de churrasco, mas pizza e macarrão vão à minha mesa tanto quanto a carne.",
+    2
+   ],
+   [
+    "Che é a palavra que meu povo usa para chamar qualquer um.",
+    2
+   ],
+   [
+    "Meu nome vem da palavra latina para prata.",
+    2
+   ],
+   [
+    "Divido com o Brasil as Cataratas do Iguaçu.",
+    3
+   ],
+   [
+    "Levantei a taça da Copa do Mundo em 1978, 1986 e 2022.",
+    3
+   ],
+   [
+    "Brasileiro torce contra mim até em par ou ímpar.",
+    3
+   ],
+   [
+    "Minha bandeira é azul-clara e branca, com um sol de rostinho bem no meio.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Argentina",
+   "https://en.wikipedia.org/wiki/L%C3%A1szl%C3%B3_B%C3%ADr%C3%B3",
+   "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup",
+   "https://en.wikipedia.org/wiki/Argentine_cuisine"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-064",
+  "cat": "lugar",
+  "r": "Paraguai",
+  "ac": [
+   "Paraguai",
+   "O Paraguai",
+   "Paraguay",
+   "República do Paraguai"
+  ],
+  "tema": "país",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Fico no miolo do continente, cercado de vizinhos por todos os lados.",
+    1
+   ],
+   [
+    "Meus rios fazem o papel do mar que eu não tenho.",
+    1
+   ],
+   [
+    "Meu povo mistura espanhol e guarani na mesma conversa.",
+    1
+   ],
+   [
+    "Num canto seco e quase vazio do meu mapa, há colônias onde se fala alemão.",
+    1
+   ],
+   [
+    "Tenho uma renda cujo nome quer dizer teia de aranha.",
+    1
+   ],
+   [
+    "Em mim, harpa não é coisa de anjo: é instrumento de festa.",
+    1
+   ],
+   [
+    "Minha bandeira tem um desenho na frente e outro atrás.",
+    2
+   ],
+   [
+    "A planta que virou o adoçante estévia é nativa das minhas terras.",
+    2
+   ],
+   [
+    "Meu mate é gelado e se chama tereré.",
+    2
+   ],
+   [
+    "Chipa quentinha, vendida até dentro do ônibus, é lanche clássico meu.",
+    2
+   ],
+   [
+    "A guarânia, ritmo romântico que o sertanejo adotou, é minha.",
+    2
+   ],
+   [
+    "O goleiro Chilavert, que fazia gol de falta, nasceu em mim.",
+    2
+   ],
+   [
+    "Muito brasileiro atravessa a fronteira só para encher a sacola em mim.",
+    2
+   ],
+   [
+    "Minha sopa mais famosa é sólida: dá para cortar com faca.",
+    3
+   ],
+   [
+    "No futebol, time que dispara na frente e depois cansa leva fama de cavalo meu.",
+    3
+   ],
+   [
+    "Divido com o Brasil a usina de Itaipu.",
+    3
+   ],
+   [
+    "Quem sai de Foz do Iguaçu pela Ponte da Amizade chega em mim.",
+    3
+   ],
+   [
+    "Assunção é a minha capital.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Paraguay",
+   "https://www.hoy.com.py/especiales/el-doble-feriado-del-14-y-15-de-mayo-la-historia-detras-de-como-antes-era-de-un-solo-dia"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-065",
+  "cat": "lugar",
+  "r": "Portugal",
+  "ac": [
+   "Portugal",
+   "República Portuguesa"
+  ],
+  "tema": "país",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Por terra, tenho um vizinho só.",
+    1
+   ],
+   [
+    "Minhas calçadas de pedrinha preta e branca fizeram escola no Brasil.",
+    1
+   ],
+   [
+    "Tenho bonde amarelo que sobe ladeira.",
+    1
+   ],
+   [
+    "Numa praia minha, surfista desce onda da altura de um prédio.",
+    1
+   ],
+   [
+    "Tenho uma biblioteca antiga em que morcegos protegem os livros, comendo os insetos.",
+    1
+   ],
+   [
+    "Meu sanduíche mais exagerado vem coberto de queijo e afogado em molho.",
+    1
+   ],
+   [
+    "Meu fado é triste até em dia de festa.",
+    2
+   ],
+   [
+    "Uma princesa minha casou com um rei inglês e leva a fama de ter popularizado o chá por lá.",
+    2
+   ],
+   [
+    "Barriga de freira e papo de anjo são doces meus.",
+    2
+   ],
+   [
+    "Em mim, parece haver uma receita de bacalhau para cada dia do ano.",
+    2
+   ],
+   [
+    "Um galo preto de crista vermelha, todo pintado de corações, é minha lembrancinha clássica.",
+    2
+   ],
+   [
+    "Açores e Madeira são ilhas minhas.",
+    2
+   ],
+   [
+    "Silva, Santos, Oliveira e Pereira embarcaram de mim para o mundo.",
+    2
+   ],
+   [
+    "Ganhei uma Eurocopa na casa da França.",
+    2
+   ],
+   [
+    "Em mim, trem é comboio, ônibus é autocarro e celular é telemóvel.",
+    3
+   ],
+   [
+    "Meus jogadores de futebol entram em campo de camisola, e ninguém estranha.",
+    3
+   ],
+   [
+    "Cristiano Ronaldo nasceu numa ilha minha.",
+    3
+   ],
+   [
+    "No Brasil, a fama é que todo dono de padaria veio de mim.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Portugal",
+   "https://en.wikipedia.org/wiki/Ukulele",
+   "https://en.wikipedia.org/wiki/Joanina_Library",
+   "https://en.wikipedia.org/wiki/Catherine_of_Braganza"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-066",
+  "cat": "lugar",
+  "r": "Inglaterra",
+  "ac": [
+   "Inglaterra",
+   "A Inglaterra",
+   "England"
+  ],
+  "tema": "país",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Em mim, o volante fica do lado direito do carro.",
+    1
+   ],
+   [
+    "Os romanos ergueram um muro que me atravessa de um lado ao outro, bem no norte.",
+    1
+   ],
+   [
+    "Todo ano, numa ladeira minha, gente rola morro abaixo correndo atrás de um queijo.",
+    1
+   ],
+   [
+    "Não tenho hino oficial só meu: canto o da família.",
+    1
+   ],
+   [
+    "Meu café da manhã tradicional leva feijão com molho de tomate.",
+    1
+   ],
+   [
+    "Comigo, o jeito mais seguro de puxar conversa é falar do tempo.",
+    1
+   ],
+   [
+    "Uma cidadezinha minha deu nome a um conde, e o conde deu nome ao sanduíche.",
+    2
+   ],
+   [
+    "No meu torneio de tênis mais famoso, joga-se de branco, e a plateia come morango com creme.",
+    2
+   ],
+   [
+    "São Jorge é o meu padroeiro.",
+    2
+   ],
+   [
+    "Na lenda, Robin Hood se escondia numa floresta minha.",
+    2
+   ],
+   [
+    "Minha seleção ganhou fama de cair nos pênaltis.",
+    2
+   ],
+   [
+    "Fui eu que pus no papel as regras do futebol.",
+    2
+   ],
+   [
+    "Romeu e Julieta são italianos, mas o autor deles nasceu em mim.",
+    2
+   ],
+   [
+    "Divido minha ilha com a Escócia e com o País de Gales.",
+    3
+   ],
+   [
+    "Minha bandeira é só uma cruz vermelha num fundo branco.",
+    3
+   ],
+   [
+    "Ganhei uma Copa do Mundo jogando em casa.",
+    3
+   ],
+   [
+    "Leões enfeitam o escudo da minha seleção.",
+    3
+   ],
+   [
+    "Manchester e Liverpool são cidades minhas que vivem brigando na bola.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/England",
+   "https://en.wikipedia.org/wiki/Hadrian%27s_Wall",
+   "https://en.wikipedia.org/wiki/Coton_in_the_Elms"
+  ],
+  "nota": ""
+ }
+]

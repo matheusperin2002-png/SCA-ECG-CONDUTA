@@ -1,0 +1,621 @@
+[
+ {
+  "id": "b2-a1-01",
+  "cat": "ano",
+  "r": "1776",
+  "ac": [
+   "1776",
+   "mil setecentos e setenta e seis",
+   "mil e setecentos e setenta e seis",
+   "mil setecentos setenta e seis",
+   "setenta e seis",
+   "76",
+   "em 76",
+   "em 1776",
+   "o ano de 1776",
+   "ano de 1776",
+   "ano 1776"
+  ],
+  "tema": "ano marcante",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Treze colônias da América do Norte declararam independência da Grã-Bretanha.",
+    3
+   ],
+   [
+    "Minha data está gravada, em algarismos romanos, na placa que a Estátua da Liberdade segura.",
+    3
+   ],
+   [
+    "Em julho de 2026, os Estados Unidos completaram 250 anos, contados a partir de mim.",
+    3
+   ],
+   [
+    "Faltavam 46 anos para Dom Pedro dar o grito às margens do Ipiranga.",
+    3
+   ],
+   [
+    "Adam Smith publicou A Riqueza das Nações, clássico da economia.",
+    2
+   ],
+   [
+    "As primeiras máquinas a vapor de James Watt entraram em serviço, e a indústria tomou embalo.",
+    2
+   ],
+   [
+    "O capitão James Cook zarpou da Inglaterra para sua terceira viagem pelo Pacífico.",
+    2
+   ],
+   [
+    "Soldados espanhóis fundaram o forte que deu origem a São Francisco, na Califórnia.",
+    2
+   ],
+   [
+    "Buenos Aires virou capital de um vice-reino espanhol novinho em folha.",
+    2
+   ],
+   [
+    "George Washington atravessou um rio gelado na noite de Natal para pegar o inimigo de surpresa.",
+    2
+   ],
+   [
+    "Em Moscou, nasceu a companhia de teatro que daria no famoso Bolshoi.",
+    2
+   ],
+   [
+    "Portugal tirou os espanhóis da vila de Rio Grande, no sul do Brasil.",
+    2
+   ],
+   [
+    "Meus algarismos somam 21.",
+    2
+   ],
+   [
+    "Nasceu o escritor alemão que inventou a história do Quebra-Nozes.",
+    1
+   ],
+   [
+    "Nasceu Avogadro, aquele do número gigante das aulas de química.",
+    1
+   ],
+   [
+    "Mozart, com vinte anos, estreou em Salzburgo uma serenata feita para um casamento.",
+    1
+   ],
+   [
+    "O Brasil era colônia de Portugal, e a capital já era o Rio de Janeiro.",
+    1
+   ],
+   [
+    "Sou ano bissexto e comecei numa segunda-feira.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/1776",
+   "https://en.wikipedia.org/wiki/Statue_of_Liberty",
+   "https://en.wikipedia.org/wiki/Bolshoi_Theatre",
+   "https://en.wikipedia.org/wiki/Spanish%E2%80%93Portuguese_War_(1776%E2%80%931777)",
+   "https://en.wikipedia.org/wiki/Serenade_No._7_(Mozart)",
+   "https://en.wikipedia.org/wiki/Watt_steam_engine",
+   "https://en.wikipedia.org/wiki/Capitals_of_Brazil"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-a1-02",
+  "cat": "ano",
+  "r": "1889",
+  "ac": [
+   "1889",
+   "mil oitocentos e oitenta e nove",
+   "mil e oitocentos e oitenta e nove",
+   "mil oitocentos oitenta e nove",
+   "em 1889",
+   "o ano de 1889",
+   "ano de 1889",
+   "ano 1889"
+  ],
+  "tema": "ano marcante",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "O Rio dançou no baile da Ilha Fiscal, e seis dias depois o Império acabou.",
+    3
+   ],
+   [
+    "Paris inaugurou a Torre Eiffel.",
+    3
+   ],
+   [
+    "Dom Pedro II e a família embarcaram para o exílio na Europa.",
+    3
+   ],
+   [
+    "O Brasil ganhou a bandeira com estrelas e a frase Ordem e Progresso.",
+    3
+   ],
+   [
+    "Abriu no Japão uma fábrica de baralhos que, muito depois, criaria o Super Mario.",
+    2
+   ],
+   [
+    "Van Gogh pintou A Noite Estrelada.",
+    2
+   ],
+   [
+    "Militares fundaram a colônia que viraria Foz do Iguaçu.",
+    2
+   ],
+   [
+    "Juiz de Fora inaugurou a primeira grande hidrelétrica da América do Sul.",
+    2
+   ],
+   [
+    "O Moulin Rouge, cabaré do moinho vermelho, abriu as portas em Paris.",
+    2
+   ],
+   [
+    "Uma repórter americana saiu de Nova York para bater, de verdade, a volta ao mundo do livro de Júlio Verne.",
+    2
+   ],
+   [
+    "Nasceu em Goiás a doceira e poeta Cora Coralina.",
+    2
+   ],
+   [
+    "Nasceu em Londres o menino que faria o cinema rir de bengala e chapéu-coco.",
+    2
+   ],
+   [
+    "Meus algarismos somam 26.",
+    2
+   ],
+   [
+    "Um salão de São Francisco ligou uma máquina que tocava música em troca de moeda.",
+    1
+   ],
+   [
+    "Saiu em Nova York o primeiro número do Wall Street Journal, jornal de finanças.",
+    1
+   ],
+   [
+    "Nasceu Edwin Hubble, o astrônomo que daria nome a um telescópio espacial.",
+    1
+   ],
+   [
+    "Abri numa terça-feira e fechei em outra.",
+    1
+   ],
+   [
+    "Sou ímpar e primo: só dá para me dividir por um e por mim mesmo.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/1889",
+   "https://pt.wikipedia.org/wiki/Baile_da_Ilha_Fiscal",
+   "https://pt.wikipedia.org/wiki/Bandeira_do_Brasil",
+   "https://pt.wikipedia.org/wiki/Foz_do_Igua%C3%A7u",
+   "https://pt.wikipedia.org/wiki/Usina_Hidrel%C3%A9trica_de_Marmelos",
+   "https://pt.wikipedia.org/wiki/Cora_Coralina"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-a1-03",
+  "cat": "ano",
+  "r": "1896",
+  "ac": [
+   "1896",
+   "mil oitocentos e noventa e seis",
+   "mil e oitocentos e noventa e seis",
+   "mil oitocentos noventa e seis",
+   "em 1896",
+   "o ano de 1896",
+   "ano de 1896",
+   "ano 1896"
+  ],
+  "tema": "ano marcante",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Atenas recebeu a primeira Olimpíada da era moderna.",
+    3
+   ],
+   [
+    "Manaus inaugurou o Teatro Amazonas em pleno 31 de dezembro.",
+    3
+   ],
+   [
+    "O Brasil viu cinema pela primeira vez, numa sala da Rua do Ouvidor, no Rio.",
+    3
+   ],
+   [
+    "Começou no sertão da Bahia a Guerra de Canudos.",
+    3
+   ],
+   [
+    "Campeão olímpico ganhou medalha de prata e ramo de oliveira, porque de ouro não havia.",
+    2
+   ],
+   [
+    "Um carregador de água grego venceu a maratona e virou herói do país.",
+    2
+   ],
+   [
+    "Um inglês levou multa por excesso de velocidade: estava a treze quilômetros por hora.",
+    2
+   ],
+   [
+    "Henry Ford terminou seu primeiro carro, montado sobre rodas de bicicleta.",
+    2
+   ],
+   [
+    "Vim 8 anos depois da Lei Áurea.",
+    2
+   ],
+   [
+    "Machado de Assis foi aclamado presidente da Academia Brasileira de Letras, que estava nascendo.",
+    2
+   ],
+   [
+    "Um físico francês descobriu a radioatividade.",
+    2
+   ],
+   [
+    "Depois de mim, o Brasil ficou oito anos sem ver um 29 de fevereiro.",
+    2
+   ],
+   [
+    "Meus algarismos somam 24.",
+    2
+   ],
+   [
+    "A ópera La Bohème estreou em Turim, na Itália.",
+    1
+   ],
+   [
+    "Nasceu o escritor americano que criaria O Grande Gatsby.",
+    1
+   ],
+   [
+    "Glasgow, na Escócia, abriu um metrô que anda em círculo.",
+    1
+   ],
+   [
+    "Estreou na Alemanha a música que, décadas depois, abriria o filme 2001: Uma Odisseia no Espaço.",
+    1
+   ],
+   [
+    "Meu Natal caiu numa sexta-feira.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/1896",
+   "https://en.wikipedia.org/wiki/1896_Summer_Olympics",
+   "https://pt.wikipedia.org/wiki/Teatro_Amazonas",
+   "https://pt.wikipedia.org/wiki/Cinema_do_Brasil",
+   "https://pt.wikipedia.org/wiki/Guerra_de_Canudos",
+   "https://pt.wikipedia.org/wiki/Academia_Brasileira_de_Letras",
+   "https://en.wikipedia.org/wiki/Ford_Quadricycle"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-a1-04",
+  "cat": "ano",
+  "r": "1917",
+  "ac": [
+   "1917",
+   "mil novecentos e dezessete",
+   "mil e novecentos e dezessete",
+   "mil novecentos dezessete",
+   "dezessete",
+   "17",
+   "em 17",
+   "em 1917",
+   "o ano de 1917",
+   "ano de 1917",
+   "ano 1917"
+  ],
+  "tema": "ano marcante",
+  "v": 0,
+  "dif": 3,
+  "d": [
+   [
+    "Nicolau II deixou o trono, e a Rússia ficou sem czar.",
+    3
+   ],
+   [
+    "Três crianças contaram ter visto Nossa Senhora num campo de Fátima, em Portugal.",
+    3
+   ],
+   [
+    "O Brasil entrou na Primeira Guerra Mundial, em outubro.",
+    3
+   ],
+   [
+    "Pelo Telefone, samba registrado por Donga, foi sucesso no Carnaval.",
+    3
+   ],
+   [
+    "Anita Malfatti abriu em São Paulo uma exposição de pintura moderna que deu o que falar.",
+    2
+   ],
+   [
+    "Uma greve geral parou São Paulo em julho.",
+    2
+   ],
+   [
+    "Nasceram John Kennedy, futuro presidente americano, e Jânio Quadros, futuro presidente do Brasil.",
+    2
+   ],
+   [
+    "A família real britânica trocou o nome alemão por Windsor.",
+    2
+   ],
+   [
+    "Um mictório foi inscrito como obra numa exposição de Nova York e deu fama a Marcel Duchamp.",
+    2
+   ],
+   [
+    "Os Estados Unidos entraram na Primeira Guerra Mundial, no mês de abril.",
+    2
+   ],
+   [
+    "Uma banda americana lançou o que é considerado o primeiro disco de jazz.",
+    2
+   ],
+   [
+    "A Finlândia declarou sua independência.",
+    2
+   ],
+   [
+    "Meus algarismos somam 18.",
+    2
+   ],
+   [
+    "Nasceu a cantora americana Ella Fitzgerald.",
+    1
+   ],
+   [
+    "Chegaram aos cinemas do Japão os primeiros desenhos animados feitos por lá.",
+    1
+   ],
+   [
+    "Foi fundado o Toluca, time de futebol do México.",
+    1
+   ],
+   [
+    "Meu 31 de dezembro caiu em dia de voltar ao batente: segunda-feira.",
+    1
+   ],
+   [
+    "Sou ímpar, e dá para me dividir por nove sem sobrar nada.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/1917",
+   "https://pt.wikipedia.org/wiki/Pelo_Telefone",
+   "https://en.wikipedia.org/wiki/Brazil_during_World_War_I",
+   "https://pt.wikipedia.org/wiki/Anita_Malfatti",
+   "https://pt.wikipedia.org/wiki/Greve_geral_de_1917",
+   "https://en.wikipedia.org/wiki/Fountain_(Duchamp)",
+   "https://agenciabrasil.ebc.com.br/cultura/noticia/2016-11/primeiro-samba-faz-hoje-100-anos-e-ganha-exposicao-na-biblioteca-nacional"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-a1-05",
+  "cat": "ano",
+  "r": "1918",
+  "ac": [
+   "1918",
+   "mil novecentos e dezoito",
+   "mil e novecentos e dezoito",
+   "mil novecentos dezoito",
+   "dezoito",
+   "18",
+   "em 18",
+   "em 1918",
+   "o ano de 1918",
+   "ano de 1918",
+   "ano 1918"
+  ],
+  "tema": "ano marcante",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Um acordo assinado num vagão de trem, na França, calou os canhões da Primeira Guerra Mundial.",
+    3
+   ],
+   [
+    "A gripe espanhola chegou ao Brasil e fechou escolas e cinemas.",
+    3
+   ],
+   [
+    "Monteiro Lobato lançou Urupês, o livro do Jeca Tatu.",
+    3
+   ],
+   [
+    "O Brasil mandou uma missão de médicos à França, em plena Primeira Guerra Mundial.",
+    3
+   ],
+   [
+    "Nasceu Nelson Mandela, futuro presidente da África do Sul.",
+    2
+   ],
+   [
+    "A Polônia voltou ao mapa, depois de 123 anos repartida entre os vizinhos.",
+    2
+   ],
+   [
+    "A maioria das britânicas com mais de trinta anos ganhou o direito de votar.",
+    2
+   ],
+   [
+    "O imperador da Alemanha largou o trono e foi morar na Holanda.",
+    2
+   ],
+   [
+    "Um selo americano saiu com o avião de cabeça para baixo e virou sonho de colecionador.",
+    2
+   ],
+   [
+    "O primeiro filme de Tarzan chegou aos cinemas dos Estados Unidos.",
+    2
+   ],
+   [
+    "Foi fundado no Ceará o Fortaleza, o time que tem um leão como mascote.",
+    2
+   ],
+   [
+    "Nasceu a Tchecoslováquia, país que décadas depois se dividiria em dois.",
+    2
+   ],
+   [
+    "Meus algarismos somam 19.",
+    2
+   ],
+   [
+    "Nasceu Sam Walton, o americano que fundaria o Walmart.",
+    1
+   ],
+   [
+    "Nasceu a escritora Lygia Fagundes Telles.",
+    1
+   ],
+   [
+    "A Islândia virou país soberano, mas dividindo o rei com a Dinamarca.",
+    1
+   ],
+   [
+    "Fui de terça a terça, do primeiro ao derradeiro dia.",
+    1
+   ],
+   [
+    "Sou par, não sou bissexto, e dá para me dividir por sete.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/1918",
+   "https://en.wikipedia.org/wiki/Brazil_during_World_War_I",
+   "https://pt.wikipedia.org/wiki/Gripe_espanhola",
+   "https://en.wikipedia.org/wiki/Inverted_Jenny",
+   "https://en.wikipedia.org/wiki/Tarzan_of_the_Apes_(1918_film)",
+   "https://www.saopaulo.sp.leg.br/apartes/a-gripe-que-derrubou-sao-paulo/",
+   "https://pt.wikipedia.org/wiki/1918",
+   "https://pt.wikipedia.org/wiki/Urup%C3%AAs_(livro)"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-a1-06",
+  "cat": "ano",
+  "r": "1922",
+  "ac": [
+   "1922",
+   "mil novecentos e vinte e dois",
+   "mil e novecentos e vinte e dois",
+   "mil novecentos vinte e dois",
+   "em 1922",
+   "o ano de 1922",
+   "ano de 1922",
+   "ano 1922"
+  ],
+  "tema": "ano marcante",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "A Semana de Arte Moderna agitou o Theatro Municipal de São Paulo, entre aplausos e vaias.",
+    3
+   ],
+   [
+    "Um arqueólogo inglês achou no Egito a tumba de Tutancâmon.",
+    3
+   ],
+   [
+    "O Brasil festejou cem anos de independência.",
+    3
+   ],
+   [
+    "O presidente Epitácio Pessoa discursou na primeira transmissão oficial de rádio do Brasil.",
+    3
+   ],
+   [
+    "Nasceu a União Soviética, na antevéspera do Ano-Novo.",
+    2
+   ],
+   [
+    "Mussolini chegou ao governo da Itália.",
+    2
+   ],
+   [
+    "A letra do Hino Nacional virou oficial, na véspera do Sete de Setembro.",
+    2
+   ],
+   [
+    "Uma dupla de portugueses foi de avião de Lisboa ao Rio de Janeiro, e a viagem demorou mais de 60 dias.",
+    2
+   ],
+   [
+    "Vim 33 anos depois do fim do Império no Brasil.",
+    2
+   ],
+   [
+    "Nasceu Stan Lee, o senhor de óculos que fazia ponta nos filmes da Marvel.",
+    2
+   ],
+   [
+    "Nosferatu, o vampiro careca do cinema mudo, estreou em Berlim.",
+    2
+   ],
+   [
+    "Em Toronto, no Canadá, a insulina começou a tratar quem tem diabetes.",
+    2
+   ],
+   [
+    "Meus algarismos somam 14.",
+    2
+   ],
+   [
+    "Foi criada em Londres a BBC, que começaria no rádio e iria para a televisão.",
+    1
+   ],
+   [
+    "Nasceu José Saramago, que ganharia um Nobel escrevendo em português.",
+    1
+   ],
+   [
+    "Nasceu a menina que faria a Dorothy de O Mágico de Oz no cinema.",
+    1
+   ],
+   [
+    "A Itália abriu o autódromo de Monza.",
+    1
+   ],
+   [
+    "Comecei e terminei em dia de macarronada: domingo.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/1922",
+   "https://pt.wikipedia.org/wiki/Semana_de_Arte_Moderna",
+   "https://pt.wikipedia.org/wiki/Hino_Nacional_Brasileiro",
+   "https://en.wikipedia.org/wiki/First_aerial_crossing_of_the_South_Atlantic",
+   "https://www.al.sp.gov.br/noticia/?id=270030"
+  ],
+  "nota": ""
+ }
+]

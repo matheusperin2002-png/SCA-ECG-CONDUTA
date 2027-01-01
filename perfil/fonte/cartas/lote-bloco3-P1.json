@@ -1,0 +1,588 @@
+[
+ {
+  "id": "b3-049",
+  "cat": "lugar",
+  "r": "Japão",
+  "ac": [
+   "Japão",
+   "Japao",
+   "O Japão",
+   "Japan",
+   "Nippon",
+   "Nihon",
+   "Sol Nascente",
+   "Terra do Sol Nascente",
+   "Império do Japão",
+   "Nipon"
+  ],
+  "tema": "país",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Para chegar a mim, só de avião ou de navio.",
+    1
+   ],
+   [
+    "Tenho mais de cem vulcões ativos.",
+    1
+   ],
+   [
+    "Nas minhas casas, o sapato fica na entrada, e ninguém discute.",
+    1
+   ],
+   [
+    "Aqui, os carros andam do lado esquerdo da rua.",
+    1
+   ],
+   [
+    "Tenho um feriado só para o mar e outro só para a montanha.",
+    1
+   ],
+   [
+    "Em muitas escolas minhas, são os próprios alunos que varrem a sala.",
+    1
+   ],
+   [
+    "Meus gibis parecem começar pelo fim: lê-se da direita para a esquerda.",
+    2
+   ],
+   [
+    "O macarrão instantâneo, salvação de todo estudante, nasceu aqui em 1958.",
+    2
+   ],
+   [
+    "Aqui se cultiva melancia quadrada, boa para enfeitar e ruim para comer.",
+    2
+   ],
+   [
+    "Fazer barulho ao tomar sopa de macarrão, aqui, não é falta de educação.",
+    2
+   ],
+   [
+    "A máquina de karaokê foi inventada aqui, para azar de muito vizinho.",
+    2
+   ],
+   [
+    "Tenho imperador, mas quem governa é o primeiro-ministro.",
+    2
+   ],
+   [
+    "Zico já foi técnico da minha seleção.",
+    2
+   ],
+   [
+    "Meu trem-bala corre desde 1964.",
+    2
+   ],
+   [
+    "Minha bandeira é uma bola vermelha no meio de um pano branco.",
+    3
+   ],
+   [
+    "O navio Kasato Maru saiu de mim e trouxe famílias para trabalhar no Brasil.",
+    3
+   ],
+   [
+    "Na Copa do Mundo, minha torcida fica na arquibancada depois do jogo para catar o lixo.",
+    3
+   ],
+   [
+    "Samurai, ninja e sumô fazem parte da minha história.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Japan",
+   "https://en.wikipedia.org/wiki/Etiquette_in_Japan"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-050",
+  "cat": "lugar",
+  "r": "China",
+  "ac": [
+   "China",
+   "A China",
+   "República Popular da China",
+   "China Popular",
+   "China continental",
+   "RPC",
+   "Zhongguo"
+  ],
+  "tema": "país",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Faço fronteira com catorze países.",
+    1
+   ],
+   [
+    "Aqui, dar relógio de parede de presente pega muito mal.",
+    1
+   ],
+   [
+    "Muita gente minha bebe água quente pura, até no verão.",
+    1
+   ],
+   [
+    "Tenho praia tropical numa ponta e deserto gelado na outra.",
+    1
+   ],
+   [
+    "Para o meu povo, vermelho é a cor da sorte e da festa.",
+    1
+   ],
+   [
+    "Na minha língua, meu nome quer dizer país do meio.",
+    2
+   ],
+   [
+    "Aqui, a festa grande do ano novo não cai em primeiro de janeiro.",
+    2
+   ],
+   [
+    "Os fogos de artifício que assustam o cachorro são invenção minha.",
+    2
+   ],
+   [
+    "No meu horóscopo, cada ano é de um bicho.",
+    2
+   ],
+   [
+    "Uma lenda minha conta que o chá nasceu quando folhas caíram na água quente do imperador.",
+    2
+   ],
+   [
+    "Aqui, dragão não é vilão: traz chuva e boa sorte.",
+    2
+   ],
+   [
+    "Para ler o jornal aqui, não basta um abecedário: são milhares de desenhinhos para decorar.",
+    2
+   ],
+   [
+    "Procure a etiqueta do brinquedo ou do carregador: é bem capaz de eu estar lá.",
+    2
+   ],
+   [
+    "O papel e a bússola são invenções minhas.",
+    2
+   ],
+   [
+    "Minha bandeira é vermelha, com estrelas amarelas no canto.",
+    3
+   ],
+   [
+    "Um exército inteiro de barro ficou enterrado em mim por séculos.",
+    3
+   ],
+   [
+    "Por aqui, oito dá sorte, e muita gente quer o telefone cheio dele.",
+    3
+   ],
+   [
+    "A lenda de Mulan, a moça que se alistou no lugar do pai, é daqui.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/China",
+   "https://www.scmp.com/lifestyle/chinese-culture/article/3316324/gifts-you-must-avoid-giving-chinese-culture-clocks-and-shoes-pears-and-why",
+   "https://www.history.com/articles/toilet-paper-hygiene-ancient-rome-china"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-051",
+  "cat": "lugar",
+  "r": "Índia",
+  "ac": [
+   "Índia",
+   "India",
+   "A Índia",
+   "República da Índia",
+   "Bharat",
+   "Hindustão",
+   "Indostão",
+   "Hindustan"
+  ],
+  "tema": "país",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Vaca passeando na rua, em mim, não espanta ninguém.",
+    1
+   ],
+   [
+    "Minha fruta nacional é a manga.",
+    1
+   ],
+   [
+    "À mesa, aqui, é comum comer com a mão, de preferência a direita.",
+    1
+   ],
+   [
+    "Todo ano, uma temporada de chuva forte manda na minha lavoura.",
+    1
+   ],
+   [
+    "A palavra xampu saiu de uma língua minha e tinha a ver com massagem.",
+    1
+   ],
+   [
+    "Falo tantas línguas que dois vizinhos meus podem não se entender.",
+    2
+   ],
+   [
+    "Os algarismos que você usa levam fama de árabes, mas nasceram aqui.",
+    2
+   ],
+   [
+    "Aqui, balançar a cabeça de um lado para o outro pode querer dizer sim.",
+    2
+   ],
+   [
+    "Em 1996, o McDonald's abriu aqui sem nenhum hambúrguer de vaca no cardápio.",
+    2
+   ],
+   [
+    "Um pedaço meu, Goa, já foi de Portugal.",
+    2
+   ],
+   [
+    "Na traseira dos meus caminhões, é comum vir pintado um pedido para buzinar.",
+    2
+   ],
+   [
+    "Em 2014, cheguei à órbita de Marte logo na primeira tentativa.",
+    2
+   ],
+   [
+    "A ioga nasceu aqui, muito antes de virar foto na praia.",
+    2
+   ],
+   [
+    "O críquete, um esporte que lembra o bets, deixa as minhas ruas vazias em dia de jogo.",
+    2
+   ],
+   [
+    "Uma novela passada em mim fez o Brasil inteiro repetir are baba.",
+    3
+   ],
+   [
+    "Tenho uma festa em que todo mundo joga pó colorido em todo mundo.",
+    3
+   ],
+   [
+    "Minha bandeira é laranja, branca e verde, com uma roda azul no meio.",
+    3
+   ],
+   [
+    "O sári é roupa minha, e o pontinho pintado no meio da testa é costume daqui.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/India",
+   "https://csmonitor.com/1996/1017/101796.intl.intl.4.html"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-052",
+  "cat": "lugar",
+  "r": "Coreia do Sul",
+  "ac": [
+   "Coreia do Sul",
+   "Coréia do Sul",
+   "A Coreia do Sul",
+   "Coreia",
+   "Coréia",
+   "Corea do Sul",
+   "Corea",
+   "República da Coreia",
+   "South Korea",
+   "Korea",
+   "Hanguk",
+   "Korea do Sul"
+  ],
+  "tema": "país",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Por terra, só faço fronteira com um vizinho.",
+    1
+   ],
+   [
+    "Boa parte de mim é montanha, e fazer trilha é mania nacional.",
+    1
+   ],
+   [
+    "Escrever o nome de alguém com caneta vermelha, aqui, é superstição de azar.",
+    1
+   ],
+   [
+    "Entregar as coisas com as duas mãos, aqui, é sinal de respeito.",
+    1
+   ],
+   [
+    "Uma velha crença daqui diz que dormir com o ventilador ligado faz mal.",
+    1
+   ],
+   [
+    "Minha comida tem tanta pimenta que turista pede água cedo.",
+    2
+   ],
+   [
+    "No dia do vestibular, avião não decola na hora da prova de escuta de inglês.",
+    2
+   ],
+   [
+    "Meus cremes de rosto fazem fila em loja do mundo inteiro.",
+    2
+   ],
+   [
+    "A moda de ver gente comendo um banquete em vídeo nasceu aqui.",
+    2
+   ],
+   [
+    "Numa ilha minha, vovós mergulham sem cilindro para catar frutos do mar.",
+    2
+   ],
+   [
+    "O mascote da minha Olimpíada era um tigrinho simpático.",
+    2
+   ],
+   [
+    "Dividi com o Japão a Copa em que o Brasil foi penta.",
+    2
+   ],
+   [
+    "Um rei meu criou o alfabeto que eu uso, e a invenção ganhou até feriado.",
+    2
+   ],
+   [
+    "Meu chute virou esporte olímpico: o taekwondo.",
+    2
+   ],
+   [
+    "Minha bandeira tem uma bola metade vermelha, metade azul, cercada de tracinhos pretos.",
+    3
+   ],
+   [
+    "Uma série minha fez o mundo ter medo de brincar de Batatinha Frita, Um, Dois, Três.",
+    3
+   ],
+   [
+    "Saíram de mim o BTS e o Blackpink, que já lotaram estádio pelo mundo todo.",
+    3
+   ],
+   [
+    "Hyundai, Kia e LG nasceram aqui.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/South_Korea",
+   "https://www.koreajoongangdaily.com/2022/10/15/why/Korea-superstitions-beliefs/20221015070009332.html",
+   "https://www.rte.ie/news/world/2023/1116/1416793-south-korea-exams"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-053",
+  "cat": "lugar",
+  "r": "Austrália",
+  "ac": [
+   "Austrália",
+   "Australia",
+   "A Austrália",
+   "Down Under"
+  ],
+  "tema": "país",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Meu dinheiro se chama dólar, mas não é o americano.",
+    1
+   ],
+   [
+    "Quase todo o meu povo mora perto do mar.",
+    1
+   ],
+   [
+    "Aqui, quem falta à eleição sem motivo leva multa.",
+    1
+   ],
+   [
+    "Em dezembro, aqui, Papai Noel combina com praia e bermuda.",
+    1
+   ],
+   [
+    "Tenho uma estrada com mais de cento e quarenta quilômetros sem uma curva.",
+    1
+   ],
+   [
+    "Minha capital não é a cidade que todo mundo chuta.",
+    2
+   ],
+   [
+    "Tenho aranha, cobra e água-viva que fazem turista pensar duas vezes.",
+    2
+   ],
+   [
+    "Num povoado quente meu, muita gente tem casa debaixo da terra, com sala e tudo.",
+    2
+   ],
+   [
+    "Tenho uma cerca de mais de cinco mil quilômetros para separar cão selvagem de ovelha.",
+    2
+   ],
+   [
+    "Do Brasil até mim, a viagem é tão longa que a pessoa se perde no calendário.",
+    2
+   ],
+   [
+    "Meu povo passa no pão uma pasta escura e salgada, feita de levedura.",
+    2
+   ],
+   [
+    "Na minha Olimpíada de 2000, o Brasil voltou para casa sem nenhum ouro.",
+    2
+   ],
+   [
+    "A banda de rock AC DC se formou aqui, em 1973.",
+    2
+   ],
+   [
+    "Minha casa de ópera parece um barco com as velas abertas.",
+    3
+   ],
+   [
+    "Coala e ornitorrinco são moradores meus.",
+    3
+   ],
+   [
+    "Ocupo um continente quase sozinho.",
+    3
+   ],
+   [
+    "O bumerangue é herança dos meus povos mais antigos.",
+    3
+   ],
+   [
+    "O Crocodilo Dundee saiu do meu mato para aprontar em Nova York.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Australia",
+   "https://en.wikipedia.org/wiki/Eyre_Highway",
+   "https://en.wikipedia.org/wiki/Dingo_Fence",
+   "https://www.nma.gov.au/defining-moments/resources/black-box-invented"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-054",
+  "cat": "lugar",
+  "r": "Rússia",
+  "ac": [
+   "Rússia",
+   "Russia",
+   "A Rússia",
+   "Federação Russa",
+   "Federação da Rússia",
+   "Rossiya"
+  ],
+  "tema": "país",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Fico em dois continentes ao mesmo tempo.",
+    1
+   ],
+   [
+    "Buquê de presente, aqui, só com número ímpar de flores.",
+    1
+   ],
+   [
+    "Antes de viajar, o costume daqui é sentar um minutinho em silêncio, para dar sorte.",
+    1
+   ],
+   [
+    "Em junho, uma cidade minha quase não vê noite: o céu fica claro até de madrugada.",
+    1
+   ],
+   [
+    "Meu inverno já ajudou a derrotar mais de um exército invasor.",
+    1
+   ],
+   [
+    "Tenho onze fusos horários: numa ponta é café da manhã, na outra já é jantar.",
+    2
+   ],
+   [
+    "Dá para passar quase uma semana no mesmo trem sem sair de mim.",
+    2
+   ],
+   [
+    "Os balés O Lago dos Cisnes e O Quebra-Nozes são de um compositor meu.",
+    2
+   ],
+   [
+    "Meu metrô mais famoso tem lustre e mosaico, e parece palácio.",
+    2
+   ],
+   [
+    "Meu chapéu de pelo com orelheira virou fantasia de frio no mundo inteiro.",
+    2
+   ],
+   [
+    "Um palácio meu, cheio de quadros famosos, tem gatos para cuidar dos ratos do porão.",
+    2
+   ],
+   [
+    "No meu alfabeto, tem um R virado ao contrário.",
+    2
+   ],
+   [
+    "O desenho da menina Masha, que não dá sossego a um urso, foi criado aqui.",
+    2
+   ],
+   [
+    "Minha lembrancinha mais famosa é uma boneca recheada de bonecas.",
+    3
+   ],
+   [
+    "Minha igreja mais famosa tem cúpulas coloridas que parecem sorvete de casquinha.",
+    3
+   ],
+   [
+    "Dou sobrenome a um brinquedo de parque que sobe, desce e arranca grito.",
+    3
+   ],
+   [
+    "Recebi uma Copa do Mundo, e a França levou a taça.",
+    3
+   ],
+   [
+    "Cabem dois Brasis em mim, quase na conta certa.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Russia",
+   "https://www.themoscowtimes.com/archive/11-russian-superstitions-because-we-were-scared-to-do-13",
+   "https://en.wikipedia.org/wiki/Hermitage_cats"
+  ],
+  "nota": ""
+ }
+]

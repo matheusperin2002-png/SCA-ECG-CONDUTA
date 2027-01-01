@@ -12,6 +12,7 @@ const EQ = [
   { nome: 'Branco', cor: '#ffffff', forma: 'circulo' }, { nome: 'Laranja', cor: '#ff8a1f', forma: 'quadrado' }, { nome: 'Amarelo', cor: '#ffdd3c', forma: 'triangulo' },
   { nome: 'Rosa', cor: '#ff6fae', forma: 'estrela' }, { nome: 'Azul-claro', cor: '#7cc8ff', forma: 'cruz' }, { nome: 'Verde-limão', cor: '#b9e62a', forma: 'losango' },
   { nome: 'Roxo', cor: '#a884ff', forma: 'coracao' }, { nome: 'Vermelho', cor: '#f0413a', forma: 'lua' },
+  { nome: 'Verde-água', cor: '#17c9a6', forma: 'ampulheta' }, { nome: 'Marrom', cor: '#bd7f4f', forma: 'raio' },
 ];
 const inter = (n) => { const l = []; for (let i = 7; i < n - 2; i += 9) l.push(i); return l; };
 const CENAS = {

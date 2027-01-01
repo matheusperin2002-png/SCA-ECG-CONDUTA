@@ -123,3 +123,6 @@ Para mostrar o link da versão da internet na página do claude.ai: `ENDERECO_PU
 - O pórtico da chegada diz LAGO, no lugar de 2027 (`PLACA`, em `cenario/obras.py`).
 - Limite de 8 participantes (era 6), em `Motor.MAX_PARTICIPANTES`. A página nova manda `mx` na sala; a antiga não. Com página antiga na lista, a sala para em 6 e quem criou lê quem precisa recarregar; em sala com mais de 6, a antiga não entra e mostra o aviso de recarregar (`teste/antiga.js`).
 - No tabuleiro, 7 e 8 têm arrumação própria em `lugares()`; o ângulo das filas da chegada (-1,25 na foto e -0,48 no 3D) depende da câmera `chegada`: se ela mudar, reveja.
+- Limite de 10 participantes (era 8), no mesmo lugar. São três páginas já no ar: a de 6 (não manda `mx`), a de 8 (`mx: 8`) e a de 10. Com página antiga na lista, a sala para no que ela entende; numa sala maior, a mesa vai no campo `T` e a página de 8 recebe o aviso em `G`. Provas: `teste/antiga.js` com cada uma das duas páginas antigas.
+- Os dois peões novos (ampulheta verde-água e raio marrom) usam o corpo de duas pessoinhas que já existiam, com outra pele, outro cabelo e outra roupa: a página não cresceu.
+- Dicas de tragédia trocadas em 1963 (Kennedy em Berlim) e 2001 (O Senhor dos Anéis).

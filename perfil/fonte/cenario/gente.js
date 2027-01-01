@@ -1,7 +1,7 @@
 /*
- * Gente: oito pessoas de corpo inteiro para andar na trilha (three.js r128, sem dependências).
+ * Gente: dez pessoas de corpo inteiro para andar na trilha (three.js r128, sem dependências).
  * Malhas esculpidas por gente-molde.py, embutidas aqui comprimidas; ossos e passo calculados na hora.
- *   var p = Gente.cria(THREE, indice 0..7, corHex);  cena.add(p.grupo);
+ *   var p = Gente.cria(THREE, indice 0..9, corHex);  cena.add(p.grupo);
  *   p.anda(fase 0..1)  avance o grupo Gente.PASSO por ciclo (para +z do grupo) e o pé não patina
  *   p.para(seg)  p.festeja(seg)  p.solta()
  * Cores já em espaço linear (o jogo usa outputEncoding = sRGB). Gente.LINEAR = false para mandar sRGB cru.
@@ -29,7 +29,10 @@ var GENTE = [
   { nome: 'moça', tam: 0.965, pele: 0xa86f49, cabelo: 0x3a2014, sobr: 0x23140c, boca: 0x9a4c42, sapato: 0xd9c3a0 },
   { nome: 'rapaz', tam: 1.03, pele: 0x784c33, cabelo: 0x17100c, sobr: 0x120c08, boca: 0x7d4438, sapato: 0x7e8b99 },
   { nome: 'moça de cabelo preso', tam: 0.975, pele: 0xd8a47f, cabelo: 0x7a4a26, sobr: 0x54331c, boca: 0xb5625a, sapato: 0xd9b48a, claro: 0xe6dcc6 },
-  { nome: 'menino', tam: 0.825, alto: 0.84, pele: 0xdfab88, cabelo: 0x54361f, sobr: 0x3c2716, boca: 0xb06a5c, sapato: 0xe9e4da, claro: 0x6f8fb8 }
+  { nome: 'menino', tam: 0.825, alto: 0.84, pele: 0xdfab88, cabelo: 0x54361f, sobr: 0x3c2716, boca: 0xb06a5c, sapato: 0xe9e4da, claro: 0x6f8fb8 },
+  // as duas últimas usam o corpo de outra, com outra pele, outro cabelo e outra calça: a página não cresce
+  { nome: 'moça de cabelo preto', corpo: 6, tam: 0.96, pele: 0x7c4f35, cabelo: 0x120d0b, sobr: 0x120c08, boca: 0x8a4a42, sapato: 0xf1ece0, claro: 0x35506a },
+  { nome: 'homem de cabelo claro', corpo: 1, tam: 1.05, pele: 0xe8bd9f, cabelo: 0xb98a4e, sobr: 0x8a6437, boca: 0xb8705f, sapato: 0x3d4a57, claro: 0x4f6076 }
 ];
 
 /* ---- descompressão (deflate cru), só o necessário ---- */
@@ -111,7 +114,7 @@ function ossos(o) {
 var suave = function (t) { return t * t * (3 - 2 * t); }, sen = Math.sin, cosn = Math.cos;
 
 function cria(T, indice, cor) {
-  var i = ((indice | 0) % GENTE.length + GENTE.length) % GENTE.length, G = GENTE[i], M = malha(i), D = DADOS[i], n = M.n, k;
+  var G = GENTE[((indice | 0) % GENTE.length + GENTE.length) % GENTE.length], i = G.corpo === undefined ? GENTE.indexOf(G) : G.corpo, M = malha(i), D = DADOS[i], n = M.n, k;
   var geo = new T.BufferGeometry(), col = new Float32Array(n * 3), pal = CORES.map(function (nome) {
     var c = new T.Color(nome === 'cor' ? cor : G[nome] !== undefined ? G[nome] : COMUM[nome]); if (api.LINEAR && c.convertSRGBToLinear) c.convertSRGBToLinear(); return c;
   });

@@ -1,0 +1,609 @@
+[
+ {
+  "id": "b3-019",
+  "cat": "coisa",
+  "r": "Pinguim",
+  "ac": [
+   "pinguim",
+   "pinguins",
+   "pingüim",
+   "pinguin",
+   "o pinguim",
+   "pinguim imperador",
+   "pinguim rei",
+   "pinguinzinho",
+   "pinguim de Magalhães"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Tenho joelho, mas quase ninguém percebe.",
+    1
+   ],
+   [
+    "Ando balançando de um lado para o outro, com passinho curto.",
+    2
+   ],
+   [
+    "Uma versão minha de louça morou em cima de muita geladeira brasileira.",
+    3
+   ],
+   [
+    "Bebo água do mar sem fazer careta.",
+    1
+   ],
+   [
+    "Um de nós, morador de um zoológico da Escócia, virou cavaleiro da Noruega em 2008.",
+    2
+   ],
+   [
+    "Quando tenho pressa, deito de barriga e saio escorregando no gelo.",
+    3
+   ],
+   [
+    "Meu prato do dia é peixe, cru e sem limão.",
+    1
+   ],
+   [
+    "Minhas asas não servem para voar, mas nadam que é uma beleza.",
+    2
+   ],
+   [
+    "Nos desenhos, apareço com o urso-polar, mas na natureza a gente nunca se encontra.",
+    3
+   ],
+   [
+    "Gosto de morar em turma grande e barulhenta.",
+    1
+   ],
+   [
+    "Numa das minhas espécies, o pai choca o ovo sozinho, equilibrado em cima dos pés.",
+    2
+   ],
+   [
+    "De casaca preta e peito branco, ando arrumado para casamento todo santo dia.",
+    3
+   ],
+   [
+    "Por cima sou escuro e por baixo sou claro, para me esconder dentro da água.",
+    1
+   ],
+   [
+    "Numa das minhas espécies, o macho conquista a namorada com uma pedrinha de presente.",
+    2
+   ],
+   [
+    "No frio pesado, a gente se aperta em roda e reveza quem fica no quentinho do meio.",
+    2
+   ],
+   [
+    "Meu nome já foi de outra ave, que morava no Norte e nem era minha parente próxima.",
+    1
+   ],
+   [
+    "Um parente meu mora nas Ilhas Galápagos, pertinho da linha do Equador.",
+    2
+   ],
+   [
+    "Para vender sorvete e ar-condicionado, propaganda adora me usar.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Penguin",
+   "https://en.wikipedia.org/wiki/Emperor_penguin",
+   "https://en.wikipedia.org/wiki/Gentoo_penguin",
+   "https://en.wikipedia.org/wiki/Nils_Olav",
+   "https://en.wikipedia.org/wiki/Tux_(mascot)",
+   "https://www.bemparana.com.br/noticias/parana/litoraldoparana/pinguins-litoral-parana/"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-020",
+  "cat": "coisa",
+  "r": "Avestruz",
+  "ac": [
+   "avestruz",
+   "avestruzes",
+   "avestrus",
+   "o avestruz",
+   "a avestruz",
+   "avestruz africano"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Tenho pescoço comprido e pernas de dar inveja.",
+    1
+   ],
+   [
+    "Num tiro curto, corro a uns setenta por hora, e sem levantar voo.",
+    2
+   ],
+   [
+    "É lenda que eu enfio a cabeça na areia para fugir do perigo.",
+    3
+   ],
+   [
+    "Meu nome científico lembra o camelo.",
+    1
+   ],
+   [
+    "Minhas penas já tiraram o pó de muita estante.",
+    2
+   ],
+   [
+    "Um ovo meu pesa mais do que vinte ovos de galinha juntos.",
+    3
+   ],
+   [
+    "Em alguns lugares do mundo, gente disputa corrida montada em mim.",
+    1
+   ],
+   [
+    "Tenho só dois dedos em cada pé.",
+    2
+   ],
+   [
+    "Quem come de tudo sem passar mal ganha fama de ter o meu estômago.",
+    3
+   ],
+   [
+    "Meus olhos são grandes, e os cílios parecem de propaganda de rímel.",
+    1
+   ],
+   [
+    "Engulo pedrinhas de propósito: elas trituram a comida no lugar dos dentes.",
+    2
+   ],
+   [
+    "Pareço muito uma ema, só que bem maior.",
+    3
+   ],
+   [
+    "Meu chute é respeitado até por leão.",
+    1
+   ],
+   [
+    "Lá em casa, a mãe choca de dia e o pai choca à noite, em regime de plantão.",
+    2
+   ],
+   [
+    "Sou ave, mas ninguém nunca me viu num galho de árvore.",
+    2
+   ],
+   [
+    "Minhas plumas já enfeitaram muito chapéu chique e muita fantasia de carnaval.",
+    2
+   ],
+   [
+    "Cada olho meu tem uns cinco centímetros de largura.",
+    2
+   ],
+   [
+    "Meu couro é cheio de bolinhas e vira bota, cinto e bolsa.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Common_ostrich",
+   "https://animals.sandiegozoo.org/node/118",
+   "https://nationalzoo.si.edu/animals/news/how-fast-ostrich-and-more-fun-facts",
+   "https://en.wikipedia.org/wiki/Prince_of_Wales%27s_feathers"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-021",
+  "cat": "coisa",
+  "r": "Pavão",
+  "ac": [
+   "pavão",
+   "pavões",
+   "pavoa",
+   "pavão azul",
+   "pavão branco",
+   "pavão indiano",
+   "pavão real",
+   "o pavão"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Todo ano minha roupa de gala cai inteira, e eu faço outra.",
+    1
+   ],
+   [
+    "Meu grito estraga toda a elegância do visual.",
+    2
+   ],
+   [
+    "Abro um leque enorme quando quero namorar.",
+    3
+   ],
+   [
+    "Enfeito chácara, parque e jardim de gente chique.",
+    1
+   ],
+   [
+    "Fui escolhido ave nacional da Índia em 1963.",
+    2
+   ],
+   [
+    "Minhas penas compridas têm desenhos que parecem olhos.",
+    3
+   ],
+   [
+    "No meu cardápio entra semente, inseto e até cobrinha.",
+    1
+   ],
+   [
+    "Gente vaidosa, que adora se exibir, acaba comparada comigo.",
+    3
+   ],
+   [
+    "Num clássico do cordel nordestino, sou chamado de misterioso.",
+    3
+   ],
+   [
+    "Durmo no alto das árvores, longe de encrenca.",
+    1
+   ],
+   [
+    "No segundo filme do Kung Fu Panda, sou um chefe de guerra que atira de canhão no herói.",
+    2
+   ],
+   [
+    "Só lá pelos quatro anos de idade o meu traje fica completo.",
+    1
+   ],
+   [
+    "Na mitologia grega, a deusa Hera guardou em mim os cem olhos de Argos.",
+    2
+   ],
+   [
+    "Na minha família, a fêmea se veste de um jeito muito mais simples que o macho.",
+    1
+   ],
+   [
+    "Meu colorido é truque de luz: quem faz a mágica é a estrutura da pena.",
+    2
+   ],
+   [
+    "Em 1956, virei o logotipo de uma rede de TV americana.",
+    2
+   ],
+   [
+    "Meu enfeite famoso nem é a cauda: são penas compridas que crescem por cima dela.",
+    2
+   ],
+   [
+    "Um trono famoso dos imperadores mogóis, na Índia, tinha o meu nome.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Peafowl",
+   "https://en.wikipedia.org/wiki/Indian_peafowl",
+   "https://en.wikipedia.org/wiki/Kung_Fu_Panda_2"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-022",
+  "cat": "coisa",
+  "r": "Coruja",
+  "ac": [
+   "coruja",
+   "corujas",
+   "corujinha",
+   "corujão",
+   "mocho",
+   "mochos",
+   "coruja-buraqueira",
+   "buraqueira",
+   "suindara",
+   "caburé",
+   "murucututu"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Trabalho melhor no turno da noite.",
+    1
+   ],
+   [
+    "Voo sem fazer barulho.",
+    2
+   ],
+   [
+    "Viro a cabeça até olhar para trás: o giro chega a duzentos e setenta graus.",
+    3
+   ],
+   [
+    "Tenho cara redonda e olhar de quem está julgando todo mundo.",
+    1
+   ],
+   [
+    "Apareço na moeda de um euro da Grécia.",
+    2
+   ],
+   [
+    "A mãe que acha o filho o mais lindo do mundo é chamada pelo meu nome.",
+    3
+   ],
+   [
+    "Em inglês, um grupo de nós se chama parlamento.",
+    1
+   ],
+   [
+    "Meus olhos não se mexem: para olhar de lado, só virando o pescoço.",
+    2
+   ],
+   [
+    "Virei símbolo de sabedoria e enfeite de mesa de professora.",
+    3
+   ],
+   [
+    "De longe enxergo tudo, mas de pertinho não enxergo quase nada.",
+    1
+   ],
+   [
+    "Minha pena inspirou uma peça que deixou o trem-bala japonês mais silencioso.",
+    2
+   ],
+   [
+    "Pintada de verde, cobro a lição de quem estuda idiomas no celular.",
+    3
+   ],
+   [
+    "Em algumas das minhas espécies, os ouvidos ficam desalinhados na cabeça.",
+    1
+   ],
+   [
+    "Engulo o jantar quase inteiro e depois devolvo ossos e pelos numa bolinha.",
+    2
+   ],
+   [
+    "Gente supersticiosa escuta meu canto e já pensa em mau agouro.",
+    1
+   ],
+   [
+    "Uma das minhas espécies mora em toca no chão e monta guarda na porta.",
+    2
+   ],
+   [
+    "A deusa grega Atena me tinha como símbolo.",
+    2
+   ],
+   [
+    "Quem rende mais de madrugada costuma ser comparado comigo.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Owl",
+   "https://en.wikipedia.org/wiki/Burrowing_owl",
+   "https://www.ecb.europa.eu/euro/coins/html/gr.pt.html",
+   "https://trellis.net/article/how-one-engineers-birdwatching-made-japans-bullet-train-better",
+   "https://blogs.correiobraziliense.com.br/dad/mae-coruja-historia/"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-023",
+  "cat": "coisa",
+  "r": "Beija-flor",
+  "ac": [
+   "beija-flor",
+   "beija flor",
+   "beijaflor",
+   "beija-flores",
+   "beija flores",
+   "colibri",
+   "colibris",
+   "cuitelo",
+   "cuitelinho",
+   "chupa-flor",
+   "pica-flor",
+   "guanumbi",
+   "guainumbi",
+   "chupa-mel"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Vivo de bico, mas não é trabalho temporário.",
+    1
+   ],
+   [
+    "Meu coração pode passar de mil batidas por minuto.",
+    2
+   ],
+   [
+    "Paro no ar como um helicóptero.",
+    3
+   ],
+   [
+    "Como o dia inteiro e continuo pequeno.",
+    1
+   ],
+   [
+    "Na natureza, só existo nas Américas.",
+    2
+   ],
+   [
+    "Sei voar de marcha a ré.",
+    3
+   ],
+   [
+    "Tenho pés, mas para andar eles quase não servem.",
+    1
+   ],
+   [
+    "Uso teia de aranha na construção da minha casa.",
+    2
+   ],
+   [
+    "Muita gente pendura uma garrafinha de água com açúcar só para me receber.",
+    3
+   ],
+   [
+    "Posso visitar mais de mil endereços num dia só.",
+    1
+   ],
+   [
+    "Meu bico é fino e comprido feito agulha.",
+    2
+   ],
+   [
+    "Dou nome a uma escola de samba de Nilópolis, campeã muitas vezes no carnaval do Rio.",
+    3
+   ],
+   [
+    "Em noite fria, baixo tanto o motor que pareço desligado.",
+    1
+   ],
+   [
+    "Em inglês, meu nome vem do zumbido que as minhas asas fazem.",
+    2
+   ],
+   [
+    "Minha cor muda de brilho conforme a luz bate.",
+    1
+   ],
+   [
+    "A menor das minhas espécies pesa menos que uma moeda de um real.",
+    2
+   ],
+   [
+    "O nome do deus da guerra dos astecas fala de mim.",
+    2
+   ],
+   [
+    "Bato as asas tão depressa que a pessoa só enxerga um borrão.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Hummingbird",
+   "https://pt.wikipedia.org/wiki/Beija-flor",
+   "https://en.wikipedia.org/wiki/Beija-Flor",
+   "https://www.worldhistory.org/trans/pt/2-2809/beija-flores-na-cultura-asteca/"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-024",
+  "cat": "coisa",
+  "r": "Bem-te-vi",
+  "ac": [
+   "bem-te-vi",
+   "bem te vi",
+   "bemtevi",
+   "bentevi",
+   "bem-te-vis",
+   "benteveo",
+   "pituã",
+   "pitanguá",
+   "pitogüé",
+   "triste-vida",
+   "bentivi",
+   "bem-ti-vi"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Meu camarote é o fio de luz, o telhado e a antena.",
+    1
+   ],
+   [
+    "Não sou grande, mas boto gavião para correr.",
+    2
+   ],
+   [
+    "Moro até em cidade grande, e quase todo brasileiro já me ouviu.",
+    3
+   ],
+   [
+    "Uso papel, plástico e barbante na construção da minha casa.",
+    1
+   ],
+   [
+    "De vez em quando, mergulho no raso e pesco o meu almoço.",
+    2
+   ],
+   [
+    "Meu nome é uma frase completa, dita por quem acabou de enxergar alguém.",
+    3
+   ],
+   [
+    "Não sou de frescura: vai inseto, fruta, minhoca e o que mais aparecer.",
+    1
+   ],
+   [
+    "Na Argentina, um dos meus apelidos quer dizer bicho feio.",
+    2
+   ],
+   [
+    "Tenho barriga amarela, sobrancelha branca e uma faixa preta nos olhos, feito máscara.",
+    3
+   ],
+   [
+    "Escondo uma listra amarela no alto da cabeça.",
+    1
+   ],
+   [
+    "Meu ninho é uma bola fechada, com a porta de lado.",
+    2
+   ],
+   [
+    "Dou um voo curto, pego o inseto no ar e volto para o mesmo galho.",
+    1
+   ],
+   [
+    "No Paraguai, uma crença antiga diz que meu canto insistente anuncia bebê a caminho.",
+    2
+   ],
+   [
+    "Na Guiana Francesa, um dos meus nomes é uma pergunta: o que é que ele está dizendo?",
+    2
+   ],
+   [
+    "Na minha espécie, macho e fêmea usam a mesma roupa.",
+    1
+   ],
+   [
+    "Em 1957, me soltaram nas Bermudas para controlar os lagartos, e eu não dei conta.",
+    2
+   ],
+   [
+    "Quem cria abelha não gosta muito de me receber.",
+    1
+   ],
+   [
+    "Meu sobrenome científico vem de enxofre, por causa da cor da barriga.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Bem-te-vi",
+   "https://en.wikipedia.org/wiki/Great_kiskadee",
+   "https://www.abc.com.py/edicion-impresa/suplementos/abc-revista/2022/03/13/del-pitogue-alonsito-y-otras-aves-de-asuncion/"
+  ],
+  "nota": ""
+ }
+]

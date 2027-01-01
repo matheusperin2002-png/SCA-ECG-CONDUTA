@@ -14,6 +14,7 @@ const EQ = [
   { nome: 'Branco', cor: '#ffffff', forma: 'circulo' }, { nome: 'Laranja', cor: '#ff8a1f', forma: 'quadrado' }, { nome: 'Amarelo', cor: '#ffdd3c', forma: 'triangulo' },
   { nome: 'Rosa', cor: '#ff6fae', forma: 'estrela' }, { nome: 'Azul-claro', cor: '#7cc8ff', forma: 'cruz' }, { nome: 'Verde-limão', cor: '#b9e62a', forma: 'losango' },
   { nome: 'Roxo', cor: '#a884ff', forma: 'coracao' }, { nome: 'Vermelho', cor: '#f0413a', forma: 'lua' },
+  { nome: 'Verde-água', cor: '#17c9a6', forma: 'ampulheta' }, { nome: 'Marrom', cor: '#bd7f4f', forma: 'raio' },
 ];
 const inter = (n) => { const l = []; for (let i = 7; i < n - 2; i += 9) l.push(i); return l; };
 const anda = (m, ms) => async (T, amb, passa) => { T.anda(m); await passa(ms); };
@@ -31,6 +32,11 @@ const CENAS = {
   junto6: { l: 390, a: 640, casas: 80, pos: [23, 23, 23, 23, 23, 23], f: async (T, amb, passa) => { T.foca(2); await passa(1500); } },
   junto120: { l: 390, a: 640, casas: 120, pos: [23, 23, 23, 23, 23, 23], f: async (T, amb, passa) => { T.foca(2); await passa(1500); } },
   // com oito (e sete) participantes
+  geral10: { l: 390, a: 640, casas: 80, pos: [4, 12, 19, 27, 33, 41, 47, 52, 60, 71] },
+  saida10: { l: 390, a: 640, casas: 80, pos: Array(10).fill(0), f: async (T, amb, passa) => { T.foca(7); await passa(1500); } },
+  junto10: { l: 390, a: 640, casas: 80, pos: Array(10).fill(33), f: async (T, amb, passa) => { T.foca(6); await passa(1500); } },
+  junto10x120: { l: 390, a: 640, casas: 120, pos: Array(10).fill(50), f: async (T, amb, passa) => { T.foca(6); await passa(1500); } },
+  chega10: { l: 390, a: 640, casas: 80, pos: Array(10).fill(80), f: async (T, amb, passa) => { T.festa(6); await passa(8900); } },
   geral8: { l: 390, a: 640, casas: 80, pos: [4, 12, 27, 33, 41, 52, 60, 71] },
   geral8x120: { l: 390, a: 640, casas: 120, pos: [6, 14, 30, 52, 60, 77, 96, 111] },
   saida8: { l: 390, a: 640, casas: 80, pos: [0, 0, 0, 0, 0, 0, 0, 0] },

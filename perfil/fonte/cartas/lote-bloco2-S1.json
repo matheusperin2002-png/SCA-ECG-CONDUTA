@@ -1,0 +1,803 @@
+[
+ {
+  "id": "b2-s1-01",
+  "cat": "coisa",
+  "r": "Estetoscópio",
+  "ac": [
+   "estetoscópio",
+   "estetoscópios",
+   "esteto",
+   "estetoscopio",
+   "estestoscópio",
+   "estetóscopio",
+   "estetocópio",
+   "estetoscópico",
+   "fonendoscópio",
+   "auscultador",
+   "aparelho de ouvir o coração",
+   "aparelho de escutar o coração"
+  ],
+  "tema": "medicina",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci na França, no começo do século 19.",
+    1
+   ],
+   [
+    "Trabalho melhor quando todo mundo em volta fica quieto.",
+    1
+   ],
+   [
+    "Caibo no bolso, mas prefiro andar à vista.",
+    1
+   ],
+   [
+    "Faço plantão de madrugada, em domingo e em feriado.",
+    1
+   ],
+   [
+    "Atendo gente, cachorro, cavalo e vaca com a mesma educação.",
+    1
+   ],
+   [
+    "Comecei servindo a uma orelha só. Anos depois, passei a servir às duas.",
+    1
+   ],
+   [
+    "Ando pendurado no pescoço de muita gente, mas não sou colar nem crachá.",
+    2
+   ],
+   [
+    "Sou gelado, e quase todo mundo leva um sustinho quando eu encosto.",
+    2
+   ],
+   [
+    "Minha história começa com um papel enrolado e uma boa ideia.",
+    2
+   ],
+   [
+    "Já fui um tubo de madeira, reto e sem borracha nenhuma.",
+    2
+   ],
+   [
+    "Meu nome vem do grego e fala em observar o peito, mas o meu negócio é som.",
+    2
+   ],
+   [
+    "Em filme antigo, ladrão me encosta no cofre para descobrir o segredo.",
+    2
+   ],
+   [
+    "Mecânico usa um primo meu para achar barulho estranho no motor.",
+    2
+   ],
+   [
+    "Sou presente clássico para quem passou num vestibular bem concorrido.",
+    2
+   ],
+   [
+    "Fui inventado por vergonha: o doutor não quis encostar a orelha no peito da paciente.",
+    3
+   ],
+   [
+    "Levo o tum-tum do peito até a orelha de quem me usa.",
+    3
+   ],
+   [
+    "Quando entro em cena, alguém pede: respire fundo, agora solte devagar.",
+    3
+   ],
+   [
+    "Faço dupla com a braçadeira que aperta o braço na hora de ver a pressão.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Stethoscope"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-s1-02",
+  "cat": "coisa",
+  "r": "Coração",
+  "ac": [
+   "coração",
+   "corações",
+   "coraçãozinho",
+   "coraçãozão",
+   "coração humano",
+   "coracao",
+   "corassão"
+  ],
+  "tema": "medicina",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Não tiro folga nem quando você dorme.",
+    1
+   ],
+   [
+    "Meu desenho mais famoso quase não se parece comigo.",
+    1
+   ],
+   [
+    "Sou músculo, mas academia nenhuma me deixa à mostra.",
+    1
+   ],
+   [
+    "Já fui riscado em muito tronco de árvore e carteira de escola.",
+    1
+   ],
+   [
+    "Tenho mais ou menos o tamanho de um punho fechado.",
+    1
+   ],
+   [
+    "O filósofo grego Aristóteles achava que o pensamento morava em mim.",
+    1
+   ],
+   [
+    "Passo a vida batendo e nunca fui preso por isso.",
+    2
+   ],
+   [
+    "O polvo tem três de mim.",
+    2
+   ],
+   [
+    "No beija-flor, bato tão depressa que nem dá para contar.",
+    2
+   ],
+   [
+    "No Egito Antigo, a crença era que eu seria pesado numa balança contra uma pena.",
+    2
+   ],
+   [
+    "Um imperador do Brasil me deixou de herança para a cidade do Porto, em Portugal.",
+    2
+   ],
+   [
+    "Troquei de pessoa pela primeira vez em 1967, na África do Sul.",
+    2
+   ],
+   [
+    "Muita gente me procura à esquerda, mas eu fico quase no meio.",
+    2
+   ],
+   [
+    "Na camiseta clássica de turista de Nova York, apareço no lugar do verbo amar.",
+    2
+   ],
+   [
+    "Quando sou de mãe, sempre cabe mais um.",
+    3
+   ],
+   [
+    "O ditado garante: longe dos olhos, longe de mim.",
+    3
+   ],
+   [
+    "Num adulto em repouso, costumo marcar de sessenta a cem por minuto.",
+    3
+   ],
+   [
+    "Vivo partido em música sertaneja, e mesmo assim continuo trabalhando.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://doi.org/10.1080/0964704X.2011.650899",
+   "https://doi.org/10.4414/smw.2020.20192"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-s1-03",
+  "cat": "coisa",
+  "r": "Cérebro",
+  "ac": [
+   "cérebro",
+   "cérebros",
+   "cerebro",
+   "celebro",
+   "célebro",
+   "cérebro humano",
+   "encéfalo",
+   "miolo",
+   "miolos",
+   "os miolos"
+  ],
+  "tema": "medicina",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Moro no escuro total e, mesmo assim, sem mim ninguém enxerga.",
+    1
+   ],
+   [
+    "Fico cansado sem sair do lugar.",
+    1
+   ],
+   [
+    "Café costuma me dar uma acordada.",
+    1
+   ],
+   [
+    "Peso pouco mais de um quilo.",
+    1
+   ],
+   [
+    "Sou chegado em palavras cruzadas, sudoku e uma boa noite de sono.",
+    1
+   ],
+   [
+    "Faço hora extra de madrugada, inventando história sem pé nem cabeça.",
+    1
+   ],
+   [
+    "Percebo a dor do corpo todo, mas não sinto dor em mim mesmo.",
+    2
+   ],
+   [
+    "Tenho dois lados, e cada um comanda principalmente o lado contrário do corpo.",
+    2
+   ],
+   [
+    "Em muita múmia do Egito Antigo, fui retirado pelo nariz.",
+    2
+   ],
+   [
+    "O Espantalho foi até o Mágico de Oz para me pedir.",
+    2
+   ],
+   [
+    "Sorvete tomado depressa dá a impressão de me congelar.",
+    2
+   ],
+   [
+    "Sou uns dois por cento do peso do corpo e gasto cerca de um quinto da energia.",
+    2
+   ],
+   [
+    "Zumbi de cinema faz qualquer coisa para me pôr no prato.",
+    2
+   ],
+   [
+    "Gilberto Gil gravou uma música sobre a minha versão eletrônica.",
+    2
+   ],
+   [
+    "Dizem que só me usam dez por cento. É mentira: me usam inteiro.",
+    3
+   ],
+   [
+    "Meu xará do desenho animado é um ratinho que tenta conquistar o mundo toda noite.",
+    3
+   ],
+   [
+    "Quando muito cientista vai embora do país, o jornal diz que eu estou em fuga.",
+    3
+   ],
+   [
+    "Uma cientista brasileira ajudou a contar os meus neurônios: uns 86 bilhões.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://doi.org/10.1002/cne.21974",
+   "https://doi.org/10.2214/AJR.12.9405",
+   "https://doi.org/10.1002/ar.24828",
+   "https://doi.org/10.1016/s0034-5687(01)00306-1"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-s1-04",
+  "cat": "coisa",
+  "r": "Raio X",
+  "ac": [
+   "raio x",
+   "raio-x",
+   "raios x",
+   "raios-x",
+   "raio xis",
+   "raios xis",
+   "raiox",
+   "radiografia",
+   "radiografias",
+   "chapa",
+   "rx"
+  ],
+  "tema": "medicina",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Faço aniversário no dia oito de novembro.",
+    1
+   ],
+   [
+    "Fui descoberto num laboratório da Alemanha, no fim do século 19.",
+    1
+   ],
+   [
+    "Ninguém me vê, ninguém me escuta e ninguém sente cócega comigo.",
+    1
+   ],
+   [
+    "Sou rápido: a espera na fila demora muito mais do que eu.",
+    1
+   ],
+   [
+    "O Sol me produz, mas o ar da Terra me segura lá em cima.",
+    1
+   ],
+   [
+    "Quem cai da bicicleta às vezes acaba precisando de mim.",
+    1
+   ],
+   [
+    "Uma das minhas primeiras fotos mostra a mão de uma mulher, com anel e tudo.",
+    2
+   ],
+   [
+    "Meu descobridor ganhou o primeiro Nobel de Física da história.",
+    2
+   ],
+   [
+    "Meu sobrenome vale dez em algarismo romano.",
+    2
+   ],
+   [
+    "Já fui atração de loja de sapato: o freguês via o próprio pé dentro do calçado.",
+    2
+   ],
+   [
+    "Um super-herói de capa me carrega nos olhos.",
+    2
+   ],
+   [
+    "Quem trabalha comigo sai da sala bem na hora H.",
+    2
+   ],
+   [
+    "Uma imagem feita comigo ajudou a revelar a forma do DNA.",
+    2
+   ],
+   [
+    "Museu me usa para achar pintura escondida embaixo de outra pintura.",
+    2
+   ],
+   [
+    "Mostro a moeda que a criança jurou que não engoliu.",
+    3
+   ],
+   [
+    "No aeroporto, olho dentro da mala sem abrir o zíper.",
+    3
+   ],
+   [
+    "Prenda a respiração, não se mexa... pronto, já acabei.",
+    3
+   ],
+   [
+    "Deixo os ossos branquinhos num fundo escuro.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Wilhelm_R%C3%B6ntgen",
+   "https://pubmed.ncbi.nlm.nih.gov/8696869/",
+   "https://doi.org/10.1086/384721",
+   "https://doi.org/10.1148/rg.345130033",
+   "https://doi.org/10.1364/OE.26.030991",
+   "https://doi.org/10.1177/0003702815617123"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-s1-05",
+  "cat": "coisa",
+  "r": "Penicilina",
+  "ac": [
+   "penicilina",
+   "penicilinas",
+   "penincilina",
+   "pinicilina",
+   "penecilina",
+   "penicelina",
+   "penicillina",
+   "pinincilina"
+  ],
+  "tema": "medicina",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Fui descoberta em Londres, num mês de setembro.",
+    1
+   ],
+   [
+    "Tenho dez letras, e três delas são a letra i.",
+    1
+   ],
+   [
+    "Só saio da farmácia com receita.",
+    1
+   ],
+   [
+    "Quem começa comigo não deve parar por conta própria.",
+    1
+   ],
+   [
+    "Ninguém estava me procurando quando me acharam.",
+    1
+   ],
+   [
+    "Fiquei famosa no mundo antes de a televisão chegar ao Brasil.",
+    1
+   ],
+   [
+    "Um melão mofado de um mercado dos Estados Unidos ajudou a me produzir em quantidade.",
+    2
+   ],
+   [
+    "No começo eu era tão rara que me recuperavam do xixi do paciente para usar de novo.",
+    2
+   ],
+   [
+    "O fungo de onde eu venho é primo do que faz o queijo roquefort.",
+    2
+   ],
+   [
+    "Em Madri, toureiros homenagearam o meu descobridor com uma estátua.",
+    2
+   ],
+   [
+    "Meu nome vem de pincel, em latim: é o que o fungo parece no microscópio.",
+    2
+   ],
+   [
+    "Rendi um Nobel dividido por três cientistas.",
+    2
+   ],
+   [
+    "Em Oxford, já fui produzida em comadre de hospital, aquele penico de quem não sai da cama.",
+    2
+   ],
+   [
+    "Não resolvo gripe nem resfriado, e tem gente que insiste.",
+    2
+   ],
+   [
+    "Alexander Fleming ficou famoso por minha causa.",
+    3
+   ],
+   [
+    "Na injeção de Benzetacil, faço gente grande sair andando torto.",
+    3
+   ],
+   [
+    "A amoxicilina, aquela do vidrinho de misturar com água, é da minha família.",
+    3
+   ],
+   [
+    "Entre os cientistas, já fui chamada de suco de mofo.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/History_of_penicillin",
+   "https://es.wikipedia.org/wiki/Alexander_Fleming",
+   "https://en.wikipedia.org/wiki/Penicillium",
+   "https://doi.org/10.1007/s00253-015-7192-y"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-s1-06",
+  "cat": "coisa",
+  "r": "Termômetro",
+  "ac": [
+   "termômetro",
+   "termômetros",
+   "termometro",
+   "termómetro",
+   "termômetro digital",
+   "termômetro de mercúrio",
+   "medidor de febre",
+   "medidor de temperatura",
+   "temômetro",
+   "tremômetro"
+  ],
+  "tema": "medicina",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Subo e desço o dia inteiro sem sair do lugar.",
+    1
+   ],
+   [
+    "Quase toda casa tem um de mim, e ninguém lembra em que gaveta.",
+    1
+   ],
+   [
+    "Comigo, poucos risquinhos fazem muita diferença.",
+    1
+   ],
+   [
+    "Já fui só de vidro. Depois ganhei botão, visor e apito.",
+    1
+   ],
+   [
+    "Pai e mãe costumam me consultar de madrugada.",
+    1
+   ],
+   [
+    "Comigo não adianta discutir: eu respondo com um número.",
+    1
+   ],
+   [
+    "O sueco que criou a minha escala pôs, no começo, a água fervendo no zero e congelando no cem.",
+    2
+   ],
+   [
+    "Em meados do século 19, eu tinha uns trinta centímetros e levava vinte minutos para responder.",
+    2
+   ],
+   [
+    "Numa cidade da Califórnia, fizeram um de mim com uns quarenta metros de altura.",
+    2
+   ],
+   [
+    "Existe uma conta que usa o canto do grilo no meu lugar.",
+    2
+   ],
+   [
+    "Na praça, costumo dividir o painel com o relógio.",
+    2
+   ],
+   [
+    "Tem churrasqueiro que me espeta na carne para acertar o ponto, e o sogro acha frescura.",
+    2
+   ],
+   [
+    "Em Cuiabá eu vivo lá no alto. Na serra catarinense, despenco em julho.",
+    2
+   ],
+   [
+    "Quando querem sentir o clima da torcida, usam o meu nome.",
+    2
+   ],
+   [
+    "Moro por uns minutos debaixo do seu braço.",
+    3
+   ],
+   [
+    "Quando eu quebrava, saíam bolinhas prateadas que fugiam do dedo.",
+    3
+   ],
+   [
+    "No Brasil eu falo Celsius. Nos Estados Unidos, Fahrenheit.",
+    3
+   ],
+   [
+    "Na pandemia, me apontavam para a testa de todo mundo na porta da loja.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Medical_thermometer",
+   "https://en.wikipedia.org/wiki/World%27s_tallest_thermometer",
+   "https://en.wikipedia.org/wiki/Celsius",
+   "https://en.wikipedia.org/wiki/Dolbear%27s_law"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-s1-07",
+  "cat": "coisa",
+  "r": "Anestesia",
+  "ac": [
+   "anestesia",
+   "anestesias",
+   "anestésico",
+   "anestésicos",
+   "anestesia geral",
+   "anestesia local",
+   "anestezia",
+   "anestesía",
+   "anestisia"
+  ],
+  "tema": "medicina",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Muita gente que passou por mim não lembra de nada.",
+    1
+   ],
+   [
+    "Quando eu vou embora, começam as reclamações.",
+    1
+   ],
+   [
+    "Tem gente com mais medo de mim do que do resto do serviço.",
+    1
+   ],
+   [
+    "Tenho hora para chegar e hora para ir embora.",
+    1
+   ],
+   [
+    "Meu trabalho é fazer você não perceber o trabalho dos outros.",
+    1
+   ],
+   [
+    "Em muitos casos, só recebo quem está de barriga vazia.",
+    1
+   ],
+   [
+    "Minha apresentação mais famosa foi em Boston, em outubro de 1846.",
+    2
+   ],
+   [
+    "A rainha Vitória me usou no parto de dois filhos e ajudou a minha fama.",
+    2
+   ],
+   [
+    "Em 1804, um cirurgião japonês já me usava, com uma receita de ervas.",
+    2
+   ],
+   [
+    "Antes de mim, cirurgião bom era cirurgião rápido.",
+    2
+   ],
+   [
+    "Um gás que faz rir animava festas antes de entrar para a minha turma.",
+    2
+   ],
+   [
+    "Meu nome vem do grego e quer dizer sem sensação.",
+    2
+   ],
+   [
+    "Dois dentistas americanos me puseram no caminho da fama.",
+    2
+   ],
+   [
+    "Existe médico que estuda anos só para cuidar de mim.",
+    2
+   ],
+   [
+    "Pedem para contar de dez para trás, e comigo quase ninguém chega ao um.",
+    3
+   ],
+   [
+    "Por minha causa, a boca fica torta e a água do copo escorre pelo queixo.",
+    3
+   ],
+   [
+    "A famosa xilocaína faz parte da minha turma.",
+    3
+   ],
+   [
+    "Chego numa picadinha antes dos pontos no joelho ou do motorzinho no dente.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://doi.org/10.1016/j.janh.2016.12.002",
+   "https://doi.org/10.2165/00023210-200923080-00004",
+   "https://pubmed.ncbi.nlm.nih.gov/22891591/",
+   "https://doi.org/10.1177/0022034510385239",
+   "https://doi.org/10.7759/cureus.71575"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-s1-08",
+  "cat": "coisa",
+  "r": "Vacina",
+  "ac": [
+   "vacina",
+   "vacinas",
+   "vacinação",
+   "vacininha",
+   "vacinar",
+   "vassina",
+   "imunização",
+   "imunizante"
+  ],
+  "tema": "medicina",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "A conversa antes de mim costuma demorar mais do que eu.",
+    1
+   ],
+   [
+    "Criança corajosa às vezes ganha pirulito depois de mim.",
+    1
+   ],
+   [
+    "Tenho campanha, cartaz e dia marcado, mas não sou candidata.",
+    1
+   ],
+   [
+    "Recém-nascido me conhece logo nos primeiros dias.",
+    1
+   ],
+   [
+    "Às vezes preciso de reforço, e não sou time de futebol.",
+    1
+   ],
+   [
+    "Tem adulto que vira o rosto para não me ver chegando.",
+    1
+   ],
+   [
+    "Em 1796, um médico inglês me testou no filho do jardineiro dele.",
+    2
+   ],
+   [
+    "Blossom, a leiteira de quatro patas da minha história, teve o couro guardado em Londres.",
+    2
+   ],
+   [
+    "Em 1803, saí da Espanha de navio rumo às Américas.",
+    2
+   ],
+   [
+    "Nasci na Inglaterra e, mesmo com os dois países em guerra, Napoleão me apoiou na França.",
+    2
+   ],
+   [
+    "Em certas campanhas, minha fila é de gente com cachorro na coleira.",
+    2
+   ],
+   [
+    "Viajo de caixa de isopor, sempre no friozinho, para não estragar.",
+    2
+   ],
+   [
+    "Tem país que só deixa o turista entrar se eu tiver chegado antes.",
+    2
+   ],
+   [
+    "Uma versão minha muda de receita quase todo ano, antes do inverno.",
+    2
+   ],
+   [
+    "Meu nome vem do latim, de um bicho que muge.",
+    3
+   ],
+   [
+    "Deixei uma marquinha no braço direito de muito brasileiro.",
+    3
+   ],
+   [
+    "Por minha causa, a varíola sumiu do mundo.",
+    3
+   ],
+   [
+    "Apresento o inimigo ao corpo antes da briga, para ele já saber se defender.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Edward_Jenner",
+   "https://doi.org/10.1353/bhm.0.0173",
+   "https://doi.org/10.1093/tropej/50.1.32",
+   "https://doi.org/10.1016/j.vaccine.2024.04.064"
+  ],
+  "nota": ""
+ }
+]

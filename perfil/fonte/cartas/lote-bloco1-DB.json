@@ -1,0 +1,577 @@
+[
+ {
+  "id": "b1-db-01",
+  "cat": "pessoa",
+  "r": "Shrek",
+  "ac": [
+   "Xreque",
+   "Shreck",
+   "O ogro Shrek",
+   "Chrek",
+   "Shrec",
+   "Xrek",
+   "Xerek"
+  ],
+  "tema": "personagem de animação",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Gosto de sossego, mas vive aparecendo visita na minha porta.",
+    1
+   ],
+   [
+    "Nasci num livro infantil de 1990, escrito por um americano.",
+    1
+   ],
+   [
+    "Em alemão, existe uma palavra quase igual ao meu nome, e ela quer dizer susto.",
+    1
+   ],
+   [
+    "Em 2008, minha vida virou peça cantada na Broadway.",
+    1
+   ],
+   [
+    "Tenho uma estrela numa calçada de Hollywood desde 2010.",
+    1
+   ],
+   [
+    "Meu banho preferido deixa qualquer um mais sujo do que entrou.",
+    1
+   ],
+   [
+    "Meu filme de estreia ganhou o primeiro Oscar de melhor longa de animação.",
+    2
+   ],
+   [
+    "Na versão original, falo com sotaque escocês.",
+    2
+   ],
+   [
+    "Fui buscar uma noiva para outro homem e acabei casando com ela.",
+    2
+   ],
+   [
+    "Faço vela com a cera do meu próprio ouvido.",
+    2
+   ],
+   [
+    "Já me comparei com um ingrediente de cozinha, porque nós dois temos camadas.",
+    2
+   ],
+   [
+    "Sou pai de trigêmeos.",
+    2
+   ],
+   [
+    "Sou genro de um rei, e nosso primeiro jantar em família foi um desastre.",
+    2
+   ],
+   [
+    "Um gato de chapéu e espada foi contratado para me pegar e virou meu amigo.",
+    3
+   ],
+   [
+    "Sou verde, careca e tenho orelhas em forma de corneta.",
+    3
+   ],
+   [
+    "Meu melhor amigo é um burro que não para de falar.",
+    3
+   ],
+   [
+    "Moro num pântano, e um dia os contos de fadas foram despejados no meu quintal.",
+    3
+   ],
+   [
+    "Minha mulher é princesa e, depois do nosso beijo, ficou verde de vez.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Shrek_(character)",
+   "https://en.wikipedia.org/wiki/Shrek"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-db-02",
+  "cat": "pessoa",
+  "r": "Minions",
+  "ac": [
+   "Minion",
+   "Os Minions",
+   "Mínions",
+   "Miniuns",
+   "Os Mínions",
+   "Os Minion"
+  ],
+  "tema": "personagens de animação",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Somos muitos, e só o nosso patrão parece saber o nome de cada um.",
+    1
+   ],
+   [
+    "Chegamos ao cinema em 2010, como coadjuvantes, e roubamos a cena.",
+    1
+   ],
+   [
+    "Servir aos outros é a nossa vocação, mesmo quando sai tudo errado.",
+    1
+   ],
+   [
+    "Um diretor do nosso filme é quem faz a nossa voz.",
+    1
+   ],
+   [
+    "Rimos de tudo, até de tombo de colega.",
+    1
+   ],
+   [
+    "Uma empresa famosa de cores já batizou um tom com o nosso nome.",
+    2
+   ],
+   [
+    "Falamos uma mistura de idiomas que ninguém entende e todo mundo acha graça.",
+    2
+   ],
+   [
+    "Na nossa história, já fomos empregados de um tiranossauro e do Conde Drácula.",
+    2
+   ],
+   [
+    "Um de nós já foi coroado rei da Inglaterra, meio sem querer.",
+    2
+   ],
+   [
+    "Largamos qualquer serviço por causa de uma fruta.",
+    2
+   ],
+   [
+    "Uns de nós têm dois olhos, e outros têm um só, bem no meio.",
+    2
+   ],
+   [
+    "Um soro já nos deixou roxos, peludos e bravos.",
+    2
+   ],
+   [
+    "Nosso nome, em inglês, quer dizer capanga, lacaio.",
+    2
+   ],
+   [
+    "Parecemos cápsulas de vitamina com perninhas.",
+    3
+   ],
+   [
+    "Somos amarelinhos e usamos macacão jeans.",
+    3
+   ],
+   [
+    "Nosso patrão é careca, narigudo e já roubou a Lua.",
+    3
+   ],
+   [
+    "Kevin, Stuart e Bob são três de nós.",
+    3
+   ],
+   [
+    "Usamos óculos redondos de proteção e trabalhamos para um vilão que adotou três meninas.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Minions_(Despicable_Me)",
+   "https://en.wikipedia.org/wiki/Minions_(film)"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-db-04",
+  "cat": "pessoa",
+  "r": "Peppa Pig",
+  "ac": [
+   "Peppa",
+   "Pepa Pig",
+   "Pepa",
+   "Porquinha Peppa",
+   "Pepapig",
+   "Porquinha Pepa",
+   "Peppa a porquinha"
+  ],
+  "tema": "desenho animado",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Estreei em 2004, na televisão, e nunca saí da escolinha.",
+    1
+   ],
+   [
+    "Sou britânica e já passei na televisão de mais de 180 países.",
+    1
+   ],
+   [
+    "Meus episódios duram uns cinco minutos, e os pais decoram todos.",
+    1
+   ],
+   [
+    "Em 2019, lancei um disco.",
+    1
+   ],
+   [
+    "Desde 2011, tenho uma área só minha num parque de diversão inglês.",
+    1
+   ],
+   [
+    "Em ceia de Natal, prefiro não perguntar o que está no forno.",
+    1
+   ],
+   [
+    "Tenho os dois olhos do mesmo lado do rosto, igual a retrato de Picasso.",
+    2
+   ],
+   [
+    "Moro numa casa no alto de um morro bem redondo.",
+    2
+   ],
+   [
+    "Minhas histórias costumam acabar com todo mundo caído de costas, rindo.",
+    2
+   ],
+   [
+    "Minha melhor amiga é uma ovelha.",
+    2
+   ],
+   [
+    "Minha professora é um bicho da savana, e ninguém na sala estranha.",
+    2
+   ],
+   [
+    "Uso vestido vermelho quase todo santo dia.",
+    2
+   ],
+   [
+    "Meu pai se acha especialista em tudo, e quase sempre dá confusão.",
+    2
+   ],
+   [
+    "Vista de lado, minha cabeça parece um secador de cabelo.",
+    3
+   ],
+   [
+    "Troco qualquer brinquedo por uma boa poça de lama.",
+    3
+   ],
+   [
+    "Meu irmão George não larga o dinossauro de brinquedo.",
+    3
+   ],
+   [
+    "Sou cor-de-rosa e solto um ronco no meio da conversa.",
+    3
+   ],
+   [
+    "Meu sobrenome, em inglês, conta que bicho eu sou.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Peppa_Pig"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-db-05",
+  "cat": "pessoa",
+  "r": "Galinha Pintadinha",
+  "ac": [
+   "A Galinha Pintadinha",
+   "Galinha Pintadinha azul",
+   "Galinha Pintadinha do YouTube",
+   "Galinha Pintada",
+   "Pintadinha"
+  ],
+  "tema": "personagem infantil brasileira",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci na internet, em dezembro de 2006.",
+    1
+   ],
+   [
+    "Fui parar na internet porque meus criadores não podiam ir a uma reunião.",
+    1
+   ],
+   [
+    "Meus maiores fãs não sabem ler, e alguns nem sabem andar.",
+    1
+   ],
+   [
+    "Fora do Brasil, troco de nome e canto em espanhol e em inglês.",
+    1
+   ],
+   [
+    "Muito pai sabe meu repertório de cor, sem nunca ter querido.",
+    1
+   ],
+   [
+    "Os primeiros executivos que me viram não quiseram saber de mim.",
+    1
+   ],
+   [
+    "Já salvei muito almoço em restaurante: é só alguém me pôr na tela.",
+    2
+   ],
+   [
+    "Ponho bebê de fralda para dançar.",
+    2
+   ],
+   [
+    "Regravei cantigas que a sua avó já cantava.",
+    2
+   ],
+   [
+    "Sou tema clássico de festa de um aninho.",
+    2
+   ],
+   [
+    "Na minha família, o comum é virar canja. Eu virei cantora.",
+    2
+   ],
+   [
+    "Comecei em vídeo, vendi muito DVD e acabei virando musical de palco.",
+    2
+   ],
+   [
+    "Na tela, divido o palco com uma barata mentirosa e uma borboleta cozinheira.",
+    3
+   ],
+   [
+    "Tenho penas de sobra, e nenhuma delas é de tristeza.",
+    2
+   ],
+   [
+    "Sou da cor do céu, com bolinhas brancas.",
+    3
+   ],
+   [
+    "Meu par é o Galo Carijó.",
+    3
+   ],
+   [
+    "Tenho crista, bico e uma multidão de fãs de chupeta.",
+    3
+   ],
+   [
+    "Sou ave de quintal, mas boto mais disco na praça do que ovo no ninho.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Galinha_Pintadinha",
+   "https://en.wikipedia.org/wiki/Galinha_Pintadinha",
+   "https://tv.apple.com/cl/show/gallina-pintadita/umc.cmc.2i6x7mwsakxwa23f7zd7lcqr1?l=en-GB"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-db-07",
+  "cat": "pessoa",
+  "r": "Cebolinha",
+  "ac": [
+   "Sebolinha",
+   "Cebolinha da Turma da Mônica",
+   "O Cebolinha"
+  ],
+  "tema": "personagem de quadrinhos brasileiro",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Apareci pela primeira vez num gibi de 1960.",
+    1
+   ],
+   [
+    "Nos meus primeiros desenhos, eu tinha a cabeça cheia de cabelo.",
+    1
+   ],
+   [
+    "Fui inspirado num menino de verdade, de Mogi das Cruzes.",
+    1
+   ],
+   [
+    "Termino muita história estatelado no chão.",
+    1
+   ],
+   [
+    "Sou dos poucos da minha rua que andam de sapato.",
+    1
+   ],
+   [
+    "Em 1973, ganhei uma revista só minha.",
+    1
+   ],
+   [
+    "Comigo, um pente dura a vida inteira.",
+    2
+   ],
+   [
+    "Em inglês, me chamo Jimmy Five.",
+    2
+   ],
+   [
+    "Meu cachorro é tão peludo que ninguém sabe qual lado é a frente.",
+    2
+   ],
+   [
+    "Meu maior sonho é mandar na rua.",
+    2
+   ],
+   [
+    "Em 2019, passei um filme inteiro procurando meu cachorro.",
+    2
+   ],
+   [
+    "Chamo meus planos de infalíveis, e todos falham antes do fim do gibi.",
+    3
+   ],
+   [
+    "Quando cresci, nos gibis, fiz sessões de fonoaudiologia.",
+    2
+   ],
+   [
+    "Meu melhor amigo tem pavor de banho.",
+    2
+   ],
+   [
+    "Na minha boca, o rato do rei vira o lato do lei.",
+    3
+   ],
+   [
+    "Dá para contar o meu cabelo nos dedos de uma mão: cinco fios.",
+    3
+   ],
+   [
+    "Dou nó em orelha de coelho e depois saio correndo.",
+    3
+   ],
+   [
+    "Meu nome, em tamanho grande, faz muito cozinheiro chorar.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Jimmy_Five",
+   "https://en.wikipedia.org/wiki/Monica_(Monica's_Gang)",
+   "https://www.uai.com.br/app/noticia/cinema/2019/06/27/noticias-cinema,248053/a-turma-da-monica-ganha-versao-em-carne-e-osso-no-cinema.shtml"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-db-08",
+  "cat": "pessoa",
+  "r": "As Meninas Superpoderosas",
+  "ac": [
+   "Meninas Superpoderosas",
+   "Meninas Super Poderosas",
+   "Florzinha Lindinha e Docinho",
+   "Superpoderosas",
+   "As Superpoderosas",
+   "Super Poderosas",
+   "Powerpuff Girls",
+   "Lindinha Florzinha e Docinho",
+   "Docinho Florzinha e Lindinha",
+   "Lindinha Docinho e Florzinha",
+   "Florzinha Docinho e Lindinha",
+   "Docinho Lindinha e Florzinha",
+   "Garotas Superpoderosas"
+  ],
+  "tema": "desenho animado",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Estreamos na TV americana em 1998.",
+    1
+   ],
+   [
+    "Nascemos da ideia de um estudante de animação.",
+    1
+   ],
+   [
+    "Salvamos o dia, mas temos hora para dormir.",
+    1
+   ],
+   [
+    "Não temos dedos, e isso nunca atrapalhou a gente.",
+    1
+   ],
+   [
+    "Em 2002, saímos da televisão para o cinema.",
+    1
+   ],
+   [
+    "Somos irmãs, e quem nos cria é um cientista solteiro.",
+    2
+   ],
+   [
+    "Vamos ao jardim de infância e, na saída, batemos em monstro.",
+    2
+   ],
+   [
+    "O prefeito tem um telefone só para nos chamar.",
+    3
+   ],
+   [
+    "Nascemos de uma receita doce que levou um ingrediente errado.",
+    2
+   ],
+   [
+    "Em 2006, o Japão fez a versão dele da nossa história.",
+    2
+   ],
+   [
+    "Nossos olhos enormes foram inspirados em pinturas dos anos 60.",
+    2
+   ],
+   [
+    "A secretária do prefeito nos ajuda muito, mas o rosto dela vive fora da tela.",
+    2
+   ],
+   [
+    "Uma de nós é ruiva, outra é loira e a outra tem cabelo preto.",
+    2
+   ],
+   [
+    "Voamos deixando três riscos no céu: rosa, azul e verde.",
+    3
+   ],
+   [
+    "Uma de nós é a líder, outra é a meiga e a outra é a briguenta.",
+    3
+   ],
+   [
+    "Nosso maior inimigo é um macaco gênio, de capa e cérebro gigante.",
+    3
+   ],
+   [
+    "Somos três: viemos de açúcar, tempero e Elemento X.",
+    3
+   ],
+   [
+    "Uma de nós não larga um polvo de pelúcia.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/The_Powerpuff_Girls"
+  ],
+  "nota": ""
+ }
+]

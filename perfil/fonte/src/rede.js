@@ -14,7 +14,8 @@ const LETRAS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';                     // sem I nem O, q
 const CODIGO = /^[A-HJ-NP-Z]{4}$/;
 const ID = /^[0-9a-f]{12}$/;
 const MAX = M.MAX_PARTICIPANTES;
-const MAX_ANTIGO = 6;                                          // até quantos cabem para um celular com a página de antes de MAX subir; ele não manda mx
+const DEGRAUS = [6, 8, MAX];                                   // até quantos cabiam em cada página que já esteve no ar; a de 6 não manda mx
+const MAX_ANTIGO = DEGRAUS[0];
 const MAX_NOME = 14;
 
 const ESPERA_SALA = 600000;                                    // na sala de espera, quem some guarda o lugar por este tempo
@@ -52,40 +53,49 @@ const mesmoNome = (a, b) => chaveNome(a) === chaveNome(b);
 /* ---------- 1. a mesa ---------- */
 
 const Sala = {
-  LETRAS, CODIGO, MAX, MAX_ANTIGO, MAX_NOME, corta, limpaNome, mesmoNome,
+  LETRAS, CODIGO, MAX, MAX_ANTIGO, DEGRAUS, MAX_NOME, corta, limpaNome, mesmoNome,
 
   TEMPOS,
 
   nova: (cod, id, nome, op) => ({ cod, h: id, gu: id, m: 0, r: 0, g: 0, gente: [{ id, nome: limpaNome(nome), mx: MAX }], maquinas: 0, op, recusas: {}, tentativas: {}, tirados: {}, assentos: null, S: null }),
 
   /* Página antiga no meio da sala. mx = até quantos participantes a página daquele celular entende: vai na presença e, na lista da sala, ao lado
-     do nome. Quem não manda mx está com a página de antes, que recusa mesa com mais de MAX_ANTIGO. Por isso:
-      - com alguém de página antiga na lista, a sala para em MAX_ANTIGO, e tudo que ele recebe continua igual ao que ele conhece;
-      - numa sala maior, quem chega com a página antiga não entra, e não é ouvido em nada. A mesa de verdade vai em G, que ele ignora, e em P vai
-        um aviso: uma mesa vazia com uma carta que não existe, que faz a página antiga dizer "versão diferente do jogo" e mostrar Recarregar. */
+     do nome. Quem não manda mx está com a primeira página, que recusa mesa com mais de 6; a segunda manda mx 8 e recusa mais de 8. Por isso:
+      - com alguém de página antiga na lista, a sala para no que a página dele entende, e tudo que ele recebe continua igual ao que ele conhece;
+      - numa sala maior, quem chega com a página antiga não entra, e não é ouvido em nada. A mesa de verdade vai num campo que ele não lê (G com
+        mais de 6, T com mais de 8), e no campo que ele lê vai um aviso: uma mesa vazia com uma carta que não existe, que faz a página antiga
+        dizer "versão diferente do jogo" e mostrar Recarregar. */
   total: P => P.assentos ? P.assentos.length : P.gente.length + P.maquinas,
-  entende: p => !!p && Number.isInteger(p.mx) && p.mx > MAX_ANTIGO,
-  grande: P => !!P && Sala.total(P) > MAX_ANTIGO,
-  limite: P => !Sala.grande(P) && P.gente.some(g => !Sala.entende(g)) ? MAX_ANTIGO : MAX,
-  // Os aparelhos que contam para esta mesa. Sem mesa ainda, a página antiga só é ouvida se ninguém mostrar uma mesa grande.
-  ouvidos: (P, pares) => (P ? Sala.grande(P) : pares.some(p => p.P && Sala.entende(p) && Sala.grande(p.P))) ? pares.filter(Sala.entende) : pares,
-  // O que vai na presença de quem manda a mesa: {P, G}.
-  embrulha(P, pares) {
-    if (!Sala.grande(P) && !(!P.S && Object.values(P.recusas || {}).includes('velha'))) return { P, G: null };
-    const antigas = pares.filter(p => !Sala.entende(p) && typeof p.id === 'string');
-    return { P: antigas.length ? Sala.avisoDeVersao(P, antigas) : null, G: P };
+  nivel: p => p && Number.isInteger(p.mx) && p.mx > MAX_ANTIGO ? Math.min(p.mx, MAX) : MAX_ANTIGO,
+  pede: n => DEGRAUS.find(d => n <= d) || MAX,                 // o que a página tem de entender para estar numa mesa de n
+  entende: (p, P) => !!p && Sala.nivel(p) >= Sala.pede(Sala.total(P)),
+  limite(P) { const menor = Math.min(...P.gente.map(Sala.nivel)); return Sala.total(P) > menor ? MAX : menor; },
+  // Os aparelhos que contam para esta mesa. Sem mesa ainda, a página antiga só é ouvida se ninguém mostrar uma mesa maior do que ela entende.
+  ouvidos(P, pares) {
+    const pede = P ? Sala.pede(Sala.total(P)) : pares.reduce((x, p) => p.P && Sala.entende(p, p.P) ? Math.max(x, Sala.pede(Sala.total(p.P))) : x, MAX_ANTIGO);
+    return pede > MAX_ANTIGO ? pares.filter(p => Sala.nivel(p) >= pede) : pares;
   },
-  desembrulha: p => p && p.G ? { ...p, P: p.G } : p,
-  avisoDeVersao(P, antigas) {
-    const gu = Math.min(MAX_ANTIGO - 1, Math.max(0, Sala.pos(P, P.gu) % 99));
-    const gente = P.gente.slice(0, MAX_ANTIGO).map(g => ({ id: g.id, nome: g.nome }));
+  // O que vai na presença de quem manda a mesa: {P, G, T}.
+  embrulha(P, pares) {
+    // quem não pôde ser o próximo também precisa do aviso, até sair da lista das recusas: a página dele não conhece esse motivo
+    const velhas = P.S ? [] : pares.filter(p => P.recusas && P.recusas[p.id] === 'velha').map(Sala.nivel);
+    const pede = Math.max(Sala.pede(Sala.total(P)), velhas.length ? Sala.pede(Math.max(...velhas) + 1) : 0);
+    const aviso = teto => { const a = pares.filter(p => Sala.nivel(p) === teto && typeof p.id === 'string'); return a.length ? Sala.avisoDeVersao(P, a, teto) : null; };
+    if (pede === 6) return { P, G: null, T: null };
+    if (pede === 8) return { P: aviso(6), G: P, T: null };
+    return { P: aviso(6), G: aviso(8), T: P };
+  },
+  desembrulha: p => p && p.T ? { ...p, P: p.T } : p && p.G ? { ...p, P: p.G } : p,
+  avisoDeVersao(P, antigas, teto) {
+    const gu = Math.min(teto - 1, Math.max(0, Sala.pos(P, P.gu) % 99));
+    const gente = P.gente.slice(0, teto).map(g => ({ id: g.id, nome: g.nome }));
     if (gente[gu]) gente[gu].id = P.gu;                        // quem está com a mesa tem de estar na lista, senão a página antiga não aceita
     // se a página antiga pegou a mesa sozinha enquanto ninguém estava ali, o mandato dela pode ser maior: o aviso passa na frente
     const m = antigas.reduce((x, p) => Sala.chaveCerta(p.x) ? Math.max(x, p.x.u === P.gu ? p.x.m : p.x.m + 1) : x, P.m || 0);
-    const vazio = Array(MAX_ANTIGO).fill(0);
+    const vazio = Array(teto).fill(0);
     const S = { v: P.S ? P.S.v : 0, oral: false, casas: M.TAMANHOS.curta, interroga: [], semente: 'versao', nivel: 1, anf: 0, eq: vazio.map(() => ({ nome: '', cor: '#fff', tipo: 'gente' })), pos: vazio, fichas: vazio,
       monte: ['versao'], mi: 0, usadasMonte: [], embaralhos: 0, sorteadas: 0, rod: 1, med: 0, vez: 1, fase: 'sorteio', carta: null, evento: null, palpite: null, fichaDe: -1, res: null, bonus: null, fim: null, ant: { id: 'versao', quem: -1 }, hist: [] };
-    return { aviso: 1, cod: P.cod, h: P.h, gu: P.gu, m, r: P.r || 0, g: P.g, gente, maquinas: 0, op: P.op, recusas: {}, tentativas: {}, tirados: {}, assentos: [P.h, ...antigas.map(p => p.id)].slice(0, MAX_ANTIGO), S };
+    return { [teto === 6 ? 'aviso' : 'aviso8']: 1, cod: P.cod, h: P.h, gu: P.gu, m, r: P.r || 0, g: P.g, gente, maquinas: 0, op: P.op, recusas: {}, tentativas: {}, tirados: {}, assentos: [P.h, ...antigas.map(p => p.id)].slice(0, teto), S };
   },
 
   // Ordem das mesas de uma sala, do que pesa mais para o que pesa menos: mandato; com o mesmo mandato, o guardião que vem antes
@@ -256,25 +266,26 @@ const Sala = {
     const vivos = new Map();
     const escondidos = new Set(presentes.filter(p => p.fora).map(p => p.id));
     const recusa = (p, motivo) => { recusas[p.id] = motivo; tentativas[p.id] = p.t; };
-    const jaGrande = Sala.grande(P);
+    const total = Sala.total(P);
     for (const p of presentes) {
       const nome = limpaNome(p.nm);
       if (!ID.test(p.id) || !nome || p.id === P.h) continue;
-      const q = { id: p.id, nome, t: Number.isInteger(p.t) ? p.t : 0, ...(Sala.entende(p) ? { mx: p.mx } : {}) };
+      const q = { id: p.id, nome, t: Number.isInteger(p.t) ? p.t : 0, ...(Sala.nivel(p) > MAX_ANTIGO ? { mx: p.mx } : {}) };
       if (Object.prototype.hasOwnProperty.call(tirados, q.id) && tirados[q.id] === q.t) recusa(q, 'tirado');
       else vivos.set(q.id, q);
     }
     const dono = presentes.find(p => p.id === P.h);             // a página de quem criou a sala também pode ter mudado de versão
     const { mx, ...semMx } = P.gente[0];
-    const gente = [!dono || jaGrande || Sala.entende(dono) === Sala.entende({ mx }) ? P.gente[0] : Sala.entende(dono) ? { ...semMx, mx: dono.mx } : semMx];
+    const gente = [!dono || Sala.nivel(dono) < total || Sala.nivel(dono) === Sala.nivel({ mx }) ? P.gente[0] : Sala.nivel(dono) > MAX_ANTIGO ? { ...semMx, mx: dono.mx } : semMx];
     const entra = p => {
       const n = gente.length + P.maquinas;
-      const passa = jaGrande || n >= MAX_ANTIGO;                // com mais um, a sala fica maior do que a página antiga entende
-      const haAntiga = !jaGrande && gente.some(g => !Sala.entende(g));
+      const cabe = Sala.nivel(p) >= Math.max(n + 1, total);      // a página dele entende a mesa com ele dentro
+      const menor = Math.min(...gente.map(Sala.nivel));
+      const haAntiga = total <= menor && n + 1 > menor;         // com mais um, a sala fica maior do que entende alguém que já está nela
       if (gente.some(g => mesmoNome(g.nome, p.nome))) recusa(p, 'nome');
-      else if (n >= MAX || (haAntiga && passa && !Sala.entende(p))) recusa(p, 'cheia');
-      else if (passa && !Sala.entende(p)) recusa(p, 'velha');
-      else if (passa && haAntiga) recusa(p, 'antiga');
+      else if (n >= MAX || (haAntiga && !cabe)) recusa(p, 'cheia');
+      else if (!cabe) recusa(p, 'velha');
+      else if (haAntiga) recusa(p, 'antiga');
       else gente.push(p);
     };
     for (const g of P.gente.slice(1)) {
@@ -351,7 +362,7 @@ const Sala = {
   // A pessoa voltou por outro aparelho, com o mesmo nome. Só com o toque de quem criou a sala, e só se o aparelho antigo sumiu.
   outroAparelho(P, id, assento, novo, presentes, mx = 0) {
     if (!P || !P.S || id !== P.h || assento < 1 || !P.assentos[assento] || presentes.includes(P.assentos[assento])) return P;
-    if (!ID.test(novo) || P.assentos.includes(novo) || (Sala.grande(P) && !Sala.entende({ mx }))) return P;
+    if (!ID.test(novo) || P.assentos.includes(novo) || !Sala.entende({ mx }, P)) return P;
     const antigo = P.assentos[assento];
     return { ...P, assentos: P.assentos.map((x, i) => i === assento ? novo : x), gente: P.gente.map(g => g.id === antigo ? Sala.pessoa(novo, g.nome, mx) : g) };
   },
@@ -368,8 +379,7 @@ const Sala = {
   // Só entrega o lugar. No da máquina, quem passa o assento de máquina para gente é o motor (ação devolver), com a presença confirmada.
   daLugar(P, id, assento, novo, nome, ausentes, mx = 0) {
     nome = limpaNome(nome);
-    if (Sala.grande(P) && !Sala.entende({ mx })) return P;
-    if (!P || !P.S || id !== P.h || !ID.test(novo) || novo === P.h || P.assentos.includes(novo) || !nome) return P;
+    if (!P || !P.S || !Sala.entende({ mx }, P) || id !== P.h || !ID.test(novo) || novo === P.h || P.assentos.includes(novo) || !nome) return P;
     if (assento < 1 || assento !== Sala.lugarLivre(P, ausentes)) return P;
     if (P.S.eq.some((e, i) => i !== assento && mesmoNome(e.nome, nome))) return P;
     const daMaquina = P.assentos[assento] === null;
@@ -379,7 +389,7 @@ const Sala = {
     return { ...P, gente, maquinas: P.maquinas - (daMaquina ? 1 : 0), assentos: P.assentos.map((x, i) => i === assento ? novo : x), S: { ...P.S, v: P.S.v + 1, eq } };
   },
 
-  pessoa: (id, nome, mx) => ({ id, nome, ...(Sala.entende({ mx }) ? { mx } : {}) }),
+  pessoa: (id, nome, mx) => ({ id, nome, ...(Sala.nivel({ mx }) > MAX_ANTIGO ? { mx } : {}) }),
 
   // Um aparelho por identidade: enquanto o primeiro que usou um id estiver vivo, outro com o mesmo id é ignorado.
   filtraPares(peers, cod, meuId, donos) {

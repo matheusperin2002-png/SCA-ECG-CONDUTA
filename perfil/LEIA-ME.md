@@ -1,6 +1,6 @@
 # Perfil do Lago
 
-Jogo de adivinhar por dicas para jogar em família, no celular. São 350 cartas em cinco categorias (Pessoa, Lugar, Coisa, Ano e Digital), com 18 dicas e 2 números especiais cada uma, e um tabuleiro em volta do Lago Municipal de Laranjeiras do Sul (PR), nas medidas do mapa, com o Cristo no fim da trilha.
+Jogo de adivinhar por dicas para jogar em família, no celular. São 825 cartas em cinco categorias (Pessoa, Lugar, Coisa, Ano e Digital), com 18 dicas e 2 números especiais cada uma, e um tabuleiro em volta do Lago Municipal de Laranjeiras do Sul (PR), nas medidas do mapa, com o Cristo no fim da trilha.
 
 Abrir: https://htmlpreview.github.io/?https://github.com/matheusperin2002-png/SCA-ECG-CONDUTA/blob/trunfo/perfil/index.html?v=1
 

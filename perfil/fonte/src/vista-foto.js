@@ -679,10 +679,10 @@
     });
 
     /* ---------- plaquinhas com o símbolo, em pontos de tela, sem se cobrirem ---------- */
-    const atlasP = novaTela(1024, 256);
+    const atlasP = novaTela(2048, 256);
     (function () {
       const x = atlasP.getContext('2d');
-      jogo.equipes.slice(0, 8).forEach((e, i) => [0, 1].forEach((vez) => {
+      jogo.equipes.slice(0, 16).forEach((e, i) => [0, 1].forEach((vez) => {
         const cx = i * 128 + 64, cy = vez * 128 + 64;
         const bola = (r, c) => { x.fillStyle = c; x.beginPath(); x.arc(cx, cy, r, 0, VOLTA); x.fill(); };
         bola(61, 'rgba(3,10,14,0.92)');
@@ -1102,7 +1102,7 @@
         if (!longe) { g.quer = natural; return; }
         let h = Math.max(NA_GERAL, natural * 0.95 * pm);
         if (!g.andando) pes.forEach((q, j) => { if (j !== i && !gente[j].andando) h = Math.min(h, Math.max(Math.abs(q.x - pes[i].x) / 0.40, Math.abs(q.y - pes[i].y) / 0.60) * atual.esc); });
-        h = Math.max(h, vizinhos > 6 ? 23 : vizinhos > 4 ? 25 : vizinhos > 1 ? 30 : 34); // mais do que isso ninguém encolhe
+        h = Math.max(h, vizinhos > 8 ? 21 : vizinhos > 6 ? 23 : vizinhos > 4 ? 25 : vizinhos > 1 ? 30 : 34); // mais do que isso ninguém encolhe
         g.quer = limita(h / (0.95 * pm), Math.min(natural, 1), traco.real ? 3.8 : 2.7);
       });
     };
@@ -1266,8 +1266,8 @@
         // as hastes vêm primeiro na lista, por baixo de todas as plaquinhas
         poe(n, [[p.ax + dy * h, p.ay - dx * h], [p.ax - dy * h, p.ay + dx * h], [p.x - dy * h, p.y + dx * h], [p.x + dy * h, p.y - dx * h]], haste);
         const r = p.fora ? 0 : p.r;
-        const u0 = (p.i % 8) / 8, v0 = p.vez ? 0.5 : 0;
-        poe(nEq + n, [[p.x - r, p.y + r], [p.x + r, p.y + r], [p.x + r, p.y - r], [p.x - r, p.y - r]], [[u0, v0 + 0.5], [u0 + 0.125, v0 + 0.5], [u0 + 0.125, v0], [u0, v0]]);
+        const u0 = (p.i % 16) / 16, v0 = p.vez ? 0.5 : 0;
+        poe(nEq + n, [[p.x - r, p.y + r], [p.x + r, p.y + r], [p.x + r, p.y - r], [p.x - r, p.y - r]], [[u0, v0 + 0.5], [u0 + 1 / 16, v0 + 0.5], [u0 + 1 / 16, v0], [u0, v0]]);
       });
       placas.geometry.attributes.position.needsUpdate = placas.geometry.attributes.uv.needsUpdate = true;
       placas._pts = pts;

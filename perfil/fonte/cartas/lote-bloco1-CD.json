@@ -1,0 +1,284 @@
+[
+ {
+  "id": "b1-cd-04",
+  "cat": "coisa",
+  "r": "Tiramisù",
+  "ac": [
+   "Tiramisu",
+   "Tiramissu",
+   "Tiramissú"
+  ],
+  "tema": "comida do mundo",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Meu nome é um pedido em italiano: me puxe para cima.",
+    3
+   ],
+   [
+    "Levo café, mas ninguém me toma em xícara: sou de colher.",
+    3
+   ],
+   [
+    "Meu creme é de mascarpone, queijo que muita gente só conhece por minha causa.",
+    3
+   ],
+   [
+    "Não vou ao forno: quem cuida de mim é a geladeira.",
+    2
+   ],
+   [
+    "Meus biscoitos compridos são chamados, em inglês, de dedos de dama.",
+    2
+   ],
+   [
+    "Levo cacau em pó por cima, e quem ri na hora da colherada espalha tudo.",
+    2
+   ],
+   [
+    "Tenho cara de receita da bisavó, mas só entrei num dicionário italiano em 1980.",
+    1
+   ],
+   [
+    "Duas regiões vizinhas da Itália disputam a minha certidão de nascimento.",
+    2
+   ],
+   [
+    "Um restaurante de Treviso, perto de Veneza, ficou conhecido como um dos meus berços.",
+    2
+   ],
+   [
+    "Em 2017, um operário de fábrica venceu a primeira copa do mundo feita só para mim.",
+    1
+   ],
+   [
+    "No filme Sintonia de Amor, de 1993, Tom Hanks ouve o meu nome e não faz ideia do que eu seja.",
+    2
+   ],
+   [
+    "Sou feito em camadas, e a graça é pegar todas de uma vez.",
+    1
+   ],
+   [
+    "Fico melhor no dia seguinte, depois de uma boa noite no frio.",
+    1
+   ],
+   [
+    "Em cantina italiana, sou quem o garçom oferece quando você já está satisfeito.",
+    1
+   ],
+   [
+    "Meu biscoito só pode levar um banho rápido de café. Se demora, vira papa.",
+    2
+   ],
+   [
+    "No Brasil, na falta do biscoito italiano, muita gente me monta com biscoito champanhe.",
+    2
+   ],
+   [
+    "Na Itália, meu nome termina com acento no U, e por aqui quase ninguém põe.",
+    2
+   ],
+   [
+    "Criança me olha com alegria, dá a primeira colherada e descobre gosto de gente grande.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Tiramisu",
+   "https://www.ansa.it/english/news/lifestyle/food_wine/2017/11/06/factory-worker-1st-tiramisu-world-champ_b67cc1ba-aea2-4501-b6ac-5aab733fe217.html",
+   "https://www.thelocal.it/20171106/veneto-factory-worker-triumphs-in-first-ever-tiramisu-world-cup",
+   "https://the-take.com/read/whats-the-meaning-of-the-tiramisu-joke-in-sleepless-in-seattle"
+  ],
+  "nota": "Dica 10: confirmada pelos títulos de ANSA, The Local e Jakarta Post na busca."
+ },
+ {
+  "id": "b1-cd-05",
+  "cat": "coisa",
+  "r": "Taco, a comida mexicana",
+  "ac": [
+   "Taco",
+   "Tacos",
+   "Taco mexicano",
+   "Tacos mexicanos"
+  ],
+  "tema": "comida do mundo",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sou uma tortilha dobrada com meio mundo dentro.",
+    3
+   ],
+   [
+    "Tenho um xará de madeira no chão de muita casa antiga.",
+    3
+   ],
+   [
+    "Sou primo do burrito, mas ele anda todo embrulhado e eu ando aberto.",
+    3
+   ],
+   [
+    "Tenho um xará que é brincadeira de rua, com bolinha e latinha.",
+    3
+   ],
+   [
+    "Nos Estados Unidos, terça-feira é o meu dia da semana.",
+    2
+   ],
+   [
+    "Uma das minhas versões gira no espeto, ideia que chegou com imigrantes libaneses.",
+    2
+   ],
+   [
+    "Em 2021, astronautas me montaram no espaço com pimenta colhida lá em cima.",
+    1
+   ],
+   [
+    "Na cozinha do Texas, tenho até versão de café da manhã.",
+    1
+   ],
+   [
+    "Coentro, cebola picadinha e limão espremido me deixam completo.",
+    2
+   ],
+   [
+    "Para me comer, a pessoa entorta a cabeça. Quem não entorta suja a camisa.",
+    2
+   ],
+   [
+    "Sou de comer com a mão, e garfo até me ofende.",
+    1
+   ],
+   [
+    "Minha casquinha dura, que quebra na primeira mordida, é moda dos Estados Unidos.",
+    3
+   ],
+   [
+    "Guacamole e pimenta são meus companheiros de festa.",
+    2
+   ],
+   [
+    "Em 2024, uma portinha da Cidade do México ganhou estrela Michelin por minha causa.",
+    2
+   ],
+   [
+    "Sou campeão de barraquinha de rua, de dia e de madrugada.",
+    1
+   ],
+   [
+    "No México, minha festa é em 31 de março.",
+    2
+   ],
+   [
+    "Nunca vou sozinho: quem pede um acaba pedindo três.",
+    1
+   ],
+   [
+    "Na Baixa Califórnia, fiquei famoso com recheio de peixe frito.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Taco",
+   "https://www.npr.org/2021/11/02/1051428046/astronauts-grew-green-chile-on-the-space-station-and-made-themselves-space-tacos",
+   "https://www.gastrolabweb.com/tendencias/2024/3/11/por-que-en-mexico-se-celebra-dia-del-taco-el-31-de-marzo-datos-curiosos-46216.html",
+   "https://www.chilango.com/comida-y-tragos/dia-del-taco-31-de-marzo/amp/"
+  ],
+  "nota": "Dica 16: 31 de março confirmado por títulos de vários jornais mexicanos na busca."
+ },
+ {
+  "id": "b1-cd-06",
+  "cat": "coisa",
+  "r": "Wasabi",
+  "ac": [
+   "Uasabi",
+   "Vassabi",
+   "Wassabi",
+   "Raiz-forte",
+   "Raiz forte"
+  ],
+  "tema": "comida do mundo",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Ardo mais no nariz do que na língua.",
+    3
+   ],
+   [
+    "Sou a bolinha verde no canto da barca japonesa.",
+    3
+   ],
+   [
+    "Meu vizinho de prato é o gengibre cor-de-rosa.",
+    3
+   ],
+   [
+    "No filme Carros 2, o guincho Mate me devora achando que sou sorvete de pistache.",
+    2
+   ],
+   [
+    "Em 2011, um alarme de incêndio com o meu cheiro ganhou o Ig Nobel, o prêmio da ciência engraçada.",
+    2
+   ],
+   [
+    "Boa parte do que se serve com o meu nome é um impostor pintado de verde.",
+    2
+   ],
+   [
+    "Na natureza, sou planta de sombra e água fresca, na beira de riacho de montanha.",
+    1
+   ],
+   [
+    "No Japão, meu ralador tradicional é feito com pele de tubarão.",
+    2
+   ],
+   [
+    "Depois de ralado, perco a força depressa se ninguém me tampar.",
+    1
+   ],
+   [
+    "Sou parente da mostarda e do repolho.",
+    2
+   ],
+   [
+    "Tenho cara de massinha de modelar e gênio de dragão.",
+    2
+   ],
+   [
+    "Quem exagera comigo chora sem estar triste.",
+    2
+   ],
+   [
+    "Já me confundiram com guacamole, e foi um erro inesquecível.",
+    2
+   ],
+   [
+    "Meu ardor dá um susto grande, mas passa rapidinho.",
+    1
+   ],
+   [
+    "Sou pouquinho no prato, mas ninguém esquece que eu estava lá.",
+    1
+   ],
+   [
+    "Viro aposta entre primos, e quem perde corre para o copo de água.",
+    1
+   ],
+   [
+    "Em Operação Big Hero, um dos heróis usa o meu nome como apelido.",
+    3
+   ],
+   [
+    "Sou uma planta cheia de manias e difícil de cultivar.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Wasabi"
+  ],
+  "nota": "Raiz-forte é outra planta, parente desta, mas no Brasil muita gente chama assim o de restaurante; por isso a forma vale. Dicas 4 e 17: cenas de Carros 2 e Operação Big Hero por conhecimento geral."
+ }
+]

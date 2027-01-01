@@ -1,0 +1,663 @@
+[
+ {
+  "id": "b1-mc-01",
+  "cat": "coisa",
+  "r": "MasterChef",
+  "ac": [
+   "Master Chef",
+   "Masterchef Brasil",
+   "Master Chefe",
+   "MasterChefe",
+   "Programa MasterChef"
+  ],
+  "tema": "programa de culinária",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci na televisão britânica, em julho de 1990.",
+    2
+   ],
+   [
+    "Já vi adulto chorar por causa de arroz queimado.",
+    1
+   ],
+   [
+    "Minha caixa misteriosa assusta mais do que presente de grego.",
+    3
+   ],
+   [
+    "Quando o relógio zera, todo mundo levanta as mãos, e não é para dançar.",
+    2
+   ],
+   [
+    "Traduzido ao pé da letra, meu nome daria algo como mestre-cuca.",
+    3
+   ],
+   [
+    "Ganhei em 1994 uma versão feita só para crianças.",
+    1
+   ],
+   [
+    "Foi a Band que me lançou por aqui, em 2 de setembro de 2014.",
+    2
+   ],
+   [
+    "Dou fome até em quem acabou de jantar.",
+    1
+   ],
+   [
+    "Na minha seleção, dois sins de três jurados já valeram um avental e muita choradeira.",
+    2
+   ],
+   [
+    "Minha primeira campeã por aqui, em dezembro de 2014, se chama Elisa.",
+    2
+   ],
+   [
+    "No meu júri já sentaram juntos um francês, um roqueiro tatuado e uma argentina.",
+    3
+   ],
+   [
+    "Em 2009, pulei para a Austrália, terra do canguru.",
+    1
+   ],
+   [
+    "Já dei como prêmio um curso numa escola de culinária famosa de Paris.",
+    2
+   ],
+   [
+    "Quem entra em mim precisa de faca boa e nervos de aço.",
+    1
+   ],
+   [
+    "Por anos, quem me apresentou por aqui foi uma jornalista vinda dos telejornais.",
+    2
+   ],
+   [
+    "Já fiz uma edição só com gente de mais de 60 anos.",
+    2
+   ],
+   [
+    "Ensinei muita família a falar empratar, reduzir o molho e ponto da carne.",
+    2
+   ],
+   [
+    "Por minha causa, tem gente que serve arroz com feijão e um raminho de salsa em cima.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/MasterChef",
+   "https://pt.wikipedia.org/wiki/MasterChef_Brasil"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-mc-02",
+  "cat": "pessoa",
+  "r": "Paola Carosella",
+  "ac": [
+   "Paola",
+   "Carosella",
+   "Paola Carosela",
+   "Paula Carosella",
+   "Chef Paola"
+  ],
+  "tema": "cozinheira",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Nasci na Argentina, em 1972.",
+    2
+   ],
+   [
+    "Venho de uma família de imigrantes italianos.",
+    1
+   ],
+   [
+    "Meus avós me apresentaram à cozinha, e meu avô Lino era craque na pescaria.",
+    1
+   ],
+   [
+    "Meu sobrenome rima com panela, o que combina muito com o meu trabalho.",
+    2
+   ],
+   [
+    "Já trabalhei em cozinhas de Paris, da Califórnia e do Uruguai.",
+    1
+   ],
+   [
+    "Em 2008, abri em São Paulo um restaurante chamado Arturito.",
+    3
+   ],
+   [
+    "Mudei para São Paulo em 2001, a convite de um restaurante.",
+    2
+   ],
+   [
+    "Quando cheguei ao Brasil, me virava no portunhol.",
+    2
+   ],
+   [
+    "De 2014 a 2020, fui jurada de TV ao lado de um francês e de um roqueiro.",
+    3
+   ],
+   [
+    "Em 2003, abri um restaurante em homenagem à americana Julia Child, estrela dos livros de receita.",
+    2
+   ],
+   [
+    "Em 2020, entrei numa lista da revista Forbes com mulheres poderosas do Brasil.",
+    1
+   ],
+   [
+    "Criei com um sócio, em 2014, uma casa de empanadas com nome de moça bonita, em espanhol.",
+    3
+   ],
+   [
+    "Lancei em 2016 um livro com a sexta-feira no título, e não era sobre happy hour.",
+    2
+   ],
+   [
+    "Em 1994, fui morar em Mendoza, terra de vinho e de montanha.",
+    1
+   ],
+   [
+    "Trabalhei com Francis Mallmann, o argentino famoso por cozinhar na lenha e na brasa.",
+    2
+   ],
+   [
+    "Troquei a terra do tango pela do samba, mas continuei na cozinha.",
+    2
+   ],
+   [
+    "Em maio de 2020, com todo mundo em casa, comecei a ensinar receitas na internet.",
+    2
+   ],
+   [
+    "Em janeiro de 2021, anunciei que deixaria o júri de um famoso concurso de cozinha da TV.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Paola_Carosella",
+   "https://en.wikipedia.org/wiki/Paola_Carosella"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-mc-03",
+  "cat": "pessoa",
+  "r": "Henrique Fogaça",
+  "ac": [
+   "Fogaça",
+   "Henrique Fogaca",
+   "Chef Fogaça"
+  ],
+  "tema": "cozinheiro",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Nasci em primeiro de abril de 1974, e isso não é mentira.",
+    2
+   ],
+   [
+    "Passei por arquitetura e comércio exterior antes de achar meu rumo nas panelas.",
+    1
+   ],
+   [
+    "Antes da fama, vendi hambúrguer numa Kombi.",
+    2
+   ],
+   [
+    "Já soltei a voz numa banda de hardcore chamada Oitão.",
+    3
+   ],
+   [
+    "Minha cara séria já fez muito cozinheiro amador tremer.",
+    1
+   ],
+   [
+    "Nasci em Piracicaba e fui pequeno para Ribeirão Preto.",
+    2
+   ],
+   [
+    "Quando era estudante, fiz estágio no restaurante D.O.M., em São Paulo.",
+    1
+   ],
+   [
+    "Meu restaurante mais conhecido tem o nome do tempero mais comum que existe.",
+    3
+   ],
+   [
+    "Em 2005, abri um café pequenininho dentro de uma galeria de arte.",
+    2
+   ],
+   [
+    "Nas horas de folga, gosto de andar de moto e me arrisco no skate.",
+    1
+   ],
+   [
+    "Em 2016, ganhei um programa de TV com nome de temperatura de forno: 200 Graus.",
+    2
+   ],
+   [
+    "Minhas tatuagens aparecem na TV tanto quanto os meus pratos.",
+    2
+   ],
+   [
+    "Em 2008, uma revista de São Paulo me premiou como revelação da cozinha.",
+    1
+   ],
+   [
+    "Fiquei famoso como o jurado roqueiro de um concurso de cozinha.",
+    3
+   ],
+   [
+    "Entrei de sócio numa casa com nome de cachorro idoso.",
+    2
+   ],
+   [
+    "Em abril de 2020, ajudei a criar um projeto que levava marmita a quem morava na rua.",
+    1
+   ],
+   [
+    "Meu sobrenome começa com as mesmas três letras de fogo, e eu trabalho perto dele.",
+    2
+   ],
+   [
+    "Meu livro de 2017 leva a palavra hardcore no título, mas traz trinta receitas.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Henrique_Fogaça",
+   "https://www.band.com.br/entretenimento/masterchef/noticias/paizao-cantor-de-rock-e-motoqueiro-fogaca-completa-51-anos-202504011731"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-mc-04",
+  "cat": "pessoa",
+  "r": "Érick Jacquin",
+  "ac": [
+   "Jacquin",
+   "Erick Jacquin",
+   "Jacan",
+   "Chef Jacquin",
+   "Erik Jacquin",
+   "Jaquin",
+   "Jacquã",
+   "Jaquem"
+  ],
+  "tema": "cozinheiro",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Nasci em 1964, longe do mar, bem no meio do meu país.",
+    1
+   ],
+   [
+    "Estudei numa escola de hotelaria antes de tentar a sorte na capital.",
+    1
+   ],
+   [
+    "O jeito como eu falo tempero virou meme.",
+    3
+   ],
+   [
+    "Nos anos noventa, deixei a França e vim para o Brasil.",
+    2
+   ],
+   [
+    "Já cuidei do cardápio de um buffet infantil, entre balões e cama elástica.",
+    1
+   ],
+   [
+    "Virei brasileiro no papel, mas meu sotaque nunca assinou o documento.",
+    2
+   ],
+   [
+    "Ajudei a fazer do petit gâteau uma febre nos restaurantes brasileiros.",
+    3
+   ],
+   [
+    "Vim a São Paulo comandar a cozinha de um restaurante com nome de galo corajoso, em francês.",
+    2
+   ],
+   [
+    "Trabalhei em restaurantes estrelados de Paris antes de mudar de continente.",
+    1
+   ],
+   [
+    "Em 1998, trabalhando na América do Sul, ganhei o título de Maître Cuisinier de France.",
+    2
+   ],
+   [
+    "Em 2017, estreei um programa em que eu socorria restaurantes em apuros.",
+    3
+   ],
+   [
+    "Já falei mal do brigadeiro no meio de uma festa. Coragem não me falta.",
+    2
+   ],
+   [
+    "Já recebi a Legião de Honra, uma medalha importante do meu país.",
+    1
+   ],
+   [
+    "Minha sobremesa preferida é um bolinho que derrama chocolate quando a colher entra.",
+    2
+   ],
+   [
+    "Em 2019, abri um restaurante chamado Presidente, só que em francês.",
+    2
+   ],
+   [
+    "Em 2014, sentei na bancada de jurados de um concurso de cozinha da televisão.",
+    3
+   ],
+   [
+    "Em 2020, ganhei um programa de receitas na televisão.",
+    1
+   ],
+   [
+    "Meu sobrenome se escreve de um jeito e se fala de outro, e muita gente tropeça nele.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Érick_Jacquin",
+   "https://en.wikipedia.org/wiki/%C3%89rick_Jacquin",
+   "https://www.purepeople.com.br/noticia/erick-jacquin-revela-sobremesa-favorita-e-diz-que-brigadeiro-e-veneno-chef-ajudou-a-popularizar-petit-gateau_a396632/1"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-mc-05",
+  "cat": "digital",
+  "r": "Netflix",
+  "ac": [
+   "Netiflix",
+   "Netflics",
+   "Netiflics",
+   "Netfliques"
+  ],
+  "tema": "streaming",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci em agosto de 1997, na Califórnia.",
+    1
+   ],
+   [
+    "Já causei briga de casal porque um viu o episódio sem o outro.",
+    1
+   ],
+   [
+    "Antes de morar na internet, eu mandava DVD pelo correio.",
+    3
+   ],
+   [
+    "De vez em quando pergunto se tem alguém assistindo, e só o cachorro está acordado.",
+    2
+   ],
+   [
+    "Meu primeiro nome foi Kibble, que em inglês lembra ração de cachorro.",
+    2
+   ],
+   [
+    "Tem casal que passa mais tempo escolhendo em mim do que assistindo.",
+    1
+   ],
+   [
+    "Meu som de abertura é um tudum que todo mundo sabe imitar.",
+    3
+   ],
+   [
+    "Meu barulhinho de entrada por pouco não foi o berro de uma cabra.",
+    2
+   ],
+   [
+    "O primeiro disco que mandei pelo correio, em 1998, foi Os Fantasmas se Divertem.",
+    2
+   ],
+   [
+    "Em 2021, entrei na onda dos joguinhos de celular.",
+    1
+   ],
+   [
+    "Uma série minha sobre uma jovem enxadrista fez disparar a venda de tabuleiros.",
+    2
+   ],
+   [
+    "Em 2016, lancei a série das crianças de bicicleta e do mundo invertido.",
+    3
+   ],
+   [
+    "Minha senha já passou por primo, vizinho e ex-cunhado.",
+    2
+   ],
+   [
+    "Meu envelope ficou famoso na cor vermelha, mas o primeiro de todos era branco.",
+    2
+   ],
+   [
+    "Roubo o sono de muita gente com a promessa de só mais um episódio.",
+    1
+   ],
+   [
+    "Meu nome acaba em X, igual ao do gaulês Asterix.",
+    2
+   ],
+   [
+    "Em 2021, uma série coreana com brincadeiras de infância virou febre mundial na minha tela.",
+    3
+   ],
+   [
+    "Para muita gente, aposentei a ida à locadora no sábado à noite.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Netflix",
+   "https://www.netflix.com/tudum/articles/netflix-trivia-25th-anniversary"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-mc-06",
+  "cat": "digital",
+  "r": "Prime Video",
+  "ac": [
+   "Amazon Prime",
+   "Amazon Prime Video",
+   "Prime",
+   "Praime Vídeo",
+   "Amazon Prime Vídeo",
+   "Amazon Video"
+  ],
+  "tema": "streaming",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci num sete de setembro, o de 2006, só que nos Estados Unidos.",
+    1
+   ],
+   [
+    "Meu primeiro nome foi Unbox, como quem abre uma caixa.",
+    2
+   ],
+   [
+    "Muita gente me ganhou junto com o frete grátis e só depois descobriu que eu tinha filme.",
+    3
+   ],
+   [
+    "Entre 2006 e 2015, troquei de nome três vezes.",
+    1
+   ],
+   [
+    "Já entrei em campo e transmiti jogos da Copa do Brasil.",
+    2
+   ],
+   [
+    "Sou da família de uma loja que entrega caixa de papelão com um sorriso desenhado.",
+    3
+   ],
+   [
+    "Em 2016, três apresentadores ingleses malucos por carro estrearam um programa comigo.",
+    2
+   ],
+   [
+    "Em dezembro de 2016, cheguei a quase todos os países do mundo no mesmo dia.",
+    1
+   ],
+   [
+    "Em março de 2022, minha família fechou a compra do estúdio do leão que ruge antes do filme.",
+    2
+   ],
+   [
+    "Em janeiro de 2015, uma série minha ganhou o Globo de Ouro.",
+    1
+   ],
+   [
+    "Meus super-heróis mais famosos não são nada bonzinhos.",
+    2
+   ],
+   [
+    "Minha irmã famosa mora numa caixinha de som e atende quando gritam Alexa.",
+    3
+   ],
+   [
+    "Já tranquei humoristas brasileiros numa casa onde era proibido rir.",
+    2
+   ],
+   [
+    "Em 2011, uma locadora inglesa chamada LoveFilm entrou para a minha família.",
+    1
+   ],
+   [
+    "Fiquei conhecido por mostrar o nome do ator quando alguém pausa a cena.",
+    2
+   ],
+   [
+    "Em 2017, minha família comprou o direito de fazer uma série com hobbits, elfos e anéis.",
+    3
+   ],
+   [
+    "Em 2017, comecei a mostrar futebol ao vivo, mas o da bola oval.",
+    1
+   ],
+   [
+    "Já frustrei muita sessão de cinema em casa: o filme aparecia, mas era para alugar.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Amazon_Prime_Video"
+  ],
+  "nota": "Dicas 5, 11, 13 e 15 são conhecimento geral (jogos da Copa do Brasil; The Boys; LOL: Se Rir, Já Era!; X-Ray), sem página aberta."
+ },
+ {
+  "id": "b1-mc-07",
+  "cat": "digital",
+  "r": "HBO Max",
+  "ac": [
+   "HBO",
+   "Max",
+   "Agabeó",
+   "HBO Go",
+   "Canal HBO",
+   "Agabeó Max",
+   "HBO Brasil"
+  ],
+  "tema": "streaming",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Minhas três primeiras letras estrearam na TV dos Estados Unidos em novembro de 1972.",
+    2
+   ],
+   [
+    "Minha primeira transmissão foi um jogo de hóquei no gelo.",
+    1
+   ],
+   [
+    "Em 2023, nos Estados Unidos, cortei três letras do nome. Em 2025, pedi todas de volta.",
+    3
+   ],
+   [
+    "Comecei com 365 assinantes, um para cada dia do ano.",
+    2
+   ],
+   [
+    "Enquanto eu era só um projeto, meu codinome tinha a cor verde.",
+    1
+   ],
+   [
+    "Fui a casa de dragões, de reis e de um trono feito de espadas.",
+    3
+   ],
+   [
+    "Em 1975, comecei a transmitir por satélite, uma novidade e tanto na época.",
+    1
+   ],
+   [
+    "Já me vesti de roxo, depois de azul, depois de preto e prateado.",
+    2
+   ],
+   [
+    "Nos anos noventa, ter a minha assinatura na TV a cabo era coisa chique.",
+    1
+   ],
+   [
+    "Quatro amigas de Nova York, com salto alto e muita conversa, viraram moda na minha tela.",
+    2
+   ],
+   [
+    "Minha sigla vem de uma expressão em inglês que lembra bilheteria em casa.",
+    3
+   ],
+   [
+    "Em 2019, antes mesmo de estrear, garanti a série dos seis amigos do sofá laranja.",
+    2
+   ],
+   [
+    "Já fiz muita gente dormir tarde no domingo só para não levar spoiler na segunda.",
+    1
+   ],
+   [
+    "Em junho de 2021, cheguei à América Latina em forma de aplicativo novo.",
+    2
+   ],
+   [
+    "Nos Estados Unidos, uma heroína de laço dourado estreou no cinema e em mim no Natal de 2020.",
+    2
+   ],
+   [
+    "Comecei na televisão e fui parar no celular.",
+    1
+   ],
+   [
+    "Fiquei conhecido pelo chiado de televisão antiga antes das minhas séries.",
+    2
+   ],
+   [
+    "Levei para a TV a viagem de Joel e Ellie, que nasceu no videogame.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/HBO",
+   "https://en.wikipedia.org/wiki/HBO_Max"
+  ],
+  "nota": "As dicas contam a história da HBO, o canal, e do HBO Max, o aplicativo; as duas respostas valem."
+ }
+]

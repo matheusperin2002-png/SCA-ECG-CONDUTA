@@ -1,0 +1,596 @@
+[
+ {
+  "id": "b3-007",
+  "cat": "coisa",
+  "r": "Hipopótamo",
+  "ac": [
+   "Hipopótamo",
+   "Hipopotamo",
+   "Hipopótamos",
+   "Hipopótama",
+   "Hipopótamo comum",
+   "Hipopótamo-comum",
+   "Hipo",
+   "Hippo",
+   "Ipopótamo",
+   "Hipopótimo"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Passo o dia de molho e só saio para jantar quando escurece.",
+    1
+   ],
+   [
+    "Meu jantar é capim, mas ninguém me chama de magrinho.",
+    1
+   ],
+   [
+    "Tenho fama de bonachão, mas quem me conhece mantém distância.",
+    1
+   ],
+   [
+    "Sou da África e, dizem, corro uns trinta por hora com esta barriga toda.",
+    1
+   ],
+   [
+    "Peso mais do que um carro, e a balança que se vire.",
+    1
+   ],
+   [
+    "Meu bocejo faz qualquer um dar um passo para trás.",
+    1
+   ],
+   [
+    "Tirando meu primo pigmeu, meus parentes mais próximos são as baleias e os golfinhos.",
+    2
+   ],
+   [
+    "Minha pele solta um líquido avermelhado que funciona como protetor solar.",
+    2
+   ],
+   [
+    "Durmo debaixo d'água: subo para respirar e, pelo jeito, nem acordo.",
+    2
+   ],
+   [
+    "Na hora do cocô, giro o rabo feito ventilador e espalho tudo.",
+    2
+   ],
+   [
+    "Dentro d'água, deixo de fora só os olhos, as orelhas e o nariz.",
+    2
+   ],
+   [
+    "Em 1953, uma estrela mirim fez sucesso com uma música de Natal sobre mim.",
+    2
+   ],
+   [
+    "Corre por aí que meu leite é cor-de-rosa. É pura lenda.",
+    2
+   ],
+   [
+    "Num jogo infantil de mesa, sou colorido e engulo bolinhas sem parar.",
+    2
+   ],
+   [
+    "Meu nome vem do grego e quer dizer cavalo do rio.",
+    3
+   ],
+   [
+    "Nos filmes Madagascar, eu me chamo Glória.",
+    3
+   ],
+   [
+    "Virei bailarina num filme da Disney, com este corpinho de toneladas.",
+    3
+   ],
+   [
+    "Sou barrigudo, de pernas curtas, e vivo no rio com a boca escancarada.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Hippopotamus",
+   "https://en.wikipedia.org/wiki/George_Washington%27s_teeth"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-008",
+  "cat": "coisa",
+  "r": "Rinoceronte",
+  "ac": [
+   "Rinoceronte",
+   "Rinocerontes",
+   "Rino",
+   "Rhino",
+   "Rinoceronte branco",
+   "Rinoceronte-branco",
+   "Rinoceronte negro",
+   "Rinoceronte preto",
+   "Rinoceronte indiano",
+   "Rinosseronte",
+   "Rinoceronti"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Tenho a pele bem grossa, mas não é por falta de sentimento.",
+    1
+   ],
+   [
+    "Banho, para mim, tem que ser de lama.",
+    1
+   ],
+   [
+    "Com esse tamanho todo, sou vegetariano.",
+    1
+   ],
+   [
+    "Quando corro na sua direção, não adianta pedir desculpa.",
+    1
+   ],
+   [
+    "Existo em versão africana e em versão indiana.",
+    1
+   ],
+   [
+    "Minha vista é fraca, mas o meu olfato resolve.",
+    1
+   ],
+   [
+    "Meus parentes vivos mais próximos são o cavalo, a zebra e a anta.",
+    2
+   ],
+   [
+    "Cheguei a Lisboa em 1515 e me puseram diante de um elefante. Foi ele que fugiu.",
+    2
+   ],
+   [
+    "Um artista alemão me desenhou sem nunca ter me visto e me deu até armadura.",
+    2
+   ],
+   [
+    "Em inglês, um bando de nós se chama crash, que quer dizer batida.",
+    2
+   ],
+   [
+    "Uma das minhas espécies leva cor de neve no nome, mas é acinzentada.",
+    2
+   ],
+   [
+    "Passarinhos passeiam nas minhas costas e comem meus carrapatos.",
+    2
+   ],
+   [
+    "Tenho três dedos em cada pata.",
+    2
+   ],
+   [
+    "Nos quadrinhos, já fui vilão grandalhão que resolve tudo na cabeçada.",
+    2
+   ],
+   [
+    "Uso chifre bem em cima do nariz, feito do mesmo material da sua unha.",
+    3
+   ],
+   [
+    "Em 1959, a Cacareco, uma de nós, teve uns cem mil votos para vereadora em São Paulo.",
+    3
+   ],
+   [
+    "Meu nome é tão comprido que muita gente para na segunda sílaba.",
+    3
+   ],
+   [
+    "Sou o unicórnio que a vida real conseguiu fazer: pesado, cinzento e de cara fechada.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Rhinoceros",
+   "https://en.wikipedia.org/wiki/D%C3%BCrer%27s_Rhinoceros",
+   "https://en.wikipedia.org/wiki/Cacareco",
+   "https://www.mentalfloss.com/article/541375/things-you-might-not-know-about-rhinos"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-009",
+  "cat": "coisa",
+  "r": "Camelo",
+  "ac": [
+   "Camelo",
+   "Camelos",
+   "Camela",
+   "Camelo bactriano",
+   "Camelo-bactriano",
+   "Camelo asiático",
+   "Kamelo"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Aguento verão de rachar e inverno bem abaixo de zero.",
+    1
+   ],
+   [
+    "Ando horas com peso nas costas e não cobro hora extra.",
+    1
+   ],
+   [
+    "Tenho cílios compridos de dar inveja.",
+    1
+   ],
+   [
+    "Como até planta cheia de espinho.",
+    1
+   ],
+   [
+    "Meu pelo de inverno cai em pedaços enormes, e fico com cara de tapete velho.",
+    1
+   ],
+   [
+    "Quando encontro água, bebo dezenas de litros de uma vez.",
+    1
+   ],
+   [
+    "Fecho as narinas quando o vento levanta areia.",
+    2
+   ],
+   [
+    "Meus antepassados surgiram na América do Norte, acredite se quiser.",
+    2
+   ],
+   [
+    "Sou parente da lhama e da alpaca.",
+    2
+   ],
+   [
+    "Antes de existir caminhão, era comigo que a mercadoria cruzava o deserto.",
+    2
+   ],
+   [
+    "Conheço oásis melhor do que qualquer guia de turismo.",
+    2
+   ],
+   [
+    "Programadores emendam palavras com maiúsculas no meio, num estilo que leva meu nome.",
+    2
+   ],
+   [
+    "Eu me ajoelho para receber a bagagem.",
+    2
+   ],
+   [
+    "Meus glóbulos vermelhos são ovais, e os seus são redondos.",
+    2
+   ],
+   [
+    "Há quem jure que guardo água nas costas. É lenda: ali só tem gordura.",
+    3
+   ],
+   [
+    "Se você contar as minhas corcovas, vai dar duas.",
+    3
+   ],
+   [
+    "Na Bíblia, sou citado junto com o buraco de uma agulha.",
+    3
+   ],
+   [
+    "Sou o sobrenome do Marcelo, cantor do Los Hermanos.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Bactrian_camel",
+   "https://en.wikipedia.org/wiki/Camel",
+   "https://agenciabrasil.ebc.com.br/geral/noticia/2020-04/brasilia-60-anos-girias-da-capital-federal"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-010",
+  "cat": "coisa",
+  "r": "Canguru",
+  "ac": [
+   "Canguru",
+   "Cangurú",
+   "Cangurus",
+   "Kanguru",
+   "Canguru vermelho",
+   "Canguru-vermelho",
+   "Canguru cinzento",
+   "Kangaroo",
+   "Cangaru"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sou símbolo de um país cercado de mar.",
+    1
+   ],
+   [
+    "Tenho pernas enormes e braços curtinhos.",
+    1
+   ],
+   [
+    "Como capim e descanso na sombra quando o sol aperta.",
+    1
+   ],
+   [
+    "Nado bem e uso a água para escapar de quem me persegue.",
+    1
+   ],
+   [
+    "Também existo na Nova Guiné, e quase ninguém se lembra disso.",
+    1
+   ],
+   [
+    "Numa disparada curta, chego a 70 quilômetros por hora.",
+    1
+   ],
+   [
+    "Fui astro de um seriado infantil dos anos 1960: eu me chamava Skippy.",
+    2
+   ],
+   [
+    "Apareço em moeda, em avião e em placa de estrada.",
+    2
+   ],
+   [
+    "Nasço do tamanho de um feijão e termino de crescer junto da barriga da mãe.",
+    2
+   ],
+   [
+    "Quando ando devagar, apoio o rabo no chão como se fosse mais uma perna.",
+    2
+   ],
+   [
+    "Uma mãe da minha espécie produz dois tipos de leite ao mesmo tempo, um para cada filhote.",
+    2
+   ],
+   [
+    "Corre a história de que meu nome quer dizer não entendi. É lenda.",
+    2
+   ],
+   [
+    "No brasão do meu país, fico de frente para o emu.",
+    2
+   ],
+   [
+    "Dou nome a uma competição de matemática feita por alunos de muitos países.",
+    2
+   ],
+   [
+    "Meus machos brigam em pé, e por isso me desenham de luva de boxe.",
+    3
+   ],
+   [
+    "Dou nome àquele bolsão na frente do moletom.",
+    3
+   ],
+   [
+    "Nas maternidades, o método com meu nome põe o bebê prematuro coladinho no peito da mãe.",
+    3
+   ],
+   [
+    "Atravesso a Austrália aos pulos, com o filhote na bolsa.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Kangaroo",
+   "https://www.nationalgeographic.com/animals/article/150618-kangaroos-evolution-animals-science"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-011",
+  "cat": "coisa",
+  "r": "Coala",
+  "ac": [
+   "Coala",
+   "Koala",
+   "Coalas",
+   "Quala",
+   "Cuala",
+   "Urso coala",
+   "Urso-coala",
+   "Ursinho coala",
+   "Koalas",
+   "Coalinha"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Quase não bebo água: tiro o que preciso da comida.",
+    1
+   ],
+   [
+    "Tenho cara de pelúcia e garras bem afiadas.",
+    1
+   ],
+   [
+    "Sou símbolo de um país e nunca cantei o hino.",
+    1
+   ],
+   [
+    "Meu cérebro é pequeno para o meu tamanho, mas nunca precisei fazer prova.",
+    1
+   ],
+   [
+    "Antes de comer, dou uma boa cheirada para ver se presta.",
+    1
+   ],
+   [
+    "Vivo abraçado, e não é carência.",
+    1
+   ],
+   [
+    "Durmo umas vinte horas por dia e acordo com cara de sono.",
+    2
+   ],
+   [
+    "No chão, costumo passar só uns dez minutos por dia.",
+    2
+   ],
+   [
+    "No calorão, me agarro ao tronco da árvore para refrescar o corpo.",
+    2
+   ],
+   [
+    "Para namorar, o macho solta um ronco tão grosso que ninguém acredita que veio dele.",
+    2
+   ],
+   [
+    "Em cada mão, tenho dois dedos que trabalham como polegar.",
+    2
+   ],
+   [
+    "Meu parente vivo mais próximo é o vombate.",
+    2
+   ],
+   [
+    "Minha papinha de bebê sai do bumbum da mãe. Melhor nem perguntar o resto.",
+    2
+   ],
+   [
+    "Em zoológico, fazem fila para me ver dormindo.",
+    2
+   ],
+   [
+    "Folha de eucalipto é meu café da manhã, meu almoço e minha janta.",
+    3
+   ],
+   [
+    "No filme Sing, sou o dono do teatro que inventa um concurso de canto.",
+    3
+   ],
+   [
+    "Tenho bolsa para o filhote, mas não saio pulando: subo na árvore e cochilo.",
+    3
+   ],
+   [
+    "Sou cinzento, de narigão preto, e moro na Austrália agarrado num galho.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Koala",
+   "https://royalsociety.org/news/2014/tree-hugging-keeps-koalas-cool/"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-012",
+  "cat": "coisa",
+  "r": "Panda",
+  "ac": [
+   "Panda",
+   "Pandas",
+   "Urso panda",
+   "Urso-panda",
+   "Panda gigante",
+   "Panda-gigante",
+   "Ursinho panda",
+   "Panda chinês",
+   "Pandinha"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Passo o dia sentado, comendo, e todo mundo me acha uma graça.",
+    1
+   ],
+   [
+    "Não hiberno: inverno, para mim, é dia normal.",
+    1
+   ],
+   [
+    "Posso ir ao banheiro até quarenta vezes num dia só.",
+    1
+   ],
+   [
+    "Nasço cor-de-rosa, sem dente e sem enxergar.",
+    1
+   ],
+   [
+    "Moro na montanha, longe da praia.",
+    1
+   ],
+   [
+    "Quando quero ser simpático, solto um som que lembra balido de ovelha.",
+    1
+   ],
+   [
+    "Um ossinho crescido na minha mão trabalha como se fosse um sexto dedo.",
+    2
+   ],
+   [
+    "Nasço com uns cem gramas, e minha mãe pesa centenas de vezes isso.",
+    2
+   ],
+   [
+    "Tenho intestino de carnívoro, mas quase tudo o que como é planta.",
+    2
+   ],
+   [
+    "No meu país, meu nome leva a palavra gato, mas gato eu não sou.",
+    2
+   ],
+   [
+    "Meu país me empresta a zoológicos de fora e cobra aluguel.",
+    2
+   ],
+   [
+    "Tem gorro, pantufa e mochila com a minha cara.",
+    2
+   ],
+   [
+    "Todo mundo adora vídeo meu rolando barranco abaixo.",
+    2
+   ],
+   [
+    "Tenho um xará de pelo avermelhado que nem é da minha família.",
+    2
+   ],
+   [
+    "Quase toda a minha comida é bambu.",
+    3
+   ],
+   [
+    "No cinema, sou filho de um ganso que vende macarrão e viro mestre de kung fu.",
+    3
+   ],
+   [
+    "Sou o símbolo do WWF, a ONG da natureza.",
+    3
+   ],
+   [
+    "Sou preto e branco, venho da China e pareço estar sempre de olheiras.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Giant_panda",
+   "https://www.worldwildlife.org/about/history-of-wwfs-panda-logo/",
+   "https://en.wikipedia.org/wiki/Bing_Dwen_Dwen"
+  ],
+  "nota": ""
+ }
+]

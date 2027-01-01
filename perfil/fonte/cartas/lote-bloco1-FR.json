@@ -1,0 +1,98 @@
+[
+ {
+  "id": "b1-fr-01",
+  "cat": "coisa",
+  "r": "Banana",
+  "ac": [
+   "Bananas",
+   "Banana nanica",
+   "Banana prata",
+   "Banana caturra"
+  ],
+  "tema": "fruta e tempero",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Já venho embalada de fábrica: sou lanche sem prato, sem faca e sem louça.",
+    1
+   ],
+   [
+    "Chego verde da feira e vou mudando de cor na fruteira.",
+    1
+   ],
+   [
+    "Na feira, costumam me vender por dúzia.",
+    1
+   ],
+   [
+    "Minha família vem da Ásia e da Oceania, embora muita gente jure que sou brasileira.",
+    1
+   ],
+   [
+    "Deixada perto de outras frutas, faço as vizinhas amadurecerem mais depressa.",
+    1
+   ],
+   [
+    "Para a botânica, sou uma baga, como a uva e o tomate.",
+    1
+   ],
+   [
+    "Meu pé tem cara de árvore, mas os botânicos dizem que é uma erva gigante.",
+    2
+   ],
+   [
+    "Sou levemente radioativa, por causa do potássio. Calma: não brilho no escuro.",
+    2
+   ],
+   [
+    "Em 1967, o artista Andy Warhol me pôs na capa de um disco de rock.",
+    2
+   ],
+   [
+    "Não dou semente para cuspir: só uns pontinhos escuros que quase ninguém nota.",
+    2
+   ],
+   [
+    "Em inglês, o meu plural é uma gíria para maluco.",
+    2
+   ],
+   [
+    "À milanesa, faço companhia ao bife no prato do almoço.",
+    2
+   ],
+   [
+    "Em Pernambuco, com queijo, açúcar e canela, viro uma sobremesa chamada cartola.",
+    2
+   ],
+   [
+    "Em 2019, um artista me prendeu na parede com fita adesiva e me vendeu como arte.",
+    3
+   ],
+   [
+    "Em desenho animado, minha casca no chão é tombo garantido.",
+    3
+   ],
+   [
+    "Quando uma coisa sai barata demais, dizem que foi a meu preço.",
+    3
+   ],
+   [
+    "Tenho versão ouro, versão maçã e versão da terra.",
+    3
+   ],
+   [
+    "Em Antonina, no litoral do Paraná, virei bala famosa.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Banana",
+   "https://en.wikipedia.org/wiki/Avocado",
+   "https://www.agazeta.com.br/entretenimento/gastronomia/cartola-como-fazer-o-doce-pernambucano-de-banana-e-queijo-1020",
+   "https://www.cbsnews.com/miami/news/banana-duct-taped-to-wall-maurizio-cattelan-sells-for-120k-at-art-basel/",
+   "https://www.parana.pr.gov.br/aen/Noticia/Balas-de-banana-de-Antonina-conquistam-Indicacao-de-Procedencia"
+  ],
+  "nota": ""
+ }
+]

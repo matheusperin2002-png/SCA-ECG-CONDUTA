@@ -38,7 +38,7 @@
     };
   }
 
-  const SIMBOLOS = ['circulo', 'quadrado', 'triangulo', 'estrela', 'cruz', 'losango', 'coracao', 'lua'];
+  const SIMBOLOS = ['circulo', 'quadrado', 'triangulo', 'estrela', 'cruz', 'losango', 'coracao', 'lua', 'ampulheta', 'raio'];
   /** A equipe pode dizer a própria `forma` (um dos nomes acima); sem isso vale a ordem. */
   const formaDe = (equipe, i) => { const k = SIMBOLOS.indexOf(equipe && equipe.forma); return k >= 0 ? k : i % SIMBOLOS.length; };
 
@@ -86,6 +86,14 @@
         ctx.arc(cx + Math.cos(a) * d, cy + Math.sin(a) * d, q, a - b2, a + b2, true);
         break;
       }
+      case 'ampulheta':
+        [[-0.8, -0.92], [0.8, -0.92], [0.8, -0.68], [0.24, 0], [0.8, 0.68], [0.8, 0.92], [-0.8, 0.92], [-0.8, 0.68], [-0.24, 0], [-0.8, -0.68]]
+          .forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](x + p[0] * r, y + p[1] * r));
+        break;
+      case 'raio':
+        [[0.25, -1.06], [-0.78, 0.17], [-0.14, 0.17], [-0.36, 1.06], [0.78, -0.25], [0.1, -0.25]]
+          .forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](x + p[0] * r, y + p[1] * r));
+        break;
       default:
         ctx.moveTo(x, y - r * 1.08);
         ctx.lineTo(x + r * 0.82, y);
@@ -268,6 +276,11 @@
       if (n === 1) return { esc: 1.12, v: [[0, 0]] };
       if (n > 6) { // foto de turma: fila de trás e fila da frente, desencontradas, de cara para a câmera; ninguém some atrás de ninguém
         const a = traco.real ? -1.25 : -0.48, ca = Math.cos(a), sa = Math.sin(a), tras = Math.ceil(n / 2), v = [];
+        if (n > 8) { // 9 e 10: três filas, 3-4-3
+          const filas = [[-0.55, [-0.6, 0, 0.6]], [0.02, [-0.9, -0.3, 0.3, 0.9]], [0.56, n === 9 ? [-0.6, 0.6] : [-0.6, 0, 0.6]]];
+          filas.forEach(([f, xs]) => xs.forEach((x) => v.push([ca * f - sa * x, sa * f + ca * x])));
+          return { esc: 0.72, v };
+        }
         for (let i = 0; i < n; i++) {
           const x = (i < tras ? i - (n - 1) / 4 : i - tras - (n - 3) / 4) * 0.62;
           const f = (0.58 - 0.2 * Math.min(1, Math.abs(x))) * (i < tras ? -1 : 1);
@@ -282,6 +295,12 @@
         v.push([Math.cos(a) * r, Math.sin(a) * r]);
       }
       return { esc: n <= 3 ? 1 : 0.92, v };
+    }
+    if (n > 8) { // três filas desencontradas, 3-4-3; com nove, falta o do meio da última
+      const a = 0.255 * W, c = (casa ? 0.345 : 0.31) * L;
+      const v = [[-a, -c], [0, -c], [a, -c], [-1.5 * a, 0], [-0.5 * a, 0], [0.5 * a, 0], [1.5 * a, 0], [-a, c], [a, c], [0, c]];
+      const perto = Math.min(Math.hypot(a / 2, c), a);         // a escala que não deixa ninguém encostar no vizinho
+      return { esc: Math.min(casa ? 0.52 : 0.7, perto / (2 * RAIO_BASE * traco.tamanhoPeao)), v: v.slice(0, n) };
     }
     if (n > 6) { // três filas desencontradas: 2-3-2 e 3-2-3
       const a = (casa ? 0.35 : 0.37) * W, b = a / 2, c = (casa ? 0.335 : 0.3) * L;
@@ -1772,19 +1791,19 @@
     [corpos, aneis, sombras].forEach((m) => { m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); cena.add(m); guarda(m); });
 
     // símbolo de cada equipe, na cabeça do peão, sempre virado para quem olha
-    const atlasS = novaTela(512, 128);
+    const atlasS = novaTela(1024, 128);
     (function () {
       const x = atlasS.getContext('2d');
       jogo.equipes.forEach((e, i) => {
         x.fillStyle = ehClara(e.cor) ? 'rgba(18,40,48,0.95)' : '#ffffff';
-        desenhaSimbolo(x, e.simbolo, (i % 8) * 64 + 32, 32, 24);
+        desenhaSimbolo(x, e.simbolo, (i % 16) * 64 + 32, 32, 24);
       });
     })();
     const geoSimb = guarda(new THREE.BufferGeometry());
     (function () {
       const uv = [], idx = [];
       for (let i = 0; i < nEq; i++) {
-        const a = (i % 8) / 8, c = a + 1 / 8;
+        const a = (i % 16) / 16, c = a + 1 / 16;
         uv.push(a, 0.5, c, 0.5, c, 1, a, 1);
         idx.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3);
       }
@@ -3096,7 +3115,7 @@
     const casas = Math.max(6, Math.round(Number(op.casas)) || 80);
     const inteiro = (v) => (Number.isFinite(Number(v)) ? Math.round(Number(v)) : 0);
     const naFaixa = (v) => limita(inteiro(v), 0, casas);
-    const equipes = (op.equipes && op.equipes.length ? op.equipes : [{ nome: 'Equipe 1', cor: '#e8412c' }]).slice(0, 8)
+    const equipes = (op.equipes && op.equipes.length ? op.equipes : [{ nome: 'Equipe 1', cor: '#e8412c' }]).slice(0, SIMBOLOS.length)
       .map((e, i) => ({ nome: String((e && e.nome) || 'Equipe ' + (i + 1)), cor: /^#[0-9a-f]{6}$/i.test(e && e.cor) ? e.cor : corDeReserva(e && e.cor, i), simbolo: formaDe(e, i) }));
     const tracoComum = criaTracado(casas);
     let traco = tracoComum;
@@ -3600,9 +3619,9 @@
     return T;
   }
 
-  /** Cores fora do formato #rrggbb: tenta o navegador; senão usa uma das oito de reserva. */
+  /** Cores fora do formato #rrggbb: tenta o navegador; senão usa uma das de reserva. */
   function corDeReserva(texto, i) {
-    const reserva = ['#e8412c', '#ffc62e', '#2f7fe0', '#2fae5b', '#f4f1e8', '#1c2b33', '#a884ff', '#f0413a'];
+    const reserva = ['#e8412c', '#ffc62e', '#2f7fe0', '#2fae5b', '#f4f1e8', '#1c2b33', '#a884ff', '#f0413a', '#17c9a6', '#bd7f4f'];
     try {
       const c = raiz.document.createElement('canvas').getContext('2d');
       c.fillStyle = '#010203';

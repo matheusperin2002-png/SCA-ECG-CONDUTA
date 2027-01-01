@@ -1,0 +1,602 @@
+[
+ {
+  "id": "b3-109",
+  "cat": "coisa",
+  "r": "Basquete",
+  "ac": [
+   "Basquete",
+   "Basquetebol",
+   "Basket",
+   "Basketball",
+   "Basquet",
+   "Básquete",
+   "Jogar basquete",
+   "Jogo de basquete",
+   "Bola ao cesto",
+   "Bola no cesto"
+  ],
+  "tema": "esporte e jogo",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci para gastar a energia de uma turma bagunceira num inverno gelado.",
+    1
+   ],
+   [
+    "Meu criador teve só duas semanas para me inventar.",
+    1
+   ],
+   [
+    "Faço tênis ranger em piso liso.",
+    1
+   ],
+   [
+    "Comigo, quem é alto já sai na frente.",
+    1
+   ],
+   [
+    "Na minha liga mais famosa, quem é campeão ganha um anel.",
+    1
+   ],
+   [
+    "Quem acerta papel amassado na lixeira do escritório está me imitando.",
+    2
+   ],
+   [
+    "Meu criador tinha 74 anos quando me viu estrear na Olimpíada, em Berlim.",
+    2
+   ],
+   [
+    "Minha primeira final olímpica foi ao ar livre: os Estados Unidos ganharam do Canadá.",
+    2
+   ],
+   [
+    "Na minha primeira partida, eram nove de cada lado. Depois, o número certo ficou em cinco.",
+    2
+   ],
+   [
+    "No começo, peguei emprestada a redonda do futebol.",
+    2
+   ],
+   [
+    "A redonda com que me jogam só virou laranja no fim dos anos 1950, para se enxergar melhor.",
+    2
+   ],
+   [
+    "Oscar Schmidt, o Mão Santa, fez fama no Brasil por minha causa.",
+    2
+   ],
+   [
+    "O Pernalonga já me jogou contra uns monstrinhos do espaço.",
+    2
+   ],
+   [
+    "Nos meus primeiros tempos, o alvo era um balaio de colher pêssego.",
+    3
+   ],
+   [
+    "Arremesso de longe vale mais, e todo mundo quer tentar o do meio da quadra.",
+    3
+   ],
+   [
+    "Tenho um garrafão que não guarda água nenhuma.",
+    3
+   ],
+   [
+    "Comigo, um acerto pode valer um, dois ou três pontos.",
+    3
+   ],
+   [
+    "Comigo, enterrar levanta a torcida.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Basketball",
+   "https://en.wikipedia.org/wiki/James_Naismith",
+   "https://en.wikipedia.org/wiki/Basketball_at_the_1936_Summer_Olympics",
+   "https://pt.wikipedia.org/wiki/Basquetebol"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-110",
+  "cat": "coisa",
+  "r": "Vôlei",
+  "ac": [
+   "Vôlei",
+   "Voleibol",
+   "Volley",
+   "Volleyball",
+   "Voley",
+   "Vólei",
+   "Jogar vôlei",
+   "Jogo de vôlei",
+   "Vôlei de quadra",
+   "Volibol"
+  ],
+  "tema": "esporte e jogo",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Comigo, muita coisa acontece acima da cabeça.",
+    1
+   ],
+   [
+    "Não tenho relógio: posso acabar rápido ou varar a noite.",
+    1
+   ],
+   [
+    "Faço gente sem nenhum machucado usar joelheira.",
+    1
+   ],
+   [
+    "Vivo cheio de gente gritando que é minha, e não é briga de herança.",
+    1
+   ],
+   [
+    "Comigo, a turma se abraça em roda até quando dá errado.",
+    1
+   ],
+   [
+    "Meu primeiro nome foi mintonette. Que bom que não pegou.",
+    2
+   ],
+   [
+    "Minha rede não serve para pescar nem para dormir.",
+    2
+   ],
+   [
+    "Dei ao Brasil ouro olímpico com os homens e com as mulheres.",
+    2
+   ],
+   [
+    "Meu time troca de posição girando no sentido do relógio.",
+    2
+   ],
+   [
+    "Na hora do aperto, vale salvar a jogada até com o pé.",
+    2
+   ],
+   [
+    "Em almoço de família, uma corda esticada no quintal já resolve para mim.",
+    2
+   ],
+   [
+    "Tenho uma versão de praia, jogada de óculos escuros e boné.",
+    2
+   ],
+   [
+    "Um dos meus jogadores usa camisa de outra cor, e não é goleiro.",
+    2
+   ],
+   [
+    "Comigo, agarrar a bola é falta: o negócio é bater, tocar e não deixar cair.",
+    2
+   ],
+   [
+    "Minha manchete não sai no jornal.",
+    3
+   ],
+   [
+    "Meu time tem no máximo três toques para resolver o problema.",
+    3
+   ],
+   [
+    "Um saque meu, que subia altíssimo, ganhou o apelido de Jornada nas Estrelas.",
+    3
+   ],
+   [
+    "Comigo, quem levanta trabalha, e quem corta leva a fama.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Volleyball",
+   "https://pt.wikipedia.org/wiki/Voleibol"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-111",
+  "cat": "coisa",
+  "r": "Surfe",
+  "ac": [
+   "Surfe",
+   "Surf",
+   "Surfar",
+   "Surfing",
+   "Surfismo",
+   "Pegar onda",
+   "Pegar ondas",
+   "Esporte surfe"
+  ],
+  "tema": "esporte e jogo",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Comigo, cair faz parte do programa.",
+    1
+   ],
+   [
+    "Faço preguiçoso pular da cama antes do sol.",
+    1
+   ],
+   [
+    "Até a lua se mete na minha vida.",
+    1
+   ],
+   [
+    "Não preciso de bola, rede nem quadra.",
+    1
+   ],
+   [
+    "Minha turma tem fama de cabelo queimado de sol.",
+    1
+   ],
+   [
+    "Quem gosta de mim olha a previsão do tempo mais do que agricultor.",
+    1
+   ],
+   [
+    "O escritor Mark Twain tentou comigo em 1866 e se deu mal.",
+    2
+   ],
+   [
+    "Tenho gíria própria, e quem é de fora não entende metade.",
+    2
+   ],
+   [
+    "Já tem até cachorro que me pratica, de colete e tudo.",
+    2
+   ],
+   [
+    "Em 1885, três príncipes adolescentes me mostraram à Califórnia.",
+    2
+   ],
+   [
+    "Medina e Italo Ferreira fizeram o Brasil acordar de madrugada por minha causa.",
+    2
+   ],
+   [
+    "Antigamente, meu equipamento era de madeira maciça, grande e pesado.",
+    2
+   ],
+   [
+    "Em havaiano, meu nome fala em deslizar.",
+    2
+   ],
+   [
+    "Na internet, dá para me praticar sem molhar o pé.",
+    2
+   ],
+   [
+    "Uso parafina, mas não acendo vela: é para o pé não escorregar.",
+    3
+   ],
+   [
+    "Meu momento mais bonito é dentro de um tubo de água.",
+    3
+   ],
+   [
+    "Comigo, uma cordinha no tornozelo não deixa a prancha fugir.",
+    3
+   ],
+   [
+    "Na Amazônia, dá para me praticar em rio, quando chega a pororoca.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Surfing",
+   "https://en.wikipedia.org/wiki/History_of_surfing",
+   "https://www.agathachristie.com/en/news/2021/on-surfing-agatha-christies-love-of-the-sea"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-112",
+  "cat": "coisa",
+  "r": "Xadrez",
+  "ac": [
+   "Xadrez",
+   "Jogo de xadrez",
+   "Jogar xadrez",
+   "Chess",
+   "Xadres",
+   "Chadrez",
+   "Enxadrismo"
+  ],
+  "tema": "esporte e jogo",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Meus craques passam horas sentados e saem cansados.",
+    1
+   ],
+   [
+    "Comigo, o silêncio faz parte da diversão.",
+    1
+   ],
+   [
+    "Sou uma guerra em que ninguém se machuca.",
+    1
+   ],
+   [
+    "Nasci na Índia, há mais de mil anos.",
+    1
+   ],
+   [
+    "Em mesinha de praça, sempre tenho plateia dando palpite.",
+    1
+   ],
+   [
+    "Comigo, dá para combinar empate com um aperto de mão.",
+    1
+   ],
+   [
+    "Dá para perder uma partida minha só por pensar demais: o relógio não perdoa.",
+    2
+   ],
+   [
+    "Tem partida minha que acaba em minutos e tem partida que entra pela noite.",
+    2
+   ],
+   [
+    "Tem gente que me joga por mensagem e leva meses numa partida só.",
+    2
+   ],
+   [
+    "Só no século 15 a minha rainha virou a mais poderosa da turma.",
+    2
+   ],
+   [
+    "Me misturaram com boxe: um round de soco, outro de pensar.",
+    2
+   ],
+   [
+    "O craque brasileiro que os mais velhos ligam a mim é o Mequinho.",
+    2
+   ],
+   [
+    "Comigo, quem está de branco sempre começa.",
+    2
+   ],
+   [
+    "Meu nome está na camisa da festa junina e no apelido da cadeia.",
+    3
+   ],
+   [
+    "Um soldadinho meu que atravessa o campo inteiro pode virar rainha.",
+    3
+   ],
+   [
+    "Meu bispo só anda na diagonal.",
+    3
+   ],
+   [
+    "No mundo de Harry Potter, minhas peças obedecem à voz e se quebram a pancadas.",
+    3
+   ],
+   [
+    "Tenho 64 casas, mas começo com só 32 moradores.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Chess",
+   "https://en.wikipedia.org/wiki/Soyuz_9",
+   "https://en.wikipedia.org/wiki/Chess_boxing"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-113",
+  "cat": "coisa",
+  "r": "Truco",
+  "ac": [
+   "Truco",
+   "Jogo de truco",
+   "Jogar truco",
+   "Truco paulista",
+   "Truco mineiro",
+   "Truco gaúcho",
+   "Truco gaudério",
+   "Truco cego",
+   "Truque",
+   "Jogar truque",
+   "Jogo de truque"
+  ],
+  "tema": "esporte e jogo",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sou barulhento e não peço desculpa.",
+    1
+   ],
+   [
+    "Comigo, mentir bem é talento.",
+    1
+   ],
+   [
+    "De longe, muita gente acha que eu sou briga.",
+    1
+   ],
+   [
+    "Já estraguei amizades por uns cinco minutos.",
+    1
+   ],
+   [
+    "Em dupla, o parceiro senta na frente, nunca do lado.",
+    1
+   ],
+   [
+    "Apareço em intervalo de faculdade, churrasco e acampamento.",
+    1
+   ],
+   [
+    "Dá para me vencer com a mão ruim, só no grito.",
+    2
+   ],
+   [
+    "Comigo, um três costuma valer mais do que um rei.",
+    2
+   ],
+   [
+    "Dispenso o oito e o nove do baralho.",
+    2
+   ],
+   [
+    "Dou só três cartas para cada um, e sobra confusão.",
+    2
+   ],
+   [
+    "Comigo, piscar para o parceiro não é paquera: é recado.",
+    2
+   ],
+   [
+    "Feijão, tampinha ou risco no papel servem para contar os meus pontos.",
+    2
+   ],
+   [
+    "Sou paixão no Brasil, na Argentina e no Uruguai, cada lugar com as suas regras.",
+    2
+   ],
+   [
+    "No Rio Grande do Sul, tenho flor, mas ninguém me rega.",
+    2
+   ],
+   [
+    "Em São Paulo, eu cresço no grito: três, seis, nove e doze.",
+    3
+   ],
+   [
+    "Tenho um zap que não manda mensagem nenhuma.",
+    3
+   ],
+   [
+    "Quando gritam o meu nome na mesa, o rival aceita, aumenta ou corre.",
+    3
+   ],
+   [
+    "Em mim, as cartas mais fortes se chamam manilhas.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Truco",
+   "https://en.wikipedia.org/wiki/Truco",
+   "https://www.pagat.com/put/truco_br.html",
+   "https://mtg.org.br/wp-content/uploads/2024/06/Regulamento-de-Esportes-Campeiros-2024.pdf"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-114",
+  "cat": "coisa",
+  "r": "Pênalti",
+  "ac": [
+   "Pênalti",
+   "Pênaltis",
+   "Pênalte",
+   "Penalty",
+   "Penal",
+   "Penalidade máxima",
+   "Penalidade",
+   "Cobrança de pênalti",
+   "Disputa de pênaltis",
+   "Cobrar pênalti",
+   "Decisão por pênaltis",
+   "Decisão nos pênaltis"
+  ],
+  "tema": "esporte e jogo",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Duro poucos segundos e paro um país.",
+    1
+   ],
+   [
+    "Tem torcedor que vira de costas para não me ver.",
+    1
+   ],
+   [
+    "Do sofá, todo mundo sabe me resolver melhor do que o profissional.",
+    1
+   ],
+   [
+    "Fabrico herói e vilão em menos de um minuto.",
+    1
+   ],
+   [
+    "Entrei no livro de regras em 1891, depois de muita discussão.",
+    1
+   ],
+   [
+    "Deixo dois sujeitos frente a frente, com o estádio inteiro olhando.",
+    2
+   ],
+   [
+    "Quem me inventou era goleiro, justamente quem mais sofre comigo.",
+    2
+   ],
+   [
+    "Ninguém quer ser o último da fila quando eu decido o campeonato.",
+    2
+   ],
+   [
+    "Tem goleiro que leva cola na garrafinha de água por minha causa.",
+    2
+   ],
+   [
+    "Pulou para o canto errado? Comigo, ninguém põe a culpa no goleiro.",
+    2
+   ],
+   [
+    "O goleiro tenta atrapalhar na conversa, e o juiz manda voltar para a linha.",
+    2
+   ],
+   [
+    "Uma frase famosa diz que quem devia me bater é o presidente do clube.",
+    2
+   ],
+   [
+    "Em 1957, dois irlandeses do norte me bateram em tabelinha, um tocando para o outro.",
+    2
+   ],
+   [
+    "São onze metros, um chute e um goleiro tentando adivinhar o canto.",
+    3
+   ],
+   [
+    "A bola me espera quietinha na marca da cal.",
+    3
+   ],
+   [
+    "Foi falta dentro da área? O juiz aponta, e eu apareço.",
+    3
+   ],
+   [
+    "Jogo decisivo continua empatado depois da prorrogação? Me chamam para resolver.",
+    3
+   ],
+   [
+    "Fiz a fama da paradinha e da cavadinha.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Penalty_kick_(association_football)",
+   "https://en.wikipedia.org/wiki/Penalty_shoot-out_(association_football)",
+   "https://en.wikipedia.org/wiki/The_Goalie%27s_Anxiety_at_the_Penalty_Kick",
+   "https://jornaldebrasilia.com.br/blogs-e-colunas/historias-da-bola/nenem-prancha/"
+  ],
+  "nota": ""
+ }
+]

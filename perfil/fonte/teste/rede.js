@@ -1,6 +1,6 @@
 // Partidas inteiras com cada participante num celular simulado, ligados por um serviço de mensagens local (aedes).
 // Confere que todos veem a mesma mesa, que só quem está na vez tem botão, e aguenta queda, recarga, impostor e quem criou a sala saindo.
-// uso: node teste/rede.js [partidas] [semente] [--dist]      a 1ª partida é com 8 celulares; a 2ª, 3 celulares e 5 máquinas
+// uso: node teste/rede.js [partidas] [semente] [--dist]      a 1ª partida é com 10 celulares; a 2ª, 3 celulares e 7 máquinas
 const path = require('path');
 const http = require('http');
 const { abre, dorme, NM } = require('./arnes.js');
@@ -8,10 +8,10 @@ const M = require('../src/motor.js');
 const { WebSocketServer, createWebSocketStream } = require(path.join(NM, 'ws'));
 const mqtt = require(path.join(NM, 'mqtt'));
 const N = +process.argv[2] || 2;
-const PLANOS = [[8, 0], [3, 5], [5, 1], [2, 0], [6, 2], [4, 1], [7, 1], [3, 1]];      // [celulares, máquinas]
+const PLANOS = [[10, 0], [3, 7], [9, 0], [5, 1], [2, 0], [6, 3], [8, 2], [4, 1], [7, 1], [3, 1]];      // [celulares, máquinas]
 const SEM = process.argv[3] || '1';
 const pasta = process.argv.includes('--dist') ? path.join(__dirname, '../dist/unico') : path.join(__dirname, 'saida/unico');
-const F = 5;                                                   // o relógio dos celulares anda 5 vezes mais depressa
+const F = +process.env.F || 5;                                                   // o relógio dos celulares anda 5 vezes mais depressa
 const falhas = [];
 const falha = m => { falhas.push(m); if (falhas.length < 25) console.log('FALHA', m); };
 const conta = { partidas: 0, rodadas: 0, jogadas: 0, recargasConvidado: 0, recargasDono: 0, quedas: 0, assumiu: 0, voltou: 0, forjadas: 0, simultaneos: 0, duplos: 0, saidasDono: 0, recusadas: 0, mesas: '' };
@@ -19,6 +19,7 @@ const CONTROLES = '[data-a=numero],[data-a=ficha],[data-a=escolher],[data-a=ok],
 const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 async function espera(f, ms, msg) {
+  ms *= Math.max(1, 5 / F);                                     // relógio mais lento, espera mais longa
   const fim = Date.now() + ms;
   while (Date.now() < fim) { try { if (f()) return true; } catch { /* ainda não */ } await dorme(15); }
   falha(msg);
@@ -44,7 +45,7 @@ async function espera(f, ms, msg) {
   for (let g = 0; g < N; g++) {
     const rnd = M.sorteador('rede' + SEM + g);
     const [ng, nm] = PLANOS[(g + +SEM - 1) % PLANOS.length];
-    const nomes = ['Ana', 'Beto', 'Caio', 'Dora', 'Édu', 'Flávia', 'Gil', 'Constantinopla'].slice(0, ng);
+    const nomes = ['Ana', 'Beto', 'Caio', 'Dora', 'Édu', 'Flávia', 'Gil', 'Constantinopla', 'Hugo', 'Iara'].slice(0, ng);
     const c = [];
     /* ---------- sala ---------- */
     c[0] = await novo();
@@ -79,13 +80,13 @@ async function espera(f, ms, msg) {
     for (let k = 0; k < nm; k++) await c[0].toca('[data-a=sala-robo][data-x="1"]');
     if (!igual(c[0].sala().gente.map(x => x.nome), nomes) || c[0].sala().maquinas !== nm) falha('lista da sala ' + JSON.stringify(c[0].sala().gente));
     for (let i = 1; i < ng; i++) if (c[i].d.querySelector('[data-a=comeca-rede],[data-a=sala-robo]')) falha('convidado pode começar ou mexer na sala');
-    if (ng + nm === 8) {                                       // sala cheia: a nona pessoa é recusada, e ninguém perde o lugar
-      if (!/Na sala, 8 de 8/.test(c[0].texto())) falha('a sala não diz 8 de 8: ' + c[0].texto().slice(0, 200));
-      if (!c[0].um('[data-a=sala-robo][data-x="1"]').disabled) falha('dá para pôr a nona máquina');
+    if (ng + nm === 10) {                                       // sala cheia: a 11ª pessoa é recusada, e ninguém perde o lugar
+      if (!/Na sala, 10 de 10/.test(c[0].texto())) falha('a sala não diz 10 de 10: ' + c[0].texto().slice(0, 200));
+      if (!c[0].um('[data-a=sala-robo][data-x="1"]').disabled) falha('dá para pôr a 11ª máquina');
       const nona = await novo(cod);
       nona.escreve('#campo-nome', 'Nona');
       await nona.toca('[data-a=entra]');
-      await espera(() => nona.tela() === 'rede' && /já está completa, com 8 participantes/.test(nona.texto()), 5000, 'a nona pessoa não foi recusada: ' + nona.texto().slice(0, 200));
+      await espera(() => nona.tela() === 'rede' && /já está completa, com 10 participantes/.test(nona.texto()), 5000, 'a 11ª pessoa não foi recusada: ' + nona.texto().slice(0, 200));
       nona.fecha();
       if (!igual(c[0].sala().gente.map(x => x.nome), nomes)) falha('a recusa mexeu na lista');
       conta.recusadas++;

@@ -1,0 +1,760 @@
+[
+ {
+  "id": "b1-dc-01",
+  "cat": "pessoa",
+  "r": "Goku",
+  "ac": [
+   "Son Goku",
+   "Kakaroto",
+   "Goku do Dragon Ball",
+   "Kakarotto",
+   "Songoku",
+   "Goku de Dragon Ball"
+  ],
+  "tema": "personagem de anime",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci nos quadrinhos japoneses em 1984.",
+    1
+   ],
+   [
+    "Fui inspirado no rei macaco de um romance chinês muito antigo.",
+    2
+   ],
+   [
+    "Viajo em cima de uma nuvem amarela que só aceita gente de coração puro.",
+    3
+   ],
+   [
+    "Já rodei o mundo atrás de sete bolas com estrelinhas dentro.",
+    3
+   ],
+   [
+    "Meu golpe mais famoso tem o nome de um rei do Havaí.",
+    2
+   ],
+   [
+    "Meu mestre é um velhinho de óculos escuros que mora numa ilha minúscula.",
+    2
+   ],
+   [
+    "Meu irmão tem nome de rabanete, e o meu nome de nascença vem da cenoura.",
+    2
+   ],
+   [
+    "Muita criança já ergueu as mãos para o céu para me emprestar energia.",
+    3
+   ],
+   [
+    "Nasci com rabo, e a lua cheia me deixava impossível.",
+    3
+   ],
+   [
+    "Quando fico bravo de verdade, meu cabelo preto fica loiro, sem salão e sem tinta.",
+    3
+   ],
+   [
+    "Treino com roupa pesada de propósito e acho uma delícia.",
+    1
+   ],
+   [
+    "Encosto dois dedos na testa e vou parar longe. Nunca peguei trânsito.",
+    2
+   ],
+   [
+    "Meu rival é um príncipe orgulhoso que não aceita ficar em segundo.",
+    2
+   ],
+   [
+    "Minha esposa queria me ver trabalhando, e eu só penso em treinar.",
+    1
+   ],
+   [
+    "Sou um pai de família que já salvou o planeta várias vezes.",
+    1
+   ],
+   [
+    "Tenho um bastão que estica até onde eu mandar.",
+    2
+   ],
+   [
+    "Cheguei bebê de outro planeta, e um vovô bondoso me criou.",
+    1
+   ],
+   [
+    "No Brasil, minha voz de adulto é a mesma de uma esponja que mora no fundo do mar.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Goku",
+   "https://pt.wikipedia.org/wiki/Wendel_Bezerra"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-dc-02",
+  "cat": "pessoa",
+  "r": "Naruto",
+  "ac": [
+   "Naruto Uzumaki",
+   "Naruto Shippuden",
+   "Narutu"
+  ],
+  "tema": "personagem de anime",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Meu nome é o de uma rodela de massa de peixe com espiral cor-de-rosa que boia na sopa.",
+    3
+   ],
+   [
+    "Meu sonho de criança era virar o chefe da vila e calar quem ria de mim.",
+    2
+   ],
+   [
+    "Carrego uma raposa de nove caudas trancada dentro de mim.",
+    3
+   ],
+   [
+    "Por minha causa, muita gente já correu no recreio com os braços esticados para trás.",
+    3
+   ],
+   [
+    "Quando falta companhia, faço mil cópias de mim mesmo e a briga fica justa.",
+    3
+   ],
+   [
+    "Meu time tem três alunos e um professor mascarado que não larga o livro.",
+    2
+   ],
+   [
+    "Já pichei o monumento mais importante da minha vila, e nem era muro: era uma montanha.",
+    2
+   ],
+   [
+    "Levei bomba mais de uma vez na escola antes de me formar.",
+    1
+   ],
+   [
+    "Vivo de me esconder e me visto de laranja. Vai entender.",
+    2
+   ],
+   [
+    "Uso na testa uma plaquinha de metal com o desenho de uma folha.",
+    3
+   ],
+   [
+    "Tenho uns risquinhos nas bochechas que parecem bigode de gato.",
+    2
+   ],
+   [
+    "No começo eu usava óculos de proteção na testa. Trocaram porque dava trabalho desenhar.",
+    2
+   ],
+   [
+    "Meus quadrinhos saíram no Japão de 1999 a 2014.",
+    1
+   ],
+   [
+    "Meu prato favorito é macarrão no caldo quente, sempre na mesma barraquinha.",
+    2
+   ],
+   [
+    "Sou loiro, barulhento e péssimo em ficar quieto.",
+    1
+   ],
+   [
+    "Aprendi a subir em árvore andando, sem usar as mãos.",
+    1
+   ],
+   [
+    "Meu melhor amigo virou meu rival, e passei anos correndo atrás dele.",
+    1
+   ],
+   [
+    "Cresci sozinho e aprontava só para alguém olhar para mim.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Naruto_Uzumaki",
+   "https://en.wikipedia.org/wiki/Naruto",
+   "https://www.siliconera.com/2014/10/06/naruto-manga-end-november-10th/"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-dc-03",
+  "cat": "coisa",
+  "r": "Os Cavaleiros do Zodíaco",
+  "ac": [
+   "Cavaleiros do Zodíaco",
+   "Saint Seiya",
+   "CDZ",
+   "Cavaleiro do Zodíaco",
+   "Os Cavaleiros do Zodiaco"
+  ],
+  "tema": "anime",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Meus cinco heróis principais vestem armaduras com nome de constelação.",
+    3
+   ],
+   [
+    "Meus heróis carregam nas costas uma caixa com a roupa de trabalho.",
+    2
+   ],
+   [
+    "Tenho uma escadaria com doze casas, e cada uma tem um guarda dourado.",
+    3
+   ],
+   [
+    "Minha turma protege uma deusa grega que renasceu como menina rica.",
+    3
+   ],
+   [
+    "Muito menino já deu soco no ar no recreio, fingindo soltar uma chuva de meteoros.",
+    3
+   ],
+   [
+    "Por minha causa, muita criança quis saber o próprio signo, e nem todas gostaram da resposta.",
+    3
+   ],
+   [
+    "Um dos meus heróis luta com correntes e detesta brigar.",
+    2
+   ],
+   [
+    "Um dos meus heróis treinou no frio da Sibéria e congela tudo.",
+    2
+   ],
+   [
+    "Um dos meus heróis treinou ao lado de uma cachoeira na China.",
+    2
+   ],
+   [
+    "Meus bonecos vinham com armadura de metal para montar, e sempre sumia uma pecinha.",
+    2
+   ],
+   [
+    "Cheguei à TV brasileira em setembro de 1994, pela Rede Manchete.",
+    2
+   ],
+   [
+    "Minha batalha mais famosa tinha hora para acabar: doze horas, nem um minuto a mais.",
+    2
+   ],
+   [
+    "Ensinei mitologia grega a muito aluno que dormia na aula de história.",
+    2
+   ],
+   [
+    "Nasci nos quadrinhos japoneses, na década de 1980.",
+    1
+   ],
+   [
+    "Meus lutadores apanham o episódio inteiro e sempre levantam na hora certa.",
+    1
+   ],
+   [
+    "Meu herói principal saiu de um orfanato e foi treinar na Grécia.",
+    1
+   ],
+   [
+    "Em 2023, virei filme com atores de verdade, e Sean Bean estava no elenco.",
+    1
+   ],
+   [
+    "Meu criador já tinha feito sucesso com uma história de boxe.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Saint_Seiya",
+   "https://en.wikipedia.org/wiki/Saint_Seiya",
+   "https://www.animenewsnetwork.com/news/2022-07-23/live-action-knights-of-the-zodiac-film-opens-in-2023/.187957"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-dc-04",
+  "cat": "pessoa",
+  "r": "Luffy, de One Piece",
+  "ac": [
+   "Luffy",
+   "Monkey D. Luffy",
+   "Lufi",
+   "Luffi",
+   "Luffy do One Piece",
+   "Ruffy"
+  ],
+  "tema": "personagem de anime",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Comi uma fruta esquisita e meu corpo virou borracha.",
+    3
+   ],
+   [
+    "Vivo no mar e não posso nadar. Colete salva-vidas, por favor.",
+    2
+   ],
+   [
+    "Ganhei meu chapéu de palha de um pirata ruivo.",
+    3
+   ],
+   [
+    "Meu sonho é ser o rei dos piratas.",
+    3
+   ],
+   [
+    "Meu avô é da Marinha, e eu virei pirata. Imagine o almoço de domingo.",
+    2
+   ],
+   [
+    "O médico do meu navio é uma rena falante.",
+    2
+   ],
+   [
+    "Um amigo meu luta com três espadas, uma delas presa nos dentes.",
+    3
+   ],
+   [
+    "Meu primeiro navio tinha uma cabeça de carneiro na proa.",
+    2
+   ],
+   [
+    "Saio para a batalha de bermuda, sandália e chapéu. Pareço turista na praia.",
+    2
+   ],
+   [
+    "Tenho uma letra solta no meio do nome que passou anos sendo um baita mistério.",
+    2
+   ],
+   [
+    "Um vilão que soltava raios me acertou em cheio, e nem cócegas eu senti.",
+    2
+   ],
+   [
+    "Meu soco estica e acerta quem está do outro lado da rua.",
+    3
+   ],
+   [
+    "Meu nome de família é um bicho em inglês.",
+    1
+   ],
+   [
+    "Estreei nos quadrinhos japoneses em 1997.",
+    1
+   ],
+   [
+    "Em 2023, um ator mexicano me interpretou numa série com gente de verdade.",
+    2
+   ],
+   [
+    "Troco qualquer salada por um pedaço de carne com osso.",
+    1
+   ],
+   [
+    "Tenho uma cicatriz embaixo do olho esquerdo.",
+    1
+   ],
+   [
+    "Nunca fui bom de plano: entro pela porta da frente e resolvo depois.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Monkey_D._Luffy"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-dc-05",
+  "cat": "pessoa",
+  "r": "Sailor Moon",
+  "ac": [
+   "Sailormoon",
+   "Serena Tsukino",
+   "Usagi Tsukino",
+   "Seilor Mun",
+   "Sailor Mun",
+   "Serena",
+   "Usagi"
+  ],
+  "tema": "personagem de anime",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Uma gata preta falante me contou que eu era uma heroína.",
+    3
+   ],
+   [
+    "Minhas amigas de batalha têm nome de planeta.",
+    3
+   ],
+   [
+    "Em outra vida, fui princesa de um reino que ficava na Lua.",
+    3
+   ],
+   [
+    "Meu penteado tem dois coques no alto e duas caudas compridíssimas.",
+    2
+   ],
+   [
+    "Um mascarado de cartola e smoking me ajuda jogando rosas.",
+    3
+   ],
+   [
+    "Uso uniforme de marinheira, mas nunca trabalhei num navio.",
+    3
+   ],
+   [
+    "Minha tiara serve de enfeite e de arma.",
+    2
+   ],
+   [
+    "Troco de roupa no meio de fitas e brilhos, e o vilão espera com toda a educação.",
+    2
+   ],
+   [
+    "Minha filha veio do futuro me visitar, de cabelo cor-de-rosa.",
+    2
+   ],
+   [
+    "Em japonês, meu nome de menina quer dizer coelho.",
+    2
+   ],
+   [
+    "Um rapaz vive implicando com o meu penteado e me apelidou de bolinho.",
+    2
+   ],
+   [
+    "Cheguei à TV brasileira em 1996, pela Rede Manchete.",
+    2
+   ],
+   [
+    "Sou chorona e desastrada, mas salvo o mundo antes do jantar.",
+    1
+   ],
+   [
+    "Minha criadora se formou em farmácia antes de viver de quadrinhos.",
+    1
+   ],
+   [
+    "Nasci nos quadrinhos japoneses no fim de 1991.",
+    1
+   ],
+   [
+    "Começo a minha história com catorze anos.",
+    1
+   ],
+   [
+    "Minhas notas de inglês e matemática são um desastre.",
+    1
+   ],
+   [
+    "Muito marmanjo me assistia e jurava que só estava passando pela sala.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Sailor_Moon_(character)",
+   "https://pt.wikipedia.org/wiki/Sailor_Moon",
+   "https://en.wikipedia.org/wiki/Naoko_Takeuchi"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-dc-06",
+  "cat": "pessoa",
+  "r": "Hello Kitty",
+  "ac": [
+   "Helo Kiti",
+   "Helo Kitty",
+   "Halo Kitty",
+   "Kitty White",
+   "Kitty",
+   "Hello Kiti"
+  ],
+  "tema": "personagem japonesa",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Fui desenhada sem boca, e mesmo assim todo mundo me acha um doce.",
+    3
+   ],
+   [
+    "Uso um laço vermelho perto da orelha esquerda.",
+    3
+   ],
+   [
+    "Em 2014, correu o mundo a notícia de que sou uma menina, e não uma gata. Foi um susto.",
+    3
+   ],
+   [
+    "Tenho uma gatinha de estimação, o que é estranho, olhando bem para mim.",
+    3
+   ],
+   [
+    "Minha altura é de cinco maçãs, e meu peso é de três.",
+    2
+   ],
+   [
+    "Fui criada no Japão, mas a minha história diz que moro perto de Londres.",
+    2
+   ],
+   [
+    "Tenho uma irmã gêmea, e o laço dela é amarelo.",
+    2
+   ],
+   [
+    "Minha estreia foi numa bolsinha de guardar moedas.",
+    2
+   ],
+   [
+    "Já virei trem-bala cor-de-rosa no Japão, em 2018.",
+    2
+   ],
+   [
+    "Já tive um jato com a minha cara de ponta a ponta.",
+    2
+   ],
+   [
+    "Minha dona é uma empresa japonesa que vive de presentes fofos.",
+    2
+   ],
+   [
+    "Em 2008, abriu em Taiwan uma maternidade decorada com o meu tema.",
+    2
+   ],
+   [
+    "Adoro a torta de maçã que a mamãe faz.",
+    1
+   ],
+   [
+    "Sou do signo de Escorpião, apesar da carinha de santa.",
+    1
+   ],
+   [
+    "Estou em caderno, mochila, estojo e até torradeira.",
+    1
+   ],
+   [
+    "Em 1983, virei embaixadora infantil do Unicef nos Estados Unidos.",
+    1
+   ],
+   [
+    "Passei dos cinquenta sem ganhar uma ruga.",
+    1
+   ],
+   [
+    "Já virei estrela de parque temático no Japão.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Hello_Kitty",
+   "https://www.euronews.com/2018/06/30/new-hello-kitty-bullet-train-in-japan-is-launched",
+   "https://soranews24.com/2018/03/15/hello-kitty-shinkansen-bullet-train-to-debut-in-japan-this-summer/",
+   "https://www.npr.org/sections/theprotojournalist/2014/08/28/343962145/"
+  ],
+  "nota": "Trem-bala de 2018: provado por dois títulos de notícia (Euronews e SoraNews24), páginas não abertas."
+ },
+ {
+  "id": "b1-dc-07",
+  "cat": "coisa",
+  "r": "Caverna do Dragão",
+  "ac": [
+   "A Caverna do Dragão",
+   "Dungeons and Dragons",
+   "Caverna do Dragao"
+  ],
+  "tema": "desenho animado",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Minha turma entra num brinquedo de parque de diversões e vai parar em outro mundo.",
+    3
+   ],
+   [
+    "Tenho um velhinho de roupa vermelha que fala em enigmas e some na hora do aperto.",
+    3
+   ],
+   [
+    "Meu vilão tem asas e um chifre só.",
+    3
+   ],
+   [
+    "Meu episódio final foi escrito, mas a série acabou antes de ele ser feito.",
+    3
+   ],
+   [
+    "Meus heróis ganharam um arco, um escudo, um chapéu, uma capa, um bastão e um tacape.",
+    3
+   ],
+   [
+    "Meus personagens só querem voltar para casa, e sempre dá errado na hora H.",
+    2
+   ],
+   [
+    "Nasci de um jogo de RPG com dados de vinte lados.",
+    2
+   ],
+   [
+    "Meu mascote é um filhote de unicórnio.",
+    2
+   ],
+   [
+    "Até o meu vilão tem medo de uma criatura de cinco cabeças.",
+    2
+   ],
+   [
+    "Meu mágico tira do chapéu de tudo, e quase nunca o que queria.",
+    2
+   ],
+   [
+    "Tive só 27 episódios, mas passei tantas vezes que pareciam centenas.",
+    2
+   ],
+   [
+    "Em 2019, um comercial de carro me recriou com atores, e muito adulto se arrepiou.",
+    2
+   ],
+   [
+    "Em 2020, fãs animaram por conta própria o capítulo que me faltava.",
+    2
+   ],
+   [
+    "Passei pela TV americana de 1983 a 1985.",
+    1
+   ],
+   [
+    "Sou americano, mas fui animado no Japão.",
+    1
+   ],
+   [
+    "Em 2023, meus heróis apareceram de relance num filme de Hollywood.",
+    1
+   ],
+   [
+    "Tenho uma dupla de irmãos na turma, e o caçula parte para a briga primeiro e pensa depois.",
+    1
+   ],
+   [
+    "Quem me via de manhã ia para a escola com a cabeça em outro mundo.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Dungeons_%26_Dragons_(TV_series)"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-dc-08",
+  "cat": "pessoa",
+  "r": "Papa-Léguas",
+  "ac": [
+   "Papa Léguas",
+   "Papaléguas",
+   "Bip Bip",
+   "Beep Beep",
+   "Road Runner",
+   "Papa-Léguas e Coiote",
+   "Papa-Légua",
+   "Papa Légua"
+  ],
+  "tema": "desenho animado",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Meu perseguidor compra foguete, mola e bigorna por catálogo, e nada funciona.",
+    3
+   ],
+   [
+    "Atravesso um túnel pintado na pedra. Quem vem atrás dá de cara na parede.",
+    3
+   ],
+   [
+    "No desenho, minha conversa inteira é uma buzinada dupla.",
+    3
+   ],
+   [
+    "Quem me persegue despenca do penhasco, mas antes mostra uma plaquinha.",
+    3
+   ],
+   [
+    "Sou uma ave, mas prefiro a estrada ao céu.",
+    2
+   ],
+   [
+    "Existo na vida real: sou parente do cuco e vivo em desertos da América do Norte.",
+    2
+   ],
+   [
+    "Minha voz é de um pintor de cenários do estúdio que sabia imitar buzina.",
+    2
+   ],
+   [
+    "Em 1968, um carro americano ganhou meu nome em inglês e uma buzina que me imita.",
+    3
+   ],
+   [
+    "Meu cenário tem cacto, penhasco e asfalto sem fim.",
+    2
+   ],
+   [
+    "Deixo para trás uma nuvem de poeira e um inimigo faminto.",
+    2
+   ],
+   [
+    "Quase nunca encosto uma pena em quem me persegue: ele se atrapalha sozinho.",
+    2
+   ],
+   [
+    "Volta e meia a imagem congela, e aparece meu nome num latim de mentira.",
+    2
+   ],
+   [
+    "Minha primeira corrida nas telas foi em 1949.",
+    1
+   ],
+   [
+    "Nunca fui multado, mas merecia.",
+    1
+   ],
+   [
+    "Sou magrelo, de pernas compridas e topete.",
+    1
+   ],
+   [
+    "Sou colega de estúdio de um coelho que come cenoura e de um pato que cospe ao falar.",
+    2
+   ],
+   [
+    "Virei apelido de gente que anda depressa demais.",
+    1
+   ],
+   [
+    "Já fiz muita gente grande torcer para o vilão conseguir almoçar.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Wile_E._Coyote_and_the_Road_Runner"
+  ],
+  "nota": ""
+ }
+]

@@ -348,3 +348,31 @@ pb-43|rebeca andrade;rebeca;rebecca andrade;ginasta rebeca andrade;rebecaandrade
 pm-64|adam sandler;adan sandler;adam sendler;ator adam sandler;sandler;adam sander;adamsandler|ben stiller;jim carrey;will ferrell;rob schneider;adam levine;eddie murphy
 pm-65|bill gates;bil gates;gates;bill gates da microsoft;o bill gates;billgates;bill guates|steve jobs;mark zuckerberg;elon musk;jeff bezos;microsoft;paul allen;warren buffett
 cv-22|vira lata caramelo;vira-lata caramelo;caramelo;cachorro caramelo;viralata caramelo;o vira lata caramelo;cão caramelo;doguinho caramelo|vira lata;cachorro;pitbull;poodle;caramujo;bala de caramelo;gato
+b1-di-01|mickey mouse;mickey;mickei;miquei;o mickey;mickey mause;rato mickey;ratinho mickey|minnie;pateta;pluto;pato donald;jerry;walt disney;mouse
+b1-di-02|pato donald;donald;donald duck;o pato donald;pato donaldi;patodonald|patolino;tio patinhas;margarida;mickey;pato;huguinho;zé carioca
+b1-di-03|toy story;toi story;toy estory;filme toy story;toistory;toystory|procurando nemo;woody;monstros sa;os incríveis;carros;barbie
+b1-di-04|procurando nemo;nemo;procurando o nemo;filme do nemo;procurano nemo;peixe nemo|procurando dory;dory;a pequena sereia;tubarão;peixe;o espanta tubarões
+b1-di-05|castelo da disney;castelo da cinderela;castelo disney;castelo do magic kingdom;o castelo da disney|castelo de areia;castelo de caras;cinderela;hogwarts;palácio de buckingham;orlando
+b1-di-06|disney+;disney plus;disney mais;disneyplus;streaming da disney|netflix;prime video;globoplay;hbo max;star plus;pixar
+b1-mc-01|masterchef;master chef;master chefe;masterchef brasil;o masterchef;programa masterchef|bake off;mais você;hell's kitchen;chef;the voice;ana maria braga
+b1-mc-02|paola carosella;paola;carosella;paola carosela;paula carosella;chef paola|helena rizzo;rita lobo;ana paula padrão;bela gil;henrique fogaça
+b1-mc-03|henrique fogaça;fogaça;fogaca;chef fogaça;o fogaça;henrique fogaca|érick jacquin;alex atala;henrique;rodrigo hilbert;paola carosella
+b1-mc-04|érick jacquin;jacquin;erick jacquin;jaquin;jacan;chef jacquin;erik jacquin|claude troisgros;henrique fogaça;alex atala;olivier anquier;jacques
+b1-mc-05|netflix;netiflix;netflics;a netflix;netfliks|youtube;prime video;disney plus;globoplay;hbo max;locadora
+b1-mc-06|prime video;amazon prime;amazon prime video;prime;amazon video|netflix;amazon;hbo max;disney plus;globoplay;mercado livre
+b1-mc-07|hbo max;hbo;max;hbo go;agabeó;hbomax|netflix;prime video;disney plus;telecine;warner;sbt
+b1-mo-01|diesel;a marca diesel;diesel jeans;dísel;calça diesel|levis;gasolina;armani;calvin klein;ellus;vin diesel
+b1-mo-02|armani;giorgio armani;emporio armani;armani exchange;marca armani;armane|gucci;versace;prada;hugo boss;dolce gabbana;valentino
+b1-mo-03|calvin klein;calvin;ck;calvin clein;kelvin klein;calvinklein|tommy hilfiger;ralph lauren;diesel;haroldo;lupo;armani
+b1-mo-04|osklen;osklein;osclen;marca osklen;a osklen|reserva;richards;farm;havaianas;hering;redley
+b1-mo-05|chanel;xanel;channel;marca chanel;coco chanel;a chanel|dior;gucci;louis vuitton;prada;hermès;coco
+b1-mo-06|gucci;guci;guti;marca gucci;a gucci|prada;chanel;versace;fendi;louis vuitton;guaraná
+b1-mo-07|louis vuitton;louis viton;luis vuitton;vuitton;lv;lui vitton;loius viton|chanel;gucci;prada;hermès;luis;louis armstrong
+b1-pr-01|cinderela;cinderella;gata borralheira;a cinderela;princesa cinderela;sinderela|branca de neve;rapunzel;aurora;bela;bela adormecida;ariel
+b1-pr-02|branca de neve;a branca de neve;branca de nevi;snow white;princesa branca de neve|cinderela;bela adormecida;elsa;rapunzel;rainha má;dunga
+b1-pr-03|ariel;a pequena sereia;pequena sereia;princesa ariel;ariel a pequena sereia;sereia ariel|úrsula;moana;iara;cinderela;sereia;merida
+b1-pr-04|bela;a bela;belle;bela da fera;princesa bela;a bela e a fera|bela adormecida;fera;cinderela;rapunzel;aurora;jasmine
+b1-pr-05|rapunzel;rapunzeu;rapunsel;princesa rapunzel;a rapunzel|cinderela;elsa;merida;bela;branca de neve;flynn rider
+b1-pr-06|mulan;mulã;fa mulan;hua mulan;a mulan|pocahontas;moana;merida;jasmine;raya;mushu
+b1-pr-07|moana;vaiana;a moana;princesa moana;moanna|mulan;ariel;pocahontas;maui;lilo;raya
+b1-pr-08|elsa;elza;rainha elsa;elsa do frozen;a elsa;frozen|anna;olaf;rapunzel;branca de neve;cinderela;kristoff

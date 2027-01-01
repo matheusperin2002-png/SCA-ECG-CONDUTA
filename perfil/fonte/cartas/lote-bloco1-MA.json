@@ -1,0 +1,699 @@
+[
+ {
+  "id": "b1-ma-01",
+  "cat": "coisa",
+  "r": "Nike",
+  "ac": [
+   "Nike",
+   "Naique",
+   "Naik",
+   "Náiqui",
+   "Marca Nike",
+   "Tênis da Nike",
+   "Tênis Nike",
+   "Nique"
+  ],
+  "tema": "marca famosa",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sou americana.",
+    1
+   ],
+   [
+    "Tenho só quatro letras e apareço em shopping, academia e pista de corrida.",
+    1
+   ],
+   [
+    "Visto craque de estádio e gente que só corre atrás do ônibus.",
+    1
+   ],
+   [
+    "Em muita casa, passo do irmão mais velho para o mais novo.",
+    1
+   ],
+   [
+    "Apareço em meia, boné, mochila e camiseta.",
+    1
+   ],
+   [
+    "Nasci da parceria entre um corredor e o antigo treinador dele.",
+    2
+   ],
+   [
+    "Nos primeiros anos, eu tinha outro nome e revendia calçado japonês.",
+    2
+   ],
+   [
+    "Ao ver meu símbolo pronto, meu fundador disse que não amava, mas ia se acostumar.",
+    2
+   ],
+   [
+    "Meu símbolo foi desenhado por uma estudante, que cobrou trinta e cinco dólares.",
+    2
+   ],
+   [
+    "Meu cofundador pegou a máquina de waffle da esposa e inventou uma sola minha.",
+    2
+   ],
+   [
+    "Muita gente discute como se fala meu nome. O certo é terminar com som de i.",
+    2
+   ],
+   [
+    "Vesti a Seleção Brasileira na conquista do penta, em 2002.",
+    2
+   ],
+   [
+    "No cinema, Forrest Gump atravessou o país correndo com um par meu.",
+    2
+   ],
+   [
+    "Tenho o nome da deusa grega da vitória.",
+    3
+   ],
+   [
+    "Meu símbolo parece aquele sinal de certo que a professora faz no caderno.",
+    3
+   ],
+   [
+    "Meu lema em inglês tem três palavrinhas e manda você parar de enrolar.",
+    3
+   ],
+   [
+    "Fiz fama com uma bolsinha de ar dentro da sola.",
+    3
+   ],
+   [
+    "Lancei um calçado com o nome de um novato do Chicago Bulls, o camisa 23.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Nike,_Inc.",
+   "https://en.wikipedia.org/wiki/Carolyn_Davidson_(graphic_designer)",
+   "https://www.espn.com/espn/story/_/id/16286876/how-college-student-carolyn-davidson-created-nike-swoosh",
+   "https://footballshirtcollective.com/products/2002-04-ronaldo-9-brazil-vintage-nike-wc-2002-home-football-shirt-l"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-ma-02",
+  "cat": "coisa",
+  "r": "Adidas",
+  "ac": [
+   "Adidas",
+   "Adidás",
+   "Adídas",
+   "Marca Adidas",
+   "Adidas Originals",
+   "Tênis Adidas",
+   "Tênis da Adidas"
+  ],
+  "tema": "marca famosa",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci na Alemanha.",
+    1
+   ],
+   [
+    "No meu logotipo, meu nome aparece todo em letra minúscula.",
+    1
+   ],
+   [
+    "Visto jogador de futebol, cantor de rap e tio de churrasco.",
+    1
+   ],
+   [
+    "Já fiz muito perna de pau parecer craque, pelo menos parado.",
+    1
+   ],
+   [
+    "Meu agasalho serve para treinar e para não fazer nada no sofá.",
+    1
+   ],
+   [
+    "Corre a lenda de que meu nome é a sigla de uma frase em inglês. É só lenda.",
+    2
+   ],
+   [
+    "Meu fundador começou a fazer calçado na lavanderia da mãe.",
+    2
+   ],
+   [
+    "Comprei meu símbolo de uma empresa finlandesa, por dinheiro e duas garrafas de uísque.",
+    2
+   ],
+   [
+    "Em 1936, meu fundador calçou o velocista Jesse Owens na Olimpíada.",
+    2
+   ],
+   [
+    "Em 2014, vesti as duas seleções que jogaram a final da Copa do Mundo.",
+    2
+   ],
+   [
+    "Nos anos oitenta, o trio de rap Run-DMC gravou uma música sobre mim.",
+    2
+   ],
+   [
+    "Um modelo meu tem o bico de borracha com desenho de concha.",
+    2
+   ],
+   [
+    "Meu nome junta o apelido do meu fundador com o comecinho do sobrenome dele.",
+    2
+   ],
+   [
+    "Três listras lado a lado bastam para você me reconhecer.",
+    3
+   ],
+   [
+    "Meu outro símbolo parece um trevo.",
+    3
+   ],
+   [
+    "O irmão do meu fundador criou, na mesma cidade, a concorrente com um felino saltando no símbolo.",
+    3
+   ],
+   [
+    "A Jabulani, bola que enlouqueceu goleiro na Copa de 2010, era minha.",
+    3
+   ],
+   [
+    "Um calçado branco e verde meu leva o nome do tenista Stan Smith.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Adidas",
+   "https://fortune.com/2014/07/10/sundays-world-cup-final-will-be-an-all-adidas-affair/"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-ma-03",
+  "cat": "coisa",
+  "r": "Havaianas",
+  "ac": [
+   "Havaianas",
+   "Havaiana",
+   "Avaianas",
+   "Avaiana",
+   "Chinelo Havaianas",
+   "Chinelo Havaiana",
+   "Sandálias Havaianas",
+   "Sandália Havaiana",
+   "As Havaianas"
+  ],
+  "tema": "marca famosa",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sou paulista dos anos sessenta.",
+    1
+   ],
+   [
+    "Gosto de calor, mas tem gente que me usa com meia no frio.",
+    1
+   ],
+   [
+    "Comecei humilde e fui parar em vitrine chique no exterior.",
+    1
+   ],
+   [
+    "Sou lembrancinha clássica de brasileiro para amigo estrangeiro.",
+    1
+   ],
+   [
+    "No fim da festa, apareço numa cesta para salvar quem cansou do salto alto.",
+    1
+   ],
+   [
+    "Uso numeração dupla: um tamanho meu serve para dois números de pé.",
+    2
+   ],
+   [
+    "Minha inspiração veio do Japão, de um calçado chamado zori.",
+    2
+   ],
+   [
+    "Passe a mão na minha palmilha: a textura é de grãozinho de arroz.",
+    3
+   ],
+   [
+    "Em 1969, um erro na máquina me fez sair com tiras verdes, e o povo gostou.",
+    2
+   ],
+   [
+    "Surfista e skatista lançaram a moda de me usar do avesso.",
+    2
+   ],
+   [
+    "Chico Anysio foi meu garoto-propaganda na televisão.",
+    2
+   ],
+   [
+    "Em 2003, fui presente para todos os indicados ao Oscar.",
+    2
+   ],
+   [
+    "Quando minha tira arrebentava, um prego por baixo resolvia.",
+    2
+   ],
+   [
+    "Antes de ganhar todas as cores, eu era quase sempre azul e branca.",
+    2
+   ],
+   [
+    "Meu nome combina com colar de flores, hula e ilha no meio do Pacífico.",
+    3
+   ],
+   [
+    "Uma bandeirinha do Brasil na minha tira me deixou famosa lá fora.",
+    3
+   ],
+   [
+    "Meu anúncio antigo garantia que eu não deformava nem soltava as tiras.",
+    3
+   ],
+   [
+    "Sou a marca brasileira de borracha e tiras que o mundo inteiro calça no verão.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://www.itatiaia.com.br/porlucasmachado/como-as-havaianas-conquistaram-o-brasil-e-todo-mundo-usa/",
+   "https://en.wikipedia.org/wiki/Havaianas"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-ma-04",
+  "cat": "coisa",
+  "r": "McDonald's",
+  "ac": [
+   "McDonald's",
+   "McDonalds",
+   "Mc Donalds",
+   "Mc Donald's",
+   "McDonald",
+   "Mac Donalds",
+   "MacDonalds",
+   "Mac Donald",
+   "Méqui",
+   "Mequi",
+   "Mc",
+   "Mac",
+   "Meque Donalds",
+   "Mec Donalds",
+   "Méquidonalds"
+  ],
+  "tema": "marca famosa",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci na Califórnia.",
+    1
+   ],
+   [
+    "Atendo gente que nem desce do carro.",
+    1
+   ],
+   [
+    "Sou parada de viagem, de fim de festa e de criança que tirou nota boa.",
+    1
+   ],
+   [
+    "Tem quem mergulhe meu palito salgado na minha sobremesa gelada.",
+    1
+   ],
+   [
+    "Comecei vendendo churrasco, antes de mudar o cardápio.",
+    1
+   ],
+   [
+    "Meu nome é o sobrenome de dois irmãos.",
+    2
+   ],
+   [
+    "Quem me fez crescer foi um vendedor de máquina de milk-shake.",
+    2
+   ],
+   [
+    "Em 1979, cheguei ao Brasil, pelo Rio de Janeiro.",
+    2
+   ],
+   [
+    "Na Suécia, a embalagem do meu lanche infantil já virou óculos de realidade virtual.",
+    2
+   ],
+   [
+    "Numa cidade do Arizona, meu letreiro é azul-turquesa para combinar com a paisagem.",
+    2
+   ],
+   [
+    "Tenho até universidade, e ela tem nome de sanduíche.",
+    2
+   ],
+   [
+    "Na Índia, troco a carne de boi por frango, em respeito ao costume do lugar.",
+    2
+   ],
+   [
+    "Já ofereci sanduíche de abacaxi na Quaresma, mas o de peixe ganhou a disputa.",
+    2
+   ],
+   [
+    "Michael Keaton fez um filme sobre a minha origem, chamado Fome de Poder.",
+    2
+   ],
+   [
+    "Meu símbolo são dois arcos dourados que formam uma letra.",
+    3
+   ],
+   [
+    "Meu mascote tem cabelo vermelho, macacão amarelo e um sapatão enorme.",
+    3
+   ],
+   [
+    "Muita gente sabe cantar de cor a receita de um sanduíche meu.",
+    3
+   ],
+   [
+    "Minha caixinha de criança vem com brinquedo e promete um lanche feliz.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/McDonald%27s",
+   "https://en.wikipedia.org/wiki/History_of_McDonald%27s",
+   "https://mentalfloss.com/article/612101/mcdonalds-food-facts",
+   "https://www.nbcnews.com/tech/gadgets/happy-goggles-bring-virtual-reality-swedish-mcdonald-s-n528271"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-ma-05",
+  "cat": "coisa",
+  "r": "Rolex",
+  "ac": [
+   "Rolex",
+   "Relógio Rolex",
+   "Rolécs",
+   "Roleks",
+   "Roléx",
+   "Rólex",
+   "Um Rolex"
+  ],
+  "tema": "marca famosa",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci em Londres, mas fiz carreira na terra dos bancos e do chocolate.",
+    1
+   ],
+   [
+    "Meu nome é curto de propósito, para ser fácil de falar em qualquer língua.",
+    1
+   ],
+   [
+    "Por minha causa, tem quem dobre a manga da camisa só para aparecer.",
+    1
+   ],
+   [
+    "Passo de pai para filho, e os irmãos ficam de olho.",
+    1
+   ],
+   [
+    "Já fui citado em muita letra de música para dizer que a vida melhorou.",
+    1
+   ],
+   [
+    "Sou visto em torneio de tênis, corrida de carro e regata.",
+    1
+   ],
+   [
+    "Em 1927, uma nadadora britânica entrou no Canal da Mancha comigo pendurado no pescoço.",
+    2
+   ],
+   [
+    "Minha caixa à prova d'água ganhou nome de ostra.",
+    2
+   ],
+   [
+    "Em 1960, fui ao ponto mais fundo do oceano, preso do lado de fora de um submersível.",
+    2
+   ],
+   [
+    "Tenho modelo para mergulhador, para piloto de avião e para explorador.",
+    2
+   ],
+   [
+    "Meus modelos clássicos não usam pilha: o balanço do braço me dá corda.",
+    2
+   ],
+   [
+    "Em 2017, foi a leilão um exemplar meu que era do ator Paul Newman.",
+    2
+   ],
+   [
+    "O tenista Roger Federer já posou comigo em muita foto de taça.",
+    2
+   ],
+   [
+    "Se me oferecerem baratinho na calçada, desconfie: não sou eu.",
+    2
+   ],
+   [
+    "Tenho coroa, mas não sou rei. Ela fica logo acima do meu nome.",
+    3
+   ],
+   [
+    "Ando no pulso, mas muita gente prefere me deixar no cofre.",
+    3
+   ],
+   [
+    "Uma lupinha no meu vidro aumenta o dia do mês.",
+    3
+   ],
+   [
+    "Quem me ganha de presente olha as horas o dia inteiro, sem estar atrasado.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Rolex"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-ma-06",
+  "cat": "coisa",
+  "r": "Ray-Ban",
+  "ac": [
+   "Ray-Ban",
+   "Rayban",
+   "Ray Ban",
+   "Óculos Ray-Ban",
+   "Óculos Rayban",
+   "Óculos Ray Ban",
+   "Reiban",
+   "Rei Ban",
+   "Raibam",
+   "Raiban",
+   "Reibã"
+  ],
+  "tema": "marca famosa",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Mudei de família em 1999 e passei para mãos italianas.",
+    1
+   ],
+   [
+    "Ao meio-dia, trabalho sério. Em dia nublado, sou puro enfeite.",
+    1
+   ],
+   [
+    "Vivo sendo procurado pela casa enquanto estou na cabeça do dono.",
+    1
+   ],
+   [
+    "Escondo cara de sono e olho de quem chorou no fim do filme.",
+    1
+   ],
+   [
+    "Praia, piscina e estrada são meus lugares preferidos.",
+    1
+   ],
+   [
+    "Detesto quando sentam em cima de mim no banco do carro.",
+    1
+   ],
+   [
+    "Fui criado para piloto de avião, que sofria com o clarão do céu.",
+    2
+   ],
+   [
+    "Um modelo meu tem nome de viajante em inglês e armação grossa de plástico.",
+    2
+   ],
+   [
+    "No filme Homens de Preto, os agentes me põem antes de apagar a memória de alguém.",
+    2
+   ],
+   [
+    "Os Irmãos Cara de Pau não me tiravam nem à noite.",
+    2
+   ],
+   [
+    "Em 2021, ganhei uma versão que tira foto e toca música.",
+    2
+   ],
+   [
+    "Tenho um modelo com armação grossa só em cima, feito sobrancelha.",
+    2
+   ],
+   [
+    "Na praia, um vendedor sempre passa com um painel cheio de imitações minhas.",
+    2
+   ],
+   [
+    "Em 1983, Tom Cruise me usou em Negócio Arriscado, e todo mundo quis um igual.",
+    2
+   ],
+   [
+    "Meu nome, em inglês, avisa que eu barro os raios.",
+    3
+   ],
+   [
+    "Assino meu nome em letrinhas brancas no canto da lente.",
+    3
+   ],
+   [
+    "Minha lente em forma de gota deixa qualquer um com cara de policial de filme.",
+    3
+   ],
+   [
+    "No filme Top Gun, fui parceiro do piloto Maverick em terra firme.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Ray-Ban",
+   "https://en.wikipedia.org/wiki/Ray-Ban_Wayfarer",
+   "https://manofmany.com/style/tom-cruise-ray-ban-aviators"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-ma-07",
+  "cat": "coisa",
+  "r": "All Star",
+  "ac": [
+   "All Star",
+   "Allstar",
+   "All Stars",
+   "Ol Star",
+   "Ou Star",
+   "Tênis All Star",
+   "Converse All Star",
+   "Converse",
+   "Tênis Converse",
+   "Chuck Taylor",
+   "Olstar",
+   "Converse Chuck Taylor"
+  ],
+  "tema": "marca famosa",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sou americano e já passei dos cem anos.",
+    1
+   ],
+   [
+    "Sozinho, não sirvo para nada: preciso do meu par.",
+    1
+   ],
+   [
+    "Fico velho, desbotado e furado, e meu dono jura que agora é que fiquei bom.",
+    1
+   ],
+   [
+    "Combino com calça rasgada, com saia e até com terno.",
+    1
+   ],
+   [
+    "Já fui ao altar escondido embaixo de vestido de noiva.",
+    1
+   ],
+   [
+    "Adolescente adora escrever nome de banda em mim, de caneta.",
+    2
+   ],
+   [
+    "Nasci para a quadra de basquete e fiz fama em palco de rock.",
+    2
+   ],
+   [
+    "Um jogador que virou meu vendedor assinou meu emblema, e a assinatura ficou.",
+    2
+   ],
+   [
+    "Para a Olimpíada de 1936, ganhei uma versão branca com detalhes em azul e vermelho.",
+    2
+   ],
+   [
+    "Sylvester Stallone me calçou no primeiro filme do Rocky, de 1976.",
+    2
+   ],
+   [
+    "Sou de lona, com cadarço, e tenho versão de cano alto e de cano baixo.",
+    2
+   ],
+   [
+    "Tenho dois furinhos de metal na lateral, perto da sola.",
+    2
+   ],
+   [
+    "Em 2003, minha fabricante foi comprada por uma concorrente bem mais nova.",
+    2
+   ],
+   [
+    "Meu bico é de borracha branca, e só fica branco na primeira semana.",
+    2
+   ],
+   [
+    "Levo uma estrela azul dentro de um círculo, bem no tornozelo.",
+    3
+   ],
+   [
+    "Uma música de Nando Reis, inspirada em Cássia Eller, tem o meu nome.",
+    3
+   ],
+   [
+    "A música que abre o filme do ogro verde tem o meu nome.",
+    3
+   ],
+   [
+    "Tenho o nome do jogo que reúne as estrelas do basquete americano.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Chuck_Taylor_All-Stars",
+   "https://novabrasilfm.com.br/notas-musicais/a-historia-da-musica-all-star-azul-de-nando-reis",
+   "https://rollingstone.com.br/musica/nando-reis-explica-tonalidade-de-azul-do-tenis-de-cassia-eller-da-musica-all-star/"
+  ],
+  "nota": ""
+ }
+]

@@ -1,0 +1,793 @@
+[
+ {
+  "id": "b2-l2-01",
+  "cat": "pessoa",
+  "r": "Nelson Mandela",
+  "ac": [
+   "Mandela",
+   "Madiba",
+   "Nélson Mandela",
+   "Nelson Mandella",
+   "Mandella",
+   "Nelson Rolihlahla Mandela",
+   "Rolihlahla Mandela"
+  ],
+  "tema": "presidentes e líderes",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci em julho de 1918, numa aldeia.",
+    1
+   ],
+   [
+    "Trabalhei como advogado e abri um escritório com um amigo.",
+    1
+   ],
+   [
+    "Quando jovem, gostava de boxe e de corrida de longa distância.",
+    1
+   ],
+   [
+    "Foi uma professora que me deu o primeiro nome pelo qual o mundo me conhece.",
+    1
+   ],
+   [
+    "Fiquei um mandato só no cargo e não quis tentar outro.",
+    1
+   ],
+   [
+    "Estudei direito por correspondência, sem poder sair de onde eu estava.",
+    1
+   ],
+   [
+    "Para despistar a polícia, rodei meu país disfarçado de motorista.",
+    2
+   ],
+   [
+    "Cuidei de uma horta no telhado de uma prisão.",
+    2
+   ],
+   [
+    "Já idoso, me casei com a viúva de um presidente de Moçambique.",
+    2
+   ],
+   [
+    "No meu aniversário, 18 de julho, a campanha é dar 67 minutos do dia para ajudar alguém.",
+    2
+   ],
+   [
+    "Recebi as Spice Girls e disse que elas eram minhas heroínas.",
+    2
+   ],
+   [
+    "Visitei o Brasil pouco depois de ganhar a liberdade.",
+    2
+   ],
+   [
+    "Em sinal de carinho, meu povo me chamava pelo nome do meu clã.",
+    2
+   ],
+   [
+    "Dividi o Nobel da Paz com o presidente que mandou me soltar.",
+    2
+   ],
+   [
+    "Passei 27 anos preso por lutar contra o apartheid.",
+    3
+   ],
+   [
+    "Fui o primeiro presidente negro da África do Sul.",
+    3
+   ],
+   [
+    "Morgan Freeman me interpretou em Invictus, filme que junta política e rúgbi.",
+    3
+   ],
+   [
+    "Meu sobrenome batiza o efeito de muita gente se lembrar da mesma coisa errada.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Nelson_Mandela",
+   "https://en.wikipedia.org/wiki/Mandela_Day",
+   "https://huffingtonpost.co.uk/entry/nelson-mandela-spice-girls_n_586d724ee4b0c56eb4b6ef68"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-l2-02",
+  "cat": "pessoa",
+  "r": "Mahatma Gandhi",
+  "ac": [
+   "Gandhi",
+   "Mahatma",
+   "Gandi",
+   "Ghandi",
+   "Gandhy",
+   "Mahatma Gandi",
+   "Mahatma Ghandi",
+   "Mohandas Gandhi",
+   "Mohandas Karamchand Gandhi",
+   "Mahátma Gandhi"
+  ],
+  "tema": "presidentes e líderes",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci em outubro de 1869, numa cidade à beira-mar.",
+    1
+   ],
+   [
+    "Fui a Londres estudar direito.",
+    1
+   ],
+   [
+    "Fiz aula de dança para parecer um cavalheiro inglês.",
+    1
+   ],
+   [
+    "No começo da carreira, travei no tribunal na hora de interrogar uma testemunha.",
+    1
+   ],
+   [
+    "Troquei cartas com Tolstói, o escritor russo.",
+    1
+   ],
+   [
+    "Fui da diretoria de uma sociedade vegetariana.",
+    1
+   ],
+   [
+    "Morei 21 anos na África do Sul e lá ajudei a criar times de futebol.",
+    2
+   ],
+   [
+    "Fui posto para fora de um trem por não aceitar sair da primeira classe.",
+    2
+   ],
+   [
+    "Toda semana, eu passava um dia inteiro sem falar.",
+    2
+   ],
+   [
+    "Charlie Chaplin foi me conhecer em Londres.",
+    2
+   ],
+   [
+    "Fui indicado várias vezes ao Nobel da Paz e nunca ganhei.",
+    2
+   ],
+   [
+    "O filme que leva meu nome ganhou um monte de Oscars, um deles para o ator que me interpretou.",
+    2
+   ],
+   [
+    "Eu mesmo fiava o algodão da minha roupa, numa roca.",
+    2
+   ],
+   [
+    "Andei quase 400 quilômetros até o mar para pegar sal e desafiar uma lei inglesa.",
+    3
+   ],
+   [
+    "Liderei a Índia na luta pela independência com jejuns e marchas, e não com armas.",
+    3
+   ],
+   [
+    "O jeito como o mundo me chama é um título, que em sânscrito quer dizer grande alma.",
+    3
+   ],
+   [
+    "Meu aniversário, 2 de outubro, virou o Dia Internacional da Não Violência.",
+    3
+   ],
+   [
+    "Em Salvador, um afoxé de turbante branco desfila no Carnaval com o meu nome.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Mahatma_Gandhi",
+   "https://www.the-aiff.com/article/of-football-and-passive-resistance-mahatma-gandhis-connection-to-the-beautiful-game",
+   "https://mkgandhi.org/gandhiji/12dayofsilence.php"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-l2-03",
+  "cat": "pessoa",
+  "r": "Martin Luther King",
+  "ac": [
+   "Luther King",
+   "Martin Luther King Jr",
+   "Martin Luther King Júnior",
+   "Martin Luther King Junior",
+   "Dr King",
+   "Doutor Martin Luther King",
+   "MLK",
+   "Martin Luter King",
+   "Luter King",
+   "Martim Luther King",
+   "Martin Lutero King"
+  ],
+  "tema": "presidentes e líderes",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Nasci em janeiro de 1929, no sul dos Estados Unidos.",
+    1
+   ],
+   [
+    "Nasci com o nome de Michael, mas meu pai trocou quando eu era menino.",
+    1
+   ],
+   [
+    "Entrei na faculdade aos 15 anos.",
+    1
+   ],
+   [
+    "Meu pai e meu avô foram pastores, e eu segui o mesmo caminho.",
+    1
+   ],
+   [
+    "Eu tocava piano e gostava de ópera.",
+    1
+   ],
+   [
+    "No seminário, tirei nota C em falar em público. Logo eu!",
+    1
+   ],
+   [
+    "Aos dez anos, cantei num coral na festa de estreia de E o Vento Levou.",
+    2
+   ],
+   [
+    "Convenci uma atriz de Jornada nas Estrelas a não largar a série.",
+    2
+   ],
+   [
+    "Ganhei o Nobel da Paz aos 35 anos.",
+    2
+   ],
+   [
+    "Em 1971, um disco com um discurso meu ganhou o Grammy.",
+    2
+   ],
+   [
+    "A banda U2 gravou Pride, uma música em minha homenagem.",
+    2
+   ],
+   [
+    "Liderei um boicote de mais de um ano aos ônibus da cidade onde eu era pastor.",
+    2
+   ],
+   [
+    "Fiz meu discurso mais famoso na escadaria do monumento a um presidente.",
+    2
+   ],
+   [
+    "Nos Estados Unidos, tenho um feriado em janeiro, sempre numa segunda-feira.",
+    2
+   ],
+   [
+    "Diante de uma multidão, em Washington, contei que tinha um sonho.",
+    3
+   ],
+   [
+    "O filme Selma mostra uma marcha que liderei no Alabama.",
+    3
+   ],
+   [
+    "Fui o pastor que liderou a luta pelos direitos civis dos negros americanos.",
+    3
+   ],
+   [
+    "Tenho o mesmo nome do alemão da Reforma Protestante, com um rei em inglês no fim.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Martin_Luther_King_Jr.",
+   "https://www.openculture.com/2020/12/how-martin-luther-king-jr-went-from-getting-cs-on-his-report-card-even-in-public-speaking-to-straight-as.html",
+   "https://grammy.com/news/did-you-know-dr-martin-luther-king-jr-won-grammy"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-l2-04",
+  "cat": "pessoa",
+  "r": "Abraham Lincoln",
+  "ac": [
+   "Lincoln",
+   "Abraham Lincon",
+   "Lincon",
+   "Abraão Lincoln",
+   "Abrahan Lincoln",
+   "Abrão Lincoln",
+   "Abe Lincoln",
+   "Abraham Linconl",
+   "Lincol",
+   "Abraham Lincol"
+  ],
+  "tema": "presidentes e líderes",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Nasci numa cabana de madeira de um cômodo só, em fevereiro de 1809.",
+    1
+   ],
+   [
+    "Somando tudo, fui à escola por menos de um ano.",
+    1
+   ],
+   [
+    "Fui sócio de um armazém que só me deu dívida.",
+    1
+   ],
+   [
+    "Já cuidei do correio de um vilarejo.",
+    1
+   ],
+   [
+    "Aprendi direito por conta própria, com livros emprestados.",
+    1
+   ],
+   [
+    "Perdi a disputa pelo Senado dois anos antes de ganhar a eleição da minha vida.",
+    1
+   ],
+   [
+    "Tenho uma patente: uma boia para barco que encalha em água rasa.",
+    2
+   ],
+   [
+    "Uma menina me aconselhou por carta a deixar a barba crescer, e eu deixei.",
+    2
+   ],
+   [
+    "Quando jovem, fui bom de luta livre e acabei no hall da fama desse esporte.",
+    2
+   ],
+   [
+    "Eu tinha 1,93 metro e ainda por cima usava cartola.",
+    2
+   ],
+   [
+    "Meu rosto está esculpido numa montanha, ao lado de outros três.",
+    2
+   ],
+   [
+    "A capital do estado americano de Nebraska tem o meu nome.",
+    2
+   ],
+   [
+    "Num filme, me puseram para caçar vampiros com um machado.",
+    2
+   ],
+   [
+    "Daniel Day-Lewis ganhou um Oscar por me interpretar.",
+    2
+   ],
+   [
+    "Meu rosto está na nota de cinco dólares e na moedinha de um centavo.",
+    3
+   ],
+   [
+    "Em Washington, minha estátua de mármore é enorme e está sentada.",
+    3
+   ],
+   [
+    "Eu era o presidente quando o Norte e o Sul dos Estados Unidos entraram em guerra.",
+    3
+   ],
+   [
+    "Declarei livres os escravos dos estados rebeldes do sul dos Estados Unidos.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Abraham_Lincoln"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-l2-05",
+  "cat": "pessoa",
+  "r": "John F. Kennedy",
+  "ac": [
+   "Kennedy",
+   "JFK",
+   "John Kennedy",
+   "John Fitzgerald Kennedy",
+   "Jack Kennedy",
+   "John Kenedy",
+   "Kenedy",
+   "John F Kenedy",
+   "Jhon Kennedy",
+   "Kennedi"
+  ],
+  "tema": "presidentes e líderes",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Nasci em maio de 1917, o segundo de nove irmãos.",
+    1
+   ],
+   [
+    "Meu pai foi embaixador em Londres.",
+    1
+   ],
+   [
+    "Eu tinha uma cadeira de balanço no escritório onde trabalhava.",
+    1
+   ],
+   [
+    "Minha filha pequena tinha um pônei chamado Macaroni.",
+    1
+   ],
+   [
+    "Antes do cargo que me deu fama, fui deputado e senador.",
+    1
+   ],
+   [
+    "Minha lancha foi cortada ao meio por um navio, e nadei puxando um colega ferido.",
+    2
+   ],
+   [
+    "Escrevi um pedido de socorro numa casca de coco, que depois enfeitou a minha mesa.",
+    2
+   ],
+   [
+    "Ganhei o Prêmio Pulitzer com um livro sobre senadores corajosos.",
+    2
+   ],
+   [
+    "Um debate na TV ajudou muito a minha campanha para presidente.",
+    2
+   ],
+   [
+    "Meu assessor contou que garanti mais de mil charutos cubanos antes de proibir a importação.",
+    2
+   ],
+   [
+    "Fui o primeiro católico a virar presidente dos Estados Unidos.",
+    2
+   ],
+   [
+    "Minha esposa virou símbolo de elegância no mundo todo.",
+    2
+   ],
+   [
+    "Criei um programa de voluntários americanos para ajudar outros países.",
+    2
+   ],
+   [
+    "Na Zona Oeste do Rio de Janeiro, uma vila inteira ganhou o meu nome.",
+    2
+   ],
+   [
+    "Um aeroporto famoso de Nova York é conhecido pelas minhas três iniciais.",
+    3
+   ],
+   [
+    "Prometi que um americano pisaria na Lua antes de a década acabar.",
+    3
+   ],
+   [
+    "Na posse, pedi que cada um pensasse no que podia fazer pelo país, e não o contrário.",
+    3
+   ],
+   [
+    "Em Berlim, fiz questão de dizer em alemão que eu era berlinense.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/John_F._Kennedy",
+   "https://www.cigaraficionado.com/index.php/article/great-moments-kennedy-cuba-and-cigars-7840"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-l2-06",
+  "cat": "pessoa",
+  "r": "Barack Obama",
+  "ac": [
+   "Obama",
+   "Barack",
+   "Barak Obama",
+   "Barack Hussein Obama",
+   "Barac Obama",
+   "Baraque Obama",
+   "Barack Obama Segundo"
+  ],
+  "tema": "presidentes e líderes",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci em agosto de 1961, numa ilha.",
+    1
+   ],
+   [
+    "Meu primeiro emprego foi servir sorvete.",
+    1
+   ],
+   [
+    "Assino meu nome com a mão esquerda.",
+    1
+   ],
+   [
+    "Joguei basquete no time da escola.",
+    1
+   ],
+   [
+    "Dei aula de direito numa universidade por mais de dez anos.",
+    1
+   ],
+   [
+    "Na noite em que ganhei a eleição, contei ao mundo que minhas filhas iam ganhar um cachorro.",
+    1
+   ],
+   [
+    "Passei quatro anos da infância na Indonésia.",
+    2
+   ],
+   [
+    "Meu pai era do Quênia, e minha mãe, do Kansas.",
+    2
+   ],
+   [
+    "Ganhei dois Grammys lendo meus próprios livros em voz alta.",
+    2
+   ],
+   [
+    "Ganhei um Emmy como narrador de uma série sobre parques nacionais.",
+    2
+   ],
+   [
+    "Terminei um discurso engraçado largando o microfone no chão, e a cena correu o mundo.",
+    2
+   ],
+   [
+    "Um lagarto do tempo dos dinossauros ganhou um nome científico inspirado no meu.",
+    2
+   ],
+   [
+    "Já discursei no Theatro Municipal do Rio de Janeiro.",
+    2
+   ],
+   [
+    "Ganhei o Nobel da Paz no meu primeiro ano de mandato.",
+    2
+   ],
+   [
+    "Fui o primeiro presidente negro dos Estados Unidos.",
+    3
+   ],
+   [
+    "Minha campanha ficou famosa por três palavras em inglês: yes, we can.",
+    3
+   ],
+   [
+    "Minha mulher se chama Michelle e escreveu o livro Minha História.",
+    3
+   ],
+   [
+    "Governei os Estados Unidos de 2009 a 2017.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Barack_Obama",
+   "https://en.wikipedia.org/wiki/List_of_awards_and_honors_received_by_Barack_Obama"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-l2-07",
+  "cat": "pessoa",
+  "r": "Winston Churchill",
+  "ac": [
+   "Churchill",
+   "Sir Winston Churchill",
+   "Winston Churchil",
+   "Churchil",
+   "Wiston Churchill",
+   "Winston Chuchill",
+   "Chuchill",
+   "Churchiu",
+   "Winston Leonard Spencer Churchill"
+  ],
+  "tema": "presidentes e líderes",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Nasci num palácio, em novembro de 1874.",
+    1
+   ],
+   [
+    "Minha mãe era americana.",
+    1
+   ],
+   [
+    "Só entrei na escola militar na terceira tentativa.",
+    1
+   ],
+   [
+    "Nas horas vagas, pintei centenas de quadros.",
+    1
+   ],
+   [
+    "Aprendi a assentar tijolo e fiz muro na minha própria casa.",
+    1
+   ],
+   [
+    "Somando tudo, passei mais de 60 anos como deputado.",
+    1
+   ],
+   [
+    "Como repórter de guerra, fui capturado na África do Sul e consegui fugir.",
+    2
+   ],
+   [
+    "Fui político, mas o Nobel que ganhei foi o de Literatura.",
+    2
+   ],
+   [
+    "Por tradição, a casa que foi minha tem sempre um gato alaranjado chamado Jock.",
+    2
+   ],
+   [
+    "Ganhei um leão de presente, e ele continuou morando no zoológico de Londres.",
+    2
+   ],
+   [
+    "Fui primeiro-ministro duas vezes, com uns anos na oposição entre uma e outra.",
+    2
+   ],
+   [
+    "Ajudei a espalhar a expressão cortina de ferro, num discurso nos Estados Unidos.",
+    2
+   ],
+   [
+    "Meu rosto foi parar numa nota de dinheiro inglês.",
+    2
+   ],
+   [
+    "Quando Elizabeth Segunda virou rainha, o primeiro-ministro era eu.",
+    2
+   ],
+   [
+    "Eu vivia de charuto na mão e fazia o V da vitória com dois dedos.",
+    3
+   ],
+   [
+    "Comandei o governo britânico durante a maior parte da Segunda Guerra Mundial.",
+    3
+   ],
+   [
+    "Avisei ao Parlamento que só tinha a oferecer trabalho duro, sangue, suor e lágrimas.",
+    3
+   ],
+   [
+    "Gary Oldman ganhou o Oscar por me interpretar em O Destino de uma Nação.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Winston_Churchill",
+   "https://en.wikipedia.org/wiki/Tango_(cat)"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-l2-08",
+  "cat": "pessoa",
+  "r": "Papa João Paulo II",
+  "ac": [
+   "João Paulo II",
+   "João Paulo Segundo",
+   "Papa João Paulo Segundo",
+   "João Paulo 2",
+   "Papa João Paulo 2",
+   "Papa João Paulo",
+   "São João Paulo II",
+   "São João Paulo Segundo",
+   "Karol Wojtyla",
+   "Wojtyla",
+   "Karol Józef Wojtyła",
+   "Papa Wojtyla"
+  ],
+  "tema": "presidentes e líderes",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci em maio de 1920, numa cidade pequena da Europa.",
+    1
+   ],
+   [
+    "Quando menino, eu jogava futebol, em geral de goleiro.",
+    1
+   ],
+   [
+    "Fui ator de teatro e escrevi peças.",
+    1
+   ],
+   [
+    "Na juventude, trabalhei numa pedreira e numa fábrica.",
+    1
+   ],
+   [
+    "Eu gostava de esquiar, andar de caiaque e caminhar na montanha.",
+    1
+   ],
+   [
+    "Eu falava um monte de línguas e usava pelo menos oito delas no trabalho.",
+    1
+   ],
+   [
+    "Fui o primeiro não italiano no meu cargo em 455 anos.",
+    2
+   ],
+   [
+    "A trabalho, visitei 129 países.",
+    2
+   ],
+   [
+    "Num encontro com o Bono, do U2, ganhei os óculos escuros dele.",
+    2
+   ],
+   [
+    "Virei membro honorário dos Harlem Globetrotters, o time que faz malabarismo no basquete.",
+    2
+   ],
+   [
+    "Acrescentei ao terço os mistérios luminosos.",
+    2
+   ],
+   [
+    "Criei a Jornada Mundial da Juventude.",
+    2
+   ],
+   [
+    "Em 1980, rezei missa para uma multidão no Centro Cívico de Curitiba.",
+    2
+   ],
+   [
+    "Fui declarado santo no mesmo dia que um homem que teve o meu cargo antes de mim.",
+    2
+   ],
+   [
+    "Nasci na Polônia e comandei a Igreja Católica por mais de 26 anos.",
+    3
+   ],
+   [
+    "Ao descer do avião, eu me ajoelhava e beijava o chão do país.",
+    3
+   ],
+   [
+    "Curitiba tem um bosque em minha homenagem, com casas de tronco dos imigrantes poloneses.",
+    3
+   ],
+   [
+    "Adotei o mesmo nome do meu antecessor, que ficou só 33 dias no cargo.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Pope_John_Paul_II",
+   "https://en.wikipedia.org/wiki/Harlem_Globetrotters",
+   "https://www.parana.pr.gov.br/aen/Noticia/Ha-45-anos-Papa-Joao-Paulo-II-arrastava-maior-multidao-da-historia-do-Parana"
+  ],
+  "nota": ""
+ }
+]

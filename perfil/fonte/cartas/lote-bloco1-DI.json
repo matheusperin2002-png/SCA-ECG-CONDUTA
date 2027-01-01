@@ -1,0 +1,574 @@
+[
+ {
+  "id": "b1-di-01",
+  "cat": "pessoa",
+  "r": "Mickey Mouse",
+  "ac": [
+   "Mickey",
+   "Mique",
+   "Mickei",
+   "Miquei",
+   "Rato Mickey",
+   "Miki",
+   "Mickey Maus",
+   "Ratinho Mickey",
+   "Camundongo Mickey"
+  ],
+  "tema": "Disney",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Já passei dos noventa anos e não ganhei nem uma ruga.",
+    1
+   ],
+   [
+    "No papel, minha altura oficial não chega a um metro.",
+    1
+   ],
+   [
+    "Minha primeira fala no cinema foi para vender cachorro-quente.",
+    1
+   ],
+   [
+    "No meu currículo tem de tudo: maestro, soldado, piloto de barco.",
+    1
+   ],
+   [
+    "Em 1930, uma revista infantil brasileira me publicou com outro nome, que terminava em Curioso.",
+    1
+   ],
+   [
+    "Em 1988, contracenei com o coelho do estúdio rival, e nenhum de nós podia aparecer mais que o outro.",
+    1
+   ],
+   [
+    "Sou famoso na Itália com o nome de Topolino.",
+    2
+   ],
+   [
+    "Fui o primeiro personagem de desenho a ganhar estrela na Calçada da Fama, em 1978.",
+    2
+   ],
+   [
+    "Em 1933, virei relógio de pulso, e quem marcava as horas eram os meus braços.",
+    2
+   ],
+   [
+    "No meu traje clássico tem luva, calção e sapatão. Camisa, nem pensar.",
+    2
+   ],
+   [
+    "Em 1940, vesti chapéu de feiticeiro e perdi o controle das vassouras.",
+    2
+   ],
+   [
+    "Meu velho inimigo é um grandalhão com bafo no nome.",
+    2
+   ],
+   [
+    "Todo mundo me abraça, mas sobe na cadeira quando um parente meu aparece na cozinha.",
+    2
+   ],
+   [
+    "Meu próprio criador me emprestou a voz, fininha e tímida.",
+    2
+   ],
+   [
+    "Tenho um cachorro que late e um amigo cachorro que fala, e ninguém estranha.",
+    3
+   ],
+   [
+    "Três círculos bastam para me desenhar: um grande e dois menores em cima.",
+    3
+   ],
+   [
+    "Minha namorada usa laço na cabeça e tem orelhas redondas como as minhas.",
+    3
+   ],
+   [
+    "Turista volta da Flórida com as minhas orelhas na cabeça.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Mickey_Mouse",
+   "https://pt.wikipedia.org/wiki/Mickey_Mouse"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-di-02",
+  "cat": "pessoa",
+  "r": "Pato Donald",
+  "ac": [
+   "Donald",
+   "Donald Duck"
+  ],
+  "tema": "Disney",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "O primeiro dono da minha voz ficou cinquenta anos no serviço.",
+    1
+   ],
+   [
+    "Meu nome do meio é chique: Fauntleroy.",
+    1
+   ],
+   [
+    "Nasci em 1934, e meu aniversário oficial é 9 de junho.",
+    1
+   ],
+   [
+    "Em 1985, recebi 291 votos numa eleição da Suécia, e nem candidato eu era.",
+    1
+   ],
+   [
+    "Em 1984, uma universidade americana me fez ex-aluno de honra, e eu nunca assisti a uma aula.",
+    1
+   ],
+   [
+    "Em julho de 1950, a minha revista deu a largada à Editora Abril no Brasil.",
+    2
+   ],
+   [
+    "Nos anos 40, um cartunista me vestiu com a camisa do Botafogo, e a torcida me adotou.",
+    2
+   ],
+   [
+    "Meu primo sortudo acha dinheiro na rua. Eu acho a casca de banana.",
+    2
+   ],
+   [
+    "Trabalho para um tio riquíssimo que conta até centavo.",
+    2
+   ],
+   [
+    "Tenho uma identidade secreta de super-herói, inventada na Itália.",
+    2
+   ],
+   [
+    "No cinema, um papagaio do Rio me apresentou ao samba.",
+    2
+   ],
+   [
+    "Minha namorada tem nome de flor e gênio tão forte quanto o meu.",
+    2
+   ],
+   [
+    "Num videogame, sou mago da corte e amigo de um garoto que luta com uma chave gigante.",
+    2
+   ],
+   [
+    "No ditado, quem leva a culpa no lugar do outro paga um bicho da minha espécie.",
+    2
+   ],
+   [
+    "Uso camisa e boné de marinheiro, e a calça esqueci em casa.",
+    3
+   ],
+   [
+    "Crio três sobrinhos iguaizinhos, que aprontam em triplo.",
+    3
+   ],
+   [
+    "Quando fico bravo, e é toda hora, ninguém entende uma palavra do que eu grito.",
+    3
+   ],
+   [
+    "Minha espécie faz quá-quá, mas eu prefiro fazer escândalo.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Donald_Duck",
+   "https://pt.wikipedia.org/wiki/Pato_Donald"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-di-03",
+  "cat": "coisa",
+  "r": "Toy Story",
+  "ac": [
+   "Toi Story",
+   "Toy Estory",
+   "Filme Toy Story",
+   "Um Mundo de Aventuras",
+   "Toy Story Um Mundo de Aventuras",
+   "Toy Story 1",
+   "Toistori"
+  ],
+  "tema": "filme de animação",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sou dos anos 90, do tempo da locadora e da fita de vídeo.",
+    1
+   ],
+   [
+    "Nas primeiras versões do roteiro, meu mocinho era um chato mandão.",
+    1
+   ],
+   [
+    "Fui indicado ao Oscar de roteiro, coisa que nenhuma animação tinha conseguido até então.",
+    1
+   ],
+   [
+    "Meu compositor escreveu a canção principal num dia só.",
+    1
+   ],
+   [
+    "Muita gente me viu quando criança e depois me mostrou para os filhos.",
+    1
+   ],
+   [
+    "Nasci inteirinho no computador, numa época em que longa de animação saía do lápis.",
+    2
+   ],
+   [
+    "No começo, a fabricante da boneca mais famosa do planeta não quis me emprestar a moça.",
+    2
+   ],
+   [
+    "Meu herói do espaço recebeu o nome de um astronauta que pisou na Lua.",
+    2
+   ],
+   [
+    "Em 2008, um boneco de um dos meus heróis viajou de verdade num ônibus espacial.",
+    2
+   ],
+   [
+    "Depois de mim, muita criança passou a desconfiar dos bonecos do próprio quarto.",
+    2
+   ],
+   [
+    "Minha terceira parte é de 2010 e fez muito adulto sair do cinema fungando.",
+    2
+   ],
+   [
+    "O menino da casa ao lado desmonta bonecos e mistura as peças. É o terror dos meus personagens.",
+    2
+   ],
+   [
+    "Tenho um tiranossauro que se assusta com qualquer coisa.",
+    2
+   ],
+   [
+    "Quando chega gente, meus personagens despencam no chão e ficam durinhos.",
+    3
+   ],
+   [
+    "Conto o ciúme de um caubói por causa de um astronauta novinho em folha.",
+    3
+   ],
+   [
+    "Meu mocinho leva o nome do dono escrito na sola da bota.",
+    3
+   ],
+   [
+    "Tenho uns extraterrestres verdes, de três olhos, que são fãs de uma garra.",
+    3
+   ],
+   [
+    "Minha música mais famosa, no Brasil, é Amigo Estou Aqui.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Toy_Story",
+   "https://pt.wikipedia.org/wiki/Toy_Story"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-di-04",
+  "cat": "coisa",
+  "r": "Procurando Nemo",
+  "ac": [
+   "Nemo",
+   "Filme do Nemo",
+   "Procurando o Nemo",
+   "Peixe Nemo",
+   "Peixinho Nemo",
+   "Filme Procurando Nemo",
+   "Finding Nemo",
+   "Desenho do Nemo",
+   "Em Busca do Nemo"
+  ],
+  "tema": "filme de animação",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Cheguei aos cinemas brasileiros em julho de 2003.",
+    1
+   ],
+   [
+    "Quando criança, meu diretor gostava de ir ao dentista só para ver o aquário.",
+    1
+   ],
+   [
+    "Ganhei o Oscar de melhor animação, o primeiro do meu estúdio nessa categoria.",
+    1
+   ],
+   [
+    "Em 2016, ganhei dublagem em navajo, a língua de um povo indígena dos Estados Unidos.",
+    1
+   ],
+   [
+    "Um personagem meu foi batizado em homenagem ao monstro mecânico de um clássico de Spielberg.",
+    1
+   ],
+   [
+    "Muito pai superprotetor já se reconheceu em mim.",
+    1
+   ],
+   [
+    "Para me fazer, os animadores encararam um curso relâmpago sobre os bichos e as águas do mar.",
+    2
+   ],
+   [
+    "Pelo meu título, já se sabe que alguém sumiu.",
+    2
+   ],
+   [
+    "Por minha causa, muita gente decorou um endereço em Sydney onde nunca pisou.",
+    2
+   ],
+   [
+    "Em 2016, a amiga esquecida do meu herói ganhou uma história só dela.",
+    2
+   ],
+   [
+    "As gaivotas da minha história acham que tudo é delas.",
+    2
+   ],
+   [
+    "Tenho uma tartaruga centenária com jeito de surfista.",
+    2
+   ],
+   [
+    "Uma menina de aparelho nos dentes é o terror do meu aquário.",
+    2
+   ],
+   [
+    "Quase toda a minha história acontece debaixo d'água.",
+    2
+   ],
+   [
+    "Em mim, tubarão vai a grupo de apoio para parar de comer os vizinhos.",
+    3
+   ],
+   [
+    "Minha personagem mais querida esquece o assunto antes de terminar a frase.",
+    3
+   ],
+   [
+    "Meus heróis são laranja, de listras brancas, e moram numa anêmona.",
+    3
+   ],
+   [
+    "Sou a história de um pai que atravessa o oceano atrás do filho.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Finding_Nemo",
+   "https://pt.wikipedia.org/wiki/Procurando_Nemo"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-di-05",
+  "cat": "lugar",
+  "r": "Castelo da Disney",
+  "ac": [
+   "Castelo da Cinderela",
+   "Castelo da Cinderella",
+   "Castelo do Magic Kingdom",
+   "Castelo do Mickey",
+   "Castelo Disney",
+   "Castelo da Disney World",
+   "Castelo da Disney em Orlando",
+   "Castelo de Orlando"
+  ],
+  "tema": "Disney",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Fiquei pronto em julho de 1971, depois de um ano e meio de obra.",
+    1
+   ],
+   [
+    "Pareço feito de pedra antiga, mas em mim não há um tijolo sequer.",
+    1
+   ],
+   [
+    "Fui desenhado para enganar o olho: pareço bem mais alto do que sou.",
+    1
+   ],
+   [
+    "Fui feito com menos de 61 metros para não precisar de luz de aviso para avião no topo.",
+    1
+   ],
+   [
+    "Tenho restaurante dentro de mim, e ele já teve nome de rei.",
+    1
+   ],
+   [
+    "Tenho fosso e ponte, mas a ponte não levanta nem por decreto.",
+    2
+   ],
+   [
+    "Em 1996, me fantasiaram de bolo de aniversário cor-de-rosa, com vinte e seis velas.",
+    2
+   ],
+   [
+    "Num dia de 2004, apareci enrolado em papel higiênico: arte de um alienígena azul.",
+    2
+   ],
+   [
+    "Tenho uma suíte especial: entre 2007 e 2009, dormir nela era prêmio de promoção.",
+    2
+   ],
+   [
+    "Uma fada pequenina já desceu da minha torre pendurada num cabo, no meio dos fogos.",
+    2
+   ],
+   [
+    "Tenho um irmão quase gêmeo no Japão, um pouco mais baixo.",
+    2
+   ],
+   [
+    "Debaixo de mim há túneis para os funcionários circularem sem estragar a fantasia.",
+    2
+   ],
+   [
+    "Excursão brasileira de camiseta igual sempre tira foto na minha frente.",
+    2
+   ],
+   [
+    "Tenho jeito de palácio europeu, mas moro no calorão da Flórida.",
+    3
+   ],
+   [
+    "Minha dona perdeu um sapatinho na escada e subiu na vida.",
+    3
+   ],
+   [
+    "Quem entra pela avenida principal do parque dá de cara comigo e já tira a primeira foto.",
+    3
+   ],
+   [
+    "Desde 2006, sirvo de modelo para a abertura de muito filme infantil, com um arco de luz por cima.",
+    3
+   ],
+   [
+    "Meus vizinhos mais famosos são um casal de luvas brancas e orelhas redondas.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Cinderella_Castle"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-di-06",
+  "cat": "digital",
+  "r": "Disney+",
+  "ac": [
+   "Disney Plus",
+   "Disney Mais",
+   "Streaming da Disney",
+   "Disney Pluz",
+   "Disney Play"
+  ],
+  "tema": "streaming",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Estreei em novembro de 2019, em apenas três países.",
+    1
+   ],
+   [
+    "Cheguei ao Brasil em novembro de 2020.",
+    1
+   ],
+   [
+    "Dez milhões de pessoas me assinaram já no primeiro dia.",
+    1
+   ],
+   [
+    "Muito pai me assina para os filhos e acaba assistindo escondido.",
+    1
+   ],
+   [
+    "Moro num quadradinho na tela da televisão e do celular.",
+    1
+   ],
+   [
+    "Comigo, criança vê o mesmo desenho pela vigésima vez sem gastar fita.",
+    1
+   ],
+   [
+    "Em 2024, na América Latina, absorvi um irmão que tinha nome de estrela.",
+    2
+   ],
+   [
+    "Um caçador de recompensas que quase nunca tira o capacete é estrela minha.",
+    2
+   ],
+   [
+    "Estreei nos Estados Unidos com trinta temporadas de uma família amarela.",
+    2
+   ],
+   [
+    "Uma série minha põe um casal de super-heróis dentro de seriados antigos de televisão.",
+    2
+   ],
+   [
+    "No Natal de 2020, ganhei de presente uma animação sobre um pianista de jazz.",
+    2
+   ],
+   [
+    "Guardo desenho que a vovó viu no cinema e o neto revê de pijama.",
+    2
+   ],
+   [
+    "Na hora de escolher a carinha do perfil, aparece princesa, vilão e super-herói.",
+    2
+   ],
+   [
+    "Meu nome termina com um sinal que se aprende na aula de matemática.",
+    2
+   ],
+   [
+    "Um bebê verde e orelhudo virou febre na internet por minha causa.",
+    3
+   ],
+   [
+    "Carrego o sobrenome de um homem que ficou famoso com um camundongo.",
+    3
+   ],
+   [
+    "Meu logotipo de estreia tinha um arco por cima do nome, como na abertura dos filmes do estúdio.",
+    3
+   ],
+   [
+    "Junto princesa, super-herói, nave espacial e documentário de bicho no mesmo lugar.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Disney%2B"
+  ],
+  "nota": ""
+ }
+]

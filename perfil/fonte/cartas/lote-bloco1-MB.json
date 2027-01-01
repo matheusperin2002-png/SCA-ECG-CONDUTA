@@ -1,0 +1,282 @@
+[
+ {
+  "id": "b1-mb-03",
+  "cat": "coisa",
+  "r": "Crocs",
+  "ac": [
+   "Croc",
+   "Sandália Crocs",
+   "Crocks",
+   "Crox",
+   "Sandália da Crocs"
+  ],
+  "tema": "marca famosa",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci em 2002 no Colorado, um estado americano que nem mar tem.",
+    1
+   ],
+   [
+    "Vou ao jardim, à padaria e à casa da sogra sem ninguém trocar de calçado.",
+    2
+   ],
+   [
+    "Venho cheio de buracos de fábrica, e ninguém devolve por defeito.",
+    3
+   ],
+   [
+    "Em 2010, a revista Time me pôs na lista das 50 piores invenções, e eu nem liguei.",
+    2
+   ],
+   [
+    "Minha tira sobe e desce: atrás é modo esporte, na frente é modo preguiça.",
+    3
+   ],
+   [
+    "Divido famílias: metade me ama, metade me esconde quando chega visita.",
+    1
+   ],
+   [
+    "Enfermeiro, cozinheiro e criança pequena me escolhem pelo mesmo motivo: conforto.",
+    2
+   ],
+   [
+    "Sou leve, fácil de lavar e seco num instante.",
+    1
+   ],
+   [
+    "Em 2017, uma grife de luxo lançou uma versão minha com dez centímetros de sola.",
+    2
+   ],
+   [
+    "Já fiz parceria com uma rede de frango frito, e ninguém precisou me temperar.",
+    2
+   ],
+   [
+    "Meu nome parece o de um bicho dentuço cortado ao meio.",
+    3
+   ],
+   [
+    "Estreei numa feira de barcos na Flórida, e os 200 pares sumiram da banca.",
+    2
+   ],
+   [
+    "Pareço um tamanco, mas não levo um pingo de madeira.",
+    2
+   ],
+   [
+    "Sou feito de uma resina macia, com nome inventado pela própria marca.",
+    1
+   ],
+   [
+    "Os enfeites que cabem nos meus furinhos têm até nome próprio: Jibbitz.",
+    3
+   ],
+   [
+    "Com meia ou sem meia? Essa briga nunca acaba por minha causa.",
+    1
+   ],
+   [
+    "Numa comédia de 2006 sobre o futuro, apareci em um monte de pés.",
+    2
+   ],
+   [
+    "Meu retrato falado: bico redondo, cor de marca-texto e calcanhar de fora.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Crocs",
+   "https://www.westword.com/news/crocs-colorado-company-twentieth-anniversary-15261577/"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-mb-05",
+  "cat": "coisa",
+  "r": "Bombril",
+  "ac": [
+   "Palha de aço",
+   "Bom Bril",
+   "Esponja de aço",
+   "Lã de aço",
+   "Esponja de Bombril"
+  ],
+  "tema": "marca famosa",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci paulistano, em janeiro de 1948.",
+    2
+   ],
+   [
+    "Moro debaixo da pia e vivo molhado.",
+    1
+   ],
+   [
+    "Já subi na antena da televisão para melhorar a imagem.",
+    3
+   ],
+   [
+    "Meu número famoso começa com um, termina com um e tem dois zeros no meio.",
+    3
+   ],
+   [
+    "Panela de alumínio me adora, panela antiaderente foge de mim.",
+    3
+   ],
+   [
+    "Se me esquecem no canto da pia, eu enferrujo.",
+    2
+   ],
+   [
+    "Meu garoto-propaganda estreou na TV em 1978 e foi parar no livro dos recordes.",
+    2
+   ],
+   [
+    "Viro chuva de faíscas na feira de ciências, com o professor por perto.",
+    2
+   ],
+   [
+    "Sou um emaranhado de fios finíssimos, mais enrolado que novelo na mão de gato.",
+    2
+   ],
+   [
+    "Venho num pacotinho com vários irmãos iguais.",
+    1
+   ],
+   [
+    "Quando o arroz gruda no fundo, é a mim que chamam.",
+    2
+   ],
+   [
+    "Unha recém-pintada e eu não combinamos.",
+    1
+   ],
+   [
+    "No dia seguinte ao churrasco, a grelha e eu temos um acerto de contas.",
+    2
+   ],
+   [
+    "Sou nome de marca, mas na lista de compras virei nome da coisa.",
+    2
+   ],
+   [
+    "Tem quem me use até para tapar buraquinho de rato.",
+    1
+   ],
+   [
+    "Depois de mim, dá para se pentear olhando na tampa da panela.",
+    1
+   ],
+   [
+    "Sou cinza, fofo e áspero, e deixo panela velha com cara de nova.",
+    3
+   ],
+   [
+    "Saio inteiro do pacote e acabo em pedacinhos no ralo da pia.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Bombril"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-mb-06",
+  "cat": "coisa",
+  "r": "Maizena",
+  "ac": [
+   "Amido de milho",
+   "Maisena",
+   "Caixinha de Maizena",
+   "Amido",
+   "Caixa de Maizena"
+  ],
+  "tema": "marca famosa",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Engrosso a conversa, o molho e o mingau.",
+    2
+   ],
+   [
+    "Atravessei gerações vestida de amarelo na prateleira do mercado.",
+    3
+   ],
+   [
+    "Tem um biscoito de pacote que carrega o meu nome.",
+    3
+   ],
+   [
+    "Misturada com água, viro um líquido que endurece quando leva um soco.",
+    3
+   ],
+   [
+    "Se me apertam entre os dedos, eu dou uma rangidinha.",
+    1
+   ],
+   [
+    "Quem me joga direto na panela quente ganha um festival de bolinhas.",
+    2
+   ],
+   [
+    "Meu nome vem da palavra espanhola para um cereal de espiga.",
+    3
+   ],
+   [
+    "Em 1947, uma pesquisa do Ibope me achou em oito de cada dez lares.",
+    1
+   ],
+   [
+    "Sou americana de nascimento, com certidão do século dezenove.",
+    1
+   ],
+   [
+    "Cheguei ao Brasil em 1874, no tempo do imperador.",
+    2
+   ],
+   [
+    "Quem não come glúten me recebe de braços abertos.",
+    1
+   ],
+   [
+    "Sequilho que desmancha na boca tem dedo meu.",
+    2
+   ],
+   [
+    "Deixo o bolo mais fofinho quando tomo o lugar de um pouco da farinha.",
+    2
+   ],
+   [
+    "Em carnaval do Nordeste, já deixei muito folião jovem de cabelo branco.",
+    1
+   ],
+   [
+    "Antes de ir ao fogo, eu gosto de um mergulho no leite frio.",
+    2
+   ],
+   [
+    "Poucas colheres de mim já mudam o humor de uma panela inteira.",
+    1
+   ],
+   [
+    "Já salvei muito estrogonofe ralo em cima da hora.",
+    2
+   ],
+   [
+    "Sou o pó branco e fininho que dá ponto ao mingau de bebê.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://www.maizena.com.br/nossa-historia/o-segredo-da-tradicao.html"
+  ],
+  "nota": ""
+ }
+]

@@ -1,0 +1,589 @@
+[
+ {
+  "id": "b1-cr-01",
+  "cat": "coisa",
+  "r": "Fusca",
+  "ac": [
+   "Volkswagen Fusca",
+   "Fusquinha",
+   "Fuca",
+   "Fuscas",
+   "Fuscão",
+   "Fuscão preto",
+   "Fuque",
+   "Carro Fusca",
+   "Beetle",
+   "VW Fusca",
+   "Volkswagen Beetle",
+   "Volks Fusca",
+   "Fuqui"
+  ],
+  "tema": "carro",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Já levei a família inteira para a praia, com mala, boia e cachorro.",
+    1
+   ],
+   [
+    "Meu barulho chega na esquina antes de mim.",
+    1
+   ],
+   [
+    "Muita gente aprendeu a dirigir comigo e fala disso com saudade.",
+    1
+   ],
+   [
+    "Quase não tenho quina: sou curva por todos os lados.",
+    1
+   ],
+   [
+    "Tem quem me colecione na garagem e quem me colecione na estante.",
+    1
+   ],
+   [
+    "Em estrada de terra, sacudo muito e atolo pouco.",
+    1
+   ],
+   [
+    "Meu porta-malas fica na frente, e não cabe muita coisa nele.",
+    2
+   ],
+   [
+    "Meu motor se refresca com vento: nunca tive radiador para encher.",
+    2
+   ],
+   [
+    "Atrás do meu banco traseiro há um vãozinho que a criançada disputava.",
+    2
+   ],
+   [
+    "Apareço branquinho, estacionado na capa de um disco famoso, perto de uma faixa de pedestres.",
+    2
+   ],
+   [
+    "Saí de linha em 1986 e voltei nos anos 90, por sugestão de um presidente.",
+    3
+   ],
+   [
+    "No México, meu apelido é Vocho.",
+    2
+   ],
+   [
+    "Meus fãs brasileiros fazem festa para mim em 20 de janeiro.",
+    2
+   ],
+   [
+    "Meu esguicho de para-brisa já funcionou com o ar do estepe.",
+    2
+   ],
+   [
+    "No cinema, corri com o número 53 e tinha vontade própria.",
+    3
+   ],
+   [
+    "Quando passo pintado de azul, alguém leva um soquinho no braço.",
+    3
+   ],
+   [
+    "Em vários países, meu apelido é nome de besouro.",
+    3
+   ],
+   [
+    "Tenho o motor atrás, o teto redondo e só duas portas.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Volkswagen_Fusca",
+   "https://en.wikipedia.org/wiki/Volkswagen_Beetle"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-cr-02",
+  "cat": "coisa",
+  "r": "Ferrari",
+  "ac": [
+   "Ferrári",
+   "Ferraris",
+   "Carro da Ferrari",
+   "Carro Ferrari",
+   "Scuderia Ferrari",
+   "Uma Ferrari"
+  ],
+  "tema": "carro",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Já enfeitei a parede do quarto de muita criança.",
+    1
+   ],
+   [
+    "Meu domingo costuma ser barulhento.",
+    1
+   ],
+   [
+    "Não sirvo para levar a compra do mês.",
+    1
+   ],
+   [
+    "Onde eu estaciono, alguém tira foto.",
+    1
+   ],
+   [
+    "Meu nome é o sobrenome de quem me criou.",
+    1
+   ],
+   [
+    "Muita gente só me teve em tamanho de brinquedo.",
+    1
+   ],
+   [
+    "Minha torcida tem nome próprio, em italiano: tifosi.",
+    2
+   ],
+   [
+    "O primeiro modelo com meu nome, de 1947, se chamava 125 S.",
+    2
+   ],
+   [
+    "Tenho um parque de diversões só meu em Abu Dhabi.",
+    2
+   ],
+   [
+    "O fundo do meu escudo é amarelo, a cor da cidade de Módena.",
+    2
+   ],
+   [
+    "Os brasileiros Rubens Barrichello e Felipe Massa já correram por mim.",
+    2
+   ],
+   [
+    "Em Curtindo a Vida Adoidado, sou o xodó do pai do Cameron.",
+    2
+   ],
+   [
+    "Um fabricante de trator se queixou de mim e resolveu virar meu concorrente.",
+    2
+   ],
+   [
+    "Moro em Maranello, uma cidade pequena do norte da Itália.",
+    3
+   ],
+   [
+    "Meu símbolo é um cavalo preto empinado.",
+    3
+   ],
+   [
+    "Michael Schumacher foi campeão comigo cinco vezes seguidas.",
+    3
+   ],
+   [
+    "Meu fundador se chamava Enzo.",
+    3
+   ],
+   [
+    "Sou a equipe vermelha da Fórmula 1 e o sonho de garagem de muita gente.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Ferrari",
+   "https://motor1.com/features/817109/how-ferrari-and-lamborghini-became-rivals/",
+   "https://en.wikipedia.org/wiki/Ferruccio_Lamborghini"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-cr-03",
+  "cat": "coisa",
+  "r": "Opala, o carro",
+  "ac": [
+   "Opala",
+   "Chevrolet Opala",
+   "Opalão",
+   "Opala Comodoro",
+   "Opala Diplomata",
+   "Opala SS",
+   "Carro Opala",
+   "Opala da Chevrolet"
+  ],
+  "tema": "carro",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "No posto de gasolina, tenho fama de ótimo cliente.",
+    1
+   ],
+   [
+    "Meu ronco é mais famoso que o de muito tio no sofá.",
+    1
+   ],
+   [
+    "Já fui o sonho de muito pai de família.",
+    1
+   ],
+   [
+    "Tem clube de gente que se reúne só para me admirar.",
+    1
+   ],
+   [
+    "Fui apresentado ao público num salão, mas não era de baile nem de beleza.",
+    1
+   ],
+   [
+    "Já trabalhei de táxi, de viatura e de condução de autoridade.",
+    1
+   ],
+   [
+    "Estreei em São Paulo, em novembro de 1968.",
+    2
+   ],
+   [
+    "Em muitos de mim cabiam três na frente, com a alavanca da marcha perto do volante.",
+    2
+   ],
+   [
+    "A Stock Car nasceu em 1979 só comigo na pista.",
+    2
+   ],
+   [
+    "Meu projeto veio da Alemanha, mas meus motores tinham sangue americano.",
+    2
+   ],
+   [
+    "Me despedi da fábrica em abril de 1992, depois de mais de vinte anos.",
+    2
+   ],
+   [
+    "Fui o primeiro automóvel de passeio fabricado pela General Motors do Brasil.",
+    2
+   ],
+   [
+    "Minha versão esportiva tinha faixas na lataria e duas letras iguais no nome.",
+    2
+   ],
+   [
+    "Podia vir com quatro ou seis cilindros, e os fãs suspiram pelo seis.",
+    2
+   ],
+   [
+    "Tenho nome de pedra de joia, daquelas que brilham em várias cores.",
+    3
+   ],
+   [
+    "Minha versão mais chique tinha nome de quem trabalha em embaixada.",
+    3
+   ],
+   [
+    "Minha irmã perua se chamava Caravan.",
+    3
+   ],
+   [
+    "Sou o sedã grandão da gravatinha que fez sucesso nos anos 70.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Chevrolet_Opala",
+   "https://autopapo.com.br/noticia/chevrolet-opala/",
+   "https://pt.wikipedia.org/wiki/Stock_Car_Brasil"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-cr-05",
+  "cat": "coisa",
+  "r": "Fiat Uno",
+  "ac": [
+   "Uno",
+   "Uninho",
+   "Uno Mille",
+   "Fiat Mille",
+   "Mille",
+   "Uno da firma",
+   "Uno da Fiat",
+   "Novo Uno",
+   "Fiat Uno Mille"
+  ],
+  "tema": "carro",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sou pequeno por fora e espaçoso por dentro.",
+    1
+   ],
+   [
+    "Já bati muito ponto em obra, entrega e visita técnica.",
+    1
+   ],
+   [
+    "Não sou de luxo, mas chego.",
+    1
+   ],
+   [
+    "Gasto pouco no posto e não reclamo de serviço.",
+    1
+   ],
+   [
+    "Tenho mais quina do que curva.",
+    1
+   ],
+   [
+    "Fui o primeiro nacional de série com turbo de fábrica.",
+    2
+   ],
+   [
+    "Meu modelo clássico limpa o para-brisa com uma palheta só.",
+    2
+   ],
+   [
+    "Fui apresentado ao mundo em 1983, em Cabo Canaveral, terra de foguete.",
+    2
+   ],
+   [
+    "Fui eleito o Carro do Ano na Europa em 1984.",
+    2
+   ],
+   [
+    "No Brasil, meu estepe viajava na frente, junto do motor.",
+    2
+   ],
+   [
+    "Quem me desenhou fez o DeLorean, aquela máquina do tempo do cinema.",
+    2
+   ],
+   [
+    "Já me apelidaram de botinha ortopédica.",
+    3
+   ],
+   [
+    "Em 1990, ganhei motor mil e ajudei a espalhar o tal do carro popular.",
+    2
+   ],
+   [
+    "Em 2013, minha versão antiga se despediu com uma edição que agradecia em italiano.",
+    2
+   ],
+   [
+    "Com uma escada no teto, viro lenda: ninguém me alcança na rodovia.",
+    3
+   ],
+   [
+    "Meu nome é o número um em italiano.",
+    3
+   ],
+   [
+    "Sou xará daquele jogo em que se grita quando sobra uma carta só.",
+    3
+   ],
+   [
+    "Nasci na Itália e virei mineiro de Betim.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Fiat_Uno",
+   "https://en.wikipedia.org/wiki/Giorgetto_Giugiaro"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-cr-06",
+  "cat": "coisa",
+  "r": "Chevette",
+  "ac": [
+   "Chevrolet Chevette",
+   "Chevetinho",
+   "Xevete",
+   "Xevette",
+   "Chevete",
+   "Chevettinho",
+   "Carro Chevette",
+   "Chevette da Chevrolet"
+  ],
+  "tema": "carro",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Já passei muito sábado na oficina do cunhado.",
+    1
+   ],
+   [
+    "Sou baixinho e invocado.",
+    1
+   ],
+   [
+    "Já levei muito casal para tomar sorvete na praça.",
+    1
+   ],
+   [
+    "Meu nome termina com um jeitinho francês.",
+    1
+   ],
+   [
+    "Muito jovem já me rebaixou, pintou e encheu de som.",
+    1
+   ],
+   [
+    "Quem me teve sempre tem uma história para contar.",
+    1
+   ],
+   [
+    "Nasci no Brasil em 1973 e só depois fui feito nos Estados Unidos.",
+    2
+   ],
+   [
+    "Minha tração é atrás, e por isso adoro uma curva de lado.",
+    2
+   ],
+   [
+    "Em 1983, fui o automóvel mais vendido do Brasil.",
+    2
+   ],
+   [
+    "Na Europa, meu irmão quase gêmeo se chamava Kadett.",
+    2
+   ],
+   [
+    "Minha primeira carroceria ganhou o apelido de tubarão.",
+    2
+   ],
+   [
+    "Me aposentei em 1993, com mais de um milhão e meio de unidades.",
+    2
+   ],
+   [
+    "Em 1992, ganhei motor mil e sobrenome de filho: Júnior.",
+    2
+   ],
+   [
+    "Fui o irmão caçula de um sedã com nome de pedra de joia.",
+    2
+   ],
+   [
+    "Minha irmã perua tinha nome de ilha do Pará: Marajó.",
+    3
+   ],
+   [
+    "Minha versão picape tinha o número 500 no nome.",
+    2
+   ],
+   [
+    "Meu nome parece um diminutivo da marca da gravatinha.",
+    3
+   ],
+   [
+    "Fui o pequeno da gravatinha muito antes de chegar o Corsa.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Chevrolet_Chevette",
+   "https://www.vrum.com.br/noticias/chevette-50-anos-trajetoria/"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-cr-07",
+  "cat": "coisa",
+  "r": "Limusine",
+  "ac": [
+   "Limousine",
+   "Limosine",
+   "Limo",
+   "Limusines",
+   "Limusina",
+   "Limousines",
+   "Carro limusine"
+  ],
+  "tema": "carro",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Já levei noiva, artista e presidente.",
+    1
+   ],
+   [
+    "Na garagem de casa, eu ficaria com metade para fora.",
+    1
+   ],
+   [
+    "Costumo ser alugada por algumas horas, só para a festa.",
+    1
+   ],
+   [
+    "Meus vidros escuros deixam a rua inteira curiosa.",
+    1
+   ],
+   [
+    "Quem me aproveita de verdade nunca está dirigindo.",
+    1
+   ],
+   [
+    "Fazer baliza comigo é prova de paciência.",
+    1
+   ],
+   [
+    "Meu nome vem de uma região da França.",
+    2
+   ],
+   [
+    "Uma raça francesa de gado tem o nome quase igual ao meu.",
+    2
+   ],
+   [
+    "Nos Estados Unidos, levo a turma toda para o baile da escola.",
+    2
+   ],
+   [
+    "Tenho uma divisória entre quem dirige e quem passeia.",
+    2
+   ],
+   [
+    "Num filme de Natal, um menino sozinho em Nova York come pizza dentro de mim.",
+    2
+   ],
+   [
+    "Em noite de gala em Hollywood, sou eu que paro na beira do tapete vermelho.",
+    2
+   ],
+   [
+    "Muitas de mim nascem de um sedã cortado ao meio e emendado.",
+    3
+   ],
+   [
+    "Em festa de quinze anos, rodo pela cidade sem destino, só pelo passeio.",
+    2
+   ],
+   [
+    "Já me fizeram com 26 rodas e até piscina com trampolim.",
+    2
+   ],
+   [
+    "Pareço um automóvel que alguém puxou pelas duas pontas.",
+    3
+   ],
+   [
+    "Tenho banco comprido, luzinha no teto, frigobar e motorista particular.",
+    3
+   ],
+   [
+    "Sou tão comprida que, na esquina, a frente vira e a traseira espera a vez.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Limousine",
+   "https://motor1.com/features/819369/the-worlds-longest-car-american-dream/"
+  ],
+  "nota": ""
+ }
+]

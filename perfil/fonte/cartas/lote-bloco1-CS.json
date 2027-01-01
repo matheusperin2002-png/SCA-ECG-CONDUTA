@@ -1,0 +1,190 @@
+[
+ {
+  "id": "b1-cs-03",
+  "cat": "coisa",
+  "r": "Tesla, a marca de carros",
+  "ac": [
+   "Tesla",
+   "Carro da Tesla",
+   "Tesla Motors",
+   "Carro elétrico da Tesla"
+  ],
+  "tema": "marca de carro e moto",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Nasci na Califórnia, em 2003, pelas mãos de dois engenheiros.",
+    1
+   ],
+   [
+    "Sou silenciosa: quem me espera na calçada tem de olhar, porque ouvir é difícil.",
+    1
+   ],
+   [
+    "No posto, meu motorista só para por causa do banheiro e do pão de queijo.",
+    1
+   ],
+   [
+    "Na estrada, minha pausa para o lanche é na tomada.",
+    1
+   ],
+   [
+    "Comprei minha primeira fábrica grande da japonesa Toyota, em 2010.",
+    1
+   ],
+   [
+    "Num modelo meu, a maçaneta brinca de se esconder na porta.",
+    1
+   ],
+   [
+    "Minha estreia nas ruas, em 2008, foi um esportivo de dois lugares.",
+    2
+   ],
+   [
+    "Um modelo meu ia se chamar E, mas a Ford não deixou, e ele virou 3.",
+    2
+   ],
+   [
+    "Tenho um modo de brincadeira em que o banco solta barulho de pum.",
+    2
+   ],
+   [
+    "Recebo novidade pela internet, feito celular, e acordo sabendo coisa nova.",
+    2
+   ],
+   [
+    "Meu painel parece um tablet gigante que engoliu quase todos os botões.",
+    2
+   ],
+   [
+    "Tenho um modo que deixa o ar ligado para o cachorro enquanto o dono faz compra.",
+    2
+   ],
+   [
+    "Num modelo meu, as portas de trás abrem para cima, feito asa de falcão.",
+    2
+   ],
+   [
+    "Cheiro de gasolina, vela e escapamento? Nunca fomos apresentados.",
+    2
+   ],
+   [
+    "Um conversível meu, vermelho, foi parar em volta do Sol com um astronauta de mentira dentro.",
+    3
+   ],
+   [
+    "Meu nome aparece na aula de física, como medida de campo magnético.",
+    3
+   ],
+   [
+    "Meu nome homenageia um inventor genial da corrente alternada.",
+    3
+   ],
+   [
+    "Minha picape prateada e cheia de quinas parece nave de filme.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Tesla,_Inc.",
+   "https://en.wikipedia.org/wiki/List_of_Easter_eggs_in_Tesla_products",
+   "https://motorbiscuit.com/tesla-model-3-almost-called-model-e"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-cs-04",
+  "cat": "coisa",
+  "r": "Jeep",
+  "ac": [
+   "Jipe",
+   "Jeep Willys",
+   "Jipe Willys",
+   "Jipes"
+  ],
+  "tema": "marca de carro e moto",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Barro, para mim, não é sujeira, é maquiagem.",
+    1
+   ],
+   [
+    "Na América do Norte, meus donos deixam patinho de borracha no carro uns dos outros.",
+    1
+   ],
+   [
+    "Meus motoristas têm o costume de acenar uns para os outros na estrada.",
+    1
+   ],
+   [
+    "No sítio de antigamente, eu levava leite, semente, criança e bezerro.",
+    1
+   ],
+   [
+    "Em alguns modelos meus, dá para tirar as portas e sair tomando vento.",
+    1
+   ],
+   [
+    "Gosto de esconder desenhinhos pelo carro, só para o dono ter o gosto de achar.",
+    1
+   ],
+   [
+    "Nasci no começo dos anos quarenta, de uma encomenda do exército americano.",
+    2
+   ],
+   [
+    "Em 2015, ganhei fábrica em Goiana, Pernambuco.",
+    2
+   ],
+   [
+    "No Brasil, já fui fabricado até pela Ford.",
+    2
+   ],
+   [
+    "Nos meus modelos antigos, o para-brisa deitava em cima do capô.",
+    2
+   ],
+   [
+    "No cinema, fugi de um tiranossauro numa ilha cheia de dinossauro.",
+    2
+   ],
+   [
+    "Tenho tração nas quatro rodas: onde os outros atolam, eu passo assobiando.",
+    2
+   ],
+   [
+    "Uma versão diz que meu nome veio de um bichinho mágico do gibi do marinheiro do espinafre.",
+    2
+   ],
+   [
+    "Meu primeiro protótipo saiu na correria: o prazo era de 49 dias.",
+    1
+   ],
+   [
+    "Minha grade da frente tem sete fendas em pé, entre dois faróis.",
+    3
+   ],
+   [
+    "Renegade, Compass e Commander são da minha família.",
+    3
+   ],
+   [
+    "Sou marca, mas meu nome virou apelido de todo carro valente de fazenda.",
+    3
+   ],
+   [
+    "Meu nome tem quatro letras, com duas vogais iguais bem no meio.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Jeep",
+   "https://www.4wdtalk.com/jeep-traditions-ducks-wave-easter-eggs/",
+   "https://motorshow.com.br/jeep-inaugura-sua-fabrica-de-goiana-no-pernambuco-pe"
+  ],
+  "nota": ""
+ }
+]

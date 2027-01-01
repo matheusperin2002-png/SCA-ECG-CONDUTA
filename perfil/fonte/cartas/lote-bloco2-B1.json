@@ -1,0 +1,794 @@
+[
+ {
+  "id": "b2-b1-01",
+  "cat": "coisa",
+  "r": "Dom Casmurro",
+  "ac": [
+   "Dom Casmurro",
+   "Casmurro",
+   "Don Casmurro",
+   "D. Casmurro",
+   "Dom Casmuro",
+   "Dom Casmurro, o livro",
+   "Livro Dom Casmurro",
+   "Romance Dom Casmurro",
+   "Dom Cazmurro"
+  ],
+  "tema": "livros",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Ciúme é o meu assunto preferido.",
+    1
+   ],
+   [
+    "Meu título é um apelido, e não foi dado como elogio.",
+    1
+   ],
+   [
+    "Tenho 148 capítulos, alguns deles bem curtinhos.",
+    1
+   ],
+   [
+    "Já caí em muita prova de escola.",
+    1
+   ],
+   [
+    "Minha história se passa no Rio de Janeiro do tempo do imperador.",
+    1
+   ],
+   [
+    "Minha folha de rosto diz 1899, mas só cheguei às livrarias em 1900.",
+    2
+   ],
+   [
+    "Meu narrador ganhou um apelido porque fechou os olhos no trem enquanto um rapaz recitava versos.",
+    2
+   ],
+   [
+    "Uma mãe prometeu o filho para padre, só que o menino foi gostar da vizinha.",
+    2
+   ],
+   [
+    "Um agregado das minhas páginas adora superlativo e acha isso elegantíssimo.",
+    2
+   ],
+   [
+    "Virei ópera, com estreia no Theatro Municipal de São Paulo, nos anos 90.",
+    2
+   ],
+   [
+    "Uma estudiosa americana publicou uma obra inteira em defesa da minha moça.",
+    2
+   ],
+   [
+    "Meu narrador mandou fazer uma casa igualzinha à da infância dele.",
+    2
+   ],
+   [
+    "Já ganhei uma versão de brincadeira com discos voadores.",
+    2
+   ],
+   [
+    "Sou contado por um marido desconfiado, e o leitor só ouve o lado dele.",
+    2
+   ],
+   [
+    "Faz gerações que o Brasil discute se a minha moça traiu ou não traiu.",
+    3
+   ],
+   [
+    "Minha moça tem o olhar comparado ao mar em dia de ressaca.",
+    3
+   ],
+   [
+    "Nas minhas páginas, Capitu e Bentinho juraram casar um com o outro.",
+    3
+   ],
+   [
+    "Um pai olha o filho, enxerga a cara do melhor amigo, e aí a minha história desanda.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Dom_Casmurro"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-b1-02",
+  "cat": "coisa",
+  "r": "O Pequeno Príncipe",
+  "ac": [
+   "O Pequeno Príncipe",
+   "Pequeno Príncipe",
+   "Livro O Pequeno Príncipe",
+   "O livro do Pequeno Príncipe",
+   "Le Petit Prince",
+   "Petit Prince",
+   "The Little Prince",
+   "Little Prince",
+   "O Principezinho",
+   "Principezinho",
+   "O Pequeno Principe, o livro"
+  ],
+  "tema": "livros",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci nos Estados Unidos, embora a minha língua de casa seja o francês.",
+    1
+   ],
+   [
+    "A mesma pessoa me escreveu e me ilustrou, em aquarela.",
+    1
+   ],
+   [
+    "Pareço conversa de criança, mas muito adulto chora comigo.",
+    1
+   ],
+   [
+    "Meu autor me dedicou a um amigo adulto, mas pensando no menino que ele tinha sido.",
+    1
+   ],
+   [
+    "Já virei filme, peça, caderno, tatuagem e enfeite de quarto de bebê.",
+    1
+   ],
+   [
+    "Dá para me ler inteiro numa tarde de chuva.",
+    1
+   ],
+   [
+    "Em 2017, cheguei à marca de 300 línguas.",
+    2
+   ],
+   [
+    "Meu autor era piloto e já tinha caído de avião no deserto do Saara.",
+    2
+   ],
+   [
+    "A França pôs o meu herói na nota de cinquenta francos, ao lado do meu autor.",
+    2
+   ],
+   [
+    "Um asteroide de verdade foi batizado com o endereço do meu herói.",
+    2
+   ],
+   [
+    "No Brasil, ganhei fama de leitura preferida de candidata a miss.",
+    2
+   ],
+   [
+    "Num filme musical de 1974, Gene Wilder fez a minha raposa.",
+    2
+   ],
+   [
+    "No lugar onde mora o meu herói, baobá é praga e tem de ser arrancado cedo.",
+    2
+   ],
+   [
+    "Meu herói visita um rei solitário, um vaidoso e um homem que passa a vida contando estrelas.",
+    2
+   ],
+   [
+    "Meu herói loiro mora num asteroide e cuida de uma rosa.",
+    3
+   ],
+   [
+    "Uma raposa ensina ao meu herói o que é cativar alguém.",
+    3
+   ],
+   [
+    "Tenho o desenho de uma jiboia que engoliu um elefante, e todo adulto vê um chapéu.",
+    3
+   ],
+   [
+    "No meio do deserto, um menino pede a um aviador o desenho de um carneiro.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/The_Little_Prince"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-b1-03",
+  "cat": "pessoa",
+  "r": "Dom Quixote",
+  "ac": [
+   "Dom Quixote",
+   "Quixote",
+   "Don Quixote",
+   "Don Quijote",
+   "Dom Quixote de la Mancha",
+   "Don Quixote de la Mancha",
+   "Dom Quixote da Mancha",
+   "Dom Quichote",
+   "Alonso Quijano",
+   "Alonso Quixano"
+  ],
+  "tema": "livros",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Eu tinha quase cinquenta anos quando larguei tudo e caí na estrada.",
+    1
+   ],
+   [
+    "Minha história saiu em duas partes, com dez anos entre uma e outra.",
+    1
+   ],
+   [
+    "Sou apaixonado por uma moça que nem sabe disso.",
+    1
+   ],
+   [
+    "Saí de casa antes do sol nascer, sem avisar ninguém.",
+    1
+   ],
+   [
+    "Apanho bastante nas minhas aventuras, e nem por isso desisto.",
+    1
+   ],
+   [
+    "Li tanta história de aventura que perdi o juízo e resolvi viver uma.",
+    2
+   ],
+   [
+    "Confundi uma hospedaria com um castelo, e o dono entrou na brincadeira.",
+    2
+   ],
+   [
+    "Usei uma bacia de barbeiro na cabeça, certo de que era um elmo encantado.",
+    2
+   ],
+   [
+    "Um espertinho publicou uma continuação falsa da minha vida antes de sair a verdadeira.",
+    2
+   ],
+   [
+    "Vi dois exércitos onde só havia rebanhos de ovelhas.",
+    2
+   ],
+   [
+    "Numa votação de 2002, escritores de dezenas de países puseram o meu livro no topo.",
+    2
+   ],
+   [
+    "Picasso me desenhou magrelo, em preto e branco, com um sol no alto.",
+    2
+   ],
+   [
+    "Meu nome virou adjetivo para quem sonha alto e briga por causa perdida.",
+    2
+   ],
+   [
+    "O padre e o barbeiro da minha aldeia fizeram uma limpa na minha estante.",
+    2
+   ],
+   [
+    "Ataquei moinhos de vento achando que eram gigantes.",
+    3
+   ],
+   [
+    "Meu cavalo magrelo se chama Rocinante.",
+    3
+   ],
+   [
+    "Meu escudeiro é o Sancho Pança, e prometi a ele o governo de uma ilha.",
+    3
+   ],
+   [
+    "Saí da pena de Miguel de Cervantes, de lança na mão e armadura velha.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Don_Quixote",
+   "https://en.wikipedia.org/wiki/Don_Quixote_(Picasso)"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-b1-04",
+  "cat": "pessoa",
+  "r": "Romeu e Julieta",
+  "ac": [
+   "Romeu e Julieta",
+   "Romeu & Julieta",
+   "Julieta e Romeu",
+   "Romeo e Julieta",
+   "Romeo e Giulietta",
+   "Romeo and Juliet",
+   "Romeu e Julietta",
+   "Romeo e Julietta"
+  ],
+  "tema": "livros",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nossa história inteira cabe em menos de uma semana.",
+    1
+   ],
+   [
+    "Nosso final é triste, e o público volta assim mesmo.",
+    1
+   ],
+   [
+    "Um de nós foi a uma festa sem convite, atrás de outra pessoa.",
+    1
+   ],
+   [
+    "No começo, quem fazia o papel da moça no teatro era um rapaz.",
+    1
+   ],
+   [
+    "Somos a prova de que recado que não chega estraga qualquer plano.",
+    1
+   ],
+   [
+    "Um de nós tinha uma ama que falava pelos cotovelos.",
+    1
+   ],
+   [
+    "Somos italianos, mas quem nos deixou famosos foi um inglês.",
+    2
+   ],
+   [
+    "Um frade ajudou a gente a casar às escondidas.",
+    2
+   ],
+   [
+    "Viramos balé com música de Prokofiev.",
+    2
+   ],
+   [
+    "Nossa briga de família inspirou Amor, Sublime Amor, com gangues de Nova York.",
+    2
+   ],
+   [
+    "Taylor Swift cantou a nossa história e inventou para nós um final feliz.",
+    2
+   ],
+   [
+    "O Grupo Galpão, de Minas, nos levou da rua até um teatro famoso de Londres.",
+    2
+   ],
+   [
+    "Mônica e Cebolinha já fizeram o nosso papel.",
+    2
+   ],
+   [
+    "No cinema, Leonardo DiCaprio foi metade da nossa dupla, de camisa florida.",
+    2
+   ],
+   [
+    "No Brasil, goiabada com queijo atende pelo nosso nome.",
+    3
+   ],
+   [
+    "Todo mundo imagina a nossa cena assim: ele no jardim, ela na sacada.",
+    3
+   ],
+   [
+    "Somos de Verona, e nossas famílias, Montecchio e Capuleto, não podiam se ver.",
+    3
+   ],
+   [
+    "Um desenho animado nos transformou em anões de jardim.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Romeo_and_Juliet",
+   "https://pt.wikipedia.org/wiki/Grupo_Galp%C3%A3o"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-b1-05",
+  "cat": "pessoa",
+  "r": "Sherlock Holmes",
+  "ac": [
+   "Sherlock Holmes",
+   "Sherlock",
+   "Holmes",
+   "Sherlok Holmes",
+   "Sherlok",
+   "Xerloque Holmes",
+   "Xerloque",
+   "Sherloque Holmes",
+   "Cherloque Holmes",
+   "Xeroque Holmes",
+   "Sherlock Homes",
+   "Sherlock Rolmes"
+  ],
+  "tema": "livros",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Toco violino e sou bom de boxe.",
+    1
+   ],
+   [
+    "Eu não sabia que a Terra gira em volta do Sol, e isso nunca me fez falta.",
+    1
+   ],
+   [
+    "Depois de aposentado, fui criar abelhas no campo.",
+    1
+   ],
+   [
+    "Sou bagunceiro e guardo o fumo dentro de um chinelo.",
+    1
+   ],
+   [
+    "Estreei em 1887, numa revista de Natal.",
+    1
+   ],
+   [
+    "Meu irmão mais velho é mais inteligente do que eu, só que tem preguiça.",
+    2
+   ],
+   [
+    "Tenho fama de repetir uma frase que o meu autor nunca escreveu nas minhas histórias.",
+    2
+   ],
+   [
+    "Meu autor enjoou de mim e tentou encerrar a série, mas os leitores reclamaram e eu voltei.",
+    2
+   ],
+   [
+    "Fui inspirado num médico que descobria a vida do paciente só de olhar.",
+    2
+   ],
+   [
+    "O doutor House, da televisão, tem muito de mim.",
+    2
+   ],
+   [
+    "Uma sociedade britânica de química me deu um título honorário, mesmo eu sendo inventado.",
+    2
+   ],
+   [
+    "O Guinness já contou mais de 250 aparições minhas no cinema e na TV.",
+    2
+   ],
+   [
+    "Num livro de Jô Soares, venho investigar um caso no Rio de Janeiro.",
+    2
+   ],
+   [
+    "Meu endereço famoso é o 221B da Baker Street, em Londres.",
+    3
+   ],
+   [
+    "O doutor Watson morou comigo e é quem conta quase todos os meus casos.",
+    3
+   ],
+   [
+    "Meu grande inimigo é o professor Moriarty.",
+    3
+   ],
+   [
+    "Lupa, cachimbo e boné de duas abas: pronto, você está fantasiado de mim.",
+    3
+   ],
+   [
+    "Robert Downey Junior e Benedict Cumberbatch já fizeram o meu papel.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Sherlock_Holmes",
+   "https://pt.wikipedia.org/wiki/O_Xang%C3%B4_de_Baker_Street"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-b1-06",
+  "cat": "pessoa",
+  "r": "William Shakespeare",
+  "ac": [
+   "William Shakespeare",
+   "Shakespeare",
+   "Willian Shakespeare",
+   "Shakespear",
+   "Shakespere",
+   "Shakspeare",
+   "Shekspir",
+   "Xeiquispir",
+   "Sheikspir",
+   "Chequispir",
+   "Shakespire",
+   "William Shakespear",
+   "Bardo de Avon"
+  ],
+  "tema": "livros",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Meu pai fazia luvas.",
+    1
+   ],
+   [
+    "Casei aos 18 anos, e a noiva tinha 26.",
+    1
+   ],
+   [
+    "Fui pai de gêmeos, um menino e uma menina.",
+    1
+   ],
+   [
+    "Eu escrevia, subia ao palco e ainda era sócio da companhia.",
+    1
+   ],
+   [
+    "Nas assinaturas minhas que sobraram, meu sobrenome aparece escrito de vários jeitos.",
+    1
+   ],
+   [
+    "Dos 21 aos 28 anos, ninguém sabe direito o que eu andei fazendo.",
+    1
+   ],
+   [
+    "Um rival me chamou de corvo metido.",
+    1
+   ],
+   [
+    "Minha esposa tinha o mesmo nome de uma atriz de O Diabo Veste Prada.",
+    2
+   ],
+   [
+    "Um tiro de canhão em cena pôs fogo no teatro da minha companhia.",
+    2
+   ],
+   [
+    "Escrevi 154 sonetos.",
+    2
+   ],
+   [
+    "Muitas luas do planeta Urano têm nome de personagem meu.",
+    2
+   ],
+   [
+    "Uma comédia minha inspirou a novela O Cravo e a Rosa.",
+    2
+   ],
+   [
+    "Já estampei dinheiro inglês.",
+    2
+   ],
+   [
+    "Numa peça minha, três bruxas anunciam o futuro de um general escocês.",
+    2
+   ],
+   [
+    "Fiz um príncipe da Dinamarca conversar com uma caveira.",
+    3
+   ],
+   [
+    "Gwyneth Paltrow ganhou um Oscar num filme que me mostra apaixonado.",
+    3
+   ],
+   [
+    "Otelo, Macbeth e o rei Lear são criaturas minhas.",
+    3
+   ],
+   [
+    "Sou o inglês que pôs no teatro os namorados de Verona.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/William_Shakespeare",
+   "https://pt.wikipedia.org/wiki/O_Cravo_e_a_Rosa",
+   "https://en.wikipedia.org/wiki/Spelling_of_Shakespeare%27s_name"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-b1-07",
+  "cat": "pessoa",
+  "r": "Machado de Assis",
+  "ac": [
+   "Machado de Assis",
+   "Machado",
+   "Joaquim Maria Machado de Assis",
+   "Machado de Asis",
+   "Machado Assis",
+   "Machado de Açis",
+   "Machado d'Assis",
+   "Joaquim Maria"
+  ],
+  "tema": "livros",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasci num morro do Rio de Janeiro, em 1839.",
+    1
+   ],
+   [
+    "Meu pai pintava paredes.",
+    1
+   ],
+   [
+    "Ainda rapazinho, fui aprendiz de tipógrafo.",
+    1
+   ],
+   [
+    "Fui funcionário público por muitos anos.",
+    1
+   ],
+   [
+    "Fiquei casado por quase 35 anos com uma portuguesa.",
+    1
+   ],
+   [
+    "Nos retratos, apareço de barba e com uns óculos presos no nariz.",
+    1
+   ],
+   [
+    "Assinei textos com nome inventado: Job, Lara, Max.",
+    1
+   ],
+   [
+    "Joguei num dos primeiros torneios de xadrez do Brasil.",
+    2
+   ],
+   [
+    "Já saí numa nota de dinheiro do Brasil.",
+    2
+   ],
+   [
+    "Traduzi O Corvo, de Edgar Allan Poe.",
+    2
+   ],
+   [
+    "Em 2024, o vídeo de uma americana fez um romance meu disparar nas vendas da Amazon.",
+    2
+   ],
+   [
+    "Inventei um médico que foi internando quase a cidade inteira.",
+    2
+   ],
+   [
+    "Num livro meu, o cachorro tem o mesmo nome do dono.",
+    2
+   ],
+   [
+    "Gosto de parar a história no meio para conversar com quem está lendo.",
+    2
+   ],
+   [
+    "Escrevi um romance inteiro contado por um defunto.",
+    3
+   ],
+   [
+    "Ganhei o apelido de Bruxo do Cosme Velho.",
+    3
+   ],
+   [
+    "Fui o primeiro presidente da Academia Brasileira de Letras.",
+    3
+   ],
+   [
+    "Brás Cubas, Quincas Borba e Capitu saíram da minha cabeça.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Machado_de_Assis",
+   "https://diariodorio.com/primeiro-torneio-de-xadrez-do-brasil-aconteceu-no-rio-com-participacao-de-machado-de-assis/",
+   "https://www.cnnbrasil.com.br/lifestyle/buscas-sobre-livro-de-machado-de-assis-disparam-nos-eua-apos-post-de-tiktoker/"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-b1-08",
+  "cat": "pessoa",
+  "r": "Agatha Christie",
+  "ac": [
+   "Agatha Christie",
+   "Agatha Cristie",
+   "Ágatha Christie",
+   "Agata Christie",
+   "Ágata Christie",
+   "Agatha Christi",
+   "Agata Cristi",
+   "Agatha Kristie",
+   "Agatha",
+   "Christie"
+  ],
+  "tema": "livros",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Aprendi a ler bem pequena, contra a vontade da minha mãe.",
+    1
+   ],
+   [
+    "Nasci no litoral da Inglaterra, em 1890.",
+    1
+   ],
+   [
+    "Estudei piano e canto, mas o palco não era para mim.",
+    1
+   ],
+   [
+    "Estive entre os primeiros britânicos a surfar de pé, no Havaí.",
+    1
+   ],
+   [
+    "Meu segundo marido era arqueólogo, e eu ia junto para as escavações.",
+    1
+   ],
+   [
+    "Antes da fama, ouvi não de várias editoras.",
+    1
+   ],
+   [
+    "Trabalhei na farmácia de um hospital e saí de lá entendendo de veneno.",
+    2
+   ],
+   [
+    "Em 1926, sumi por onze dias, e a Inglaterra me procurou por toda parte.",
+    2
+   ],
+   [
+    "Assinei seis romances como Mary Westmacott.",
+    2
+   ],
+   [
+    "Meus livros venderam mais de dois bilhões de exemplares.",
+    2
+   ],
+   [
+    "Enjoei do meu personagem mais famoso, mas o público não.",
+    2
+   ],
+   [
+    "Um personagem meu ganhou obituário na primeira página do New York Times.",
+    2
+   ],
+   [
+    "Uma peça minha chegou a Londres em 1952 e passou décadas em cartaz.",
+    2
+   ],
+   [
+    "Recebi o título de Dame, que é o Sir das mulheres, em 1971.",
+    2
+   ],
+   [
+    "Criei Hercule Poirot, o detetive belga de bigode caprichado.",
+    3
+   ],
+   [
+    "Minha Miss Marple é uma velhinha que resolve mistério sem largar o tricô.",
+    3
+   ],
+   [
+    "Fiz o Expresso do Oriente parar na neve, com um mistério a bordo.",
+    3
+   ],
+   [
+    "Sou conhecida como a Rainha do Crime, mas só no papel.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Agatha_Christie"
+  ],
+  "nota": ""
+ }
+]

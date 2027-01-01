@@ -70,7 +70,7 @@ body.travado #tela .b, body.travado .folha .b, body.travado #palco-baixo .b, bod
 .placar .fora > :not(.sumiu) { opacity: .55; }                  /* só na tela de quem criou a sala */
 .placar .sumiu { position: absolute; right: 4px; top: -7px; padding: 0 6px; border-radius: 7px; background: var(--branco); color: var(--tinta); font-size: 13px; font-stretch: 78%; font-weight: 700; line-height: 1.2; }
 .placar .comficha em { display: none; }
-/* 7 e 8 participantes: quatro por linha, cartões mais baixos */
+/* de 7 a 10 participantes: duas linhas, de quatro ou de cinco, cartões mais baixos */
 .placar.muitos { gap: 4px; margin: 4px 0 8px; }
 .placar.muitos li { align-content: start; column-gap: 4px; padding: 3px 5px 4px; }
 .placar.muitos .peao { width: 16px; height: 16px; }
@@ -80,6 +80,14 @@ body.travado #tela .b, body.travado .folha .b, body.travado #palco-baixo .b, bod
 .placar .azul { position: absolute; right: 5px; top: 5px; }
 .placar.muitos .fino { font-size: 11.5px; letter-spacing: -.02em; }                /* palavra comprida: encolhe em vez de partir */
 .placar.muitos .azul { right: 4px; top: 3px; }
+/* 9 e 10: cinco por linha */
+.placar.dez { gap: 3px; }
+.placar.dez li { padding: 3px 3px 4px 4px; column-gap: 3px; }
+.placar.dez .peao { width: 15px; height: 15px; }
+.placar.dez em { display: none; }
+.placar.dez span { font-size: 12.5px; letter-spacing: -.01em; }
+.placar.dez .fino { font-size: 11px; letter-spacing: -.03em; }
+.placar.dez .azul { right: 3px; top: 2px; }
 .placar .vez .azul { border-color: var(--tinta); }
 .azul.grande { width: 58px; height: 58px; border-width: 6px; flex: none; }
 
@@ -157,8 +165,8 @@ body.travado #tela .b, body.travado .folha .b, body.travado #palco-baixo .b, bod
 .nomes li { display: flex; align-items: center; gap: 10px; }
 .nomes .peao { width: 28px; height: 28px; }
 .nomes .campo { min-height: 48px; }
-.tres, .quatro { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
-.quatro { grid-template-columns: repeat(4, 1fr); }
+.tres, .cinco { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.cinco { grid-template-columns: repeat(5, 1fr); }
 .op { min-height: 52px; border-radius: 11px; background: var(--agua); padding: 9px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.25; }
 .op b { font-size: 18px; }
 .op span { font-size: 14px; color: var(--nevoa); font-stretch: 86%; }
@@ -266,7 +274,7 @@ p.resposta.aberta b { font-size: 27px; }
 .alvos .b { justify-content: flex-start; flex-wrap: nowrap; min-height: 54px; }
 .alvos .b span { flex: 1; text-align: left; }
 .alvos small { flex: none; }
-/* 7 e 8 participantes: dois por linha, com a casa embaixo do nome */
+/* de 7 a 10 participantes: dois por linha, com a casa embaixo do nome */
 .alvos.muitos { grid-template-columns: 1fr 1fr; }
 .alvos.muitos .b { display: grid; grid-template-columns: auto 1fr; align-content: center; justify-items: start; gap: 1px 8px; padding: 7px 10px 9px; font-size: 17px; line-height: 1.12; text-align: left; }
 .alvos.muitos .peao { grid-row: 1 / 3; }

@@ -1,0 +1,612 @@
+[
+ {
+  "id": "b3-025",
+  "cat": "coisa",
+  "r": "Tucano",
+  "ac": [
+   "Tucano",
+   "Tucanos",
+   "O tucano",
+   "Tucano-toco",
+   "Tucanuçu",
+   "Tucano-açu",
+   "Ave tucano",
+   "Pássaro tucano",
+   "Tucaninho",
+   "Tucanaçu"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Ando quase sempre em casal ou em bando pequeno.",
+    1
+   ],
+   [
+    "Passarinho menor fica nervoso quando eu chego perto do ninho dele.",
+    2
+   ],
+   [
+    "Meu bico funciona como radiador: manda embora o calor do corpo.",
+    3
+   ],
+   [
+    "Como fruta direto do pé, sem lavar e sem pagar.",
+    1
+   ],
+   [
+    "Durmo com a ponta do rabo por cima da cabeça.",
+    2
+   ],
+   [
+    "Pareço carregar um peso enorme na frente da cara, mas ele é quase todo oco.",
+    3
+   ],
+   [
+    "Meu nome vem do tupi.",
+    1
+   ],
+   [
+    "Em 1963, virei mascote do cereal Froot Loops.",
+    2
+   ],
+   [
+    "Sou preto, de peito branco, com um bicão alaranjado que chega antes de mim.",
+    3
+   ],
+   [
+    "Para criar os filhotes, procuro um buraco já pronto, como um oco de árvore.",
+    1
+   ],
+   [
+    "No filme Rio, sou o Rafael, amigo da arara Blu.",
+    2
+   ],
+   [
+    "Tenho tanto bico que, na foto da família, é melhor me colocar na ponta.",
+    3
+   ],
+   [
+    "Já fui parar em muita camiseta de turista e papel de parede tropical.",
+    1
+   ],
+   [
+    "Olhe para o céu: existe uma constelação batizada com o meu nome.",
+    2
+   ],
+   [
+    "Minha língua é fininha, franjada nas beiradas e quase do tamanho do bico.",
+    2
+   ],
+   [
+    "Voo fazendo ondas: bato as asas, deslizo um pouco e bato de novo.",
+    1
+   ],
+   [
+    "Sou parente distante do pica-pau.",
+    2
+   ],
+   [
+    "Tenho serrinhas no bico que parecem dentes, mas não mastigo nada.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Toco_toucan",
+   "https://en.wikipedia.org/wiki/Toucan",
+   "https://pt.wikipedia.org/wiki/Tucano",
+   "https://pt.wikipedia.org/wiki/Embraer_EMB-312_Tucano",
+   "https://en.wikipedia.org/wiki/Rio_(2011_film)"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-026",
+  "cat": "coisa",
+  "r": "Papagaio",
+  "ac": [
+   "Papagaio",
+   "Papagaios",
+   "O papagaio",
+   "Papagaio-verdadeiro",
+   "Papagaia",
+   "Papagaio falante",
+   "Papagaio-do-mangue",
+   "Papagaio-de-cara-roxa"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Comigo por perto, é melhor não contar segredo.",
+    1
+   ],
+   [
+    "Seguro a comida com o pé, como se fosse mão.",
+    2
+   ],
+   [
+    "Como o milho, e quem leva a fama é o periquito.",
+    3
+   ],
+   [
+    "Sou personagem de muita piada antiga.",
+    1
+   ],
+   [
+    "Falo sem ter cordas vocais.",
+    2
+   ],
+   [
+    "Meu apelido é Louro, mas as minhas penas são verdes.",
+    3
+   ],
+   [
+    "Costumo formar casal que dura muitos anos.",
+    1
+   ],
+   [
+    "Para escalar, uso o bico como se fosse mais uma perna.",
+    2
+   ],
+   [
+    "Em historinha, todo pirata que se preze me leva no ombro.",
+    3
+   ],
+   [
+    "Na minha família, existe canhoto e existe destro.",
+    1
+   ],
+   [
+    "Em algumas regiões do Brasil, tenho o mesmo nome do brinquedo que sobe com linha e vento.",
+    2
+   ],
+   [
+    "Quem decora a matéria sem entender nada é comparado a mim.",
+    3
+   ],
+   [
+    "Em muita casa de avó, eu já fui quase da família.",
+    1
+   ],
+   [
+    "Abacate me faz mal: comigo, nada de vitamina nem guacamole.",
+    2
+   ],
+   [
+    "Na versão de pirata, sou quem se enfia atrás do repórter para sair na TV.",
+    3
+   ],
+   [
+    "Na natureza, meu berço é um oco de árvore.",
+    1
+   ],
+   [
+    "Alex, um cinzento da minha família, aprendeu a contar e a dizer o nome de objetos.",
+    2
+   ],
+   [
+    "Tem casa em que eu canto o hino do time e chamo o cachorro pelo nome.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Parrot",
+   "https://en.wikipedia.org/wiki/Turquoise-fronted_amazon",
+   "https://www.atlasobscura.com/articles/the-surprising-truth-about-pirates-and-parrots",
+   "https://en.wikipedia.org/wiki/Name_of_Brazil"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-027",
+  "cat": "coisa",
+  "r": "João-de-barro",
+  "ac": [
+   "João-de-barro",
+   "João de barro",
+   "Joãozinho-de-barro",
+   "Joãos-de-barro",
+   "Joões-de-barro",
+   "O joão-de-barro",
+   "Maria-de-barro",
+   "Amassa-barro",
+   "Barreiro",
+   "Forneiro",
+   "Hornero",
+   "João barreiro"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Trabalho em dupla, e a dupla é o casal.",
+    1
+   ],
+   [
+    "A Argentina me adotou como ave nacional.",
+    2
+   ],
+   [
+    "Sou passarinho e pedreiro: levanto parede com o bico.",
+    3
+   ],
+   [
+    "Peso uns 50 gramas, mais ou menos um pão francês.",
+    1
+   ],
+   [
+    "Canto em dueto com o meu par, e os dois batem as asas no ritmo.",
+    2
+   ],
+   [
+    "Em muito sítio, dizem que dou sorte e que ninguém deve derrubar a minha casa.",
+    3
+   ],
+   [
+    "Gosto de andar pelo chão procurando o que comer.",
+    1
+   ],
+   [
+    "Numa canção sertaneja, tranco a porta de casa por desilusão de amor, mas isso é só lenda.",
+    2
+   ],
+   [
+    "Minha casa é redonda, feita de lama, com porta e sem janela.",
+    3
+   ],
+   [
+    "Não pago aluguel nem prestação da casa.",
+    1
+   ],
+   [
+    "Minha casa pesa dezenas de vezes mais do que eu.",
+    2
+   ],
+   [
+    "Meu nome junta o santo da fogueira de junho com o material da moringa.",
+    3
+   ],
+   [
+    "Mudo de endereço sem chamar caminhão.",
+    1
+   ],
+   [
+    "Quando desocupo o imóvel, o canário-da-terra pode entrar sem contrato.",
+    2
+   ],
+   [
+    "Poste de luz, para mim, é terreno com vista.",
+    2
+   ],
+   [
+    "Depois da chuva, com lama mole, é que o meu serviço rende.",
+    1
+   ],
+   [
+    "Depois da porta, uma paredinha esconde o quarto dos ovos.",
+    2
+   ],
+   [
+    "Se eu fosse um dos três porquinhos, o lobo ficaria sem fôlego na minha porta.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Rufous_hornero",
+   "https://pt.wikipedia.org/wiki/Jo%C3%A3o-de-barro",
+   "https://www.infoescola.com/aves/joao-de-barro/",
+   "https://en.wikipedia.org/wiki/Braguinha_(composer)"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-028",
+  "cat": "coisa",
+  "r": "Capivara",
+  "ac": [
+   "Capivara",
+   "Capivaras",
+   "A capivara",
+   "Capivarinha",
+   "Capincho",
+   "Carpincho",
+   "Capibara",
+   "Capybara"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Gosto de viver em turma de dez, vinte ou mais.",
+    1
+   ],
+   [
+    "Meus dentes da frente não param de crescer.",
+    2
+   ],
+   [
+    "Sou um roedor mais pesado que muito cachorro grande.",
+    3
+   ],
+   [
+    "Moro perto de rio, lago ou represa.",
+    1
+   ],
+   [
+    "Meu nome vem do tupi e tem a ver com comer capim.",
+    2
+   ],
+   [
+    "Um parque nacional do Piauí, cheio de pinturas pré-históricas, leva o meu nome.",
+    3
+   ],
+   [
+    "Almoço salada todos os dias.",
+    1
+   ],
+   [
+    "Consigo ficar até cinco minutos debaixo d'água sem respirar.",
+    2
+   ],
+   [
+    "Virei símbolo de Curitiba, e muita gente me fotografa no Parque Barigui.",
+    3
+   ],
+   [
+    "Tenho fama de me dar bem com todo mundo.",
+    1
+   ],
+   [
+    "Vídeo meu de molho na água quente já relaxou muita gente no celular.",
+    2
+   ],
+   [
+    "Sou parente do porquinho-da-índia, em tamanho família.",
+    3
+   ],
+   [
+    "Fico parada com cara de quem já resolveu a vida.",
+    1
+   ],
+   [
+    "Diz uma lenda que a Igreja me considerou peixe, por causa da Quaresma.",
+    2
+   ],
+   [
+    "Passarinho pousa nas minhas costas e aproveita a carona.",
+    2
+   ],
+   [
+    "Quando resolvo atravessar a rua, o trânsito que me espere.",
+    1
+   ],
+   [
+    "Quando entro no lago do parque, entra a família toda em fila.",
+    2
+   ],
+   [
+    "Tenho um pouco de pele entre os dedos, e isso ajuda a nadar.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Capybara",
+   "https://en.wikipedia.org/wiki/Izu_Shaboten_Zoo",
+   "https://en.wikipedia.org/wiki/Serra_da_Capivara_National_Park",
+   "https://www.bemparana.com.br/noticias/parana/https-www-bemparana-com-br-noticias-parana-coisas-de-curitiba-por-que-as-capivaras-se-tornaram-simbolo-da-cidade/",
+   "https://screenrant.com/encanto-animals-rats-donkeys-butterflies-characters-meaning/"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-029",
+  "cat": "coisa",
+  "r": "Tatu",
+  "ac": [
+   "Tatu",
+   "Tatus",
+   "O tatu",
+   "Tatuzinho",
+   "Tatu-bola",
+   "Tatu-galinha",
+   "Tatu-canastra",
+   "Tatu-peba",
+   "Tatupeba",
+   "Tatu-de-rabo-mole",
+   "Mulita"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Enxergo mal, mas meu nariz resolve quase tudo.",
+    1
+   ],
+   [
+    "Posso atravessar um riacho andando pelo fundo, com a respiração presa.",
+    2
+   ],
+   [
+    "Com o nome de Fuleco, fui o mascote da Copa no Brasil.",
+    3
+   ],
+   [
+    "Costumo sair de casa à noite.",
+    1
+   ],
+   [
+    "Minha casca já serviu de corpo para o charango, o violãozinho dos Andes.",
+    2
+   ],
+   [
+    "Sou o sobrenome do Jeca, personagem de Monteiro Lobato.",
+    3
+   ],
+   [
+    "Quando a coisa aperta, eu me enfio num buraco.",
+    1
+   ],
+   [
+    "Num susto, alguns da minha família pulam um metro de altura, direto para cima.",
+    2
+   ],
+   [
+    "Criança com o dedo no nariz leva bronca por estar me caçando.",
+    3
+   ],
+   [
+    "Meu cardápio tem inseto, larva e nenhuma reclamação.",
+    1
+   ],
+   [
+    "Certas mães da minha família costumam ter quatro filhotes de uma vez, todos idênticos.",
+    2
+   ],
+   [
+    "Uso armadura e cavo buraco, mas nunca fui soldado.",
+    3
+   ],
+   [
+    "Ando com o focinho colado no chão.",
+    1
+   ],
+   [
+    "Em espanhol, meu nome quer dizer algo como blindadinho.",
+    2
+   ],
+   [
+    "A máquina enorme que abre túnel de metrô ganhou apelido por minha causa.",
+    2
+   ],
+   [
+    "Um bairro famoso de São Paulo começa com o meu nome inteiro.",
+    2
+   ],
+   [
+    "Sou parente da preguiça e do tamanduá.",
+    2
+   ],
+   [
+    "Na minha família, há quem se enrole até ficar redondo, com a casca para fora.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Armadillo",
+   "https://en.wikipedia.org/wiki/Nine-banded_armadillo",
+   "https://en.wikipedia.org/wiki/Fuleco",
+   "https://prefeitura.sp.gov.br/web/mooca/w/hist%C3%B3rico-tatuape-mooca",
+   "https://pt.wikipedia.org/wiki/Tatu"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-030",
+  "cat": "coisa",
+  "r": "Bicho-preguiça",
+  "ac": [
+   "Bicho-preguiça",
+   "Bicho preguiça",
+   "Preguiça",
+   "Preguiças",
+   "Bichos-preguiça",
+   "A preguiça",
+   "O bicho-preguiça",
+   "Preguiça-de-três-dedos",
+   "Preguiça-de-dois-dedos",
+   "Preguiça-comum",
+   "Preguiça-real",
+   "Preguiça-gigante"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nunca levei multa por excesso de velocidade.",
+    1
+   ],
+   [
+    "Nado bem, e na água vou muito mais rápido do que no chão.",
+    2
+   ],
+   [
+    "Metade do meu nome é um dos sete pecados capitais.",
+    3
+   ],
+   [
+    "Meu prato do dia, quase sempre, é folha de árvore.",
+    1
+   ],
+   [
+    "Desço da árvore mais ou menos uma vez por semana, só para ir ao banheiro.",
+    2
+   ],
+   [
+    "No desenho Zootopia, sou Flash, o atendente que faz a fila do departamento de veículos parar.",
+    3
+   ],
+   [
+    "Moro no alto e não faço questão de descer.",
+    1
+   ],
+   [
+    "Crescem algas no meu pelo, e às vezes fico meio verde.",
+    2
+   ],
+   [
+    "O Sid, de A Era do Gelo, é da minha família.",
+    3
+   ],
+   [
+    "Tenho cara de quem está sempre sorrindo.",
+    1
+   ],
+   [
+    "Alguns de nós têm mais ossos no pescoço do que você.",
+    2
+   ],
+   [
+    "Vivo de cabeça para baixo no galho, com unhas compridas e zero pressa.",
+    3
+   ],
+   [
+    "Vivo com pouca energia e não uso tomada.",
+    1
+   ],
+   [
+    "Posso levar semanas para digerir uma refeição só.",
+    2
+   ],
+   [
+    "Meu abraço é demorado, e não é por educação.",
+    1
+   ],
+   [
+    "Quem me ajuda a atravessar a estrada precisa de paciência.",
+    2
+   ],
+   [
+    "Meu pelo cresce no sentido contrário, para a chuva escorrer com o dono pendurado.",
+    2
+   ],
+   [
+    "Tive parentes, já extintos, do tamanho de um elefante.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Sloth",
+   "https://en.wikipedia.org/wiki/Three-toed_sloth",
+   "https://pt.wikipedia.org/wiki/Bicho-pregui%C3%A7a",
+   "https://www.disney.com.br/novidades/zootopia-como-se-chamam-as-preguicas"
+  ],
+  "nota": ""
+ }
+]

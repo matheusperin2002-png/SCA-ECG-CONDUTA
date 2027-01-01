@@ -37,8 +37,8 @@ const VEZES = Number(process.env.VEZES) || (usaFoto ? 12 : usa3d ? 60 : 500); //
 let semente = 12345 + (Number(process.env.SEMENTE) || 0) * 777;
 const acaso = () => { semente = (semente * 1103515245 + 12345) & 0x7fffffff; return semente / 0x7fffffff; };
 const ate = (n) => Math.floor(acaso() * n);
-const EQ = ['#e8412c', '#ffc62e', '#2f7fe0', '#2fae5b', '#f4f1e8', '#26343c', '#a884ff', '#f0413a'].map((cor, i) => ({ nome: 'E' + i, cor }));
-const novo = (op) => { const el = amb.elemento(op.l || 96, op.a || 96); return { el, T: Tabuleiro.criar(el, Object.assign({ casas: 80, interroga: [7, 16], equipes: EQ.slice(0, (op.pos || EQ.slice(2)).length), pos: [0, 0, 0, 0, 0, 0], modo: VISTA, foto: foto() }, op)) }; };
+const EQ = ['#e8412c', '#ffc62e', '#2f7fe0', '#2fae5b', '#f4f1e8', '#26343c', '#a884ff', '#f0413a', '#17c9a6', '#bd7f4f'].map((cor, i) => ({ nome: 'E' + i, cor }));
+const novo = (op) => { const el = amb.elemento(op.l || 96, op.a || 96); return { el, T: Tabuleiro.criar(el, Object.assign({ casas: 80, interroga: [7, 16], equipes: EQ.slice(0, (op.pos || EQ.slice(4)).length), pos: [0, 0, 0, 0, 0, 0], modo: VISTA, foto: foto() }, op)) }; };
 const folego = () => new Promise((r) => setImmediate(r));
 let feitos = 0;
 const caso = async (nome, f) => { if (process.env.CASO && !new RegExp(process.env.CASO).test(nome)) return; await f(); feitos++; console.log('ok  ' + nome); };
@@ -60,11 +60,11 @@ const noLugar = (T) => T.depura().peoes.every((p) => Math.abs(p.x - p.alvo.x) + 
     });
   });
 
-  await caso('1 a 8 peões na mesma casa nunca se tocam nem saem da casa', () => {
+  await caso('1 a 10 peões na mesma casa nunca se tocam nem saem da casa', () => {
     [50, 80, 120].forEach((n) => {
       const t = criaTracado(n);
       [0, 1, 25, n - 1, n].forEach((casa) => {
-        for (let q = 2; q <= 8; q++) {
+        for (let q = 2; q <= 10; q++) {
           const l = lugares(t, casa, q);
           assert.strictEqual(l.v.length, q);
           l.v.forEach(([u, v]) => { if (casa === n) assert(Math.hypot(u, v) < t.RAIO_MIRANTE - 0.4, 'fora da praça'); else assert(Math.abs(u) <= t.lista[casa].larg * 0.4 && Math.abs(v) <= t.lista[casa].compr * 0.4, 'fora da casa'); });
@@ -78,7 +78,7 @@ const noLugar = (T) => T.depura().peoes.every((p) => Math.abs(p.x - p.alvo.x) + 
     });
   });
 
-  for (const inicio of [[0, 3, 9, 20, 41, 77], [0, 0, 3, 9, 20, 41, 60, 77]]) await caso(VEZES + ' sequências aleatórias de anda com ' + inicio.length + ' equipes: posição final exata, promessa sempre cumprida', async () => {
+  for (const inicio of [[0, 3, 9, 20, 41, 77], [0, 0, 3, 9, 20, 41, 60, 77], [0, 0, 0, 3, 9, 20, 41, 55, 60, 77]]) await caso(VEZES + ' sequências aleatórias de anda com ' + inicio.length + ' equipes: posição final exata, promessa sempre cumprida', async () => {
     const { T } = novo({ pos: inicio });
     assert.strictEqual(T.modo, VISTA, T.motivo);
     const pos = inicio.slice();
@@ -113,11 +113,11 @@ const noLugar = (T) => T.depura().peoes.every((p) => Math.abs(p.x - p.alvo.x) + 
     assert.strictEqual(amb.pendentes().quadros, 0);
   });
 
-  await caso('oito equipes juntas: saem da mesma casa, chegam todas à chegada, uma passa e as outras abrem lugar', async () => {
-    const { T } = novo({ pos: [0, 0, 0, 0, 0, 0, 0, 0] });
+  await caso('dez equipes juntas: saem da mesma casa, chegam todas à chegada, uma passa e as outras abrem lugar', async () => {
+    const { T } = novo({ pos: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] });
     assert.strictEqual(T.modo, VISTA, T.motivo);
     const anda = async (l) => { let ok = 0; T.anda(l).then(() => ok++); for (let i = 0; i < 60 && !ok; i++) { amb.passa(200, 16); await folego(); } assert.strictEqual(ok, 1); amb.passa(1500, 16); assert(noLugar(T)); };
-    const todas = [0, 1, 2, 3, 4, 5, 6, 7];
+    const todas = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
     await anda(todas.map((eq) => ({ eq, de: 0, para: 12 })));
     assert.deepStrictEqual(T.depura().casas, todas.map(() => 12));
     await anda([{ eq: 7, de: 12, para: 15 }]);

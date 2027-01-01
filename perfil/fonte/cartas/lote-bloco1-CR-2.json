@@ -1,0 +1,100 @@
+[
+ {
+  "id": "b1-cr-04",
+  "cat": "coisa",
+  "r": "Gol, o carro",
+  "ac": [
+   "Gol",
+   "Volkswagen Gol",
+   "Carro Gol",
+   "Golzinho",
+   "Gol quadrado",
+   "Gol bolinha",
+   "VW Gol",
+   "Gol da Volkswagen",
+   "Volks Gol",
+   "Gol da Volks"
+  ],
+  "tema": "carro",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Fui o primeiro automóvel de muita gente.",
+    1
+   ],
+   [
+    "Mecânico de qualquer cidade me conhece de olho fechado.",
+    1
+   ],
+   [
+    "Já deixei muito candidato suando na prova de baliza.",
+    1
+   ],
+   [
+    "Passei de pai para filho em muita casa.",
+    1
+   ],
+   [
+    "Já fiz mudança de estudante com o colchão amarrado no teto.",
+    1
+   ],
+   [
+    "Já ganhei som mais caro do que eu.",
+    1
+   ],
+   [
+    "Nasci em 1980, com o motor emprestado de um parente mais velho.",
+    2
+   ],
+   [
+    "Em 2003, estreei no Brasil o motor que aceita álcool ou gasolina.",
+    2
+   ],
+   [
+    "Fiquei mais de vinte anos seguidos na frente das vendas no Brasil.",
+    2
+   ],
+   [
+    "Nos anos 90, perdi as quinas e fiquei todo arredondado.",
+    2
+   ],
+   [
+    "Ganhei uma versão especial em homenagem à Copa de 1982.",
+    2
+   ],
+   [
+    "No México, me venderam com o nome de Pointer.",
+    2
+   ],
+   [
+    "Em 2023, a fábrica me transformou em trave para um jogo do Santos, na Vila Belmiro.",
+    2
+   ],
+   [
+    "Minha edição de trinta anos vinha com uma guitarra no porta-malas.",
+    2
+   ],
+   [
+    "Meu nome é gritado no estádio, mas eu fico no estacionamento.",
+    3
+   ],
+   [
+    "Meus irmãos se chamam Voyage, Parati e Saveiro.",
+    3
+   ],
+   [
+    "Herdei do Fusca o posto de popular da marca alemã no Brasil.",
+    3
+   ],
+   [
+    "Minha marca gosta de batizar modelo com nome ligado a esporte, e o meu é um deles.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Volkswagen_Gol"
+  ],
+  "nota": ""
+ }
+]

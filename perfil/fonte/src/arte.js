@@ -12,6 +12,8 @@ const PEOES = [
   { nome: 'verde-limão', cor: '#b9e62a', forma: 'losango', d: '<path d="M12 1.6L22.4 12 12 22.4 1.6 12z"/>' },
   { nome: 'roxo', cor: '#a884ff', forma: 'coracao', d: '<path d="M12 21.6C5 16.4 1.6 12.7 1.6 8.4 1.6 5 4.2 2.6 7.2 2.6c2 0 3.8 1 4.8 2.8 1-1.8 2.8-2.8 4.8-2.8 3 0 5.6 2.4 5.6 5.8 0 4.3-3.4 8-10.4 13.2z"/>' },
   { nome: 'vermelho', cor: '#f0413a', forma: 'lua', d: '<path d="M14.6 1.7A10.4 10.4 0 1 0 22.3 14.9 7.6 7.6 0 0 1 14.6 1.7z"/>' },
+  { nome: 'verde-água', cor: '#17c9a6', forma: 'ampulheta', d: '<path d="M3.4 2.2h17.2v2.6L14.6 12l6 7.2v2.6H3.4v-2.6l6-7.2-6-7.2z"/>' },
+  { nome: 'marrom', cor: '#bd7f4f', forma: 'raio', d: '<path d="M14.6 1.4L3.9 13.6h6.2L8.2 22.6 20.1 9.4h-6.9z"/>' },
 ];
 const peao = (i, classe = '') => `<svg class="peao ${classe}" viewBox="0 0 24 24" aria-hidden="true" fill="${PEOES[i % PEOES.length].cor}" stroke="#042a30" stroke-width="1.6" stroke-linejoin="round">${PEOES[i % PEOES.length].d}</svg>`;
 

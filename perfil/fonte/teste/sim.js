@@ -159,7 +159,7 @@ for (let g = 0; g < N; g++) {
 }
 for (const n of [1, M.MAX_PARTICIPANTES + 1]) try { M.nova({ eq: Array.from({ length: n }, (_, i) => ({ nome: 'E' + i, tipo: 'gente' })), oral: true, semente: 'x' }, ctx); falha('aceitou ' + n + ' participantes'); } catch (e) { if (!/^participantes/.test(e.message)) throw e; }
 console.log('partidas por número de participantes', JSON.stringify(porTamanho));
-if (N >= 50 && Object.keys(porTamanho).length !== 7) falha('faltou tamanho de mesa');
+if (N >= 50 && Object.keys(porTamanho).length !== 9) falha('faltou tamanho de mesa');
 console.log(JSON.stringify(conta), ((Date.now() - t0) / 1000).toFixed(1) + ' s');
 console.log(falhas.length ? 'FALHAS ' + falhas.length : 'SIMULAÇÃO OK');
 process.exit(falhas.length ? 1 : 0);

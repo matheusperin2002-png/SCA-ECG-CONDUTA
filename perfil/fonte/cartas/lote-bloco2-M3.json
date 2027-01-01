@@ -1,0 +1,787 @@
+[
+ {
+  "id": "b2-m3-01",
+  "cat": "coisa",
+  "r": "Unicórnio",
+  "ac": [
+   "Unicórnio",
+   "O unicórnio",
+   "Unicórnios",
+   "Unicornio",
+   "Unicorne",
+   "Unicorn"
+  ],
+  "tema": "mitologia",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Muita gente sabe me desenhar, e ninguém nunca me fez carinho.",
+    1
+   ],
+   [
+    "Já fui boia de piscina, mochila e bolo de aniversário.",
+    1
+   ],
+   [
+    "Pareço um bicho de fazenda, só que com um detalhe a mais.",
+    1
+   ],
+   [
+    "Nas lendas, sou arisco e difícil de pegar.",
+    1
+   ],
+   [
+    "Nenhum zoológico do mundo tem um exemplar meu.",
+    1
+   ],
+   [
+    "Em Harry Potter, vivo na Floresta Proibida.",
+    1
+   ],
+   [
+    "Na Grécia antiga, gente estudada acreditava que eu existia e morava na Índia.",
+    2
+   ],
+   [
+    "No brasão britânico, fico de um lado do escudo, e um leão fica do outro.",
+    2
+   ],
+   [
+    "A Escócia, terra da gaita de foles, me adotou como símbolo.",
+    2
+   ],
+   [
+    "Marco Polo contou que eu era feio, mas o que ele descreveu foi um rinoceronte.",
+    2
+   ],
+   [
+    "Um museu de Paris guarda seis tapeçarias antigas em que apareço ao lado de uma dama.",
+    2
+   ],
+   [
+    "Acreditava-se que um pedaço meu tirava o veneno da água.",
+    2
+   ],
+   [
+    "Na lenda, só uma donzela consegue me amansar.",
+    2
+   ],
+   [
+    "Já venderam dente de narval dizendo que tinha saído da minha testa.",
+    3
+   ],
+   [
+    "Empresa novata que passa a valer um bilhão de dólares ganha o meu nome.",
+    3
+   ],
+   [
+    "Arco-íris, purpurina e crina colorida vivem grudados em mim.",
+    3
+   ],
+   [
+    "Ponha uma casquinha de sorvete na testa de um cavalo e você terá uma imitação minha.",
+    3
+   ],
+   [
+    "Meu nome vem do latim e conta quantos chifres eu tenho.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Unicorn"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-m3-02",
+  "cat": "coisa",
+  "r": "Dragão",
+  "ac": [
+   "Dragão",
+   "O dragão",
+   "Dragões",
+   "Dragao",
+   "Dragon",
+   "Dragoa"
+  ],
+  "tema": "mitologia",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nas histórias, costumo morar em caverna.",
+    1
+   ],
+   [
+    "Apareço em lendas da Europa e da Ásia, com um jeito em cada canto.",
+    1
+   ],
+   [
+    "Guardo tesouro e não empresto nem uma moeda.",
+    1
+   ],
+   [
+    "Fico bem em tatuagem de braço inteiro.",
+    1
+   ],
+   [
+    "Tenho escamas, garras e, em muita história, asas.",
+    1
+   ],
+   [
+    "Cavaleiro de conto antigo ganha fama quando me vence.",
+    2
+   ],
+   [
+    "Na China, trago chuva e boa sorte; em conto europeu, costumo trazer confusão.",
+    2
+   ],
+   [
+    "No Ano-Novo chinês, desfilo pela rua carregado por um monte de gente.",
+    2
+   ],
+   [
+    "O País de Gales me pôs de vermelho na bandeira.",
+    2
+   ],
+   [
+    "Em Shrek, sou fêmea e me apaixono pelo Burro.",
+    2
+   ],
+   [
+    "Num desenho famoso, jovens perdidos tentam voltar para casa, e meu nome está no título.",
+    2
+   ],
+   [
+    "No futebol de Portugal, sou o apelido do time do Porto.",
+    2
+   ],
+   [
+    "Com um espirro, acendo a churrasqueira.",
+    2
+   ],
+   [
+    "Num desenho japonês, quem junta sete esferas me chama para realizar um desejo.",
+    2
+   ],
+   [
+    "Muita gente jura que me vê na Lua, brigando com São Jorge.",
+    3
+   ],
+   [
+    "Banguela, o amigo do Soluço no cinema, é da minha espécie.",
+    3
+   ],
+   [
+    "No horóscopo chinês, sou o único bicho que nunca existiu.",
+    3
+   ],
+   [
+    "Um lagarto enorme da Indonésia tem o meu nome.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Dragon"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-m3-03",
+  "cat": "lugar",
+  "r": "Atlântida",
+  "ac": [
+   "Atlântida",
+   "A Atlântida",
+   "Atlantida",
+   "Atlantis",
+   "Atlântis",
+   "Cidade perdida de Atlântida",
+   "Reino de Atlântida",
+   "Continente perdido de Atlântida"
+  ],
+  "tema": "mitologia",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Fui rica, poderosa e cheia de muralhas.",
+    1
+   ],
+   [
+    "Muita gente já me procurou, e ninguém voltou com foto.",
+    1
+   ],
+   [
+    "Nenhum carteiro jamais achou o meu endereço.",
+    1
+   ],
+   [
+    "Já virei livro, filme, gibi e teoria maluca.",
+    1
+   ],
+   [
+    "Minha história é contada há mais de dois mil anos.",
+    1
+   ],
+   [
+    "Segundo a lenda, eu ficava depois do estreito de Gibraltar.",
+    2
+   ],
+   [
+    "Na lenda, o deus do mar teve aqui cinco pares de filhos gêmeos.",
+    2
+   ],
+   [
+    "Meu centro era cercado por anéis de água e de terra, feito um alvo.",
+    2
+   ],
+   [
+    "Um metal misterioso, o oricalco, cobria uma das minhas muralhas.",
+    2
+   ],
+   [
+    "Há quem me procure em Santorini, ilha grega de vulcão.",
+    2
+   ],
+   [
+    "Numa animação da Disney, um rapaz chamado Milo vai me procurar de submarino.",
+    2
+   ],
+   [
+    "Meu nome batizou o estúdio carioca das comédias de Oscarito e Grande Otelo.",
+    2
+   ],
+   [
+    "Uma praia gaúcha e um festival de música de verão têm o meu nome.",
+    2
+   ],
+   [
+    "Em Vinte Mil Léguas Submarinas, o capitão Nemo mostra as minhas ruínas.",
+    2
+   ],
+   [
+    "Platão escreveu que eu era uma ilha poderosa que acabou mal.",
+    3
+   ],
+   [
+    "Conta a lenda que sumi no mar em um só dia e uma noite.",
+    3
+   ],
+   [
+    "Nos quadrinhos, Aquaman é o meu rei.",
+    3
+   ],
+   [
+    "Meu nome é muito parecido com o do oceano que banha o Brasil.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Atlantis"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-m3-04",
+  "cat": "lugar",
+  "r": "Monte Olimpo",
+  "ac": [
+   "Monte Olimpo",
+   "O Monte Olimpo",
+   "Olimpo",
+   "O Olimpo",
+   "Mount Olympus",
+   "Olympus",
+   "Olimpus",
+   "Monte Olympus",
+   "Monte Olimpus"
+  ],
+  "tema": "mitologia",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Passo boa parte do ano com neve na cabeça.",
+    1
+   ],
+   [
+    "Recebo gente de bota, mochila e bastão.",
+    1
+   ],
+   [
+    "Tenho mais de cinquenta picos.",
+    1
+   ],
+   [
+    "Existo de verdade, mas minha fama vem da lenda.",
+    1
+   ],
+   [
+    "Fico num país cheio de ilhas, oliveiras e ruínas.",
+    1
+   ],
+   [
+    "Quem me visita nunca cruza com os meus moradores mais famosos.",
+    1
+   ],
+   [
+    "Passo um pouco dos 2.900 metros de altura.",
+    2
+   ],
+   [
+    "Meu pico mais alto se chama Mytikas, que quer dizer nariz.",
+    2
+   ],
+   [
+    "Em 1913, um caçador de cabras guiou dois suíços até o meu ponto mais alto.",
+    2
+   ],
+   [
+    "Em 1938, virei o primeiro parque nacional do meu país.",
+    2
+   ],
+   [
+    "A família mais famosa da casa vive de banquete, ciúme e vingança.",
+    2
+   ],
+   [
+    "Um vulcão altíssimo de Marte ganhou o meu nome.",
+    2
+   ],
+   [
+    "No cardápio da casa, segundo a lenda, só dá néctar e ambrosia.",
+    2
+   ],
+   [
+    "Nos livros de Percy Jackson, fico no alto do Empire State, em Nova York.",
+    2
+   ],
+   [
+    "Sou a montanha mais alta da Grécia.",
+    3
+   ],
+   [
+    "Na mitologia, doze deuses gregos moram aqui em cima.",
+    3
+   ],
+   [
+    "O dono dos raios reina aqui no alto, ao lado da esposa, Hera.",
+    3
+   ],
+   [
+    "Meu nome parece o do lugar dos jogos da Grécia antiga, mas fico bem longe de lá.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Mount_Olympus"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-m3-05",
+  "cat": "pessoa",
+  "r": "Conde Drácula",
+  "ac": [
+   "Conde Drácula",
+   "O Conde Drácula",
+   "Drácula",
+   "O Drácula",
+   "Dracula",
+   "Conde Dracula",
+   "Count Dracula",
+   "Drak",
+   "Conde Drak",
+   "Dráculo",
+   "Conde Dráculo"
+  ],
+  "tema": "vilões e monstros",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Tenho título de nobreza e modos de gente fina.",
+    1
+   ],
+   [
+    "Moro numa construção antiga e sem vizinho por perto.",
+    1
+   ],
+   [
+    "Prefiro marcar visita depois que o sol se põe.",
+    1
+   ],
+   [
+    "Falo com sotaque carregado.",
+    1
+   ],
+   [
+    "Minha roupa preta faz sucesso em festa à fantasia.",
+    1
+   ],
+   [
+    "Sirvo jantar ao hóspede, mas digo que já comi.",
+    2
+   ],
+   [
+    "No livro, tenho um bigodão branco que muito filme esqueceu.",
+    2
+   ],
+   [
+    "Um advogado inglês veio me ajudar a comprar uma casa e acabou preso na minha.",
+    2
+   ],
+   [
+    "Viajei de navio para a Inglaterra levando caixas de terra de casa.",
+    2
+   ],
+   [
+    "Desço a parede de casa de cabeça para baixo, feito lagartixa.",
+    2
+   ],
+   [
+    "Em 1931, Bela Lugosi me interpretou no cinema.",
+    2
+   ],
+   [
+    "O boneco de Vila Sésamo que adora fazer conta foi inspirado em mim.",
+    2
+   ],
+   [
+    "Um filme alemão mudo copiou minha história e trocou meu nome por Orlok.",
+    2
+   ],
+   [
+    "Meu hóspede fazia a barba e notou que eu não aparecia no espelho.",
+    2
+   ],
+   [
+    "O professor Van Helsing vive atrás de mim.",
+    3
+   ],
+   [
+    "Saí de um livro do irlandês Bram Stoker.",
+    3
+   ],
+   [
+    "Meu castelo fica na Transilvânia.",
+    3
+   ],
+   [
+    "Numa animação, sou dono de hotel e pai coruja da Mavis.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Count_Dracula",
+   "https://en.wikipedia.org/wiki/Hotel_Transylvania_(film)"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-m3-06",
+  "cat": "pessoa",
+  "r": "Lobo Mau",
+  "ac": [
+   "Lobo Mau",
+   "O Lobo Mau",
+   "Lobo",
+   "O Lobo",
+   "Lobo Mal",
+   "Lobão",
+   "Lobão Mau",
+   "Big Bad Wolf",
+   "Lobo da Chapeuzinho",
+   "Lobo da Chapeuzinho Vermelho",
+   "Lobo dos Três Porquinhos",
+   "Lobo Mau da Chapeuzinho Vermelho",
+   "Lobo Mau dos Três Porquinhos"
+  ],
+  "tema": "vilões e monstros",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Quase toda história em que apareço termina mal para mim.",
+    1
+   ],
+   [
+    "Minha barriga ronca em tudo quanto é conto.",
+    1
+   ],
+   [
+    "Sou peludo, dentuço e vivo rondando a mata.",
+    1
+   ],
+   [
+    "Tenho muito mais fama do que plano que dê certo.",
+    1
+   ],
+   [
+    "Quem conta a minha história para criança costuma engrossar a voz.",
+    1
+   ],
+   [
+    "Já puxei conversa simpática só para descobrir um endereço.",
+    2
+   ],
+   [
+    "Na versão do francês Perrault, eu levo a melhor, e nenhum caçador aparece.",
+    2
+   ],
+   [
+    "Os Irmãos Grimm encheram a minha barriga de pedras.",
+    2
+   ],
+   [
+    "Passei farinha na pata para enganar sete cabritinhos.",
+    2
+   ],
+   [
+    "Em Shrek, sou boa gente e ando com roupa de vovó.",
+    2
+   ],
+   [
+    "Nos gibis da Disney, tenho um filho bonzinho, amigo dos meus inimigos.",
+    2
+   ],
+   [
+    "Papai Noel desce pela chaminé e sai feliz; eu caí numa panela de água quente.",
+    2
+   ],
+   [
+    "Fiz uma ponta em Uma Cilada para Roger Rabbit.",
+    2
+   ],
+   [
+    "Numa animação que vira o meu conto do avesso, sou jornalista investigativo.",
+    2
+   ],
+   [
+    "Num desenho da Disney dos anos 30, uma musiquinha pergunta quem tem medo de mim.",
+    3
+   ],
+   [
+    "Meu sopro derruba palha e madeira, mas perde para o tijolo.",
+    3
+   ],
+   [
+    "Engoli uma vovó e ainda deitei na cama dela.",
+    3
+   ],
+   [
+    "Uma menina de capuz reparou nos meus olhos, nas orelhas e na boca.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Big_Bad_Wolf"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-m3-07",
+  "cat": "pessoa",
+  "r": "Cuca, do Sítio do Picapau Amarelo",
+  "ac": [
+   "Cuca",
+   "A Cuca",
+   "Cuca do Sítio",
+   "A Cuca do Sítio",
+   "Cuca do Sítio do Picapau Amarelo",
+   "Cuca do Pica-Pau Amarelo",
+   "Cuca do Picapau",
+   "Cuca do Sítio do Pica-Pau",
+   "Cuca do folclore",
+   "Cuca te pega"
+  ],
+  "tema": "vilões e monstros",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sou vilã, mas muita gente torce por mim.",
+    1
+   ],
+   [
+    "Tenho garras compridas e paciência curta.",
+    1
+   ],
+   [
+    "Moro numa caverna, no meio do mato.",
+    1
+   ],
+   [
+    "Assusto criança há muitas gerações.",
+    1
+   ],
+   [
+    "Meu caldeirão nunca serviu uma sopa decente.",
+    1
+   ],
+   [
+    "Minha lenda veio da Península Ibérica, muito antes de eu virar personagem de livro.",
+    2
+   ],
+   [
+    "Um menino chamado Pedrinho e um amigo de uma perna só já me deram muito trabalho.",
+    2
+   ],
+   [
+    "Tarsila do Amaral deu o meu nome a um quadro.",
+    2
+   ],
+   [
+    "Em 2017, gifs meus viraram mania entre gringos na internet.",
+    2
+   ],
+   [
+    "Na TV, tinha gente de verdade suando dentro de mim.",
+    2
+   ],
+   [
+    "Troque uma letra do meu nome e eu viro a vasilha do chimarrão.",
+    2
+   ],
+   [
+    "Meu nome rima com maluca.",
+    2
+   ],
+   [
+    "Quem pensa demais funde uma coisa que tem o meu nome.",
+    2
+   ],
+   [
+    "Divido o nome com um bolo de farofa doce que o Sul adora.",
+    3
+   ],
+   [
+    "A cantiga de ninar avisa que eu venho pegar quem não dorme.",
+    3
+   ],
+   [
+    "Tenho cara de jacaré e cabelo loiro.",
+    3
+   ],
+   [
+    "Vivo aprontando para a turma da Dona Benta.",
+    3
+   ],
+   [
+    "Sou a bruxa de um livro de Monteiro Lobato que a TV deixou famosa.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Cuca"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-m3-08",
+  "cat": "pessoa",
+  "r": "Monstro de Frankenstein",
+  "ac": [
+   "Monstro de Frankenstein",
+   "O monstro de Frankenstein",
+   "Monstro do Frankenstein",
+   "Frankenstein",
+   "O Frankenstein",
+   "Frankstein",
+   "Frankstain",
+   "Frankenstain",
+   "Franquenstein",
+   "Franquestein",
+   "Frankenstein o monstro",
+   "Criatura de Frankenstein",
+   "A criatura de Frankenstein",
+   "Criatura do Doutor Frankenstein",
+   "Monstro do Doutor Frankenstein",
+   "Frankie"
+  ],
+  "tema": "vilões e monstros",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Meu tamanho assusta antes de eu abrir a boca.",
+    1
+   ],
+   [
+    "Já nasci adulto e sem manual de instruções.",
+    1
+   ],
+   [
+    "Tenho cara de bravo, mas o que eu queria era companhia.",
+    1
+   ],
+   [
+    "Comecei num livro e fiquei ainda mais famoso no cinema.",
+    1
+   ],
+   [
+    "No cinema, ando duro e piso pesado.",
+    1
+   ],
+   [
+    "No livro, digo que não mato bicho para comer: frutinhas e bolotas me bastam.",
+    2
+   ],
+   [
+    "No livro, minha pele é amarelada, e não verde.",
+    2
+   ],
+   [
+    "Aprendi a falar escondido, espiando uma família.",
+    2
+   ],
+   [
+    "No livro, um senhor cego me tratou bem, sem ver a minha cara.",
+    2
+   ],
+   [
+    "No livro, minha história termina no gelo do Ártico.",
+    2
+   ],
+   [
+    "Boris Karloff me deu a cara mais conhecida, de cabeça reta em cima.",
+    2
+   ],
+   [
+    "Numa comédia de Mel Brooks, canto e danço de cartola.",
+    2
+   ],
+   [
+    "Em Hotel Transilvânia, sou o grandalhão amigo do dono.",
+    2
+   ],
+   [
+    "Pedi uma companheira ao meu criador, e a noiva virou título de filme em 1935.",
+    2
+   ],
+   [
+    "Quase todo mundo me chama pelo nome do cientista que me fez.",
+    3
+   ],
+   [
+    "Fui montado em laboratório com pedaços de gente diferente.",
+    3
+   ],
+   [
+    "No cinema, pareço ter um parafuso de cada lado do pescoço.",
+    3
+   ],
+   [
+    "Mary Shelley me inventou quando tinha dezoito anos.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Frankenstein%27s_monster",
+   "https://en.wikipedia.org/wiki/Hotel_Transylvania_(film)"
+  ],
+  "nota": ""
+ }
+]

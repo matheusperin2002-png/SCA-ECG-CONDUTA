@@ -1,0 +1,612 @@
+[
+ {
+  "id": "b2-s2-01",
+  "cat": "coisa",
+  "r": "Óculos",
+  "ac": [
+   "Óculos",
+   "oculos",
+   "óculus",
+   "oclos",
+   "óculos de grau",
+   "óculos de sol",
+   "óculos escuros",
+   "óculos de leitura",
+   "par de óculos",
+   "um par de óculos",
+   "óculos para leitura"
+  ],
+  "tema": "medicina",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sou um objeto só, mas a gramática manda me tratar no plural.",
+    1
+   ],
+   [
+    "Muita gente revira a casa atrás de mim, e eu ali, no alto da testa.",
+    3
+   ],
+   [
+    "Um gole de café quente me deixa todo embaçado.",
+    2
+   ],
+   [
+    "Passo a noite na mesinha de cabeceira.",
+    1
+   ],
+   [
+    "O primeiro retrato conhecido de alguém comigo é o de um cardeal, pintado em 1352.",
+    2
+   ],
+   [
+    "Tenho ponte sem rio e pernas que não andam.",
+    3
+   ],
+   [
+    "Detesto chuva e dedo engordurado.",
+    1
+   ],
+   [
+    "A estátua de Carlos Drummond de Andrade, em Copacabana, já me perdeu várias vezes.",
+    2
+   ],
+   [
+    "Sem mim, muito braço fica curto para ler o cardápio.",
+    3
+   ],
+   [
+    "Já fui esmagado por muita gente que sentou sem olhar.",
+    1
+   ],
+   [
+    "Nos anos 80, dei nome a uma música dos Paralamas do Sucesso.",
+    2
+   ],
+   [
+    "Costumo sair com receita, mas quem me prepara não é a farmácia.",
+    2
+   ],
+   [
+    "Nasci na Itália, no fim do século 13.",
+    1
+   ],
+   [
+    "Na escola, já rendi a muita criança o apelido de quatro-olhos.",
+    3
+   ],
+   [
+    "No cinema em 3D, entregam um modelo meu para a plateia.",
+    2
+   ],
+   [
+    "Tem criança que chora quando me ganha e depois não me larga mais.",
+    1
+   ],
+   [
+    "Minha versão de praia esconde até cara de sono.",
+    2
+   ],
+   [
+    "Passei séculos me equilibrando no nariz até ganhar apoio nas orelhas.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Glasses",
+   "https://agenciabrasil.ebc.com.br/geral/noticia/2022-10/apos-furto-estatua-de-carlos-drummond-tem-oculos-recolocados",
+   "https://en.wikipedia.org/wiki/O_Passo_do_Lui"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-s2-02",
+  "cat": "coisa",
+  "r": "Band-Aid",
+  "ac": [
+   "Band-Aid",
+   "band aid",
+   "bandaid",
+   "bandeide",
+   "bandeid",
+   "band-eid",
+   "bandaide",
+   "band aide",
+   "curativo",
+   "curativinho",
+   "curativo adesivo",
+   "curativo Band-Aid"
+  ],
+  "tema": "medicina",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Já morei em latinha de metal.",
+    1
+   ],
+   [
+    "Uns me arrancam do dedo de uma vez; outros vão puxando devagarinho e sofrendo.",
+    3
+   ],
+   [
+    "Um funcionário me inventou pensando na esposa, que vivia se cortando na cozinha.",
+    2
+   ],
+   [
+    "Viajo na bolsa de muita mãe prevenida.",
+    1
+   ],
+   [
+    "Sapato novo e eu costumamos ir juntos à mesma festa.",
+    2
+   ],
+   [
+    "Tenho uma almofadinha no meio e cola nas duas pontas.",
+    3
+   ],
+   [
+    "Banho demorado e piscina acabam comigo.",
+    1
+   ],
+   [
+    "O rapper americano Nelly cantava comigo colado na bochecha.",
+    2
+   ],
+   [
+    "Sou marca, mas meu nome acabou servindo até para os concorrentes.",
+    2
+   ],
+   [
+    "Comecei mal: em 1921, vendi só três mil dólares.",
+    1
+   ],
+   [
+    "Depois do beijinho da mãe, sou o próximo socorro do joelho ralado.",
+    3
+   ],
+   [
+    "Nos Estados Unidos, já fui distribuído de graça a escoteiros.",
+    2
+   ],
+   [
+    "Sou fininho, leve e só sirvo uma vez.",
+    1
+   ],
+   [
+    "Bob Geldof juntou famosos numa canção de Natal e deu ao grupo um nome igual ao meu.",
+    2
+   ],
+   [
+    "Num teste com estudantes de medicina da Austrália, me descolar depressa doeu menos.",
+    2
+   ],
+   [
+    "Já me vesti de Mickey e de Super-Homem para agradar criança.",
+    1
+   ],
+   [
+    "Criança me pede até para machucado que ninguém enxerga.",
+    2
+   ],
+   [
+    "O cantor Barry Manilow compôs a musiquinha da minha propaganda nos Estados Unidos.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Band-Aid",
+   "https://www.mja.com.au/journal/2009/191/11/fast-versus-slow-bandaid-removal-randomised-trial",
+   "https://doi.org/10.5694/j.1326-5377.2009.tb03379.x"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-s2-03",
+  "cat": "coisa",
+  "r": "Soro caseiro",
+  "ac": [
+   "Soro caseiro",
+   "soro",
+   "soro feito em casa",
+   "soro de casa",
+   "sorinho",
+   "sorinho caseiro",
+   "soro para desidratação",
+   "soro de reidratação",
+   "soro oral"
+  ],
+  "tema": "medicina",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Custo só uns centavos.",
+    1
+   ],
+   [
+    "Na colher certa, levo uma medida pequena e rasa de sal e duas grandes e rasas de açúcar, em 200 ml de água.",
+    3
+   ],
+   [
+    "Depois de 24 horas, meu destino é o ralo da pia.",
+    2
+   ],
+   [
+    "Meu gosto não ganha prêmio nenhum.",
+    1
+   ],
+   [
+    "Não adianta me virar de uma vez: vou aos pouquinhos.",
+    2
+   ],
+   [
+    "A Pastoral da Criança me ensinou a famílias do Brasil inteiro.",
+    3
+   ],
+   [
+    "Moro num copo, mas ninguém me pede em lanchonete.",
+    1
+   ],
+   [
+    "Tenho primos em pacotinho no posto de saúde e em garrafinha na farmácia, mas nasço na cozinha.",
+    3
+   ],
+   [
+    "Já fui assunto de cartaz em posto de saúde e de aula de ciências.",
+    1
+   ],
+   [
+    "Comigo não existe olhômetro: errar a mão no preparo é coisa séria.",
+    2
+   ],
+   [
+    "Existe uma colherzinha de plástico feita só para me medir.",
+    3
+   ],
+   [
+    "Não tenho marca, rótulo nem caixinha.",
+    1
+   ],
+   [
+    "Para a revista médica Lancet, a ideia por trás de mim podia ser o avanço mais importante da medicina do século 20.",
+    2
+   ],
+   [
+    "Um projeto que ajudou a me espalhar pelo Brasil começou em Florestópolis, no norte do Paraná.",
+    2
+   ],
+   [
+    "Fico pronto com uma boa mexida, sem forno nem liquidificador.",
+    1
+   ],
+   [
+    "Reponho a água e o sal que a dor de barriga leva embora.",
+    2
+   ],
+   [
+    "Trabalho dobrado em época de virose.",
+    2
+   ],
+   [
+    "Não mato a sede de ninguém por prazer: me tomam por necessidade.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://www.pastoraldacrianca.org.br/images/temas/1626-soro-caseiro/1626-campanha-do-soro-caseiro-entrevista-com-regina-reinaldin.pdf",
+   "https://pastoraldacrianca.org.br/images/temas/1668-campanha-soro-caseiro/1668-entrevista-regina-reinaldin-campanha-do-soro-caseiro.pdf",
+   "https://pt.wikipedia.org/wiki/Zilda_Arns",
+   "https://pt.wikipedia.org/wiki/Soro_caseiro",
+   "https://doi.org/10.1016/S0140-6736(10)60356-X",
+   "https://doi.org/10.1111/j.1442-200x.1991.tb01555.x",
+   "https://doi.org/10.2223/jped.353"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-s2-04",
+  "cat": "coisa",
+  "r": "Ultrassom",
+  "ac": [
+   "Ultrassom",
+   "ultra-som",
+   "ultra som",
+   "ultrasom",
+   "ultrassonografia",
+   "ultrasonografia",
+   "ultra",
+   "ecografia",
+   "exame de ultrassom",
+   "aparelho de ultrassom",
+   "ultrassom de gravidez",
+   "ultrassom de grávida"
+  ],
+  "tema": "medicina",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Costumo trabalhar em sala escurinha.",
+    1
+   ],
+   [
+    "Deixo a pessoa toda melecada de gel.",
+    3
+   ],
+   [
+    "Morcego e golfinho usam o mesmo truque que eu.",
+    2
+   ],
+   [
+    "No consultório, não furo, não corto e não dou choque.",
+    1
+   ],
+   [
+    "Às vezes exijo bexiga cheia e proíbo a ida ao banheiro.",
+    2
+   ],
+   [
+    "Muita gente ganhou de mim a primeira foto da vida, antes de nascer.",
+    3
+   ],
+   [
+    "Atendo gente, cachorro, vaca e até peça de metal.",
+    1
+   ],
+   [
+    "Para quem não entende, sou um borrão cinza; para o especialista, está tudo ali.",
+    2
+   ],
+   [
+    "Posso pedir que a pessoa prenda a respiração um pouquinho.",
+    1
+   ],
+   [
+    "Joalheria me usa para limpar peça delicada sem esfregar.",
+    2
+   ],
+   [
+    "Menino ou menina? Muita família ficou sabendo por mim.",
+    3
+   ],
+   [
+    "Fisioterapeuta me conhece bem.",
+    1
+   ],
+   [
+    "Estou no apito que o cachorro ouve e o dono não.",
+    2
+   ],
+   [
+    "Na Escócia, um médico me testou numa fábrica de caldeiras, com miomas, um cisto grande e um bifão.",
+    2
+   ],
+   [
+    "Sou agudo demais para o ouvido humano, mas desenho na tela o que encontro.",
+    3
+   ],
+   [
+    "Ajudo a achar defeito onde o olho não alcança.",
+    1
+   ],
+   [
+    "Não uso radiação ionizante, ao contrário do meu colega que mostra os ossos.",
+    2
+   ],
+   [
+    "O comecinho do meu nome quer dizer além, em latim.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Ultrasound",
+   "https://en.wikipedia.org/wiki/Obstetric_ultrasonography",
+   "https://en.wikipedia.org/wiki/Ian_Donald"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-s2-05",
+  "cat": "coisa",
+  "r": "Soluço",
+  "ac": [
+   "Soluço",
+   "soluços",
+   "soluco",
+   "soluçar",
+   "soluçando",
+   "ataque de soluço",
+   "crise de soluço",
+   "soluço de bebê"
+  ],
+  "tema": "medicina",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Chego sem avisar e vou embora sem me despedir.",
+    1
+   ],
+   [
+    "Tem quem tente acabar comigo dando um bom susto.",
+    3
+   ],
+   [
+    "Um americano me aguentou por 68 anos.",
+    2
+   ],
+   [
+    "Tenho talento para aparecer na hora da missa, da prova ou do discurso.",
+    1
+   ],
+   [
+    "Em inglês, meu nome imita o barulhinho que eu faço.",
+    2
+   ],
+   [
+    "Beber água de ponta-cabeça é conselho antigo contra mim.",
+    3
+   ],
+   [
+    "Gato, cachorro e cavalo me conhecem.",
+    1
+   ],
+   [
+    "Refrigerante e comida engolida às pressas me atraem.",
+    2
+   ],
+   [
+    "Por crença de avó, um pedacinho de linha na testa do neto me manda embora.",
+    3
+   ],
+   [
+    "Venho aos pulinhos, com um intervalo entre um e outro.",
+    1
+   ],
+   [
+    "Num livro de Platão, peguei um convidado do banquete, e ele teve de ceder a vez de falar.",
+    2
+   ],
+   [
+    "Recém-nascido me tem toda hora, e quem se aflige é a mãe.",
+    2
+   ],
+   [
+    "Nasço quando o diafragma, o principal músculo da respiração, dá um tranco sozinho.",
+    3
+   ],
+   [
+    "Posso durar dois minutos ou estragar o jantar inteiro.",
+    1
+   ],
+   [
+    "Choro comprido de criança costuma terminar comigo.",
+    2
+   ],
+   [
+    "Uma hipótese científica diz que sou herança do jeito de respirar dos anfíbios.",
+    2
+   ],
+   [
+    "No cinema, sou o nome do menino que fica amigo do dragão Banguela.",
+    3
+   ],
+   [
+    "Nos livros de medicina, apareço com o nome chique de singulto.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Hiccup",
+   "https://en.wikipedia.org/wiki/Symposium_(Plato)",
+   "https://doi.org/10.1002/bies.10224"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-s2-06",
+  "cat": "coisa",
+  "r": "Letra de médico",
+  "ac": [
+   "Letra de médico",
+   "letra de médica",
+   "letra do médico",
+   "letra de doutor",
+   "letra feia de médico",
+   "letra ilegível de médico",
+   "caligrafia de médico",
+   "garrancho de médico",
+   "escrita de médico",
+   "letra de receita",
+   "letra de receita médica",
+   "letra dos médicos"
+  ],
+  "tema": "medicina",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Tenho fama no Brasil inteiro, e ela não é das boas.",
+    1
+   ],
+   [
+    "Quem escreve feio já ouviu que pode abrir consultório, por minha causa.",
+    3
+   ],
+   [
+    "Em 1932, um decreto brasileiro já mandava que eu fosse fácil de ler.",
+    2
+   ],
+   [
+    "Saio de caneta, quase sempre com pressa.",
+    1
+   ],
+   [
+    "Para muita gente, sou parente dos hieróglifos.",
+    2
+   ],
+   [
+    "Quem trabalha no balcão de remédios vira meu tradutor oficial.",
+    3
+   ],
+   [
+    "Professora de alfabetização me daria nota baixa.",
+    1
+   ],
+   [
+    "Passados uns dias, às vezes nem quem me fez consegue me entender.",
+    2
+   ],
+   [
+    "O computador roubou boa parte do meu serviço.",
+    1
+   ],
+   [
+    "Costumo vir num papel de bloquinho, com carimbo embaixo.",
+    2
+   ],
+   [
+    "Na Índia, o Google mostrou uma inteligência artificial que tentava me decifrar.",
+    3
+   ],
+   [
+    "Pareço minhoca que caiu no tinteiro.",
+    1
+   ],
+   [
+    "Uma pesquisa dos anos 90 me defendeu: eu não seria pior do que a de outros profissionais da saúde.",
+    2
+   ],
+   [
+    "Já deixei muito paciente virando o papel de um lado para o outro.",
+    2
+   ],
+   [
+    "Sou torta, apertada e cheia de voltinhas.",
+    1
+   ],
+   [
+    "Segundo a piada, são seis anos de faculdade só para me estragar.",
+    3
+   ],
+   [
+    "Por causa de alguns, uma profissão inteira leva a minha fama.",
+    2
+   ],
+   [
+    "Em Roraima, um conselho profissional já fez campanha para me consertar.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://portal.cfm.org.br/noticias/letra-legivel-bom-para-o-medico-e-para-o-paciente/",
+   "https://hcp.hms.harvard.edu/publication/truth-about-doctors-handwriting-prospective-study",
+   "https://techcrunch.com/2022/12/18/google-can-now-decode-doctors-bad-handwriting",
+   "https://doi.org/10.1136/bmj.313.7072.1657",
+   "https://portal.cfm.org.br/noticias/crm-rr-lanca-campanha-letra-legivel/"
+  ],
+  "nota": ""
+ }
+]

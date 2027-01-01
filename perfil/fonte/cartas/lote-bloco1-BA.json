@@ -1,0 +1,288 @@
+[
+ {
+  "id": "b1-ba-02",
+  "cat": "coisa",
+  "r": "Chimarrão",
+  "ac": [
+   "Mate",
+   "Mate quente",
+   "Cuia de chimarrão",
+   "Ximarrão",
+   "Chima"
+  ],
+  "tema": "bebida",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Passo de mão em mão e ninguém pede copo separado.",
+    1
+   ],
+   [
+    "Queimo a língua dos apressados.",
+    1
+   ],
+   [
+    "Estico a conversa na varanda até o sol sumir.",
+    1
+   ],
+   [
+    "Pôr açúcar em mim já dividiu muita família.",
+    1
+   ],
+   [
+    "Muita gente da roça me toma antes de o galo cantar.",
+    1
+   ],
+   [
+    "No frio, esquento primeiro a mão e depois a prosa.",
+    2
+   ],
+   [
+    "Na minha roda, dizer obrigado significa que você não quer mais.",
+    2
+   ],
+   [
+    "Quem me prepara toma o primeiro, que é o mais amargo, e isso é gentileza.",
+    2
+   ],
+   [
+    "Meu nome nasceu no espanhol, de uma palavra usada para gado que voltou à vida selvagem.",
+    2
+   ],
+   [
+    "Um ramo da planta que me dá sabor aparece na bandeira do Paraná.",
+    2
+   ],
+   [
+    "Venâncio Aires, no interior gaúcho, faz uma festa inteira em minha homenagem.",
+    2
+   ],
+   [
+    "Meu recipiente nasce no pé: é uma cabaça seca, cortada e curtida.",
+    2
+   ],
+   [
+    "Gaúcho me leva até para a praia e me toma fumegando, de calção e chinelo.",
+    2
+   ],
+   [
+    "Sou verde, amargo e arrumado com um morrinho de um lado só.",
+    3
+   ],
+   [
+    "Tenho bomba e água pelando, mas o máximo que faço é roncar.",
+    3
+   ],
+   [
+    "Se a chaleira ferver, desanda tudo: gosto da água só chiando.",
+    3
+   ],
+   [
+    "Ando pela rua com o gaúcho, que leva a térmica debaixo do braço.",
+    3
+   ],
+   [
+    "Sou, por lei estadual, a bebida símbolo dos gaúchos.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Chimarr%C3%A3o",
+   "https://estado.rs.gov.br/governador-sanciona-projeto-que-institui-o-churrasco-como-prato-tipico-e-o-chimarrao-como-bebida-simbolo-do-rs",
+   "https://en.wikipedia.org/wiki/Flag_of_Paran%C3%A1_(state)",
+   "https://www.jornaldocomercio.com/jornal-cidades/2025/04/1200484-fenachim-espera-publico-de-150-mil-pessoas-em-venancio-aires.html"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-ba-04",
+  "cat": "coisa",
+  "r": "Coca-Cola",
+  "ac": [
+   "Coca Cola",
+   "Coca",
+   "Coquinha",
+   "Koka Kola",
+   "Coca-cola gelada",
+   "Cocacola"
+  ],
+  "tema": "bebida",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Faço um barulhinho quando me abrem, e a sede aumenta na hora.",
+    1
+   ],
+   [
+    "Costumo morar na porta da geladeira, e ninguém gosta quando perco o gás.",
+    1
+   ],
+   [
+    "Muita criança já arrotou por minha causa e pôs a culpa no irmão.",
+    1
+   ],
+   [
+    "Em 1995, uma máquina feita para me servir viajou num ônibus espacial.",
+    1
+   ],
+   [
+    "Almoço de domingo na casa da avó costuma me ter no meio da mesa.",
+    1
+   ],
+   [
+    "Comecei a vida servida em copo, no balcão de uma farmácia, por cinco centavos.",
+    2
+   ],
+   [
+    "A cidade de Atlanta me viu nascer, em 1886.",
+    2
+   ],
+   [
+    "Quem me batizou e desenhou minha letra rebuscada foi o contador da firma.",
+    2
+   ],
+   [
+    "Minha garrafa foi pensada, em 1915, para ser reconhecida até no escuro.",
+    2
+   ],
+   [
+    "Em 1985, mudaram a minha receita, e a reclamação foi tanta que a antiga voltou.",
+    2
+   ],
+   [
+    "Minha fórmula fica num cofre que virou atração para turista.",
+    2
+   ],
+   [
+    "Já escreveram nome de gente no meu rótulo, e muita gente saiu caçando o seu.",
+    2
+   ],
+   [
+    "Vermelho e branco são as minhas cores, sem eu torcer para time nenhum.",
+    2
+   ],
+   [
+    "Uma família de ursos polares já fez comercial para mim.",
+    2
+   ],
+   [
+    "Uma balinha de menta dentro de mim, e o quintal ganha um chafariz.",
+    3
+   ],
+   [
+    "Minha rival mais famosa se veste de azul.",
+    3
+   ],
+   [
+    "Levo a fama de ter vestido o Papai Noel de vermelho, mas ele já usava essa cor.",
+    3
+   ],
+   [
+    "Em dezembro, meus caminhões iluminados fazem muita gente sair na calçada.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Coca-Cola"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-ba-05",
+  "cat": "coisa",
+  "r": "Guaraná",
+  "ac": [
+   "Guarana",
+   "Refrigerante de guaraná",
+   "Guaraná Antarctica",
+   "Guaraná em pó",
+   "Guaraná Antártica",
+   "Refri de guaraná"
+  ],
+  "tema": "bebida",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Na mata, sou trepadeira e subo agarrado nos outros.",
+    1
+   ],
+   [
+    "Meu gosto é difícil de explicar para estrangeiro.",
+    1
+   ],
+   [
+    "Posso vir em pó, em barra, em xarope ou cheio de bolhas.",
+    1
+   ],
+   [
+    "Meu nome veio de uma língua indígena.",
+    1
+   ],
+   [
+    "Em festa de criança, chego em copinho de plástico, perto dos salgadinhos.",
+    1
+   ],
+   [
+    "Brasileiro que mora longe abre um sorriso quando me acha na prateleira.",
+    1
+   ],
+   [
+    "Minha semente tem cafeína para dar e vender.",
+    2
+   ],
+   [
+    "O povo sateré-mawé tem uma lenda só para explicar de onde eu vim.",
+    2
+   ],
+   [
+    "Maués, no Amazonas, ficou conhecida por me plantar.",
+    2
+   ],
+   [
+    "Na tradição amazônica, sou ralado na língua ossuda de um peixe, o pirarucu.",
+    2
+   ],
+   [
+    "Em 1921, fui para as garrafas com champanhe no nome e nenhum álcool dentro.",
+    2
+   ],
+   [
+    "Em pó, sou o empurrãozinho de quem tem prova amanhã cedo.",
+    2
+   ],
+   [
+    "No freezer do bar, sou o dourado clarinho entre o de laranja e o de cola.",
+    3
+   ],
+   [
+    "Sou doce, tenho gás e sotaque amazônico.",
+    3
+   ],
+   [
+    "Minha fruta madura parece um olho humano encarando você.",
+    3
+   ],
+   [
+    "Saí da floresta, ganhei bolhas, e minha lata mais famosa é verde.",
+    3
+   ],
+   [
+    "No Maranhão, uma versão famosa minha é cor-de-rosa.",
+    3
+   ],
+   [
+    "Tem quem me conheça do pé e tem quem só me conheça da lata.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Guaran%C3%A1",
+   "https://portalamazonia.com/gastronomia/guarana-jesus-descubra-a-historia-do-refrigerante-rosa-criado-no-maranhao/",
+   "https://oimparcial.com.br/cultura/2017/10/jesus-e-jeneve-o-refrigerantes-rosas-do-maranhao/"
+  ],
+  "nota": ""
+ }
+]

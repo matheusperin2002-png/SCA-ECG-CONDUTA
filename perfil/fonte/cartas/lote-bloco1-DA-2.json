@@ -1,0 +1,187 @@
+[
+ {
+  "id": "b1-da-03",
+  "cat": "pessoa",
+  "r": "Tom e Jerry",
+  "ac": [
+   "Tom & Jerry",
+   "Jerry e Tom",
+   "Ton e Jerry",
+   "Tom e Jerri"
+  ],
+  "tema": "desenho animado",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Um colega dos nossos criadores ganhou cinquenta dólares por sugerir os nossos nomes.",
+    1
+   ],
+   [
+    "Quase não abrimos a boca, mas fazemos um barulhão.",
+    1
+   ],
+   [
+    "Brigamos desde 1940, e ninguém ganhou de vez.",
+    1
+   ],
+   [
+    "Na nossa estreia, um de nós se chamava Jasper.",
+    1
+   ],
+   [
+    "Destruímos a sala em cinco minutos, e a culpa quase sempre sobra para o mesmo.",
+    1
+   ],
+   [
+    "De vez em quando ficamos amigos, mas não espalhe.",
+    1
+   ],
+   [
+    "Ganhamos sete Oscars sem fazer nenhum discurso.",
+    2
+   ],
+   [
+    "Em 1945, um de nós dançou com Gene Kelly no cinema.",
+    2
+   ],
+   [
+    "Já demos concerto de piano: um de fraque nas teclas, o outro lá dentro, atrapalhando.",
+    2
+   ],
+   [
+    "Nossos dois criadores abriram depois o próprio estúdio e encheram a TV de desenhos.",
+    2
+   ],
+   [
+    "Um buldogue vive correndo atrás de um de nós, e o outro assiste de camarote.",
+    2
+   ],
+   [
+    "Em 2021, bagunçamos um hotel chique no cinema, no meio de atores de verdade.",
+    2
+   ],
+   [
+    "Na nossa casa, frigideira serve para tudo, menos para fritar.",
+    2
+   ],
+   [
+    "Um de nós dorme na almofada. O outro tem porta própria, no rodapé.",
+    2
+   ],
+   [
+    "O grandão arma a ratoeira e quem prende o dedo é ele.",
+    3
+   ],
+   [
+    "Somos gato e rato, em todos os sentidos.",
+    3
+   ],
+   [
+    "Um de nós é cinza e tem unha afiada. O outro é marrom e adora queijo.",
+    3
+   ],
+   [
+    "Somos a dupla em que o pequeno apronta, o grande corre atrás e quase nunca alcança.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Tom_and_Jerry",
+   "https://en.wikipedia.org/wiki/Tom_and_Jerry_(2021_film)"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-da-08",
+  "cat": "pessoa",
+  "r": "Snoopy",
+  "ac": [
+   "Snupi",
+   "Esnupi",
+   "Snoopi",
+   "Isnupi"
+  ],
+  "tema": "desenho animado",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Não falo uma palavra, mas o leitor sabe tudo o que eu penso.",
+    1
+   ],
+   [
+    "Estreei nos jornais em outubro de 1950, dois dias depois do resto da turma.",
+    1
+   ],
+   [
+    "Entrei na família para alegrar um menino que andava triste.",
+    1
+   ],
+   [
+    "Fui inspirado num bicho que o meu criador teve quando menino.",
+    1
+   ],
+   [
+    "Já flutuei cheio de gás entre os prédios de Nova York.",
+    1
+   ],
+   [
+    "Danço de focinho para cima quando o jantar chega.",
+    1
+   ],
+   [
+    "Em 1969, uma nave com o meu nome chegou pertinho da Lua e não pousou.",
+    2
+   ],
+   [
+    "A Nasa dá um broche de prata com a minha figura a quem cuida bem da segurança.",
+    2
+   ],
+   [
+    "Sou escritor, e a minha história sempre começa numa noite de tempestade.",
+    2
+   ],
+   [
+    "Viro piloto da Primeira Guerra com óculos, cachecol e muita imaginação.",
+    2
+   ],
+   [
+    "De óculos escuros, encosto na parede e viro o mais descolado da faculdade.",
+    2
+   ],
+   [
+    "Meu esporte preferido é roubar o cobertor de um menino que chupa o dedo.",
+    2
+   ],
+   [
+    "Uma menina mandona sai gritando quando ganha um beijo meu.",
+    2
+   ],
+   [
+    "Meu irmão de bigode mora no deserto e faz companhia a um cacto.",
+    2
+   ],
+   [
+    "Tenho casa própria, mas durmo em cima do telhado.",
+    3
+   ],
+   [
+    "Meu melhor amigo é um passarinho amarelo, e eu entendo cada pio dele.",
+    3
+   ],
+   [
+    "Meu dono é o Charlie Brown, mas quem roubou a cena fui eu.",
+    3
+   ],
+   [
+    "Sou um beagle branco de orelhas pretas, e deito de barriga para o céu.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Snoopy"
+  ],
+  "nota": ""
+ }
+]

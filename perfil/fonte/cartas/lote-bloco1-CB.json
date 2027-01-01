@@ -1,0 +1,669 @@
+[
+ {
+  "id": "b1-cb-01",
+  "cat": "coisa",
+  "r": "Tapioca",
+  "ac": [
+   "Beiju",
+   "Biju",
+   "Tapioquinha",
+   "Tapiocas",
+   "Tapioca recheada",
+   "Beiju de tapioca"
+  ],
+  "tema": "comida do Brasil",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Meu nome é tupi, mais antigo do que qualquer padaria do Brasil.",
+    1
+   ],
+   [
+    "Glúten, em mim, não entra nem a passeio.",
+    1
+   ],
+   [
+    "Vou para a frigideira sem um pingo de óleo.",
+    2
+   ],
+   [
+    "Minha massa não leva ovo, nem leite, nem fermento.",
+    1
+   ],
+   [
+    "Vivo dobrada ao meio, como carta de amor.",
+    2
+   ],
+   [
+    "Antes do fogo, sou um pó branco e úmido que passa pela peneira.",
+    2
+   ],
+   [
+    "Coco ralado com queijo coalho é o meu recheio clássico no Nordeste.",
+    3
+   ],
+   [
+    "Viro as bolinhas do fundo do bubble tea, aquele chá de canudo grosso.",
+    3
+   ],
+   [
+    "Em 2006, virei patrimônio imaterial de Olinda, em Pernambuco.",
+    2
+   ],
+   [
+    "Sou feita da goma da mandioca.",
+    3
+   ],
+   [
+    "Doce ou salgada, combino com leite condensado e com carne de sol.",
+    1
+   ],
+   [
+    "Meu nome se escreve igualzinho em inglês, e por lá eu viro pudim.",
+    3
+   ],
+   [
+    "Virei queridinha do café da manhã de quem malha.",
+    2
+   ],
+   [
+    "Os indígenas já me preparavam antes de as caravelas chegarem.",
+    1
+   ],
+   [
+    "Quem tenta me virar antes da hora acaba comendo farelo.",
+    1
+   ],
+   [
+    "Sou branca de nascença, mas com suco de beterraba eu fico cor-de-rosa.",
+    1
+   ],
+   [
+    "Não tenho miolo nem casca, mas roubei o lugar do pão em muita mesa.",
+    2
+   ],
+   [
+    "Solta, sou pozinho; no calor, eu me grudo sozinha e viro um disco.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Tapioca"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-cb-02",
+  "cat": "coisa",
+  "r": "Pastel de feira",
+  "ac": [
+   "Pastel",
+   "Pastéis",
+   "Pastéis de feira",
+   "Pastelzinho",
+   "Pastel de carne",
+   "Pastel frito",
+   "Pasteu"
+  ],
+  "tema": "comida do Brasil",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sábado de manhã, dá para me achar na rua só pelo nariz.",
+    1
+   ],
+   [
+    "Quando o assunto é cor, meu nome vira tom clarinho, de quarto de bebê.",
+    3
+   ],
+   [
+    "Tenho um xará português que é doce, de creme e muito chique.",
+    2
+   ],
+   [
+    "Já me acusaram de trazer mais vento do que recheio.",
+    3
+   ],
+   [
+    "Faço par com um copo de garapa moída na hora.",
+    3
+   ],
+   [
+    "Assim que encosto no óleo quente, minha pele se enche de bolhas.",
+    3
+   ],
+   [
+    "Meu recheio pelando castiga os apressados.",
+    1
+   ],
+   [
+    "Em casa, minhas bordas são fechadas com a pontinha do garfo.",
+    2
+   ],
+   [
+    "Tem gente que guarda para o fim o meu canto crocante, aquele sem recheio nenhum.",
+    1
+   ],
+   [
+    "Sou o prêmio de quem acordou cedo para comprar verdura.",
+    3
+   ],
+   [
+    "Saio num saquinho de papel que logo fica transparente.",
+    2
+   ],
+   [
+    "Minha massa passa no cilindro até ficar fininha.",
+    2
+   ],
+   [
+    "Muita receita põe um golinho de pinga na minha massa, para eu ficar sequinho.",
+    1
+   ],
+   [
+    "A minha primeira loja em Maringá abriu em 1962.",
+    2
+   ],
+   [
+    "Uma história muito contada me faz parente do rolinho primavera chinês.",
+    2
+   ],
+   [
+    "Imigrantes japoneses ajudaram a me espalhar por São Paulo.",
+    2
+   ],
+   [
+    "Mordida, vinagrete, mordida, vinagrete: comigo é nesse ritmo.",
+    1
+   ],
+   [
+    "De queijo ou de palmito? Comigo, a dúvida segura a fila.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Pastel_(culinária)"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-cb-03",
+  "cat": "coisa",
+  "r": "Barreado",
+  "ac": [
+   "O Barreado",
+   "Barreado de Morretes",
+   "Bareado",
+   "Barriado"
+  ],
+  "tema": "comida do Paraná",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Cozinho por tantas horas que dá tempo de dormir, acordar e sentir saudade.",
+    1
+   ],
+   [
+    "Minha tampa é vedada com uma massa de farinha, para o vapor não fugir.",
+    3
+   ],
+   [
+    "Em 2022, fui o centésimo produto do Brasil a ganhar indicação geográfica.",
+    2
+   ],
+   [
+    "Venho da mesma terra da bala de banana, no litoral paranaense.",
+    3
+   ],
+   [
+    "Tem gente que desce a Serra do Mar de trem só para almoçar comigo.",
+    3
+   ],
+   [
+    "No meu prato, a banana não é sobremesa: faz parte.",
+    2
+   ],
+   [
+    "Meu caldo quente cai na farinha de mandioca e vira pirão na hora.",
+    2
+   ],
+   [
+    "Antonina e Paranaguá me servem, mas quem leva a fama é uma cidade vizinha delas.",
+    3
+   ],
+   [
+    "Sou carne de boi que desfia sozinha, de tão macia.",
+    2
+   ],
+   [
+    "Fui comida de Carnaval, do tempo em que a festa se chamava entrudo.",
+    2
+   ],
+   [
+    "Quem passava a noite dançando fandango recuperava as forças comigo.",
+    2
+   ],
+   [
+    "A tradição liga minha receita aos portugueses dos Açores.",
+    1
+   ],
+   [
+    "Cominho e toucinho fazem parte da minha receita.",
+    1
+   ],
+   [
+    "Nos anos setenta, saí das festas e entrei no cardápio dos restaurantes.",
+    1
+   ],
+   [
+    "Podem me requentar quantas vezes quiserem: continuo gostoso.",
+    1
+   ],
+   [
+    "Não sou peixe nem camarão, mas a minha terra fica perto do mar.",
+    1
+   ],
+   [
+    "Quem almoça comigo pede logo uma rede.",
+    1
+   ],
+   [
+    "Muito brasileiro nunca ouviu falar de mim, e o paranaense acha isso um absurdo.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Barreado",
+   "https://www.parana.pr.gov.br/aen/Noticia/Barreado-e-o-12o-produto-paranaense-e-o-100o-do-Brasil-receber-Indicacao-Geografica",
+   "https://www.correiobraziliense.com.br/cbradar/o-prato-mais-tipico-do-parana-e-um-dos-trens-mais-bonitos-do-mundo-se-encontram-nessa-cidade-proxima-a-curitiba/"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-cb-04",
+  "cat": "coisa",
+  "r": "Pinhão",
+  "ac": [
+   "Pinhões",
+   "Pinhao",
+   "Semente da araucária",
+   "Pinhão cozido",
+   "Pinhão assado",
+   "Semente de araucária",
+   "Semente do pinheiro",
+   "Semente de pinheiro"
+  ],
+  "tema": "comida do Sul do Brasil",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nasço no alto, numa bola que pode chegar a cinco quilos. Cuidado com a cabeça!",
+    2
+   ],
+   [
+    "Sou a cara do inverno no Sul.",
+    1
+   ],
+   [
+    "A gralha-azul tem fama de me enterrar e esquecer onde.",
+    3
+   ],
+   [
+    "Tenho casca marrom, ponta fina e miolo clarinho.",
+    2
+   ],
+   [
+    "Passo um tempão na panela de pressão, só com água e sal.",
+    2
+   ],
+   [
+    "Lages, em Santa Catarina, faz uma festa só para mim.",
+    3
+   ],
+   [
+    "A árvore que me dá é símbolo do Paraná.",
+    3
+   ],
+   [
+    "Uns me abrem com a faca, outros com o dente, e sempre voa um para longe.",
+    1
+   ],
+   [
+    "No Paraná, minha venda só pode começar na data que o governo marca.",
+    2
+   ],
+   [
+    "Na sapecada, asso no chão, no fogo feito com os ramos secos da minha própria árvore.",
+    3
+   ],
+   [
+    "Já alimentava os indígenas do Sul muito antes de existir supermercado.",
+    1
+   ],
+   [
+    "No entrevero da serra catarinense, divido a panela com carne e linguiça.",
+    2
+   ],
+   [
+    "Uma explicação conhecida para o nome de Curitiba diz que lá havia muito de mim.",
+    2
+   ],
+   [
+    "Na oficina mecânica, meu xará é uma engrenagem que trabalha com a coroa.",
+    2
+   ],
+   [
+    "Na beira da estrada, sou vendido ao lado de uma panela fumegante.",
+    1
+   ],
+   [
+    "Cutia e papagaio gostam de mim tanto quanto a sua avó.",
+    1
+   ],
+   [
+    "Quem me come no sofá deixa um monte de casquinhas de lembrança.",
+    1
+   ],
+   [
+    "Festa junina no Sul sem mim parece que esqueceu alguma coisa.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Araucaria_angustifolia",
+   "https://www.parana.pr.gov.br/aen/Noticia/Fim-da-espera-temporada-do-pinhao-comeca-nesta-quarta-feira-em-todo-o-Parana",
+   "https://www.bemparana.com.br/noticias/parana/temporada-do-pinhao-comeca-nesta-quarta-15-em-todo-o-parana/",
+   "https://www.nsctotal.com.br/?p=7462967"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-cb-05",
+  "cat": "coisa",
+  "r": "Acarajé",
+  "ac": [
+   "Acaraje",
+   "Acarajés",
+   "Bolinho de acarajé",
+   "Acarajé da Bahia",
+   "Acarajé baiano"
+  ],
+  "tema": "comida da Bahia",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sou feito de feijão, mas ninguém me serve com arroz.",
+    2
+   ],
+   [
+    "Nado no azeite de dendê até ficar dourado.",
+    3
+   ],
+   [
+    "Minha vendedora usa saia rodada, turbante e colares.",
+    3
+   ],
+   [
+    "Comigo, quente não é temperatura: é pimenta.",
+    2
+   ],
+   [
+    "Vatapá e camarão seco moram dentro de mim.",
+    3
+   ],
+   [
+    "Meu nome vem do iorubá e fala de uma bola de fogo.",
+    2
+   ],
+   [
+    "Tenho um parente na Nigéria que aparece no café da manhã.",
+    1
+   ],
+   [
+    "Em 2005, o Iphan registrou como patrimônio o trabalho de quem me vende.",
+    2
+   ],
+   [
+    "Tenho um irmão feito da mesma massa, mas cozido no vapor em folha de bananeira.",
+    3
+   ],
+   [
+    "Antes de virar massa, meus grãos tomam um banho demorado e tiram a casca.",
+    2
+   ],
+   [
+    "Me abrem ao meio, como pão de lanche, para caber tudo.",
+    1
+   ],
+   [
+    "Minha receita atravessou o Atlântico e fez morada no Brasil.",
+    1
+   ],
+   [
+    "Turista valente me pede com tudo e passa a tarde bebendo água.",
+    1
+   ],
+   [
+    "Por fora sou casquinha; por dentro, uma fofura.",
+    1
+   ],
+   [
+    "Fim de tarde, praia e fila: é assim que me encontram em muita esquina.",
+    1
+   ],
+   [
+    "Cebola, sal e muito braço: minha massa é batida até ficar fofa.",
+    1
+   ],
+   [
+    "Minha vitrine é um tabuleiro, montado na calçada.",
+    2
+   ],
+   [
+    "Pareço com o falafel, meu colega árabe de grão-de-bico.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Acarajé",
+   "https://brasil61.com/n/oficio-das-baianas-de-acaraje-mantem-vivos-saberes-de-matriz-africana-transmitidos-entre-geracoes-cult260390"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-cb-06",
+  "cat": "coisa",
+  "r": "Farofa",
+  "ac": [
+   "Farofinha",
+   "Farofas",
+   "Farofa de bacon"
+  ],
+  "tema": "comida do Brasil",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sou seca por natureza, mas dou jeito em qualquer prato molhado.",
+    1
+   ],
+   [
+    "Conversar comigo na boca é um perigo para quem está na frente.",
+    2
+   ],
+   [
+    "Nasço da farinha de mandioca com manteiga, na frigideira.",
+    3
+   ],
+   [
+    "Carne assada no domingo sem mim? O cunhado reclama.",
+    1
+   ],
+   [
+    "Uns me querem com ovo, outros com banana, e a briga é boa.",
+    2
+   ],
+   [
+    "Em dezembro, ganho frutas secas e divido a família.",
+    2
+   ],
+   [
+    "Ventilador ligado é meu inimigo.",
+    2
+   ],
+   [
+    "Batizei uma festa de famosos da internet, em Fortaleza.",
+    3
+   ],
+   [
+    "Meu nome vem do quimbundo, língua de Angola.",
+    2
+   ],
+   [
+    "Na praia, quem leva comida de casa ganha apelido por minha causa.",
+    3
+   ],
+   [
+    "Vou dentro do peru antes de ir para a mesa.",
+    2
+   ],
+   [
+    "Pronta, no saquinho, eu quebro o galho, mas a da sogra é outra história.",
+    1
+   ],
+   [
+    "Nunca sou o prato principal e quase nunca sobro.",
+    1
+   ],
+   [
+    "Para quem nunca me viu, pareço serragem no prato.",
+    2
+   ],
+   [
+    "Comigo, o garfo passa vergonha e a colher resolve.",
+    1
+   ],
+   [
+    "No rock, sou apelido das bandas de cabelão dos anos oitenta.",
+    3
+   ],
+   [
+    "Sou companheira antiga de marmita de viagem e de piquenique.",
+    1
+   ],
+   [
+    "Ganho cor e sabor diferentes quando o dendê entra na panela.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Farofa",
+   "https://diariodonordeste.verdesmares.com.br/entretenimento/zoeira/farofa-da-gkay-movimenta-fortaleza-com-presenca-de-celebridades-e-shows-em-festa-de-3-dias-1.3167465",
+   "https://www.cnnbrasil.com.br/pop/celebridades/farofa-da-gkay-reune-polemicas-e-celebridades-em-tres-dias-de-festa-em-fortaleza/"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-cb-08",
+  "cat": "coisa",
+  "r": "Cuscuz",
+  "ac": [
+   "Cuzcuz",
+   "Cuscus",
+   "Cuscuz nordestino",
+   "Cuscuz paulista",
+   "Cuscuz de milho",
+   "Cuscuz marroquino",
+   "Couscous"
+  ],
+  "tema": "comida do Brasil",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Minha panela tem dois andares: a água fica embaixo, e eu, em cima.",
+    3
+   ],
+   [
+    "Nasci no norte da África e ganhei sotaque do Nordeste.",
+    3
+   ],
+   [
+    "No Marrocos, sou de sêmola de trigo e chego à mesa com legumes e carne.",
+    3
+   ],
+   [
+    "No Nordeste, sou amarelinho e amanheço com ovo, manteiga ou leite.",
+    3
+   ],
+   [
+    "Em São Paulo, saio da forma enfeitado com sardinha, ervilha e ovo cozido.",
+    3
+   ],
+   [
+    "Em 2020, entrei na lista de patrimônios da Unesco a pedido de quatro países.",
+    2
+   ],
+   [
+    "Não vou ao óleo nem à brasa: sou criado no vapor.",
+    2
+   ],
+   [
+    "Nas casas do Nordeste, meus flocos descansam molhados uns minutinhos antes do fogo.",
+    2
+   ],
+   [
+    "Escrever meu nome é um teste: cada um põe S e Z onde quer.",
+    1
+   ],
+   [
+    "Mudo de cara conforme o mapa: sou grão solto, montinho ou fatia enfeitada.",
+    2
+   ],
+   [
+    "Meu dia mundial é 19 de março, dia de São José.",
+    2
+   ],
+   [
+    "Esfarelo fácil, mas com manteiga eu me comporto.",
+    1
+   ],
+   [
+    "Sou barato, rápido e sustento até a hora do almoço.",
+    1
+   ],
+   [
+    "Já apareci numa peça de Gil Vicente, o pai do teatro português.",
+    1
+   ],
+   [
+    "Tem quem me ame com leite e quem ache isso um absurdo.",
+    1
+   ],
+   [
+    "Posso ser café da manhã na Paraíba e almoço em Casablanca.",
+    2
+   ],
+   [
+    "Em 2011, fiquei em terceiro lugar numa pesquisa sobre os pratos mais queridos da França.",
+    2
+   ],
+   [
+    "Sou mais velho do que o Brasil e continuo na mesa do café.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Cuscuz",
+   "https://www.aljazeera.com/news/2020/12/16/unesco-adds-couscous-to-list-of-intangible-world-heritage",
+   "https://www.africanews.com/2020/12/16/north-african-couscous-becomes-a-unesco-intangible-cultural-heritage",
+   "https://en.wikipedia.org/wiki/Couscous"
+  ],
+  "nota": ""
+ }
+]

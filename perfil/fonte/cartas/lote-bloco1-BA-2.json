@@ -1,0 +1,476 @@
+[
+ {
+  "id": "b1-ba-01",
+  "cat": "coisa",
+  "r": "Café",
+  "ac": [
+   "Cafezinho",
+   "Cafés",
+   "Café preto",
+   "Café coado",
+   "Café passado",
+   "Café expresso",
+   "Café espresso",
+   "Expresso",
+   "Espresso"
+  ],
+  "tema": "bebida",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Visita chegou sem avisar? Primeiro venho eu, depois a conversa.",
+    1
+   ],
+   [
+    "Já fiz muita gente largar o serviço por dez minutos.",
+    1
+   ],
+   [
+    "Amargo de nascença, aceito açúcar, leite e fofoca.",
+    1
+   ],
+   [
+    "Quem exagera comigo à noite acaba contando carneirinho.",
+    1
+   ],
+   [
+    "Bach compôs uma cantata bem-humorada por minha causa.",
+    1
+   ],
+   [
+    "Em muita repartição, moro numa garrafa térmica ao lado de copinhos de plástico.",
+    1
+   ],
+   [
+    "Conta a lenda que fui descoberto por causa de umas cabras agitadas, na Etiópia.",
+    2
+   ],
+   [
+    "Chamam minhas sementes de grãos, mas elas saem de uma frutinha vermelha.",
+    2
+   ],
+   [
+    "Desembarquei no Brasil em 1727, mas só deslanchei por aqui depois da Independência.",
+    2
+   ],
+   [
+    "Nos livros de História do Brasil, tenho um ciclo inteiro só meu.",
+    2
+   ],
+   [
+    "Na Itália, me servem em xicrinha de boneca e acabo em dois goles.",
+    3
+   ],
+   [
+    "Uma geada em julho de 1975 mudou a minha história no norte do Paraná.",
+    2
+   ],
+   [
+    "Tem gente que acredita ler o futuro na borra que deixo no fundo da xícara.",
+    3
+   ],
+   [
+    "Meu cheiro acorda a casa antes do despertador.",
+    2
+   ],
+   [
+    "Tem quem só responda ao bom-dia depois de me tomar.",
+    2
+   ],
+   [
+    "Dou nome a uma refeição inteira, mesmo quando nem apareço na mesa.",
+    3
+   ],
+   [
+    "Filtro de papel ou coador de pano: cada avó defende o seu jeito de me fazer.",
+    3
+   ],
+   [
+    "No balcão da padaria, um pingo de leite já me transforma em pingado.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Coffee",
+   "https://www.gazetadopovo.com.br/parana/geada-negra-inicio-transformacao-economia-parana/",
+   "https://www.parana.pr.gov.br/aen/Noticia/Ha-50-anos-geada-negra-marcava-fim-de-um-ciclo-e-diversificacao-da-economia-do-Parana",
+   "https://en.wikipedia.com/wiki/Coffee_cycle"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-ba-03",
+  "cat": "coisa",
+  "r": "Tereré",
+  "ac": [
+   "Tererê",
+   "Terere",
+   "Mate gelado",
+   "Tererê gelado"
+  ],
+  "tema": "bebida",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Com quarenta graus na sombra, viro o assunto mais importante da calçada.",
+    1
+   ],
+   [
+    "Circulo entre amigos, e furar a fila comigo dá discussão.",
+    1
+   ],
+   [
+    "Sou desculpa de estudante para passar a tarde inteira na varanda.",
+    1
+   ],
+   [
+    "A única vogal que entra no meu nome é a letra E.",
+    1
+   ],
+   [
+    "No sítio, costumo aparecer na sombra, no intervalo do serviço.",
+    1
+   ],
+   [
+    "Refresco a cabeça de muita gente sem precisar de piscina.",
+    1
+   ],
+   [
+    "Tenho um xará praiano, todo colorido, que enfeita cabelo.",
+    2
+   ],
+   [
+    "Falo guarani desde o berço.",
+    2
+   ],
+   [
+    "No Paraguai, tenho um dia nacional só meu, em fevereiro.",
+    2
+   ],
+   [
+    "Ervas de cheiro, dessas de quintal, costumam entrar na minha jarra.",
+    2
+   ],
+   [
+    "Em Campo Grande, apareço em praça, calçada e porta de casa, principalmente no calorão.",
+    2
+   ],
+   [
+    "Tem quem troque a minha água por suco de laranja, e os puristas suspiram.",
+    2
+   ],
+   [
+    "Meu copo tradicional é feito de chifre de boi.",
+    3
+   ],
+   [
+    "Saio de casa acompanhado de um garrafão térmico do tamanho de um bebê.",
+    2
+   ],
+   [
+    "Em 2020, a UNESCO me fez patrimônio da humanidade, para orgulho dos paraguaios.",
+    3
+   ],
+   [
+    "Meu primo gaúcho só anda pelando; eu não saio de casa sem gelo.",
+    3
+   ],
+   [
+    "Guampa cheia de erva, jarra suando de tão fria: pode puxar a cadeira.",
+    3
+   ],
+   [
+    "Em Ponta Porã, na fronteira, sou quase um documento de identidade.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Terer%C3%A9"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-ba-06",
+  "cat": "coisa",
+  "r": "Caipirinha",
+  "ac": [
+   "Caipirinhas",
+   "Caipira de limão",
+   "Caipirinha de limão",
+   "Caipira"
+  ],
+  "tema": "bebida",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sou doce e azeda ao mesmo tempo, mas ninguém me chama de indecisa.",
+    1
+   ],
+   [
+    "Menor de idade só me conhece de vista.",
+    1
+   ],
+   [
+    "Nasci simples e acabei em cardápio de hotel cinco estrelas.",
+    1
+   ],
+   [
+    "Meu nome faz estrangeiro enrolar a língua.",
+    1
+   ],
+   [
+    "Pela tradição, sou preparada no mesmo copo em que me servem.",
+    1
+   ],
+   [
+    "Quem vai dirigir me deixa para outro dia.",
+    1
+   ],
+   [
+    "Levo umas pancadinhas antes de ser servida, e sem elas não tenho graça.",
+    2
+   ],
+   [
+    "Dois dos meus ingredientes saem do mesmo canavial.",
+    2
+   ],
+   [
+    "Um decreto do governo brasileiro define a minha receita.",
+    2
+   ],
+   [
+    "Faço parte da lista oficial da associação internacional de bartenders.",
+    2
+   ],
+   [
+    "Meu primo cubano leva hortelã.",
+    2
+   ],
+   [
+    "Muito turista desembarca no Rio já perguntando por mim.",
+    2
+   ],
+   [
+    "Quem me faz com capricho tira o miolinho claro da fruta, para eu não amargar.",
+    2
+   ],
+   [
+    "Já me fizeram com morango, kiwi e maracujá, e a turma da tradição torceu o nariz.",
+    2
+   ],
+   [
+    "Com carinho, meu nome serve para chamar uma moça do interior.",
+    3
+   ],
+   [
+    "Com vodca no lugar da pinga, meu nome ganha um final com jeito de russo.",
+    3
+   ],
+   [
+    "Em sábado de feijoada, tenho lugar marcado na mesa.",
+    3
+   ],
+   [
+    "Fruta azeda em pedaços, açúcar, pilãozinho, gelo e cachaça: esta sou eu.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Caipirinha"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-ba-07",
+  "cat": "coisa",
+  "r": "Vinho",
+  "ac": [
+   "Vinho tinto",
+   "Vinhos",
+   "Vinho branco",
+   "Taça de vinho",
+   "Garrafa de vinho",
+   "Vinho rosé",
+   "Vinho suave"
+  ],
+  "tema": "bebida",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Gosto de descansar deitado, no escuro e no fresquinho.",
+    1
+   ],
+   [
+    "Uma gota minha na toalha clara acaba com o sossego da anfitriã.",
+    1
+   ],
+   [
+    "Tem gente que faz curso só para me escolher direito.",
+    1
+   ],
+   [
+    "Quanto mais velho, mais respeito me dão, e nem sempre eu mereço.",
+    1
+   ],
+   [
+    "Um museu alemão guarda um frasco meu lacrado desde a época dos romanos.",
+    1
+   ],
+   [
+    "Posso ser seco sem deixar de ser líquido.",
+    2
+   ],
+   [
+    "Na Geórgia, perto do mar Negro, já me faziam há uns oito mil anos.",
+    2
+   ],
+   [
+    "Tem profissional pago para me provar, fazer cara séria e cuspir.",
+    2
+   ],
+   [
+    "Queijo e eu somos um casal antigo.",
+    2
+   ],
+   [
+    "Esquecido aberto na cozinha, acabo temperando salada.",
+    2
+   ],
+   [
+    "Na festa junina do Sul, me servem quente, com cravo e canela.",
+    2
+   ],
+   [
+    "Na Serra Gaúcha, virei passeio para turista, com direito a foto.",
+    2
+   ],
+   [
+    "Fui de garrafão à mesa de muita família italiana do interior.",
+    2
+   ],
+   [
+    "Já me fizeram com os pés, e ninguém reclamou do serviço.",
+    3
+   ],
+   [
+    "Nas bodas de Caná, segundo a Bíblia, comecei a festa como água.",
+    3
+   ],
+   [
+    "Posso ser clarinho, rosado ou daquele vermelho escuro que mancha os dentes.",
+    3
+   ],
+   [
+    "Na falta de saca-rolhas, já tentaram me abrir até com sapato.",
+    3
+   ],
+   [
+    "Dioniso, na Grécia, e Baco, em Roma, eram os deuses encarregados de mim.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Wine",
+   "https://en.wikipedia.org/wiki/Speyer_wine_bottle",
+   "https://mymodernmet.com/oldest-unopened-bottle-wine-world/"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-ba-08",
+  "cat": "coisa",
+  "r": "Água de coco",
+  "ac": [
+   "Água de côco",
+   "Coco gelado",
+   "Coco verde",
+   "Água de coco verde",
+   "Água de coco gelada"
+  ],
+  "tema": "bebida",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Corredor de calçadão me procura no fim do treino.",
+    1
+   ],
+   [
+    "Pingo na barriga de quem me toma deitado na canga.",
+    1
+   ],
+   [
+    "Ninguém me espreme: é só furar e servir.",
+    3
+   ],
+   [
+    "Meu copo é redondo, não tem asa e não para em pé sozinho.",
+    2
+   ],
+   [
+    "Sou transparente, docinha e um tiquinho salgada.",
+    2
+   ],
+   [
+    "Nasci sem álcool, sem gás e sem rótulo nenhum.",
+    1
+   ],
+   [
+    "Tenho bastante potássio, e a banana que não fique com ciúme.",
+    1
+   ],
+   [
+    "Em caixinha, fui parar em cidade que nunca viu praia.",
+    1
+   ],
+   [
+    "Minha embalagem de nascença sabe boiar.",
+    2
+   ],
+   [
+    "Quanto mais madura fica a minha casa, menos sobra de mim lá dentro.",
+    2
+   ],
+   [
+    "Nas férias no Nordeste, apareço logo na primeira foto.",
+    2
+   ],
+   [
+    "Meu garçom trabalha de facão na mão, e ninguém se assusta.",
+    3
+   ],
+   [
+    "Venho com canudinho e vista para o mar.",
+    2
+   ],
+   [
+    "Passo meses guardada no alto de uma palmeira.",
+    3
+   ],
+   [
+    "Não sou leite: ele sai da polpa ralada, e eu já nasço pronta.",
+    3
+   ],
+   [
+    "Depois que acabo, tem quem mande partir o meu copo para raspar as paredes de colher.",
+    3
+   ],
+   [
+    "Minha casa é dura por fora e dá trabalho para abrir.",
+    2
+   ],
+   [
+    "Quiosque de praia sem mim é quase lanchonete comum.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Coconut_water"
+  ],
+  "nota": ""
+ }
+]

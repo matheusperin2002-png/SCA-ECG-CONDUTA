@@ -1,0 +1,560 @@
+[
+ {
+  "id": "b1-fr-02",
+  "cat": "coisa",
+  "r": "Abacaxi",
+  "ac": [
+   "Ananás",
+   "Ananas",
+   "Abacaxis"
+  ],
+  "tema": "fruta e tempero",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Tenho armadura por fora e doçura por dentro.",
+    1
+   ],
+   [
+    "Cristóvão Colombo me conheceu em 1493, na ilha de Guadalupe.",
+    1
+   ],
+   [
+    "Sou parente daquelas bromélias que enfeitam a sala.",
+    1
+   ],
+   [
+    "Nas Filipinas, a fibra da minha folha vira tecido de camisa fina.",
+    1
+   ],
+   [
+    "No mercado, tem quem me cheire por baixo e puxe uma folha para saber se estou no ponto.",
+    1
+   ],
+   [
+    "Pareço uma fruta só, mas sou um condomínio: um monte de frutinhas grudadas.",
+    2
+   ],
+   [
+    "Meu nome em inglês junta pinheiro com maçã, e não sou nem um nem outro.",
+    3
+   ],
+   [
+    "Depois de colhido, não amadureço mais. Não adianta me esperar na fruteira.",
+    2
+   ],
+   [
+    "Séculos atrás, houve quem me alugasse por uma noite para desfilar comigo, feito joia.",
+    2
+   ],
+   [
+    "Na Escócia, existe um prédio antigo com o telhado no meu formato.",
+    2
+   ],
+   [
+    "Comigo fresco, a gelatina não endurece de jeito nenhum.",
+    2
+   ],
+   [
+    "Quem exagera nas minhas rodelas fica com a língua ardendo. É a minha vingança.",
+    2
+   ],
+   [
+    "Sirvo para amaciar carne dura antes de ela ir para o fogo.",
+    2
+   ],
+   [
+    "Corte meu topo, plante na terra, e nasce outro igual a mim.",
+    2
+   ],
+   [
+    "Sou a fruta que usa coroa na cabeça e nem precisa de castelo.",
+    3
+   ],
+   [
+    "Num desenho animado, sou a casa de um sujeito amarelo no fundo do mar.",
+    3
+   ],
+   [
+    "No rodízio de carnes, chego no espeto, coberto de canela, e roubo a cena.",
+    3
+   ],
+   [
+    "No Brasil, quem pega um problemão diz que vai ter de me descascar.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Pineapple",
+   "https://www.historic-uk.com/CultureUK/King-Pineapple/"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-fr-03",
+  "cat": "coisa",
+  "r": "Melancia",
+  "ac": [
+   "Melancias",
+   "Melância"
+  ],
+  "tema": "fruta e tempero",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Quando chego à geladeira, alguém tem de sair para eu caber.",
+    2
+   ],
+   [
+    "No mercado, vou no colo, como criança com sono.",
+    1
+   ],
+   [
+    "Sou da família do pepino e da abóbora, mas nasci para a sobremesa.",
+    1
+   ],
+   [
+    "Vim da África, e o verão brasileiro me adotou.",
+    1
+   ],
+   [
+    "Uma só de mim dá para a família inteira, e cada um sai com a sua fatia.",
+    1
+   ],
+   [
+    "Em tumba egípcia de uns quatro mil anos, há uma fruta desenhada na bandeja que é a minha cara.",
+    1
+   ],
+   [
+    "Na estrada, sou vendida na carroceria do caminhão, no grito e na pechincha.",
+    2
+   ],
+   [
+    "Batem em mim com os dedos e escutam o som, feito médico com paciente.",
+    2
+   ],
+   [
+    "Mais de noventa por cento de mim é água.",
+    2
+   ],
+   [
+    "Cresço deitada no chão e fico com uma mancha amarela do lado em que dormi.",
+    2
+   ],
+   [
+    "Uma crença antiga diz que engolir minha semente faz nascer um pé na barriga.",
+    2
+   ],
+   [
+    "Comigo, cuspir virou esporte: há concurso para ver qual semente vai mais longe.",
+    2
+   ],
+   [
+    "Numa brincadeira de praia do Japão, tentam me acertar de olhos vendados.",
+    2
+   ],
+   [
+    "No Japão, há quem me faça crescer dentro de uma caixa para eu sair quadrada.",
+    3
+   ],
+   [
+    "Minha roupa é verde e listrada, e o recheio é vermelho com pintas pretas.",
+    3
+   ],
+   [
+    "Uma comilona dos gibis, de vestido amarelo, não resiste a mim.",
+    3
+   ],
+   [
+    "Para quem quer aparecer, o conselho debochado é me pendurar no pescoço.",
+    3
+   ],
+   [
+    "Em inglês, meu nome junta água com melão.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Watermelon",
+   "https://en.wikipedia.org/wiki/Square_watermelon",
+   "https://www.tokyoweekender.com/art_and_culture/japanese-culture/suikawari-smashing-watermelons/"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-fr-04",
+  "cat": "coisa",
+  "r": "Abacate",
+  "ac": [
+   "Abacates",
+   "Avocado"
+  ],
+  "tema": "fruta e tempero",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sou parente do louro e da canela.",
+    1
+   ],
+   [
+    "Num dia estou duro feito pedra; no outro, já passei do ponto.",
+    1
+   ],
+   [
+    "Minha flor abre primeiro como fêmea e, no dia seguinte, reabre como macho.",
+    1
+   ],
+   [
+    "Minha terra natal vai do México ao Peru.",
+    1
+   ],
+   [
+    "Há cientistas que dizem que bichos gigantes já extintos espalhavam a minha semente.",
+    1
+   ],
+   [
+    "Sou fruta gordinha, e os nutricionistas dizem que é gordura da boa.",
+    2
+   ],
+   [
+    "Tenho um caroço só, redondo e graúdo, bem no meio da barriga.",
+    2
+   ],
+   [
+    "Nunca amoleço no pé: só fico no ponto depois de colhido.",
+    2
+   ],
+   [
+    "Em inglês, já tive jacaré no apelido. Juro que não mordo.",
+    2
+   ],
+   [
+    "Uma variedade minha, famosa no mundo todo, leva o sobrenome de um carteiro americano.",
+    2
+   ],
+   [
+    "Depois de cortado, fico marrom depressa. Limão me ajuda a disfarçar.",
+    2
+   ],
+   [
+    "Muita gente já me passou no cabelo para dar brilho.",
+    2
+   ],
+   [
+    "Já virei moda em cafeteria chique, espalhado em cima do pão.",
+    2
+   ],
+   [
+    "No Brasil, me querem com açúcar; no México, com sal, limão e cebola.",
+    3
+   ],
+   [
+    "Meu caroço, espetado com palitos num copo d'água, vira experiência de escola.",
+    3
+   ],
+   [
+    "Batido no liquidificador, deixo a vitamina grossa e verdinha.",
+    3
+   ],
+   [
+    "Nos adesivos fofos, apareço em casal: uma metade tem o caroço, a outra tem o buraco.",
+    3
+   ],
+   [
+    "Sem mim, não existe guacamole.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Avocado"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-fr-05",
+  "cat": "coisa",
+  "r": "Jabuticaba",
+  "ac": [
+   "Jaboticaba",
+   "Jabuticabas",
+   "Jaboticabas"
+  ],
+  "tema": "fruta e tempero",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sou brasileira de nascença.",
+    1
+   ],
+   [
+    "Da semente até a primeira safra, meu pé pode levar de dez a vinte anos. Haja paciência!",
+    1
+   ],
+   [
+    "Viro geleia, licor e até vinho.",
+    1
+   ],
+   [
+    "No quintal, minha safra passa voando: quem bobeia perde para os passarinhos.",
+    1
+   ],
+   [
+    "Tenho casca escura e coração branco.",
+    1
+   ],
+   [
+    "Mancho roupa clara, e a mãe da criançada já fica de olho.",
+    1
+   ],
+   [
+    "Dou flor branca, tão juntinha que o tronco parece coberto de neve.",
+    2
+   ],
+   [
+    "Em muita casa, nem chego à cozinha: me comem ali mesmo, na sombra do quintal.",
+    2
+   ],
+   [
+    "Sou prima da pitanga e da goiaba.",
+    2
+   ],
+   [
+    "Sou apressada: três ou quatro dias depois de colhida, já posso fermentar.",
+    2
+   ],
+   [
+    "Meu pé tem versão em miniatura, no vaso, como bonsai.",
+    2
+   ],
+   [
+    "Meu pé aparece no brasão de Contagem, em Minas Gerais.",
+    2
+   ],
+   [
+    "Já fizeram até rodízio só de mim, com a turma comendo direto do pé.",
+    2
+   ],
+   [
+    "Nos livros do Sítio, Narizinho subia no meu pé, e o leitão esperava os caroços embaixo.",
+    2
+   ],
+   [
+    "Quem tem olhos grandes, redondos e bem pretos ouve que tem duas de mim no rosto.",
+    3
+   ],
+   [
+    "Nasço grudada no tronco, e não na ponta dos galhos.",
+    3
+   ],
+   [
+    "Quando uma regra esquisita só existe no Brasil, ganha o meu nome de apelido.",
+    3
+   ],
+   [
+    "Sou uma bolinha preta que estoura na boca, e a casca fica para trás.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Plinia_cauliflora",
+   "https://vermelho.org.br/2012/04/19/o-sitio-do-picapau-amarelo/",
+   "https://catracalivre.com.br/viagem-livre/rodizio-de-jabuticaba-e-atracao-de-parque-no-interior-de-sp/"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-fr-06",
+  "cat": "coisa",
+  "r": "Pimenta",
+  "ac": [
+   "Pimentas",
+   "Pimenta-malagueta",
+   "Pimenta malagueta",
+   "Pimenta ardida",
+   "Malagueta",
+   "Pimenta dedo-de-moça",
+   "Pimenta vermelha",
+   "Pimenta chili"
+  ],
+  "tema": "fruta e tempero",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "A botânica me chama de fruta, mas passo longe da sobremesa.",
+    1
+   ],
+   [
+    "Sou parente da batata, do tomate e da berinjela.",
+    1
+   ],
+   [
+    "Ajudo a manter elefante longe da roça. Com gente teimosa, não funciono.",
+    1
+   ],
+   [
+    "Astronautas já me plantaram e me colheram no espaço.",
+    1
+   ],
+   [
+    "Numa aposta entre primos, sempre tem um que me encara e se arrepende.",
+    1
+   ],
+   [
+    "Passarinho me come sem sentir nada. Já muito marmanjo chora.",
+    2
+   ],
+   [
+    "Não estou quente de verdade: só convenço a sua língua disso.",
+    2
+   ],
+   [
+    "Contra mim, água não resolve. Peça ajuda ao leite.",
+    2
+   ],
+   [
+    "Em inglês, um dos meus nomes soa igual a friozinho. Que ironia.",
+    2
+   ],
+   [
+    "Moro em vidrinho de azeite na mesa do restaurante, e cada gota conta.",
+    2
+   ],
+   [
+    "Tenho um primo grandão e manso, que vai recheado ao forno.",
+    2
+   ],
+   [
+    "Depois de me cortar, não coce o olho, nem com a mão já lavada.",
+    2
+   ],
+   [
+    "No cardápio, meu desenho ao lado do prato é um aviso.",
+    2
+   ],
+   [
+    "Nos olhos dos outros, dizem que sou refresco.",
+    3
+   ],
+   [
+    "Diz a crença que meu pé seca no vaso quando chega visita invejosa.",
+    3
+   ],
+   [
+    "Uma banda de rock da Califórnia me pôs no nome, no plural e pegando fogo.",
+    3
+   ],
+   [
+    "No diminutivo, fui apelido da cantora Elis Regina.",
+    3
+   ],
+   [
+    "Dennis, o menino loiro que enlouquece o vizinho, leva o meu diminutivo no nome.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Chili_pepper"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-fr-07",
+  "cat": "coisa",
+  "r": "Manga com leite",
+  "ac": [
+   "Leite com manga",
+   "Manga e leite",
+   "Misturar manga com leite",
+   "Manga com leite faz mal",
+   "Mistura de manga com leite",
+   "Comer manga com leite",
+   "Tomar leite com manga"
+  ],
+  "tema": "crença de cozinha",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Passei de avó para neto por gerações, sem ninguém pedir prova.",
+    1
+   ],
+   [
+    "São dois alimentos no meu nome, e nenhum deles é salgado.",
+    1
+   ],
+   [
+    "Na minha história, cada um sozinho é inocente. O problema era a amizade.",
+    1
+   ],
+   [
+    "Sou uma lenda de cozinha, e a ciência já me absolveu.",
+    1
+   ],
+   [
+    "A história mais contada sobre a minha origem volta ao tempo do Brasil colônia.",
+    1
+   ],
+   [
+    "Sou prima de outra crença famosa: a de não entrar na piscina depois do almoço.",
+    2
+   ],
+   [
+    "Se eu fosse verdade, toda lanchonete que faz vitamina estaria encrencada.",
+    2
+   ],
+   [
+    "Uma explicação popular diz que me inventaram para poupar uma das metades, que custava caro.",
+    2
+   ],
+   [
+    "Fui a desculpa perfeita da criança que não queria esvaziar o copo.",
+    2
+   ],
+   [
+    "A mousse feita com a minha metade doce desmente a lenda a cada colherada.",
+    2
+   ],
+   [
+    "Quem tem intolerância a uma das minhas metades me evita, e aí não é lenda.",
+    2
+   ],
+   [
+    "Os antigos me tratavam feito veneno. Os netos me pedem com canudo.",
+    2
+   ],
+   [
+    "Na Índia, uma versão minha com iogurte é bebida popular, servida geladinha.",
+    2
+   ],
+   [
+    "Metade de mim deixa fiapo no dente; a outra metade deixa bigode branco.",
+    3
+   ],
+   [
+    "Uma parte minha cai do pé, a outra sai da vaca. Juntas, assustamos muita avó.",
+    3
+   ],
+   [
+    "Batida no liquidificador, viro uma vitamina amarela e cremosa que dava pavor na bisavó.",
+    3
+   ],
+   [
+    "Dizia a lenda: lambuzou o queixo com a fruta do quintal, passe longe do copo da vaca.",
+    3
+   ],
+   [
+    "Junto um pedaço da camisa com aquilo que se põe no cereal.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://www.tuasaude.com/news/2026/12/09/manga-leite-faz-mal-origem-mito-atravessou-geracoes/"
+  ],
+  "nota": ""
+ }
+]

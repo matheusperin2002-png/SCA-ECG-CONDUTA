@@ -1,0 +1,192 @@
+[
+ {
+  "id": "b1-db-03",
+  "cat": "pessoa",
+  "r": "Os Smurfs",
+  "ac": [
+   "Smurfs",
+   "Smurf",
+   "Smurfes",
+   "Os Estrumpfes",
+   "Os Smurf",
+   "Estrumpfes",
+   "Estrunfes",
+   "Smurfis"
+  ],
+  "tema": "desenho animado",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nascemos na Bélgica, em 1958.",
+    1
+   ],
+   [
+    "Nosso nome surgiu à mesa, quando um desenhista esqueceu a palavra sal.",
+    1
+   ],
+   [
+    "Começamos como coadjuvantes no gibi de outros heróis.",
+    1
+   ],
+   [
+    "No original, em francês, nosso nome tem onze letras e só duas vogais.",
+    1
+   ],
+   [
+    "A maioria de nós tem uns cem anos, e pouca gente acredita.",
+    1
+   ],
+   [
+    "Em 2011, um povoado da Espanha se pintou da nossa cor.",
+    2
+   ],
+   [
+    "Nossa estatura se mede em maçãs: três, uma em cima da outra.",
+    2
+   ],
+   [
+    "Andamos sem camisa o ano inteiro, e ninguém repara.",
+    1
+   ],
+   [
+    "Estreamos na TV americana em 1981, pelo estúdio do Zé Colmeia.",
+    2
+   ],
+   [
+    "Nosso nome costuma entregar o jeito de cada um, do vaidoso ao ranzinza.",
+    2
+   ],
+   [
+    "Por muitos anos, só havia uma moça na nossa aldeia, e foi o inimigo que a criou.",
+    3
+   ],
+   [
+    "Num filme de 2011, fomos parar no meio de Nova York.",
+    2
+   ],
+   [
+    "No nosso jeito de falar, uma palavrinha só serve de verbo e de substantivo.",
+    2
+   ],
+   [
+    "Nosso chefe é o de barba branca e calça vermelha.",
+    3
+   ],
+   [
+    "Moramos em casas de cogumelo, no meio da floresta.",
+    3
+   ],
+   [
+    "O gato do nosso inimigo passa a vida sonhando em nos almoçar.",
+    2
+   ],
+   [
+    "Somos baixinhos e azuis, com gorro branco na cabeça.",
+    3
+   ],
+   [
+    "Gargamel é o nome do nosso inimigo.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/The_Smurfs",
+   "https://www.nbcnews.com/news/world/spanish-town-decides-stay-painted-smurf-blue-flna6c10722787",
+   "https://boingboing.net/2011/12/19/smurf-town-in-spain-votes-to-s.html"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-db-06",
+  "cat": "pessoa",
+  "r": "Mônica",
+  "ac": [
+   "Monica",
+   "Mônica da Turma da Mônica",
+   "A Mônica"
+  ],
+  "tema": "personagem de quadrinhos brasileira",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Estreei numa tira de jornal, em 1963.",
+    1
+   ],
+   [
+    "Cheguei como coadjuvante e acabei dando nome ao gibi inteiro.",
+    1
+   ],
+   [
+    "Ando descalça pela rua afora.",
+    1
+   ],
+   [
+    "Em 2007, virei embaixadora do Unicef.",
+    1
+   ],
+   [
+    "Meu guarda-roupa inteiro é um vestidinho vermelho.",
+    1
+   ],
+   [
+    "Fui inspirada numa menina de verdade, filha do meu criador.",
+    2
+   ],
+   [
+    "Em 2008, virei adolescente com traço de gibi japonês.",
+    2
+   ],
+   [
+    "Em 2013, o brinquedo de infância que inspirou o meu foi exposto num museu.",
+    2
+   ],
+   [
+    "Ganho de qualquer menino no braço, e não é porque eles deixam.",
+    2
+   ],
+   [
+    "Uma história minha, publicada em 2016, se chama Força.",
+    2
+   ],
+   [
+    "Meu bicho de pelúcia era amarelo nas primeiras tiras e depois mudou de cor.",
+    2
+   ],
+   [
+    "Vivo desfazendo os nós que os meninos dão no meu brinquedo.",
+    2
+   ],
+   [
+    "Minha melhor amiga esvazia qualquer geladeira, e ninguém sabe onde cabe tanta comida.",
+    2
+   ],
+   [
+    "Pode me chamar de tudo, menos de baixinha, gorducha e dentuça.",
+    3
+   ],
+   [
+    "Carrego um coelho encardido chamado Sansão.",
+    3
+   ],
+   [
+    "Dois vizinhos meus inventam planos contra mim e acabam de olho roxo.",
+    3
+   ],
+   [
+    "Meus dois dentes da frente aparecem até de boca fechada.",
+    3
+   ],
+   [
+    "Quem me provoca leva coelhada.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Monica_(Monica's_Gang)",
+   "https://en.wikipedia.org/wiki/Jimmy_Five"
+  ],
+  "nota": ""
+ }
+]

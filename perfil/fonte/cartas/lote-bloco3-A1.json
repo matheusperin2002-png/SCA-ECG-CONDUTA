@@ -1,0 +1,589 @@
+[
+ {
+  "id": "b3-001",
+  "cat": "coisa",
+  "r": "Leão",
+  "ac": [
+   "Leão",
+   "O leão",
+   "Leões",
+   "Leoa",
+   "Leãozinho",
+   "Lion",
+   "Leão africano"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Fico parado umas vinte horas por dia, e ninguém me chama de preguiçoso.",
+    1
+   ],
+   [
+    "Singapura leva o meu nome em sânscrito, e eu nunca vivi solto por lá.",
+    2
+   ],
+   [
+    "Me chamam de rei da selva, mas quase sempre moro na savana.",
+    3
+   ],
+   [
+    "Meus filhotes nascem de olhos fechados e cheios de pintas, que somem com o tempo.",
+    1
+   ],
+   [
+    "Minha voz pode ser ouvida a oito quilômetros de distância.",
+    2
+   ],
+   [
+    "No Brasil, quando chega a hora do imposto de renda, só se fala em mim.",
+    3
+   ],
+   [
+    "Já fui esculpido em portão, fonte, escadaria e brasão de família.",
+    1
+   ],
+   [
+    "Vivo em bando, coisa rara entre os meus parentes.",
+    2
+   ],
+   [
+    "Numa música da MPB que todo mundo conhece, me chamam pelo diminutivo.",
+    3
+   ],
+   [
+    "Lá em casa, são elas que costumam sair para buscar o jantar.",
+    1
+   ],
+   [
+    "Em O Mágico de Oz, sou o medroso da turma.",
+    2
+   ],
+   [
+    "Dou nome ao signo de quem nasce no começo de agosto.",
+    3
+   ],
+   [
+    "Brigo feio por território, e a vizinhança inteira escuta.",
+    1
+   ],
+   [
+    "A Esfinge do Egito tem o meu corpo e uma cabeça de gente.",
+    2
+   ],
+   [
+    "Abro os filmes de um famoso estúdio de cinema soltando a voz dentro de um aro dourado.",
+    3
+   ],
+   [
+    "Minha cauda termina num tufo de pelos escuros, feito pincel.",
+    2
+   ],
+   [
+    "Sou mascote de vários times de futebol, daqui e de fora.",
+    2
+   ],
+   [
+    "Todo mundo me imagina na África, mas um grupo meu vive solto na Índia.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Lion",
+   "https://en.wikipedia.org/wiki/Cultural_depictions_of_lions",
+   "https://www12.senado.leg.br/noticias/especiais/arquivo-s/senadores-usaram-o-leao-do-imposto-de-renda-para-criticar-a-ditadura-militar"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-002",
+  "cat": "coisa",
+  "r": "Tigre",
+  "ac": [
+   "Tigre",
+   "O tigre",
+   "Tigres",
+   "Tigresa",
+   "Tigre-de-bengala",
+   "Tigre siberiano",
+   "Tigre asiático",
+   "Tiger"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Prefiro viver sozinho e deixo cheiro nas árvores para avisar que ali tem dono.",
+    1
+   ],
+   [
+    "Se raspassem o meu pelo, o desenho continuaria na pele.",
+    2
+   ],
+   [
+    "Na caixa de Sucrilhos, uso lenço no pescoço e vivo animado.",
+    3
+   ],
+   [
+    "Em dia de calor, entro na água e fico de molho.",
+    1
+   ],
+   [
+    "Em 1988, fui o mascote das Olimpíadas de Seul.",
+    2
+   ],
+   [
+    "Tenho o nariz cor-de-rosa, e ninguém tem coragem de rir dele.",
+    1
+   ],
+   [
+    "Sou um gato enorme, laranja, de listras pretas.",
+    3
+   ],
+   [
+    "Uso um laranja bem chamativo, mas os cervos que eu caço não distinguem essa cor do verde.",
+    2
+   ],
+   [
+    "Sou o terceiro de uma fila famosa de doze.",
+    1
+   ],
+   [
+    "No cinema, atravessei o oceano num bote com um rapaz chamado Pi.",
+    3
+   ],
+   [
+    "Tenho uma mancha branca atrás de cada orelha.",
+    2
+   ],
+   [
+    "Muita gente me leva tatuado no braço para parecer valente.",
+    1
+   ],
+   [
+    "Na Ásia, já usaram máscara virada para trás para se proteger de mim.",
+    2
+   ],
+   [
+    "Sou o inimigo de Mogli e me chamo Shere Khan.",
+    3
+   ],
+   [
+    "Minha terra já foi da Índia até as neves da Sibéria.",
+    2
+   ],
+   [
+    "Sou melhor de susto do que de maratona.",
+    1
+   ],
+   [
+    "Em festa infantil, criança sai da pintura de rosto com a minha cara.",
+    2
+   ],
+   [
+    "Nas histórias do Ursinho Pooh, sou o amigo que pula usando o rabo como mola.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Tiger",
+   "https://en.wikipedia.org/wiki/Hodori",
+   "https://www.nationalgeographic.com/animals/article/animals-skin-colors-zebras-big-cats",
+   "https://www.livescience.com/why-are-tigers-orange"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-003",
+  "cat": "coisa",
+  "r": "Onça-pintada",
+  "ac": [
+   "Onça-pintada",
+   "Onça pintada",
+   "Onça",
+   "A onça",
+   "Onças",
+   "Jaguar",
+   "Jaguaretê",
+   "Onça do Pantanal",
+   "Pintada"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Moro perto de rio, sempre que posso, e nado sem medo.",
+    1
+   ],
+   [
+    "Estou no verso da nota de cinquenta reais.",
+    3
+   ],
+   [
+    "Meus filhotes ficam com a mãe por até dois anos.",
+    1
+   ],
+   [
+    "Minha mordida fura até casco de tartaruga.",
+    2
+   ],
+   [
+    "Quem finge que ajuda e só apronta com você é chamado de meu amigo.",
+    3
+   ],
+   [
+    "Apareço em muita história de pescador, cada vez mais perto do barco.",
+    1
+   ],
+   [
+    "Posso nascer toda preta e continuo sendo da mesma espécie.",
+    2
+   ],
+   [
+    "Em 2015, virei a mascote do Time Brasil, com o nome de Ginga.",
+    2
+   ],
+   [
+    "Virei estampa de blusa, sapato, bolsa e até capa de sofá.",
+    1
+   ],
+   [
+    "O povo avisa: não me cutuque com vara curta.",
+    3
+   ],
+   [
+    "Capivara, peixe e jacaré cabem no meu cardápio.",
+    2
+   ],
+   [
+    "Uma cidade dos Campos Gerais do Paraná tem nome tupi que fala de um rio e de mim.",
+    2
+   ],
+   [
+    "Subo em árvore e chego de mansinho na hora de caçar.",
+    1
+   ],
+   [
+    "Em inglês, tenho nome de carro de luxo.",
+    3
+   ],
+   [
+    "Tenho o rabo mais curto entre os grandes felinos.",
+    2
+   ],
+   [
+    "Entre os astecas, havia uma tropa de guerreiros com o meu nome.",
+    2
+   ],
+   [
+    "Pareço o leopardo, mas dentro das minhas manchas há pontinhos.",
+    3
+   ],
+   [
+    "Quem perde a paciência de vez fica igual a mim, segundo o povo.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Jaguar",
+   "https://www.bcb.gov.br/novasnotas/nota-50-reais.html",
+   "https://pt.wikipedia.org/wiki/Jaguaria%C3%ADva",
+   "https://www.gazetaesportiva.com/?p=880733",
+   "https://en.wikipedia.org/wiki/P%C3%A9ricles_(cartoonist)",
+   "https://oantagonista.com.br/ladooa/entretenimento/a-onca-de-mais-de-150-kg-que-usa-mordida-poderosa-e-emboscada-silenciosa-para-dominar-florestas-rios-e-margens-isoladas/"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-004",
+  "cat": "coisa",
+  "r": "Elefante",
+  "ac": [
+   "Elefante",
+   "O elefante",
+   "Elefantes",
+   "Elefanta",
+   "Aliá",
+   "Elefante africano",
+   "Elefante asiático",
+   "Elefante indiano",
+   "Elephant",
+   "Elefoa",
+   "Elefantinho"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Nunca dei um pulo na vida, nem de alegria.",
+    1
+   ],
+   [
+    "Atravessei os Alpes com o general Aníbal, a caminho de enfrentar Roma.",
+    2
+   ],
+   [
+    "Obra cara que não serve para nada leva o meu nome, pintado de branco.",
+    3
+   ],
+   [
+    "Na minha família, quem manda costuma ser a avó.",
+    1
+   ],
+   [
+    "Minha gravidez pode chegar perto de dois anos.",
+    2
+   ],
+   [
+    "Em desenho animado, basta um ratinho para eu subir na cadeira.",
+    3
+   ],
+   [
+    "Tomo banho de lama e termino com uma nuvem de poeira nas costas.",
+    1
+   ],
+   [
+    "No xadrez antigo, a peça que deu origem ao bispo era eu.",
+    2
+   ],
+   [
+    "Quem não esquece nada ouve que tem a minha memória.",
+    3
+   ],
+   [
+    "Sou vegetariano e passo boa parte do dia comendo.",
+    1
+   ],
+   [
+    "Nado bem e já venho de fábrica com o meu próprio snorkel.",
+    2
+   ],
+   [
+    "Numa cantiga de excursão, vou me multiplicando e perturbando todo mundo.",
+    3
+   ],
+   [
+    "O peixe-boi é um dos meus parentes mais próximos, acredite.",
+    2
+   ],
+   [
+    "Troco de dentes várias vezes ao longo da vida.",
+    1
+   ],
+   [
+    "Numa fábula famosa, cegos me apalpam, e cada um imagina uma coisa diferente.",
+    2
+   ],
+   [
+    "Num desenho da Disney, um filhote da minha família sai voando.",
+    3
+   ],
+   [
+    "Ando quase na ponta dos pés, apoiado numa almofada de gordura.",
+    2
+   ],
+   [
+    "Há quem me ponha na estante, de costas para a porta, acreditando que chamo dinheiro.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Elephant",
+   "https://en.wikipedia.org/wiki/Bishop_(chess)"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-005",
+  "cat": "coisa",
+  "r": "Girafa",
+  "ac": [
+   "Girafa",
+   "A girafa",
+   "Girafas",
+   "Girafinha",
+   "Giraffe",
+   "Jirafa"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Passo a vida de cabeça erguida, e não é por orgulho.",
+    1
+   ],
+   [
+    "Minha língua é escura e tem uns quarenta e cinco centímetros.",
+    2
+   ],
+   [
+    "Se eu usasse cachecol, a vovó gastaria uma dúzia de novelos.",
+    3
+   ],
+   [
+    "Meu sono é curto e picado, quase sempre de noite.",
+    1
+   ],
+   [
+    "Para beber água do chão, preciso abrir as pernas ou dobrar os joelhos.",
+    2
+   ],
+   [
+    "Tenho fama de muda, mas já me gravaram cantarolando de noite.",
+    1
+   ],
+   [
+    "Em quarto de criança, viro régua de parede para medir quem cresceu.",
+    3
+   ],
+   [
+    "Em 1414, cheguei à China e me compararam a um bicho da mitologia.",
+    2
+   ],
+   [
+    "Meu parto é em pé, e o bebê chega ao mundo levando um tombo.",
+    1
+   ],
+   [
+    "Meu pescoço não tem osso a mais: cada osso é que é comprido demais.",
+    2
+   ],
+   [
+    "Macho ou fêmea, levo na cabeça uns chifrinhos cobertos de pele.",
+    2
+   ],
+   [
+    "Meu coice é respeitado até por bicho de dente grande.",
+    1
+   ],
+   [
+    "Gente muito alta já cansou de ouvir o meu nome como apelido.",
+    3
+   ],
+   [
+    "Virei mordedor famoso, na boca dos bebês desde 1961.",
+    2
+   ],
+   [
+    "Enxergo longe e fico sabendo da novidade antes dos vizinhos.",
+    1
+   ],
+   [
+    "Meu recém-nascido já tem a altura de um homem adulto.",
+    2
+   ],
+   [
+    "Pescoço comprido, pernas compridas e manchas marrons: sou fácil de achar no zoológico.",
+    3
+   ],
+   [
+    "Tenho uma constelação cujo nome em latim junta camelo com leopardo.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Giraffe"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-006",
+  "cat": "coisa",
+  "r": "Zebra",
+  "ac": [
+   "Zebra",
+   "A zebra",
+   "Zebras",
+   "Zebrinha"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Durmo em pé de dia e deitada de noite.",
+    1
+   ],
+   [
+    "Já pintaram listras como as minhas no gado, para as moscas incomodarem menos.",
+    2
+   ],
+   [
+    "Quando o time pequeno vence o grande, logo alguém grita o meu nome.",
+    3
+   ],
+   [
+    "Uma hora depois de nascer, já consigo correr.",
+    1
+   ],
+   [
+    "Minha pele é preta por baixo do pelo.",
+    2
+   ],
+   [
+    "Pareço um cavalo que saiu de casa de pijama.",
+    3
+   ],
+   [
+    "Meu chamado lembra um latido, e não sou cachorro.",
+    1
+   ],
+   [
+    "Quem usa camisa listrada de preto e branco sempre ouve piada comigo.",
+    2
+   ],
+   [
+    "Nos filmes Madagascar, sou a listrada da turma.",
+    3
+   ],
+   [
+    "Em safári, apareço logo nas primeiras fotos.",
+    1
+   ],
+   [
+    "Sou o animal nacional de Botsuana.",
+    2
+   ],
+   [
+    "Em inglês, a faixa de pedestre leva o meu nome.",
+    3
+   ],
+   [
+    "Vivo em família: um macho, algumas fêmeas e a criançada.",
+    1
+   ],
+   [
+    "Na Inglaterra, o zoólogo Walter Rothschild me treinou para puxar carruagem.",
+    2
+   ],
+   [
+    "Listras pretas no branco ou brancas no preto? A pergunta me persegue.",
+    3
+   ],
+   [
+    "Não existem duas de mim com o mesmo desenho no corpo.",
+    2
+   ],
+   [
+    "Quando bebê, sou marrom e branca; a cor de gente grande vem depois.",
+    2
+   ],
+   [
+    "Sou prima do cavalo, mas nunca conseguiram me domesticar por completo.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Zebra",
+   "https://en.wikipedia.org/wiki/La_Paz_traffic_zebras",
+   "https://www.kyoto-u.ac.jp/en/news/2025-10-29",
+   "https://www.nationalgeographic.com/animals/article/animals-skin-colors-zebras-big-cats"
+  ],
+  "nota": ""
+ }
+]

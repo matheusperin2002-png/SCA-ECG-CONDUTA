@@ -1,0 +1,588 @@
+[
+ {
+  "id": "b3-145",
+  "cat": "coisa",
+  "r": "Guarda-chuva",
+  "ac": [
+   "guarda-chuva",
+   "guarda chuva",
+   "guarda-chuvas",
+   "guarda chuvas",
+   "guardachuva",
+   "sombrinha",
+   "sombrinhas",
+   "chapéu de chuva",
+   "guarda-chuvinha"
+  ],
+  "tema": "objeto do dia a dia",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Passo meses esquecido atrás da porta e, de repente, todo mundo me procura.",
+    1
+   ],
+   [
+    "Vivo ficando para trás em ônibus, banco de igreja e sala de espera.",
+    2
+   ],
+   [
+    "Vento forte me vira do avesso no meio da rua e acaba com a minha elegância.",
+    3
+   ],
+   [
+    "Saio seco de casa e volto pingando.",
+    1
+   ],
+   [
+    "Comecei a carreira protegendo gente importante do sol, bem antes do emprego que me deu fama.",
+    2
+   ],
+   [
+    "Muita gente acredita que dá azar me abrir dentro de casa.",
+    3
+   ],
+   [
+    "Tenho esqueleto, mas não tenho osso.",
+    1
+   ],
+   [
+    "Em Londres, um homem encarou críticas e zombaria em público por me levar sempre com ele.",
+    2
+   ],
+   [
+    "Uma babá mágica do cinema viaja pelos ares agarrada em mim.",
+    3
+   ],
+   [
+    "Quem me pega emprestado quase nunca lembra de devolver.",
+    1
+   ],
+   [
+    "Já fui objeto de aluguel, para socorrer quem foi pego pelo temporal.",
+    2
+   ],
+   [
+    "Meu nome em inglês virou sucesso na voz de Rihanna.",
+    3
+   ],
+   [
+    "Abro e fecho o dia todo sem ser porta nem loja.",
+    1
+   ],
+   [
+    "Quando o céu desaba, a calçada vira disputa de quem me levanta mais alto.",
+    2
+   ],
+   [
+    "Casal apaixonado divide um de mim, e sempre sobra um ombro molhado.",
+    3
+   ],
+   [
+    "Se me levam, o dia fica lindo; se me deixam em casa, já viu.",
+    1
+   ],
+   [
+    "O Pinguim, vilão do Batman, anda armado comigo.",
+    2
+   ],
+   [
+    "Minha versão pequena e colorida é parceira de quem dança frevo.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Umbrella",
+   "https://pt.wikipedia.org/wiki/Guarda-chuva",
+   "https://en.wikipedia.org/wiki/Umbrella_(song)",
+   "https://www.nippon.com/en/japan-data/h00412/nearly-half-of-cash-reported-lost-in-tokyo-handed-in-to-police.html"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-146",
+  "cat": "coisa",
+  "r": "Geladeira",
+  "ac": [
+   "geladeira",
+   "geladeiras",
+   "refrigerador",
+   "refrigeradores",
+   "frigorífico",
+   "geladeirinha",
+   "geladeira duplex",
+   "geladeira da cozinha"
+  ],
+  "tema": "objeto do dia a dia",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Tem gente que me visita sem precisar de nada, só para dar uma olhadinha.",
+    1
+   ],
+   [
+    "Antes de eu chegar ao sítio, muita carne era guardada na banha, dentro da lata.",
+    2
+   ],
+   [
+    "Em outros tempos, um pinguim de louça morava na minha cabeça.",
+    3
+   ],
+   [
+    "Passo a noite resmungando baixinho, e ninguém se importa.",
+    1
+   ],
+   [
+    "Depois de aposentada, já virei biblioteca de rua em mais de uma cidade brasileira.",
+    2
+   ],
+   [
+    "Dentro de mim, pote de sorvete quase sempre guarda feijão.",
+    3
+   ],
+   [
+    "Já me vesti de azul, amarelo, vermelho e marrom, além do branco de sempre.",
+    1
+   ],
+   [
+    "Antes de mim, tinha casa que comprava gelo em barra.",
+    2
+   ],
+   [
+    "Minha luz se apaga quando a porta fecha, e criança vive tentando conferir.",
+    3
+   ],
+   [
+    "Sou a primeira parada de quem chega da escola com fome.",
+    1
+   ],
+   [
+    "Na gíria, juiz de futebol que erra feio vai passar um tempo em mim.",
+    2
+   ],
+   [
+    "Na minha porta moram ímã de pizzaria, conta a pagar e desenho de criança.",
+    3
+   ],
+   [
+    "Quando falta energia, a casa inteira se preocupa comigo.",
+    1
+   ],
+   [
+    "Nas minhas costas quentes, muita família já secou tênis e meia.",
+    2
+   ],
+   [
+    "Coleciono sachê de ketchup e meio limão ressecado.",
+    3
+   ],
+   [
+    "Sou grande, pesada e dou trabalho em dia de mudança.",
+    1
+   ],
+   [
+    "Tomate, banana e pão: muita gente jura que não devia deixar comigo.",
+    2
+   ],
+   [
+    "Quem divide a casa com amigos escreve o próprio nome no que deixa comigo.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Refrigerator"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-147",
+  "cat": "coisa",
+  "r": "Controle remoto",
+  "ac": [
+   "controle remoto",
+   "controles remotos",
+   "controle",
+   "controle da tv",
+   "controle da televisão",
+   "controle de tv",
+   "controle da tevê",
+   "controle remoto da tv",
+   "controle remoto da televisão",
+   "telecomando",
+   "controle remoto da tevê"
+  ],
+  "tema": "objeto do dia a dia",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Quem fica comigo manda na sala.",
+    1
+   ],
+   [
+    "Em 1950, ganhei uma versão com fio chamada, em inglês, Ossos Preguiçosos.",
+    2
+   ],
+   [
+    "Tente me tirar da mão do vô que cochila: ele acorda e jura que estava assistindo.",
+    3
+   ],
+   [
+    "Passam o dia me apontando, e ninguém acha falta de educação.",
+    1
+   ],
+   [
+    "Em 1955, uma versão minha usava um facho de luz, e qualquer outra luz podia confundir tudo.",
+    2
+   ],
+   [
+    "Quando começo a falhar, levo tapinha, e alguém gira as minhas pilhas.",
+    3
+   ],
+   [
+    "Costumo ter números, mas não faço conta nem ligação.",
+    1
+   ],
+   [
+    "Em 1956, eu dava ordens com um som agudo demais para o ouvido humano.",
+    2
+   ],
+   [
+    "Antes de mim, quem fazia o meu trabalho era o filho caçula, levantando do sofá.",
+    3
+   ],
+   [
+    "Vivo mudando de mão e quase nunca saio de casa.",
+    1
+   ],
+   [
+    "Aponte-me para a câmera do celular e aperte: pode aparecer uma luz que o olho não vê.",
+    2
+   ],
+   [
+    "Por minha causa, muita gente passa a noite pulando de canal e não assiste a nada.",
+    3
+   ],
+   [
+    "Funciono de longe, sem gritar.",
+    1
+   ],
+   [
+    "Em muita casa, uso capinha de plástico para não gastar os botões.",
+    2
+   ],
+   [
+    "Aumento o volume da novela sem ninguém sair do lugar.",
+    3
+   ],
+   [
+    "Tenho botão que ninguém da casa sabe para que serve.",
+    2
+   ],
+   [
+    "Tenho um primo que abre o portão e outro que esfria o quarto.",
+    2
+   ],
+   [
+    "Nos anos oitenta, Steve Wozniak, da Apple, abriu uma empresa para eu mandar em vários aparelhos.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Remote_control"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-148",
+  "cat": "coisa",
+  "r": "Chinelo",
+  "ac": [
+   "chinelo",
+   "chinelos",
+   "chinela",
+   "chinelas",
+   "sandália de dedo",
+   "sandália de borracha",
+   "par de chinelos",
+   "chinelinho",
+   "chinelão"
+  ],
+  "tema": "objeto do dia a dia",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Quando entro em cena, é sinal de que o expediente acabou.",
+    1
+   ],
+   [
+    "Em inglês, meu nome lembra o barulhinho que faço quando alguém anda comigo.",
+    2
+   ],
+   [
+    "Quando a mãe se abaixa para me pegar, a criança já sumiu no quintal.",
+    3
+   ],
+   [
+    "Vivo em dupla: sozinho, não levo ninguém longe.",
+    1
+   ],
+   [
+    "Os russos me chamam de uma palavra que quer dizer vietnamita.",
+    2
+   ],
+   [
+    "Diz a crença popular que não posso ficar no chão de sola para cima.",
+    3
+   ],
+   [
+    "Tenho parentes feitos de papiro no Egito Antigo.",
+    1
+   ],
+   [
+    "Em restaurante chique, posso ser barrado na porta.",
+    2
+   ],
+   [
+    "Na pelada de rua, dois de mim viram trave.",
+    3
+   ],
+   [
+    "Tem marca tão famosa que muita gente até esquece o meu nome de verdade.",
+    1
+   ],
+   [
+    "Volto da praia cheio de areia e deixo rastro pela casa.",
+    2
+   ],
+   [
+    "Minha tira arrebenta, e tem gente que me salva com um prego.",
+    3
+   ],
+   [
+    "Com meia, divido opiniões.",
+    1
+   ],
+   [
+    "Em casa japonesa, pode haver um par de mim só para entrar no banheiro.",
+    2
+   ],
+   [
+    "Na expressão popular, quem ganha de lavada bota o adversário em mim.",
+    3
+   ],
+   [
+    "Comigo, ninguém deveria dirigir nem subir escada correndo.",
+    2
+   ],
+   [
+    "Em festa de casamento, apareço na hora em que o salto começa a doer.",
+    2
+   ],
+   [
+    "Sou a arma mais rápida da casa contra barata.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Flip-flops",
+   "https://pt.wikipedia.org/wiki/Chinelo"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-149",
+  "cat": "coisa",
+  "r": "Espelho",
+  "ac": [
+   "espelho",
+   "espelhos",
+   "espelhinho",
+   "espelhão",
+   "espelho meu",
+   "espelho mágico"
+  ],
+  "tema": "objeto do dia a dia",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Passo a vida copiando os outros e nunca levei zero.",
+    1
+   ],
+   [
+    "Antes de eu existir, a pessoa se via na água parada do lago.",
+    2
+   ],
+   [
+    "Uma rainha de conto de fadas me perguntava quem era a mais bela.",
+    3
+   ],
+   [
+    "Digo a verdade sem abrir a boca.",
+    1
+   ],
+   [
+    "Falam que troco a direita pela esquerda, mas o que eu troco é a frente pelo fundo.",
+    2
+   ],
+   [
+    "Se me quebram, a crença popular cobra sete anos de azar.",
+    3
+   ],
+   [
+    "Sem luz, não sirvo para nada.",
+    1
+   ],
+   [
+    "Motorista que esquece de mim muda de faixa no susto.",
+    2
+   ],
+   [
+    "Vampiro de cinema passa na minha frente e não aparece ninguém.",
+    3
+   ],
+   [
+    "Sou frio, liso e detesto dedo engordurado.",
+    1
+   ],
+   [
+    "Bebê costuma levar cerca de um ano e meio para entender quem está em mim.",
+    2
+   ],
+   [
+    "No provador da loja, todo mundo dá uma voltinha na minha frente.",
+    3
+   ],
+   [
+    "Faço um quartinho parecer maior do que é.",
+    1
+   ],
+   [
+    "Veneza guardou por muito tempo o segredo de um jeito de me fabricar.",
+    2
+   ],
+   [
+    "Quem acorda descabelado se assusta comigo, mas a culpa não é minha.",
+    1
+   ],
+   [
+    "Banho quente me deixa cego por alguns minutos.",
+    2
+   ],
+   [
+    "Em sala de balé, costumo cobrir uma parede inteira.",
+    2
+   ],
+   [
+    "No elevador, ajudo quem usa cadeira de rodas a sair de ré.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Mirror"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-150",
+  "cat": "coisa",
+  "r": "Bicicleta",
+  "ac": [
+   "bicicleta",
+   "bicicletas",
+   "bike",
+   "bikes",
+   "magrela",
+   "bicicletinha",
+   "bici",
+   "bicicreta",
+   "bicleta",
+   "baique"
+  ],
+  "tema": "objeto do dia a dia",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Fico de pé enquanto ando; parada, preciso de apoio.",
+    1
+   ],
+   [
+    "Em 1817, um alemão me apresentou sem pedal: o jeito era empurrar o chão com os pés.",
+    2
+   ],
+   [
+    "Virei comparação para tudo o que a gente aprende e nunca mais esquece.",
+    3
+   ],
+   [
+    "Já entreguei pão, jornal e carta.",
+    1
+   ],
+   [
+    "Os irmãos Wright viviam de me fabricar e vender antes de voar.",
+    2
+   ],
+   [
+    "No futebol, dou nome ao chute de costas com os pés no ar.",
+    3
+   ],
+   [
+    "Quem leva tombo comigo quase sempre volta a subir no mesmo dia.",
+    1
+   ],
+   [
+    "Uma líder do voto feminino nos Estados Unidos disse que fiz muito pela liberdade das mulheres.",
+    2
+   ],
+   [
+    "Passei voando diante da lua com um extraterrestre na cestinha.",
+    3
+   ],
+   [
+    "Já fui sonho de Natal de muita criança.",
+    1
+   ],
+   [
+    "Um modelo chinês meu, feito aos milhões, se chama Pombo Voador.",
+    2
+   ],
+   [
+    "Muita criança me conhece com duas rodinhas extras, que um dia alguém tira.",
+    3
+   ],
+   [
+    "Na subida, reclamam de mim; na descida, me adoram.",
+    1
+   ],
+   [
+    "Carta de baralho presa nos meus raios me fazia roncar feito moto.",
+    2
+   ],
+   [
+    "Minha corrente adora sujar a barra da calça.",
+    3
+   ],
+   [
+    "Tenho faixa só minha em muita cidade, e moto vive invadindo.",
+    2
+   ],
+   [
+    "Tenho uma parente de academia que não sai do lugar.",
+    2
+   ],
+   [
+    "A banda Queen me pôs no título de uma música.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Bicycle",
+   "https://pt.wikipedia.org/wiki/Bicicleta"
+  ],
+  "nota": ""
+ }
+]

@@ -1,0 +1,670 @@
+[
+ {
+  "id": "b1-ca-01",
+  "cat": "coisa",
+  "r": "Lasanha",
+  "ac": [
+   "Lazanha",
+   "Lasagna",
+   "Lasanha à bolonhesa",
+   "Lasagne",
+   "Lasanhas",
+   "Lasanha bolonhesa"
+  ],
+  "tema": "comida do mundo",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Quem chega atrasado ao almoço raspa o que sobrou de mim na travessa.",
+    1
+   ],
+   [
+    "Demoro para ficar pronta e sumo em dez minutos.",
+    1
+   ],
+   [
+    "Todo mundo disputa o meu canto mais tostadinho.",
+    1
+   ],
+   [
+    "Quem me faz em casa costuma sujar a pia inteira.",
+    1
+   ],
+   [
+    "Peço forno grande e família com fome.",
+    1
+   ],
+   [
+    "Inteira, sou uma beleza; na hora de servir, desmorono.",
+    1
+   ],
+   [
+    "Sou uma massa que ninguém enrola no garfo.",
+    2
+   ],
+   [
+    "Congelada, já salvei o jantar de muito estudante.",
+    2
+   ],
+   [
+    "Tem gente que troca a minha massa por fatias de berinjela ou de abobrinha.",
+    2
+   ],
+   [
+    "Tem cidade italiana que me faz com massa verde, de espinafre.",
+    2
+   ],
+   [
+    "Minha receita mais antiga é do começo do século 14, quando a Itália nem conhecia o tomate.",
+    2
+   ],
+   [
+    "Uma das teorias liga meu nome a uma palavra dos antigos romanos para panela.",
+    2
+   ],
+   [
+    "No Brasil, presunto e queijo entraram em mim e nunca mais saíram.",
+    2
+   ],
+   [
+    "Em Nápoles, na Itália, sou prato de Carnaval.",
+    2
+   ],
+   [
+    "O gato laranja mais preguiçoso dos quadrinhos é louco por mim.",
+    3
+   ],
+   [
+    "Massa, molho, queijo; massa, molho, queijo; e forno.",
+    3
+   ],
+   [
+    "Sou um prédio de comer: cada andar é de massa, e a cobertura é de queijo gratinado.",
+    3
+   ],
+   [
+    "Molho branco e molho vermelho fazem as pazes entre as minhas camadas de massa.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Lasagna"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-ca-02",
+  "cat": "coisa",
+  "r": "Chocolate",
+  "ac": [
+   "Barra de chocolate",
+   "Xocolate",
+   "Chocolate ao leite",
+   "Chocolates",
+   "Chocolate em barra"
+  ],
+  "tema": "comida do mundo",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sirvo de presente, de desculpa e de pedido de perdão.",
+    1
+   ],
+   [
+    "Quem diz que vai comer só um pedacinho de mim quase nunca cumpre.",
+    1
+   ],
+   [
+    "Tem quem me esconda no armário para não dividir com ninguém.",
+    1
+   ],
+   [
+    "Esquecido no carro em dia de sol, viro um desastre.",
+    1
+   ],
+   [
+    "Em comédia romântica, sou o remédio oficial para coração partido.",
+    1
+   ],
+   [
+    "Combino com morango, com laranja e até com pimenta.",
+    1
+   ],
+   [
+    "Posso ser dado a muita gente, mas nunca ao cachorro: para ele, faço mal.",
+    2
+   ],
+   [
+    "O nome científico da planta que me dá origem quer dizer alimento dos deuses.",
+    2
+   ],
+   [
+    "Séculos antes de virar doce, eu era uma bebida amarga dos povos antigos do México.",
+    2
+   ],
+   [
+    "Entre povos antigos das Américas, as sementes de onde venho já valeram como dinheiro.",
+    2
+   ],
+   [
+    "No século 19, um confeiteiro suíço me deixou mais claro e cremoso, e o mundo agradeceu.",
+    2
+   ],
+   [
+    "Em 2017, apresentaram ao mundo uma versão cor-de-rosa de mim.",
+    2
+   ],
+   [
+    "Gramado e Bariloche adoram me vender como lembrança de viagem.",
+    2
+   ],
+   [
+    "Quente, na caneca, sou um abraço de inverno.",
+    2
+   ],
+   [
+    "Minha versão branca vive ouvindo que não sou eu de verdade.",
+    3
+   ],
+   [
+    "Uma vez por ano, fico oval e me penduram no teto do supermercado.",
+    3
+   ],
+   [
+    "No cinema, um bilhete dourado dava direito a visitar a fábrica onde corre um rio de mim.",
+    3
+   ],
+   [
+    "Nasço do cacau, mas sem açúcar pouca gente me quer.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Chocolate",
+   "https://en.wikipedia.org/wiki/Chocolate_bar",
+   "https://en.wikipedia.org/wiki/Ruby_chocolate"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-ca-03",
+  "cat": "coisa",
+  "r": "Sorvete",
+  "ac": [
+   "Sorvetes",
+   "Gelato",
+   "Sorvete de massa",
+   "Casquinha de sorvete",
+   "Sorvete de casquinha",
+   "Bola de sorvete"
+  ],
+  "tema": "comida do mundo",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sou prêmio depois da vacina, do tombo e da nota boa.",
+    1
+   ],
+   [
+    "Quem me leva do mercado para casa escolhe o caminho mais curto.",
+    1
+   ],
+   [
+    "Minha fila cresce junto com o termômetro.",
+    1
+   ],
+   [
+    "Casal apaixonado me divide com duas colheres.",
+    1
+   ],
+   [
+    "Se você parar para conversar, eu escorro pela sua mão.",
+    1
+   ],
+   [
+    "Já fui suborno para muita criança comer salada.",
+    1
+   ],
+   [
+    "Quem me devora depressa demais leva uma pontada na testa.",
+    2
+   ],
+   [
+    "Até metade do meu volume pode ser ar, e isso é de propósito.",
+    2
+   ],
+   [
+    "Nos anos 1840, uma americana inventou uma maquininha de manivela para me fazer.",
+    2
+   ],
+   [
+    "Minha história parece ter começado na antiga Pérsia, mais de dois mil anos antes da geladeira.",
+    2
+   ],
+   [
+    "Tem quem me coma de dentada, e tem quem sinta o dente arrepiar só de ver.",
+    2
+   ],
+   [
+    "Com banana, calda e chantili, viro sobremesa de taça comprida.",
+    2
+   ],
+   [
+    "Meu freguês mais indeciso pede para provar cinco sabores e leva creme.",
+    2
+   ],
+   [
+    "No inverno, tem mãe que me proíbe; no verão, ela mesma me compra.",
+    2
+   ],
+   [
+    "Em Portugal, quem me quer pede um gelado.",
+    3
+   ],
+   [
+    "Meu pote de três cores sempre fica vazio de um lado só.",
+    3
+   ],
+   [
+    "Nos Estados Unidos, o cone crocante que me segura ficou popular numa feira mundial de 1904.",
+    3
+   ],
+   [
+    "Flocos, pistache e passas ao rum são sabores meus que dividem gerações.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Ice_cream"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-ca-04",
+  "cat": "coisa",
+  "r": "Cachorro-quente",
+  "ac": [
+   "Cachorro quente",
+   "Hot dog",
+   "Hotdog",
+   "Dogão",
+   "Dog",
+   "Pão com salsicha",
+   "Pão com vina",
+   "Roti dogui",
+   "Hot-dog",
+   "Cachorrão",
+   "Cachorros-quentes"
+  ],
+  "tema": "comida do mundo",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Em festa de criança, viro jantar, e ninguém pergunta pela salada.",
+    1
+   ],
+   [
+    "Na saída do baile, de madrugada, sou campeão de audiência.",
+    1
+   ],
+   [
+    "Quem me come em pé aprende a se inclinar para a frente antes da mordida.",
+    1
+   ],
+   [
+    "Meu lugar é a rua, a quermesse e a porta da escola.",
+    1
+   ],
+   [
+    "Dois de mim já são almoço.",
+    1
+   ],
+   [
+    "O calendário brasileiro me dá um dia de festa: 9 de setembro.",
+    1
+   ],
+   [
+    "Nos Estados Unidos, quem vai ao estádio costuma me encontrar na arquibancada.",
+    2
+   ],
+   [
+    "Em 1939, o rei da Inglaterra me provou num piquenique do presidente americano e pediu mais.",
+    2
+   ],
+   [
+    "Em Nova York, o feriado de 4 de julho tem um concurso famoso de quem come mais de mim.",
+    2
+   ],
+   [
+    "Em 1928, Lamartine Babo e Ary Barroso fizeram uma marchinha de carnaval sobre mim.",
+    2
+   ],
+   [
+    "Em São Paulo, me enchem de purê de batata, e muita gente de fora acha isso um absurdo.",
+    3
+   ],
+   [
+    "Uma lenda diz que um cartunista de jornal me batizou porque não sabia escrever um nome alemão.",
+    2
+   ],
+   [
+    "Tem lugar que me prensa na chapa até eu ficar fininho e crocante.",
+    2
+   ],
+   [
+    "Em 2014, a cidade paranaense de Quatro Barras montou um de mim com mais de oito metros.",
+    2
+   ],
+   [
+    "Meu nome tem bicho, mas a receita não leva esse bicho, pode ficar tranquilo.",
+    3
+   ],
+   [
+    "No Brasil, ganho milho, ervilha e batata palha, até o pão pedir socorro.",
+    3
+   ],
+   [
+    "Em Curitiba, meu recheio tem outro nome, de quatro letras, que veio do alemão.",
+    3
+   ],
+   [
+    "Sou um recheio comprido num pão comprido, feitos um para o outro.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Cachorro-quente",
+   "https://en.wikipedia.org/wiki/Hot_dog",
+   "https://www.smithsonianmag.com/smart-news/when-franklin-delano-roosevelt-served-hot-dogs-king-180963589/",
+   "https://www.gazetadopovo.com.br/conteudo-publicitario/vina/vina-por-que-esse-nome/",
+   "https://www.snopes.com/fact-check/hot-dog/"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-ca-05",
+  "cat": "coisa",
+  "r": "Lámen",
+  "ac": [
+   "Lamen",
+   "Ramen",
+   "Rámen",
+   "Lámem",
+   "Ramém",
+   "Lamem",
+   "Ramem"
+  ],
+  "tema": "comida do mundo",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Embaço os óculos de quem chega perto.",
+    1
+   ],
+   [
+    "Em dia frio, sou quase um cobertor.",
+    1
+   ],
+   [
+    "Exijo tigela funda; prato raso comigo não tem vez.",
+    1
+   ],
+   [
+    "Quem me pede de camisa branca está se arriscando.",
+    1
+   ],
+   [
+    "Não me deixe esperando, que eu amoleço.",
+    1
+   ],
+   [
+    "Pareço comida simples, mas em 2015 rendi a um restaurante a estrela de um guia famoso.",
+    1
+   ],
+   [
+    "Comigo, a colher e os palitinhos trabalham em dupla.",
+    2
+   ],
+   [
+    "Quem me come fazendo barulho não é mal-educado: no Japão, isso é normal.",
+    2
+   ],
+   [
+    "No Japão, tem casa que me vende por máquina: você compra o tíquete antes de sentar.",
+    2
+   ],
+   [
+    "Em Yokohama, abriram em 1994 um museu dedicado a mim.",
+    3
+   ],
+   [
+    "O segredo dos meus fios amarelados e firmes é uma água alcalina.",
+    2
+   ],
+   [
+    "Em Sapporo, sou famoso com caldo de missô.",
+    2
+   ],
+   [
+    "Uma rodelinha branca com espiral cor-de-rosa às vezes me enfeita, e ela é feita de peixe.",
+    2
+   ],
+   [
+    "No bairro da Liberdade, em São Paulo, faço muita gente esperar na calçada.",
+    2
+   ],
+   [
+    "Nasci do macarrão chinês, mas fiz fama no Japão.",
+    3
+   ],
+   [
+    "Um ninja loiro de desenho japonês devora uma tigela de mim atrás da outra.",
+    3
+   ],
+   [
+    "Meu parente de pacotinho fica pronto em três minutos; já o meu caldo passa horas no fogo.",
+    3
+   ],
+   [
+    "Sou macarrão no caldo, com meio ovo de gema mole, fatia de porco e folha de alga.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Ramen"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-ca-07",
+  "cat": "coisa",
+  "r": "Panetone",
+  "ac": [
+   "Panettone",
+   "Panetoni",
+   "Panetones",
+   "Paneton"
+  ],
+  "tema": "comida do mundo",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Ganham de um, dão para outro, e eu rodo a família sem sair da caixa.",
+    1
+   ],
+   [
+    "Sou o presente de quem ficou sem ideia.",
+    1
+   ],
+   [
+    "Tem quem me prefira na torradeira, com manteiga.",
+    1
+   ],
+   [
+    "Sou alto, fofo e cheiroso.",
+    1
+   ],
+   [
+    "Minha massa leva muitas horas para crescer, e não adianta apressar.",
+    1
+   ],
+   [
+    "Em janeiro, entro em promoção.",
+    1
+   ],
+   [
+    "Venho de Milão, mas não entendo nada de moda.",
+    2
+   ],
+   [
+    "Depois de assado, esfrio pendurado de cabeça para baixo, para não murchar.",
+    2
+   ],
+   [
+    "Tenho um primo de Verona, o pandoro, que nasce sem nenhuma frutinha.",
+    3
+   ],
+   [
+    "No fim dos anos 2010, o Peru já disputava com a Itália quem comia mais de mim.",
+    2
+   ],
+   [
+    "Devo meu jeito alto a Angelo Motta, que começou a me fabricar em 1919.",
+    2
+   ],
+   [
+    "Uso um papel marrom em volta, e sempre tem quem raspe o que ficou grudado nele.",
+    2
+   ],
+   [
+    "Em novembro, já tenho pilhas de caixas no corredor do supermercado.",
+    2
+   ],
+   [
+    "Meu nome italiano dá a ideia de pão grande.",
+    2
+   ],
+   [
+    "Uma lenda italiana diz que quem me criou foi um padeiro apaixonado chamado Toni.",
+    3
+   ],
+   [
+    "Minhas frutas cristalizadas dividem a família na ceia de Natal.",
+    3
+   ],
+   [
+    "Na Páscoa, minha massa ganha formato de pomba e muda de nome.",
+    3
+   ],
+   [
+    "Cansado de ver catarem minhas frutinhas, ganhei uma versão com gotas de chocolate.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Panettone",
+   "https://www.italia.it/en/italy/things-to-do/history-of-pandoro-and-panettone"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-ca-08",
+  "cat": "coisa",
+  "r": "Batata frita",
+  "ac": [
+   "Batatinha frita",
+   "Batata fritas",
+   "Fritas",
+   "Batatas fritas",
+   "Porção de fritas",
+   "French fries"
+  ],
+  "tema": "comida do mundo",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Fria, perco quase toda a graça.",
+    1
+   ],
+   [
+    "Dieta que começa na segunda costuma tropeçar em mim na sexta.",
+    1
+   ],
+   [
+    "Quente demais, castigo quem não sabe esperar.",
+    1
+   ],
+   [
+    "Ninguém pediu, mas todo mundo rouba uma do prato do outro.",
+    1
+   ],
+   [
+    "Agrado a criança enjoada e o avô exigente.",
+    1
+   ],
+   [
+    "Chego ao centro da mesa e sumo antes de trazerem a bebida.",
+    1
+   ],
+   [
+    "Belgas e franceses disputam a minha invenção.",
+    2
+   ],
+   [
+    "Assim que saio do banho, quero sal.",
+    2
+   ],
+   [
+    "Em 2004, o governo americano pôs minha versão empanada na lista dos vegetais frescos. Nenhuma avó acreditou.",
+    2
+   ],
+   [
+    "Em Bruges, na Bélgica, abriram um museu dedicado a mim.",
+    2
+   ],
+   [
+    "O truque de muito cozinheiro é me mergulhar duas vezes no óleo.",
+    2
+   ],
+   [
+    "No boteco, chego coberta de queijo derretido e bacon.",
+    2
+   ],
+   [
+    "No fundo do saquinho, minhas miudinhas são o prêmio de quem teve paciência.",
+    2
+   ],
+   [
+    "Tem quem me molhe na sobremesa gelada e jure que fica uma delícia.",
+    2
+   ],
+   [
+    "Dourada e em palitos, saio do óleo direto para o lado do bife, e não sou mandioca.",
+    3
+   ],
+   [
+    "Em inglês, meu nome me chama de francesa.",
+    3
+   ],
+   [
+    "Na Inglaterra, sou a companheira inseparável do peixe empanado.",
+    3
+   ],
+   [
+    "No Canadá, me cobrem de queijo e molho de carne e me chamam de poutine.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/French_fries"
+  ],
+  "nota": ""
+ }
+]

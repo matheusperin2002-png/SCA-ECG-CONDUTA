@@ -1,0 +1,614 @@
+[
+ {
+  "id": "b3-043",
+  "cat": "coisa",
+  "r": "Abelha",
+  "ac": [
+   "abelha",
+   "abelhas",
+   "abelhinha",
+   "a abelha",
+   "abelha operária",
+   "abelha-operária",
+   "zangão",
+   "abelha africana",
+   "abelha europeia",
+   "jataí",
+   "mandaçaia",
+   "abelha-rainha",
+   "abelha de mel",
+   "abelha jataí"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Na minha casa, quem trabalha são as fêmeas.",
+    1
+   ],
+   [
+    "Tenho pelinhos no corpo, e é neles que o pólen se agarra.",
+    1
+   ],
+   [
+    "Vejo o ultravioleta, que você não vê, e quase não enxergo o vermelho.",
+    1
+   ],
+   [
+    "Sumo no frio e na chuva, e apareço quando o sol esquenta.",
+    1
+   ],
+   [
+    "Latinha de refrigerante aberta no quintal me chama de longe.",
+    1
+   ],
+   [
+    "Meu figurino mais famoso é listrado.",
+    1
+   ],
+   [
+    "Danço para contar às colegas onde fica a comida.",
+    2
+   ],
+   [
+    "Um cientista austríaco ganhou o Nobel de 1973 depois de decifrar a minha dança.",
+    2
+   ],
+   [
+    "Fumaça me acalma, e quem trabalha comigo sabe disso.",
+    2
+   ],
+   [
+    "Num desenho animado antigo, meu nome é Maya.",
+    2
+   ],
+   [
+    "O imperador Napoleão me usou como símbolo do seu governo.",
+    2
+   ],
+   [
+    "Em inglês, o nome do concurso de soletrar tem uma palavra igual ao meu nome.",
+    2
+   ],
+   [
+    "Na minha família, a futura chefe cresce comendo uma geleia especial.",
+    2
+   ],
+   [
+    "Sem as minhas visitas, muita fruta não chegaria à feira.",
+    2
+   ],
+   [
+    "Construo quartinhos de cera com seis lados, sem régua nem esquadro.",
+    3
+   ],
+   [
+    "Volto da flor com a encomenda em cestinhas nas patas de trás.",
+    3
+   ],
+   [
+    "Quem cuida de mim veste macacão branco e tela no rosto.",
+    3
+   ],
+   [
+    "O doce que eu fabrico vai no pão, no chá e no limão da vovó.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Western_honey_bee",
+   "https://blogs.ifas.ufl.edu/orangeco/2022/11/01/things-about-honey-bee-anatomy-you-may-not-know/",
+   "https://en.wikipedia.org/wiki/Karl_von_Frisch",
+   "https://napoleon.org/en/essential_napoleon/symbols/index.asp",
+   "https://en.wikipedia.org/wiki/Honey_bee"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-044",
+  "cat": "coisa",
+  "r": "Formiga",
+  "ac": [
+   "formiga",
+   "formigas",
+   "formiguinha",
+   "a formiga",
+   "saúva",
+   "saúvas",
+   "içá",
+   "tanajura",
+   "lava-pés",
+   "formiga-cortadeira",
+   "formiga cortadeira",
+   "formigão",
+   "correição",
+   "formiguinhas",
+   "formiga saúva",
+   "formiga-doceira"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Converso com as colegas pelo cheiro.",
+    1
+   ],
+   [
+    "Não tenho pulmão: o ar entra por furinhos ao longo do meu corpo.",
+    1
+   ],
+   [
+    "Em partes da África e da América do Sul, minha mordida já serviu de ponto para fechar corte.",
+    1
+   ],
+   [
+    "Moro em quase todo canto do planeta, menos na Antártida.",
+    1
+   ],
+   [
+    "Apareço no piquenique sem ser convidada.",
+    1
+   ],
+   [
+    "Trabalho tanto que virei exemplo de gente esforçada.",
+    1
+   ],
+   [
+    "Tenho cinturinha fina e força de halterofilista.",
+    2
+   ],
+   [
+    "Uma parte da minha família cultiva fungo debaixo da terra, como quem cuida de horta.",
+    2
+   ],
+   [
+    "No interior de São Paulo, viro farofa, e tem cidade famosa por isso.",
+    2
+   ],
+   [
+    "Em Vida de Inseto, enfrento uns gafanhotos folgados.",
+    2
+   ],
+   [
+    "Uma craque veterana da Seleção feminina tem o meu nome de apelido.",
+    2
+   ],
+   [
+    "Uma cidade do centro-oeste de Minas Gerais tem o meu nome.",
+    2
+   ],
+   [
+    "Quando o seu pé dorme, parece que a minha turma inteira passeia por ele.",
+    2
+   ],
+   [
+    "Tem parente minha que protege pulgão em troca do líquido doce que ele solta.",
+    2
+   ],
+   [
+    "Na fábula, trabalhei o verão inteiro enquanto a vizinha cantava.",
+    3
+   ],
+   [
+    "Ando em fila do quintal até o açucareiro.",
+    3
+   ],
+   [
+    "Quem não resiste a um doce ganha meu nome de apelido.",
+    3
+   ],
+   [
+    "Um herói da Marvel encolhe até o meu tamanho e leva meu nome.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Ant",
+   "https://www.gazetasp.com.br/gazeta-mais/cidade-do-interior-de-sp-preserva-receita-tipica-que-usa-formigas-como/"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-045",
+  "cat": "coisa",
+  "r": "Borboleta",
+  "ac": [
+   "borboleta",
+   "borboletas",
+   "borboletinha",
+   "a borboleta",
+   "borboleta-monarca",
+   "borboleta monarca",
+   "borboleta azul",
+   "butterfly"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Mudei tanto que ninguém me reconhece nas fotos de bebê.",
+    1
+   ],
+   [
+    "Preciso do sol para me esquentar antes de sair.",
+    1
+   ],
+   [
+    "Vivo tatuada no ombro e no tornozelo de muita gente.",
+    1
+   ],
+   [
+    "Vivo em capa de caderno, presilha e papel de parede.",
+    1
+   ],
+   [
+    "Na infância, eu só pensava em comer folha.",
+    1
+   ],
+   [
+    "Visito flor por flor e nunca levo buquê.",
+    1
+   ],
+   [
+    "Sinto o gosto das coisas com os pés.",
+    2
+   ],
+   [
+    "Bebo por um canudinho que fica enrolado quando não uso.",
+    2
+   ],
+   [
+    "Minha cor vem de escaminhas, que saem no seu dedo como um pozinho.",
+    2
+   ],
+   [
+    "No prato, o macarrão gravatinha também lembra o meu formato.",
+    2
+   ],
+   [
+    "Um bando de iguais a mim se chama panapaná.",
+    2
+   ],
+   [
+    "Na caixa de ferramentas, dou nome à porca que se aperta com os dedos.",
+    2
+   ],
+   [
+    "Uma parente minha cor de laranja viaja para bem longe por causa do inverno.",
+    2
+   ],
+   [
+    "Tenho uma prima que prefere a noite; eu gosto é do dia.",
+    2
+   ],
+   [
+    "Quem se apaixona diz que me sente voando na barriga.",
+    3
+   ],
+   [
+    "Na piscina, dou nome ao nado em que os dois braços vão juntos.",
+    3
+   ],
+   [
+    "Dizem que um bater das minhas asas aqui pode causar um tornado do outro lado do mundo.",
+    3
+   ],
+   [
+    "Fui lagarta, virei crisálida e saí voando, toda colorida.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Butterfly"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-046",
+  "cat": "coisa",
+  "r": "Barata",
+  "ac": [
+   "barata",
+   "baratas",
+   "baratinha",
+   "a barata",
+   "barata voadora",
+   "barata cascuda",
+   "baratão",
+   "barata de esgoto",
+   "barata francesinha",
+   "baratinhas",
+   "cascuda",
+   "barata americana",
+   "cucaracha"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Prefiro lugar quente, úmido e escuro.",
+    1
+   ],
+   [
+    "Engenheiros já se inspiraram em mim para construir robôs.",
+    1
+   ],
+   [
+    "Meus antepassados já andavam por aqui antes dos dinossauros.",
+    1
+   ],
+   [
+    "Passeio pela casa enquanto a família dorme.",
+    1
+   ],
+   [
+    "Não tenho frescura para comer: aceito até cola de selo.",
+    1
+   ],
+   [
+    "Tem gente corajosa para tudo, menos para mim.",
+    1
+   ],
+   [
+    "Das mais de quatro mil espécies da minha família, só umas trinta vivem perto de gente.",
+    2
+   ],
+   [
+    "No filme Wall-E, sou o bichinho de estimação do robozinho.",
+    2
+   ],
+   [
+    "Muitos leitores pensam em mim quando leem A Metamorfose, de Kafka.",
+    2
+   ],
+   [
+    "Viro de barriga para cima e fico sacudindo as pernas.",
+    2
+   ],
+   [
+    "Uma canção que ficou famosa no México leva meu nome em espanhol.",
+    2
+   ],
+   [
+    "Acenda a luz da cozinha, e eu já sumi debaixo da pia.",
+    2
+   ],
+   [
+    "Primeiro aparecem as minhas antenas, depois apareço eu.",
+    2
+   ],
+   [
+    "Tenho fama exagerada de aguentar até bomba atômica.",
+    2
+   ],
+   [
+    "Na vitrine, meu nome atrai todo mundo; na cozinha, espanta.",
+    3
+   ],
+   [
+    "Numa cantiga de criança, minto sobre as saias que tenho.",
+    3
+   ],
+   [
+    "Quando resolvo voar, tem adulto que sobe na cadeira.",
+    3
+   ],
+   [
+    "Saio pelo ralo e costumo ser recebida a chineladas.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Cockroach"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-047",
+  "cat": "coisa",
+  "r": "Escorpião",
+  "ac": [
+   "escorpião",
+   "escorpiões",
+   "o escorpião",
+   "escorpião-amarelo",
+   "escorpião amarelo",
+   "escorpião preto",
+   "escorpião marrom",
+   "lacrau",
+   "signo de escorpião",
+   "scorpion",
+   "escorpiãozinho"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Troco de casca algumas vezes até ficar adulto.",
+    1
+   ],
+   [
+    "Passo meses sem comer e não reclamo.",
+    1
+   ],
+   [
+    "Vivo no deserto, na mata e até na cidade.",
+    1
+   ],
+   [
+    "Gosto de me esconder em entulho, tijolo e madeira empilhada.",
+    1
+   ],
+   [
+    "Tenho oito patas e nenhuma asa.",
+    1
+   ],
+   [
+    "Enxergo mal, mesmo tendo vários olhos.",
+    1
+   ],
+   [
+    "Fico verde-azulado e brilhante debaixo de uma lâmpada de luz negra.",
+    2
+   ],
+   [
+    "Antes de namorar, seguro o par pelas pinças e saímos dançando.",
+    2
+   ],
+   [
+    "Minha mãe me carregou nas costas junto com todos os meus irmãos.",
+    2
+   ],
+   [
+    "No céu, dou nome a uma constelação.",
+    2
+   ],
+   [
+    "Uma banda alemã, famosa por uma balada com assobio, usa meu nome em inglês.",
+    2
+   ],
+   [
+    "No jogo Mortal Kombat, sou o ninja que fisga o rival com uma corda e o puxa para perto.",
+    2
+   ],
+   [
+    "Tenho pinças como as do caranguejo, mas sou parente da aranha.",
+    2
+   ],
+   [
+    "Para me ver longe de casa, comece acabando com as baratas.",
+    2
+   ],
+   [
+    "Na fábula, peço carona a um sapo para atravessar o rio.",
+    3
+   ],
+   [
+    "No sítio, todo mundo bate a bota antes de calçar, com medo da minha ferroada.",
+    3
+   ],
+   [
+    "No horóscopo, cuido de quem faz aniversário no começo de novembro.",
+    3
+   ],
+   [
+    "Levo o ferrão na ponta do rabo, curvado por cima das costas.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Scorpion"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-048",
+  "cat": "coisa",
+  "r": "Pernilongo",
+  "ac": [
+   "pernilongo",
+   "pernilongos",
+   "mosquito",
+   "mosquitos",
+   "muriçoca",
+   "muriçocas",
+   "carapanã",
+   "carapanãs",
+   "mosquitinho",
+   "o pernilongo",
+   "mosquito pernilongo",
+   "pernilonguinho",
+   "murisoca",
+   "meruçoca",
+   "melga",
+   "mosquito comum",
+   "mosquitão"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Passei a infância dentro da água.",
+    1
+   ],
+   [
+    "Adoro fim de tarde quente na beira do lago.",
+    1
+   ],
+   [
+    "Mudo de nome conforme a região do Brasil.",
+    1
+   ],
+   [
+    "Peso menos que um grão de arroz e acordo a família inteira.",
+    1
+   ],
+   [
+    "Sapo, lagartixa e libélula me acham uma delícia.",
+    1
+   ],
+   [
+    "Minha visita é rápida, mas você se lembra dela no dia seguinte.",
+    1
+   ],
+   [
+    "Encontro você pelo gás que você solta quando respira.",
+    2
+   ],
+   [
+    "Na minha família, só as fêmeas picam; os machos vivem de coisa doce.",
+    2
+   ],
+   [
+    "Bato as asas centenas de vezes por segundo, e daí vem a minha música.",
+    2
+   ],
+   [
+    "A Islândia era famosa por não ter ninguém da minha família, até me acharem lá em 2025.",
+    2
+   ],
+   [
+    "No filme Jurassic Park, fico preso em âmbar com sangue de dinossauro.",
+    2
+   ],
+   [
+    "Ventilador ligado atrapalha o meu voo.",
+    2
+   ],
+   [
+    "Tem aparelhinho de tomada que existe só para me espantar.",
+    2
+   ],
+   [
+    "Uma espiral verde queima devagarinho na varanda por minha causa.",
+    2
+   ],
+   [
+    "Canto no seu ouvido assim que a luz do quarto se apaga.",
+    3
+   ],
+   [
+    "Jogam tênis comigo usando uma raquete elétrica.",
+    3
+   ],
+   [
+    "Levei um tapa na parede e ficou uma manchinha: o sangue era seu.",
+    3
+   ],
+   [
+    "Aquele véu em volta do berço é para eu não entrar.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Mosquito"
+  ],
+  "nota": ""
+ }
+]

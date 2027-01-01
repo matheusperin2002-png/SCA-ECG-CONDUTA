@@ -1,0 +1,101 @@
+[
+ {
+  "id": "b1-ca-06",
+  "cat": "coisa",
+  "r": "Croissant",
+  "ac": [
+   "Croissã",
+   "Croassã",
+   "Cruassã",
+   "Croassan",
+   "Croasã",
+   "Croasant",
+   "Croissants",
+   "Cruassan",
+   "Croissan",
+   "Croassant"
+  ],
+  "tema": "comida do mundo",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Deixo farelo até na roupa de quem jurou tomar cuidado.",
+    1
+   ],
+   [
+    "Muita gente me pede com medo de errar a pronúncia.",
+    1
+   ],
+   [
+    "Pareço simples na vitrine, mas dei um trabalho danado.",
+    1
+   ],
+   [
+    "Sou melhor de manhã, recém-saído do forno.",
+    1
+   ],
+   [
+    "Combino com café, com geleia e com viagem.",
+    1
+   ],
+   [
+    "Quem me faz do zero precisa de paciência e de geladeira.",
+    1
+   ],
+   [
+    "Minha massa é dobrada com manteiga várias vezes, até formar folhinhas.",
+    2
+   ],
+   [
+    "Uma lenda diz que nasci para festejar a derrota dos turcos em Viena, em 1683.",
+    2
+   ],
+   [
+    "Meu antepassado é um pãozinho austríaco chamado kipferl.",
+    2
+   ],
+   [
+    "Fiz fama em Paris depois que um austríaco abriu lá uma padaria vienense, no século 19.",
+    2
+   ],
+   [
+    "Em 2008, cerca de um em cada três de mim vendidos em padaria francesa vinha de massa congelada.",
+    2
+   ],
+   [
+    "Em 2013, um confeiteiro de Nova York me cruzou com uma rosquinha, e deu fila na calçada.",
+    3
+   ],
+   [
+    "No Brasil, virei salgado, com presunto, queijo e até frango com requeijão.",
+    2
+   ],
+   [
+    "Cortado ao meio, pareço um favo de mel por dentro.",
+    2
+   ],
+   [
+    "Meu nome é o jeito francês de dizer crescente, aquela fase da lua.",
+    3
+   ],
+   [
+    "Sou uma meia-lua folhada, dourada e cheia de manteiga.",
+    3
+   ],
+   [
+    "Em foto de café da manhã em Paris, estou sempre ao lado da xícara.",
+    3
+   ],
+   [
+    "Tenho um primo francês recheado de chocolate, com a mesma massa, só que sem as pontas curvas.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Croissant",
+   "https://en.wikipedia.org/wiki/Cronut"
+  ],
+  "nota": ""
+ }
+]

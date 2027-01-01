@@ -1,0 +1,623 @@
+[
+ {
+  "id": "b3-097",
+  "cat": "coisa",
+  "r": "Carnaval",
+  "ac": [
+   "Carnaval",
+   "O Carnaval",
+   "Carnavais",
+   "Folia",
+   "A folia",
+   "Carna",
+   "Carnaval de rua",
+   "Folia de Momo",
+   "Festa de Carnaval"
+  ],
+  "tema": "festa",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sou esperado por meses e passo voando.",
+    1
+   ],
+   [
+    "Tem quem conte os dias para eu chegar e tem quem fuja para o sítio até eu passar.",
+    1
+   ],
+   [
+    "Deixo purpurina no sofá até o meio do ano.",
+    1
+   ],
+   [
+    "Combino com tênis velho, protetor solar e documento bem guardado.",
+    1
+   ],
+   [
+    "Já comecei muito namoro e já terminei outros tantos.",
+    1
+   ],
+   [
+    "Brincam que o Brasil só começa a trabalhar depois que eu passo.",
+    2
+   ],
+   [
+    "Muita gente jura que sou feriado nacional, e a lei diz que não.",
+    2
+   ],
+   [
+    "Minha data depende da Páscoa: quando ela muda, eu mudo junto.",
+    2
+   ],
+   [
+    "Meu antepassado português era uma guerra de água, farinha e ovo no meio da rua.",
+    2
+   ],
+   [
+    "Em Salvador, ando atrás de um caminhão com banda em cima.",
+    2
+   ],
+   [
+    "Em Curitiba, o meu domingo já juntou milhares de zumbis no centro.",
+    2
+   ],
+   [
+    "No Recife, o meu sábado pertence a um galo.",
+    2
+   ],
+   [
+    "Em Veneza, apareço de máscara e roupa de época.",
+    2
+   ],
+   [
+    "O papelzinho que jogam em mim tem nome de doce italiano: amêndoa coberta de açúcar.",
+    2
+   ],
+   [
+    "Chiquinha Gonzaga fez para mim uma marchinha que pede passagem.",
+    3
+   ],
+   [
+    "No Rio, meus desfiles têm uma passarela só para eles, a Sapucaí.",
+    3
+   ],
+   [
+    "Meu rei recebe a chave da cidade e só reina por uns dias.",
+    3
+   ],
+   [
+    "Acabo numa quarta-feira de cinzas, com o pé doendo e a voz rouca.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Carnaval",
+   "https://pt.wikipedia.org/wiki/Carnaval_do_Brasil",
+   "https://atarde.com.br/colunistas/atardememoria/trio-eletrico-reinventou-a-historia-do-carnaval-ha-75-anos-1309014",
+   "https://www.nationalgeographicbrasil.com/cultura/2024/02/os-5-dados-sobre-a-historia-do-carnaval-no-brasil-que-voce-nao-sabia",
+   "https://olhardigital.com.br/2025/02/24/pro/carnaval-e-feriado-ou-ponto-facultativo-entenda-como-fica-calendario-para-2025/",
+   "https://en.wikipedia.org/wiki/Confetti",
+   "https://www.bemparana.com.br/cultura/zombie-walk-marcha-espera-reunir-35-mil-pessoas-em-curitiba-no-domingo-de-carnaval/",
+   "https://en.wikipedia.org/wiki/Carnival_of_Venice"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-098",
+  "cat": "coisa",
+  "r": "Festa junina",
+  "ac": [
+   "Festa junina",
+   "Festas juninas",
+   "A festa junina",
+   "Junina",
+   "São João",
+   "Festa de São João",
+   "Festa julina",
+   "Festas julinas",
+   "Arraial",
+   "Arraiá",
+   "Arraial junino",
+   "Festa caipira",
+   "Festa de junho",
+   "Festa de São Pedro",
+   "Arraial de São João",
+   "São João do Nordeste"
+  ],
+  "tema": "festa",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Escola, igreja e rua fechada vivem me recebendo.",
+    1
+   ],
+   [
+    "Muita criança só dança comigo porque a professora mandou.",
+    1
+   ],
+   [
+    "Tenho barraca, fila e uma tia que não deixa ninguém sair sem provar.",
+    1
+   ],
+   [
+    "Sou ótima desculpa para tirar a camisa xadrez do armário.",
+    1
+   ],
+   [
+    "Quem não dança em mim fica perto da comida.",
+    1
+   ],
+   [
+    "Costumo deixar cheiro de fumaça no casaco.",
+    1
+   ],
+   [
+    "Com dente pintado de preto e pinta no rosto, todo mundo fica bonito em mim.",
+    2
+   ],
+   [
+    "Em mim, correio chega em minutos, não tem selo e às vezes nem assinatura.",
+    2
+   ],
+   [
+    "Em Portugal, venho com sardinha assada. No Brasil, troquei a sardinha pelo milho.",
+    2
+   ],
+   [
+    "Conta a tradição que minha fogueira nasceu como recado entre duas primas grávidas.",
+    2
+   ],
+   [
+    "Meu tronco engordurado guarda um prêmio lá no alto, para quem conseguir subir.",
+    2
+   ],
+   [
+    "O enfeite mais bonito do meu céu virou proibido, porque põe fogo na mata.",
+    2
+   ],
+   [
+    "O pintor Volpi ficou famoso com um enfeite de papel que é a minha cara.",
+    2
+   ],
+   [
+    "Uma simpatia da minha época manda fincar faca na bananeira para saber a letra do futuro amor.",
+    2
+   ],
+   [
+    "Anarriê, que todo mundo grita em mim, veio do francês e quer dizer para trás.",
+    3
+   ],
+   [
+    "Tenho uma cobra que é mentira e uma chuva que já passou.",
+    3
+   ],
+   [
+    "Meu casamento tem noivo fujão, padre de mentira e delegado na porta.",
+    3
+   ],
+   [
+    "Junto três santos no mesmo mês, e um deles tem fama de casamenteiro.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Festa_junina",
+   "https://querobolsa.com.br/revista/festas-juninas-tem-influencia-da-lingua-francesa-entenda-a-relacao",
+   "https://www.jb.com.br/cadernob/2025/06/1055843-com-origem-europeia-festas-juninas-misturam-devocao-comidas-e-dancas.html",
+   "https://www.preparaenem.com/historia/simbolos-da-festa-junina.htm"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-099",
+  "cat": "coisa",
+  "r": "Natal, a festa",
+  "ac": [
+   "Natal",
+   "O Natal",
+   "Natal, a festa",
+   "Festa de Natal",
+   "Dia de Natal",
+   "Noite de Natal",
+   "Ceia de Natal",
+   "Véspera de Natal",
+   "Christmas",
+   "Xmas",
+   "Nascimento de Jesus",
+   "Natal de Jesus",
+   "25 de dezembro",
+   "Festa natalina"
+  ],
+  "tema": "festa",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Junto parentes que passaram o ano só se falando por mensagem.",
+    1
+   ],
+   [
+    "Deixo a geladeira lotada por uma semana.",
+    1
+   ],
+   [
+    "Criança dorme mal por minha causa, e é de alegria.",
+    1
+   ],
+   [
+    "Faço gente adulta esconder sacola dentro do guarda-roupa.",
+    1
+   ],
+   [
+    "Tenho hora marcada, mas a comida sempre atrasa.",
+    1
+   ],
+   [
+    "Encho o shopping e esvazio a carteira.",
+    1
+   ],
+   [
+    "No Brasil eu caio no verão, mas insistem em me enfeitar com neve de algodão.",
+    2
+   ],
+   [
+    "Em 1647, os governantes da Inglaterra proibiram o povo de me comemorar.",
+    2
+   ],
+   [
+    "Parente que mora longe volta para a cidade por minha causa.",
+    2
+   ],
+   [
+    "Uma árvore de plástico sai do armário por minha causa e volta para lá em janeiro.",
+    2
+   ],
+   [
+    "Na Suécia, virou tradição ver o Pato Donald na TV às três da tarde por minha causa.",
+    2
+   ],
+   [
+    "Para a igreja russa, eu caio em janeiro, por causa de um calendário antigo.",
+    2
+   ],
+   [
+    "Silent Night é uma das músicas que mais cantam para mim.",
+    2
+   ],
+   [
+    "Em inglês, abreviam meu nome com um X, que vem de uma letra grega.",
+    2
+   ],
+   [
+    "Monto presépio, penduro guirlanda na porta e acendo pisca-pisca na janela.",
+    3
+   ],
+   [
+    "Todo mundo canta Jingle Bells quando eu estou chegando.",
+    3
+   ],
+   [
+    "Celebro um menino que nasceu em Belém e teve uma manjedoura como berço.",
+    3
+   ],
+   [
+    "Meu velhinho usa roupa de inverno no calorão brasileiro e não reclama.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Christmas",
+   "https://en.wikipedia.org/wiki/Silent_Night",
+   "https://en.wikipedia.org/wiki/Jingle_Bells",
+   "https://www.smithsonianmag.com/arts-culture/why-japan-is-obsessed-with-kentucky-fried-chicken-on-christmas-1-161666960",
+   "https://atlasobscura.com/articles/sweden-christmas-donald-duck-television"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-100",
+  "cat": "coisa",
+  "r": "Páscoa",
+  "ac": [
+   "Páscoa",
+   "A Páscoa",
+   "Páscoas",
+   "Domingo de Páscoa",
+   "Dia de Páscoa",
+   "Easter",
+   "Festa da Páscoa",
+   "Páscoa cristã"
+  ],
+  "tema": "festa",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Mudo de data todo ano, mas nunca de dia da semana.",
+    1
+   ],
+   [
+    "No dia seguinte a mim, muita coisa entra em promoção.",
+    1
+   ],
+   [
+    "Faço adulto comer escondido o presente da criança.",
+    1
+   ],
+   [
+    "Deixo papel brilhante espalhado pela casa toda.",
+    1
+   ],
+   [
+    "Costumo encher a estrada, porque venho grudada num feriado.",
+    1
+   ],
+   [
+    "Comigo, dá para comer o presente e guardar só o brinquedinho.",
+    1
+   ],
+   [
+    "Por minha causa, o corredor do supermercado ganha um teto baixo e colorido.",
+    2
+   ],
+   [
+    "Na sexta-feira antes de mim, muita família brasileira só quer saber de peixe.",
+    2
+   ],
+   [
+    "Antes de mim, tem quem passe a Quaresma sem carne ou sem doce.",
+    2
+   ],
+   [
+    "Minha data é calculada com a ajuda da Lua cheia.",
+    2
+   ],
+   [
+    "Já inspirei ovo de ouro e pedra preciosa para a realeza da Rússia.",
+    2
+   ],
+   [
+    "Na Noruega, virou costume ler história de crime e mistério no meu feriado.",
+    2
+   ],
+   [
+    "Na Finlândia, na minha época, criança se veste de bruxa e sai pedindo doce.",
+    2
+   ],
+   [
+    "Cabral batizou um monte do Brasil com um nome que lembra o meu.",
+    2
+   ],
+   [
+    "O bicho que me representa entrega ovo, mas nunca botou nenhum.",
+    3
+   ],
+   [
+    "Celebro a ressurreição de Jesus.",
+    3
+   ],
+   [
+    "Meu nome vem do hebraico, da celebração judaica que lembra a saída do Egito.",
+    3
+   ],
+   [
+    "Chego no fim da Semana Santa, com almoço em família e sobremesa de chocolate.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Easter",
+   "https://www.abta.com/10-unusual-easter-traditions-around-world-youve-never-heard",
+   "https://en.wikipedia.org/wiki/Faberg%C3%A9_egg"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-101",
+  "cat": "coisa",
+  "r": "Halloween",
+  "ac": [
+   "Halloween",
+   "O Halloween",
+   "Dia das Bruxas",
+   "Noite das Bruxas",
+   "Raloin",
+   "Haloween",
+   "Hallowen",
+   "Halowen",
+   "Dia da Bruxa",
+   "Ralouin",
+   "Raluim",
+   "Festa de Halloween",
+   "Festa das bruxas"
+  ],
+  "tema": "festa",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Meu sangue é de mentira e costuma manchar a camiseta.",
+    1
+   ],
+   [
+    "Comigo, feio é elogio.",
+    1
+   ],
+   [
+    "Faço mais sucesso depois que escurece.",
+    1
+   ],
+   [
+    "Até cachorro ganha roupa especial por minha causa, e ele nunca parece feliz.",
+    1
+   ],
+   [
+    "Caio sempre no último dia do mês.",
+    1
+   ],
+   [
+    "Dou susto em quem gosta e em quem não gosta.",
+    1
+   ],
+   [
+    "Minha decoração tem teia de aranha, e ninguém manda limpar.",
+    2
+   ],
+   [
+    "Faço criança bater na porta de quem ela nem conhece.",
+    2
+   ],
+   [
+    "Por minha causa, vendem vassoura que não serve para varrer.",
+    2
+   ],
+   [
+    "Cresci no Brasil com a ajuda do cinema e do curso de inglês.",
+    2
+   ],
+   [
+    "Nasci na Europa e fiz fama na América do Norte.",
+    2
+   ],
+   [
+    "Na Irlanda, um pão feito para mim esconde um anel. Diz a crença que quem acha vai casar.",
+    2
+   ],
+   [
+    "Uma brincadeira minha é pegar maçã na água só com os dentes.",
+    2
+   ],
+   [
+    "Michael Myers, o mascarado do cinema, só ataca no meu dia.",
+    2
+   ],
+   [
+    "Antes da abóbora, minha lanterna era feita de nabo.",
+    3
+   ],
+   [
+    "Minha data é a véspera do Dia de Todos os Santos.",
+    3
+   ],
+   [
+    "No Brasil, divido a data com um menino de uma perna só e gorro vermelho.",
+    3
+   ],
+   [
+    "Minha pergunta famosa dá duas opções, e quase todo mundo escolhe o doce.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Halloween",
+   "https://en.wikipedia.org/wiki/Jack-o%27-lantern",
+   "https://www.opovo.com.br/vidaearte/2024/10/31/dia-do-saci-por-que-e-quando-a-data-foi-criada-no-brasil.html"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-102",
+  "cat": "coisa",
+  "r": "Oktoberfest",
+  "ac": [
+   "Oktoberfest",
+   "A Oktoberfest",
+   "Octoberfest",
+   "Oktober",
+   "Outubrofest",
+   "Oktoberfeste",
+   "Oktober Fest",
+   "October Fest",
+   "Oktoberfest de Munique",
+   "Festa da cerveja",
+   "Festa de outubro"
+  ],
+  "tema": "festa",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Nos meus achados e perdidos já apareceu até dentadura.",
+    1
+   ],
+   [
+    "Em mim a mesa é comprida, e desconhecido vira vizinho de banco.",
+    1
+   ],
+   [
+    "Não caibo num fim de semana: duro muitos dias.",
+    1
+   ],
+   [
+    "Tenho roda-gigante e montanha-russa, mas não sou parque de diversão.",
+    1
+   ],
+   [
+    "Encho hotel muito antes de chegar.",
+    1
+   ],
+   [
+    "Minha trilha sonora é banda de sopro, e é difícil deixar o pé parado.",
+    1
+   ],
+   [
+    "Meus garçons carregam tanta caneca de uma vez que parece truque.",
+    2
+   ],
+   [
+    "Quem me visita volta com uma caneca grande na mala.",
+    2
+   ],
+   [
+    "Gente que nunca dançou na vida sobe no banco e canta comigo.",
+    2
+   ],
+   [
+    "Meu traje típico tem calça curta de couro com suspensório, e homem feito usa com orgulho.",
+    2
+   ],
+   [
+    "Diz a tradição que o lado do laço no avental conta se a moça é solteira.",
+    2
+   ],
+   [
+    "Vendo coração de biscoito com recado de glacê, para pendurar no pescoço.",
+    2
+   ],
+   [
+    "Na Alemanha, só começo depois que o prefeito abre o barril a marteladas.",
+    2
+   ],
+   [
+    "Salsicha, joelho de porco e chucrute não saem do meu cardápio.",
+    2
+   ],
+   [
+    "Apesar do nome, na minha terra natal eu começo em setembro.",
+    3
+   ],
+   [
+    "Em 1984, uma cidade catarinense me adotou para reanimar o povo e a economia.",
+    3
+   ],
+   [
+    "Chope, bandeirinha azul e branca e sotaque alemão: sou eu.",
+    3
+   ],
+   [
+    "Em Blumenau, tenho um concurso em que o chope é medido em metro.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Oktoberfest",
+   "https://pt.wikipedia.org/wiki/Oktoberfest_de_Blumenau",
+   "https://www.insightvacations.com/blog/?p=889463",
+   "https://www.munich.travel/en/topics/markets-festivals/oktoberfest/a-letter-by-letter-guide-to-oktoberfest",
+   "https://www.thenationalnews.com/world/europe/merry-revellers-at-munich-s-oktoberfest-lose-everything-from-legs-to-tubas-1.361086"
+  ],
+  "nota": ""
+ }
+]

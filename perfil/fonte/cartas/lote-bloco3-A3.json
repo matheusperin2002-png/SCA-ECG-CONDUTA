@@ -1,0 +1,590 @@
+[
+ {
+  "id": "b3-013",
+  "cat": "coisa",
+  "r": "Tubarão",
+  "ac": [
+   "tubarão",
+   "tubarões",
+   "tubarao",
+   "tubarão-branco",
+   "tubarão branco",
+   "tubarões brancos",
+   "tubarãozinho",
+   "tubarão tigre"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Tenho fama de vilão e uma assessoria de imprensa péssima.",
+    1
+   ],
+   [
+    "Alguns de nós perdem mais de 30 mil dentes na vida, e sempre nasce outro.",
+    2
+   ],
+   [
+    "Um primo meu tem a cabeça em forma de martelo.",
+    3
+   ],
+   [
+    "Muita gente só me conhece do cinema e já tem medo.",
+    1
+   ],
+   [
+    "Meu esqueleto é de cartilagem, como a ponta do seu nariz.",
+    2
+   ],
+   [
+    "Na peixaria brasileira, costumo ser vendido com o nome de cação.",
+    3
+   ],
+   [
+    "Minha família já nadava por aí antes dos dinossauros.",
+    1
+   ],
+   [
+    "Sinto a eletricidade que sai do corpo dos outros bichos.",
+    2
+   ],
+   [
+    "Basta a minha barbatana aparecer para a praia esvaziar.",
+    3
+   ],
+   [
+    "Viro pelúcia, mochila e pijama de criança, apesar da cara de mau.",
+    1
+   ],
+   [
+    "Alguns de nós, virados de barriga para cima, ficam parados como em transe.",
+    2
+   ],
+   [
+    "Uma musiquinha infantil apresenta meu bebê, a mamãe, o papai, a vovó e o vovô.",
+    3
+   ],
+   [
+    "Só uma pequena parte da minha família oferece perigo a alguém.",
+    1
+   ],
+   [
+    "Algumas da minha família põem ovos, e a casca tem o apelido de bolsa de sereia.",
+    2
+   ],
+   [
+    "Tenho um parente de águas geladas que pode viver mais de 200 anos.",
+    1
+   ],
+   [
+    "Tenho parente do tamanho de um palmo e parente do tamanho de um ônibus.",
+    2
+   ],
+   [
+    "No livro do Pinóquio, quem engole o Gepeto sou eu. A Disney me trocou por uma baleia.",
+    2
+   ],
+   [
+    "Não tenho bexiga de ar: quem me ajuda a boiar é um fígado cheio de óleo.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Shark",
+   "https://en.wikipedia.org/wiki/The_Terrible_Dogfish"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-014",
+  "cat": "coisa",
+  "r": "Baleia",
+  "ac": [
+   "baleia",
+   "baleias",
+   "baleia-azul",
+   "baleia azul",
+   "baleia-jubarte",
+   "baleia jubarte",
+   "jubarte",
+   "baleia-franca",
+   "baleia franca",
+   "cachalote",
+   "baleia cachalote"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Moro na água, mas preciso subir para respirar.",
+    1
+   ],
+   [
+    "Entre os bichos de quatro patas, meu parente mais próximo é o hipopótamo.",
+    2
+   ],
+   [
+    "Em desenho de criança, tenho um chafariz na cabeça.",
+    3
+   ],
+   [
+    "Tenho umbigo, como você.",
+    1
+   ],
+   [
+    "As barbas da minha boca já armaram muito espartilho de madame.",
+    2
+   ],
+   [
+    "Todo mundo conta que engoli Jonas, mas o livro dele na Bíblia fala em um grande peixe.",
+    3
+   ],
+   [
+    "Canto muito e nunca subi num palco.",
+    1
+   ],
+   [
+    "Meu óleo já iluminou as ruas do Rio de Janeiro.",
+    2
+   ],
+   [
+    "Um capitão de perna postiça me perseguiu por um livro inteiro.",
+    3
+   ],
+   [
+    "Meus antepassados andavam em terra firme.",
+    1
+   ],
+   [
+    "Meu leite tem tanta gordura que parece pasta de dente.",
+    2
+   ],
+   [
+    "Graciliano Ramos deu meu nome à cachorra de Vidas Secas.",
+    3
+   ],
+   [
+    "Faço viagens de milhares de quilômetros e nunca paguei pedágio.",
+    1
+   ],
+   [
+    "Dou um salto enorme e caio de costas, espalhando água para todo lado.",
+    2
+   ],
+   [
+    "Tem turista que paga passeio de barco só para ver o meu rabo sair da água.",
+    3
+   ],
+   [
+    "Quando encalho na praia, junta gente tentando me devolver ao mar.",
+    2
+   ],
+   [
+    "Algumas de nós dormem em pé, paradinhas debaixo d'água.",
+    2
+   ],
+   [
+    "Muita gente já me chamou de peixe e estava enganada.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Whale",
+   "https://diariodorio.com/variedades/2026/11/06/ruas-do-rio-de-janeiro-ja-foram-iluminadas-com-oleo-de-baleia-antes-da-chegada-da-eletricidade.html",
+   "https://pt.wikipedia.org/wiki/Vidas_Secas"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-015",
+  "cat": "coisa",
+  "r": "Golfinho",
+  "ac": [
+   "golfinho",
+   "golfinhos",
+   "delfim",
+   "delfins",
+   "boto",
+   "botos",
+   "golfinho-nariz-de-garrafa",
+   "golfinho rotador",
+   "golfinho-rotador",
+   "boto cor de rosa",
+   "boto rosa"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Tenho um lugar só meu entre as constelações.",
+    1
+   ],
+   [
+    "Durmo com metade do cérebro de cada vez.",
+    2
+   ],
+   [
+    "Em Laguna, Santa Catarina, mostro aos pescadores a hora de jogar a rede.",
+    3
+   ],
+   [
+    "Gosto de companhia e raramente ando sozinho.",
+    1
+   ],
+   [
+    "Solto um som, escuto o eco e sei o que tem na frente.",
+    2
+   ],
+   [
+    "A orca tem fama de baleia, mas é da minha família.",
+    3
+   ],
+   [
+    "Costumo nascer com o rabo primeiro, ao contrário de gente.",
+    1
+   ],
+   [
+    "Olho no espelho e percebo que aquele ali sou eu.",
+    2
+   ],
+   [
+    "Já fiz show em parque aquático, saltando por dentro de argola em troca de peixe.",
+    3
+   ],
+   [
+    "Tenho uma nadadeira em pé nas costas que já deu susto em muito banhista.",
+    1
+   ],
+   [
+    "Os gregos antigos achavam bom sinal me ver perto do navio.",
+    2
+   ],
+   [
+    "Pulo para fora da água ao lado do barco, e todo mundo corre para filmar.",
+    3
+   ],
+   [
+    "Tenho fama de inteligente e de brincalhão.",
+    1
+   ],
+   [
+    "O herdeiro do trono da França usava um título com o meu nome.",
+    2
+   ],
+   [
+    "Na natação, a pernada do nado borboleta leva o meu nome.",
+    3
+   ],
+   [
+    "Numa lenda da Amazônia, um parente meu de rio é encantado e muda de forma.",
+    2
+   ],
+   [
+    "Respiro por um buraquinho no alto da cabeça.",
+    2
+   ],
+   [
+    "Pareço estar sempre sorrindo, mas é só o formato da minha boca.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Dolphin"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-016",
+  "cat": "coisa",
+  "r": "Polvo",
+  "ac": [
+   "polvo",
+   "polvos",
+   "octopus",
+   "polvo gigante",
+   "polvinho",
+   "polvo Paul"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Moro sozinho e gosto de toca apertada.",
+    1
+   ],
+   [
+    "Tenho bico, mas não voo nem canto.",
+    2
+   ],
+   [
+    "Tenho três corações, e nem por isso sou romântico.",
+    3
+   ],
+   [
+    "Mudo de aparência quando quero passar despercebido.",
+    1
+   ],
+   [
+    "Tenho sangue azul sem um pingo de nobreza.",
+    2
+   ],
+   [
+    "Levo susto e solto uma nuvem de tinta.",
+    3
+   ],
+   [
+    "Cozinheiro apressado me transforma em borracha.",
+    1
+   ],
+   [
+    "Sinto o gosto das coisas com os braços.",
+    2
+   ],
+   [
+    "Na Copa de 2010, um de nós ficou famoso por acertar quem ia ganhar.",
+    3
+   ],
+   [
+    "Tenho fama de esperto e nunca fui à escola.",
+    1
+   ],
+   [
+    "Um parente meu junta cascas de coco para montar o próprio abrigo.",
+    2
+   ],
+   [
+    "A bruxa que fica com a voz da Ariel, no desenho da Disney, é metade eu.",
+    3
+   ],
+   [
+    "Meu abraço é apertado e difícil de desgrudar.",
+    1
+   ],
+   [
+    "No restaurante, costumo chegar regado no azeite, com batata do lado.",
+    2
+   ],
+   [
+    "Mãe ocupada sonha em ter tantos braços quanto eu.",
+    3
+   ],
+   [
+    "Se perco um braço, cresce outro no lugar.",
+    2
+   ],
+   [
+    "Passo inteiro por uma fresta onde você jura que não cabe nada.",
+    2
+   ],
+   [
+    "O vizinho mal-humorado do Bob Esponja tem lula no nome, mas é da minha turma.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Octopus",
+   "https://en.wikipedia.org/wiki/Inky_(octopus)",
+   "https://en.wikipedia.org/wiki/Squidward_Tentacles"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-017",
+  "cat": "coisa",
+  "r": "Cavalo-marinho",
+  "ac": [
+   "cavalo-marinho",
+   "cavalo marinho",
+   "cavalos-marinhos",
+   "cavalos marinhos",
+   "cavalinho-marinho",
+   "cavalinho marinho",
+   "cavalo do mar",
+   "cavalinho do mar"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Gosto de ficar parado, segurando firme numa planta.",
+    1
+   ],
+   [
+    "Não tenho estômago, por isso passo o dia beliscando comida.",
+    2
+   ],
+   [
+    "Na minha família, quem fica de barriga de grávida é o pai.",
+    3
+   ],
+   [
+    "Tenho na cabeça um enfeite que parece coroa.",
+    1
+   ],
+   [
+    "Consigo olhar com um olho para cada lado.",
+    2
+   ],
+   [
+    "Pareço a peça do xadrez que anda em L, só que molhada.",
+    3
+   ],
+   [
+    "Visto uma armadura por baixo da pele.",
+    1
+   ],
+   [
+    "Sou peixe, mas ninguém me procura na peixaria.",
+    2
+   ],
+   [
+    "Nado em pé, como quem espera na fila do banco.",
+    3
+   ],
+   [
+    "Todo dia cumprimento meu par, e isso fortalece o namoro.",
+    1
+   ],
+   [
+    "Meu rabo é feito de anéis quadrados e agarra como uma mão.",
+    2
+   ],
+   [
+    "Meu nome junta um bicho de fazenda com água salgada.",
+    3
+   ],
+   [
+    "Faço todas as refeições de canudinho.",
+    1
+   ],
+   [
+    "Uma parte do seu cérebro, ligada à memória, tem o nome que tem porque parece comigo.",
+    2
+   ],
+   [
+    "Estou entre os peixes mais lentos que existem: numa corrida, até você ganha de mim.",
+    2
+   ],
+   [
+    "Já virei tatuagem, brinco e enfeite de banheiro de praia.",
+    2
+   ],
+   [
+    "Sou bom de camuflagem: você passa por mim e nem me vê.",
+    2
+   ],
+   [
+    "Na medicina tradicional chinesa, me usam como remédio.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Seahorse",
+   "https://www.canalrural.com.br/alem-do-agro/2026/12/22/a-62-km-do-marco-zero-do-recife-esta-vila-pernambucana-tem-piscinas-naturais-que-so-aparecem-na-mare-baixa-e-cavalos-marinhos-no-mangue/"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-018",
+  "cat": "coisa",
+  "r": "Tartaruga",
+  "ac": [
+   "tartaruga",
+   "tartarugas",
+   "tartaruga-marinha",
+   "tartaruga marinha",
+   "tartarugas marinhas",
+   "tartaruga gigante",
+   "tartaruga-gigante",
+   "tartaruguinha"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Vivo muito e não tenho pressa nenhuma.",
+    1
+   ],
+   [
+    "Pareço chorar na praia, mas só estou jogando sal fora.",
+    2
+   ],
+   [
+    "Na fábula, ganhei a corrida porque o adversário resolveu cochilar.",
+    3
+   ],
+   [
+    "Minha fama é de lerda, mas no mar sou bem ligeira.",
+    1
+   ],
+   [
+    "Em 1968, duas parentes minhas deram a volta na Lua numa nave soviética.",
+    2
+   ],
+   [
+    "Desenho animado engana: não consigo sair do casco, ele faz parte do meu esqueleto.",
+    3
+   ],
+   [
+    "Já faço barulho dentro do ovo, antes de nascer.",
+    1
+   ],
+   [
+    "Algumas primas minhas conseguem respirar pelo traseiro debaixo d'água.",
+    2
+   ],
+   [
+    "Quando o serviço anda devagar de propósito, em protesto, a operação leva meu nome.",
+    3
+   ],
+   [
+    "Ponho ovos, mas não sento em cima para chocar.",
+    1
+   ],
+   [
+    "O calor do ninho costuma decidir se nasço macho ou fêmea.",
+    2
+   ],
+   [
+    "Na Praia do Forte, na Bahia, um projeto famoso cuida dos meus ninhos.",
+    3
+   ],
+   [
+    "Já fui bicho de estimação de muita criança.",
+    1
+   ],
+   [
+    "Em lendas de vários povos, carrego o mundo inteiro nas costas.",
+    2
+   ],
+   [
+    "Jabuti e cágado são meus parentes, e muita gente confunde os três.",
+    3
+   ],
+   [
+    "Virada de barriga para cima, passo um aperto danado.",
+    2
+   ],
+   [
+    "Nunca paguei aluguel: minha casa anda comigo.",
+    2
+   ],
+   [
+    "Sou réptil, mas não tenho nem um dente: mordo com um bico duro.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Turtle",
+   "https://en.wikipedia.org/wiki/Zond_5",
+   "https://pt.wikipedia.org/wiki/Projeto_TAMAR"
+  ],
+  "nota": ""
+ }
+]

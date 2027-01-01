@@ -11,7 +11,7 @@ const CATEGORIAS = ['pessoa', 'lugar', 'coisa', 'ano', 'digital'];
 const NUMEROS = 20;
 const DICAS = 18;
 const MIN_PARTICIPANTES = 2;
-const MAX_PARTICIPANTES = 8;                                   // o número mora só aqui: telas, rede, máquinas e peões contam por ele
+const MAX_PARTICIPANTES = 10;                                  // o número mora só aqui: telas, rede, máquinas e peões contam por ele
 const TOTAL_FICHAS = 5;
 const MAX_TEXTO = 60;
 const MIN_CARTAS = 15;
@@ -91,8 +91,8 @@ function montaMonte(ctx, ids, virada, vistas, rnd) {
 }
 
 // Cartas que se ajudam (campo lg: uma dica de uma cita a resposta da outra) não saem na mesma partida: a segunda troca de lugar
-// com outra do mesmo tipo (da virada ou não), mais adiante. LONGE cobre a partida mais comprida que se espera (8 na longa: até umas 50 cartas).
-const LONGE = 60;
+// com outra do mesmo tipo (da virada ou não), mais adiante. LONGE cobre a partida mais comprida que se espera (10 na longa: até umas 62 cartas).
+const LONGE = 72;
 function afasta(ctx, monte) {
   const m = monte.slice();
   const briga = (id, i) => { for (let j = Math.max(0, i - LONGE); j < i; j++) if ((ctx.cartas[id].lg || []).includes(m[j])) return true; return false; };

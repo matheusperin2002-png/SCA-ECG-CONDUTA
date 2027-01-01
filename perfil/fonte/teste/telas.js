@@ -121,8 +121,8 @@ async function tocaSeguir(p, modo, onde, rnd) {
 }
 
 async function mesa(g, rnd) {
-  const nj = 2 + g % 7;
-  const nomes = ['Ana <b>1</b>', "D'Ávila & Cia", 'Caio', 'Dora "X"', 'Édu', 'Fafá', 'Constantinopla', 'Tia Terezinha'].slice(0, nj);
+  const nj = 2 + g % 9;
+  const nomes = ['Ana <b>1</b>', "D'Ávila & Cia", 'Caio', 'Dora "X"', 'Édu', 'Fafá', 'Constantinopla', 'Tia Terezinha', 'Os Cunhados', 'Maximiliano JR'].slice(0, nj);
   let p = await abre({ pasta: pasta('artefato'), larg: g % 2 ? 360 : 390, alt: g % 2 ? 640 : 844 });
   await p.toca('[data-a=ir][data-x=mesa]');
   while (+p.um('.passo b').textContent.split(' ')[0] < nj) await p.toca('[data-a=mais]', 50);
@@ -224,7 +224,7 @@ async function fimEDeNovo(p, modo, nomes, rnd) {
 }
 
 async function solo(g, rnd) {
-  const nr = 1 + g % 7;
+  const nr = 1 + g % 9;
   let p = await abre({ pasta: pasta('artefato'), larg: g % 2 ? 390 : 360, alt: g % 2 ? 844 : 640 });
   await p.toca('[data-a=ir][data-x=solo]');
   const nome = g % 3 ? 'Rafael' : 'garca';                    // um nome igual ao de uma máquina: ela troca de nome

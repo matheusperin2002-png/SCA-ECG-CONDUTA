@@ -1,0 +1,599 @@
+[
+ {
+  "id": "b3-127",
+  "cat": "coisa",
+  "r": "Violão",
+  "ac": [
+   "Violão",
+   "Violões",
+   "O violão",
+   "Violão acústico",
+   "Violão clássico",
+   "Violão de náilon",
+   "Violão de aço",
+   "Pinho",
+   "Violão de nylon"
+  ],
+  "tema": "música e instrumento",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Vou bem na serenata, na missa e no churrasco.",
+    1
+   ],
+   [
+    "Tenho boca, mas nunca comi nada.",
+    1
+   ],
+   [
+    "Tenho braço, mas nunca dei um abraço.",
+    1
+   ],
+   [
+    "Até os anos 1940, parte de mim costumava ser feita de tripa de boi ou de carneiro.",
+    1
+   ],
+   [
+    "Tem gente que me compra toda animada e me esquece atrás da porta do quarto.",
+    1
+   ],
+   [
+    "Canhoto me toca virado ou troca a ordem das minhas cordas.",
+    2
+   ],
+   [
+    "Antigamente, andar comigo debaixo do braço era coisa malvista, de boêmio.",
+    2
+   ],
+   [
+    "Em 1862, um artesão espanhol me fez de papel machê, menos o tampo, só para provar uma ideia.",
+    2
+   ],
+   [
+    "Antes da primeira música, a plateia espera eu ficar afinado.",
+    2
+   ],
+   [
+    "Com três acordes e boa vontade, já animo uma roda inteira.",
+    2
+   ],
+   [
+    "A bossa nova me pôs no colo de um cantor sentado num banquinho.",
+    2
+   ],
+   [
+    "Meus trastes não são coisa velha: são os filetes de metal que marcam as notas.",
+    2
+   ],
+   [
+    "O cavaquinho parece meu filho caçula.",
+    2
+   ],
+   [
+    "Em inglês e em espanhol, divido o nome com minha prima elétrica.",
+    3
+   ],
+   [
+    "Meu nome é o aumentativo de um instrumento caipira.",
+    3
+   ],
+   [
+    "Toco alto sem precisar de tomada: quem amplifica é o meu corpo oco.",
+    3
+   ],
+   [
+    "O acorde de fá, com pestana, faz muito iniciante desistir de mim.",
+    3
+   ],
+   [
+    "Em volta da fogueira, sempre tem alguém que me tira da capa e pergunta o que o povo quer ouvir.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Classical_guitar",
+   "https://www.scielo.br/j/rbef/a/FScDmND9Jb9svfyvth7WNRb/?lang=pt",
+   "https://www.auditorioibirapuera.com.br/qual-a-historia-do-violao/",
+   "https://riomemorias.com.br/wp-content/uploads/2023/08/Pesquisa-Pod-Temporada-4-Rio-de-Sons-Episodio-2-A-Cidade-dos-Pianos.pdf"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-128",
+  "cat": "coisa",
+  "r": "Sanfona",
+  "ac": [
+   "Sanfona",
+   "Sanfonas",
+   "A sanfona",
+   "Acordeão",
+   "Acordeom",
+   "Acordeon",
+   "Gaita",
+   "Gaita ponto",
+   "Pé de bode",
+   "Cordeona",
+   "Acordeona",
+   "Gaita gaúcha"
+  ],
+  "tema": "música e instrumento",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Abro e fecho sem parar, e não sou porta.",
+    1
+   ],
+   [
+    "Respiro fundo, mas não tenho pulmão.",
+    1
+   ],
+   [
+    "Vivo agarrada ao peito de quem gosta de mim.",
+    1
+   ],
+   [
+    "Fui patenteada em Viena, em 1829.",
+    1
+   ],
+   [
+    "Encho o salão sem precisar de caixa de som.",
+    1
+   ],
+   [
+    "Junho é o meu mês de trabalho dobrado.",
+    1
+   ],
+   [
+    "No Rio Grande do Sul, atendo por outro nome e sou símbolo do estado.",
+    2
+   ],
+   [
+    "Empresto o nome ao ônibus comprido que dobra no meio.",
+    2
+   ],
+   [
+    "A balança que sobe e desce toda hora tem um efeito com o meu nome.",
+    2
+   ],
+   [
+    "Minhas teclas ficam de lado, e quem me toca não precisa olhar.",
+    2
+   ],
+   [
+    "Num modelo pequeno, o mesmo botão dá uma nota quando abro e outra quando fecho.",
+    2
+   ],
+   [
+    "Uma mão cuida da melodia, a outra cuida dos baixos, e o braço faz o vento.",
+    2
+   ],
+   [
+    "No interior, animo baile, quermesse e costela no fogo de chão.",
+    2
+   ],
+   [
+    "Quem me carrega a noite toda merece uma massagem nas costas.",
+    2
+   ],
+   [
+    "Luiz Gonzaga virou o Rei do Baião comigo no peito.",
+    3
+   ],
+   [
+    "Sem mim, o forró pé de serra perde o fôlego.",
+    3
+   ],
+   [
+    "Posso ter teclas de um lado, botões do outro e um fole no meio.",
+    3
+   ],
+   [
+    "Dominguinhos fez a carreira abraçado comigo.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Acorde%C3%A3o",
+   "https://en.wikipedia.org/wiki/Accordion",
+   "https://jornalgrandebahia.com.br/?p=902962",
+   "https://www.brasildefato.com.br/2025/12/13/13-bv-e-sanfona-de-oito-baixos-o-pequeno-fole-que-moldou-o-forro-e-resiste-no-agreste/"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-129",
+  "cat": "coisa",
+  "r": "Piano",
+  "ac": [
+   "Piano",
+   "Pianos",
+   "O piano",
+   "Piano de cauda",
+   "Piano de armário",
+   "Piano vertical",
+   "Pianoforte"
+  ],
+  "tema": "música e instrumento",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sou preto e branco, e não sou zebra nem bola de futebol.",
+    1
+   ],
+   [
+    "Nasci na Itália, por volta de 1700.",
+    1
+   ],
+   [
+    "Posso ter mais de doze mil peças dentro de mim.",
+    1
+   ],
+   [
+    "Tenho pedais, mas não levo ninguém para passear.",
+    1
+   ],
+   [
+    "Ajudar na mudança comigo é prova de amizade.",
+    1
+   ],
+   [
+    "Em casa antiga, eu ficava na sala de visitas, cheio de porta-retratos em cima.",
+    1
+   ],
+   [
+    "Meu nome completo, em italiano, avisa que sei falar baixinho e falar alto.",
+    2
+   ],
+   [
+    "Antigamente, moça de família rica tinha de ter aula comigo.",
+    2
+   ],
+   [
+    "Num filme, Tom Hanks dançou em cima de uma versão gigante de mim.",
+    2
+   ],
+   [
+    "Em desenho animado, vivo caindo na cabeça de alguém.",
+    2
+   ],
+   [
+    "Nos meus modelos grandes, as cordas podem somar mais de vinte toneladas de tensão.",
+    2
+   ],
+   [
+    "Por dentro, sou cheio de martelinhos forrados de feltro.",
+    2
+   ],
+   [
+    "Antigamente, minha parte branca era coberta de marfim.",
+    2
+   ],
+   [
+    "Em apartamento, fico encostado na parede; no teatro, fico deitado e de tampa aberta.",
+    2
+   ],
+   [
+    "Sento o músico num banquinho, de costas retas e mãos no teclado.",
+    3
+   ],
+   [
+    "Meu modelo mais chique tem rabo, mas não sou bicho.",
+    3
+   ],
+   [
+    "Chopin escreveu quase toda a sua obra para mim.",
+    3
+   ],
+   [
+    "O teclado eletrônico vive imitando o meu som, só que cabe debaixo do braço.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Piano",
+   "https://riomemorias.com.br/wp-content/uploads/2023/08/Pesquisa-Pod-Temporada-4-Rio-de-Sons-Episodio-2-A-Cidade-dos-Pianos.pdf"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-130",
+  "cat": "coisa",
+  "r": "Berimbau",
+  "ac": [
+   "Berimbau",
+   "Berimbaus",
+   "O berimbau",
+   "Birimbau",
+   "Urucungo",
+   "Hungu",
+   "Berimbau de barriga"
+  ],
+  "tema": "música e instrumento",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Tenho jeito de arco, mas nunca acertei uma flecha.",
+    1
+   ],
+   [
+    "Turista me compra de lembrança e depois sofre para me encaixar no avião.",
+    1
+   ],
+   [
+    "Só solto a voz se me baterem, mas é com carinho.",
+    1
+   ],
+   [
+    "Levo no corpo uma fruta seca e oca.",
+    1
+   ],
+   [
+    "Sou mais alto que muita criança de escola.",
+    1
+   ],
+   [
+    "Comigo, um fio só dá conta do recado.",
+    1
+   ],
+   [
+    "Muitas vezes, meu arame sai de dentro de um pneu velho de carro.",
+    2
+   ],
+   [
+    "Biriba, para mim, não é jogo de cartas: é a madeira do meu corpo.",
+    2
+   ],
+   [
+    "Uma pedrinha ou uma moeda encostada no arame muda a minha nota.",
+    2
+   ],
+   [
+    "É o dedo mindinho de quem me toca que equilibra o meu peso.",
+    2
+   ],
+   [
+    "Costumo andar em trio: um faz o som grave, outro o médio e outro o agudo.",
+    2
+   ],
+   [
+    "Max Cavalera, um dos fundadores do Sepultura, me levou para o rock pesado.",
+    2
+   ],
+   [
+    "Baden Powell e Vinicius de Moraes fizeram uma canção com o meu nome.",
+    2
+   ],
+   [
+    "No videogame Tekken, o lutador Eddy Gordo aparece me tocando antes da briga.",
+    2
+   ],
+   [
+    "Na roda de capoeira, os dois jogadores se agacham diante de mim antes de começar.",
+    3
+   ],
+   [
+    "Um ditado avisa que eu não sou gaita.",
+    3
+   ],
+   [
+    "Sou feito de uma vara curvada, um arame e uma cabaça.",
+    3
+   ],
+   [
+    "Tenho origem africana e virei o som da capoeira.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Berimbau",
+   "https://en.wikipedia.org/wiki/Berimbau"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-131",
+  "cat": "coisa",
+  "r": "Parabéns a Você",
+  "ac": [
+   "Parabéns a Você",
+   "Parabéns pra você",
+   "Parabéns para você",
+   "Parabéns",
+   "O parabéns",
+   "Música do parabéns",
+   "Música de aniversário",
+   "Happy Birthday",
+   "Happy Birthday to You",
+   "parabens a vc",
+   "Canção de aniversário",
+   "Música de parabéns",
+   "Cantar parabéns",
+   "Canto de parabéns"
+  ],
+  "tema": "música e instrumento",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Todo mundo me sabe de cor, e ninguém lembra quando aprendeu.",
+    1
+   ],
+   [
+    "Duro menos de um minuto, e a casa inteira para por minha causa.",
+    1
+   ],
+   [
+    "Fico bem até na voz de quem desafina.",
+    1
+   ],
+   [
+    "Minha melodia é obra de duas irmãs professoras.",
+    1
+   ],
+   [
+    "Criança pequena me pede de novo na mesma hora.",
+    1
+   ],
+   [
+    "Já me ouviram em escritório, sala de aula, churrascaria e até avião.",
+    1
+   ],
+   [
+    "Cheguei ao Brasil no fim dos anos 1930, e me cantavam em inglês mesmo.",
+    2
+   ],
+   [
+    "Minha letra brasileira venceu cerca de cinco mil outras num concurso de 1942.",
+    2
+   ],
+   [
+    "Quem escreveu minha letra em português foi uma paulista de Pindamonhangaba.",
+    2
+   ],
+   [
+    "Minha autora fazia questão da letra certinha, e o povo canta do jeito que quer.",
+    2
+   ],
+   [
+    "No começo, minha melodia servia para dar bom-dia às crianças na escola.",
+    2
+   ],
+   [
+    "Enquanto eu toco, o homenageado nunca sabe onde pôr as mãos.",
+    2
+   ],
+   [
+    "Em restaurante, chego com os garçons batendo palmas e matando alguém de vergonha.",
+    2
+   ],
+   [
+    "Assim que eu acabo, sempre tem um engraçadinho querendo casar alguém.",
+    2
+   ],
+   [
+    "Apagam a luz, acendem a velinha e eu começo.",
+    3
+   ],
+   [
+    "Só depois de mim é que se corta o bolo.",
+    3
+   ],
+   [
+    "Quem fica mais velho me ganha de presente, e o coral é a família.",
+    3
+   ],
+   [
+    "Logo depois de mim vêm o sopro e o pedido em segredo.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Parab%C3%A9ns_a_Voc%C3%AA",
+   "https://en.wikipedia.org/wiki/Parab%C3%A9ns_a_Voc%C3%AA",
+   "https://www4.ecad.org.br/?p=8713"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-132",
+  "cat": "coisa",
+  "r": "Hino Nacional Brasileiro",
+  "ac": [
+   "Hino Nacional Brasileiro",
+   "Hino Nacional",
+   "O Hino Nacional",
+   "Hino do Brasil",
+   "Hino brasileiro",
+   "Hino Nacional do Brasil",
+   "O hino",
+   "Ouviram do Ipiranga"
+  ],
+  "tema": "música e instrumento",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Quando eu começo, todo mundo levanta da cadeira.",
+    1
+   ],
+   [
+    "Quem me canta errado em público vira notícia.",
+    1
+   ],
+   [
+    "Abriram um concurso para me trocar, e eu acabei ficando.",
+    1
+   ],
+   [
+    "Já fiz muito marmanjo chorar em público.",
+    1
+   ],
+   [
+    "Frequento formatura, posse e desfile.",
+    1
+   ],
+   [
+    "Uso palavras tão difíceis que muita gente me repete sem saber o que está dizendo.",
+    1
+   ],
+   [
+    "Minha melodia é do tempo do Império, mas minha letra só virou oficial em 1922.",
+    2
+   ],
+   [
+    "Em 1869, um pianista americano fez no Rio uma grande fantasia em cima do meu tema.",
+    2
+   ],
+   [
+    "Uma lei de 2009 me pôs toda semana nas escolas de ensino fundamental.",
+    2
+   ],
+   [
+    "A lei manda me ouvir de pé e com respeito, mas nem fala em mão no peito.",
+    2
+   ],
+   [
+    "Minha primeira frase dá nó em prova de português: cadê o sujeito?",
+    2
+   ],
+   [
+    "No estádio, a gravação para e a torcida continua comigo no gogó.",
+    2
+   ],
+   [
+    "Minha introdução é comprida, e sempre tem um afobado que entra antes da hora.",
+    2
+   ],
+   [
+    "Quem se distrai troca um verso da minha segunda parte por um da primeira.",
+    2
+   ],
+   [
+    "Minha letra começa à beira de um riacho de São Paulo, com um grito famoso.",
+    3
+   ],
+   [
+    "Toco quando um atleta verde e amarelo sobe ao lugar mais alto do pódio.",
+    3
+   ],
+   [
+    "Antes do jogo, os onze da Seleção me ouvem lado a lado.",
+    3
+   ],
+   [
+    "Costumo tocar enquanto sobe a bandeira com Ordem e Progresso.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Hino_Nacional_Brasileiro",
+   "https://en.wikipedia.org/wiki/Brazilian_National_Anthem",
+   "https://www.nsctotal.com.br/noticias/10-curiosidades-sobre-o-hino-nacional-brasileiro"
+  ],
+  "nota": ""
+ }
+]

@@ -1,0 +1,623 @@
+[
+ {
+  "id": "b3-103",
+  "cat": "coisa",
+  "r": "Casamento",
+  "ac": [
+   "Casamento",
+   "Casamentos",
+   "Casar",
+   "Casório",
+   "Matrimônio",
+   "Festa de casamento",
+   "Cerimônia de casamento",
+   "Dia do casamento",
+   "Núpcias",
+   "Boda",
+   "Bodas",
+   "Enlace",
+   "Casamento religioso",
+   "Casamento civil"
+  ],
+  "tema": "festa",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Tenho hora marcada, e quase sempre começo atrasado.",
+    1
+   ],
+   [
+    "Sempre tem um convidado que ninguém sabe se é do lado dela ou do lado dele.",
+    2
+   ],
+   [
+    "Sou a ocasião em que jogar arroz nos outros é desejar sorte.",
+    3
+   ],
+   [
+    "Na Índia, posso durar vários dias.",
+    2
+   ],
+   [
+    "Passo voando, mas dou trabalho durante meses.",
+    1
+   ],
+   [
+    "Em 1947, meu bolo para a futura rainha Elizabeth II tinha quase três metros de altura.",
+    2
+   ],
+   [
+    "A gravata do noivo pode sair de mim em pedacinhos, vendidos aos convidados.",
+    3
+   ],
+   [
+    "Em Las Vegas, dá para fazer de mim uma coisa rápida, com Elvis de testemunha.",
+    2
+   ],
+   [
+    "Em mim, criança dorme em duas cadeiras juntas enquanto os adultos dançam.",
+    1
+   ],
+   [
+    "Em comédia romântica, vive aparecendo alguém correndo para me interromper.",
+    2
+   ],
+   [
+    "Prata e ouro são os nomes dos meus aniversários mais famosos.",
+    3
+   ],
+   [
+    "Deixo um anel no dedo que, numa crença antiga, tinha uma veia direto ao coração.",
+    2
+   ],
+   [
+    "Faço muito marmanjo chorar de alegria.",
+    1
+   ],
+   [
+    "Moças solteiras já dormiram com uma fatia do meu bolo embaixo do travesseiro, por superstição.",
+    2
+   ],
+   [
+    "Um ramo de flores voa em mim, e as solteiras disputam no salto.",
+    3
+   ],
+   [
+    "No interior, costumo ter churrasco para a comunidade toda e dança até clarear.",
+    2
+   ],
+   [
+    "Muita convidada sai de mim de chinelo, com o salto alto na mão.",
+    1
+   ],
+   [
+    "Fico guardado em álbum, e décadas depois todo mundo ri dos penteados.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Wedding",
+   "https://en.wikipedia.org/wiki/Wedding_cake",
+   "https://en.wikipedia.org/wiki/Gretna_Green",
+   "https://en.wikipedia.org/wiki/Wedding_anniversary",
+   "https://www.significados.com.br/bodas-de-casamento/",
+   "https://www.royal.uk/70-facts-about-queen-and-duke-edinburghs-wedding"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-104",
+  "cat": "coisa",
+  "r": "Festa de quinze anos",
+  "ac": [
+   "Festa de quinze anos",
+   "Festa de 15 anos",
+   "Quinze anos",
+   "15 anos",
+   "Festa de 15",
+   "Festa de quinze",
+   "Baile de debutantes",
+   "Baile de debutante",
+   "Festa de debutante",
+   "Debutante",
+   "Aniversário de quinze anos",
+   "Aniversário de 15 anos",
+   "Baile de quinze anos",
+   "Baile de 15 anos",
+   "Quinceañera",
+   "Debutantes",
+   "Festa de debutantes",
+   "Aniversário de debutante"
+  ],
+  "tema": "festa",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Encho a galeria de fotos do celular do pai e da mãe.",
+    1
+   ],
+   [
+    "No México, costumo começar na igreja, com missa e tudo.",
+    2
+   ],
+   [
+    "Nos Estados Unidos, minha parente famosa espera a moça fazer mais um aninho.",
+    3
+   ],
+   [
+    "Chamo um grupo de casais de amigos para dançar em volta da dona da noite.",
+    2
+   ],
+   [
+    "Peço ensaio, e muito rapaz descobre que não leva jeito para dançar.",
+    1
+   ],
+   [
+    "Em alguns países, o pai entrega uma boneca à filha em mim, para marcar o fim da infância.",
+    2
+   ],
+   [
+    "Já contratei ator de novela para fazer papel de príncipe por uma noite.",
+    3
+   ],
+   [
+    "Em mim, um sapato baixo sai, um salto alto entra, e a plateia aplaude.",
+    2
+   ],
+   [
+    "Muito vestido brilhante passa por mim uma noite só e volta para a loja de aluguel.",
+    1
+   ],
+   [
+    "Numa prima inglesa minha, as moças faziam reverência a um bolo.",
+    2
+   ],
+   [
+    "Meu nome leva um número: uma dúzia e mais três.",
+    3
+   ],
+   [
+    "Minha valsa costuma ser primeiro com o pai, depois com o par.",
+    2
+   ],
+   [
+    "Começo com música lenta e termino com música alta.",
+    1
+   ],
+   [
+    "Tenho velas com destino certo: cada uma homenageia alguém importante na vida da menina.",
+    2
+   ],
+   [
+    "Uma palavra francesa que fala de estreia batizou a moça que me ganha.",
+    3
+   ],
+   [
+    "A estrela da noite entra vestida de princesa e termina de vestido curto, na pista.",
+    2
+   ],
+   [
+    "Tenho lista na porta, e mesmo assim aparece penetra.",
+    1
+   ],
+   [
+    "Nas fotos antigas da família, apareço com manga bufante e muito laquê.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Quincea%C3%B1era",
+   "https://en.wikipedia.org/wiki/Debutante",
+   "https://www.campograndenews.com.br/lado-b/consumo/caches-dos-galas-mais-cobicados-para-as-festas-em-ms-vao-de-20-mil-a-140-mil"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-105",
+  "cat": "coisa",
+  "r": "Amigo secreto",
+  "ac": [
+   "Amigo secreto",
+   "Amigo oculto",
+   "Amigo invisível",
+   "Amigo-secreto",
+   "Amigo-oculto",
+   "Amiga secreta",
+   "Amiga oculta",
+   "Amigo X",
+   "Secret Santa",
+   "Brincadeira do amigo secreto"
+  ],
+  "tema": "festa",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Deixo adulto cochichando pelos cantos.",
+    1
+   ],
+   [
+    "Combino o preço antes, e sempre tem quem gaste o dobro e quem gaste a metade.",
+    2
+   ],
+   [
+    "Em inglês, meu nome transforma qualquer um em Papai Noel disfarçado.",
+    3
+   ],
+   [
+    "Levo a fama de acabar em meia, sabonete ou caneca.",
+    2
+   ],
+   [
+    "Já fiz gente honesta mentir na cara da própria mãe.",
+    1
+   ],
+   [
+    "Sou ótimo para descobrir quem conhece quem de verdade.",
+    2
+   ],
+   [
+    "Começo com um sorteio de papeizinhos dobrados e termino em abraço e pacote.",
+    3
+   ],
+   [
+    "Nas Filipinas, atendo por Monito-Monita.",
+    2
+   ],
+   [
+    "Sempre tem um apressado que estraga a minha graça antes da hora.",
+    1
+   ],
+   [
+    "Tenho uma versão em que um pode roubar o presente do outro.",
+    2
+   ],
+   [
+    "Se você pega o seu próprio papelzinho, dobra tudo e começa de novo.",
+    3
+   ],
+   [
+    "Em mim, a pessoa descrita costuma ser a que mais demora a perceber.",
+    2
+   ],
+   [
+    "Apareço no trabalho, na escola e na sala da vó.",
+    1
+   ],
+   [
+    "Funciono em corrente: quem acabou de receber levanta e continua.",
+    2
+   ],
+   [
+    "Antes de entregar o pacote, a pessoa dá pistas: é alta, fala muito e adora café.",
+    3
+   ],
+   [
+    "Sou o pesadelo de quem tira justo o sogro.",
+    2
+   ],
+   [
+    "Comigo, até o tio calado acaba fazendo discurso.",
+    1
+   ],
+   [
+    "Faço muita gente correr para a loja na véspera.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Secret_Santa",
+   "https://pt.wikipedia.org/wiki/Amigo_secreto",
+   "https://dewiki.de/Lexikon/Wichteln",
+   "https://en.wikipedia.org/wiki/Derangement"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-106",
+  "cat": "coisa",
+  "r": "Formatura",
+  "ac": [
+   "Formatura",
+   "Formaturas",
+   "Colação de grau",
+   "Colação",
+   "Festa de formatura",
+   "Baile de formatura",
+   "Cerimônia de formatura",
+   "Dia da formatura",
+   "Graduação",
+   "Se formar",
+   "Entrega de diplomas",
+   "Entrega de diploma"
+  ],
+  "tema": "festa",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "A família grita na plateia e finge que não foi ela.",
+    1
+   ],
+   [
+    "Tem ensaio só para aprender a hora de levantar e a hora de sentar.",
+    2
+   ],
+   [
+    "O canudo que se recebe em mim, no palco, costuma estar vazio, e todos sorriem para a foto.",
+    3
+   ],
+   [
+    "Nos Estados Unidos, toca em mim uma marcha inglesa, moda que nasceu em Yale em 1905.",
+    2
+   ],
+   [
+    "Costumo ser paga em muitas prestações e acabar numa noite só.",
+    1
+   ],
+   [
+    "Na Suécia, a turma me comemora cantando em cima de um caminhão pela cidade.",
+    2
+   ],
+   [
+    "Meu chapéu quadrado tem, em inglês, o nome da tábua em que o pedreiro põe a massa.",
+    3
+   ],
+   [
+    "Tem gente que chora no hino, no discurso e na hora da foto.",
+    2
+   ],
+   [
+    "Tenho discurso que promete ser breve e não é.",
+    1
+   ],
+   [
+    "Um discurso de Steve Jobs em mim, em Stanford, roda a internet.",
+    2
+   ],
+   [
+    "Jogar o chapéu para o alto em mim começou na Academia Naval dos Estados Unidos, em 1912.",
+    3
+   ],
+   [
+    "Meu padrinho tem um título que, na Grécia antiga, era do padrinho do noivo.",
+    2
+   ],
+   [
+    "Em mim, muita gente jura que vai se ver toda semana. Não vai.",
+    1
+   ],
+   [
+    "Peço uma roupa preta comprida que deixa todo mundo com cara de juiz.",
+    2
+   ],
+   [
+    "Depois do TCC, sou eu que apareço.",
+    3
+   ],
+   [
+    "Recebo médico, advogada e, em algumas escolas, criança que acabou de aprender a ler.",
+    2
+   ],
+   [
+    "Sou alívio para uns e começo de preocupação para outros.",
+    1
+   ],
+   [
+    "Minha foto vai parar na estante da avó, em moldura caprichada.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Graduation",
+   "https://en.wikipedia.org/wiki/Square_academic_cap",
+   "https://en.wikipedia.org/wiki/Pomp_and_Circumstance_Marches",
+   "https://www.history.com/articles/graduation-traditions-pomp-and-circumstance-cap-and-gown",
+   "https://japonismo.com/blog/tradiciones-entre-estudiantes-japoneses-el-segundo-boton",
+   "https://languagehat.com/paranymph/",
+   "https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-107",
+  "cat": "coisa",
+  "r": "Dia dos Namorados",
+  "ac": [
+   "Dia dos Namorados",
+   "Dia do Namorado",
+   "12 de junho",
+   "Doze de junho",
+   "Dia de São Valentim",
+   "São Valentim",
+   "Valentine's Day",
+   "Valentines Day",
+   "Valentine",
+   "14 de fevereiro",
+   "Dia dos Enamorados"
+  ],
+  "tema": "festa",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Faço quem esqueceu sair correndo para o shopping.",
+    1
+   ],
+   [
+    "Tem casal que me comemora um dia depois, para fugir da fila e do preço.",
+    2
+   ],
+   [
+    "Jantar à luz de vela, cartão e beijo: esse é o meu programa.",
+    3
+   ],
+   [
+    "Na Coreia do Sul, quem passou por mim sem ganhar nada pode afogar a mágoa num macarrão de molho preto.",
+    2
+   ],
+   [
+    "Encho restaurante e esvazio floricultura.",
+    1
+   ],
+   [
+    "Na Finlândia, sou mais dos amigos que dos casais.",
+    2
+   ],
+   [
+    "No Brasil, fui colocado na véspera de Santo Antônio, o casamenteiro.",
+    3
+   ],
+   [
+    "Solteiro convicto faz piada o dia inteiro por minha causa.",
+    2
+   ],
+   [
+    "Tem quem me ache puro comércio e compre mesmo assim.",
+    1
+   ],
+   [
+    "Vitrine de loja fica toda vermelha e cheia de coração quando estou chegando.",
+    2
+   ],
+   [
+    "Em inglês, tenho nome de santo.",
+    3
+   ],
+   [
+    "Nos Estados Unidos, chego bem antes do que no Brasil, no meio do frio de lá.",
+    2
+   ],
+   [
+    "Tem quem me passe com pizza, filme e o cachorro no sofá.",
+    1
+   ],
+   [
+    "Ursinho, bombom e rosa vermelha formam o meu uniforme.",
+    2
+   ],
+   [
+    "O cupido é meu garoto-propaganda, com arco, flecha e tudo.",
+    3
+   ],
+   [
+    "Um anúncio antigo meu avisava que só beijo não bastava como prova de amor.",
+    2
+   ],
+   [
+    "A rede social amanhece cheia de declaração e de foto antiga por minha causa.",
+    1
+   ],
+   [
+    "Quem diz que não liga para mim costuma ficar bravo quando não ganha nada.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Dia_dos_Namorados",
+   "https://en.wikipedia.org/wiki/Valentine%27s_Day",
+   "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-108",
+  "cat": "coisa",
+  "r": "Chá de bebê",
+  "ac": [
+   "Chá de bebê",
+   "Chá de bebe",
+   "Chá do bebê",
+   "Chá de neném",
+   "Chá de nenê",
+   "Chá de fraldas",
+   "Chá de fralda",
+   "Baby shower",
+   "Chá bebê"
+  ],
+  "tema": "festa",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Costumo ter mais mulher que homem, e sempre um tio perdido perto do salgadinho.",
+    1
+   ],
+   [
+    "Levo nome de bebida, mas quase sempre servem refrigerante.",
+    2
+   ],
+   [
+    "Meu homenageado está na sala, mas ninguém consegue ver a cara dele.",
+    3
+   ],
+   [
+    "Em inglês, meu nome lembra chuveiro, mas o que cai é presente.",
+    2
+   ],
+   [
+    "Gosto de fim de semana à tarde, com mesa de docinhos e muita foto.",
+    1
+   ],
+   [
+    "Tenho uma prima que enche a cozinha da noiva.",
+    2
+   ],
+   [
+    "Na África do Sul, meu nome fala em cegonha.",
+    3
+   ],
+   [
+    "A mãe tenta adivinhar o presente pelo embrulho e, se erra, ganha pintura no rosto.",
+    2
+   ],
+   [
+    "A dona da festa precisa sentar de vez em quando.",
+    1
+   ],
+   [
+    "Em mim, adulto prova papinha e tenta adivinhar o sabor.",
+    2
+   ],
+   [
+    "Peço pacotes P, M e G, e não estou falando de roupa.",
+    3
+   ],
+   [
+    "Sou costume novo: só fiquei popular lá pelo meio do século vinte.",
+    2
+   ],
+   [
+    "Tenho lista de presentes, e sempre tem quem leve outra coisa.",
+    1
+   ],
+   [
+    "Na China, a comemoração mais parecida comigo espera a criança completar um mês.",
+    2
+   ],
+   [
+    "Não sou a festa da fumaça rosa ou azul, mas tem família que junta as duas.",
+    3
+   ],
+   [
+    "Aconteço quando amarrar o sapato já virou aventura para a dona da festa.",
+    2
+   ],
+   [
+    "Em mim, todo mundo dá palpite e ninguém tem certeza de nada.",
+    1
+   ],
+   [
+    "As mais velhas aproveitam para dar conselho que ninguém pediu.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Baby_shower",
+   "https://www.melhorescola.com.br/artigos/brincadeira-de-cha-de-bebe"
+  ],
+  "nota": ""
+ }
+]

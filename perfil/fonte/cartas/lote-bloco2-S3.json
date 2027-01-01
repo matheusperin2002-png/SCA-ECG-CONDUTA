@@ -1,0 +1,624 @@
+[
+ {
+  "id": "b2-s3-01",
+  "cat": "pessoa",
+  "r": "Oswaldo Cruz",
+  "ac": [
+   "Oswaldo Cruz",
+   "Osvaldo Cruz",
+   "Oswaldo",
+   "Osvaldo",
+   "Doutor Oswaldo Cruz",
+   "Doutor Osvaldo Cruz",
+   "Dr. Oswaldo Cruz",
+   "Dr. Osvaldo Cruz",
+   "Oswaldo Gonçalves Cruz",
+   "Osvaldo Gonçalves Cruz",
+   "Oswald Cruz"
+  ],
+  "tema": "medicina",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Nasci em 1872, numa cidadezinha do interior de São Paulo.",
+    1
+   ],
+   [
+    "O governo comprava rato morto na minha campanha, e teve carioca criando rato em casa para vender.",
+    2
+   ],
+   [
+    "Uma fundação famosa do Rio, que faz vacina e pesquisa, tem o meu nome.",
+    3
+   ],
+   [
+    "Segui a mesma profissão do meu pai.",
+    1
+   ],
+   [
+    "Fui o primeiro prefeito de Petrópolis.",
+    2
+   ],
+   [
+    "Entrei na faculdade ainda adolescente, lá pelos quinze anos.",
+    1
+   ],
+   [
+    "Rabisquei o projeto de um castelo no Rio de Janeiro, e não era para morar.",
+    2
+   ],
+   [
+    "Quis vacinar o Rio de Janeiro inteiro contra a varíola, e a cidade se rebelou.",
+    3
+   ],
+   [
+    "Entrei para a Academia Brasileira de Letras sem ser poeta nem romancista.",
+    2
+   ],
+   [
+    "Fotografia e jardinagem eram duas paixões minhas.",
+    1
+   ],
+   [
+    "Meus funcionários iam de casa em casa atrás de mosquito.",
+    2
+   ],
+   [
+    "Carlos Chagas batizou em minha homenagem o micróbio que o barbeiro carrega.",
+    3
+   ],
+   [
+    "Em 1907, ganhei medalha de ouro em Berlim sem praticar esporte nenhum.",
+    2
+   ],
+   [
+    "Fui estudar em Paris no fim do século 19.",
+    1
+   ],
+   [
+    "Meu retrato circulou em dinheiro brasileiro nos anos 80.",
+    2
+   ],
+   [
+    "Meu sobrenome é o que se vê no alto da torre da igreja.",
+    3
+   ],
+   [
+    "Combati a malária na obra da ferrovia Madeira-Mamoré.",
+    2
+   ],
+   [
+    "Uma praça do centro de Curitiba, conhecida pela piscina e pelo esporte, tem o meu nome.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://pt.wikipedia.org/wiki/Oswaldo_Cruz",
+   "https://oswaldocruz.fiocruz.br/index.php/en/biography/scientific-career/general-directorate-of-public-health/the-campaign-against-the-bubonic-plague",
+   "https://oswaldocruz.fiocruz.br/index.php/en/biography/scientific-career/the-final-years-of-public-life",
+   "https://www.ioc.fiocruz.br/en/noticias/icone-da-ciencia-e-da-arquitetura",
+   "https://agenciabrasil.ebc.com.br/saude/noticia/2022-08/jovem-sanitarista-oswaldo-cruz-enfrentou-tres-epidemias-simultaneas",
+   "https://www.curitiba.pr.gov.br/conteudo/praca-oswaldo-cruz/3432"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-s3-02",
+  "cat": "pessoa",
+  "r": "Sigmund Freud",
+  "ac": [
+   "Sigmund Freud",
+   "Freud",
+   "Froid",
+   "Froide",
+   "Fróide",
+   "Sigmund",
+   "Sigismund Freud",
+   "Sigmund Froid",
+   "Sigmundo Freud",
+   "Segismundo Freud",
+   "Doutor Freud",
+   "Dr. Freud",
+   "Freude"
+  ],
+  "tema": "medicina",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Fui o mais velho dos oito filhos da minha mãe.",
+    1
+   ],
+   [
+    "Eu pedia para a pessoa deitar e falar tudo o que viesse à cabeça.",
+    3
+   ],
+   [
+    "Era difícil me ver sem um charuto.",
+    2
+   ],
+   [
+    "Cheguei ainda pequeno à cidade onde passei quase oitenta anos.",
+    1
+   ],
+   [
+    "Minha cadela bocejava e ia para a porta quando a hora do paciente acabava.",
+    2
+   ],
+   [
+    "Colecionava estatuetas e outras peças da Antiguidade.",
+    1
+   ],
+   [
+    "Quando a história é esquisita, o brasileiro logo diz que eu explico.",
+    3
+   ],
+   [
+    "Meu móvel mais famoso foi presente de uma paciente e foi parar num museu de Londres.",
+    2
+   ],
+   [
+    "Ainda estudante, dissequei centenas de enguias atrás de um mistério.",
+    1
+   ],
+   [
+    "Os primeiros seiscentos exemplares do meu livro mais famoso levaram oito anos para vender.",
+    2
+   ],
+   [
+    "Escrevi mais de novecentas cartas para a minha noiva.",
+    1
+   ],
+   [
+    "Dividi a mente em id, ego e superego.",
+    3
+   ],
+   [
+    "Aos 82 anos, troquei Viena por Londres.",
+    2
+   ],
+   [
+    "Fui indicado ao Nobel mais de uma vez e nunca ganhei.",
+    1
+   ],
+   [
+    "Minha filha Anna seguiu a minha profissão.",
+    2
+   ],
+   [
+    "Ensinei que sonho não é bobagem: escrevi um livro inteiro para interpretar os meus e os dos outros.",
+    3
+   ],
+   [
+    "Trocou o nome da namorada sem querer? Logo alguém se lembra de mim.",
+    2
+   ],
+   [
+    "Nasci em 1856, numa cidade que depois ficou na República Tcheca.",
+    1
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Sigmund_Freud",
+   "https://en.wikipedia.org/wiki/The_Interpretation_of_Dreams",
+   "https://en.wikipedia.org/wiki/Jofi",
+   "https://en.wikipedia.org/wiki/Martha_Bernays",
+   "https://www.freud.org.uk/about-us/the-house/sigmund-freuds-famous-psychoanalytic-couch/"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-s3-03",
+  "cat": "pessoa",
+  "r": "Marie Curie",
+  "ac": [
+   "Marie Curie",
+   "Madame Curie",
+   "Maria Curie",
+   "Curie",
+   "Mari Curie",
+   "Marie Cury",
+   "Madame Cury",
+   "Marie Curi",
+   "Marie Kiri",
+   "Marie Curry",
+   "Maria Sklodowska",
+   "Marie Sklodowska Curie",
+   "Marie Skłodowska-Curie",
+   "Maria Skłodowska"
+  ],
+  "tema": "medicina",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Nasci em 1867, a caçula de cinco irmãos.",
+    1
+   ],
+   [
+    "Fui a primeira mulher a ganhar um prêmio Nobel.",
+    3
+   ],
+   [
+    "Meu livro de receitas ficou perigoso de folhear, e a culpa não era da pimenta.",
+    2
+   ],
+   [
+    "Meus pais eram professores.",
+    1
+   ],
+   [
+    "Em 1926, passei semanas no Brasil e conheci o Pão de Açúcar e Águas de Lindóia.",
+    2
+   ],
+   [
+    "Quando criança, meu apelido em casa era Mania.",
+    1
+   ],
+   [
+    "Meu marido, Pierre, e eu descobrimos o rádio, mas não aquele de ouvir música.",
+    3
+   ],
+   [
+    "Fui a primeira professora da Universidade de Paris.",
+    2
+   ],
+   [
+    "Casei de azul-escuro e depois usei a mesma roupa para trabalhar.",
+    1
+   ],
+   [
+    "Estudei numa universidade clandestina, porque a oficial não aceitava mulher.",
+    2
+   ],
+   [
+    "Dei a um elemento químico um nome inspirado no meu país, a Polônia.",
+    3
+   ],
+   [
+    "Fui professora particular em casa de família para ajudar a pagar os estudos da minha irmã.",
+    1
+   ],
+   [
+    "Deixei sem patente o meu método de laboratório, para outros cientistas usarem à vontade.",
+    2
+   ],
+   [
+    "Numa guerra, montei carros que mostravam osso quebrado sem precisar cortar ninguém.",
+    2
+   ],
+   [
+    "Ganhei dois prêmios Nobel, um de Física e outro de Química.",
+    3
+   ],
+   [
+    "Meu marido e eu adorávamos viajar de bicicleta.",
+    1
+   ],
+   [
+    "Uma das minhas filhas ganhou o mesmo prêmio que eu.",
+    2
+   ],
+   [
+    "Já fui estampa de dinheiro na França e na Polônia.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Marie_Curie",
+   "https://pt.wikipedia.org/wiki/Marie_Curie",
+   "https://www.tnh1.com.br/noticia/nid/como-foi-a-visita-de-marie-curie-ao-brasil-que-completa-100-anos/"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-s3-04",
+  "cat": "pessoa",
+  "r": "Dentista",
+  "ac": [
+   "Dentista",
+   "Cirurgião-dentista",
+   "Cirurgiã-dentista",
+   "Cirurgião dentista",
+   "Odontologista",
+   "Odontólogo",
+   "Odontóloga",
+   "Doutor dentista",
+   "Doutora dentista",
+   "Dentistas"
+  ],
+  "tema": "medicina",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Trabalho de luva e máscara.",
+    1
+   ],
+   [
+    "Um colega meu ajudou a inventar a máquina de algodão-doce.",
+    2
+   ],
+   [
+    "Puxo conversa justo quando você está de boca aberta e não pode responder.",
+    3
+   ],
+   [
+    "Muita gente só se lembra de mim quando dói.",
+    1
+   ],
+   [
+    "Santa Apolônia é a minha padroeira.",
+    2
+   ],
+   [
+    "Faço muito adulto valente suar frio.",
+    1
+   ],
+   [
+    "Um herói da Inconfidência fazia o meu serviço, e daí veio o apelido dele.",
+    3
+   ],
+   [
+    "Pergunto do fio, e você jura que passa todo dia.",
+    2
+   ],
+   [
+    "Criança bem-comportada às vezes sai da minha sala com um adesivo.",
+    1
+   ],
+   [
+    "Doc Holliday, pistoleiro famoso do Velho Oeste, tinha o meu diploma.",
+    2
+   ],
+   [
+    "Em outros tempos, quem fazia o meu serviço era o barbeiro.",
+    2
+   ],
+   [
+    "O barulhinho do meu motor já arrepia antes de encostar.",
+    3
+   ],
+   [
+    "Costumo avisar que é só uma picadinha.",
+    1
+   ],
+   [
+    "Minha cadeira deita, e a luz vem direto no seu rosto.",
+    2
+   ],
+   [
+    "No Brasil, meu dia é 25 de outubro.",
+    2
+   ],
+   [
+    "Em 'Procurando Nemo', sou o dono do aquário onde o peixinho vai parar.",
+    3
+   ],
+   [
+    "Você marca hora comigo e depois torce para eu desmarcar.",
+    1
+   ],
+   [
+    "Às vezes você vai embora com metade do lábio dormindo e o sorriso torto.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Cotton_candy",
+   "https://en.wikipedia.org/wiki/Dentist",
+   "https://en.wikipedia.org/wiki/Saint_Apollonia",
+   "https://pt.wikipedia.org/wiki/Tiradentes",
+   "https://en.wikipedia.org/wiki/Doc_Holliday",
+   "https://en.wikipedia.org/wiki/Finding_Nemo",
+   "https://www12.senado.leg.br/radio/1/noticia/2022/10/24/25-de-outubro-e-o-dia-do-dentista-e-da-saude-bucal"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-s3-05",
+  "cat": "lugar",
+  "r": "Sala de espera",
+  "ac": [
+   "Sala de espera",
+   "Salas de espera",
+   "Salinha de espera",
+   "Salão de espera",
+   "Antessala",
+   "Ante-sala",
+   "Sala de espera do consultório",
+   "Sala de espera do médico",
+   "Sala de espera do dentista",
+   "Sala de espera do hospital",
+   "Recepção do consultório",
+   "Recepção do médico",
+   "Sala de aguardo"
+  ],
+  "tema": "medicina",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Minhas cadeiras costumam ficar encostadas na parede.",
+    1
+   ],
+   [
+    "Minhas revistas costumam ter mais idade do que as crianças que mexem nelas.",
+    2
+   ],
+   [
+    "Em mim, paciente precisa ser paciente.",
+    3
+   ],
+   [
+    "Dentro de mim, o celular vira o melhor amigo de muita gente.",
+    1
+   ],
+   [
+    "Quando chamam um nome, todo mundo levanta a cabeça.",
+    2
+   ],
+   [
+    "Quem chega dá um bom-dia baixinho para gente que nunca viu.",
+    1
+   ],
+   [
+    "No filme 'Os Fantasmas se Divertem', até o além tem uma de mim, com senha numerada.",
+    2
+   ],
+   [
+    "Fico entre o balcão da secretária e a porta do doutor.",
+    3
+   ],
+   [
+    "Costumo oferecer água, café e pouca conversa.",
+    1
+   ],
+   [
+    "Minha televisão vive ligada num canal que ninguém escolheu.",
+    2
+   ],
+   [
+    "Chegar na hora marcada não garante nada em mim.",
+    2
+   ],
+   [
+    "Ninguém me escolhe como destino: sou só uma parada.",
+    1
+   ],
+   [
+    "Num teste na Nova Zelândia, quase todas as revistas de fofoca sumiram de mim, e as sérias ficaram.",
+    2
+   ],
+   [
+    "Meu sobrenome é o que você mais faz dentro de mim.",
+    3
+   ],
+   [
+    "Criança em mim pergunta toda hora se falta muito.",
+    1
+   ],
+   [
+    "Basta alguém espirrar em mim para o vizinho trocar de cadeira.",
+    2
+   ],
+   [
+    "Ganhei uma versão nas chamadas de vídeo, em que o dono da reunião decide quem entra.",
+    2
+   ],
+   [
+    "Todo mundo em mim fica de olho na mesma porta.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://sciencedaily.com/releases/2014/12/141211210042.htm",
+   "https://en.wikipedia.org/wiki/Beetlejuice"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b2-s3-06",
+  "cat": "lugar",
+  "r": "Farmácia",
+  "ac": [
+   "Farmácia",
+   "Farmácias",
+   "Farmacia",
+   "Pharmácia",
+   "Pharmacia",
+   "Drogaria",
+   "Drogarias",
+   "Botica",
+   "Farmácia popular",
+   "Farmácia de manipulação",
+   "Farmácia 24 horas",
+   "Farmaça"
+  ],
+  "tema": "medicina",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Tenho balcão, prateleira e luz bem branca.",
+    1
+   ],
+   [
+    "Meu símbolo tem uma cobra enrolada numa taça.",
+    3
+   ],
+   [
+    "A Coca-Cola foi vendida pela primeira vez dentro de uma de mim, em Atlanta.",
+    2
+   ],
+   [
+    "Em cidade pequena, quem trabalha em mim conhece a clientela pelo nome.",
+    1
+   ],
+   [
+    "Muita gente entra em mim só para comprar xampu.",
+    2
+   ],
+   [
+    "Você corre para mim com uma receita na mão, e não é de bolo.",
+    3
+   ],
+   [
+    "Tem quarteirão com três de mim, e sempre parece que cabe mais uma.",
+    1
+   ],
+   [
+    "Em vários países da Europa, uma luz verde em forma de cruz mostra onde estou.",
+    2
+   ],
+   [
+    "Uma marca paranaense de perfumes, famosa no país todo, começou em Curitiba como uma de mim.",
+    2
+   ],
+   [
+    "Quem entra por uma coisa só costuma sair com a cestinha cheia.",
+    1
+   ],
+   [
+    "Vendo original, similar e genérico, alguns com tarja.",
+    3
+   ],
+   [
+    "Pergunto o seu CPF antes de dizer o preço.",
+    2
+   ],
+   [
+    "Carlos Drummond de Andrade se formou para trabalhar em mim, mas ficou com a poesia.",
+    2
+   ],
+   [
+    "Muita gente já rodou a cidade de madrugada me procurando aberta.",
+    1
+   ],
+   [
+    "Na Estônia, uma de mim já existia antes de Cabral chegar ao Brasil.",
+    2
+   ],
+   [
+    "Meço pressão, aplico injeção e já furei a orelha de muita menina.",
+    3
+   ],
+   [
+    "Muita gente passava em mim só para subir na balança.",
+    2
+   ],
+   [
+    "Todo dia decifro uma letra que só eu e quem escreveu entendemos.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Pharmacy",
+   "https://pt.wikipedia.org/wiki/O_Botic%C3%A1rio",
+   "https://www.ufmg.br/comunicacao/noticias/institucional/ufmg-celebra-centenario-da-formatura-de-drummond-no-curso-de-farmacia/",
+   "https://www.coca-colacompany.com/about-us/history/the-birth-of-a-refreshing-idea"
+  ],
+  "nota": ""
+ }
+]

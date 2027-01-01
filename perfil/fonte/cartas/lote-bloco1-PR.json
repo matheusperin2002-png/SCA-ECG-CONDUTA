@@ -1,0 +1,760 @@
+[
+ {
+  "id": "b1-pr-01",
+  "cat": "pessoa",
+  "r": "Cinderela",
+  "ac": [
+   "Cinderella",
+   "Gata Borralheira",
+   "A Gata Borralheira",
+   "Borralheira",
+   "Princesa Cinderela"
+  ],
+  "tema": "princesas da Disney",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Meu despertador é passarinho, e eu reclamo dele.",
+    1
+   ],
+   [
+    "Um francês pôs a minha história no papel em 1697.",
+    1
+   ],
+   [
+    "Centenas de candidatas fizeram teste para ser a minha voz no cinema.",
+    1
+   ],
+   [
+    "Meu filme ganhou um Urso de Ouro no Festival de Berlim.",
+    1
+   ],
+   [
+    "Meu quarto é o mais alto e o mais simples da casa.",
+    1
+   ],
+   [
+    "No meu filme, ninguém chama o príncipe pelo nome.",
+    1
+   ],
+   [
+    "O gato lá de casa se chama Lúcifer e faz jus ao nome.",
+    2
+   ],
+   [
+    "Divido a casa com duas irmãs postiças, mas o serviço fica todo comigo.",
+    2
+   ],
+   [
+    "Ratos e passarinhos costuraram um vestido para mim, e ele durou poucos minutos.",
+    2
+   ],
+   [
+    "Dancei com o príncipe sem saber que era ele.",
+    2
+   ],
+   [
+    "Minha madrinha não achava a varinha justo na hora de me ajudar.",
+    2
+   ],
+   [
+    "Para me levar ao baile, o cavalo virou cocheiro e o cachorro virou lacaio.",
+    2
+   ],
+   [
+    "De manhã, levo três bandejas de café na cama, e nenhuma é para mim.",
+    2
+   ],
+   [
+    "Canto esfregando o chão, e as bolhas de sabão me fazem coro.",
+    2
+   ],
+   [
+    "Dois ratinhos arrastaram uma chave escada acima para me soltar do quarto.",
+    3
+   ],
+   [
+    "Meu transporte para a festa saiu da horta.",
+    3
+   ],
+   [
+    "Saí da festa correndo à meia-noite, e nem era por causa do ônibus.",
+    3
+   ],
+   [
+    "Perdi um pé do calçado e ganhei um marido.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Cinderella_(1950_film)"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-pr-02",
+  "cat": "pessoa",
+  "r": "Branca de Neve",
+  "ac": [
+   "A Branca de Neve",
+   "Branca de Neves",
+   "Snow White"
+  ],
+  "tema": "princesas da Disney",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "A dona da minha voz foi proibida de cantar em outros filmes e no rádio.",
+    1
+   ],
+   [
+    "Os irmãos Grimm publicaram a minha história em 1812.",
+    1
+   ],
+   [
+    "Uma jovem dançarina serviu de modelo para os meus passos.",
+    1
+   ],
+   [
+    "Gosto de cantar para um poço que faz eco.",
+    1
+   ],
+   [
+    "Faço torta com passarinho ajudando na massa.",
+    1
+   ],
+   [
+    "Estreei no cinema em 1937 e ganhei estrela na Calçada da Fama em 1987.",
+    2
+   ],
+   [
+    "Entrei numa casa vazia e bagunçada e, em vez de ir embora, fiz faxina.",
+    2
+   ],
+   [
+    "Pelo tamanho das cadeiras, achei que na casa moravam crianças.",
+    2
+   ],
+   [
+    "Um caçador teve pena de mim e me mandou fugir.",
+    2
+   ],
+   [
+    "Em 1938, Dalva de Oliveira emprestou a voz às minhas falas no Brasil.",
+    2
+   ],
+   [
+    "Tenho cabelo curto e preto, com um laço vermelho.",
+    2
+   ],
+   [
+    "Moro com uma turma que sai cedo para trabalhar na mina.",
+    2
+   ],
+   [
+    "Da turma das princesas da Disney, fui a primeira a chegar.",
+    2
+   ],
+   [
+    "Mandei sete marmanjos lavarem as mãos antes do jantar.",
+    3
+   ],
+   [
+    "Minha madrasta conversa com o espelho, e ele responde.",
+    3
+   ],
+   [
+    "No Oscar, meu filme ganhou uma estatueta grande e sete pequenininhas.",
+    3
+   ],
+   [
+    "Aceitei uma fruta de uma velhinha desconhecida e me arrependi.",
+    3
+   ],
+   [
+    "O Zangado diz que não gosta de mim, mas é só pose.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Snow_White_(Disney_character)",
+   "https://snowwhitemuseum.com/about-the-film/foreign-adaptations-of-snow-white/the-first-dubbing-of-snow-white-in-portuguese/"
+  ],
+  "nota": "",
+  "ax": [
+   "Princesa Branca de Neve"
+  ]
+ },
+ {
+  "id": "b1-pr-03",
+  "cat": "pessoa",
+  "r": "Ariel, a Pequena Sereia",
+  "ac": [
+   "Ariel",
+   "A Pequena Sereia",
+   "Pequena Sereia",
+   "Princesa Ariel",
+   "Ariel Pequena Sereia",
+   "Sereia Ariel"
+  ],
+  "tema": "princesas da Disney",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Sou a caçula de sete irmãs.",
+    1
+   ],
+   [
+    "Tenho 16 anos e acho que meu pai exagera na proteção.",
+    1
+   ],
+   [
+    "Junto cacareco dos outros e chamo de coleção.",
+    1
+   ],
+   [
+    "Para desenhar o meu cabelo, estudaram imagens de uma astronauta no espaço.",
+    1
+   ],
+   [
+    "Hans Christian Andersen publicou em 1837 o conto que me inspirou.",
+    1
+   ],
+   [
+    "O estúdio misturou uma tinta verde especial e pôs nela o meu nome.",
+    1
+   ],
+   [
+    "Quase me fizeram loira, mas o ruivo venceu.",
+    2
+   ],
+   [
+    "Tive três dias para ganhar um beijo.",
+    2
+   ],
+   [
+    "Salvei um rapaz de um naufrágio, e ele só se lembrava da minha voz.",
+    2
+   ],
+   [
+    "Aprendi a andar depois de grande, e caí bastante.",
+    2
+   ],
+   [
+    "Numa continuação lançada em 2000, tenho uma filha chamada Melody.",
+    2
+   ],
+   [
+    "Em 2023, Halle Bailey fez o meu papel num filme com atores de verdade.",
+    2
+   ],
+   [
+    "Meu pai é rei e carrega um garfo gigante que não serve para comer.",
+    2
+   ],
+   [
+    "Meu consultor para assuntos humanos é uma gaivota que inventa tudo.",
+    2
+   ],
+   [
+    "Já me penteei com um garfo no meio do jantar.",
+    3
+   ],
+   [
+    "Meu melhor amigo se chama Linguado, mas é amarelo com listras azuis.",
+    3
+   ],
+   [
+    "Um caranguejo maestro virou minha babá por ordem do meu pai.",
+    3
+   ],
+   [
+    "Troquei a voz por um par de pernas.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Ariel_(The_Little_Mermaid)"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-pr-04",
+  "cat": "pessoa",
+  "r": "Bela, de A Bela e a Fera",
+  "ac": [
+   "Bela",
+   "A Bela",
+   "Bella",
+   "Belle",
+   "Bela da Fera",
+   "A Bela e a Fera",
+   "Princesa Bela"
+  ],
+  "tema": "princesas da Disney",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Ando pela rua lendo e não esbarro em ninguém.",
+    1
+   ],
+   [
+    "Meu pai é inventor, e os vizinhos acham que ele é doido.",
+    1
+   ],
+   [
+    "Uma mecha do meu cabelo vive caindo no rosto.",
+    1
+   ],
+   [
+    "O marketing queria o meu vestido de festa cor-de-rosa, e perdeu.",
+    1
+   ],
+   [
+    "Meu nome é um elogio.",
+    1
+   ],
+   [
+    "Moro no interior da França e acho a minha cidade parada demais.",
+    1
+   ],
+   [
+    "Na minha aldeia, só eu me visto de azul.",
+    2
+   ],
+   [
+    "A mesma atriz serviu de modelo para mim e para uma ruiva do fundo do mar.",
+    2
+   ],
+   [
+    "Meu desenho foi o primeiro a ganhar o Globo de Ouro de melhor comédia ou musical.",
+    2
+   ],
+   [
+    "Fiquei prisioneira num castelo para o meu pai ser solto.",
+    2
+   ],
+   [
+    "Ganhei de presente uma biblioteca inteira.",
+    2
+   ],
+   [
+    "Em 2017, Emma Watson trocou a varinha de bruxa pelos meus livros.",
+    2
+   ],
+   [
+    "Em 1991, dancei num salão feito por computador.",
+    2
+   ],
+   [
+    "Gaston me pediu em casamento e acabou na lama.",
+    3
+   ],
+   [
+    "Fui recebida para o jantar por um castiçal que canta.",
+    3
+   ],
+   [
+    "Fiz amizade com uma xícara lascada chamada Zip.",
+    3
+   ],
+   [
+    "Ensinei um grandalhão peludo a dar comida aos passarinhos.",
+    3
+   ],
+   [
+    "Meu romance tinha prazo de validade, marcado pelas pétalas de uma flor.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Belle_(Disney)",
+   "https://en.wikipedia.org/wiki/Beauty_and_the_Beast_(1991_film)"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-pr-05",
+  "cat": "pessoa",
+  "r": "Rapunzel",
+  "ac": [
+   "Rapunzeu",
+   "Rapunsel",
+   "Princesa Rapunzel",
+   "Rapunzel de Enrolados"
+  ],
+  "tema": "princesas da Disney",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Para matar o tempo, pintei todas as paredes de casa.",
+    1
+   ],
+   [
+    "Bem antes do cinema, os irmãos Grimm já contavam a minha história.",
+    1
+   ],
+   [
+    "Passo a aventura inteira descalça.",
+    1
+   ],
+   [
+    "Meu gosto por pintura foi inspirado na filha do desenhista que me criou para o cinema.",
+    1
+   ],
+   [
+    "Walt Disney tentou levar a minha história ao cinema e engavetou o projeto.",
+    1
+   ],
+   [
+    "Achei uma coroa dentro de uma bolsa sem saber que ela era minha.",
+    1
+   ],
+   [
+    "No Brasil, o título do meu filme serve para cabelo e para quem adia tudo.",
+    2
+   ],
+   [
+    "Passei quase 18 anos no mesmo endereço, sem pisar na grama.",
+    2
+   ],
+   [
+    "Em todo aniversário meu, o céu se enchia de luzes, e eu não sabia por quê.",
+    2
+   ],
+   [
+    "Meu melhor amigo é um camaleão que não fala, mas responde tudo com a cara.",
+    2
+   ],
+   [
+    "Pelas contas de uma engenheira do filme, meu cabelo pesaria uns 27 quilos.",
+    2
+   ],
+   [
+    "Fiz um bando de brutamontes confessar os seus sonhos.",
+    2
+   ],
+   [
+    "Comecei o filme loira e terminei morena, de cabelo curtinho.",
+    2
+   ],
+   [
+    "Uma falsa mãe me dizia que o mundo lá fora era perigoso demais.",
+    2
+   ],
+   [
+    "Derrubei um ladrão com uma frigideira e acabei casando com ele.",
+    3
+   ],
+   [
+    "Na minha casa, a visita sobe pela janela, e o elevador sou eu.",
+    3
+   ],
+   [
+    "Amarrei um rapaz numa cadeira usando só o meu cabelo.",
+    3
+   ],
+   [
+    "Meu cabelo brilha e cura quando eu canto.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Rapunzel_(Tangled)"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b1-pr-06",
+  "cat": "pessoa",
+  "r": "Mulan",
+  "ac": [
+   "Fa Mulan",
+   "Hua Mulan",
+   "Mulã",
+   "Moulan"
+  ],
+  "tema": "princesas da Disney",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Escrevi cola no braço antes de uma entrevista importante.",
+    1
+   ],
+   [
+    "Pendurei um osso na frente do cachorro para ele dar milho às galinhas por mim.",
+    1
+   ],
+   [
+    "Virei desenho animado em 1998, depois de séculos de fama.",
+    1
+   ],
+   [
+    "Em inglês, uma atriz fala por mim e outra canta.",
+    1
+   ],
+   [
+    "Recusei um cargo no palácio porque queria voltar para casa.",
+    1
+   ],
+   [
+    "Meu cavalo caiu na risada quando tentei parecer valentão.",
+    1
+   ],
+   [
+    "Minha história vem de um antigo poema chinês.",
+    2
+   ],
+   [
+    "Minha visita à casamenteira terminou com fogo e chá derramado.",
+    2
+   ],
+   [
+    "Precisei treinar voz grossa e jeito de andar.",
+    2
+   ],
+   [
+    "Um grilo da sorte viaja comigo.",
+    2
+   ],
+   [
+    "Subi num mastro com dois pesos para buscar uma flecha.",
+    2
+   ],
+   [
+    "Com um foguete só, fiz a neve da montanha descer em cima do inimigo.",
+    2
+   ],
+   [
+    "O imperador se curvou para mim, e a multidão fez igual.",
+    2
+   ],
+   [
+    "Entrei na turma das princesas da Disney sem ser filha nem esposa de rei.",
+    2
+   ],
+   [
+    "Cortei o cabelo com a espada do meu pai.",
+    3
+   ],
+   [
+    "Fui para a guerra no lugar do meu pai.",
+    3
+   ],
+   [
+    "No quartel, eu atendia pelo nome de Ping.",
+    3
+   ],
+   [
+    "Meu guardião é um dragão vermelho do tamanho de uma lagartixa.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Mulan_(Disney_character)",
+   "https://en.wikipedia.org/wiki/Mulan_(1998_film)"
+  ],
+  "nota": "",
+  "ax": [
+   "Princesa Mulan"
+  ]
+ },
+ {
+  "id": "b1-pr-07",
+  "cat": "pessoa",
+  "r": "Moana",
+  "ac": [
+   "Vaiana",
+   "Moana de Motunui",
+   "Moanna"
+  ],
+  "tema": "princesas da Disney",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Criaram uma ferramenta de computador para dar vida aos meus cachos.",
+    1
+   ],
+   [
+    "Minha avó se diz a doida da aldeia, com muito orgulho.",
+    1
+   ],
+   [
+    "Em parte da Europa, trocaram o meu nome por causa de uma marca registrada.",
+    1
+   ],
+   [
+    "Eu tenho 16 anos no filme, a idade da dona da minha voz em inglês quando ele chegou aos cinemas.",
+    1
+   ],
+   [
+    "Meu primeiro filme é de 2016, e a continuação chegou em 2024.",
+    1
+   ],
+   [
+    "Minha aventura não tem príncipe, beijo nem casamento.",
+    1
+   ],
+   [
+    "Em línguas da Polinésia, meu nome quer dizer oceano.",
+    2
+   ],
+   [
+    "Sou filha do chefe, e não me chame de princesa.",
+    2
+   ],
+   [
+    "Minha avó gosta de dançar na beira da água com as arraias.",
+    2
+   ],
+   [
+    "Um galo desmiolado viajou escondido no meu barco.",
+    2
+   ],
+   [
+    "Meu pai não deixa ninguém passar dos recifes.",
+    2
+   ],
+   [
+    "Enfrentei piratas vestidos de casca de coco.",
+    2
+   ],
+   [
+    "Enganei um caranguejo gigante que adora tudo o que brilha.",
+    2
+   ],
+   [
+    "Achei uma frota de barcos escondida numa caverna.",
+    2
+   ],
+   [
+    "Meu professor de navegação é um semideus tatuado e convencido.",
+    3
+   ],
+   [
+    "O mar me escolheu quando eu mal sabia andar.",
+    3
+   ],
+   [
+    "Cruzei o oceano para devolver o coração de uma deusa.",
+    3
+   ],
+   [
+    "No Brasil, meu filme tem 'Um Mar de Aventuras' no título.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Moana_(character)",
+   "https://en.wikipedia.org/wiki/Moana_(2016_film)",
+   "https://en.wikipedia.org/wiki/Moana"
+  ],
+  "nota": "",
+  "ax": [
+   "Princesa Moana"
+  ]
+ },
+ {
+  "id": "b1-pr-08",
+  "cat": "pessoa",
+  "r": "Elsa, de Frozen",
+  "ac": [
+   "Elsa",
+   "Elza",
+   "Rainha Elsa",
+   "Elsa do Frozen",
+   "A Elsa",
+   "Princesa Elsa",
+   "Frozen",
+   "Princesa Frozen"
+  ],
+  "tema": "princesas da Disney",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "No começo do projeto, eu ia ser a vilã.",
+    1
+   ],
+   [
+    "Minha história foi inspirada, bem de longe, num conto de Hans Christian Andersen.",
+    1
+   ],
+   [
+    "Troquei o coque por uma trança jogada no ombro.",
+    1
+   ],
+   [
+    "A revista Time me elegeu a personagem de ficção mais influente de 2014.",
+    1
+   ],
+   [
+    "Três atrizes dividiram a minha voz em inglês, uma para cada idade.",
+    1
+   ],
+   [
+    "Meu reino não está no mapa, mas tem cara de Noruega.",
+    1
+   ],
+   [
+    "Passei anos trancada no quarto, e minha irmã batendo na porta.",
+    2
+   ],
+   [
+    "Eu usava luvas para a segurança de todo mundo.",
+    2
+   ],
+   [
+    "Meu cabelo levou 420 mil fios de computador, o triplo do da minha irmã.",
+    2
+   ],
+   [
+    "Minha irmã quis casar com um rapaz no dia em que o conheceu, e eu disse não.",
+    2
+   ],
+   [
+    "A festa da minha coroação terminou em correria.",
+    2
+   ],
+   [
+    "Menina fantasiada de mim passa calor em festa no verão brasileiro.",
+    2
+   ],
+   [
+    "Domei um cavalo feito de água.",
+    2
+   ],
+   [
+    "Deixei o trono para a minha irmã e fui viver na floresta.",
+    2
+   ],
+   [
+    "Fiz um boneco de neve que sonha com o verão.",
+    3
+   ],
+   [
+    "Ergui um palácio de gelo cantando, sem pedreiro nem cimento.",
+    3
+   ],
+   [
+    "Congelei o reino inteiro em pleno verão.",
+    3
+   ],
+   [
+    "Peguei um resfriado, e cada espirro virava um bonequinho de neve.",
+    3
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Elsa_(Frozen)"
+  ],
+  "nota": ""
+ }
+]

@@ -1,0 +1,617 @@
+[
+ {
+  "id": "b3-037",
+  "cat": "coisa",
+  "r": "Gato",
+  "ac": [
+   "gato",
+   "gatos",
+   "gata",
+   "gatas",
+   "gatinho",
+   "gatinha",
+   "gatinhos",
+   "gatinhas",
+   "gatão",
+   "bichano",
+   "bichana",
+   "bichanos",
+   "um gato",
+   "o gato",
+   "gato doméstico",
+   "gato de estimação",
+   "gato vira-lata",
+   "gato de rua",
+   "bichaninho"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Durmo boa parte do dia e ninguém me manda procurar serviço.",
+    1
+   ],
+   [
+    "Não sinto gosto de doce: brigadeiro comigo é desperdício.",
+    2
+   ],
+   [
+    "Dizem que tenho sete vidas, e eu ajo como se tivesse mesmo.",
+    3
+   ],
+   [
+    "Gosto de lugar alto, sol na janela e silêncio.",
+    1
+   ],
+   [
+    "Tomo vários banhos por dia e não gasto uma gota de água.",
+    2
+   ],
+   [
+    "Quem foi enganado na compra me levou pensando que era lebre.",
+    3
+   ],
+   [
+    "Uso bigode, e ele me ajuda a andar no escuro.",
+    1
+   ],
+   [
+    "Ganho brinquedo caro e prefiro a caixa de papelão.",
+    2
+   ],
+   [
+    "Ronrono quando estou contente e quase sempre caio de pé.",
+    3
+   ],
+   [
+    "Faço companhia sem puxar conversa.",
+    1
+   ],
+   [
+    "Meu nome é elogio para gente bonita.",
+    2
+   ],
+   [
+    "Um parente meu de tirinha odeia segunda-feira e adora lasanha.",
+    3
+   ],
+   [
+    "Sou caseiro, mas conheço bem o telhado do vizinho.",
+    1
+   ],
+   [
+    "Em 1963, uma de nós foi ao espaço num foguete francês.",
+    2
+   ],
+   [
+    "A visita que não gosta de mim costuma ser a primeira que eu procuro.",
+    1
+   ],
+   [
+    "Amasso pãozinho sem nunca ter trabalhado em padaria.",
+    2
+   ],
+   [
+    "No Egito antigo, tinha até deusa com a minha cara.",
+    2
+   ],
+   [
+    "Derrubo o copo da mesa olhando bem nos seus olhos.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/F%C3%A9licette",
+   "https://doi.org/10.1371/journal.pgen.0010003"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-038",
+  "cat": "coisa",
+  "r": "Morcego",
+  "ac": [
+   "morcego",
+   "morcegos",
+   "morcega",
+   "morceguinho",
+   "morceguinhos",
+   "um morcego",
+   "o morcego",
+   "quiróptero",
+   "quirópteros",
+   "andirá",
+   "morcego-vampiro",
+   "morcegão"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Trabalho à noite e descanso de dia.",
+    1
+   ],
+   [
+    "Enxergo, sim: essa história de que sou cego é lenda.",
+    2
+   ],
+   [
+    "Sou o único mamífero que voa de verdade.",
+    3
+   ],
+   [
+    "Tenho fama pior do que mereço.",
+    1
+   ],
+   [
+    "O nome científico do meu grupo junta mão e asa, em grego.",
+    2
+   ],
+   [
+    "Durmo pendurado pelos pés, de cabeça para baixo.",
+    3
+   ],
+   [
+    "Costumo nascer filho único.",
+    1
+   ],
+   [
+    "Uma em cada cinco espécies de mamífero é da minha turma.",
+    2
+   ],
+   [
+    "Das minhas mais de mil espécies, só três vivem de sangue.",
+    3
+   ],
+   [
+    "Na China, sou símbolo de felicidade e boa sorte.",
+    1
+   ],
+   [
+    "Uma ponte em Austin, no Texas, abriga mais de um milhão de nós, e turista vai ver a revoada.",
+    2
+   ],
+   [
+    "Nas histórias de terror, é em mim que o conde Drácula se transforma.",
+    3
+   ],
+   [
+    "Conforme a família, meu cardápio é fruta, néctar ou inseto.",
+    1
+   ],
+   [
+    "Parentes meus polinizam o agave, a planta de onde sai a tequila.",
+    2
+   ],
+   [
+    "Há uma crença de que sou um rato velho que criou asas, e é pura lenda.",
+    3
+   ],
+   [
+    "Quando entro pela janela, todo mundo grita, e eu só queria achar a saída.",
+    1
+   ],
+   [
+    "Tenho um parente que pesa só uns dois gramas.",
+    2
+   ],
+   [
+    "Solto gritos fininhos e escuto o eco para não trombar no escuro.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Bat",
+   "https://doi.org/10.1002/ajb2.16222",
+   "https://doi.org/10.1186/s13071-025-06697-z"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-039",
+  "cat": "coisa",
+  "r": "Sapo",
+  "ac": [
+   "sapo",
+   "sapos",
+   "sapa",
+   "sapinho",
+   "sapinhos",
+   "um sapo",
+   "o sapo",
+   "cururu",
+   "sapo cururu",
+   "sapo-cururu",
+   "sapo-boi",
+   "sapão"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Meu canto só agrada a quem é da família.",
+    1
+   ],
+   [
+    "Não bebo pela boca: encosto a barriga no molhado, e a pele puxa a água.",
+    2
+   ],
+   [
+    "Há quem jure que dou verruga, mas isso é lenda.",
+    3
+   ],
+   [
+    "Minha pele é seca e cheia de bolinhas.",
+    1
+   ],
+   [
+    "Fecho os olhos para engolir, e eles ajudam a empurrar a comida.",
+    2
+   ],
+   [
+    "Quem aguenta desaforo calado está me engolindo.",
+    3
+   ],
+   [
+    "Tenho sangue frio, mas não sou vilão.",
+    1
+   ],
+   [
+    "Quando bebê, eu tinha rabo e não tinha pata.",
+    2
+   ],
+   [
+    "No conto dos irmãos Grimm, viro príncipe ao ser jogado na parede, e não com um beijo.",
+    3
+   ],
+   [
+    "Como inseto e lesma, e a horta agradece.",
+    1
+   ],
+   [
+    "Em 1935, fui levado à Austrália para comer besouro de canavial e virei problema.",
+    2
+   ],
+   [
+    "Uma cantiga de roda conta que passo frio na beira do rio.",
+    3
+   ],
+   [
+    "De noite, monto guarda embaixo da lâmpada do quintal.",
+    1
+   ],
+   [
+    "Ando aos pulinhos curtos; salto bonito é com as minhas primas.",
+    2
+   ],
+   [
+    "Tenho um parente de pano verde que apresentava o programa dos Muppets.",
+    3
+   ],
+   [
+    "Quando a chuva chega, eu me animo.",
+    1
+   ],
+   [
+    "Num conto popular, vou à festa no céu escondido na viola do urubu.",
+    2
+   ],
+   [
+    "Minha língua é presa na frente da boca e salta para fora como um estilingue.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Cane_toad",
+   "https://en.wikipedia.org/wiki/Frog",
+   "https://en.wikipedia.org/wiki/The_Frog_Prince",
+   "https://www.portalsaofrancisco.com.br/a-festa-no-ceu",
+   "https://doi.org/10.1016/s1095-6433(03)00205-8",
+   "https://doi.org/10.1242/jeb.00885",
+   "https://doi.org/10.1111/mec.17464"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-040",
+  "cat": "coisa",
+  "r": "Jacaré",
+  "ac": [
+   "jacaré",
+   "jacarés",
+   "jacaroa",
+   "jacarezinho",
+   "um jacaré",
+   "o jacaré",
+   "jacaré-açu",
+   "jacaretinga",
+   "aligátor",
+   "aligator",
+   "caimão",
+   "jacaré tinga"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 1,
+  "d": [
+   [
+    "Tomo sol quase todo dia e nunca passei protetor.",
+    1
+   ],
+   [
+    "Pareço um lagartão, mas sou parente mais próximo da galinha do que da lagartixa.",
+    2
+   ],
+   [
+    "Vivem me confundindo com o crocodilo, mas quem mora em rio do Brasil sou eu.",
+    3
+   ],
+   [
+    "Fico tão parado que já me confundiram com um tronco.",
+    1
+   ],
+   [
+    "O calor do ninho decide se meus filhotes nascem machos ou fêmeas.",
+    2
+   ],
+   [
+    "Em rio que tem piranha, diz o ditado, eu nado de costas.",
+    3
+   ],
+   [
+    "Meu sorriso é enorme, e ninguém quer tirar foto de perto.",
+    1
+   ],
+   [
+    "Minha mãe me levou para a água dentro da boca, e eu agradeci.",
+    2
+   ],
+   [
+    "Na praia, quem desce a onda de peito está pegando o meu nome.",
+    3
+   ],
+   [
+    "Prendo a respiração por muito mais tempo que você na piscina.",
+    1
+   ],
+   [
+    "Na oficina, empresto meu nome ao macaco que levanta carro.",
+    2
+   ],
+   [
+    "No Sítio do Picapau Amarelo, a Cuca tem a minha cara.",
+    3
+   ],
+   [
+    "Meu nome veio do tupi.",
+    1
+   ],
+   [
+    "Mordo com uma força danada, mas para abrir a boca sou fraquinho.",
+    2
+   ],
+   [
+    "Muita gente jura que sou eu na camisa polo francesa, mas aquele bordado é de crocodilo.",
+    3
+   ],
+   [
+    "Troco cada dente dezenas de vezes na vida, e a fada nunca apareceu.",
+    2
+   ],
+   [
+    "No Parque Barigui, em Curitiba, tem quem caminhe procurando por mim no lago.",
+    2
+   ],
+   [
+    "No Pantanal, sou figurinha fácil na beira da água.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Crocodilia",
+   "https://pt.wikipedia.org/wiki/Jacar%C3%A9",
+   "https://doi.org/10.1002/jez.2265"
+  ],
+  "nota": ""
+ },
+ {
+  "id": "b3-041",
+  "cat": "coisa",
+  "r": "Camaleão",
+  "ac": [
+   "camaleão",
+   "camaleões",
+   "camaleoa",
+   "camaleãozinho",
+   "um camaleão",
+   "o camaleão",
+   "cameleão",
+   "camalião"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Ando devagar e não tenho pressa de chegar.",
+    1
+   ],
+   [
+    "Quase metade das minhas espécies vive na ilha de Madagascar.",
+    2
+   ],
+   [
+    "Cada olho meu gira para um lado, sem combinar com o outro.",
+    3
+   ],
+   [
+    "Sou mais de galho do que de chão.",
+    1
+   ],
+   [
+    "Em cada pata, meus cinco dedos são presos em dois grupos, como uma pinça.",
+    2
+   ],
+   [
+    "Mudo de cor mais para dar recado e acertar a temperatura do que para me esconder.",
+    3
+   ],
+   [
+    "Não tenho orelha do lado de fora.",
+    1
+   ],
+   [
+    "Enrolo o rabo no galho e ganho mais um apoio.",
+    2
+   ],
+   [
+    "Disparo uma língua mais comprida que o meu corpo.",
+    3
+   ],
+   [
+    "Como grilo e gafanhoto e dispenso o garfo.",
+    1
+   ],
+   [
+    "Em grego, meu nome fala de um rei da selva que anda pelo chão.",
+    2
+   ],
+   [
+    "Político que troca de lado conforme a conveniência ganha o meu nome.",
+    3
+   ],
+   [
+    "No tempo de Shakespeare, havia quem acreditasse que eu me alimentava de ar.",
+    1
+   ],
+   [
+    "Caminho balançando para a frente e para trás, feito folha no vento.",
+    2
+   ],
+   [
+    "Pascal, o amigo da Rapunzel no filme Enrolados, é da minha família.",
+    3
+   ],
+   [
+    "Sou réptil, mas não me peça para rastejar.",
+    1
+   ],
+   [
+    "Não adianta me pôr em cima de um tabuleiro: eu não fico xadrez.",
+    2
+   ],
+   [
+    "Alguns da minha família têm chifre e parecem um dinossaurinho de bolso.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Chameleon",
+   "https://doi.org/10.1073/pnas.0802468105",
+   "https://doi.org/10.1038/s41598-020-80955-1"
+  ],
+  "nota": "Dica 18 (iguana no Nordeste): conhecimento geral, sem página nem título que prove."
+ },
+ {
+  "id": "b3-042",
+  "cat": "coisa",
+  "r": "Ornitorrinco",
+  "ac": [
+   "ornitorrinco",
+   "ornitorrincos",
+   "ornitorrinca",
+   "um ornitorrinco",
+   "o ornitorrinco",
+   "ornitorinco",
+   "ornintorrinco",
+   "ornitorrinque",
+   "platypus",
+   "ornitorringo",
+   "ornitorrico"
+  ],
+  "tema": "animal",
+  "v": 0,
+  "dif": 2,
+  "d": [
+   [
+    "Moro em toca cavada no barranco do rio.",
+    1
+   ],
+   [
+    "Depois de adulto, não tenho um dente na boca.",
+    2
+   ],
+   [
+    "Tenho bico de pato, rabo de castor e pelo de lontra, tudo no mesmo bicho.",
+    3
+   ],
+   [
+    "Trabalho mais de noite do que de dia.",
+    1
+   ],
+   [
+    "Como bastante, e nem tenho um estômago que funcione.",
+    2
+   ],
+   [
+    "Sou mamífero, boto ovo e vivo mergulhando atrás de comida.",
+    3
+   ],
+   [
+    "Tenho pele entre os dedos, como quem calça nadadeira.",
+    1
+   ],
+   [
+    "Amamento sem ter mamilo: o leite brota da pele.",
+    2
+   ],
+   [
+    "Cientistas britânicos chegaram a achar que eu era uma montagem costurada.",
+    3
+   ],
+   [
+    "Guardo comida na bochecha.",
+    1
+   ],
+   [
+    "Mergulho de olhos, ouvidos e nariz fechados e acho a presa pela eletricidade que ela solta.",
+    2
+   ],
+   [
+    "No desenho Phineas e Ferb, sou o bicho de estimação e agente secreto nas horas vagas.",
+    3
+   ],
+   [
+    "Já fui estampa de selo e de dinheiro no meu país.",
+    1
+   ],
+   [
+    "Tenho dez cromossomos sexuais; você se vira com dois.",
+    2
+   ],
+   [
+    "Meu nome já é meio caminho para um trava-língua.",
+    1
+   ],
+   [
+    "Em 2000, fui um dos mascotes da Olimpíada de Sydney.",
+    2
+   ],
+   [
+    "Debaixo de luz ultravioleta, meu pelo brilha em tom verde-azulado.",
+    2
+   ],
+   [
+    "O macho da minha espécie tem esporão com veneno na pata de trás.",
+    2
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Platypus"
+  ],
+  "nota": ""
+ }
+]

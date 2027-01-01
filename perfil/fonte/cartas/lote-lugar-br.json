@@ -403,7 +403,10 @@
    "https://www.estadao.com.br/cultura/musica-sertaneja/fernando-e-sorocaba-em-3d/"
   ],
   "nota": "",
-  "conhecida": 19
+  "conhecida": 19,
+  "ax": [
+   "ópera de arami"
+  ]
  },
  {
   "id": "lb-05",
@@ -1636,7 +1639,8 @@
   "nota": "",
   "conhecida": 15,
   "ax": [
-   "feira de caruaru pernambuco"
+   "feira de caruaru pernambuco",
+   "Fera de Caruaru"
   ]
  },
  {
