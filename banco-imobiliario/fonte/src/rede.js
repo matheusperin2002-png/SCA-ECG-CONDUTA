@@ -13,7 +13,7 @@ const R = typeof module !== 'undefined' && module.exports ? require('./robo.js')
 const LETRAS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';                     // sem I nem O, que confundem com 1 e 0
 const CODIGO = /^[A-HJ-NP-Z]{4}$/;
 const ID = /^[0-9a-f]{12}$/;
-const MAX = M.MAX;
+const MAX = M.MAX, PECAS = M.PECAS;
 const MAX_NOME = 14;
 
 const ESPERA_SALA = 600000;                                    // na sala de espera, quem some guarda o lugar por este tempo
@@ -64,8 +64,8 @@ const Sala = {
   pecas(gente, n = gente.length) {
     const usadas = new Set(), v = [];
     for (let i = 0; i < n; i++) {
-      let p = gente[i] && Number.isInteger(gente[i].pc) && gente[i].pc >= 0 && gente[i].pc < MAX && !usadas.has(gente[i].pc) ? gente[i].pc : -1;
-      if (p < 0) { const querem = new Set(gente.slice(i + 1).map(g => g.pc)); const livres = [...Array(MAX).keys()].filter(x => !usadas.has(x)); p = livres.find(x => !querem.has(x)); if (p === undefined) p = livres[0]; }
+      let p = gente[i] && Number.isInteger(gente[i].pc) && gente[i].pc >= 0 && gente[i].pc < PECAS && !usadas.has(gente[i].pc) ? gente[i].pc : -1;
+      if (p < 0) { const querem = new Set(gente.slice(i + 1).map(g => g.pc)); const livres = [...Array(PECAS).keys()].filter(x => !usadas.has(x)); p = livres.find(x => !querem.has(x)); if (p === undefined) p = livres[0]; }
       usadas.add(p); v.push(p);
     }
     return v;
@@ -239,7 +239,7 @@ const Sala = {
     for (const p of presentes) {
       const nome = limpaNome(p.nm);
       if (!ID.test(p.id) || !nome || p.id === P.h) continue;
-      const q = { id: p.id, nome, t: Number.isInteger(p.t) ? p.t : 0, pc: Number.isInteger(p.pc) && p.pc >= 0 && p.pc < MAX ? p.pc : -1 };
+      const q = { id: p.id, nome, t: Number.isInteger(p.t) ? p.t : 0, pc: Number.isInteger(p.pc) && p.pc >= 0 && p.pc < PECAS ? p.pc : -1 };
       if (Object.prototype.hasOwnProperty.call(tirados, q.id) && tirados[q.id] === q.t) recusa(q, 'tirado');
       else vivos.set(q.id, q);
     }
@@ -362,7 +362,7 @@ const Sala = {
     try {
       const int = (v, a, b) => Number.isInteger(v) && v >= a && v <= b;
       if (!X || typeof X !== 'object' || !CODIGO.test(X.cod) || !ID.test(X.h) || !ID.test(X.gu) || ![X.m, X.r, X.g].every(v => int(v, 0, 1e9))) return false;
-      if (!Array.isArray(X.gente) || !X.gente.length || X.gente.length > MAX || !X.gente.every(g => g && ID.test(g.id) && typeof g.nome === 'string' && g.nome && g.nome.length <= 40 && (g.pc === undefined || int(g.pc, -1, MAX - 1))) || X.gente[0].id !== X.h) return false;
+      if (!Array.isArray(X.gente) || !X.gente.length || X.gente.length > MAX || !X.gente.every(g => g && ID.test(g.id) && typeof g.nome === 'string' && g.nome && g.nome.length <= 40 && (g.pc === undefined || int(g.pc, -1, PECAS - 1))) || X.gente[0].id !== X.h) return false;
       if (new Set(X.gente.map(g => g.id)).size !== X.gente.length || !int(X.maquinas, 0, MAX)) return false;
       const op = X.op;
       if (!op || !['classica', 'rapida'].includes(op.regra) || !['ultimo', 'tempo'].includes(op.fim) || !int(op.minutos, 5, 600) || !int(op.nivel, 0, 2)) return false;

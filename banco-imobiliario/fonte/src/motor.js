@@ -6,7 +6,7 @@ const T = typeof module !== 'undefined' && module.exports ? require('./tema.js')
 
 const CASAS = T.casas;
 const N = CASAS.length;
-const MIN = 2, MAX = 10;
+const MIN = 2, MAX = 10, PECAS = 16;                             // PECAS: quantas peças há para escolher (Arte.PECAS)
 const VELHA = 'velha';                                          // recusa calada: toque repetido ou tela que já mudou
 const GRUPOS = T.grupos.map((_, g) => CASAS.map((c, i) => c.g === g ? i : -1).filter(i => i >= 0));
 const LOJAS = CASAS.map((c, i) => c.t === 'loja' ? i : -1).filter(i => i >= 0);
@@ -512,7 +512,7 @@ function valido(S) {
     const n = S.eq.length;
     const lista = (v, tam, f) => Array.isArray(v) && v.length === tam && v.every(f);
     const lugar = i => inteiro(i, 0, n - 1);
-    if (!S.eq.every(e => e && typeof e.nome === 'string' && e.nome.length <= 40 && (e.tipo === 'gente' || e.tipo === 'maquina') && inteiro(e.cor, 0, 9) && inteiro(e.peca, 0, 9))) return false;
+    if (!S.eq.every(e => e && typeof e.nome === 'string' && e.nome.length <= 40 && (e.tipo === 'gente' || e.tipo === 'maquina') && inteiro(e.cor, 0, PECAS - 1) && inteiro(e.peca, 0, PECAS - 1))) return false;
     if (!S.op || !['classica', 'rapida'].includes(S.op.regra) || !['ultimo', 'tempo'].includes(S.op.fim) || !inteiro(S.op.minutos, 5, 600) || !inteiro(S.op.nivel, 0, 2)) return false;
     if (!lista(S.saldo, n, x => inteiro(x, 0, 1e9)) || !lista(S.pos, n, x => inteiro(x, 0, N - 1)) || !lista(S.preso, n, x => inteiro(x, 0, 3)) || !lista(S.passes, n, x => inteiro(x, 0, 999)) || !lista(S.vivo, n, x => typeof x === 'boolean')) return false;
     if (!lista(S.dono, N, x => inteiro(x, -1, n - 1)) || !lista(S.obra, N, x => inteiro(x, 0, 5)) || !lista(S.hip, N, x => x === 0 || x === 1)) return false;
@@ -546,7 +546,7 @@ function valido(S) {
 }
 
 const Motor = {
-  TEMA: T, CASAS, N, MIN, MAX, VELHA, GRUPOS, LOJAS, TITULOS, CARTAS, DA_VEZ, ACOES: Object.keys(FAZ).filter(t => !DA_MESA.includes(t)),
+  TEMA: T, CASAS, N, MIN, MAX, PECAS, VELHA, GRUPOS, LOJAS, TITULOS, CARTAS, DA_VEZ, ACOES: Object.keys(FAZ).filter(t => !DA_MESA.includes(t)),
   rs, semente, passo, nova, pode, tenta, desfaz, valido, vivos, grupoDe, grupoTodo, grupoComObra, lojasDe, livre, valorHipoteca, valorResgate, valorVenda,
   multiplicador, aluguel, patrimonio, alcance, devendo, devedor, esperado, restante, trocaVale, lado, nada, VAZIO, custoObras,
 };

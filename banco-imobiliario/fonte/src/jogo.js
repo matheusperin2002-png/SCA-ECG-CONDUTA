@@ -41,13 +41,13 @@ const cfg = Object.assign({ regra: 'classica', fim: 'ultimo', minutos: 60, nivel
   if (![30, 45, 60, 90, 120].includes(cfg.minutos)) cfg.minutos = 60;
   if (![0, 1, 2].includes(cfg.nivel)) cfg.nivel = 1;
   cfg.robos = Math.max(1, Math.min(MAX - 1, cfg.robos | 0 || 3));
-  cfg.peca = Number.isInteger(cfg.peca) && cfg.peca >= 0 && cfg.peca < MAX ? cfg.peca : 0;
+  cfg.peca = Number.isInteger(cfg.peca) && cfg.peca >= 0 && cfg.peca < M.PECAS ? cfg.peca : 0;
   const usadas = new Set();
   const L = Array.isArray(cfg.lugares) ? cfg.lugares.filter(x => x && typeof x === 'object').slice(0, MAX) : [];
-  cfg.lugares = L.map(x => { let p = Number.isInteger(x.peca) && x.peca >= 0 && x.peca < MAX && !usadas.has(x.peca) ? x.peca : [...Array(MAX).keys()].find(k => !usadas.has(k)); usadas.add(p); return { nome: String(x.nome || '').slice(0, 14), peca: p, maq: !!x.maq }; });
+  cfg.lugares = L.map(x => { let p = Number.isInteger(x.peca) && x.peca >= 0 && x.peca < M.PECAS && !usadas.has(x.peca) ? x.peca : [...Array(M.PECAS).keys()].find(k => !usadas.has(k)); usadas.add(p); return { nome: String(x.nome || '').slice(0, 14), peca: p, maq: !!x.maq }; });
   while (cfg.lugares.length < 3) novoLugar();
 })();
-function novoLugar(maq = false) { const u = new Set(cfg.lugares.map(x => x.peca)); cfg.lugares.push({ nome: '', peca: [...Array(MAX).keys()].find(k => !u.has(k)), maq }); }
+function novoLugar(maq = false) { const u = new Set(cfg.lugares.map(x => x.peca)); cfg.lugares.push({ nome: '', peca: [...Array(M.PECAS).keys()].find(k => !u.has(k)), maq }); }
 const salvaCfg = () => guarda.poe('cfg', cfg);
 const opcoes = () => ({ regra: cfg.regra, fim: cfg.fim, minutos: cfg.minutos, nivel: cfg.nivel });
 

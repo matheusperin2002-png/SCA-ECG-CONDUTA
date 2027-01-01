@@ -95,7 +95,9 @@ em, i, u { font-style: normal; text-decoration: none; }
 .nome-peca { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; padding-left: 4px; }
 .lugares { display: grid; gap: 8px; }
 .lugares li { display: grid; grid-template-columns: 44px 1fr 44px; gap: 7px; align-items: center; padding-left: 4px; }
-.grade-pecas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.grade-pecas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+@media (max-width: 364px) { .grade-pecas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.grade-pecas .op { padding-inline: 2px; }
 .grade-pecas .op span { font-size: 15px; color: var(--tinta); }
 
 .capa { flex: 1; display: flex; flex-direction: column; margin: calc(-1 * max(8px, env(safe-area-inset-top))) -14px 0; }
@@ -110,7 +112,7 @@ em, i, u { font-style: normal; text-decoration: none; }
 .tira .simbolo { display: block; margin: 2px auto 0; }
 .tira b { align-self: center; padding: 0 5px; font-size: 15px; line-height: 1.1; font-weight: 700; }
 .tira em { padding-bottom: 6px; font-size: 14px; }
-.capa .pecas { display: flex; justify-content: center; gap: 5px; }
+.capa .pecas { display: grid; grid-template-columns: repeat(8, auto); justify-content: center; gap: 5px; }
 .capa .pecas svg { width: clamp(24px, 7.6vw, 32px); height: auto; }
 .capa-acoes { display: grid; gap: 9px; padding: 14px 14px 4px; background: var(--fundo); }
 .capa-acoes.solta { padding: 0 0 8px; }
@@ -419,7 +421,7 @@ p.mando-casa { padding: 5px 8px; background: none; justify-content: center; text
   });
 })();
 </script>
-<script>window.DONOS_CONFIG = {"rede": true, "versao": 25, "enderecoPublico": ""};</script>
+<script>window.DONOS_CONFIG = {"rede": true, "versao": 28, "enderecoPublico": ""};</script>
 <script>
 /**
  * @license
@@ -574,7 +576,7 @@ const T = typeof module !== 'undefined' && module.exports ? require('./tema.js')
 
 const CASAS = T.casas;
 const N = CASAS.length;
-const MIN = 2, MAX = 10;
+const MIN = 2, MAX = 10, PECAS = 16;                             // PECAS: quantas peças há para escolher (Arte.PECAS)
 const VELHA = 'velha';                                          // recusa calada: toque repetido ou tela que já mudou
 const GRUPOS = T.grupos.map((_, g) => CASAS.map((c, i) => c.g === g ? i : -1).filter(i => i >= 0));
 const LOJAS = CASAS.map((c, i) => c.t === 'loja' ? i : -1).filter(i => i >= 0);
@@ -1080,7 +1082,7 @@ function valido(S) {
     const n = S.eq.length;
     const lista = (v, tam, f) => Array.isArray(v) && v.length === tam && v.every(f);
     const lugar = i => inteiro(i, 0, n - 1);
-    if (!S.eq.every(e => e && typeof e.nome === 'string' && e.nome.length <= 40 && (e.tipo === 'gente' || e.tipo === 'maquina') && inteiro(e.cor, 0, 9) && inteiro(e.peca, 0, 9))) return false;
+    if (!S.eq.every(e => e && typeof e.nome === 'string' && e.nome.length <= 40 && (e.tipo === 'gente' || e.tipo === 'maquina') && inteiro(e.cor, 0, PECAS - 1) && inteiro(e.peca, 0, PECAS - 1))) return false;
     if (!S.op || !['classica', 'rapida'].includes(S.op.regra) || !['ultimo', 'tempo'].includes(S.op.fim) || !inteiro(S.op.minutos, 5, 600) || !inteiro(S.op.nivel, 0, 2)) return false;
     if (!lista(S.saldo, n, x => inteiro(x, 0, 1e9)) || !lista(S.pos, n, x => inteiro(x, 0, N - 1)) || !lista(S.preso, n, x => inteiro(x, 0, 3)) || !lista(S.passes, n, x => inteiro(x, 0, 999)) || !lista(S.vivo, n, x => typeof x === 'boolean')) return false;
     if (!lista(S.dono, N, x => inteiro(x, -1, n - 1)) || !lista(S.obra, N, x => inteiro(x, 0, 5)) || !lista(S.hip, N, x => x === 0 || x === 1)) return false;
@@ -1114,7 +1116,7 @@ function valido(S) {
 }
 
 const Motor = {
-  TEMA: T, CASAS, N, MIN, MAX, VELHA, GRUPOS, LOJAS, TITULOS, CARTAS, DA_VEZ, ACOES: Object.keys(FAZ).filter(t => !DA_MESA.includes(t)),
+  TEMA: T, CASAS, N, MIN, MAX, PECAS, VELHA, GRUPOS, LOJAS, TITULOS, CARTAS, DA_VEZ, ACOES: Object.keys(FAZ).filter(t => !DA_MESA.includes(t)),
   rs, semente, passo, nova, pode, tenta, desfaz, valido, vivos, grupoDe, grupoTodo, grupoComObra, lojasDe, livre, valorHipoteca, valorResgate, valorVenda,
   multiplicador, aluguel, patrimonio, alcance, devendo, devedor, esperado, restante, trocaVale, lado, nada, VAZIO, custoObras,
 };
@@ -1356,7 +1358,7 @@ const R = typeof module !== 'undefined' && module.exports ? require('./robo.js')
 const LETRAS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';                     // sem I nem O, que confundem com 1 e 0
 const CODIGO = /^[A-HJ-NP-Z]{4}$/;
 const ID = /^[0-9a-f]{12}$/;
-const MAX = M.MAX;
+const MAX = M.MAX, PECAS = M.PECAS;
 const MAX_NOME = 14;
 
 const ESPERA_SALA = 600000;                                    // na sala de espera, quem some guarda o lugar por este tempo
@@ -1407,8 +1409,8 @@ const Sala = {
   pecas(gente, n = gente.length) {
     const usadas = new Set(), v = [];
     for (let i = 0; i < n; i++) {
-      let p = gente[i] && Number.isInteger(gente[i].pc) && gente[i].pc >= 0 && gente[i].pc < MAX && !usadas.has(gente[i].pc) ? gente[i].pc : -1;
-      if (p < 0) { const querem = new Set(gente.slice(i + 1).map(g => g.pc)); const livres = [...Array(MAX).keys()].filter(x => !usadas.has(x)); p = livres.find(x => !querem.has(x)); if (p === undefined) p = livres[0]; }
+      let p = gente[i] && Number.isInteger(gente[i].pc) && gente[i].pc >= 0 && gente[i].pc < PECAS && !usadas.has(gente[i].pc) ? gente[i].pc : -1;
+      if (p < 0) { const querem = new Set(gente.slice(i + 1).map(g => g.pc)); const livres = [...Array(PECAS).keys()].filter(x => !usadas.has(x)); p = livres.find(x => !querem.has(x)); if (p === undefined) p = livres[0]; }
       usadas.add(p); v.push(p);
     }
     return v;
@@ -1582,7 +1584,7 @@ const Sala = {
     for (const p of presentes) {
       const nome = limpaNome(p.nm);
       if (!ID.test(p.id) || !nome || p.id === P.h) continue;
-      const q = { id: p.id, nome, t: Number.isInteger(p.t) ? p.t : 0, pc: Number.isInteger(p.pc) && p.pc >= 0 && p.pc < MAX ? p.pc : -1 };
+      const q = { id: p.id, nome, t: Number.isInteger(p.t) ? p.t : 0, pc: Number.isInteger(p.pc) && p.pc >= 0 && p.pc < PECAS ? p.pc : -1 };
       if (Object.prototype.hasOwnProperty.call(tirados, q.id) && tirados[q.id] === q.t) recusa(q, 'tirado');
       else vivos.set(q.id, q);
     }
@@ -1705,7 +1707,7 @@ const Sala = {
     try {
       const int = (v, a, b) => Number.isInteger(v) && v >= a && v <= b;
       if (!X || typeof X !== 'object' || !CODIGO.test(X.cod) || !ID.test(X.h) || !ID.test(X.gu) || ![X.m, X.r, X.g].every(v => int(v, 0, 1e9))) return false;
-      if (!Array.isArray(X.gente) || !X.gente.length || X.gente.length > MAX || !X.gente.every(g => g && ID.test(g.id) && typeof g.nome === 'string' && g.nome && g.nome.length <= 40 && (g.pc === undefined || int(g.pc, -1, MAX - 1))) || X.gente[0].id !== X.h) return false;
+      if (!Array.isArray(X.gente) || !X.gente.length || X.gente.length > MAX || !X.gente.every(g => g && ID.test(g.id) && typeof g.nome === 'string' && g.nome && g.nome.length <= 40 && (g.pc === undefined || int(g.pc, -1, PECAS - 1))) || X.gente[0].id !== X.h) return false;
       if (new Set(X.gente.map(g => g.id)).size !== X.gente.length || !int(X.maquinas, 0, MAX)) return false;
       const op = X.op;
       if (!op || !['classica', 'rapida'].includes(op.regra) || !['ultimo', 'tempo'].includes(op.fim) || !int(op.minutos, 5, 600) || !int(op.nivel, 0, 2)) return false;
@@ -1893,7 +1895,7 @@ raiz.salaPublica = () => {
 const TEMA = typeof module !== 'undefined' && module.exports ? require('./tema.js') : raiz.TEMA;
 const FONTE = '"Overpass Variable", Overpass, "Helvetica Neue", Arial, sans-serif';
 
-// Cada peça tem a sua cor: quem escolhe a peça escolhe a cor. d = desenho de 24 x 24.
+// Cada peça tem a sua cor: quem escolhe a peça escolhe a cor. d = desenho de 24 x 24. Peça nova entra no fim, e motor.js (PECAS) e mesa.js (modelos) acompanham.
 const PECAS = [
   { nome: 'Capivara', cor: '#7A4A26', d: 'M2.600 15.200c0-4 3-6.400 7.200-6.400h3.700l2.300-2.700c.6-.7 1.800-.6 2.100.3l.4 1 2.400 1c.9.4 1.400 1.200 1.400 2.200v.9c0 .8-.5 1.400-1.300 1.500l-3.200.4c-.4 1.300-.9 2.100-1.700 2.700V19h-2.400v-2H8.200v2H5.800v-2.300c-2-.1-3.200-.5-3.200-1.500z' },
   { nome: 'Pinhão', cor: '#D62828', d: 'M12 1.600c1.100 2.400 5.400 6.800 5.400 12.600 0 4.600-2.300 8.200-5.400 8.200s-5.400-3.600-5.400-8.200C6.600 8.400 10.900 4 12 1.600zm-2.700 11c0 3.300 1 5.800 2.100 6.800-.5-2-.7-4.600-.4-7.800.2-2 .5-3.600.8-4.800-1.400 1.800-2.500 3.700-2.500 5.800z' },
@@ -1905,6 +1907,12 @@ const PECAS = [
   { nome: 'Moto', cor: '#2B2D33', d: 'M5.300 12.300a4.700 4.700 0 1 0 0 9.400 4.700 4.700 0 0 0 0-9.400zm0 2.700a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM18.700 12.300a4.700 4.700 0 1 0 0 9.400 4.700 4.700 0 0 0 0-9.400zm0 2.700a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM4.200 8.300h6.700l2.400-2.600h1.400L13.800 4V2.600h3.800l2.700 8c-2.700-.2-5 1-6.200 3.300-.5 1-.7 2-.7 3.100h-2.200c0-3.500-2.800-6.300-6.200-6.300-.4 0-.8 0-1.200.1z' },
   { nome: 'Bola', cor: '#E0559A', d: 'M12 1.800a10.200 10.200 0 1 0 0 20.400 10.200 10.200 0 0 0 0-20.400zM12 7.600l4.200 3-1.600 4.900H9.400L7.800 10.600zM11 3.800v2.600L7.700 8.800 5.300 8A8.300 8.300 0 0 1 11 3.800zM13 3.800A8.300 8.300 0 0 1 18.700 8l-2.400.8L13 6.400zM4.500 9.800l2.300.8 1.300 3.900-1.500 2A8.200 8.200 0 0 1 4.500 9.800zM19.500 9.800a8.200 8.200 0 0 1-2.100 6.700l-1.500-2 1.300-3.900zM9.600 17.300h4.800l.9 2.200a8.300 8.300 0 0 1-6.600 0z' },
   { nome: 'Tucano', cor: '#7B2CBF', d: 'M2.600 22.300c-.4-7.900 1.500-15 6-17.600 1.300-.8 2.700-1.100 4.200-1.100 5.200 0 9.200 2.600 9.600 7.900-2.100-1.900-4.900-2.700-7.900-2.500-.3 6.900-3.700 13.300-11.900 13.300zM9.800 6.400a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400z' },
+  { nome: 'Gralha-azul', cor: '#6CC4FA', d: 'M1.500 20.800l6-7.700C7.700 8.700 9.900 5.800 13 5l.300-3 2 2.300c.3-.9.8-1.700 1.500-2.400l.3 3c1.500.6 2.500 1.700 2.900 3.100l3.200 1.600-3.200 1.200c-.3 4.500-3.300 8.200-8 8.700L6.500 20zM15.700 8.200a1 1 0 1 0 2 0 1 1 0 1 0-2 0zM8.600 15.100c1.700-2.300 3.800-3.200 6.300-3.200-.6 2.900-2.700 4.700-5.800 4.900zM10.800 20.200l1.500-.1v2.400h-1.500zM13.600 19.800l1.500-.4v3.100h-1.500z' },
+  { nome: 'Quati', cor: '#F7B1A8', d: 'M7.600 13.600c.4-2.600 2.600-4.200 5.500-4.200h3.100l2-1.800c.5-.5 1.300-.4 1.600.2l.5 1.100 3.100 2.700c.5.4.4 1-.1 1.200l-3.700.9c-.5 1.300-1.200 2.100-1.800 2.600V21.500h-2.300v-4H11v4H8.700v-4c-.9-.9-1.300-2.200-1.100-3.900zM18.500 10.700a.7.7 0 1 0 1.400 0 .7.7 0 1 0-1.400 0zM4.100 13.300l2.700-.6.600 2.300-2.800 1zM3.200 10l2.700-.4.700 2.300-2.800.6zM2.700 6.700l2.700-.200.400 2.400-2.700.4zM2.700 3.400l2.800.200-.1 2.200-2.700.1zM2.900 2.700C3.100 1.400 3.800.7 4.500.9c.7.100 1.100.9 1 2z' },
+  { nome: 'Onça-pintada', cor: '#A9D130', d: 'M4.700 8.200A3.300 3.300 0 1 1 9 4.600a10 10 0 0 1 6 0 3.300 3.300 0 1 1 4.300 3.600 9.300 9.300 0 0 1 1.500 5.100c0 5-3.900 8.700-8.800 8.700s-8.800-3.700-8.800-8.700c0-1.900.5-3.600 1.500-5.100zM7.400 12.700a1.300 1.300 0 1 0 2.600 0 1.300 1.300 0 1 0-2.600 0zM14 12.700a1.300 1.300 0 1 0 2.600 0 1.300 1.300 0 1 0-2.600 0zM10 15.800h4L12 18.400zM11.100 7.400a.9.9 0 1 0 1.800 0 .9.9 0 1 0-1.800 0zM8 8.800a.9.9 0 1 0 1.800 0 .9.9 0 1 0-1.800 0zM14.200 8.800a.9.9 0 1 0 1.800 0 .9.9 0 1 0-1.800 0zM4.800 15.200a.9.9 0 1 0 1.800 0 .9.9 0 1 0-1.800 0zM17.400 15.200a.9.9 0 1 0 1.800 0 .9.9 0 1 0-1.800 0zM6.600 18a.9.9 0 1 0 1.800 0 .9.9 0 1 0-1.800 0zM15.600 18a.9.9 0 1 0 1.800 0 .9.9 0 1 0-1.800 0z' },
+  { nome: 'Caramelo', cor: '#DDA15E', d: 'M7.200 4.300c3-1.300 6.600-1.300 9.600 0 1.500 3 1.800 6.200 1.200 9.400-.700 4.600-2.900 8-6 8s-5.300-3.400-6-8c-.6-3.200-.3-6.400 1.200-9.400zM5.700 3.400C2.900 4 1 7.300 1 11.500c0 2.500.9 4.400 2.300 4.400 1.300 0 1.500-1.700 1.400-3.700-.1-3.300.1-6.200 1-8.800zM18.300 3.400c2.800.6 4.700 3.900 4.700 8.100 0 2.500-.9 4.400-2.300 4.400-1.300 0-1.500-1.700-1.400-3.700.1-3.300-.1-6.200-1-8.800zM8.200 10a1.200 1.200 0 1 0 2.400 0 1.200 1.200 0 1 0-2.400 0zM13.400 10a1.200 1.200 0 1 0 2.400 0 1.200 1.200 0 1 0-2.400 0zM9.600 15h4.800c0 1.700-1.100 2.900-2.400 2.900s-2.400-1.200-2.400-2.900z' },
+  { nome: 'Gato', cor: '#AEB6BF', d: 'M3.200 1.800l5.400 4a10.500 10.500 0 0 1 6.800 0l5.400-4 .4 10.400c0 5.300-4 9.300-9.200 9.300s-9.200-4-9.200-9.300zM6.900 12.300a1.500 1.500 0 1 0 3 0 1.500 1.500 0 1 0-3 0zM14.100 12.300a1.500 1.500 0 1 0 3 0 1.500 1.500 0 1 0-3 0zM10.400 15.600h3.200L12 17.800z' },
+  { nome: 'Carro', cor: '#8C1C3F', d: 'M4.900 10.200L6.600 5a2.400 2.400 0 0 1 2.300-1.700h6.200A2.400 2.400 0 0 1 17.400 5l1.700 5.200a2.800 2.800 0 0 1 2.300 2.800v5.200a1 1 0 0 1-1 1H20v1.300a1.500 1.500 0 0 1-3 0v-1.300H7v1.300a1.500 1.500 0 0 1-3 0v-1.300h-.4a1 1 0 0 1-1-1V13a2.800 2.800 0 0 1 2.300-2.800zM7.300 10h9.400l-1.300-4.200a.7.700 0 0 0-.7-.5H9.300a.7.700 0 0 0-.7.5zM5.200 14.200a1.400 1.400 0 1 0 2.800 0 1.400 1.400 0 1 0-2.800 0zM16 14.200a1.400 1.400 0 1 0 2.800 0 1.400 1.400 0 1 0-2.800 0zM9.700 15.500h4.600v1.500H9.700z' },
 ];
 const luzDe = h => { const [r, g, b] = [1, 3, 5].map(i => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
 // A cor da letra sobre a cor h: a que tiver mais contraste, o branco ou a tinta escura (luz da tinta: .0137).
@@ -2550,6 +2558,51 @@ function modelos(T) {
       for (const z of [-.085, .085]) { poe(G, 'bola', c, .035, .035, .02, .06, .49, z); poe(G, 'bola', '#15181D', .014, .014, .014, .075, .493, z * 1.18); }
       for (const z of [-.04, .04]) poe(G, 'cil', '#F3722C', .012, .09, .012, -.03, .07, z);
     },
+    (G, c) => {                                                  // gralha-azul
+      const a = '#2166C4', e = '#174A94', p = '#15181D';
+      poe(G, 'bola', a, .18, .125, .12, -.05, .25, 0, 0, 0, .35); poe(G, 'bola', p, .1, .11, .095, .09, .34, 0); poe(G, 'bola', p, .088, .085, .08, .12, .43, 0);
+      for (const [x, y, r] of [[.1, .53, .1], [.055, .515, .45]]) poe(G, 'cone', p, .022, .09, .022, x, y, 0, 0, 0, r);
+      poe(G, 'cone', '#4A515B', .03, .12, .03, .245, .42, 0, 0, 0, -1.65);
+      for (const z of [-.105, .105]) poe(G, 'bola', e, .15, .075, .03, -.07, .26, z, 0, 0, .3);
+      poe(G, 'caixa', a, .26, .022, .085, -.27, .135, 0, 0, 0, .55); for (const z of [-.068, .068]) { poe(G, 'bola', '#FFFFFF', .018, .018, .012, .155, .45, z); poe(G, 'bola', p, .01, .01, .01, .16, .451, z * 1.15); }
+      for (const z of [-.04, .04]) poe(G, 'cil', p, .011, .14, .011, 0, .08, z);
+    },
+    (G, c) => {                                                  // quati, de rabo listrado em pé
+      const a = '#8F5E3C', e = '#4E3322', l = '#E6CDA6';
+      poe(G, 'bola', a, .2, .12, .115, -.01, .23, 0); poe(G, 'bola', a, .09, .085, .085, .18, .33, 0); poe(G, 'cone', e, .05, .2, .05, .31, .315, 0, 0, 0, -1.62); poe(G, 'bola', '#15181D', .02, .02, .02, .41, .32, 0);
+      for (const z of [-1, 1]) { poe(G, 'bola', e, .025, .035, .02, .13, .415, z * .055); poe(G, 'bola', l, .028, .03, .012, .225, .355, z * .062); poe(G, 'bola', '#15181D', .013, .013, .012, .235, .355, z * .073); for (const x of [-.13, .1]) poe(G, 'cil', e, .032, .15, .032, x, .08, z * .065); }
+      for (let i = 0; i < 8; i++) { const t = i / 7; poe(G, 'cil', i % 2 ? l : e, .042 - .016 * t, .066, .042 - .016 * t, -.2 - .1 * Math.sin(t * 2.6), .27 + .4 * t, 0, 0, 0, .55 - 1.05 * t); }
+    },
+    (G, c) => {                                                  // onça-pintada
+      const a = '#EFA93A', p = '#2A1D14', b = '#FFF2D8';
+      poe(G, 'bola', a, .235, .125, .115, -.03, .25, 0); poe(G, 'bola', a, .115, .105, .105, .2, .36, 0); poe(G, 'bola', b, .06, .045, .06, .285, .325, 0); poe(G, 'bola', p, .02, .016, .022, .342, .345, 0);
+      for (const z of [-1, 1]) { poe(G, 'bola', p, .035, .035, .025, .165, .455, z * .07); poe(G, 'bola', '#FFD54A', .018, .018, .012, .28, .39, z * .052); poe(G, 'bola', '#15181D', .009, .012, .01, .295, .391, z * .054); for (const x of [-.18, .1]) poe(G, 'cil', a, .04, .16, .04, x, .085, z * .07);
+        for (const [x, y] of [[-.2, .27], [-.13, .33], [-.1, .24], [-.03, .31], [.03, .23], [.07, .31], [-.18, .2], [-.02, .18]]) { const k = 1 - ((x + .03) / .235) ** 2 - ((y - .25) / .125) ** 2; if (k > .02) poe(G, 'bola', p, .025, .021, .012, x, y, z * .117 * Math.sqrt(k)); } poe(G, 'bola', p, .016, .016, .01, .17, .4, z * .095); }
+      for (const x of [-.16, -.08, 0]) poe(G, 'bola', p, .026, .012, .024, x, .37 - Math.abs(x + .03) * .12, 0);
+      for (let i = 0; i < 6; i++) { const t = i / 5; poe(G, 'bola', i % 2 || i === 5 ? p : a, .034, .034, .034, -.27 - .1 * Math.sin(t * 2), .26 + .27 * t, 0); }
+    },
+    (G, c) => {                                                  // vira-lata caramelo
+      const a = '#CE8A3C', e = '#A5672A', b = '#F1D3A4';
+      poe(G, 'bola', a, .205, .115, .105, -.03, .26, 0); poe(G, 'bola', b, .08, .1, .085, .12, .25, 0); poe(G, 'bola', a, .105, .1, .095, .17, .42, 0); poe(G, 'bola', b, .085, .05, .055, .265, .39, 0); poe(G, 'bola', '#15181D', .024, .02, .026, .342, .405, 0);
+      poe(G, 'cil', '#C62828', .085, .03, .085, .125, .335, 0, 0, 0, -.5); poe(G, 'bola', '#F2B705', .022, .022, .022, .19, .29, 0);
+      for (const z of [-1, 1]) { poe(G, 'bola', e, .04, .085, .02, .14, .42, z * .1, z * -.25, 0, -.2); poe(G, 'bola', '#15181D', .016, .018, .014, .245, .45, z * .05); for (const x of [-.17, .09]) poe(G, 'cil', a, .034, .18, .034, x, .1, z * .06); }
+      for (let i = 0; i < 11; i++) { const t = i / 10; poe(G, 'bola', a, .034 - .012 * t, .034 - .012 * t, .034 - .012 * t, -.22 - .08 * Math.sin(t * 3), .31 + .2 * t, 0); }
+    },
+    (G, c) => {                                                  // gato sentado
+      const a = '#6F7B88', e = '#525C67', b = '#F3F5F7';
+      poe(G, 'bola', a, .125, .165, .12, -.06, .19, 0, 0, 0, -.2); poe(G, 'bola', b, .07, .1, .07, .02, .22, 0); poe(G, 'bola', a, .115, .1, .11, .04, .42, 0); poe(G, 'bola', b, .05, .035, .055, .135, .39, 0); poe(G, 'bola', '#E58C9B', .014, .012, .016, .185, .405, 0);
+      for (const z of [-1, 1]) { poe(G, 'cone', a, .042, .1, .035, .03, .535, z * .062, z * .18); poe(G, 'cone', '#E8A9B4', .024, .06, .02, .045, .525, z * .062, z * .18); poe(G, 'bola', '#8BD450', .018, .024, .018, .135, .445, z * .047); poe(G, 'bola', '#15181D', .008, .02, .009, .152, .446, z * .049); poe(G, 'cil', a, .032, .2, .032, .06, .11, z * .05); poe(G, 'bola', b, .042, .025, .034, .075, .02, z * .05); }
+      for (const x of [-.02, .03, .08]) poe(G, 'caixa', e, .014, .012, .07, x - .01, .517 - Math.abs(x - .03) * .25, 0);
+      for (let i = 0; i < 9; i++) { const t = i / 8 * 2.3; poe(G, 'bola', i > 6 ? b : i % 2 ? a : e, .028, .028, .028, -.1 - .12 * Math.cos(t - .6), .035, .14 * Math.sin(t) + .02); }
+    },
+    (G, c) => {                                                  // carro
+      poe(G, 'caixa', c, .54, .1, .25, 0, .165, 0); poe(G, 'bola', c, .09, .05, .125, .25, .165, 0); poe(G, 'bola', c, .07, .05, .125, -.26, .165, 0);
+      const s = new T.Shape(); s.moveTo(-.2, 0); s.lineTo(-.13, .125); s.lineTo(.06, .125); s.lineTo(.15, 0); s.closePath(); const v = new T.ExtrudeGeometry(s, { depth: .21, bevelEnabled: false, steps: 1 });
+      poe(G, v, '#BFE0EE', 1, 1, 1, 0, .213, -.105); poe(G, 'caixa', c, .2, .022, .22, -.035, .345, 0); for (const z of [-.1, .1]) poe(G, 'caixa', c, .02, .125, .024, -.03, .275, z);
+      for (const z of [-.125, .125]) for (const x of [-.165, .165]) { poe(G, 'cil', '#15181D', .07, .05, .07, x, .1, z, Math.PI / 2); poe(G, 'cil', '#DDE3E8', .035, .056, .035, x, .1, z, Math.PI / 2); }
+      for (const z of [-.08, .08]) { poe(G, 'bola', '#FFF3C4', .022, .024, .03, .318, .18, z); poe(G, 'bola', '#F04438', .018, .02, .028, -.318, .18, z); }
+      poe(G, 'caixa', '#E6E9EC', .018, .03, .2, .31, .125, 0);
+    },
   ];
   return i => {
     const G = new T.Group(), c = Arte.PECAS[i].cor;
@@ -2951,13 +3004,13 @@ const cfg = Object.assign({ regra: 'classica', fim: 'ultimo', minutos: 60, nivel
   if (![30, 45, 60, 90, 120].includes(cfg.minutos)) cfg.minutos = 60;
   if (![0, 1, 2].includes(cfg.nivel)) cfg.nivel = 1;
   cfg.robos = Math.max(1, Math.min(MAX - 1, cfg.robos | 0 || 3));
-  cfg.peca = Number.isInteger(cfg.peca) && cfg.peca >= 0 && cfg.peca < MAX ? cfg.peca : 0;
+  cfg.peca = Number.isInteger(cfg.peca) && cfg.peca >= 0 && cfg.peca < M.PECAS ? cfg.peca : 0;
   const usadas = new Set();
   const L = Array.isArray(cfg.lugares) ? cfg.lugares.filter(x => x && typeof x === 'object').slice(0, MAX) : [];
-  cfg.lugares = L.map(x => { let p = Number.isInteger(x.peca) && x.peca >= 0 && x.peca < MAX && !usadas.has(x.peca) ? x.peca : [...Array(MAX).keys()].find(k => !usadas.has(k)); usadas.add(p); return { nome: String(x.nome || '').slice(0, 14), peca: p, maq: !!x.maq }; });
+  cfg.lugares = L.map(x => { let p = Number.isInteger(x.peca) && x.peca >= 0 && x.peca < M.PECAS && !usadas.has(x.peca) ? x.peca : [...Array(M.PECAS).keys()].find(k => !usadas.has(k)); usadas.add(p); return { nome: String(x.nome || '').slice(0, 14), peca: p, maq: !!x.maq }; });
   while (cfg.lugares.length < 3) novoLugar();
 })();
-function novoLugar(maq = false) { const u = new Set(cfg.lugares.map(x => x.peca)); cfg.lugares.push({ nome: '', peca: [...Array(MAX).keys()].find(k => !u.has(k)), maq }); }
+function novoLugar(maq = false) { const u = new Set(cfg.lugares.map(x => x.peca)); cfg.lugares.push({ nome: '', peca: [...Array(M.PECAS).keys()].find(k => !u.has(k)), maq }); }
 const salvaCfg = () => guarda.poe('cfg', cfg);
 const opcoes = () => ({ regra: cfg.regra, fim: cfg.fim, minutos: cfg.minutos, nivel: cfg.nivel });
 

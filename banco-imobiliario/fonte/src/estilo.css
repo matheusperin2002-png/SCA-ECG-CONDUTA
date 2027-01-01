@@ -79,7 +79,9 @@ em, i, u { font-style: normal; text-decoration: none; }
 .nome-peca { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; padding-left: 4px; }
 .lugares { display: grid; gap: 8px; }
 .lugares li { display: grid; grid-template-columns: 44px 1fr 44px; gap: 7px; align-items: center; padding-left: 4px; }
-.grade-pecas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.grade-pecas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+@media (max-width: 364px) { .grade-pecas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.grade-pecas .op { padding-inline: 2px; }
 .grade-pecas .op span { font-size: 15px; color: var(--tinta); }
 
 .capa { flex: 1; display: flex; flex-direction: column; margin: calc(-1 * max(8px, env(safe-area-inset-top))) -14px 0; }
@@ -94,7 +96,7 @@ em, i, u { font-style: normal; text-decoration: none; }
 .tira .simbolo { display: block; margin: 2px auto 0; }
 .tira b { align-self: center; padding: 0 5px; font-size: 15px; line-height: 1.1; font-weight: 700; }
 .tira em { padding-bottom: 6px; font-size: 14px; }
-.capa .pecas { display: flex; justify-content: center; gap: 5px; }
+.capa .pecas { display: grid; grid-template-columns: repeat(8, auto); justify-content: center; gap: 5px; }
 .capa .pecas svg { width: clamp(24px, 7.6vw, 32px); height: auto; }
 .capa-acoes { display: grid; gap: 9px; padding: 14px 14px 4px; background: var(--fundo); }
 .capa-acoes.solta { padding: 0 0 8px; }
