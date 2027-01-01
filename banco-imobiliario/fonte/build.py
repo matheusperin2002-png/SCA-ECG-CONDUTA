@@ -76,5 +76,10 @@ shutil.copyfile(three, os.path.join(art, 'three.min.js'))
 for n in PROPRIOS:
     grava(os.path.join(art, n), fontes[n])
 scripts = [f'<script>{config(False)}</script>'] + [f'<script src="{n}"></script>' for n in ['three.min.js'] + PROPRIOS]
+# a página do claude.ai pede esta descrição logo depois do título
+busca = ('<meta name="claude:search" content="Jogo de tabuleiro caseiro em português, no estilo dos jogos de comprar, alugar e negociar propriedades. '
+         'De 2 a 10 participantes, todos num aparelho só ou contra a máquina, com dados, leilão, obras, hipoteca, propostas e cartas. '
+         'Tabuleiro azul de 60 casas visto de cima, com cidades do Paraná, lojas, empresas e usinas, e peças em 3D.">')
+pagina = pagina.replace('</title>', '</title>\n' + busca, 1)
 grava(os.path.join(art, 'index.html'), pagina.replace('<!--SOCIAL-->\n', '').replace('<!--ESTILO-->', '<link rel="stylesheet" href="estilo.css">').replace('<!--SCRIPTS-->', '\n'.join(scripts)))
 print(f'versão {versao}, unico/index.html {len(unico.encode()) // 1024} KB, artefato {sum(os.path.getsize(os.path.join(art, f)) for f in os.listdir(art)) // 1024} KB')
