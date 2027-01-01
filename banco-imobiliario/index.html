@@ -148,7 +148,7 @@ em, i, u { font-style: normal; text-decoration: none; }
 /* o tabuleiro em tela cheia: cobre a partida, com os botões dele embaixo (ou do lado, com o celular deitado) */
 #tab-mando { position: absolute; left: 0; right: 0; bottom: 0; max-width: 560px; margin: 0 auto; display: grid; gap: 8px; padding: 8px max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); background: var(--fundo); border-radius: 14px 14px 0 0; outline: none; }
 #tab-mando:empty { display: none; }
-#jogo.aberta #tab { position: absolute; inset: 0; z-index: 5; min-height: 0; }
+#jogo.aberta #tab { position: absolute; inset: 0; grid-area: auto; z-index: 5; min-height: 0; }
 #jogo.aberta #tab-topo { top: max(8px, env(safe-area-inset-top)); right: 8px; }
 .mando-casa { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 50px; padding: 5px 12px 4px 20px; border-radius: 10px; background: linear-gradient(90deg, var(--c) 10px, var(--papel) 10px); color: var(--tinta); text-align: left; line-height: 1.16; font-size: 16px; }
 p.mando-casa { padding: 5px 8px; background: none; justify-content: center; text-align: center; font-weight: 600; color: var(--tinta2); }
@@ -416,7 +416,7 @@ p.mando-casa { padding: 5px 8px; background: none; justify-content: center; text
   });
 })();
 </script>
-<script>window.DONOS_CONFIG = {"rede": true, "versao": 22, "enderecoPublico": ""};</script>
+<script>window.DONOS_CONFIG = {"rede": true, "versao": 23, "enderecoPublico": ""};</script>
 <script>
 /**
  * @license
