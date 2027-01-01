@@ -43,8 +43,30 @@ function perigo(S, i) {
   for (let d = 2; d <= 12; d++) { const c = (S.pos[i] + d) % M.N; if (S.dono[c] >= 0 && S.dono[c] !== i) p = Math.max(p, M.aluguel(S, c, d)); }
   return p;
 }
-const nivel = (S, i) => S.eq[i].piloto ? 1 : S.op.nivel;
+const nivel = (S, i) => S.eq[i].piloto ? 1 : S.eq[i].nivel !== undefined ? S.eq[i].nivel : S.op.nivel;      // eq[i].nivel só existe nos testes
 const reserva = (S, i) => nivel(S, i) === 0 ? 300 : nivel(S, i) === 1 ? 150 : Math.min(600, Math.max(100, Math.round(perigo(S, i) * .6)));
+
+/* ---------- querer ou não querer ---------- */
+
+// O que a casa c é para i: fecha o grupo, junta com as dele, barra o grupo de outro, ou não combina com nada dele.
+function laco(S, i, c) {
+  const k = CASAS[c];
+  if (k.t === 'loja') return LOJAS.some(x => x !== c && S.dono[x] === i) ? 'junta' : 'novo';
+  if (k.t === 'empresa') return TITULOS.some(x => x !== c && CASAS[x].t === 'empresa' && S.dono[x] === i) ? 'parecida' : 'solta';
+  const outros = GRUPOS[k.g].filter(x => x !== c).map(x => S.dono[x]), meus = outros.filter(x => x === i).length;
+  if (meus) return meus === 2 ? 'fecha' : 'junta';
+  return outros[0] >= 0 && outros[0] === outros[1] ? 'barra' : outros.some(x => x >= 0) ? 'dividido' : 'novo';
+}
+// A chance de querer, por nível (fácil, média, difícil). Quanto mais difícil, mais ela junta imóvel parecido e menos gasta com o que não combina.
+const QUER = { fecha: [.72, .97, 1], junta: [.6, .88, .98], barra: [.35, .6, .85], parecida: [.52, .68, .8], novo: [.5, .48, .48], solta: [.46, .4, .34], dividido: [.48, .32, .2] };
+const FORTE = { fecha: 1, junta: 1, barra: 1, parecida: 1 };
+function vontade(S, i, c) {
+  const n = nivel(S, i), l = laco(S, i, c);
+  let p = QUER[l][n];
+  if (n < 2 || !FORTE[l]) p += (acaso(S, 'jeito', i) - .5) * .24 + (acaso(S, 'gosto', i, c) - .5) * [.4, .24, .16][n];      // cada máquina tem o seu jeito e as suas preferências
+  if (!FORTE[l] && S.rod > 6 && M.livre(S, i) > 1200) p += .12;                       // dinheiro sobrando
+  return p;
+}
 
 /* ---------- levantar dinheiro ---------- */
 
@@ -144,14 +166,14 @@ function pensa(S, i) {
   }
   if (S.fase === 'carta') return { t: 'ok', tk };
   if (S.fase === 'comprar') {
-    const c = S.pos[i], k = CASAS[c], v = vale(S, i, c), tenho = M.livre(S, i);
-    const fecha = k.t === 'cidade' && GRUPOS[k.g].every(x => x === c || S.dono[x] === i);
+    const c = S.pos[i], k = CASAS[c], n = nivel(S, i), l = laco(S, i, c), fecha = l === 'fecha', tenho = M.livre(S, i);
     if (tenho >= k.preco) {
-      const sobra = tenho - k.preco;
-      const quer = sobra >= (v > k.preco * 1.4 ? 10 : [150, 80, 40][nivel(S, i)]) || acaso(S, 'compra', i, S.tn) < [.25, .5, .7][nivel(S, i)];
-      return quer ? { t: 'comprar', tk } : { t: 'leiloar', tk };
+      let p = vontade(S, i, c);
+      if (tenho - k.preco < (FORTE[l] ? [100, 40, 10] : [150, 120, 150])[n]) p *= [.5, .4, .25][n];                          // ficaria sem caixa
+      else if (!FORTE[l]) p *= 1 - .6 * Math.max(0, k.preco / tenho - .35);                                                  // caro para o que tem
+      return acaso(S, 'compra', i, S.tn) < p ? { t: 'comprar', tk } : { t: 'leiloar', tk };
     }
-    if (fecha && nivel(S, i) > 0 && !S.eq[i].piloto) {            // vale hipotecar para fechar o grupo
+    if (fecha && n > 0 && !S.eq[i].piloto) {            // vale hipotecar para fechar o grupo
       const poupa = GRUPOS[k.g];
       const da = TITULOS.reduce((t, x) => t + (S.dono[x] === i && !S.hip[x] && !M.grupoComObra(S, x) && !poupa.includes(x) ? M.valorHipoteca(x) : 0), tenho);
       if (da >= k.preco) { const a = levanta(S, i, poupa); if (a) return a; }
@@ -179,9 +201,20 @@ const teto = (S, i) => {
   const fecha = CASAS[c].t === 'cidade' && GRUPOS[CASAS[c].g].every(x => x === c || S.dono[x] === i);
   return Math.floor(Math.min(v, S.saldo[i] - (fecha ? 0 : [80, 40, 20][nivel(S, i)])) / 10) * 10;
 };
+// Entra na disputa? O que combina com os dela interessa quase sempre; o resto, só em parte dos leilões: os outros passam sem lance.
+function entraNoLeilao(S, i) {
+  const l = S.leilao, c = l.casa, q = laco(S, i, c), sorte = acaso(S, 'entra', l.id, i);
+  if (i === S.vez && M.livre(S, i) >= CASAS[c].preco) return false;                  // acabou de recusar a compra
+  return FORTE[q] ? sorte < vontade(S, i, c) * (q === 'fecha' ? 1 : .7) : acaso(S, 'clima', l.id) < .4 && sorte < vontade(S, i, c) * .8;
+}
 function noLeilao(S, i) {
   const l = S.leilao;
   if (!l.dentro.includes(i) || l.de === i) return null;
+  if (!S.eq[i].piloto && !entraNoLeilao(S, i)) {
+    const gente = j => S.eq[j].tipo === 'gente';
+    if (l.de < 0 ? l.dentro.some(gente) : gente(l.de)) { if (l.de < 0) return null; }  // com gente na disputa ela espera, e não deixa levar de graça
+    else return { t: 'sair', id: l.id };
+  }
   const min = l.de < 0 ? TEMA.minimoLeilao : l.lance + TEMA.passoLeilao;
   const max = S.eq[i].piloto ? 0 : teto(S, i);
   if (max < min) return { t: 'sair', id: l.id };
@@ -210,6 +243,6 @@ function proxima(S) {
   return acao ? { quem: i, acao, calma: { rolar: 900, ok: 2600, comprar: 1300, leiloar: 1300, construir: 600, propor: 900 }[acao.t] || 900 } : null;
 }
 
-const Robo = { NOMES, proxima, pensa, interessa, vale, saldoDaTroca, perigo, carteira };
+const Robo = { NOMES, proxima, pensa, interessa, vale, laco, saldoDaTroca, perigo, carteira };
 if (typeof module !== 'undefined' && module.exports) module.exports = Robo; else raiz.Robo = Robo;
 })(typeof window !== 'undefined' ? window : globalThis);

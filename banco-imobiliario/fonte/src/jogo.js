@@ -925,7 +925,7 @@ const tipoTxt = c => { const k = CASAS[c]; return k.t === 'cidade' ? k.cidade : 
 const placa = (c, extra = '') => `<div class="placa" style="--c:${corFundo(c)};--t:${Arte.sobre(corFundo(c))}">${Arte.simbolo(c, 28)}<i>${esc(tipoTxt(c))}</i><b>${esc(casa0(c))}</b>${extra}</div>`;
 
 // Quanto tempo leva, pelas partidas simuladas (em minutos, com gente jogando no ritmo de família).
-const DURA = { classica: [0, 0, 80, 85, 90, 105, 120, 140, 160, 170, 180], rapida: [0, 0, 40, 45, 50, 60, 65, 70, 75, 85, 90] };
+const DURA = { classica: [0, 0, 80, 80, 85, 95, 105, 120, 130, 140, 155], rapida: [0, 0, 40, 45, 45, 55, 55, 60, 65, 75, 80] };
 function tempoTxt(min) { const h = Math.floor(min / 60), m = Math.round(min % 60 / 10) * 10; return (m === 60 ? `${h + 1} h` : h ? (m ? `${h} h ${m}` : `${h} h`) : `${m} min`).replace(/ /g, '\u00a0'); }
 function escolheRegras(o, n) {
   const dura = o.fim === 'tempo' ? `Dura cerca de ${tempoTxt(o.minutos + n * 1.5)}: quando o tempo acaba, a rodada termina.` : `Com ${n} participantes, costuma durar perto de ${tempoTxt(DURA[o.regra][n])}.`;
@@ -1217,7 +1217,7 @@ function painelLeilao() {
   if (modo === 'juntos') {
     const deu = (l.de < 0 ? 0 : l.lance) + ui.passo, valor = Math.max(min, deu);
     const pessoas = l.dentro.filter(i => gente(i));
-    const maquinas = l.dentro.some(i => S.eq[i].tipo === 'maquina' && i !== l.de);
+    const maquinas = !!R.proxima(S);                             // a máquina que só observa não prende o martelo
     return cab + `<div class="quanto"><b>Quem dá ${rs(valor)}?</b>${[10, 50, 100].map(x => op('passo', x, ui.passo === x, '+' + x)).join('')}</div>
     <div class="quem-da${pessoas.length > 6 ? ' muitos' : ''}">${pessoas.map(i => `<button type="button" class="da" data-a="lance-de" data-x="${i}" data-v="${valor}"${i === l.de || S.saldo[i] < valor ? ' disabled' : ''}>${Arte.ficha(S.eq[i].peca, 22)}<span>${nm(i)}</span></button>`).join('')}</div>
     ${b('claro gruda', 'martelo', maquinas ? 'Esperando os lances da máquina' : l.de < 0 ? 'Ninguém quer' : `Vendido a ${nm(l.de)} por ${rs(l.lance)}`, l.lance, maquinas ? ' disabled' : '')}`;
