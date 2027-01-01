@@ -514,7 +514,7 @@ function paraAba() {                                             // para sem mex
 
 const eDaVista = () => aVista && !document.hidden;
 const euNaMesa = () => ({ id: meuId, cod, dono: idDono, P, ...papel });
-const oQueVejo = () => ({ agora: Date.now(), visivel: eDaVista(), escondidoEm, prova: ligacao ? ligacao.prova() : 0, pares });
+const oQueVejo = () => ({ agora: Date.now(), visivel: eDaVista(), escondidoEm, prova: ligacao ? ligacao.prova() : 0, firme: ligacao ? ligacao.firme() : 0, pares });
 const guardo = () => modo === 'rede' && !!P && Sala.guarda(euNaMesa(), oQueVejo());
 const mando = () => souDono && guardo();
 const voltando = () => modo === 'rede' && papel.sinc > 0;

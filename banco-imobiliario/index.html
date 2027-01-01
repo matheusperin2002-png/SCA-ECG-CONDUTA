@@ -421,7 +421,7 @@ p.mando-casa { padding: 5px 8px; background: none; justify-content: center; text
   });
 })();
 </script>
-<script>window.DONOS_CONFIG = {"rede": true, "versao": 29, "enderecoPublico": ""};</script>
+<script>window.DONOS_CONFIG = {"rede": true, "versao": 30, "enderecoPublico": ""};</script>
 <script>
 /**
  * @license
@@ -1474,7 +1474,8 @@ const Sala = {
   // Um passo do aparelho na troca de guardião. Não mexe em E: devolve o novo.
   // E = o que este aparelho sabe do próprio papel: {id, cod, dono, P, sinc (desde quando está voltando, ou 0), semEm (desde quando falta
   //     guardião), guardaEm (quando pegou a mesa), passei (passou a mesa ao dono e ainda não o ouviu), atrasEm}
-  // R = o que ele vê agora: {agora, visivel, escondidoEm, prova (desde quando a ligação está provada; 0 = não está), pares: presenças ouvidas}
+  // R = o que ele vê agora: {agora, visivel, escondidoEm, prova (desde quando a ligação está provada; 0 = não está),
+  //     firme (por quanto tempo ela valeu de verdade, sem contar o silêncio de agora), pares: presenças ouvidas}
   passo(E, R) {
     const T = TEMPOS;
     const { id } = E;
@@ -1498,11 +1499,15 @@ const Sala = {
     const adiante = xs.some(p => !p.fora && jogo(p.x, minha) > 0);
     const visto = guardiaoVisto(P);
     const provado = R.prova > 0;
+    // a ligação pode ter voltado por um instante e caído de novo sem ninguém perceber: o silêncio não conta como tempo ligado
+    const firme = !provado ? -1 : R.firme === undefined ? agora - R.prova : R.firme;
+    // escondido, não desiste de esperar: ninguém repete a mesa nova para quem está fora da tela
+    const desiste = R.visivel && agora - Math.max(sinc, R.prova) >= T.DESISTE;
     // 2. voltando: só escuta, até saber que a mesa que tem é a que vale
     if (sinc) {
       if (P.gente.length < 2) sinc = 0;                        // ninguém mais podia estar com a mesa
-      else if (!eu && provado && visto && visto.P && !visto.s && (!haNova || agora - Math.max(sinc, R.prova) >= T.DESISTE)) sinc = 0;
-      else if (provado && agora - R.prova >= T.VOLTA && agora - sinc >= T.VOLTA && (!(haNova || adiante) || agora - Math.max(sinc, R.prova) >= T.DESISTE)) {
+      else if (!eu && provado && visto && visto.P && !visto.s && (!haNova || desiste)) sinc = 0;
+      else if (firme >= T.VOLTA && agora - sinc >= T.VOLTA && (!(haNova || adiante) || desiste)) {
         sinc = 0;
         if (eu) { guardaEm = agora; if (maior !== minha) P = { ...P, m: maior.m + 1, r: P.r + 1 }; }
       }
@@ -1515,7 +1520,7 @@ const Sala = {
     // 3. falta guardião: o primeiro da lista à vista assume, se ninguém disser que ainda ouve o guardião
     const falta = P.gu !== id && !visto;
     semEm = falta ? Math.max(semEm || agora, R.prova) : 0;    // sem internet, o tempo não conta
-    if (falta && !sinc && R.visivel && provado && agora - R.prova >= T.ESTAVEL && meuLugar < 99) {
+    if (falta && !sinc && R.visivel && firme >= T.ESTAVEL && meuLugar < 99) {
       const outros = R.pares.filter(p => !p.fora);
       const ouvem = outros.some(p => p.o && (p.o === P.gu || (Sala.chaveCerta(p.x) && Sala.compara(p.x, minha) >= 0 && !(p.s && jogo(p.x, minha) < 0))));
       const naFrente = outros.filter(p => Sala.pos(P, p.id) < meuLugar).length;
@@ -1810,6 +1815,7 @@ const avisa = () => { const peers = pares(); ouvePares.forEach(f => f({ peers })
 let prova = 0;                                                 // desde quando a ligação está provada (0 = não está)
 let ouviu = Date.now();                                        // última prova
 let desdeN = 0;                                                // só vale a volta de mensagem mandada depois desta
+let firme = 0;                                                 // por quanto tempo a ligação valeu desde prova: cada silêncio conta 2 s no máximo, menos que uma batida
 let acordouEm = 0;
 const CALADA = 5500;                                           // sem prova nenhuma por esse tempo, a ligação não vale
 const MUDO = 8000;                                             // serviço que não devolve nada por esse tempo é ligação morta
@@ -1817,7 +1823,7 @@ function provou(c, minha) {
   const agora = Date.now();
   if (minha) c.ecoEm = agora;
   else if (agora - acordouEm < 1500) return;                   // pode ser mensagem velha, que esperava na fila
-  if (!prova || agora - ouviu > CALADA) { prova = agora; setTimeout(avisa); }
+  if (!prova || agora - ouviu > CALADA) { prova = agora; firme = 0; setTimeout(avisa); } else firme += Math.min(agora - ouviu, 2000);
   ouviu = agora;
 }
 function largaMortos() {
@@ -1901,6 +1907,7 @@ raiz.salaPublica = () => {
     onConnection(f) { ouveRede.push(f); setTimeout(() => f(ligado)); },
     vigia(f) { vigia = f; },
     prova: () => Date.now() - ouviu > CALADA ? 0 : prova,      // desde quando a ligação está provada, sem falha (0 = não está)
+    firme: () => firme,
     // A página voltou à vista ou ficou parada: nada do que se sabia vale até ouvir de novo. Não manda nada: quem manda é o jogo.
     acordou() {
       acordouEm = Date.now();
@@ -3510,7 +3517,7 @@ function paraAba() {                                             // para sem mex
 
 const eDaVista = () => aVista && !document.hidden;
 const euNaMesa = () => ({ id: meuId, cod, dono: idDono, P, ...papel });
-const oQueVejo = () => ({ agora: Date.now(), visivel: eDaVista(), escondidoEm, prova: ligacao ? ligacao.prova() : 0, pares });
+const oQueVejo = () => ({ agora: Date.now(), visivel: eDaVista(), escondidoEm, prova: ligacao ? ligacao.prova() : 0, firme: ligacao ? ligacao.firme() : 0, pares });
 const guardo = () => modo === 'rede' && !!P && Sala.guarda(euNaMesa(), oQueVejo());
 const mando = () => souDono && guardo();
 const voltando = () => modo === 'rede' && papel.sinc > 0;

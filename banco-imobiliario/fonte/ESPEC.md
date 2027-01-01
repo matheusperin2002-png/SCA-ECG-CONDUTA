@@ -51,6 +51,7 @@ Em todos: regra clássica ou rápida, e até sobrar um ou com tempo.
 
 ## 6. Sala entre celulares
 - Base: a do Perfil do Lago (dono, guardião, mandato, `Sala.passo`), sem a parte de páginas antigas.
+- **Ligação firme:** para assumir a mesa (4 s) ou voltar a mandar (3 s) conta só o tempo em que a ligação deu prova; cada silêncio vale no máximo 2 s. Página escondida nunca desiste de esperar a mesa nova. Testar com `node teste/mundo/pisca.js`.
 - **Pedido com número:** cada aparelho anuncia um pedido por vez, `a = {n, g, t, ...}`, com `n` sempre maior. O guardião processa cada `n` uma vez só e anota em `P.feito[id] = {n, e}` (`e` = motivo da recusa, ou ''). O aparelho repete o pedido até ver a resposta. Pedido feito sobrevive à troca de guardião, porque `feito` anda junto com a mesa.
 - **Martelo:** só quem está com a mesa bate, 15 s depois do último lance (25 s sem lance nenhum).
 - **Quem caiu:** depois de 60 s parado só por causa dele, a máquina joga no lugar (piloto), sem negociar nem construir. Voltou, o lugar é dele.
