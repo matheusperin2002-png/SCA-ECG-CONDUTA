@@ -115,6 +115,14 @@ const TINTA = '#15202B';
 const GRAFITE = '#20242B', CINZA = '#6C7480';
 // A cor de cada marca de carro das lojas, conferida em fonte (DECISOES.md). É só cor: nenhum emblema e nenhuma letra de marca.
 const MARCA = { 5: '#A70230', 10: '#001E50', 17: '#CC0000', 25: '#003478', 32: '#EFDF00', 39: '#084DCE', 48: '#E60012', 57: '#000000' };
+// As fotos dos carros (fotos.js). No tabuleiro entram quando o aparelho acaba de abrir todas; sem elas, a casa fica com logo, nome e cor.
+const FOTO = {};
+function carregaFotos(pronto) {
+  const F = raiz.FOTOS || {}, v = Object.keys(F); let falta = v.length;
+  if (!raiz.Image) return;
+  const fim = () => { if (!--falta) pronto(); };
+  for (const c of v) { const im = new raiz.Image(); im.onload = () => { if (im.width) FOTO[c] = im; fim(); }; im.onerror = fim; im.src = F[c].src; }
+}
 const corDaCasa = c => { const k = TEMA.casas[c]; return k.t === 'cidade' ? TEMA.grupos[k.g].hex : k.t === 'loja' ? MARCA[c] : k.t === 'empresa' ? CINZA : null; };
 
 function quebraLinhas(x, texto, larg) {
@@ -171,7 +179,14 @@ function desenhaCasa(x, c, u) {
     pinta(x, SIMBOLOS[SIMBOLO[c]], sobre(cor), .32 * u, .05 * u, .36 * u / 24);
     escreve(x, k.nome, .5 * u, .56 * u, .88 * u, .8 * u, 700, .2 * u, .11 * u, TINTA);
     escreve(x, rs(k.preco), .5 * u, 1.62 * u, .9 * u, .28 * u, 600, .19 * u, .12 * u, TINTA);
-  } else if (k.t === 'loja') {
+  } else if (k.t === 'loja' && FOTO[c]) {                          // logo, nome na cor da marca, foto do carro
+    pinta(x, LOGO_FANCAR, AZUL_FANCAR, .06 * u, .05 * u, .88 * u / 100);
+    x.fillStyle = cor; x.fillRect(0, .395 * u, u, .385 * u);
+    escreve(x, k.nome.replace('Fancar ', ''), .5 * u, .405 * u, .93 * u, .365 * u, 800, .3 * u, .1 * u, sobre(cor));
+    x.imageSmoothingQuality = 'high'; x.drawImage(FOTO[c], 0, .78 * u, u, .6024 * u);
+    escreve(x, k.cidade, .5 * u, 1.4 * u, .92 * u, .22 * u, 600, .15 * u, .09 * u, TINTA);
+    escreve(x, rs(k.preco), .5 * u, 1.65 * u, .9 * u, .28 * u, 600, .19 * u, .12 * u, TINTA);
+  } else if (k.t === 'loja') {                                     // a foto ainda não abriu, ou não abre neste aparelho
     pinta(x, LOGO_FANCAR, AZUL_FANCAR, .06 * u, .07 * u, .88 * u / 100);
     x.fillStyle = cor; x.fillRect(0, .46 * u, u, .74 * u);
     escreve(x, k.nome.replace('Fancar ', ''), .5 * u, .48 * u, .92 * u, .7 * u, 800, .36 * u, .12 * u, sobre(cor));
@@ -344,6 +359,6 @@ function desenhaCarta(x, w, h) {
   escreve(x, 'Sorte na estrada', w / 2, .74 * h, w - .3 * h, .18 * h, 800, .15 * h, .08 * h, TINTA);
 }
 
-const Arte = { PECAS, FONTE, FUNDO, LADO, TAM, TINTA, GRAFITE, CINZA, claro, sobre, ficha, traco, casinha, corDaCasa, desenhaCasa, desenhaCanto, desenhaLado, desenhaMiolo, desenhaBola, BOLA, desenhaPapel, PAPEL, FIGURAS, SIMBOLOS, SIMBOLO, simbolo, logoFancar, desenhaPlaca, desenhaCarta, cantos };
+const Arte = { PECAS, FONTE, FUNDO, LADO, TAM, TINTA, GRAFITE, CINZA, claro, sobre, ficha, traco, casinha, corDaCasa, desenhaCasa, desenhaCanto, desenhaLado, desenhaMiolo, desenhaBola, BOLA, desenhaPapel, PAPEL, FIGURAS, SIMBOLOS, SIMBOLO, simbolo, logoFancar, FOTO, carregaFotos, desenhaPlaca, desenhaCarta, cantos };
 if (typeof module !== 'undefined' && module.exports) module.exports = Arte; else raiz.Arte = Arte;
 })(typeof window !== 'undefined' ? window : globalThis);

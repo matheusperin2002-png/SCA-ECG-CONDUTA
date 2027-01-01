@@ -931,6 +931,14 @@ function montaMesa() {
 try { if (window.ResizeObserver) new ResizeObserver(() => { if (T) semQuebrar(() => T.redimensiona()); }).observe($('#tab')); } catch { /* navegador antigo: vale o resize da janela */ }
 try { if (document.fonts && document.fonts.load) Promise.all(['700', '800'].map(p => document.fonts.load(p + ' 20px "Overpass Variable"'))).then(() => { if (T) semQuebrar(() => T.redesenha()); }, () => {}); } catch { /* sem aviso de fonte */ }
 
+// As fotos dos carros: uma regra de estilo para cada uma, e o tabuleiro redesenhado quando todas abrirem.
+const FOTOS = window.FOTOS || {};
+try {
+  const e = document.createElement('style'); e.textContent = Object.keys(FOTOS).map(c => `.foto-${c}{background-image:url("${FOTOS[c].src}")}`).join('\n'); document.head.appendChild(e);
+  Arte.carregaFotos(() => { if (T) semQuebrar(() => T.redesenha()); });
+} catch { /* sem foto: ficam a logo, o nome e a cor */ }
+const foto = (c, classe = '') => FOTOS[c] ? `<span class="foto foto-${c}${classe}" role="img" aria-label="${esc(FOTOS[c].carro)}"></span>` : '';
+
 /* ---------- pedaços que se repetem ---------- */
 
 const seta = (x = 'inicio') => `<button type="button" class="ic" data-a="ir" data-x="${x}" aria-label="Voltar">${Arte.traco('volta')}</button>`;
@@ -949,12 +957,12 @@ const nomeCurto = c => CASAS[c].t === 'loja' ? casa0(c).replace(/^Fancar /, '') 
 function cartinha(c, { a = 'casa', marca = null, falta = false, preco = false, desliga = '' } = {}) {
   const k = CASAS[c], h = S.hip[c], cor = corFundo(c), d = S.dono[c];
   const pe = falta ? `<em>${d < 0 ? 'Sem dono' : 'De ' + nm(d)}</em>` : desliga ? `<em>${desliga}</em>` : preco ? `<em>Preço<b>${rs(k.preco)}</b></em><em${h ? ' class="presa"' : ''}>${h ? 'Hipotecada' : `Aluguel<b>${aluguelTxt(c)}</b>`}</em>` : h ? '<em class="presa">Hipotecada</em>' : `<em>Aluguel<b>${aluguelTxt(c)}</b></em>`;
-  return `<button type="button" class="tit${k.t === 'loja' ? ' loja' : ''}${falta ? ' falta' : ''}${h && !falta ? ' hipo' : ''}" data-a="${a}" data-x="${c}"${marca === null ? '' : ` role="checkbox" aria-checked="${marca}"`}${desliga ? ' disabled' : ''} style="--c:${cor};--t:${Arte.sobre(cor)}"><span class="tit-topo">${k.t === 'loja' ? Arte.logoFancar(64) : Arte.simbolo(c, 22)}${S.obra[c] && !falta ? `<span class="obras" role="img" aria-label="${obraTxt(S.obra[c])}">${Arte.casinha(S.obra[c], 13)}</span>` : ''}</span><strong>${esc(nomeCurto(c))}</strong><span class="tit-pe">${pe}</span></button>`;
+  return `<button type="button" class="tit${k.t === 'loja' ? ' loja' : ''}${falta ? ' falta' : ''}${h && !falta ? ' hipo' : ''}" data-a="${a}" data-x="${c}"${marca === null ? '' : ` role="checkbox" aria-checked="${marca}"`}${desliga ? ' disabled' : ''} style="--c:${cor};--t:${Arte.sobre(cor)}"><span class="tit-topo">${k.t === 'loja' ? Arte.logoFancar(64) : Arte.simbolo(c, 22)}${S.obra[c] && !falta ? `<span class="obras" role="img" aria-label="${obraTxt(S.obra[c])}">${Arte.casinha(S.obra[c], 13)}</span>` : ''}</span>${foto(c)}<strong>${esc(nomeCurto(c))}</strong><span class="tit-pe">${pe}</span></button>`;
 }
 // As cores das cartinhas de alguém, em miniatura.
 const leque = (q, max = 12) => { const v = M.TITULOS.filter(c => S.dono[c] === q); return v.slice(0, max).map(c => `<i style="--c:${corFundo(c)}"${S.hip[c] ? ' class="hipo"' : ''}></i>`).join('') + (v.length > max ? `<u>+${v.length - max}</u>` : ''); };
 const quantasCartas = q => M.TITULOS.filter(c => S.dono[c] === q).length;
-const placa = (c, extra = '') => `<div class="placa" style="--c:${corFundo(c)};--t:${Arte.sobre(corFundo(c))}">${Arte.simbolo(c, 28)}<i>${esc(tipoTxt(c))}</i><b>${esc(casa0(c))}</b>${extra}</div>`;
+const placa = (c, extra = '') => `<div class="placa${FOTOS[c] ? ' com-foto' : ''}" style="--c:${corFundo(c)};--t:${Arte.sobre(corFundo(c))}">${Arte.simbolo(c, 28)}${foto(c)}<i>${esc(tipoTxt(c))}</i><b>${esc(nomeCurto(c))}</b>${extra}</div>`;
 
 // Quanto tempo leva, pelas partidas simuladas (em minutos, com gente jogando no ritmo de família).
 const DURA = { classica: [0, 0, 80, 90, 95, 115, 130, 140, 150, 160, 170], rapida: [0, 0, 40, 50, 55, 65, 70, 80, 90, 100, 110] };
@@ -1394,7 +1402,7 @@ function gCasa() {
   const temObra = meu && k.t === 'cidade' && M.grupoComObra(S, c), jaPode = meu && k.t === 'cidade' && S.fase === 'obras' && !passosDaObra(k.g, d).some(x => !x[0]);
   const prox = jaPode ? proximaObra(k.g, d, true) : null, custa = prox && !M.pode(S, d, prox, 'gente');
   const acoes = !meu || S.fase === 'fim' ? '' : (custa ? b('prim', 'sobe', `Construir ${esc(com('n', prox.casa))} por ${rs(CASAS[prox.casa].casa)}`, k.g) : '') + (temObra ? b('claro', 'desce', `Vender uma obra +${rs(M.valorVenda(c))}`, k.g) : '') + botaoHipoteca(c, d, 'b claro');
-  return { titulo: esc(casa0(c)), volta, corpo: `${passa}<article class="escritura${k.t === 'loja' ? ' loja' : ''}" style="--c:${cor};--t:${Arte.sobre(cor)}"><header>${k.t === 'loja' ? Arte.logoFancar(150) : Arte.simbolo(c, 34)}<i>${esc(tipoTxt(c))}</i><h3>${esc(nomeCurto(c))}</h3></header><p class="de-quem"><b>${dono}</b>${S.hip[c] ? '<em>Hipotecada, não cobra</em>' : S.obra[c] ? `<span class="obras" role="img" aria-label="${obraTxt(S.obra[c])}">${Arte.casinha(S.obra[c], 17)}</span>` : ''}</p><table class="alugueis"><caption>Aluguel${M.multiplicador(S) > 1 ? ', já com o aumento da rodada' : ''}</caption><tbody>${tabela.map(([a, v, on]) => `<tr${on ? ' class="on"' : ''}><th scope="row">${a}${on ? '<span class="so-leitor">, vale agora</span>' : ''}</th><td>${v}</td></tr>`).join('')}</tbody></table><dl class="dados-casa">${extra.map(([a, v]) => `<div><dt>${a}</dt><dd>${v}</dd></div>`).join('')}</dl></article>${obras}`,
+  return { titulo: esc(casa0(c)), volta, corpo: `${passa}<article class="escritura${k.t === 'loja' ? ' loja' : ''}" style="--c:${cor};--t:${Arte.sobre(cor)}"><header>${k.t === 'loja' ? `<div class="loja-topo">${Arte.logoFancar(104)}<i>${esc(k.cidade)}</i></div>` : `${Arte.simbolo(c, 34)}<i>${esc(tipoTxt(c))}</i>`}<h3>${esc(nomeCurto(c))}</h3>${foto(c)}</header><p class="de-quem"><b>${dono}</b>${S.hip[c] ? '<em>Hipotecada, não cobra</em>' : S.obra[c] ? `<span class="obras" role="img" aria-label="${obraTxt(S.obra[c])}">${Arte.casinha(S.obra[c], 17)}</span>` : ''}</p><table class="alugueis"><caption>Aluguel${M.multiplicador(S) > 1 ? ', já com o aumento da rodada' : ''}</caption><tbody>${tabela.map(([a, v, on]) => `<tr${on ? ' class="on"' : ''}><th scope="row">${a}${on ? '<span class="so-leitor">, vale agora</span>' : ''}</th><td>${v}</td></tr>`).join('')}</tbody></table><dl class="dados-casa">${extra.map(([a, v]) => `<div><dt>${a}</dt><dd>${v}</dd></div>`).join('')}</dl>${FOTOS[c] ? `<p class="credito">${esc(FOTOS[c].carro)}. Foto: ${esc(FOTOS[c].autor)}, CC ${FOTOS[c].lic}.</p>` : ''}</article>${obras}`,
     pe: acoes || (quero ? b('prim', 'quero', `Fazer uma proposta a ${nm(d)}`, c) : '') };
 }
 
@@ -1482,6 +1490,7 @@ function gHistorico() {
   const v = S.ev.filter(e => e.n <= visto || !tocando).map(e => [e, frase(e)]).filter(x => x[1]).reverse();
   return { titulo: 'O que aconteceu', corpo: `<ol class="hist">${v.map(([e, t]) => `<li class="${e.t === 'vez' ? 'vez' : ''}">${esc(t)}</li>`).join('')}</ol>` };
 }
+const linkFora = (u, txt) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${txt}</a>`;
 function gRegras() {
   const L = TEMA.aluguelLojas;
   return { titulo: 'Como jogar', corpo: `<article class="regras">
@@ -1500,6 +1509,7 @@ function gRegras() {
   <h3>Com tempo</h3><p>Quando o tempo acaba, a rodada termina e vence o maior patrimônio: saldo, mais o preço das propriedades (metade, se hipotecada), mais o que foi gasto em obras.</p>
   <h3>Ver o tabuleiro</h3><p>O botão Ver o tabuleiro abre a mesa inteira em tela cheia. Arraste para girar, toque numa casa para chegar perto e toque de novo para abrir a ficha dela. Com dois dedos, aproxime, afaste e gire. Os botões de baixo fazem o mesmo.</p>
   <h3>Cada um no seu celular</h3><p>Uma pessoa cria a sala e manda o código. Se alguém sair por mais de um minuto, a máquina joga no lugar até a pessoa voltar. A partida não para nem se quem criou a sala sair.</p>
+  ${Object.keys(FOTOS).length ? `<h3>Fotos dos carros</h3><p>As fotos das lojas vêm do Wikimedia Commons, com licença livre. Obrigado a quem fotografou.</p><ul>${Object.values(FOTOS).map(f => `<li>${linkFora(`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.pag)}`, esc(f.carro))}, de ${esc(f.autor)}, licença ${linkFora(`https://creativecommons.org/licenses/${f.lic.toLowerCase().replace(' ', '/')}/`, 'CC ' + f.lic)}</li>`).join('')}</ul><p>Foram recortadas e reduzidas, com placas e adesivos borrados, e a da Geely ganhou uma faixa de chão embaixo. As versões recortadas seguem com a mesma licença.</p>` : ''}
   <p class="miudo">${SEM_LIGACAO} Tabuleiro, cartas, peças e valores foram feitos para a família. Os nomes de lugares e empresas aparecem só como referência, sem ligação com eles. Preços e aluguéis são inventados.</p></article>` };
 }
 
