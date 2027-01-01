@@ -195,9 +195,9 @@ p.mando-casa { padding: 5px 8px; background: none; justify-content: center; text
 .placa::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 44px; background: var(--c); }
 .placa .simbolo { position: absolute; left: 8px; top: 50%; margin-top: -14px; color: var(--t); }
 .da-fancar { display: grid; justify-items: center; padding: 10px 0 8px; border-radius: 10px; background: #fff; }
-.placa.com-foto { padding-left: 97px; }
+.placa.com-foto { padding-left: 117px; min-height: 80px; }
 .placa.com-foto::before { width: 8px; }
-.placa .foto { position: absolute; left: 8px; top: 0; bottom: 0; width: 80px; height: auto; padding: 0; }
+.placa .foto { position: absolute; left: 8px; top: 50%; margin-top: -30px; width: 100px; height: 60px; padding: 0; } /* inteira: o letreiro não pode sair cortado */
 .placa i { font-size: 14px; color: var(--tinta2); grid-column: 1; }
 .placa b { font-size: 19px; font-weight: 800; grid-column: 1; }
 .placa em { white-space: nowrap; font-size: 19px; font-weight: 800; grid-column: 2; grid-row: 1 / span 2; text-align: right; }

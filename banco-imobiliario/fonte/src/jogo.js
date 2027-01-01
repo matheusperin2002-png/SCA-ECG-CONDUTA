@@ -931,13 +931,14 @@ function montaMesa() {
 try { if (window.ResizeObserver) new ResizeObserver(() => { if (T) semQuebrar(() => T.redimensiona()); }).observe($('#tab')); } catch { /* navegador antigo: vale o resize da janela */ }
 try { if (document.fonts && document.fonts.load) Promise.all(['700', '800'].map(p => document.fonts.load(p + ' 20px "Overpass Variable"'))).then(() => { if (T) semQuebrar(() => T.redesenha()); }, () => {}); } catch { /* sem aviso de fonte */ }
 
-// As fotos dos carros: uma regra de estilo para cada uma, e o tabuleiro redesenhado quando todas abrirem.
+// As fotos das lojas de cada marca: uma regra de estilo para cada uma, e o tabuleiro redesenhado quando todas abrirem.
 const FOTOS = window.FOTOS || {};
 try {
   const e = document.createElement('style'); e.textContent = Object.keys(FOTOS).map(c => `.foto-${c}{background-image:url("${FOTOS[c].src}")}`).join('\n'); document.head.appendChild(e);
   Arte.carregaFotos(() => { if (T) semQuebrar(() => T.redesenha()); });
 } catch { /* sem foto: ficam a logo, o nome e a cor */ }
-const foto = (c, classe = '') => FOTOS[c] ? `<span class="foto foto-${c}${classe}" role="img" aria-label="${esc(FOTOS[c].carro)}"></span>` : '';
+const foto = (c, classe = '') => FOTOS[c] ? `<span class="foto foto-${c}${classe}" role="img" aria-label="${esc(FOTOS[c].loja)}"></span>` : '';
+const licenca = l => l === 'CC0' ? ['CC0', 'publicdomain/zero/1.0'] : ['CC ' + l, 'licenses/' + l.toLowerCase().replace(' ', '/')];
 
 /* ---------- pedaços que se repetem ---------- */
 
@@ -1402,7 +1403,7 @@ function gCasa() {
   const temObra = meu && k.t === 'cidade' && M.grupoComObra(S, c), jaPode = meu && k.t === 'cidade' && S.fase === 'obras' && !passosDaObra(k.g, d).some(x => !x[0]);
   const prox = jaPode ? proximaObra(k.g, d, true) : null, custa = prox && !M.pode(S, d, prox, 'gente');
   const acoes = !meu || S.fase === 'fim' ? '' : (custa ? b('prim', 'sobe', `Construir ${esc(com('n', prox.casa))} por ${rs(CASAS[prox.casa].casa)}`, k.g) : '') + (temObra ? b('claro', 'desce', `Vender uma obra +${rs(M.valorVenda(c))}`, k.g) : '') + botaoHipoteca(c, d, 'b claro');
-  return { titulo: esc(casa0(c)), volta, corpo: `${passa}<article class="escritura${k.t === 'loja' ? ' loja' : ''}" style="--c:${cor};--t:${Arte.sobre(cor)}"><header>${k.t === 'loja' ? `<div class="loja-topo">${Arte.logoFancar(104)}<i>${esc(k.cidade)}</i></div>` : `${Arte.simbolo(c, 34)}<i>${esc(tipoTxt(c))}</i>`}<h3>${esc(nomeCurto(c))}</h3>${foto(c)}</header><p class="de-quem"><b>${dono}</b>${S.hip[c] ? '<em>Hipotecada, não cobra</em>' : S.obra[c] ? `<span class="obras" role="img" aria-label="${obraTxt(S.obra[c])}">${Arte.casinha(S.obra[c], 17)}</span>` : ''}</p><table class="alugueis"><caption>Aluguel${M.multiplicador(S) > 1 ? ', já com o aumento da rodada' : ''}</caption><tbody>${tabela.map(([a, v, on]) => `<tr${on ? ' class="on"' : ''}><th scope="row">${a}${on ? '<span class="so-leitor">, vale agora</span>' : ''}</th><td>${v}</td></tr>`).join('')}</tbody></table><dl class="dados-casa">${extra.map(([a, v]) => `<div><dt>${a}</dt><dd>${v}</dd></div>`).join('')}</dl>${FOTOS[c] ? `<p class="credito">${esc(FOTOS[c].carro)}. Foto: ${esc(FOTOS[c].autor)}, CC ${FOTOS[c].lic}.</p>` : ''}</article>${obras}`,
+  return { titulo: esc(casa0(c)), volta, corpo: `${passa}<article class="escritura${k.t === 'loja' ? ' loja' : ''}" style="--c:${cor};--t:${Arte.sobre(cor)}"><header>${k.t === 'loja' ? `<div class="loja-topo">${Arte.logoFancar(104)}<i>${esc(k.cidade)}</i></div>` : `${Arte.simbolo(c, 34)}<i>${esc(tipoTxt(c))}</i>`}<h3>${esc(nomeCurto(c))}</h3>${foto(c)}</header><p class="de-quem"><b>${dono}</b>${S.hip[c] ? '<em>Hipotecada, não cobra</em>' : S.obra[c] ? `<span class="obras" role="img" aria-label="${obraTxt(S.obra[c])}">${Arte.casinha(S.obra[c], 17)}</span>` : ''}</p><table class="alugueis"><caption>Aluguel${M.multiplicador(S) > 1 ? ', já com o aumento da rodada' : ''}</caption><tbody>${tabela.map(([a, v, on]) => `<tr${on ? ' class="on"' : ''}><th scope="row">${a}${on ? '<span class="so-leitor">, vale agora</span>' : ''}</th><td>${v}</td></tr>`).join('')}</tbody></table><dl class="dados-casa">${extra.map(([a, v]) => `<div><dt>${a}</dt><dd>${v}</dd></div>`).join('')}</dl>${FOTOS[c] ? `<p class="credito">${esc(FOTOS[c].loja)}. Foto: ${esc(FOTOS[c].autor)}, ${licenca(FOTOS[c].lic)[0]}.</p>` : ''}</article>${obras}`,
     pe: acoes || (quero ? b('prim', 'quero', `Fazer uma proposta a ${nm(d)}`, c) : '') };
 }
 
@@ -1509,7 +1510,7 @@ function gRegras() {
   <h3>Com tempo</h3><p>Quando o tempo acaba, a rodada termina e vence o maior patrimônio: saldo, mais o preço das propriedades (metade, se hipotecada), mais o que foi gasto em obras.</p>
   <h3>Ver o tabuleiro</h3><p>O botão Ver o tabuleiro abre a mesa inteira em tela cheia. Arraste para girar, toque numa casa para chegar perto e toque de novo para abrir a ficha dela. Com dois dedos, aproxime, afaste e gire. Os botões de baixo fazem o mesmo.</p>
   <h3>Cada um no seu celular</h3><p>Uma pessoa cria a sala e manda o código. Se alguém sair por mais de um minuto, a máquina joga no lugar até a pessoa voltar. A partida não para nem se quem criou a sala sair.</p>
-  ${Object.keys(FOTOS).length ? `<h3>Fotos dos carros</h3><p>As fotos das lojas vêm do Wikimedia Commons, com licença livre. Obrigado a quem fotografou.</p><ul>${Object.values(FOTOS).map(f => `<li>${linkFora(`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.pag)}`, esc(f.carro))}, de ${esc(f.autor)}, licença ${linkFora(`https://creativecommons.org/licenses/${f.lic.toLowerCase().replace(' ', '/')}/`, 'CC ' + f.lic)}</li>`).join('')}</ul><p>Foram recortadas e reduzidas, com placas e adesivos borrados, e a da Geely ganhou uma faixa de chão embaixo. As versões recortadas seguem com a mesma licença.</p>` : ''}
+  ${Object.keys(FOTOS).length ? `<h3>Fotos das lojas</h3><p>Cada loja da Fancar mostra uma loja da marca, com o letreiro. As fotos vêm do Wikimedia Commons, com licença livre. Obrigado a quem fotografou.</p><ul>${Object.values(FOTOS).map(f => `<li>${linkFora(`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.pag)}`, esc(f.loja))}, de ${esc(f.autor)}, licença ${linkFora(`https://creativecommons.org/${licenca(f.lic)[1]}/`, licenca(f.lic)[0])}</li>`).join('')}</ul><p>Foram recortadas e reduzidas, com as placas dos carros borradas. As versões recortadas seguem com a mesma licença. Os nomes e os letreiros são das marcas, que não têm ligação com o jogo.</p>` : ''}
   <p class="miudo">${SEM_LIGACAO} Tabuleiro, cartas, peças e valores foram feitos para a família. Os nomes de lugares e empresas aparecem só como referência, sem ligação com eles. Preços e aluguéis são inventados.</p></article>` };
 }
 

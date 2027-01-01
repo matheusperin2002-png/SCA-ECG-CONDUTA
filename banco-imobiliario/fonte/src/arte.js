@@ -115,7 +115,7 @@ const TINTA = '#15202B';
 const GRAFITE = '#20242B', CINZA = '#6C7480';
 // A cor de cada marca de carro das lojas, conferida em fonte (DECISOES.md). É só cor: nenhum emblema e nenhuma letra de marca.
 const MARCA = { 5: '#A70230', 10: '#001E50', 17: '#CC0000', 25: '#003478', 32: '#EFDF00', 39: '#084DCE', 48: '#E60012', 57: '#000000' };
-// As fotos dos carros (fotos.js). No tabuleiro entram quando o aparelho acaba de abrir todas; sem elas, a casa fica com logo, nome e cor.
+// As fotos das lojas de cada marca (fotos.js). No tabuleiro entram quando o aparelho acaba de abrir todas; sem elas, a casa fica com logo, nome e cor.
 const FOTO = {};
 function carregaFotos(pronto) {
   const F = raiz.FOTOS || {}, v = Object.keys(F); let falta = v.length;
@@ -179,7 +179,7 @@ function desenhaCasa(x, c, u) {
     pinta(x, SIMBOLOS[SIMBOLO[c]], sobre(cor), .32 * u, .05 * u, .36 * u / 24);
     escreve(x, k.nome, .5 * u, .56 * u, .88 * u, .8 * u, 700, .2 * u, .11 * u, TINTA);
     escreve(x, rs(k.preco), .5 * u, 1.62 * u, .9 * u, .28 * u, 600, .19 * u, .12 * u, TINTA);
-  } else if (k.t === 'loja' && FOTO[c]) {                          // logo, nome na cor da marca, foto do carro
+  } else if (k.t === 'loja' && FOTO[c]) {                          // logo, nome na cor da marca, foto da loja da marca
     pinta(x, LOGO_FANCAR, AZUL_FANCAR, .06 * u, .05 * u, .88 * u / 100);
     x.fillStyle = cor; x.fillRect(0, .395 * u, u, .385 * u);
     escreve(x, k.nome.replace('Fancar ', ''), .5 * u, .405 * u, .93 * u, .365 * u, 800, .3 * u, .1 * u, sobre(cor));
