@@ -2,6 +2,7 @@
 // Sala.trabalha, Sala.publica). Cada aparelho sai (com ou sem aviso), congela, volta, e a rede atrasa, perde, repete e troca a ordem.
 // O que se prova: (a) toda mesa adotada é a mais nova; acalmou, todos mostram a mesma e há um guardião só; (b) nenhuma jogada vale
 // duas vezes nem por outro assento; (c) com alguém à vista a mesa não fica parada; (d) a mesa não volta para trás; (e) o piloto não pontua.
+// CORTES=1 põe também quedas de internet com o jogo na tela (o aparelho continua à vista, mas mudo e surdo), que podem passar de 10 s.
 // uso: node teste/papeis.js [historias] [semente]
 const M = require('../src/motor.js');
 const R = require('../src/robo.js');
@@ -11,6 +12,7 @@ const ctx = { cartas: Object.fromEntries(carregaCartas().map(c => [c.id, c])) };
 const T = Sala.TEMPOS;
 const N = +process.argv[2] || 600;
 const SEM = process.argv[3] || '1';
+const CORTES = process.env.CORTES === '1';
 const falhas = [];
 const conta = { historias: 0, saidas: 0, comAviso: 0, semAviso: 0, voltas: 0, trocas: 0, jogadas: 0, pilotos: 0, devolucoes: 0, partidas: 0, paradaMax: 0, recuos: 0, recuosCalmos: 0, disputas: 0, porTamanho: {} };
 let detalhe = '';
@@ -23,13 +25,18 @@ class Mundo {
   poe(ms, f) { const e = { q: this.t + ms, k: this.k++, f }; let i = this.fila.length; while (i && (this.fila[i - 1].q > e.q)) i--; this.fila.splice(i, 0, e); }
   ate(t) { while (this.fila.length && this.fila[0].q <= t) { const e = this.fila.shift(); this.t = Math.max(this.t, e.q); e.f(); } this.t = t; }
   manda(de, msg) {                                             // chega a todos, ao próprio também (é a prova da ligação)
-    for (const a of this.ap) for (let c = 0; c < (this.rnd() < this.dup ? 2 : 1); c++) if (this.rnd() >= this.perde) this.poe(20 + this.rnd() * this.atraso, () => a.chega(de.id, msg));
+    if (de.semNet) return;
+    for (const a of this.ap) for (let c = 0; c < (this.rnd() < this.dup ? 2 : 1); c++) if (this.rnd() >= this.perde) this.poe(20 + this.rnd() * this.atraso, () => { if (!a.semNet) a.chega(de.id, msg); });
   }
 }
 class Aparelho {
   constructor(w, id, nome, assento) { Object.assign(this, { w, id, nome, assento, P: null, papel: { sinc: 0, semEm: 0, guardaEm: 0, passei: 0, atrasEm: 0 }, gente: new Map(), n: 0, aVista: true, congelado: false, escondidoEm: 0, tiqueEm: w.t, prova: 0, ouviu: w.t, desdeN: 0, acordouEm: 0, sumiu: new Map(), minha: null, minhaEm: 0, dito: '', robo: null, vistoEm: w.t, pensa: 0, tent: 1 }); const f = w.rnd() * 300; w.poe(f, () => this.bate()); w.poe(w.rnd() * 2500, () => this.pulso()); }
+  get ali() { return this.aVista && !this.semNet; }              // com o jogo na tela e com internet
+  // cai a internet, com a página na tela: às vezes o aparelho percebe na hora, às vezes só quando o silêncio passa do limite
+  cai(percebe) { if (process.env.VE) console.log((this.w.t / 1000).toFixed(2), this.nome, 'SEM INTERNET'); conta.cortes = (conta.cortes || 0) + 1; this.semNet = true; if (percebe) { this.prova = 0; this.desdeN = this.n; if (!this.congelado) this.processa(); } }
+  liga() { if (process.env.VE) console.log((this.w.t / 1000).toFixed(2), this.nome, 'COM INTERNET'); this.semNet = false; this.vistoEm = this.w.t; this.prova = 0; this.desdeN = this.n; if (!this.congelado && !this.parou()) this.anuncia(); }
   get E() { return { id: this.id, cod: 'ABCD', dono: this.w.dono, P: this.P, ...this.papel }; }
-  get R() { return { agora: this.w.t, visivel: this.aVista, escondidoEm: this.escondidoEm, prova: this.w.t - this.ouviu > CALADA ? 0 : this.prova, pares: this.pares }; }
+  get R() { return { agora: this.w.t, visivel: this.aVista, escondidoEm: this.escondidoEm, prova: this.w.t - this.ouviu > CALADA ? 0 : this.prova, ouviu: this.ouviu, pares: this.pares }; }
   get pares() { return Sala.ouvidos(this.P, this.crus); }
   get crus() { return [...this.gente].filter(([, g]) => !g.velho).map(([, g]) => Sala.desembrulha(g.p)); }
   guardo() { return !!this.P && Sala.guarda(this.E, this.R); }
@@ -55,7 +62,7 @@ class Aparelho {
     if (antes && Sala.compara(Sala.chave(X), Sala.chave(antes)) <= 0) falha(`(a) ${this.nome} ficou com mesa que não é mais nova (${como}): ${JSON.stringify([Sala.chave(antes), Sala.chave(X)])}`);
     if (antes && antes.S && X.S && antes.S.semente === X.S.semente && X.S.v < antes.S.v) { conta.recuos++; if (!this.w.agitado) conta.recuosCalmos++; conta.recuoMax = Math.max(conta.recuoMax || 0, antes.S.v - X.S.v); }
     // quem assume nunca parte de mesa mais velha que a de alguém que está ali, acordado e ligado (só se perde o que ninguém à vista viu)
-    if (antes && X.gu === this.id && X.m > antes.m && X.S && como === 'passo') for (const b of this.w.ap) if (b !== this && b.P && b.P.S && b.aVista && !b.papel.sinc && b.R.prova && this.w.t - b.vistoEm > 8000 && b.P.g === X.g && b.P.S.v > X.S.v + 1 && b.P.m < X.m) falha(`(d) ${this.nome} assumiu com v${X.S.v} e ${b.nome}, à vista, já tinha v${b.P.S.v}`);
+    if (antes && X.gu === this.id && X.m > antes.m && X.S && como === 'passo') for (const b of this.w.ap) if (b !== this && b.P && b.P.S && b.ali && !b.papel.sinc && b.R.prova && this.w.t - b.vistoEm > 8000 && b.P.g === X.g && b.P.S.v > X.S.v + 1 && b.P.m < X.m) falha(`(d) ${this.nome} assumiu com v${X.S.v} e ${b.nome}, à vista, já tinha v${b.P.S.v}`);
     if (this.minha && X.S) { const igual = antes && antes.S && JSON.stringify(antes.S) === JSON.stringify(X.S); if (igual) this.minha = { ...this.minha, m: X.m }; else if (this.minha.g !== X.g || this.minha.v !== X.S.v || this.minha.m !== X.m) this.minha = null; }
     if (new Set(X.log).size !== X.log.length) falha('(b) a mesma jogada valeu duas vezes: ' + X.log.slice(-6));
   }
@@ -68,7 +75,7 @@ class Aparelho {
   processa() {
     if (this.parou()) return;
     if (this.P && this.P.gente.length > 1 && !this.papel.sinc && !this.R.prova) this.papel = { sinc: this.w.t, semEm: 0, guardaEm: 0, passei: 0, atrasEm: 0 };
-    const E = Sala.passo(this.E, this.R); this.papel = { sinc: E.sinc, semEm: E.semEm, guardaEm: E.guardaEm, passei: E.passei, atrasEm: E.atrasEm };
+    const E = Sala.passo(this.E, this.R); if (this.papel.sinc && !E.sinc) { conta.voltou = (conta.voltou || 0) + 1; conta.demora = (conta.demora || 0) + this.w.t - Math.max(this.papel.sinc, this.prova); } this.papel = { sinc: E.sinc, semEm: E.semEm, guardaEm: E.guardaEm, passei: E.passei, atrasEm: E.atrasEm };
     if (E.P !== this.P) { if (this.P && E.P.m !== this.P.m && E.P.gu === this.id) conta.trocas++; this.poeMesa(E.P, 'passo'); }
     const prova = this.R.prova; if (!this.P || !prova) this.sumiu.clear(); else if (!this.papel.sinc && this.w.t - prova >= 3000) this.sumiu = Sala.sumidos(this.sumiu, this.P, this.id, this.pares, this.w.t);
     if (this.guardo()) {
@@ -111,24 +118,30 @@ function historia(k) {
   const fim = w.t + 60000 + r() * 200000; let maxV = -1, andouEm = w.t; const longo = r() < 0.4;
   const agenda = a => w.poe(500 + r() * (longo ? 60000 : 15000), () => { if (w.t > fim) return; if (a.aVista) a.some(r() < 0.7, r() < 0.8 ? r() * 4000 : 1e10); else a.volta(); if (r() < 0.12) { const b = w.ap[Math.floor(r() * ng)]; if (b !== a) { if (b.aVista) b.some(r() < 0.7, r() * 3000); else b.volta(); } } agenda(a); });
   w.ap.forEach((a, i) => { if (i < 1 || r() < 0.6) agenda(a); });
+  if (CORTES) {                                                // sorteio à parte: sem CORTES as histórias são as mesmas de sempre
+    const q = M.sorteador('cortes' + SEM + '|' + k); const por = 4000 + q() * 30000;
+    const corta = a => w.poe(1000 + q() * por, () => { if (w.t > fim) return; if (a.semNet) a.liga(); else { a.cai(q() < 0.6); if (q() < 0.35) { const b = w.ap[Math.floor(q() * ng)]; if (b !== a && b.semNet) b.liga(); } } corta(a); });
+    w.ap.forEach(a => { if (q() < 0.7) corta(a); });
+  }
   const olha = () => {
-    let topo = null; const aqui = w.ap.some(a => a.aVista && a.P) ? w.ap.filter(a => a.aVista) : w.ap;      // anda ou não anda aos olhos de quem está ali
+    let topo = null; const aqui = w.ap.some(a => a.ali && a.P) ? w.ap.filter(a => a.ali) : w.ap;      // anda ou não anda aos olhos de quem está ali
     for (const a of aqui) if (a.P && (!topo || Sala.maisVelha(topo, a.P))) topo = a.P;
     const v = topo.S ? topo.g * 1e6 + topo.S.v : 0; if (v !== maxV) { maxV = v; andouEm = w.t; }
-    const guardam = w.ap.filter(a => !a.congelado && a.aVista && a.guardo()); if (guardam.length > 1) conta.disputas++;
+    const guardam = w.ap.filter(a => !a.congelado && a.ali && a.guardo()); if (guardam.length > 1) conta.disputas++;
     const e = topo.S ? Sala.esperado(topo.S) : -1; const quem = e >= 0 && w.ap.find(a => a.id === topo.assentos[e]);      // quem a mesa espera: o minuto conta de quando essa pessoa saiu ou voltou
-    const daMesa = topo.S ? w.ap.filter(a => a.aVista && Sala.pos(topo, a.id) < 9) : [];      // quem só assiste não segura a mesa
-    if (topo.S) { const desde = Math.max(andouEm, !quem ? 0 : quem.aVista ? quem.vistoEm : quem.escondidoEm, Math.min(...daMesa.map(a => a.vistoEm))); const parada = daMesa.length ? w.t - desde : 0; conta.paradaMax = Math.max(conta.paradaMax, parada); if (parada > PARADA) { falha(`(c) mesa parada há ${Math.round(parada / 1000)} s em ${topo.S.fase} com ${w.ap.filter(a => a.aVista).map(a => a.nome)} à vista`); andouEm = w.t; } }
+    const daMesa = topo.S ? w.ap.filter(a => a.ali && Sala.pos(topo, a.id) < 99) : [];      // quem só assiste não segura a mesa
+    if (topo.S) { const desde = Math.max(andouEm, !quem ? 0 : quem.semNet ? w.t : quem.aVista ? quem.vistoEm : quem.escondidoEm, Math.min(...daMesa.map(a => a.vistoEm))); const parada = daMesa.length ? w.t - desde : 0; conta.paradaMax = Math.max(conta.paradaMax, parada); if (parada > PARADA) { falha(`(c) mesa parada há ${Math.round(parada / 1000)} s em ${topo.S.fase} com ${w.ap.filter(a => a.aVista).map(a => a.nome)} à vista`); andouEm = w.t; } }
   };
   while (w.t < fim) { w.ate(w.t + 1000); olha(); if (naEspera && w.ap[0].guardo() && !w.ap[0].P.S && w.ap[0].P.gente.length > 1 && r() < 0.05) w.ap[0].troca(Sala.comeca(Sala.comMaquinas(w.ap[0].P, nm), ['#1', '#2', '#3', '#4', '#5', '#6', '#7', '#8', '#9', '#10'], 's' + k, [], ctx), 'comeca'); }
   // acalma: em metade das histórias todos voltam; na outra, quem está fora fica fora
+  for (const a of w.ap) if (a.semNet) a.liga();
   const todos = r() < 0.5; if (todos) for (const a of w.ap) { if (!a.aVista) a.volta(); if (r() < 0.5) w.ate(w.t + r() * 3000); }
-  if (!w.ap.some(a => a.aVista)) w.ap[Math.floor(r() * ng)].volta(); if (!w.ap.some(a => a.aVista && a.P && Sala.pos(a.P, a.id) < 9)) w.ap[0].volta();
+  if (!w.ap.some(a => a.aVista)) w.ap[Math.floor(r() * ng)].volta(); if (!w.ap.some(a => a.aVista && a.P && Sala.pos(a.P, a.id) < 99)) w.ap[0].volta();
   w.fila.forEach(e => { e.velha = 1; }); w.perde = Math.min(w.perde, 0.05); const calmo = w.t; w.agitado = true; w.ate(w.t + 22000); w.agitado = false; w.ate(w.t + 3000);
   // a calma: junta os que estão à vista; um instante sem jogada em trânsito tem de aparecer logo
   let ok = false, porque = '';
   for (let i = 0; i < 400 && !ok; i++) {
-    const v = w.ap.filter(a => a.aVista && a.P && Sala.pos(a.P, a.id) < 9); const g = v.filter(a => a.guardo());
+    const v = w.ap.filter(a => a.aVista && a.P && Sala.pos(a.P, a.id) < 99); const g = v.filter(a => a.guardo());
     const x = v.map(a => JSON.stringify([Sala.chave(a.P), a.P.S])); ok = v.length > 0 && g.length === 1 && x.every(y => y === x[0]) && (!v.some(a => a.id === w.dono) || g[0].id === w.dono);
     porque = `guardam ${g.map(a => a.nome)}; à vista ${v.map(a => a.nome + JSON.stringify(a.papel) + JSON.stringify(Sala.chave(a.P)))}`; if (!ok) w.ate(w.t + 50); else olha();
   }

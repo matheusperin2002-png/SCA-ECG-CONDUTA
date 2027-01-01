@@ -17,7 +17,9 @@ passo node teste/telas.js 20 7 --dist
 passo node teste/telas.js 10 1
 passo env F=3 node teste/rede.js 6 1 --dist
 passo node teste/papeis.js 1500 1
-passo env F=3 node teste/troca.js convite,cadeia,instante,isolado,ruim,maquinas,piloto,poderes,dono
+passo env CORTES=1 node teste/papeis.js 1500 1              # o mesmo, com quedas de internet
+passo node teste/semrede.js                                  # quem volta sem internet não desfaz jogada
+passo env F=3 node teste/troca.js convite,cadeia,instante,isolado,semrede,ruim,maquinas,piloto,poderes,dono
 passo env F=3 node teste/troca.js fases 0 1
 passo node teste/abas.js
 passo node teste/antiga.js                                   # sala entre a página de 6 e a de 8 (pula se /tmp/antes-8 não existir)

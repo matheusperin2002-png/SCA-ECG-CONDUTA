@@ -18,6 +18,11 @@ M = [
  ('piloto dá palpite', 'src/robo.js', "? faz(S.vez, (!piloto(S.vez) && palpite(S, S.vez, ctx)) || { t: 'passar' })", "? faz(S.vez, palpite(S, S.vez, ctx) || { t: 'passar' })"),
  ('jogada de outro mandato', 'src/rede.js', " || (a.m || 0) !== (P.m || 0)", ''),
  ('impostor com id copiado', 'src/rede.js', "if (donos.get(q.id) === p.peer) pares.set(q.id, q);", "pares.set(q.id, q);"),
+ ('volta: o prazo conta desde a queda', 'src/rede.js', "agora - Math.max(sinc, R.prova) >= T.DESISTE;", "agora - sinc >= T.DESISTE;"),
+ ('volta: acredita em ligação calada', 'src/rede.js', "(R.ouviu === undefined ? agora : R.ouviu) - R.prova", "agora - R.prova"),
+ ('volta: desiste com a página escondida', 'src/rede.js', "const desiste = R.visivel && ", "const desiste = "),
+ ('volta: o décimo não pega a mesa', 'src/rede.js', "meuLugar < 99", "meuLugar < 9"),
+ ('volta: o décimo não é ouvido', 'src/rede.js', "const xs = R.pares.filter(p => Sala.pos(P, p.id) < 99", "const xs = R.pares.filter(p => Sala.pos(P, p.id) < 9"),
 ]
 def prova(m):
     nome, arq, de, para = m
@@ -27,10 +32,10 @@ def prova(m):
     f = os.path.join(t, arq); s = open(f, encoding='utf-8').read()
     assert s.count(de) == 1, (nome, s.count(de))
     open(f, 'w', encoding='utf-8').write(s.replace(de, para))
-    teste = ['ficha.js', 'contas'] if nome.startswith('pedido') else ['burla.js']
+    teste = ['ficha.js', 'contas'] if nome.startswith('pedido') else ['semrede.js'] if nome.startswith('volta') else ['burla.js']
     r = subprocess.run(['node', os.path.join(t, 'teste', teste[0])] + teste[1:], capture_output=True, text=True, env={**os.environ, 'PAGINA': os.path.join(D, 'dist', 'unico', 'index.html')})
     shutil.rmtree(t)
-    pegou = r.returncode != 0 and 'FALHA' in r.stdout
+    pegou = r.returncode != 0 and ('FALHA' in r.stdout or 'FALHOU' in r.stdout)
     print(('pegou     ' if pegou else 'NÃO PEGOU ') + nome + (' (' + next((l for l in r.stdout.splitlines() if l.startswith('FALHA ')), '')[:110] + ')' if pegou else ' ' + (r.stdout + r.stderr)[-200:]), flush=True)
     return pegou
 so = sys.argv[1] if len(sys.argv) > 1 else ''              # só as que têm este texto no nome

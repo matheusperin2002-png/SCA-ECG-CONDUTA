@@ -165,7 +165,9 @@ async function sala() {
       const outro = m.c.find((p, i) => i !== dono && p.tem('#palpite'));
       if (await entrou(m, dono, onde, a)) {
         const E = est(m.c[dono]);
-        ok(M.usadas(E) - a.usadas <= (a.usadas ? 0 : 1), `${onde}: abriram ${M.usadas(E) - a.usadas} números antes do palpite`);
+        // alguém pode ter tocado num número no mesmo instante, antes de o pedido chegar a quem está com a mesa: o palpite entra logo depois dele
+        const abriu = M.usadas(E) - a.usadas - (a.usadas ? 0 : 1); if (abriu === 1) mais('número tocado no mesmo instante');
+        ok(abriu <= 1, `${onde}: abriram ${abriu} números a mais antes do palpite`);
         mais('pedidos atendidos'); await usaAFicha(m, dono, onde);
       }
       m.c.forEach(p => p.erros.length && falha(onde + ': erro de script ' + p.erros[0])); void outro;

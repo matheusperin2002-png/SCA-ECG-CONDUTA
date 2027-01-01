@@ -169,6 +169,16 @@ const casos = {
     ok(!segundo && h.sala().m === b.sala().m, 'convidado que não ouve o dono, mas vê quem ouve, não pega a mesa'); for (let k = 0; k < 3 && L.Sala.esperado(est(h)) !== 1; k++) { const v = est(h).v; await jogaUma(m, 'isolado'); ok(await espera(() => est(b).v > v, 9000 / F * 2), 'e a mesa nova chega a ele por quem ouve os dois'); }
     clearInterval(t); delete L.rede[h.chave]; delete L.rede[b.chave]; L.corta(b.chave); await dorme(5000 / F); ok(await juntos(m, h, 6000, 'isolado, de volta'), 'os serviços voltam e a mesa é uma só'); f2(); L.fechaTudo(m);
   },
+  // o dono fica sem internet com o jogo na tela, os outros jogam, e ele volta bem na hora em que cai a internet de quem pegou a mesa
+  async semrede() {
+    for (const [k, nm] of [[0, 0], [1, 1], [2, 0]]) {
+      const S = L.estadoNa('numero', 'convidado', 4, nm, semente()); const m = await L.mesaEm(S, 4, nm); const [h, b, c, d] = m.c; await juntos(m, h, 9000, 'sem internet'); const f1 = vigia(() => [b, c, d], 'sem internet'); const antes = L.falhas.length;
+      L.semNet(h.chave); await espera(() => guardiao(m).some(p => p !== h), 26000 / F, 'sem internet: ninguém pegou a mesa'); const v0 = est(c).v; for (let i = 0; i < 4 && est(c).fase !== 'fim'; i++) await jogaUma(m, 'sem internet ' + k, [0]); await espera(() => L.igual(est(b), est(c)) && L.igual(est(b), est(d)), 3000);
+      const v = est(c).v; const f2 = semRecuo(m, 'sem internet'); L.semNet(b.chave); L.comNet(h.chave);
+      ok(await espera(() => est(h).v >= v, 16000 / F * 2), `o dono voltou depois de ${v - v0} jogadas e ficou com a mesa nova (v${v}): está na v${est(h).v}`); ok(est(c).v >= v && est(d).v >= v, `e ninguém voltou para trás: v${est(c).v} e v${est(d).v}`);
+      L.comNet(b.chave); ok(await juntos(m, h, 20000, 'sem internet, todos de volta'), 'todos com internet: a mesa é uma só, com o dono'); ok(est(h).v >= v, `e nenhuma jogada se perdeu (v${v} e agora v${est(h).v})`); for (let i = 0; i < 2 && est(h).fase !== 'fim'; i++) await jogaUma(m, 'sem internet, depois'); ok(L.falhas.length === antes, 'sem recuo no caminho'); f1(); f2(); L.fechaTudo(m);
+    }
+  },
   // rede ruim (perde, repete e entrega fora de ordem) com o dono saindo e voltando; e página escondida que continua viva (Android, computador)
   async ruim() {
     const S = L.estadoNa('numero', 'convidado', 4, 1, semente()); const m = await L.mesaEm(S, 4, 1); const [h, b, c, d] = m.c; await juntos(m, h, 9000, 'ruim'); const f1 = vigia(() => [b, c, d], 'rede ruim');

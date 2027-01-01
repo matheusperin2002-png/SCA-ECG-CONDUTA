@@ -403,7 +403,7 @@ function paraAba() {                                           // para sem mexer
 const eDaVista = () => aVista && !document.hidden;
 const euNaMesa = () => ({ id: meuId, cod, dono: idDono, P, ...papel });
 const naMesa = () => Sala.ouvidos(P, pares);                   // numa sala com mais de 6, quem está com a página antiga não conta
-const oQueVejo = () => ({ agora: Date.now(), visivel: eDaVista() && temAsCartas(), escondidoEm, prova: ligacao ? ligacao.prova() : 0, pares: naMesa() });
+const oQueVejo = () => ({ agora: Date.now(), visivel: eDaVista() && temAsCartas(), escondidoEm, prova: ligacao ? ligacao.prova() : 0, ouviu: ligacao ? ligacao.ouviu() : 0, pares: naMesa() });
 const guardo = () => modo === 'rede' && !!P && Sala.guarda(euNaMesa(), oQueVejo());
 const mando = () => souDono && guardo();
 const voltando = () => modo === 'rede' && papel.sinc > 0;
@@ -1163,7 +1163,7 @@ function tRegras() {
   <h2>Os três jeitos</h2><ul>
   <li><b>Num celular só.</b> O celular fica com quem está na mediação, que toca em Acertou ou Errou. A resposta fica coberta: segure o botão para ver. Errou o toque? Use Desfazer.</li>
   <li><b>Contra a máquina.</b> Você escreve os palpites. A máquina também só vai pelas dicas.</li>
-  <li><b>Cada um no seu celular.</b> Uma pessoa cria a sala e manda o código. Cada um só mexe na própria vez.</li></ul>
+  <li><b>Cada um no seu celular.</b> Uma pessoa cria a sala e manda o código. Cada um só mexe na própria vez.${CFG.rede ? '' : ' Esse jeito só funciona na versão da internet.'}</li></ul>
   <p>Ao escrever, acento, maiúscula e um errinho de digitação não atrapalham. Ano tem de ser exato.</p>
   <p class="miudo">Edição caseira e não oficial, feita para jogar em família, sem fins comerciais. Perfil é um jogo da Grow; as cartas daqui são novas. O lago, as ruas e os prédios do tabuleiro seguem o mapa do OpenStreetMap (© colaboradores do OpenStreetMap, licença ODbL); o Cristo e o pórtico foram postos ali para o jogo. Foto da capa: Lago Municipal de Laranjeiras do Sul, por <a href="https://commons.wikimedia.org/wiki/File:LagoLarajeirasDoSulPR.jpg" target="_blank" rel="noopener">SamirNosteb, no Wikimedia Commons</a>, 2012, licença <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR" target="_blank" rel="noopener">CC BY-SA 3.0</a>, recortada.</p></article>`;
 }

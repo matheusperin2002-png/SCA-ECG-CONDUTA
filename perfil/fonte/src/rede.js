@@ -117,13 +117,13 @@ const Sala = {
   mesaVale(P, p, cod, dono, ouvindo) {
     const X = p.P;
     if (!X || X.cod !== cod || (dono && X.h !== dono) || Sala.pos(X, p.id) > 9 || Sala.pos(X, X.gu) > 9) return false;
-    return !P || !ouvindo || Sala.pos(P, p.id) < 9;
+    return !P || !ouvindo || Sala.pos(P, p.id) < 99;
   },
 
   // Um passo do aparelho na troca de guardião. Não mexe em E: devolve o novo.
   // E = o que este aparelho sabe do próprio papel: {id, cod, dono, P, sinc (desde quando está voltando, ou 0), semEm (desde quando falta
   //     guardião), guardaEm (quando pegou a mesa), passei (passou a mesa ao dono e ainda não o ouviu), atrasEm}
-  // R = o que ele vê agora: {agora, visivel, escondidoEm, prova (desde quando a ligação está provada; 0 = não está), pares: presenças ouvidas}
+  // R = o que ele vê agora: {agora, visivel, escondidoEm, prova (desde quando a ligação está provada; 0 = não está), ouviu (a última prova), pares: presenças ouvidas}
   passo(E, R) {
     const T = TEMPOS;
     const { id } = E;
@@ -139,7 +139,7 @@ const Sala = {
     if (veioDe) { passei = 0; guardaEm = eu ? agora - T.ASSENTA : 0; semEm = 0; }
     const minha = Sala.chave(P);
     const meuLugar = Sala.pos(P, id);
-    const xs = R.pares.filter(p => Sala.pos(P, p.id) < 9 && Sala.chaveCerta(p.x));      // quem só assiste não repete a mesa: não se espera por ele
+    const xs = R.pares.filter(p => Sala.pos(P, p.id) < 99 && Sala.chaveCerta(p.x));      // quem só assiste não repete a mesa: não se espera por ele
     const maior = xs.reduce((m, p) => Sala.compara(p.x, m) > 0 ? p.x : m, minha);
     // quem volta com a mesa velha de um mandato alto não passa na frente do jogo de quem está na tela, nem do de quem volta com mais
     const jogo = (a, b) => a.g - b.g || a.v - b.v;
@@ -147,24 +147,29 @@ const Sala = {
     const adiante = xs.some(p => !p.fora && jogo(p.x, minha) > 0);
     const visto = guardiaoVisto(P);
     const provado = R.prova > 0;
+    // há quanto tempo a ligação vale de verdade: até a última notícia, não até agora (ela pode ter caído de novo sem ninguém perceber)
+    const firme = provado ? (R.ouviu === undefined ? agora : R.ouviu) - R.prova : -1;
     // 2. voltando: só escuta, até saber que a mesa que tem é a que vale
+    // a desistência conta de quando a ligação voltou, não de quando caiu: sem internet não dava para ouvir a mesa nova.
+    // Com a página escondida não se desiste: os outros não repetem a mesa para quem está fora, e ninguém está olhando.
+    const desiste = R.visivel && agora - Math.max(sinc, R.prova) >= T.DESISTE;
     if (sinc) {
       if (P.gente.length < 2) sinc = 0;                        // ninguém mais podia estar com a mesa
-      else if (!eu && provado && visto && visto.P && !visto.s && (!haNova || agora - sinc >= T.DESISTE)) sinc = 0;
-      else if (provado && agora - R.prova >= T.VOLTA && agora - sinc >= T.VOLTA && (!(haNova || adiante) || agora - sinc >= T.DESISTE)) {
+      else if (!eu && provado && visto && visto.P && !visto.s && (!haNova || desiste)) sinc = 0;
+      else if (firme >= T.VOLTA && agora - sinc >= T.VOLTA && (!(haNova || adiante) || desiste)) {
         sinc = 0;
         if (eu) { guardaEm = agora; if (maior !== minha) P = { ...P, m: maior.m + 1, r: P.r + 1 }; }
       }
     }
     if (eu && !sinc) {
-      const alta = R.pares.filter(p => p.s && !p.fora && Sala.pos(P, p.id) < 9 && Sala.chaveCerta(p.x)).reduce((m, p) => Sala.compara(p.x, m) > 0 ? p.x : m, Sala.chave(P));
+      const alta = R.pares.filter(p => p.s && !p.fora && Sala.pos(P, p.id) < 99 && Sala.chaveCerta(p.x)).reduce((m, p) => Sala.compara(p.x, m) > 0 ? p.x : m, Sala.chave(P));
       const c = Sala.chave(P);
       if (Sala.compara(alta, c) > 0 && jogo(alta, c) <= 0) P = { ...P, m: alta.m + 1, r: P.r + 1 };
     }
     // 3. falta guardião: o primeiro da lista à vista assume, se ninguém disser que ainda ouve o guardião
     const falta = P.gu !== id && !visto;
     semEm = falta ? semEm || agora : 0;
-    if (falta && !sinc && R.visivel && provado && agora - R.prova >= T.ESTAVEL && meuLugar < 9) {
+    if (falta && !sinc && R.visivel && firme >= T.ESTAVEL && meuLugar < 99) {
       const outros = R.pares.filter(p => !p.fora);
       const ouvem = outros.some(p => p.o && (p.o === P.gu || (Sala.chaveCerta(p.x) && Sala.compara(p.x, minha) >= 0 && !(p.s && jogo(p.x, minha) < 0))));
       const naFrente = outros.filter(p => Sala.pos(P, p.id) < meuLugar).length;
@@ -181,7 +186,7 @@ const Sala = {
     if (passei && (P.gu === id || R.pares.some(p => p.id === P.gu && p.P && !Sala.maisVelha(p.P, P)))) passei = 0;
     // 5. alguém à vista está com mesa mais velha e não ouve guardião nenhum
     const agoraMinha = Sala.chave(P);
-    const atras = R.pares.some(p => !p.fora && (!p.o || p.id === P.gu) && Sala.pos(P, p.id) < 9 && !(Sala.chaveCerta(p.x) && Sala.compara(p.x, agoraMinha) >= 0));
+    const atras = R.pares.some(p => !p.fora && (!p.o || p.id === P.gu) && Sala.pos(P, p.id) < 99 && !(Sala.chaveCerta(p.x) && Sala.compara(p.x, agoraMinha) >= 0));
     atrasEm = atras ? atrasEm || agora : 0;
     return { ...E, P, sinc, semEm, guardaEm, passei, atrasEm, veio: !!veioDe };
   },
@@ -200,7 +205,7 @@ const Sala = {
     if (P.gu === E.id || E.passei) return true;
     const minha = Sala.chave(P);                               // o próprio guardião pode ser quem ficou para trás: aí não se espera
     const visto = R.pares.some(p => p.id === P.gu && !p.fora && Sala.chaveCerta(p.x) && Sala.compara(p.x, minha) >= 0);
-    return !!E.atrasEm && Sala.pos(P, E.id) < 9 && (!visto || R.agora - E.atrasEm >= TEMPOS.ATRASADO);
+    return !!E.atrasEm && Sala.pos(P, E.id) < 99 && (!visto || R.agora - E.atrasEm >= TEMPOS.ATRASADO);
   },
   // Quem está fora, e desde quando (Map id -> hora). Quem acabou de voltar aproveita a conta dos outros (f, em dezenas de segundos),
   // para o minuto do piloto não recomeçar a cada troca. Só conta quem este aparelho também não ouve.
@@ -210,7 +215,7 @@ const Sala = {
       if (g.id === id || pares.some(p => p.id === g.id && !p.fora)) continue;
       let desde = antes.has(g.id) ? antes.get(g.id) : agora;
       for (const p of pares) {
-        const n = p.f && !p.fora && !p.s && Sala.pos(P, p.id) < 9 && Object.prototype.hasOwnProperty.call(p.f, g.id) ? p.f[g.id] : 0;
+        const n = p.f && !p.fora && !p.s && Sala.pos(P, p.id) < 99 && Object.prototype.hasOwnProperty.call(p.f, g.id) ? p.f[g.id] : 0;
         if (Number.isInteger(n) && n > 0 && n < 1000) desde = Math.min(desde, agora - n * 10000);
       }
       N.set(g.id, desde);
@@ -555,6 +560,7 @@ raiz.salaPublica = () => {
     onConnection(f) { ouveRede.push(f); setTimeout(() => f(ligado)); },
     vigia(f) { vigia = f; },
     prova: () => Date.now() - ouviu > CALADA ? 0 : prova,      // desde quando a ligação está provada, sem falha (0 = não está)
+    ouviu: () => ouviu,                                        // última notícia que provou a ligação
     // A página voltou à vista ou ficou parada: nada do que se sabia vale até ouvir de novo. Não manda nada: quem manda é o jogo.
     acordou() {
       acordouEm = Date.now();
