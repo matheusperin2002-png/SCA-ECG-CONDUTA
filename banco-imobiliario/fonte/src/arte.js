@@ -305,7 +305,19 @@ function desenhaMiolo(x, n, semPlaca) {
   x.restore();
   x.strokeStyle = TINTA; x.lineWidth = .03; x.strokeRect(-7, -7, 14, 14);
   x.restore();
-  if (!semPlaca) { x.save(); x.beginPath(); cantos(x, 2.2 * u, 5.35 * u, 9.6 * u, 3.3 * u, .45 * u); x.clip(); desenhaPlaca(x, 2.2 * u, 5.35 * u, 9.6 * u, 3.3 * u); x.restore(); }
+  if (!semPlaca) {
+    x.save(); x.beginPath(); cantos(x, 3.1 * u, 2.35 * u, 7.8 * u, 2.68 * u, .4 * u); x.clip(); desenhaPlaca(x, 3.1 * u, 2.35 * u, 7.8 * u, 2.68 * u); x.restore();
+    x.save(); x.translate(7 * u, 7 * u); x.scale(u, u); x.fillStyle = BOLA.aro; x.beginPath(); x.arc(0, 0, 1.85, 0, 6.2832); x.fill(); x.fillStyle = '#fff'; x.beginPath(); x.arc(0, 0, 1.6, 0, 6.2832); x.fill(); x.beginPath(); x.arc(0, 0, 1.5, 0, 6.2832); x.clip(); desenhaBola(x, 1.5); x.restore();
+  }
+}
+// A bolinha do Claude, bem no meio do tabuleiro: laranja, de aro amarelo, com o nome na letra do jogo. Desenho próprio: não é a logo do Claude, nem se parece com ela.
+const BOLA = { aro: '#FFC400', claro: '#FFB23E', meio: '#F7861C', fundo: '#D9630A' };
+function desenhaBola(x, r) {
+  const g = x.createRadialGradient(-.38 * r, -.45 * r, .05 * r, -.1 * r, -.1 * r, 1.25 * r);
+  g.addColorStop(0, BOLA.claro); g.addColorStop(.55, BOLA.meio); g.addColorStop(1, BOLA.fundo);
+  x.fillStyle = g; x.fillRect(-r, -r, 2 * r, 2 * r);
+  x.fillStyle = 'rgba(255,255,255,.42)'; x.beginPath(); x.ellipse(-.3 * r, -.62 * r, .34 * r, .13 * r, -.42, 0, 6.2832); x.fill();
+  escreve(x, 'Claude', 0, -.14 * r, 1.66 * r, .6 * r, 800, .52 * r, .2 * r, '#fff');
 }
 // O papel de parede: casinha, prédio, moeda, chave e araucária, num tom só um pouco mais escuro. Azulejo de 4 por 4 casas, que se repete.
 const PAPEL = { fundo: '#F8F0CC', traco: '#EFE2AE', longe: '#F6EDC6' };
@@ -332,6 +344,6 @@ function desenhaCarta(x, w, h) {
   escreve(x, 'Sorte na estrada', w / 2, .74 * h, w - .3 * h, .18 * h, 800, .15 * h, .08 * h, TINTA);
 }
 
-const Arte = { PECAS, FONTE, FUNDO, LADO, TAM, TINTA, GRAFITE, CINZA, claro, sobre, ficha, traco, casinha, corDaCasa, desenhaCasa, desenhaCanto, desenhaLado, desenhaMiolo, desenhaPapel, PAPEL, FIGURAS, SIMBOLOS, SIMBOLO, simbolo, logoFancar, desenhaPlaca, desenhaCarta, cantos };
+const Arte = { PECAS, FONTE, FUNDO, LADO, TAM, TINTA, GRAFITE, CINZA, claro, sobre, ficha, traco, casinha, corDaCasa, desenhaCasa, desenhaCanto, desenhaLado, desenhaMiolo, desenhaBola, BOLA, desenhaPapel, PAPEL, FIGURAS, SIMBOLOS, SIMBOLO, simbolo, logoFancar, desenhaPlaca, desenhaCarta, cantos };
 if (typeof module !== 'undefined' && module.exports) module.exports = Arte; else raiz.Arte = Arte;
 })(typeof window !== 'undefined' ? window : globalThis);

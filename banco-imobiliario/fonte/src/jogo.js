@@ -34,7 +34,7 @@ let guardou = true;
 window.DONOS_GUARDA = () => guardou;
 const sorteiaHex = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), x => x.toString(16).padStart(2, '0')).join('');
 
-const cfg = Object.assign({ regra: 'classica', fim: 'ultimo', minutos: 60, nivel: 1, robos: 3, lugares: null, peca: 0, plano: false, rapido: false }, guarda.le('cfg'));
+const cfg = Object.assign({ regra: 'classica', fim: 'ultimo', minutos: 60, nivel: 1, robos: 3, lugares: null, peca: 0, plano: false, rapido: false }, guarda.le('cfg'), { rapido: false });      // acelerar a máquina vale só para a partida em que foi pedido
 (function arrumaCfg() {
   if (!['classica', 'rapida'].includes(cfg.regra)) cfg.regra = 'classica';
   if (!['ultimo', 'tempo'].includes(cfg.fim)) cfg.fim = 'ultimo';
@@ -239,7 +239,7 @@ function agendaMaquina() {
   if (!j) return;
   const resposta = ['aceitar', 'recusar'].includes(j.acao.t);
   if (espera(resposta)) return;
-  const ms = j.calma * (modo !== 'rede' && cfg.rapido ? .35 : 1);
+  const ms = (j.calma + Math.max(0, livreEm - Date.now())) * (modo !== 'rede' && cfg.rapido ? DEPRESSA : 1);
   robo = { S, calmo: true, resposta, id: setTimeout(() => rodaMaquina(j), ms) };
 }
 // ÚNICA saída das jogadas de máquina.
@@ -265,6 +265,7 @@ let geracao = 0;                                                 // sobe quando 
 let fala = '';
 let leilaoChave = '', leilaoDesde = 0;
 const trocouHip = {};                                            // casa -> quando a hipoteca dela mudou: o toque duplo em Hipotecar não resgata
+let livreEm = 0;                                                 // a mesa andou sem animação neste aparelho: a máquina espera o tempo que os outros levam para ver
 let chegouEm = Date.now();                                       // quando este aparelho recebeu a mesa de agora, para o relógio
 
 // A hora da partida anda pelo intervalo medido neste aparelho: o relógio de outro celular pode estar adiantado ou atrasado.
@@ -279,11 +280,11 @@ function mudou(antes) {
   if (antes && antes.hip.length === S.hip.length) S.hip.forEach((h, c) => { if (h !== antes.hip[c]) trocouHip[c] = Date.now(); });
   if (k !== leilaoChave) { leilaoChave = k; leilaoDesde = k ? Date.now() : 0; }
   const nova = !antes || antes.semente !== S.semente;
-  if (nova) { ui = uiNova(); fila = []; visto = S.evn; sincroniza(); falaDe(S.ev); return; }
+  if (nova) { livreEm = 0; ui = uiNova(); fila = []; visto = S.evn; sincroniza(); falaDe(S.ev); return; }
   const novos = S.ev.filter(e => e.n > visto);
   const pulou = S.evn - visto > novos.length || novos.some(e => e.t === 'desfez');
   visto = S.evn;
-  if (!vis || pulou || document.hidden || cenas.length + novos.length > 22) { novos.forEach(e => avisaMeu(e)); falaDe(novos); sincroniza(); return; }
+  if (!vis || pulou || document.hidden || cenas.length + novos.length > 22) { novos.forEach(e => avisaMeu(e)); falaDe(novos); livreEm = Math.min(Date.now() + 9000, Math.max(livreEm, Date.now()) + novos.reduce((n, e) => n + duracao(e), 0)); sincroniza(); return; }
   if (!novos.length) { if (!tocando) sincroniza(); return; }
   cenas.push(...novos);
   if (!tocando) toca();
@@ -312,7 +313,10 @@ async function toca() {
       const f = frase(e);
       if (f) { fala = f; pinta($('#fala'), esc(fala)); }
       avisaMeu(e);
+      const t0 = Date.now();
       try { await Promise.race([cena(e, g), dorme(6500)]); } catch { /* a animação falhou: o jogo segue */ }
+      const falta = tempo(leitura(e, f)) - (Date.now() - t0);
+      if (falta > 0 && g === geracao) await dorme(falta);
     }
   } catch { /* um erro na animação nunca deixa a mesa sem botões: mostra o estado certo e segue */ }
   if (g !== geracao) return;
@@ -329,42 +333,57 @@ function avisaMeu(e) {
   if (e.t === 'troca' && e.de === eu) diz(`${nm0(e.para)} aceitou a sua proposta.`);
   if (e.t === 'fim') som('fim');
 }
-const passoDe = ms => quieto() ? 0 : ms * (modo !== 'rede' && cfg.rapido ? .4 : 1);
-const pausa = ms => dorme(quieto() ? Math.min(ms, 250) : passoDe(ms));
+/* O ritmo da mesa. Quem joga tem de conseguir acompanhar cada jogada, inclusive várias seguidas da máquina: aqui fica, em milésimos de segundo,
+   quanto cada acontecimento segura a mesa. A pausa da máquina antes de cada jogada é a `calma` de robo.js. */
+const RITMO = {
+  vez: 1100, minhaVez: 700, dados: 1700, giro: 800, casa: 300, anda: 450, pulo: 1500, preso: 900, solto: 900, segue: 1100, salario: 1000, ganha: 1200, paga: 1600,
+  compra: 1400, arremata: 1400, vaga: 500, leilao: 900, lance: 350, saiLeilao: 250, semLance: 1300, semAluguel: 1200, semObra: 1200, passe: 1200, constroi: 400, desfaz: 500,
+  hipoteca: 600, resgata: 600, troca: 1800, propoe: 700, propFim: 900, faliu: 2200, carta: 500, alta: 2200, ultima: 2200, divida: 1000, voo: 1100,
+};
+const DEPRESSA = .5;                                             // Acelerar a máquina
+const andaMs = k => Math.max(900, Math.min(4200, Math.abs(k) * RITMO.casa));
+// O aviso do que outra pessoa ou a máquina fez fica na tela o bastante para ser lido, antes do próximo. Quem fez a jogada aqui não precisa esperar por ela.
+const fezAqui = e => { const q = e.q === undefined ? e.de : e.q; return q >= 0 && gente(q) && (modo === 'juntos' || q === meuLugar()); };
+const leitura = (e, f) => !f || e.t === 'lance' || fezAqui(e) ? 0 : e.t === 'saiLeilao' ? 600 : Math.min(4000, 650 + 30 * f.length);
+const duracao = e => Math.max(leitura(e, frase(e)), (RITMO[e.t] || 0) + (e.t === 'anda' ? andaMs(e.k) : e.t === 'preso' ? RITMO.pulo : 0));
+// Fila comprida é aparelho atrasado: corre até alcançar a mesa.
+const tempo = ms => ms * (modo !== 'rede' && cfg.rapido ? DEPRESSA : 1) * (cenas.length > 8 ? .4 : 1);
+const passoDe = ms => quieto() ? 0 : tempo(ms);                  // o que se mexe: nada, para quem pediu menos movimento
+const pausa = ms => dorme(tempo(ms));                            // o que se lê: o mesmo tempo para todos
 // g = a geração desta animação: se a mesa mudou no meio (desfazer, recarregar), a cena velha não escreve mais nada.
 async function cena(e, g) {
   const mexe = f => { f(); if (T) semQuebrar(() => T.mostra(vis)); pintaFila(); pintaCartao(); };
   const din = (i, v) => { if (i >= 0) vis.saldo[i] += v; };
   switch (e.t) {
-    case 'vez': vis.vez = e.q; vis.rod = e.rod; mexe(() => {}); if (T) semQuebrar(() => { T.brilha(null); T.foca(vis.pos[e.q]); }); pinta($('#jogo-topo'), topo()); return pausa(260);
-    case 'dados': som('dados'); mostraDados(e.a, e.b); return pausa(1000);
+    case 'vez': vis.vez = e.q; vis.rod = e.rod; mexe(() => {}); if (T) semQuebrar(() => { T.brilha(null); T.foca(vis.pos[e.q]); }); pinta($('#jogo-topo'), topo()); return pausa(modo !== 'juntos' && e.q === meuLugar() ? RITMO.minhaVez : RITMO.vez);
+    case 'dados': som('dados'); mostraDados(e.a, e.b); return pausa(RITMO.dados);
     case 'anda': {
-      const ms = passoDe(Math.max(420, Math.min(2000, Math.abs(e.k) * 170)));
-      if (T) await semQuebrar(() => T.anda(e.q, e.de, e.para, e.k, ms)); else await pausa(300);
+      if (T) await semQuebrar(() => T.anda(e.q, e.de, e.para, e.k, passoDe(andaMs(e.k))));
+      if (!T || quieto()) await pausa(900);
       if (g !== geracao) return undefined;
       vis.pos[e.q] = e.para; som('passo'); paraDados();
-      return pausa(140);
+      return pausa(RITMO.anda);
     }
-    case 'preso': som('ruim'); if (T) await semQuebrar(() => T.pula(e.q, e.para, passoDe(900))); if (g !== geracao) return undefined; mexe(() => { vis.pos[e.q] = e.para; vis.preso[e.q] = 1; }); return pausa(500);
-    case 'solto': mexe(() => { vis.preso[e.q] = 0; }); return pausa(250);
-    case 'segue': paraDados(); return pausa(500);
-    case 'salario': som('entra'); voa(-1, e.q); mexe(() => din(e.q, e.v)); return pausa(420);
-    case 'ganha': som('entra'); voa(-1, e.q); mexe(() => din(e.q, e.v)); return pausa(650);
-    case 'paga': som(e.para === meuLugar() && modo !== 'juntos' ? 'entra' : 'sai'); voa(e.q, e.para); mexe(() => { din(e.q, -e.v); din(e.para, e.v); }); return pausa(900);
-    case 'compra': case 'arremata': som(e.t === 'compra' ? 'compra' : 'martelo'); voa(e.q, -1); mexe(() => { din(e.q, -e.v); vis.dono[e.c] = e.q; }); return pausa(700);
-    case 'vaga': if (T) semQuebrar(() => T.brilha(e.c)); return pausa(80);
-    case 'leilao': if (T) semQuebrar(() => { T.foca(e.c); T.brilha(e.c); }); return pausa(300);
-    case 'lance': som('lance'); return pausa(120);
-    case 'constroi': som('compra'); mexe(() => { din(e.q, -e.v); vis.obra[e.c] = e.nv; }); if (T) { semQuebrar(() => T.foca(e.c)); await semQuebrar(() => T.cresce(e.c)); } return pausa(120);
-    case 'desfaz': mexe(() => { din(e.q, e.v); vis.obra[e.c] = e.nv; }); return pausa(180);
-    case 'hipoteca': mexe(() => { din(e.q, e.v); vis.hip[e.c] = 1; }); return pausa(220);
-    case 'resgata': mexe(() => { din(e.q, -e.v); vis.hip[e.c] = 0; }); return pausa(220);
-    case 'troca': som('compra'); if (e.da.r) voa(e.de, e.para); if (e.quer.r) voa(e.para, e.de); mexe(() => { e.da.c.forEach(c => { vis.dono[c] = e.para; }); e.quer.c.forEach(c => { vis.dono[c] = e.de; }); din(e.de, e.quer.r - e.da.r); din(e.para, e.da.r - e.quer.r); }); return pausa(900);
-    case 'faliu': som('ruim'); mexe(() => { M.TITULOS.forEach(c => { if (vis.dono[c] === e.q) { vis.obra[c] = 0; vis.dono[c] = e.para; if (e.para < 0) vis.hip[c] = 0; } }); vis.vivo[e.q] = false; vis.saldo[e.q] = 0; din(e.para, e.v); }); return pausa(1500);
-    case 'carta': som('lance'); return pausa(200);
-    case 'alta': case 'ultima': som('vez'); return pausa(1700);
-    case 'divida': som('ruim'); return pausa(300);
-    default: return undefined;
+    case 'preso': som('ruim'); if (T) await semQuebrar(() => T.pula(e.q, e.para, passoDe(RITMO.pulo))); if (g !== geracao) return undefined; mexe(() => { vis.pos[e.q] = e.para; vis.preso[e.q] = 1; }); return pausa(RITMO.preso);
+    case 'solto': mexe(() => { vis.preso[e.q] = 0; }); return pausa(RITMO.solto);
+    case 'segue': paraDados(); return pausa(RITMO.segue);
+    case 'salario': som('entra'); voa(-1, e.q); mexe(() => din(e.q, e.v)); return pausa(RITMO.salario);
+    case 'ganha': som('entra'); voa(-1, e.q); mexe(() => din(e.q, e.v)); return pausa(RITMO.ganha);
+    case 'paga': som(e.para === meuLugar() && modo !== 'juntos' ? 'entra' : 'sai'); voa(e.q, e.para); mexe(() => { din(e.q, -e.v); din(e.para, e.v); }); return pausa(RITMO.paga);
+    case 'compra': case 'arremata': som(e.t === 'compra' ? 'compra' : 'martelo'); voa(e.q, -1); mexe(() => { din(e.q, -e.v); vis.dono[e.c] = e.q; }); return pausa(RITMO.compra);
+    case 'vaga': if (T) semQuebrar(() => T.brilha(e.c)); return pausa(RITMO.vaga);
+    case 'leilao': if (T) semQuebrar(() => { T.foca(e.c); T.brilha(e.c); }); return pausa(RITMO.leilao);
+    case 'lance': som('lance'); return pausa(RITMO.lance);
+    case 'constroi': som('compra'); mexe(() => { din(e.q, -e.v); vis.obra[e.c] = e.nv; }); if (T) { semQuebrar(() => T.foca(e.c)); await semQuebrar(() => T.cresce(e.c)); } return pausa(RITMO.constroi);
+    case 'desfaz': mexe(() => { din(e.q, e.v); vis.obra[e.c] = e.nv; }); return pausa(RITMO.desfaz);
+    case 'hipoteca': mexe(() => { din(e.q, e.v); vis.hip[e.c] = 1; }); return pausa(RITMO.hipoteca);
+    case 'resgata': mexe(() => { din(e.q, -e.v); vis.hip[e.c] = 0; }); return pausa(RITMO.resgata);
+    case 'troca': som('compra'); if (e.da.r) voa(e.de, e.para); if (e.quer.r) voa(e.para, e.de); mexe(() => { e.da.c.forEach(c => { vis.dono[c] = e.para; }); e.quer.c.forEach(c => { vis.dono[c] = e.de; }); din(e.de, e.quer.r - e.da.r); din(e.para, e.da.r - e.quer.r); }); return pausa(RITMO.troca);
+    case 'faliu': som('ruim'); mexe(() => { M.TITULOS.forEach(c => { if (vis.dono[c] === e.q) { vis.obra[c] = 0; vis.dono[c] = e.para; if (e.para < 0) vis.hip[c] = 0; } }); vis.vivo[e.q] = false; vis.saldo[e.q] = 0; din(e.para, e.v); }); return pausa(RITMO.faliu);
+    case 'carta': som('lance'); return pausa(RITMO.carta);
+    case 'alta': case 'ultima': som('vez'); return pausa(RITMO.alta);
+    case 'divida': som('ruim'); return pausa(RITMO.divida);
+    default: return RITMO[e.t] ? pausa(RITMO[e.t]) : undefined;
   }
 }
 // Notinhas voando de um cartão para o outro. -1 é o banco, no meio do tabuleiro.
@@ -384,9 +403,9 @@ function voa(de, para) {
     V.appendChild(n);
     if (!n.animate) { n.remove(); return; }
     const t = (r, k, e) => `translate(${a[0] + (b[0] - a[0]) * k + (i - 2) * 9 * e}px,${a[1] + (b[1] - a[1]) * k - 46 * Math.sin(Math.PI * k) + (i % 2) * 8 * e}px) rotate(${r}deg)`;
-    const an = n.animate([{ transform: t(-14 + i * 8, 0, 1), opacity: 0 }, { opacity: 1, offset: .15 }, { transform: t(20 - i * 12, .5, 1.6), offset: .5 }, { transform: t(i * 9 - 16, 1, .5), opacity: 1, offset: .9 }, { transform: t(0, 1, .2), opacity: 0 }], { duration: passoDe(760), delay: i * 55, easing: 'ease-in-out', fill: 'both' });
+    const an = n.animate([{ transform: t(-14 + i * 8, 0, 1), opacity: 0 }, { opacity: 1, offset: .15 }, { transform: t(20 - i * 12, .5, 1.6), offset: .5 }, { transform: t(i * 9 - 16, 1, .5), opacity: 1, offset: .9 }, { transform: t(0, 1, .2), opacity: 0 }], { duration: passoDe(RITMO.voo), delay: i * 55, easing: 'ease-in-out', fill: 'both' });
     an.onfinish = an.oncancel = () => n.remove();
-    setTimeout(() => n.remove(), 2200);
+    setTimeout(() => n.remove(), 2600);
   }
 }
 const PONTOS = { 1: [5], 2: [1, 9], 3: [1, 5, 9], 4: [1, 3, 7, 9], 5: [1, 3, 5, 7, 9], 6: [1, 3, 4, 6, 7, 9] };
@@ -403,7 +422,7 @@ function paraDados() { clearInterval(giraDados); giraDados = 0; const el = $('#d
 function mostraDados(a, b) {
   rolaDados();
   const g = geracao;
-  setTimeout(() => { if (g !== geracao) return; clearInterval(giraDados); const el = $('#dados'); el.classList.remove('girando'); el.innerHTML = faceDado(a) + faceDado(b); }, Math.min(520, passoDe(520)));
+  setTimeout(() => { if (g !== geracao) return; clearInterval(giraDados); const el = $('#dados'); el.classList.remove('girando'); el.innerHTML = faceDado(a) + faceDado(b); }, passoDe(RITMO.giro));
 }
 
 const nm0 = i => S && S.eq[i] ? S.eq[i].nome : '';
@@ -742,7 +761,7 @@ const nomeDoLugar = i => Sala.limpaNome(cfg.lugares[i].nome) || SUGERIDOS[i];
 const nomesDasMaquinas = (nomes, n) => R.NOMES.filter(x => !nomes.some(y => Sala.mesmoNome(x, y))).slice(0, n);
 function comeca(m, eq, op) {
   desmontaMesa();
-  modo = m; pilha = [];
+  modo = m; pilha = []; cfg.rapido = false;
   S = M.nova({ eq, op: { ...op, juntos: m === 'juntos' }, semente: novaSemente(), agora: Date.now() });
   mudou(null);
   salva();
@@ -925,7 +944,7 @@ const tipoTxt = c => { const k = CASAS[c]; return k.t === 'cidade' ? k.cidade : 
 const placa = (c, extra = '') => `<div class="placa" style="--c:${corFundo(c)};--t:${Arte.sobre(corFundo(c))}">${Arte.simbolo(c, 28)}<i>${esc(tipoTxt(c))}</i><b>${esc(casa0(c))}</b>${extra}</div>`;
 
 // Quanto tempo leva, pelas partidas simuladas (em minutos, com gente jogando no ritmo de família).
-const DURA = { classica: [0, 0, 80, 80, 85, 95, 105, 120, 130, 140, 155], rapida: [0, 0, 40, 45, 45, 55, 55, 60, 65, 75, 80] };
+const DURA = { classica: [0, 0, 100, 100, 105, 120, 130, 150, 160, 175, 190], rapida: [0, 0, 50, 55, 55, 70, 70, 75, 80, 95, 100] };
 function tempoTxt(min) { const h = Math.floor(min / 60), m = Math.round(min % 60 / 10) * 10; return (m === 60 ? `${h + 1} h` : h ? (m ? `${h} h ${m}` : `${h} h`) : `${m} min`).replace(/ /g, '\u00a0'); }
 function escolheRegras(o, n) {
   const dura = o.fim === 'tempo' ? `Dura cerca de ${tempoTxt(o.minutos + n * 1.5)}: quando o tempo acaba, a rodada termina.` : `Com ${n} participantes, costuma durar perto de ${tempoTxt(DURA[o.regra][n])}.`;

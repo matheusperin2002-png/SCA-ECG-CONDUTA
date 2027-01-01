@@ -230,7 +230,7 @@ function criaVista(o) {
     passo(dt) {                                                  // um quadro; verdadeiro enquanto algo ainda se mexe
       let mexe = false;
       const df = ((fa - f + 90) % N + N) % N - 30;
-      if (Math.abs(df) > .004) { f = ((f + df * (1 - Math.exp(-dt * 7))) % N + N) % N; mexe = true; } else f = fa;
+      if (Math.abs(df) > .004) { f = ((f + df * (1 - Math.exp(-dt * 7 / (1 + Math.max(0, Math.abs(df) - 2) * .25)))) % N + N) % N; mexe = true; }      // perto, colada na peça; longe, atravessa o tabuleiro em pouco mais de um segundo else f = fa;
       const k = Math.exp(-dt * 5.5);
       for (const c in E) { if (!E[c]) continue; E[c] *= k; if (Math.abs(E[c]) < .0012) E[c] = 0; else mexe = true; }
       if (giro) { if (modo !== 'inteiro' || ds.size) giro = 0; else { az += giro * dt; giro *= Math.exp(-dt * 3.4); mexe = true; if (Math.abs(giro) < .12) { giro = 0; ima(); } } }
@@ -439,7 +439,13 @@ function cria3d(el, o) {
   const estica = (x, k, f) => { x.save(); x.scale(1, k); f(); x.restore(); };      // textura de lado 2, 4, 8…: o iPhone antigo só afina essas
   const pintaPlaca = x => estica(x, 512 / 352, () => Arte.desenhaPlaca(x, 0, 0, 1024, 352)), pintaCarta = x => estica(x, 256 / 180, () => Arte.desenhaCarta(x, 256, 180));
   const texPlaca = textura(1024, 512, pintaPlaca), texCarta = textura(256, 256, pintaCarta);
-  const placa = new T.Mesh(chapa(9.6, 3.3, .45, .22), [new T.MeshBasicMaterial({ map: texPlaca }), new T.MeshLambertMaterial({ color: '#0D55AE' })]); placa.position.y = .22; meio.add(placa);
+  const placa = new T.Mesh(chapa(7.8, 2.68, .38, .22), [new T.MeshBasicMaterial({ map: texPlaca }), new T.MeshLambertMaterial({ color: '#0D55AE' })]); placa.position.set(0, .22, -3.33); meio.add(placa);
+  // a bolinha, no centro exato: meia esfera achatada sobre um aro
+  const aro = new T.Mesh(new T.CylinderGeometry(1.85, 1.85, .22, 56), new T.MeshLambertMaterial({ color: Arte.BOLA.aro })); aro.position.y = .11; meio.add(aro);
+  const fio = new T.Mesh(new T.CylinderGeometry(1.6, 1.6, .03, 56), new T.MeshBasicMaterial({ color: '#FFFFFF' })); fio.position.y = .235; meio.add(fio);
+  const gBola = new T.SphereGeometry(1.5, 48, 20, 0, Math.PI * 2, 0, Math.PI / 2), pBola = gBola.attributes.position, uBola = gBola.attributes.uv;
+  for (let i = 0; i < pBola.count; i++) uBola.setXY(i, .5 + pBola.getX(i) / 3, .5 - pBola.getZ(i) / 3);      // o desenho cai de cima, como numa moeda
+  const pintaBola = x => { x.save(); x.translate(256, 256); Arte.desenhaBola(x, 256); x.restore(); }, texBola = textura(512, 512, pintaBola), bola = new T.Mesh(gBola, new T.MeshBasicMaterial({ map: texBola })); bola.scale.y = .42; bola.position.y = .24; meio.add(bola);
   const folhas = textura(64, 64, x => { x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, 64, 64); x.fillStyle = '#CBD3D8'; for (let i = 0; i < 8; i++) x.fillRect(0, i * 8 + 5, 64, 2); });
   const ladoMonte = new T.MeshLambertMaterial({ map: folhas }), monte = new T.Mesh(new T.BoxGeometry(2, .42, 1.4), [ladoMonte, ladoMonte, new T.MeshBasicMaterial({ map: texCarta }), ladoMonte, ladoMonte, ladoMonte]);
   monte.position.set(3.5, .21, 3.6); monte.rotation.y = .16; meio.add(monte);
@@ -621,10 +627,10 @@ function cria3d(el, o) {
       await anima(ms, t => { const e = mola(t); g.position.set(x0 + (x1 - x0) * e, Math.sin(Math.PI * t) * 3, z0 + (z1 - z0) * e); });
       andando.delete(q); if (V === W) V.pos[q] = para; arruma(); suja();
     },
-    async cresce(c) { if (!V || morto) return; await anima(380, t => { nasce = t >= 1 ? null : { c, k: Math.max(.05, 1.15 * Math.sin(Math.min(1, t * 1.1) * Math.PI / 1.72)) }; obras(V); }); nasce = null; if (V) obras(V); },
+    async cresce(c) { if (!V || morto) return; await anima(600, t => { nasce = t >= 1 ? null : { c, k: Math.max(.05, 1.15 * Math.sin(Math.min(1, t * 1.1) * Math.PI / 1.72)) }; obras(V); }); nasce = null; if (V) obras(V); },
     brilha(c) { if (c === null || c < 0) { luz.visible = false; suja(); return; } const [s] = centro(c), [x, z] = ponto(c, 1); luz.geometry = c % 15 ? gCasa : gCanto; luz.position.set(x, .008, z); luz.rotation.set(-Math.PI / 2, 0, -s * Math.PI / 2); luz.visible = true; suja(); },
     ...controles(vista),
-    redesenha() { [0, 1, 2, 3].forEach(s => { const c = faixas[s].image, x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height); Arte.desenhaLado(x, s, grande); faixas[s].needsUpdate = true; }); const x = miolo.image.getContext('2d'); Arte.desenhaMiolo(x, ladoMiolo, true); miolo.needsUpdate = true; for (const [t, f] of [[texPlaca, pintaPlaca], [texCarta, pintaCarta]]) { f(t.image.getContext('2d')); t.needsUpdate = true; } suja(); },
+    redesenha() { [0, 1, 2, 3].forEach(s => { const c = faixas[s].image, x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height); Arte.desenhaLado(x, s, grande); faixas[s].needsUpdate = true; }); const x = miolo.image.getContext('2d'); Arte.desenhaMiolo(x, ladoMiolo, true); miolo.needsUpdate = true; for (const [t, f] of [[texPlaca, pintaPlaca], [texCarta, pintaCarta], [texBola, pintaBola]]) { f(t.image.getContext('2d')); t.needsUpdate = true; } suja(); },
     redimensiona,
     pausa(b) { parado = !!b; if (parado) { vista.largaDedos(); cancelAnimationFrame(quadro); quadro = 0; for (const a of [...filas]) a.fim(); } else { antes = agoraMs(); suja(); } },
     _desenha: () => { miraCamera(); r.render(cena, cam); }, _r: r, _cam: cam, _vista: vista,

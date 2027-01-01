@@ -228,19 +228,19 @@ function proxima(S) {
   const maq = i => i >= 0 && S.vivo[i] && S.eq[i].tipo === 'maquina';
   for (const p of S.prop) if (maq(p.para)) {
     const bom = !S.eq[p.para].piloto && !M.trocaVale(S, p) && interessa(S, p, p.para) >= 0;
-    return { quem: p.para, acao: { t: bom ? 'aceitar' : 'recusar', id: p.id }, calma: 1600 };
+    return { quem: p.para, acao: { t: bom ? 'aceitar' : 'recusar', id: p.id }, calma: 2400 };
   }
   if (S.fase === 'leilao') {
     const l = S.leilao;
     const ordem = l.dentro.filter(i => maq(i) && i !== l.de).sort((a, b) => acaso(S, 'ordem', l.id, l.lance, a) - acaso(S, 'ordem', l.id, l.lance, b));
     for (const i of ordem) { const a = noLeilao(S, i); if (a && a.t === 'sair') return { quem: i, acao: a, calma: 500 }; }
-    for (const i of ordem) { const a = noLeilao(S, i); if (a) return { quem: i, acao: a, calma: 1300 + Math.floor(1200 * acaso(S, 'pausa', l.id, l.lance)) }; }
+    for (const i of ordem) { const a = noLeilao(S, i); if (a) return { quem: i, acao: a, calma: 1800 + Math.floor(1400 * acaso(S, 'pausa', l.id, l.lance)) }; }
     return null;
   }
   const i = M.esperado(S);
   if (!maq(i)) return null;
   const acao = pensa(S, i);
-  return acao ? { quem: i, acao, calma: { rolar: 900, ok: 2600, comprar: 1300, leiloar: 1300, construir: 600, propor: 900 }[acao.t] || 900 } : null;
+  return acao ? { quem: i, acao, calma: { rolar: 800, ok: 3600, comprar: 1700, leiloar: 1700, construir: 1100, propor: 1500 }[acao.t] || 1300 } : null;
 }
 
 const Robo = { NOMES, proxima, pensa, interessa, vale, laco, saldoDaTroca, perigo, carteira };
