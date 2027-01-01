@@ -1,6 +1,6 @@
 # Banco Imobiliário Claude
 
-Jogo de comprar, alugar e negociar para jogar em família, no celular. São 60 casas: cidades do Paraná e da estrada, praias, lugares, lojas, empresas e usinas, com tabuleiro visto de cima e peças em 3D. De 2 a 10 participantes, pessoas ou máquinas.
+Jogo de comprar, alugar e negociar para jogar em família, no celular. São 60 casas: cidades do Paraná e da estrada, praias, lugares, lojas, empresas e usinas, com tabuleiro em 3D que gira, inclina e chega perto de qualquer casa. De 2 a 10 participantes, pessoas ou máquinas.
 
 Abrir: https://htmlpreview.github.io/?https://github.com/matheusperin2002-png/SCA-ECG-CONDUTA/blob/trunfo/banco-imobiliario/index.html
 

@@ -55,4 +55,4 @@ Em todos: regra clássica ou rápida, e até sobrar um ou com tempo.
 - **Quem caiu:** depois de 60 s parado só por causa dele, a máquina joga no lugar (piloto), sem negociar nem construir. Voltou, o lugar é dele.
 
 ## 7. Tela
-Tabuleiro limpo visto de cima, colorido, letra legível, sem cenário. Só peças, casinhas e hotéis em 3D. Dinheiro em cartão, com notinhas voando no aluguel. Sem WebGL, cai para o plano sozinho. Toda informação do tabuleiro existe também em texto.
+Tabuleiro limpo, colorido, letra legível, sem cenário, em 3D: tem espessura, sombra, placa e monte de cartas em relevo, peças, casinhas e hotéis. Perto da peça da vez durante a jogada. **Ver o tabuleiro** abre a tela cheia: inteiro, girar e inclinar arrastando, tocar numa casa para chegar perto e de novo para a ficha, dois dedos para aproximar, girar e levar, e os mesmos comandos em botões. Nada da partida tira a pessoa da vista que ela escolheu (na tela normal, a mesa espera 9 s). A conta da vista (`criaVista` em mesa.js) é uma só para o 3D e para o plano. Dinheiro em cartão, com notinhas voando no aluguel. Sem WebGL, cai para o plano sozinho. Toda informação do tabuleiro existe também em texto.

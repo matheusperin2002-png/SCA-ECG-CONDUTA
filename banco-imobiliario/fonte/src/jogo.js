@@ -140,7 +140,7 @@ function trava(parte, ms = 480) {
   const el = $(PARTES[parte]); if (el) el.classList.add('travado');
   solta(parte);
 }
-const PARTES = { tela: '#app', topo: '#jogo-topo', painel: '#painel', folha: '#folha', camada: '#camada' };
+const PARTES = { tela: '#app', topo: '#jogo-topo', painel: '#painel', pe: '#pe', mando: '#tab-mando', folha: '#folha', camada: '#camada' };
 function solta(parte) {
   const t = travas[parte];
   clearTimeout(t.rel);
@@ -369,7 +369,7 @@ async function cena(e, g) {
 }
 // Notinhas voando de um cartão para o outro. -1 é o banco, no meio do tabuleiro.
 function voa(de, para) {
-  if (quieto() || document.hidden || tela !== 'jogo') return;
+  if (quieto() || document.hidden || tela !== 'jogo' || ui.geral) return;
   const onde = i => {
     const el = i < 0 ? $('#tab') : (modo !== 'juntos' && i === meuLugar() && $('#painel .cartao')) || document.querySelector(`#fila [data-q="${i}"]`) || $('#painel .cartao');
     if (!el || !el.getBoundingClientRect) return null;
@@ -817,7 +817,7 @@ function desenha() {
     pinta($('#jogo-topo'), topo());
     pinta($('#avisos'), avisos());
     pinta($('#fala'), esc(fala));
-    pinta($('#tab-botoes'), botoesDaMesa());
+    arrumaMesa();
     pintaFila();
     const chave = chaveDoPainel();
     const novo = trocou || chave !== antes.painel || faltaTrava;
@@ -831,7 +831,8 @@ function desenha() {
     pinta($('#pe'), pe());
     if (T) semQuebrar(() => { T.pausa(false); if (!tocando) { T.brilha(casaEmFoco()); } });
   } else {
-    if (T) semQuebrar(() => T.pausa(true));
+    ui.geral = false;
+    if (T) { arrumaMesa(); semQuebrar(() => T.pausa(true)); }
     const telas = { inicio: tInicio, juntos: tJuntos, solo: tSolo, rede: tRede, foraDaRede: tForaDaRede, sala: tSala, outraAba: tOutraAba, fim: tFim };
     const gente = nomeTela === 'sala' && P ? P.gente.length + (souDono && !mando() ? 100 : 0) + '' : '';
     if (trocou || gente !== antes.sala) trava('tela');           // alguém entrou ou saiu da lista, e os botões mudaram de altura
@@ -866,6 +867,7 @@ function vai(t) {
 
 /* ---------- a mesa desenhada ---------- */
 
+let olhou = 0;
 let falhou3d = false, quedas3d = 0, quedasPlano = 0, semMesa = false;
 // A mesa caiu: a 3D dá lugar à plana, e a plana, se cair de novo e de novo, aos textos. O iPhone às vezes derruba o 3D de quem troca de aplicativo:
 // nas duas primeiras quedas ele é tentado de novo, com a página à vista.
@@ -897,12 +899,12 @@ window.DONOS_MESA_FALHOU = caiuMesa;
 function montaMesa() {
   if (T || semMesa || !window.Mesa) return;
   let t = null;
-  const op = plano => ({ plano, quieto: quieto(), aoTocar: c => { if (!ui.dlg && !ui.folha) TOQUES.casa(c); }, aoFalhar: window.DONOS_MESA_FALHOU });
+  const op = plano => ({ plano, quieto: quieto(), aoMudar: () => { clearTimeout(olhou); olhou = setTimeout(pintaMando, 30); }, aoTocar: c => { if (!ui.dlg && !ui.folha) TOQUES.casa(c); }, aoFalhar: window.DONOS_MESA_FALHOU });
   try { t = window.Mesa.cria($('#tab-mesa'), op(cfg.plano || falhou3d)); }
   catch { $('#tab-mesa').replaceChildren(); try { t = window.Mesa.cria($('#tab-mesa'), op(true)); } catch { return; } }
   T = t;
   if (!vis) vis = copiaVis();
-  try { T.redimensiona(); T.mostra(vis); T.foca(focoDaMesa(), true); T.geral(!!ui.geral); } catch { /* sem mesa: o jogo segue pelos textos */ }
+  try { T.redimensiona(); T.mostra(vis); T.foca(focoDaMesa(), true); } catch { /* sem mesa: o jogo segue pelos textos */ }
 }
 try { if (window.ResizeObserver) new ResizeObserver(() => { if (T) semQuebrar(() => T.redimensiona()); }).observe($('#tab')); } catch { /* navegador antigo: vale o resize da janela */ }
 try { if (document.fonts && document.fonts.load) Promise.all(['700', '800'].map(p => document.fonts.load(p + ' 20px "Overpass Variable"'))).then(() => { if (T) semQuebrar(() => T.redesenha()); }, () => {}); } catch { /* sem aviso de fonte */ }
@@ -1026,7 +1028,51 @@ function topo() {
   const m = M.multiplicador(S), t = relogioTxt();
   return `<button type="button" class="ic" data-a="menu" aria-label="Menu">${Arte.traco('menu')}</button><div class="topo-meio"><b>${S.fase === 'fim' ? 'Fim da partida' : `Rodada ${vis ? vis.rod : S.rod}`}</b>${m > 1 ? `<span>Aluguéis ${String(m).replace('.', ',')} vezes</span>` : ''}</div>${t ? `<span class="topo-tempo">${Arte.traco('relogio', 17)}${t}</span>` : ''}${modo === 'juntos' && pilha.length ? `<button type="button" class="ic" data-a="desfaz" aria-label="Desfazer a última jogada">${Arte.traco('desfaz')}</button>` : ''}`;
 }
-const botoesDaMesa = () => `<button type="button" class="ic" data-a="geral" aria-label="${ui.geral ? 'Ver de perto' : 'Ver o tabuleiro inteiro'}">${Arte.traco(ui.geral ? 'perto' : 'mapa')}</button>`;
+// O tabuleiro em tela cheia: inteiro, de perto, girado, inclinado. A partida segue por trás, e o botão de baixo avisa quando ela espera alguém daqui.
+const vistaDaMesa = () => { try { return T && T.vista ? T.vista() : { modo: 'segue', casa: -1, deCima: false }; } catch { return { modo: 'segue', casa: -1, deCima: false }; } };
+function botoesDaMesa() {
+  if (!T || ui.geral) return '';
+  return (vistaDaMesa().modo === 'segue' ? '' : `<button type="button" class="tab-b" data-a="de-perto">${Arte.traco('mira', 20)}Voltar à peça</button>`) + `<button type="button" class="tab-b abre" data-a="geral">${Arte.traco('cheia', 20)}Ver o tabuleiro</button>`;
+}
+function esperaAqui() {                                          // o que a partida espera de quem está com este aparelho
+  if (!S || S.fase === 'fim' || ocupado()) return '';
+  if (S.leilao) return S.leilao.dentro.some(i => i !== S.leilao.de && possoJogar(i)) ? 'Tem leilão aberto.' : '';
+  const e = M.esperado(S);
+  return !possoJogar(e) ? '' : modo === 'juntos' ? `Vez de ${nm(e)}.` : 'É a sua vez.';
+}
+function mandoDaMesa() {
+  if (!T || !ui.geral) return '';
+  const o = vistaDaMesa(), plana = T.modo === 'plano', c = o.casa, k = CASAS[c], v = vis || copiaVis();
+  const bt = (a, x, icone, txt, nome, off) => `<button type="button" data-a="${a}"${x === undefined ? '' : ` data-x="${x}"`} aria-label="${nome}"${off ? ' disabled' : ''}>${Arte.traco(icone)}<span>${txt}</span></button>`;
+  const sub = c < 0 ? '' : k.preco ? `${tipoTxt(c)}, ${v.dono[c] >= 0 ? 'de ' + S.eq[v.dono[c]].nome : 'à venda'}` : '';
+  const chama = esperaAqui();
+  return (c >= 0
+    ? `<button type="button" class="mando-casa" data-a="casa" data-x="${c}" style="--c:${k.preco ? corFundo(c) : 'var(--azul)'}"><span><b>${esc(casa0(c))}</b>${sub ? `<i>${esc(sub)}</i>` : ''}</span><em>Ver a ficha</em></button>`
+    : `<p class="mando-casa">${o.modo === 'inteiro' ? 'Toque numa casa para chegar perto. Arraste para girar.' : 'Arraste para passear. Com dois dedos, aproxime e gire.'}</p>`) +
+    `<div class="mando-bts">${bt('zoom', -1, 'menos', 'Afastar', 'Afastar', o.modo === 'inteiro')}${bt('zoom', 1, 'mais', 'Aproximar', 'Aproximar')}${bt('girar', 1, 'girar', 'Girar', 'Girar o tabuleiro')}${plana ? '' : bt('inclinar', undefined, o.deCima ? 'cubo' : 'mapa', o.deCima ? 'Inclinar' : 'De cima', o.deCima ? 'Inclinar o tabuleiro' : 'Ver de cima')}${bt('inteiro', undefined, 'cheia', 'Inteiro', 'Ver o tabuleiro inteiro', o.modo === 'inteiro')}</div>` +
+    b(chama ? 'prim' : 'claro', 'geral', `${chama ? chama + ' ' : ''}Voltar ao jogo`);
+}
+function pintaMando() {
+  if (!S || tela !== 'jogo') return;
+  pinta($('#tab-botoes'), botoesDaMesa());
+  pinta($('#tab-mando'), mandoDaMesa());
+}
+// Põe a tela no estado certo (cheia ou não), e conta à mesa que parte dela ficou livre, para o tabuleiro caber ali.
+function arrumaMesa() {
+  const cheia = !!ui.geral && !!T, mudouCheia = !!T && !!T.cheia !== cheia;
+  $('#jogo').classList.toggle('aberta', cheia);
+  for (const x of ['#jogo-topo', '#fila', '#painel', '#pe']) $(x).inert = cheia;
+  pintaMando();
+  if (!T || !T.margens) return;
+  semQuebrar(() => {
+    if (mudouCheia) T.redimensiona();
+    const c = cheia && $('#tab').getBoundingClientRect(), m = cheia && $('#tab-mando').getBoundingClientRect(), f = cheia && $('#tab-topo').getBoundingClientRect();
+    const lado = cheia && m.left - c.left > c.width * .4;        // celular deitado: os botões ficam à direita
+    T.margens(!cheia ? { c: 0, b: 0, e: 0, d: 0 } : { c: lado ? 6 : f.top - c.top + 42, b: lado ? 6 : Math.max(0, c.bottom - m.top), e: 0, d: lado ? c.right - m.left : 0 });
+    if (mudouCheia) { T.cheia = cheia; T.geral(cheia); }
+  });
+  if (mudouCheia) pintaMando();
+}
 
 function avisos() {
   let h = avisoDaRede();
@@ -1375,6 +1421,7 @@ function gRegras() {
   <h3>Sem dinheiro</h3><p>Venda obras, hipoteque ou negocie: quando o saldo alcança, a conta é paga sozinha. Se não der, declare falência. Devendo a uma pessoa, ela fica com tudo. Devendo ao banco, as propriedades voltam a ficar à venda.</p>
   <h3>Regra rápida</h3><p>Cada um começa com 2 propriedades sorteadas. Da rodada ${TEMA.altaDe} em diante é alta temporada: os aluguéis valem uma vez e meia, e sobem mais a cada ${TEMA.altaCada} rodadas.</p>
   <h3>Com tempo</h3><p>Quando o tempo acaba, a rodada termina e vence o maior patrimônio: saldo, mais o preço das propriedades (metade, se hipotecada), mais o que foi gasto em obras.</p>
+  <h3>Ver o tabuleiro</h3><p>O botão Ver o tabuleiro abre a mesa inteira em tela cheia. Arraste para girar, toque numa casa para chegar perto e toque de novo para abrir a ficha dela. Com dois dedos, aproxime, afaste e gire. Os botões de baixo fazem o mesmo.</p>
   <h3>Cada um no seu celular</h3><p>Uma pessoa cria a sala e manda o código. Se alguém sair por mais de um minuto, a máquina joga no lugar até a pessoa voltar. A partida não para nem se quem criou a sala sair.</p>
   <p class="miudo">${SEM_LIGACAO} Tabuleiro, cartas, peças e valores foram feitos para a família. Os nomes de lugares e empresas aparecem só como referência, sem ligação com eles. Preços e aluguéis são inventados.</p></article>` };
 }
@@ -1606,7 +1653,12 @@ const TOQUES = {
   resgatar(x) { if (!(Date.now() - trocouHip[+x] < 500)) joga({ t: 'resgatar', casa: +x }, S.dono[+x]); },
 
   menu() { ui.dlg = { t: 'menu' }; desenha(); },
-  geral() { ui.geral = !ui.geral; if (T) semQuebrar(() => T.geral(ui.geral)); desenha(); },
+  geral() { ui.geral = !ui.geral && !!T; for (const p of ui.geral ? ['mando'] : ['painel', 'pe']) trava(p, 420); desenha(); const e = $(ui.geral ? '#tab-mando' : '#painel'); if (e.focus) e.focus({ preventScroll: true }); },
+  'de-perto'() { if (T) semQuebrar(() => T.acompanha()); pintaMando(); },
+  zoom(x) { if (T) semQuebrar(() => T.zoom(+x > 0 ? .6 : 1.7)); },
+  girar(x) { if (T) semQuebrar(() => T.gira(+x)); },
+  inclinar() { if (T) semQuebrar(() => T.inclina()); },
+  inteiro() { if (T) semQuebrar(() => T.inteira()); },
   abre(x) { ui.quem = modo === 'juntos' ? meuLugar() : -1; abreFolha({ t: x }); },      // num aparelho só, a gaveta é de quem abriu, mesmo se a vez passar
   pessoa(x) { ui.quem = +x; abreFolha({ t: 'titulos', q: +x }); },
   'troca-quem'(x) { ui.quem = +x; if (ui.folha && ui.folha.t === 'titulos') ui.folha = { t: 'titulos', q: +x }; desenha(); },
@@ -1709,7 +1761,7 @@ document.addEventListener('input', e => {
   } else if (/^l\d$/.test(i) && cfg.lugares[+i[1]]) { cfg.lugares[+i[1]].nome = Sala.corta(e.target.value, 14); salvaCfg(); }
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { if (ui.dlg || ui.folha) TOQUES.fecha(); return; }
+  if (e.key === 'Escape') { if (ui.dlg || ui.folha) TOQUES.fecha(); else if (ui.geral) TOQUES.geral(); return; }
   if (e.key === 'Enter' && e.target.dataset && e.target.dataset.i === 'cod') { e.preventDefault(); if (!travado(e.target)) TOQUES.entra(); }
   else if (e.key === 'Enter' && e.target.matches && e.target.matches('input[data-i]')) { e.preventDefault(); e.target.blur(); }      // OK do teclado: fecha o teclado
   if (e.key === 'Tab' && (ui.dlg || ui.folha)) {                 // o foco não sai do que está aberto
@@ -1743,7 +1795,7 @@ for (const t of ['touchend', 'click']) document.addEventListener(t, () => {
 }, { capture: true, passive: true });
 window.addEventListener('storage', e => { if (e.key === null || e.key === 'donos/dona') abaVale(); });
 window.addEventListener('pageshow', e => { aVista = !document.hidden; if (abaVale() && e.persisted) acordou(); });
-window.addEventListener('resize', () => { if (T) semQuebrar(() => T.redimensiona()); });
+window.addEventListener('resize', () => { if (T) semQuebrar(() => T.redimensiona()); if (T && ui.geral) arrumaMesa(); });
 
 /* ---------- botão voltar do navegador e link aberto na mesma aba ---------- */
 
@@ -1755,6 +1807,7 @@ window.addEventListener('popstate', () => {
   guardaVolta();
   if (cod) marcaCodigo(cod);
   if (ui.dlg || ui.folha) TOQUES.fecha();
+  else if (ui.geral) TOQUES.geral();
   else if (tela === 'jogo' || tela === 'sala') pedeParaSair();
   else vai('inicio');
 });

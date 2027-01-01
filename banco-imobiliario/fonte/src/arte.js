@@ -28,7 +28,7 @@ const TRACOS = {
   volta: 'M15 5l-7 7 7 7', menu: 'M4 7h16M4 12h16M4 17h16', mais: 'M12 5v14M5 12h14', menos: 'M5 12h14', fecha: 'M6 6l12 12M18 6L6 18',
   som: 'M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11', mudo: 'M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5',
   titulos: 'M6 3.500h12v17H6zM6 9h12M9 13h6M9 16.500h4', troca: 'M4 8.500h14l-4-4M20 15.500H6l4 4', mesa: 'M5 20V10M12 20V4M19 20v-7', lista: 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',
-  relogio: 'M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zM12 7.500V12l3 2', mapa: 'M4 4h16v16H4zM8 8h8v8H8z', perto: 'M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500L20 20M10.500 8v5M8 10.500h5',
+  relogio: 'M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zM12 7.500V12l3 2', mapa: 'M4 4h16v16H4zM8 8h8v8H8z', cheia: 'M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5', girar: 'M20 12a8 8 0 1 1-2.400-5.700M20 3.500V8h-4.500', cubo: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9', mira: 'M12 8.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM12 2.500v4M12 17.500v4M2.500 12h4M17.500 12h4', perto: 'M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500L20 20M10.500 8v5M8 10.500h5',
   certo: 'M5 12.500l4.500 4.500L19 7.500', grade: 'M4 4h16v16H4zM9.300 4v16M14.700 4v16', semSinal: 'M3 3l18 18M5 12.500a10 10 0 0 1 4.500-2.600M14.500 9.900A10 10 0 0 1 19 12.500M8.500 16a5 5 0 0 1 7 0M12 19.500h.01', seta: 'M9 5l7 7-7 7', desfaz: 'M5 9h9a5 5 0 0 1 0 10H9M5 9l4-4M5 9l4 4',
 };
 const traco = (n, tam = 22) => `<svg class="traco" width="${tam}" height="${tam}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${TRACOS[n]}"/></svg>`;
@@ -158,7 +158,7 @@ function desenhaLado(x, lado, u) {
   }
 }
 // O miolo: calçada de pedrinha com desenho próprio e a placa com o nome. n = pontos do quadrado.
-function desenhaMiolo(x, n) {
+function desenhaMiolo(x, n, semPlaca) {
   const u = n / 14;
   x.fillStyle = '#E9EDEC'; x.fillRect(0, 0, n, n);
   // rosáceas de pinhão, como as da calçada de pedrinha, num tom só um pouco mais escuro
@@ -170,13 +170,23 @@ function desenhaMiolo(x, n) {
     x.restore();
   }
   x.strokeStyle = TINTA; x.lineWidth = .03 * u; x.strokeRect(0, 0, n, n);
-  // placa de rua
-  const w = 9.6 * u, h = 3.3 * u, px = (n - w) / 2, py = (n - h) / 2;
-  x.fillStyle = '#0A4DA0'; x.beginPath(); cantos(x, px, py, w, h, .45 * u); x.fill();
-  x.strokeStyle = '#fff'; x.lineWidth = .11 * u; x.beginPath(); cantos(x, px + .2 * u, py + .2 * u, w - .4 * u, h - .4 * u, .32 * u); x.stroke();
-  escreve(x, TEMA.nome, n / 2, py + .45 * u, w - 1.2 * u, h - .9 * u, 800, 1.55 * u, .5 * u, '#fff');
+  if (!semPlaca) { x.save(); x.beginPath(); cantos(x, 2.2 * u, 5.35 * u, 9.6 * u, 3.3 * u, .45 * u); x.clip(); desenhaPlaca(x, 2.2 * u, 5.35 * u, 9.6 * u, 3.3 * u); x.restore(); }
+}
+// A placa de rua com o nome do jogo.
+function desenhaPlaca(x, a, b, w, h) {
+  const u = h / 3.3;
+  x.fillStyle = '#0A4DA0'; x.fillRect(a, b, w, h);
+  x.strokeStyle = '#fff'; x.lineWidth = .11 * u; x.beginPath(); cantos(x, a + .2 * u, b + .2 * u, w - .4 * u, h - .4 * u, .32 * u); x.stroke();
+  escreve(x, TEMA.nome, a + w / 2, b + .45 * u, w - 1.2 * u, h - .9 * u, 800, 1.55 * u, .5 * u, '#fff');
+}
+// As costas da carta do monte, com o mesmo sinal da casa de carta.
+function desenhaCarta(x, w, h) {
+  x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, w, h);
+  x.fillStyle = '#FFC400'; x.beginPath(); cantos(x, .05 * h, .05 * h, w - .1 * h, .9 * h, .08 * h); x.fill();
+  x.save(); x.translate(w / 2 - .3 * h, -.03 * h); SINAIS.carta(x, .6 * h); x.restore();
+  escreve(x, 'Sorte na estrada', w / 2, .74 * h, w - .3 * h, .18 * h, 800, .15 * h, .08 * h, TINTA);
 }
 
-const Arte = { PECAS, FONTE, FUNDO, LADO, TAM, TINTA, GRAFITE, CINZA, claro, sobre, ficha, traco, casinha, corDaCasa, desenhaCasa, desenhaCanto, desenhaLado, desenhaMiolo, cantos };
+const Arte = { PECAS, FONTE, FUNDO, LADO, TAM, TINTA, GRAFITE, CINZA, claro, sobre, ficha, traco, casinha, corDaCasa, desenhaCasa, desenhaCanto, desenhaLado, desenhaMiolo, desenhaPlaca, desenhaCarta, cantos };
 if (typeof module !== 'undefined' && module.exports) module.exports = Arte; else raiz.Arte = Arte;
 })(typeof window !== 'undefined' ? window : globalThis);
