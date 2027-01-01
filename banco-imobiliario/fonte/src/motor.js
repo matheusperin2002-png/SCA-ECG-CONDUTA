@@ -210,6 +210,7 @@ function chega(S) {
     if (d < 0) { ev(S, { t: 'vaga', q: i, c }); return decide(S, 'comprar'); }
     if (d !== i && S.hip[c]) ev(S, { t: 'semAluguel', q: i, c, para: d });
     else if (d !== i) deve(S, i, d, aluguel(S, c), 'aluguel', c);
+    else if (k.t === 'cidade' && grupoTodo(S, c) && grupoDe(c).some(x => S.obra[x] < 5)) { ev(S, { t: 'obras', q: i, c }); return decide(S, 'obras'); }      // parou numa cidade toda sua: hora de construir
     return segue(S);
   }
   if (k.t === 'carta') {
@@ -302,7 +303,7 @@ function tiraProposta(S, p, por) {
 
 /* ---------- quem pode o quê ---------- */
 
-const DA_VEZ = { rolar: 'rolar', pagar: 'rolar', passe: 'rolar', comprar: 'comprar', leiloar: 'comprar', ok: 'carta' };
+const DA_VEZ = { rolar: 'rolar', pagar: 'rolar', passe: 'rolar', comprar: 'comprar', leiloar: 'comprar', ok: 'carta', seguir: 'obras' };
 const DA_MESA = ['martelo', 'assumir', 'devolver'];
 
 function pode(S, quem, a, origem, ctx = {}) {
@@ -343,6 +344,7 @@ function pode(S, quem, a, origem, ctx = {}) {
       if (!g) return 'Só dá para construir nas propriedades de cidade.';
       if (a.de !== S.obra[c]) return VELHA;
       if (!grupoTodo(S, c)) return `Falta completar o grupo ${T.grupos[CASAS[c].g].nome}.`;
+      if (S.fase !== 'obras' || S.vez !== quem || CASAS[S.pos[quem]].g !== CASAS[c].g) return `Para construir, pare na sua vez numa das 3 propriedades de ${T.grupos[CASAS[c].g].nome}.`;
       if (g.some(k => S.hip[k])) return 'Tem hipoteca no grupo. Resgate antes de construir.';
       if (S.obra[c] >= 5) return 'Aqui já tem hotel.';
       if (S.obra[c] > Math.min(...g.map(k => S.obra[k]))) return 'A construção é por igual. Construa antes na que tem menos.';
@@ -433,7 +435,8 @@ const FAZ = {
     else if (k.t === 'volta') { const de = S.pos[i], para = (de - k.v + N) % N; S.pos[i] = para; ev(S, { t: 'anda', q: i, de, para, k: -k.v }); return chega(S); }
     segue(S);
   },
-  construir(S, i, a) { S.saldo[i] -= CASAS[a.casa].casa; S.obra[a.casa]++; ev(S, { t: 'constroi', q: i, c: a.casa, nv: S.obra[a.casa], v: CASAS[a.casa].casa }); },
+  construir(S, i, a) { S.saldo[i] -= CASAS[a.casa].casa; S.obra[a.casa]++; ev(S, { t: 'constroi', q: i, c: a.casa, nv: S.obra[a.casa], v: CASAS[a.casa].casa }); if (grupoDe(a.casa).every(c => S.obra[c] === 5)) segue(S); },
+  seguir(S) { segue(S); },
   vender(S, i, a) { S.obra[a.casa]--; S.saldo[i] += valorVenda(a.casa); ev(S, { t: 'desfaz', q: i, c: a.casa, nv: S.obra[a.casa], v: valorVenda(a.casa) }); if (S.fase === 'divida') segue(S); },
   hipotecar(S, i, a) { S.hip[a.casa] = 1; S.saldo[i] += valorHipoteca(a.casa); ev(S, { t: 'hipoteca', q: i, c: a.casa, v: valorHipoteca(a.casa) }); if (S.fase === 'divida') segue(S); },
   resgatar(S, i, a) { S.hip[a.casa] = 0; S.saldo[i] -= valorResgate(a.casa); ev(S, { t: 'resgata', q: i, c: a.casa, v: valorResgate(a.casa) }); },
@@ -503,7 +506,7 @@ const evento = n => e => {
   if (e.t === 'dados' && !(inteiro(e.a, 1, 6) && inteiro(e.b, 1, 6))) return false;
   if (e.t === 'troca' && ![e.da, e.quer].every(l => lado(l) && Array.isArray(l.c) && inteiro(l.r, 0, 1e7) && inteiro(l.p, 0, 99))) return false;
   if (e.t === 'fim' && !(Array.isArray(e.venc) && e.venc.every(x => inteiro(x, 0, n - 1)))) return false;
-  if (['compra', 'arremata', 'vaga', 'leilao', 'semLance', 'semAluguel', 'constroi', 'desfaz', 'hipoteca', 'resgata', 'ganhou'].includes(e.t) && e.c === undefined) return false;
+  if (['compra', 'arremata', 'vaga', 'leilao', 'semLance', 'semAluguel', 'obras', 'constroi', 'desfaz', 'hipoteca', 'resgata', 'ganhou'].includes(e.t) && e.c === undefined) return false;
   return !(['paga'].includes(e.t) && ['imposto', 'aluguel'].includes(e.por) && e.c === undefined);
 };
 function valido(S) {
@@ -521,10 +524,11 @@ function valido(S) {
     if (!S.preso.every((x, i) => !x || (S.vivo[i] && S.pos[i] === T.patio))) return false;
     if (![S.nl, S.np, S.nd, S.dv].every(x => inteiro(x, 0, 1e9)) || ![0, 1, 2].includes(S.duplas) || typeof S.rep !== 'boolean' || typeof S.ultima !== 'boolean' || !inteiro(S.soma, 0, 12)) return false;
     if (S.fase !== 'fim' && (vivos(S) < 2 || (!S.vivo[S.vez] && !['leilao', 'divida'].includes(S.fase)))) return false;      // no leilão e na dívida dos outros, quem está na vez pode ter saído
+    if (S.fase === 'obras' && CASAS[S.pos[S.vez]].t !== 'cidade') return false;
     if (S.fase === 'comprar' && (!CASAS[S.pos[S.vez]].preco || S.dono[S.pos[S.vez]] !== -1)) return false;
     if (!Array.isArray(S.saiu) || !S.saiu.every(lugar) || !Array.isArray(S.monte) || !S.monte.every(x => tem(CARTAS, x)) || !S.monte.length || !inteiro(S.mi, 0, S.monte.length)) return false;
     if (!lugar(S.ini) || !lugar(S.vez) || !inteiro(S.rod, 1, 1e6) || !inteiro(S.tn, 1, 1e8) || !inteiro(S.tk, 1, 1e9) || !inteiro(S.rnd, 0, 4294967295)) return false;
-    if (!['rolar', 'comprar', 'leilao', 'carta', 'divida', 'fim'].includes(S.fase)) return false;
+    if (!['rolar', 'comprar', 'leilao', 'carta', 'obras', 'divida', 'fim'].includes(S.fase)) return false;
     if (S.carta !== null && !tem(CARTAS, S.carta)) return false;
     if (S.fase === 'carta' && !S.carta) return false;
     if (S.dados !== null && !lista(S.dados, 2, x => inteiro(x, 1, 6))) return false;

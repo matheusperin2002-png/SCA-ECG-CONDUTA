@@ -144,12 +144,12 @@ const PARTES = { tela: '#app', topo: '#jogo-topo', painel: '#painel', pe: '#pe',
 function solta(parte) {
   const t = travas[parte];
   clearTimeout(t.rel);
-  t.rel = setTimeout(() => { if (Date.now() < t.ate) solta(parte); else { const el = $(PARTES[parte]); if (el) el.classList.remove('travado'); } }, Math.max(20, t.ate - Date.now()));
+  t.rel = setTimeout(() => { if (Date.now() < t.ate && Date.now() >= t.ini) solta(parte); else { const el = $(PARTES[parte]); if (el) el.classList.remove('travado'); } }, Math.min(1400, Math.max(20, t.ate - Date.now())));
 }
 function travado(alvo) {
   const parte = Object.keys(PARTES).find(p => alvo.closest(PARTES[p]));
   const t = parte && travas[parte];
-  if (!t || Date.now() >= t.ate) return false;
+  if (!t || Date.now() >= t.ate || Date.now() < t.ini) return false;      // ini: o relógio do celular foi atrasado, e a trava não pode durar até ele alcançar
   t.ate = Math.min(t.ini + 1400, Math.max(t.ate, Date.now() + 250));
   return true;
 }
@@ -296,7 +296,7 @@ function sincroniza() {
   paraDados();
   if (T) semQuebrar(() => { T.pausa(true); T.pausa(false); T.mostra(vis); T.brilha(casaEmFoco()); T.foca(focoDaMesa()); });
 }
-const casaEmFoco = () => S.leilao ? S.leilao.casa : S.fase === 'comprar' ? S.pos[S.vez] : null;
+const casaEmFoco = () => S.leilao ? S.leilao.casa : ['comprar', 'obras'].includes(S.fase) ? S.pos[S.vez] : null;
 const focoDaMesa = () => S.leilao ? S.leilao.casa : S.pos[S.fase === 'divida' ? S.dividas[0].de : S.vez];
 function falaDe(evs) { const f = evs.map(frase).filter(Boolean); if (f.length) fala = f[f.length - 1]; }
 
@@ -309,7 +309,7 @@ async function toca() {
     while (cenas.length && g === geracao) {
       const e = cenas.shift();
       cenaAgora = e.t;
-      if (!LEVES.has(e.t) || cenas.length) pinta($('#painel'), painel());
+      if (ocupado()) pinta($('#painel'), painel()); else desenha();      // só restou cena leve: os botões de quem decide aparecem já
       const f = frase(e);
       if (f) { fala = f; pinta($('#fala'), esc(fala)); }
       avisaMeu(e);
@@ -330,13 +330,15 @@ function avisaMeu(e) {
   if (e.t === 'vez' && e.q === eu && S.fase !== 'fim') { som('vez'); vibra([70, 50, 70]); }
   if (e.t === 'propoe' && e.para === eu) { som('vez'); vibra(60); }
   if (e.t === 'propFim' && e.de === eu && ['recusou', 'caiu', 'venceu'].includes(e.por)) diz({ recusou: `${nm0(e.para)} não aceitou a proposta.`, caiu: 'Sua proposta caiu: alguma coisa dela mudou.', venceu: `${nm0(e.para)} não respondeu, e a proposta caiu.` }[e.por]);
-  if (e.t === 'troca' && e.de === eu) diz(`${nm0(e.para)} aceitou a sua proposta.`);
+  const fechou = eu < 0 ? [] : (e.t === 'troca' && (e.de === eu || e.para === eu) ? (e.de === eu ? e.quer : e.da).c : ['compra', 'arremata'].includes(e.t) && e.q === eu ? [e.c] : []).filter(c => CASAS[c].t === 'cidade' && S.dono[c] === eu && M.grupoTodo(S, c));
+  if (fechou.length) diz(`${TEMA.grupos[CASAS[fechou[0]].g].nome} é toda sua! Quando parar lá, dá para construir.`);
+  else if (e.t === 'troca' && e.de === eu) diz(`${nm0(e.para)} aceitou a sua proposta.`);
   if (e.t === 'fim') som('fim');
 }
 /* O ritmo da mesa. Quem joga tem de conseguir acompanhar cada jogada, inclusive várias seguidas da máquina: aqui fica, em milésimos de segundo,
    quanto cada acontecimento segura a mesa. A pausa da máquina antes de cada jogada é a `calma` de robo.js. */
 const RITMO = {
-  vez: 1100, minhaVez: 700, dados: 1700, giro: 800, casa: 300, anda: 450, pulo: 1500, preso: 900, solto: 900, segue: 1100, salario: 1000, ganha: 1200, paga: 1600,
+  vez: 1100, minhaVez: 700, dados: 1700, giro: 800, casa: 300, anda: 450, pulo: 1500, preso: 900, solto: 900, segue: 1100, obras: 700, salario: 1000, ganha: 1200, paga: 1600,
   compra: 1400, arremata: 1400, vaga: 500, leilao: 900, lance: 350, saiLeilao: 250, semLance: 1300, semAluguel: 1200, semObra: 1200, passe: 1200, constroi: 400, desfaz: 500,
   hipoteca: 600, resgata: 600, troca: 1800, propoe: 700, propFim: 900, faliu: 2200, carta: 500, alta: 2200, ultima: 2200, divida: 1000, voo: 1100,
 };
@@ -371,7 +373,7 @@ async function cena(e, g) {
     case 'ganha': som('entra'); voa(-1, e.q); mexe(() => din(e.q, e.v)); return pausa(RITMO.ganha);
     case 'paga': som(e.para === meuLugar() && modo !== 'juntos' ? 'entra' : 'sai'); voa(e.q, e.para); mexe(() => { din(e.q, -e.v); din(e.para, e.v); }); return pausa(RITMO.paga);
     case 'compra': case 'arremata': som(e.t === 'compra' ? 'compra' : 'martelo'); voa(e.q, -1); mexe(() => { din(e.q, -e.v); vis.dono[e.c] = e.q; }); return pausa(RITMO.compra);
-    case 'vaga': if (T) semQuebrar(() => T.brilha(e.c)); return pausa(RITMO.vaga);
+    case 'vaga': case 'obras': if (T) semQuebrar(() => T.brilha(e.c)); return pausa(RITMO[e.t]);
     case 'leilao': if (T) semQuebrar(() => { T.foca(e.c); T.brilha(e.c); }); return pausa(RITMO.leilao);
     case 'lance': som('lance'); return pausa(RITMO.lance);
     case 'constroi': som('compra'); mexe(() => { din(e.q, -e.v); vis.obra[e.c] = e.nv; }); if (T) { semQuebrar(() => T.foca(e.c)); await semQuebrar(() => T.cresce(e.c)); } return pausa(RITMO.constroi);
@@ -443,6 +445,7 @@ function frase(e) {
     case 'anda': return CASAS[e.para].t === 'carta' ? '' : CASAS[e.para].t === 'patio' ? `${q} está no Pátio do Detran, só de visita.` : `${q} parou ${com('n', e.para)}.`;
     case 'salario': return `${q} passou pela Partida e recebeu ${rs(e.v)}.`;
     case 'vaga': return `À venda: ${casa0(e.c)}.`;
+    case 'obras': return `${q} pode construir em ${TEMA.grupos[CASAS[e.c].g].nome}.`;
     case 'compra': return `${q} comprou ${com('', e.c)} por ${rs(e.v)}.`;
     case 'semAluguel': return `${q} não paga aluguel: a propriedade está hipotecada.`;
     case 'paga': return e.por === 'aluguel' ? `${q} pagou ${rs(e.v)} de aluguel a ${nm0(e.para)}.` : e.para >= 0 ? `${q} pagou ${rs(e.v)} a ${nm0(e.para)}.` : e.por === 'imposto' ? `${q} pagou ${rs(e.v)} de ${casa0(e.c)}.` : e.por === 'fianca' ? `${q} pagou ${rs(e.v)} pela liberação.` : `${q} pagou ${rs(e.v)}.`;
@@ -841,8 +844,8 @@ function desenha() {
     const chave = chaveDoPainel();
     const novo = trocou || chave !== antes.painel || faltaTrava;
     if (novo) {
-      const t = travas.painel, leve = !!S.leilao && !trocou && antes.painel.startsWith('leilao|' + S.leilao.id + '|') && (!t || Date.now() >= t.ate || !!t.leve);
-      trava('painel', leve ? 320 : 480); travas.painel.leve = leve;      // leve: só o valor do lance mudou; sair do leilão continua valendo
+      const t = travas.painel, mesmo = S.leilao ? 'leilao|' + S.leilao.id + '|' : S.fase === 'obras' ? 'obras|' + S.tk + '|' : '', leve = !!mesmo && !trocou && antes.painel.startsWith(mesmo) && (!t || Date.now() >= t.ate || !!t.leve);
+      trava('painel', leve ? 320 : 480); travas.painel.leve = leve;      // leve: só mudou o valor do lance, ou ficou pronta mais uma obra
     }
     antes.painel = chave;
     faltaTrava = novo && !!dedo && $('#painel').contains(dedo.el);
@@ -938,13 +941,23 @@ const b = (classe, a, txt, x, extra = '') => `<button type="button" class="b ${c
 const op = (a, x, ligado, titulo, texto = '') => `<button type="button" class="op" data-a="${a}" data-x="${x}" aria-pressed="${!!ligado}"><b>${titulo}</b>${texto ? `<span>${texto}</span>` : ''}</button>`;
 const botaoSom = classe => `<button type="button" class="${classe}" data-a="som" aria-pressed="${comSom}">${Arte.traco(comSom ? 'som' : 'mudo')}${comSom ? 'Som ligado' : 'Som desligado'}</button>`;
 const passador = (menos, mais, x, txt, minimo, maximo, r1, r2) => `<div class="passador"><button type="button" data-a="${menos}" data-x="-1" aria-label="${r1}"${minimo ? ' disabled' : ''}>${Arte.traco('menos')}</button><b>${txt}</b><button type="button" data-a="${mais}" data-x="1" aria-label="${r2}"${maximo ? ' disabled' : ''}>${Arte.traco('mais')}</button></div>`;
-const corFundo = c => { const k = CASAS[c]; return k.t === 'cidade' ? TEMA.grupos[k.g].hex : k.t === 'loja' ? '#20242B' : '#6C7480'; };
+const corFundo = c => Arte.corDaCasa(c);
 const tipoTxt = c => { const k = CASAS[c]; return k.t === 'cidade' ? k.cidade : k.t === 'loja' ? 'Loja Fancar, ' + k.cidade : 'Empresa'; };
 // A casa do tabuleiro em miniatura: a mesma faixa de cor e o mesmo nome, para a pessoa achar na mesa o que lê no painel.
+// A cartinha de uma propriedade: a faixa da cor em cima, o nome e o aluguel de agora. Toque nela para abrir inteira.
+const nomeCurto = c => CASAS[c].t === 'loja' ? casa0(c).replace(/^Fancar /, '') : casa0(c);
+function cartinha(c, { a = 'casa', marca = null, falta = false, preco = false, desliga = '' } = {}) {
+  const k = CASAS[c], h = S.hip[c], cor = corFundo(c), d = S.dono[c];
+  const pe = falta ? `<em>${d < 0 ? 'Sem dono' : 'De ' + nm(d)}</em>` : desliga ? `<em>${desliga}</em>` : preco ? `<em>Preço<b>${rs(k.preco)}</b></em><em${h ? ' class="presa"' : ''}>${h ? 'Hipotecada' : `Aluguel<b>${aluguelTxt(c)}</b>`}</em>` : h ? '<em class="presa">Hipotecada</em>' : `<em>Aluguel<b>${aluguelTxt(c)}</b></em>`;
+  return `<button type="button" class="tit${k.t === 'loja' ? ' loja' : ''}${falta ? ' falta' : ''}${h && !falta ? ' hipo' : ''}" data-a="${a}" data-x="${c}"${marca === null ? '' : ` role="checkbox" aria-checked="${marca}"`}${desliga ? ' disabled' : ''} style="--c:${cor};--t:${Arte.sobre(cor)}"><span class="tit-topo">${k.t === 'loja' ? Arte.logoFancar(64) : Arte.simbolo(c, 22)}${S.obra[c] && !falta ? `<span class="obras" role="img" aria-label="${obraTxt(S.obra[c])}">${Arte.casinha(S.obra[c], 13)}</span>` : ''}</span><strong>${esc(nomeCurto(c))}</strong><span class="tit-pe">${pe}</span></button>`;
+}
+// As cores das cartinhas de alguém, em miniatura.
+const leque = (q, max = 12) => { const v = M.TITULOS.filter(c => S.dono[c] === q); return v.slice(0, max).map(c => `<i style="--c:${corFundo(c)}"${S.hip[c] ? ' class="hipo"' : ''}></i>`).join('') + (v.length > max ? `<u>+${v.length - max}</u>` : ''); };
+const quantasCartas = q => M.TITULOS.filter(c => S.dono[c] === q).length;
 const placa = (c, extra = '') => `<div class="placa" style="--c:${corFundo(c)};--t:${Arte.sobre(corFundo(c))}">${Arte.simbolo(c, 28)}<i>${esc(tipoTxt(c))}</i><b>${esc(casa0(c))}</b>${extra}</div>`;
 
 // Quanto tempo leva, pelas partidas simuladas (em minutos, com gente jogando no ritmo de família).
-const DURA = { classica: [0, 0, 100, 100, 105, 120, 130, 150, 160, 175, 190], rapida: [0, 0, 50, 55, 55, 70, 70, 75, 80, 95, 100] };
+const DURA = { classica: [0, 0, 80, 90, 95, 115, 130, 140, 150, 160, 170], rapida: [0, 0, 40, 50, 55, 65, 70, 80, 90, 100, 110] };
 function tempoTxt(min) { const h = Math.floor(min / 60), m = Math.round(min % 60 / 10) * 10; return (m === 60 ? `${h + 1} h` : h ? (m ? `${h} h ${m}` : `${h} h`) : `${m} min`).replace(/ /g, '\u00a0'); }
 function escolheRegras(o, n) {
   const dura = o.fim === 'tempo' ? `Dura cerca de ${tempoTxt(o.minutos + n * 1.5)}: quando o tempo acaba, a rodada termina.` : `Com ${n} participantes, costuma durar perto de ${tempoTxt(DURA[o.regra][n])}.`;
@@ -1033,7 +1046,7 @@ function tSala() {
 /* ---------- a tela da partida ---------- */
 
 // Enquanto a mesa mostra o que acabou de acontecer, os botões da vez esperam. Lance, proposta e obra dos outros não seguram nada.
-const LEVES = new Set(['lance', 'saiLeilao', 'propoe', 'propFim', 'assume', 'volta', 'hipoteca', 'resgata', 'constroi', 'desfaz', 'troca', 'desfez']);
+const LEVES = new Set(['leilao', 'lance', 'saiLeilao', 'propoe', 'propFim', 'assume', 'volta', 'hipoteca', 'resgata', 'constroi', 'desfaz', 'troca', 'desfez']);
 const ocupado = () => tocando && (!LEVES.has(cenaAgora) || cenas.some(e => !LEVES.has(e.t)));
 const minutosQueFaltam = () => { const r = M.restante(S); return r === null ? null : Math.max(0, r - Math.min(120000, Date.now() - chegouEm)); };
 function relogioTxt() {
@@ -1158,11 +1171,12 @@ const quemMostra = () => {                                       // de quem é o
   const e = M.esperado(S);
   return gente(e) ? e : -1;
 };
-const chaveDoPainel = () => S.leilao ? ['leilao', S.leilao.id, S.leilao.lance, S.leilao.de, ocupado()].join('|') : [S.fase, S.tk, S.vez, ocupado(), meuLugar(), !!pedido && daVezT(pedido.t), vezNaFila(), S.fase === 'rolar' ? S.preso[S.vez] : 0].join('|');
+const chaveDoPainel = () => S.leilao ? ['leilao', S.leilao.id, S.leilao.lance, S.leilao.de, ocupado()].join('|') : [S.fase, S.tk, S.vez, ocupado(), meuLugar(), !!pedido && daVezT(pedido.t), vezNaFila(), S.fase === 'rolar' ? S.preso[S.vez] : S.fase === 'obras' ? M.grupoDe(S.pos[S.vez]).reduce((n, c) => n + S.obra[c], 0) : 0].join('|');
 
 function painel() {
-  const q = quemMostra(), cab = q >= 0 && S.eq[q] ? cartaoHTML(q) : '';
-  return cab + `<div class="acao">${acao()}</div>`;
+  const q = quemMostra(), cab = q >= 0 && S.eq[q] ? cartaoHTML(q) : '', n = cab && ['rolar', 'comprar', 'carta'].includes(S.fase) && S.vivo[q] ? quantasCartas(q) : 0;      // no leilão, na dívida e na obra, o espaço é dos botões da hora
+  const mao = n ? `<button type="button" class="mao" data-a="abre" data-x="titulos"><span class="leque" aria-hidden="true">${leque(q, 10)}</span><b>${n === 1 ? 'Ver 1 cartinha' : `Ver ${n} cartinhas`}</b></button>` : '';
+  return cab + `<div class="acao">${acao()}</div>` + mao;
 }
 const dito2 = (t, sub = '') => `<p class="recado"><b>${t}</b>${sub ? `<span>${sub}</span>` : ''}</p>`;
 function acao() {
@@ -1175,7 +1189,7 @@ function acao() {
   const quem = modo === 'juntos' ? nm(e) : 'Você';
   if ((pedido && daVezT(pedido.t)) || vezNaFila()) return dito2('Um instante', '');
   if (S.fase === 'rolar') {
-    if (!meu) return dito2(e === eu ? 'É a sua vez' : `Vez de ${nm(e)}`, voltando() ? 'Esperando a ligação com a mesa.' : eu >= 0 && S.eq[e].tipo === 'gente' ? 'Enquanto isso, dá para construir, hipotecar e negociar.' : '') + esperaMaquina();
+    if (!meu) return dito2(e === eu ? 'É a sua vez' : `Vez de ${nm(e)}`, voltando() ? 'Esperando a ligação com a mesa.' : eu >= 0 && S.eq[e].tipo === 'gente' ? 'Enquanto isso, dá para ver as cartinhas, hipotecar e negociar.' : '') + esperaMaquina();
     if (S.preso[e]) {
       const podePagar = S.saldo[e] >= TEMA.fianca;
       return dito2(`${modo === 'juntos' ? nm(e) + ' está' : 'Você está'} no Pátio do Detran`, S.preso[e] === 3 ? `Última tentativa: sem dados iguais, paga ${rs(TEMA.fianca)} e anda.` : `Tentativa ${S.preso[e]} de 3. Dados iguais liberam de graça.`) +
@@ -1192,6 +1206,7 @@ function acao() {
       ? dito2(`Faltam ${rs(falta)} para comprar`) + `<div class="duas">${b('claro', 'abre', 'Levantar dinheiro', 'titulos')}${b('claro', 'leiloar', 'Mandar a leilão', tk)}</div>`
       : `<div class="duas">${b('prim', 'comprar', 'Comprar', tk)}${b('claro', 'leiloar', 'Mandar a leilão', tk)}</div>`);
   }
+  if (S.fase === 'obras') return painelObras(e, meu, tk);
   if (S.fase === 'carta') {
     const k = M.CARTAS[S.carta];
     return `<div class="sorte"><b>${esc(k.texto)}</b><span>${efeito(k, e)}</span></div>` + (meu ? b('prim', 'ok', 'Certo', tk) : dito2(`Carta de ${nm(e)}`) + esperaMaquina());
@@ -1204,6 +1219,19 @@ function acao() {
       `<div class="duas">${b('prim', 'abre', 'Levantar dinheiro', 'titulos')}${b('claro', 'abre', 'Negociar', 'negociar')}</div>${b('liso perigo', 'falir', 'Declarar falência', tk)}`;
   }
   return '';
+}
+// As três propriedades da cidade, com o que já foi construído em cada uma.
+const tresObras = g => `<ul class="tres-obras" style="--c:${TEMA.grupos[g].hex};--t:${Arte.sobre(TEMA.grupos[g].hex)}">${M.GRUPOS[g].map(c => `<li><span>${esc(casa0(c))}</span><em>${S.hip[c] ? 'Hipotecada' : S.obra[c] ? Arte.casinha(S.obra[c], 14) : 'Terreno'}</em></li>`).join('')}</ul>`;
+// Quem parou numa cidade toda sua constrói quanto quiser antes de passar a vez.
+function painelObras(e, meu, tk) {
+  const g = CASAS[S.pos[e]].g, nome = TEMA.grupos[g].nome, faixa = tresObras(g);
+  if (!meu && modo !== 'juntos' && e === meuLugar()) return dito2('É a sua vez', voltando() ? 'Esperando a ligação com a mesa.' : '') + faixa;
+  if (!meu) return dito2(`${nm(e)} parou em ${esc(nome)}`, 'A cidade é toda de quem parou: dá para construir.') + faixa + esperaMaquina();
+  const todo = M.GRUPOS[g].every(c => S.dono[c] === e), j = proximaObra(g, e, true), erro = M.pode(S, e, j, 'gente'), hotel = S.obra[j.casa] === 4;
+  const indo = !!pedido && pedido.t === 'construir' || fila.some(x => x.a && x.a.t === 'construir');      // a obra está a caminho da mesa: outro toque não manda mais uma
+  const fez = S.ev.slice(S.ev.map(x => x.t).lastIndexOf('obras') + 1).some(x => x.t === 'constroi' && x.q === e);
+  return dito2(todo ? `${esc(nome)} é toda ${modo === 'juntos' ? 'de ' + nm(e) : 'sua'}. Hora de construir!` : `${esc(nome)} não está mais completa`, erro ? esc(erro) : `Agora: ${hotel ? 'hotel' : `${S.obra[j.casa] + 1}ª casinha`} ${esc(com('n', j.casa))}. O aluguel sobe para ${rs(Math.round(CASAS[j.casa].aluguel[S.obra[j.casa] + 1] * M.multiplicador(S)))}.`) + faixa +
+    `<div class="duas">${erro ? b('claro', 'abre', 'Ver as cartinhas', 'titulos') : b('prim', 'sobe', `Construir ${hotel ? 'hotel' : 'casinha'}<small>${rs(CASAS[j.casa].casa)}</small>`, g, indo ? ' disabled' : '')}${b('claro', 'seguir', fez ? 'Pronto' : 'Não construir', tk)}</div>`;
 }
 // Contra a máquina e num aparelho só, quem tem pressa não espera a pausa dela.
 const esperaMaquina = () => modo !== 'rede' && mandaNasMaquinas() && R.proxima(S) ? b('liso', 'rapido', cfg.rapido ? 'Máquina rápida. Voltar ao normal' : 'Acelerar a máquina') : '';
@@ -1263,7 +1291,7 @@ setInterval(() => {                                              // os relógios
 function pe() {
   const n = propostasParaMim().length;
   const bt = (t, icone, nomeB, extra = '') => `<button type="button" data-a="abre" data-x="${t}" aria-expanded="${!!ui.folha && ui.folha.t === t}">${Arte.traco(icone)}<span>${nomeB}</span>${extra}</button>`;
-  return bt('titulos', 'titulos', 'Propriedades') + bt('negociar', 'troca', 'Negociar', n ? `<i aria-label="${n} ${plural(n, 'proposta', 'propostas')}">${n}</i>` : '') + bt('mesa', 'mesa', 'Placar') + bt('historico', 'lista', 'Histórico');
+  return bt('titulos', 'titulos', 'Cartinhas') + bt('negociar', 'troca', 'Negociar', n ? `<i aria-label="${n} ${plural(n, 'proposta', 'propostas')}">${n}</i>` : '') + bt('mesa', 'mesa', 'Placar') + bt('historico', 'lista', 'Histórico');
 }
 
 /* ---------- gavetas: propriedades, casa, negociar, placar, histórico, regras ---------- */
@@ -1284,7 +1312,7 @@ function folha() {
 function chamado() {
   if (!S || S.fase === 'fim' || tela !== 'jogo' || modo === 'juntos' || ocupado()) return '';
   const eu = meuLugar(), l = S.leilao;
-  const t = l ? (l.dentro.includes(eu) && l.de !== eu ? `Leilão ${esc(com('d', l.casa))}: ${l.de < 0 ? 'sem lance' : rs(l.lance)}` : '') : M.esperado(S) !== eu || !possoJogar(eu) ? '' : S.fase !== 'divida' ? 'É a sua vez' : ui.folha.t === 'titulos' ? '' : `Você precisa juntar ${rs(S.dividas[0].valor)}`;
+  const t = l ? (l.dentro.includes(eu) && l.de !== eu ? `Leilão ${esc(com('d', l.casa))}: ${l.de < 0 ? 'sem lance' : rs(l.lance)}` : '') : M.esperado(S) !== eu || !possoJogar(eu) ? '' : S.fase === 'obras' ? `Você pode construir em ${esc(TEMA.grupos[CASAS[S.pos[eu]].g].nome)}` : S.fase !== 'divida' ? 'É a sua vez' : ui.folha.t === 'titulos' ? '' : `Você precisa juntar ${rs(S.dividas[0].valor)}`;
   return t ? `<button type="button" class="chamado" data-a="fecha-tudo"><span>${t}</span><em>Ir para a mesa</em></button>` : '';
 }
 // Num aparelho só, a gaveta pergunta de quem se trata.
@@ -1293,16 +1321,17 @@ function escolhePessoa(q, a, lista = S.eq.map((_, i) => i).filter(gente)) {
 }
 const obraTxt = n => n === 5 ? 'hotel' : n ? `${n} ${plural(n, 'casinha', 'casinhas')}` : '';
 const aluguelTxt = c => CASAS[c].t === 'empresa' ? `${String(TEMA.vezesEmpresa * M.multiplicador(S)).replace('.', ',')} vezes os dados` : rs(M.aluguel(S, c));
-function linhaTitulo(c, meu, q) {
-  const h = S.hip[c];
-  const pedir = (t, x) => M.pode(S, q, { t, casa: c, ...x }, 'gente');
-  let bt = '';
-  if (meu) {
-    if (h) { const e = pedir('resgatar'); bt = `<button type="button" class="mini" data-a="resgatar" data-x="${c}"${e ? ' disabled' : ''}>Resgatar ${rs(M.valorResgate(c))}</button>`; }
-    else if (!M.grupoComObra(S, c)) bt = `<button type="button" class="mini" data-a="hipotecar" data-x="${c}">Hipotecar +${M.valorHipoteca(c)}</button>`;
-  }
-  return `<li class="titulo${h ? ' hipo' : ''}"><button type="button" class="nome-t" data-a="casa" data-x="${c}"><b>${esc(casa0(c))}</b><span>${h ? 'Hipotecada, não cobra' : 'Aluguel ' + aluguelTxt(c)}</span></button>${S.obra[c] ? `<span class="obras" role="img" aria-label="${obraTxt(S.obra[c])}">${Arte.casinha(S.obra[c])}</span>` : ''}${bt}</li>`;
+// O que falta para construir na cidade g, para quem é dono de alguma coisa nela: [cumprido, texto].
+function passosDaObra(g, q) {
+  const v = M.GRUPOS[g], nome = TEMA.grupos[g].nome, faltam = v.filter(c => S.dono[c] !== q), presas = v.filter(c => S.dono[c] === q && S.hip[c]);
+  const la = S.fase === 'obras' && S.vez === q && CASAS[S.pos[q]].g === g;
+  return [[!faltam.length, faltam.length ? `Ter as 3 de ${nome}. Falta${faltam.length > 1 ? 'm' : ''} ${junta(faltam.map(c => `${casa0(c)} (${S.dono[c] >= 0 ? 'de ' + nm0(S.dono[c]) : 'sem dono'})`))}.` : `Ter as 3 de ${nome}.`],
+    [!faltam.length && !presas.length, presas.length ? `Nenhuma hipotecada. Resgate ${junta(presas.map(casa0))}.` : 'Nenhuma hipotecada.'],
+    [la, `Parar numa delas, na própria vez. Aí a mesa abre o botão Construir.`]];
 }
+const botaoHipoteca = (c, q, classe = 'mini') => S.hip[c]
+  ? `<button type="button" class="${classe}" data-a="resgatar" data-x="${c}"${M.pode(S, q, { t: 'resgatar', casa: c }, 'gente') ? ' disabled' : ''}>Resgatar por ${rs(M.valorResgate(c))}</button>`
+  : M.grupoComObra(S, c) ? '' : `<button type="button" class="${classe}" data-a="hipotecar" data-x="${c}">Hipotecar +${rs(M.valorHipoteca(c))}</button>`;
 function gTitulos() {
   const f = ui.folha;
   let q = f.q;
@@ -1311,30 +1340,25 @@ function gTitulos() {
   const meu = possoJogar(q);
   const meus = M.TITULOS.filter(c => S.dono[c] === q);
   const esperando = pedido && pedido.casa !== undefined || fila.length;
+  const aperto = meu && S.fase === 'divida' && S.dividas[0].de === q;      // precisando de dinheiro: hipotecar e vender ficam logo embaixo de cada cartinha
+  const lugarDa = (c, op) => `<div class="vaga-t">${cartinha(c, op)}${aperto && !(op && op.falta) ? botaoHipoteca(c, q) : ''}</div>`;
   const blocos = [];
   TEMA.grupos.forEach((gr, g) => {
     const todas = M.GRUPOS[g], tenho = todas.filter(c => S.dono[c] === q);
     if (!tenho.length) return;
-    const falta = todas.filter(c => S.dono[c] !== q);
-    let acoes = '';
-    if (!falta.length && meu) {
-      const sobe = proximaObra(g, q, true), desce = proximaObra(g, q, false);
-      const e1 = M.pode(S, q, sobe, 'gente'), temObra = desce.de > 0;
-      const n = todas.reduce((s, c) => s + S.obra[c], 0);
-      acoes = `<div class="obrar"><button type="button" class="mini" data-a="desce" data-x="${g}"${temObra ? '' : ' disabled'}>Vender obra +${M.valorVenda(todas[0])}</button><button type="button" class="mini forte" data-a="sobe" data-x="${g}"${e1 ? ' disabled' : ''}>Construir ${rs(CASAS[todas[0]].casa)}</button></div>${e1 && n < 15 ? `<p class="nota">${esc(e1)}</p>` : ''}`;
-    }
-    const dica = falta.length ? `Falta${falta.length > 1 ? 'm' : ''} ${junta(falta.map(c => `${esc(casa0(c))} (${S.dono[c] >= 0 ? `de ${nm(S.dono[c])}` : 'sem dono'})`))}.` : '';
-    blocos.push(`<section class="grupo" style="--c:${gr.hex};--t:${Arte.sobre(gr.hex)}"><h3>${esc(gr.nome)}<span>${tenho.length} de 3</span></h3><ul>${tenho.map(c => linhaTitulo(c, meu, q)).join('')}</ul>${acoes}${dica ? `<p class="nota">${dica}</p>` : ''}</section>`);
+    const passos = passosDaObra(g, q), falta = passos.find(x => !x[0]), n = todas.reduce((x, c) => x + S.obra[c], 0);
+    const dica = n === 15 ? 'Hotel nas três: não dá para construir mais.' : tenho.length < 3 ? passos[0][1].replace(/^Ter as 3 de .*?\. /, '') + ' Com as 3, dá para construir.' : !passos[1][0] ? 'Cidade completa, mas com hipoteca: resgate para poder construir.' : S.fase === 'obras' && !falta ? 'Dá para construir agora.' : `Cidade completa! Quando parar numa das 3, dá para construir${n ? ' mais' : ''}.`;
+    blocos.push(`<section class="grupo" style="--c:${gr.hex};--t:${Arte.sobre(gr.hex)}"><h3>${esc(gr.nome)}<span>${tenho.length} de 3</span></h3><div class="tits">${todas.map(c => lugarDa(c, { falta: S.dono[c] !== q })).join('')}</div>${aperto && n ? `<div class="obrar"><button type="button" class="mini" data-a="desce" data-x="${g}">Vender uma obra +${rs(M.valorVenda(todas[0]))}</button></div>` : ''}<p class="nota">${esc(dica)}</p></section>`);
   });
-  const lojas = M.LOJAS.filter(c => S.dono[c] === q);
-  if (lojas.length) blocos.push(`<section class="grupo" style="--c:#20242B;--t:#fff"><h3>Lojas Fancar<span>${lojas.length} de 8</span></h3><ul>${lojas.map(c => linhaTitulo(c, meu, q)).join('')}</ul><p class="nota">Quanto mais lojas da mesma pessoa, maior o aluguel de todas.</p></section>`);
+  const lojas = M.LOJAS.filter(c => S.dono[c] === q), L = TEMA.aluguelLojas.map(v => rs(Math.round(v * M.multiplicador(S))));
+  if (lojas.length) blocos.push(`<section class="grupo" style="--c:#20242B;--t:#fff"><h3>Lojas Fancar<span>${lojas.length} de 8</span></h3><div class="tits">${lojas.map(c => lugarDa(c)).join('')}</div><p class="nota">Cada loja vale sozinha: compra, cobra e hipoteca sem depender das outras. Com ${lojas.length}, cada uma cobra ${L[lojas.length - 1]}.${lojas.length < 8 ? ` Com ${lojas.length + 1}, ${L[lojas.length]}.` : ''}</p></section>`);
   const emp = meus.filter(c => CASAS[c].t === 'empresa');
-  if (emp.length) blocos.push(`<section class="grupo" style="--c:#6C7480;--t:#fff"><h3>Empresas<span>${emp.length} de 8</span></h3><ul>${emp.map(c => linhaTitulo(c, meu, q)).join('')}</ul></section>`);
+  if (emp.length) blocos.push(`<section class="grupo" style="--c:#6C7480;--t:#fff"><h3>Empresas<span>${emp.length} de 8</span></h3><div class="tits">${emp.map(c => lugarDa(c)).join('')}</div><p class="nota">Cada empresa vale sozinha e cobra ${aluguelTxt(emp[0])} de quem parar nela.</p></section>`);
   const d = S.fase === 'divida' && S.dividas[0].de === q ? S.dividas[0] : null;
   const livre = M.livre(S, q);
   const resumo = `<div class="resumo"><span>Saldo<b>${rs(S.saldo[q])}</b></span>${livre !== S.saldo[q] ? `<span>Livre<b>${rs(livre)}</b></span>` : ''}<span>Patrimônio<b>${rs(M.patrimonio(S, q))}</b></span>${S.passes[q] ? `<span>Liberação<b>${S.passes[q]}</b></span>` : ''}</div>`;
   const podeDesistir = meu && S.fase !== 'fim';
-  return { titulo: meu && modo !== 'juntos' ? 'Suas propriedades' : `Propriedades de ${nm(q)}`, corpo: `${modo === 'juntos' ? escolhePessoa(q, 'troca-quem', S.eq.map((_, i) => i).filter(i => S.vivo[i])) : ''}${resumo}${d ? `<p class="aviso fixo">Faltam ${rs(Math.max(0, d.valor - S.saldo[q]))} para pagar ${d.para >= 0 ? nm(d.para) : 'o banco'}.</p>` : ''}${esperando ? '<p class="nota centro" role="status">Mandando a jogada.</p>' : ''}${blocos.join('') || `<p class="vazio">${meu ? 'Nenhuma propriedade por enquanto. Pare numa casa sem dono para comprar.' : 'Nenhuma propriedade por enquanto.'}</p>`}${podeDesistir ? b('liso perigo', 'desistir', modo === 'juntos' ? `${nm(q)} sai da partida` : 'Desistir da partida', q) : ''}` };
+  return { titulo: meu && modo !== 'juntos' ? 'Suas cartinhas' : `Cartinhas de ${nm(q)}`, corpo: `${modo === 'juntos' ? escolhePessoa(q, 'troca-quem', S.eq.map((_, i) => i).filter(i => S.vivo[i])) : ''}${resumo}${d ? `<p class="aviso fixo">Faltam ${rs(Math.max(0, d.valor - S.saldo[q]))} para pagar ${d.para >= 0 ? nm(d.para) : 'o banco'}.</p>` : ''}${esperando ? '<p class="nota centro" role="status">Mandando a jogada.</p>' : ''}${blocos.length ? `<p class="nota">${aperto ? 'Hipoteque ou venda obras até juntar o que falta.' : 'Toque numa cartinha para ver todos os aluguéis' + (meu ? ', hipotecar ou resgatar.' : '.')}</p>${blocos.join('')}` : `<p class="vazio">${meu ? 'Nenhuma cartinha por enquanto. Pare numa casa sem dono para comprar.' : 'Nenhuma cartinha por enquanto.'}</p>`}${podeDesistir ? b('liso perigo', 'desistir', modo === 'juntos' ? `${nm(q)} sai da partida` : 'Desistir da partida', q) : ''}` };
 }
 function gCasa() {
   const c = ui.folha.c, k = CASAS[c];
@@ -1354,24 +1378,49 @@ function gCasa() {
   } else if (k.t === 'loja') {
     const n = atual ? M.lojasDe(S, d) : 0;
     tabela = TEMA.aluguelLojas.map((v, i) => [`${i + 1} ${plural(i + 1, 'loja', 'lojas')}`, rs(Math.round(v * M.multiplicador(S))), i + 1 === n]);
-  } else tabela = [['Aluguel', `${aluguelTxt(c)} de quem parou`, atual]];
-  const dono = d < 0 ? 'Sem dono' : `De ${nm(d)}${S.hip[c] ? ', hipotecada' : ''}`;
-  const extra = [['Preço', rs(k.preco)], ['Hipoteca', rs(M.valorHipoteca(c))], ['Resgate', rs(M.valorResgate(c))]].concat(k.casa ? [['Cada obra', rs(k.casa)]] : []);
-  const meu = possoJogar(d);
+  } else tabela = [['Quem parar paga', aluguelTxt(c), atual], ['Por exemplo, tirou 7', rs(Math.round(7 * TEMA.vezesEmpresa * M.multiplicador(S))), false]];
+  const meu = possoJogar(d), cor = corFundo(c);
+  const dono = d < 0 ? 'Sem dono' : meu && modo !== 'juntos' ? 'É sua' : `De ${nm(d)}`;
+  const extra = [['Preço', rs(k.preco)], ['Hipoteca', rs(M.valorHipoteca(c))], ['Resgate', rs(M.valorResgate(c))]].concat(k.casa ? [['Cada casinha', rs(k.casa)], ['Hotel', rs(k.casa)]] : []);
   const quero = d >= 0 && !meu && q >= 0 && possoJogar(q) && S.fase !== 'fim' && !M.grupoComObra(S, c);
-  return { titulo: esc(casa0(c)), volta, corpo: `${k.t === 'loja' ? `<div class="da-fancar">${Arte.logoFancar(168)}</div>` : ''}${placa(c, `<u>${dono}</u>`)}<table class="alugueis"><caption>Aluguel${M.multiplicador(S) > 1 ? ', já com o aumento da rodada' : ''}</caption><tbody>${tabela.map(([a, v, on]) => `<tr${on ? ' class="on"' : ''}><th scope="row">${a}${on ? '<span class="so-leitor">, vale agora</span>' : ''}</th><td>${v}</td></tr>`).join('')}</tbody></table><dl class="dados-casa">${extra.map(([a, v]) => `<div><dt>${a}</dt><dd>${v}</dd></div>`).join('')}</dl>`,
-    pe: meu ? b('claro', 'titulos-de', 'Construir, hipotecar ou resgatar', d) : quero ? b('prim', 'quero', `Fazer uma proposta a ${nm(d)}`, c) : '' };
+  // as outras cartinhas da mesma pessoa, para passar de uma em uma
+  const maco = d >= 0 ? TEMA.grupos.flatMap((_, g) => M.GRUPOS[g]).concat(M.LOJAS, M.TITULOS.filter(x => CASAS[x].t === 'empresa')).filter(x => S.dono[x] === d) : [], n = maco.indexOf(c);
+  const passa = maco.length > 1 ? `<div class="passa"><button type="button" class="ic" data-a="casa" data-x="${maco[(n + maco.length - 1) % maco.length]}" aria-label="Cartinha anterior">${Arte.traco('volta')}</button><span>${n + 1} de ${maco.length}${modo === 'juntos' || !meu ? ` de ${nm(d)}` : ''}</span><button type="button" class="ic vira" data-a="casa" data-x="${maco[(n + 1) % maco.length]}" aria-label="Próxima cartinha">${Arte.traco('volta')}</button></div>` : '';
+  let obras = '';
+  if (k.t === 'cidade') {
+    const todo = d >= 0 && M.grupoTodo(S, c);
+    obras = `<section class="como"><h3>${todo && meu ? 'Construir aqui' : 'Como construir aqui'}</h3>${todo ? tresObras(k.g) : ''}<ol>${(d >= 0 ? passosDaObra(k.g, d) : [[false, `Ter as 3 de ${TEMA.grupos[k.g].nome}.`], [false, 'Nenhuma hipotecada.'], [false, 'Parar numa delas, na própria vez.']]).map(([ok, x]) => `<li${ok ? ' class="ok"' : ''}>${esc(x)}${ok ? '<span class="so-leitor"> Cumprido.</span>' : ''}</li>`).join('')}</ol><p class="nota">Cada casinha custa ${rs(k.casa)}. São até 4 em cada propriedade, e depois um hotel. As três sobem por igual.</p></section>`;
+  } else obras = `<section class="como"><h3>Vale sozinha</h3><p class="nota">${k.t === 'loja' ? 'Não precisa das outras para comprar, cobrar ou hipotecar. Quanto mais lojas da mesma pessoa, maior o aluguel de cada uma.' : 'Não precisa de outras empresas para comprar, cobrar ou hipotecar.'} Aqui não se constrói.</p></section>`;
+  const temObra = meu && k.t === 'cidade' && M.grupoComObra(S, c), jaPode = meu && k.t === 'cidade' && S.fase === 'obras' && !passosDaObra(k.g, d).some(x => !x[0]);
+  const prox = jaPode ? proximaObra(k.g, d, true) : null, custa = prox && !M.pode(S, d, prox, 'gente');
+  const acoes = !meu || S.fase === 'fim' ? '' : (custa ? b('prim', 'sobe', `Construir ${esc(com('n', prox.casa))} por ${rs(CASAS[prox.casa].casa)}`, k.g) : '') + (temObra ? b('claro', 'desce', `Vender uma obra +${rs(M.valorVenda(c))}`, k.g) : '') + botaoHipoteca(c, d, 'b claro');
+  return { titulo: esc(casa0(c)), volta, corpo: `${passa}<article class="escritura${k.t === 'loja' ? ' loja' : ''}" style="--c:${cor};--t:${Arte.sobre(cor)}"><header>${k.t === 'loja' ? Arte.logoFancar(150) : Arte.simbolo(c, 34)}<i>${esc(tipoTxt(c))}</i><h3>${esc(nomeCurto(c))}</h3></header><p class="de-quem"><b>${dono}</b>${S.hip[c] ? '<em>Hipotecada, não cobra</em>' : S.obra[c] ? `<span class="obras" role="img" aria-label="${obraTxt(S.obra[c])}">${Arte.casinha(S.obra[c], 17)}</span>` : ''}</p><table class="alugueis"><caption>Aluguel${M.multiplicador(S) > 1 ? ', já com o aumento da rodada' : ''}</caption><tbody>${tabela.map(([a, v, on]) => `<tr${on ? ' class="on"' : ''}><th scope="row">${a}${on ? '<span class="so-leitor">, vale agora</span>' : ''}</th><td>${v}</td></tr>`).join('')}</tbody></table><dl class="dados-casa">${extra.map(([a, v]) => `<div><dt>${a}</dt><dd>${v}</dd></div>`).join('')}</dl></article>${obras}`,
+    pe: acoes || (quero ? b('prim', 'quero', `Fazer uma proposta a ${nm(d)}`, c) : '') };
 }
 
 /* ---------- negociação ---------- */
 
-const pecaT = c => `<span class="t-nome" style="--c:${corFundo(c)}">${esc(casa0(c))}${S.hip[c] ? ' (hipotecada)' : ''}</span>`;
+const pecaT = c => `<button type="button" class="t-nome" data-a="casa" data-x="${c}" style="--c:${corFundo(c)}">${esc(casa0(c))}<small>${S.hip[c] ? 'Hipotecada' : `Aluguel ${aluguelTxt(c)}`}</small></button>`;
 const ladoHTML = l => `<div class="lado-l">${l.c.map(pecaT).join('')}${l.r ? `<span class="t-nome din">${rs(l.r)}</span>` : ''}${l.p ? `<span class="t-nome din">${l.p} ${plural(l.p, 'carta', 'cartas')} de liberação</span>` : ''}</div>`;
+// O que a troca muda, em palavras: quem completa ou perde uma cidade, e quanto vale cada lado no preço de tabela.
+function efeitoDaTroca(p) {
+  const dono = S.dono.slice(); p.da.c.forEach(c => { dono[c] = p.para; }); p.quer.c.forEach(c => { dono[c] = p.de; });
+  const voce = i => modo !== 'juntos' && i === meuLugar(), quem = i => voce(i) ? 'Você' : nm(i), v = [];
+  for (const i of [p.de, p.para]) {
+    const fecha = M.GRUPOS.map((g, k) => g.every(c => dono[c] === i) && !g.every(c => S.dono[c] === i) ? TEMA.grupos[k].nome : '').filter(Boolean);
+    const abre = M.GRUPOS.map((g, k) => !g.every(c => dono[c] === i) && g.every(c => S.dono[c] === i) ? TEMA.grupos[k].nome : '').filter(Boolean);
+    if (fecha.length) v.push(`<b>${quem(i)} completa ${esc(junta(fecha))}.</b>`);
+    if (abre.length) v.push(`${quem(i)} deixa de ter ${esc(junta(abre))} completa.`);
+  }
+  const vale = l => l.c.reduce((n, c) => n + (S.hip[c] ? M.valorHipoteca(c) : CASAS[c].preco), 0) + l.r;
+  if (p.da.c.length || p.quer.c.length) v.push(`No preço de tabela, ${voce(p.de) ? 'você' : nm(p.de)} dá ${rs(vale(p.da))} e recebe ${rs(vale(p.quer))}.`);
+  return v.join(' ');
+}
 function propostaHTML(p) {
   const minha = possoJogar(p.de), paraMim = possoJogar(p.para);
   const e = paraMim ? M.pode(S, p.para, { t: 'aceitar', id: p.id }, 'gente') : '';
-  const nomeA = nm(p.de), nomeB = nm(p.para);
-  return `<article class="proposta-c">${paraMim && modo === 'juntos' ? `<p class="nota">Quem responde é ${nomeB}.</p>` : ''}<div class="troca"><div><h3>${Arte.ficha(S.eq[p.de].peca, 22)}${minha && modo !== 'juntos' ? 'Você dá' : nomeA + ' dá'}</h3>${ladoHTML(p.da)}</div><div><h3>${Arte.ficha(S.eq[p.para].peca, 22)}${paraMim && modo !== 'juntos' ? 'Você dá' : nomeB + ' dá'}</h3>${ladoHTML(p.quer)}</div></div>
+  const nomeA = nm(p.de), nomeB = nm(p.para), ef = efeitoDaTroca(p);
+  return `<article class="proposta-c">${paraMim && modo === 'juntos' ? `<p class="nota">Quem responde é ${nomeB}.</p>` : ''}<div class="troca"><div><h3>${Arte.ficha(S.eq[p.de].peca, 22)}${minha && modo !== 'juntos' ? 'Você dá' : nomeA + ' dá'}</h3>${ladoHTML(p.da)}</div><div><h3>${Arte.ficha(S.eq[p.para].peca, 22)}${paraMim && modo !== 'juntos' ? 'Você dá' : nomeB + ' dá'}</h3>${ladoHTML(p.quer)}</div></div>${ef ? `<p class="nota">${ef}</p>` : ''}
   ${paraMim ? `${e ? `<p class="nota">${esc(e)}</p>` : ''}<div class="duas">${b('prim', 'aceitar', 'Aceitar', p.id, e || pedido ? ' disabled' : '')}${b('claro', 'recusar', 'Não aceitar', p.id, pedido ? ' disabled' : '')}</div>` : ''}${minha ? b('claro', 'retirar', 'Retirar a proposta', p.id, pedido ? ' disabled' : '') : ''}</article>`;
 }
 function gNegociar() {
@@ -1380,7 +1429,13 @@ function gNegociar() {
   const q = euNaFolha(), posso = possoJogar(q);
   const ordem = S.prop.slice().sort((x, y) => (possoJogar(y.para) ? 2 : possoJogar(y.de) ? 1 : 0) - (possoJogar(x.para) ? 2 : possoJogar(x.de) ? 1 : 0));
   const outros = S.eq.map((_, i) => i).filter(i => i !== q && S.vivo[i]);
-  return { titulo: 'Negociar', corpo: `${ordem.length ? ordem.map(propostaHTML).join('') : ''}${posso && S.fase !== 'fim' ? `<section class="nova-p"><h3>Fazer uma proposta</h3>${modo === 'juntos' && S.eq.filter((_, i) => gente(i)).length > 1 ? `<p class="nota">Quem propõe:</p>${escolhePessoa(q, 'troca-quem')}` : ''}<p class="nota">Com quem:</p><div class="quem">${outros.map(i => `<button type="button" class="chip" data-a="com" data-x="${i}">${Arte.ficha(S.eq[i].peca, 22)}${nm(i)}</button>`).join('')}</div><p class="nota">Vale propriedade, dinheiro e carta de liberação, a qualquer hora, mesmo fora da sua vez. Cada pessoa tem uma proposta aberta por vez.</p></section>` : `<p class="vazio">${S.fase === 'fim' ? 'A partida acabou.' : voltando() ? 'Esperando a ligação com a mesa.' : 'Você está só assistindo.'}</p>`}` };
+  // o que está com os outros e faz falta para completar uma cidade minha, primeiro as que fecham na hora
+  const ideias = !posso ? [] : M.GRUPOS.flatMap((g, k) => { const tenho = g.filter(c => S.dono[c] === q).length; return !tenho || tenho === 3 ? [] : g.filter(c => S.dono[c] >= 0 && S.dono[c] !== q && !M.grupoComObra(S, c)).map(c => ({ c, k, tenho })); }).sort((x, y) => y.tenho - x.tenho || CASAS[x.c].preco - CASAS[y.c].preco).slice(0, 4);
+  const nova = `<section class="nova-p"><h3>Fazer uma proposta</h3><ol class="passos"><li>Escolha com quem.</li><li>Marque as cartinhas que você quer e as que oferece.</li><li>Junte dinheiro, se quiser, e mande.</li></ol>${modo === 'juntos' && S.eq.filter((_, i) => gente(i)).length > 1 ? `<p class="nota">Quem propõe:</p>${escolhePessoa(q, 'troca-quem')}` : ''}
+  <h4>Com quem</h4><div class="com-quem">${outros.map(i => `<button type="button" data-a="com" data-x="${i}">${Arte.ficha(S.eq[i].peca, 30)}<span><b>${nm(i)}</b><small>${rs(S.saldo[i])}, ${(n => `${n} ${plural(n, 'cartinha', 'cartinhas')}`)(quantasCartas(i))}</small></span><span class="leque" aria-hidden="true">${leque(i, 8)}</span></button>`).join('')}</div>
+  ${ideias.length ? `<h4>Faz falta para ${modo === 'juntos' ? nm(q) : 'você'}</h4><div class="com-quem">${ideias.map(({ c, k, tenho }) => `<button type="button" data-a="quero" data-x="${c}" style="--c:${corFundo(c)}" class="ideia"><span><b>${esc(casa0(c))}</b><small>De ${nm(S.dono[c])}. ${tenho === 2 ? 'Completa' : 'Ajuda a completar'} ${esc(TEMA.grupos[k].nome)}.</small></span><em>${rs(CASAS[c].preco)}</em></button>`).join('')}</div>` : ''}
+  <p class="nota">Vale a qualquer hora, mesmo fora da sua vez. A outra pessoa decide se aceita. Cada um tem uma proposta aberta por vez.</p></section>`;
+  return { titulo: 'Negociar', corpo: `${ordem.length ? ordem.map(propostaHTML).join('') : ''}${posso && S.fase !== 'fim' ? nova : `<p class="vazio">${S.fase === 'fim' ? 'A partida acabou.' : voltando() ? 'Esperando a ligação com a mesa.' : 'Você está só assistindo.'}</p>`}` };
 }
 function negNovo(q, para, quer = [], r = 0) { ui.neg = { q, para, da: [], quer, r, pd: 0, pq: 0 }; }
 function propostaDoRascunho() {
@@ -1403,15 +1458,17 @@ function gMonta() {
     const v = M.TITULOS.filter(c => S.dono[c] === i);
     const passes = S.passes[i];
     const np = a === 'da' ? n.pd : n.pq;
-    if (!v.length && !passes) return '<p class="nota">Nenhuma propriedade.</p>';
-    return `<ul class="marca">${v.map(c => { const obra = M.grupoComObra(S, c); return `<li><button type="button" role="checkbox" aria-checked="${sel.includes(c)}" data-a="marca-${a}" data-x="${c}" style="--c:${corFundo(c)}"${obra ? ' disabled' : ''}><i></i><span><b>${esc(casa0(c))}</b><small>${obra ? 'Grupo com obra' : S.hip[c] ? 'Hipotecada' : esc(tipoTxt(c))}</small></span><em>${rs(CASAS[c].preco)}</em></button></li>`; }).join('')}${passes ? `<li><button type="button" role="checkbox" aria-checked="${np > 0}" data-a="passe-${a}" data-x="0" style="--c:#FFC400"><i></i><span><b>Carta de liberação</b><small>Tira do Pátio do Detran</small></span><em></em></button></li>` : ''}</ul>`;
+    if (!v.length && !passes) return '<p class="nota">Nenhuma cartinha.</p>';
+    return `${v.length ? `<div class="tits">${v.map(c => cartinha(c, { a: 'marca-' + a, marca: sel.includes(c), preco: true, desliga: M.grupoComObra(S, c) ? 'Cidade com obra' : '' })).join('')}</div>` : ''}${passes ? `<ul class="marca"><li><button type="button" role="checkbox" aria-checked="${np > 0}" data-a="passe-${a}" data-x="0" style="--c:#FFC400"><i></i><span><b>Carta de liberação</b><small>Tira do Pátio do Detran</small></span><em></em></button></li></ul>` : ''}`;
   };
   const a = propostaDoRascunho();
   const e = M.pode(S, n.q, a, 'gente');
   const eu = modo === 'juntos' ? nm(n.q) : 'Você';
-  return { titulo: `Proposta a ${nm(n.para)}`, volta: ['volta-neg'], corpo: `<section class="lado"><h3>${Arte.ficha(S.eq[n.para].peca, 22)}${nm(n.para)} dá</h3>${lista(n.para, n.quer, 'quer')}</section><section class="lado"><h3>${Arte.ficha(S.eq[n.q].peca, 22)}${eu} dá</h3>${lista(n.q, n.da, 'da')}</section>
-  <section class="lado"><h3>Dinheiro</h3><p class="din-txt" role="status">${esc(dinTxt())}</p><div class="din-b">${[-100, -10, 10, 100].map(v => `<button type="button" class="op" data-a="din" data-x="${v}" data-repete="1" aria-label="${v > 0 ? 'Pagar' : 'Receber'} mais ${rs(Math.abs(v))}"><b>${v > 0 ? '+' : '−'}${Math.abs(v)}</b></button>`).join('')}</div><p class="nota">Com + você paga mais. Com − você recebe mais. ${eu === 'Você' ? 'Seu saldo livre' : 'Saldo livre de ' + eu}: ${rs(M.livre(S, n.q))}. De ${nm(n.para)}: ${rs(M.livre(S, n.para))}.</p></section>`,
-  pe: `<p class="nota" role="status">${esc(e || 'A proposta vale por 3 voltas da mesa.')}</p>${b('prim', 'mandar', `Mandar a proposta`, undefined, e || pedido ? ' disabled' : '')}` };
+  const diz1 = l => [...l.c.map(casa0), ...(l.r ? [rs(l.r)] : []), ...(l.p ? ['carta de liberação'] : [])];
+  const recebe = diz1(a.quer), entrega = diz1(a.da), ef = recebe.length || entrega.length ? efeitoDaTroca({ de: n.q, para: n.para, da: a.da, quer: a.quer }) : '';
+  return { titulo: `Troca com ${nm(n.para)}`, volta: ['volta-neg'], corpo: `<section class="lado"><h3><u>1</u>O que ${eu === 'Você' ? 'você' : eu} quer de ${nm(n.para)}</h3>${lista(n.para, n.quer, 'quer')}</section><section class="lado"><h3><u>2</u>O que ${eu === 'Você' ? 'você' : eu} oferece</h3>${lista(n.q, n.da, 'da')}</section>
+  <section class="lado"><h3><u>3</u>Dinheiro, se quiser</h3><p class="din-txt" role="status">${esc(dinTxt())}</p><div class="din-b">${[-100, -10, 10, 100].map(v => `<button type="button" class="op" data-a="din" data-x="${v}" data-repete="1" aria-label="${v > 0 ? 'Pagar' : 'Receber'} mais ${rs(Math.abs(v))}"><b>${v > 0 ? '+' : '−'}${Math.abs(v)}</b></button>`).join('')}</div><p class="nota">Com + ${eu === 'Você' ? 'você' : eu} paga. Com − recebe. ${eu === 'Você' ? 'Seu saldo livre' : 'Saldo livre de ' + eu}: ${rs(M.livre(S, n.q))}. De ${nm(n.para)}: ${rs(M.livre(S, n.para))}.</p></section>`,
+  pe: `<div class="resumo-t"><p><span>${eu} recebe</span><b>${recebe.length ? esc(junta(recebe)) : 'nada ainda'}</b></p><p><span>${eu} entrega</span><b>${entrega.length ? esc(junta(entrega)) : 'nada ainda'}</b></p></div>${ef ? `<p class="nota">${ef}</p>` : ''}<p class="nota" role="status">${esc(e || `${nm0(n.para)} decide se aceita. A proposta vale por 3 voltas da mesa.`)}</p>${b('prim', 'mandar', `Mandar a proposta`, undefined, e || pedido ? ' disabled' : '')}` };
 }
 
 /* ---------- placar, histórico, regras ---------- */
@@ -1430,12 +1487,13 @@ function gRegras() {
   return { titulo: 'Como jogar', corpo: `<article class="regras">
   <h3>A ideia</h3><p>Dê a volta pelo tabuleiro, compre propriedades e cobre aluguel de quem parar nelas. Quem fica sem ter como pagar vai à falência. Jogam de ${MIN} a ${MAX} participantes, pessoas ou máquinas. Cada um começa com ${rs(TEMA.saldo)}.</p>
   <h3>A sua vez</h3><ul><li>Jogue os dois dados e ande. Passou ou parou na Partida, recebe ${rs(TEMA.salario)}.</li><li>Dados iguais: joga de novo. Três vezes seguidas: vai para o Pátio do Detran.</li><li>Casa sem dono: compre pelo preço ou mande a leilão. Casa com dono: o aluguel é pago sozinho.</li><li>Resolvida a casa, a vez passa sozinha.</li></ul>
-  <h3>A qualquer hora</h3><p>Construir, vender obra, hipotecar, resgatar e negociar valem sempre, mesmo na vez dos outros. Os botões ficam embaixo da tela.</p>
+  <h3>Suas cartinhas</h3><p>O botão Cartinhas mostra tudo o que você tem. Toque numa para ver os aluguéis, hipotecar ou resgatar.</p>
+  <h3>A qualquer hora</h3><p>Negociar, hipotecar, resgatar e vender obra valem sempre, mesmo na vez dos outros. Construir é só na sua vez, parando na cidade.</p>
   <h3>Leilão</h3><p>Todo mundo que tem dinheiro participa, também quem mandou a leilão. O lance mínimo é ${rs(TEMA.minimoLeilao)}. Ganha o maior lance. Cada um no seu celular, o martelo bate sozinho 15 segundos depois do último lance. Num aparelho só, vocês batem o martelo.</p>
-  <h3>Aluguéis</h3><ul><li><b>Cidades.</b> O valor está em cada casa. Com as 3 da mesma cor, o terreno sem obra cobra o dobro e dá para construir.</li><li><b>Lojas Fancar.</b> Uma loja cobra ${rs(L[0])}. Com mais lojas da mesma pessoa, ${junta(L.slice(1).map(rs))}.</li><li><b>Empresas.</b> ${TEMA.vezesEmpresa} vezes a soma dos dados.</li></ul>
-  <h3>Obras</h3><p>Com as 3 propriedades da cor, e nenhuma hipotecada, dá para pôr até 4 casinhas em cada uma e depois um hotel. A construção é por igual: as três sobem juntas. Vender devolve metade.</p>
+  <h3>Aluguéis</h3><ul><li><b>Cidades.</b> O valor está em cada casa. Com as 3 da mesma cidade, o terreno sem obra cobra o dobro.</li><li><b>Lojas Fancar.</b> Cada uma vale sozinha. Uma loja cobra ${rs(L[0])}. Com mais lojas da mesma pessoa, ${junta(L.slice(1).map(rs))}.</li><li><b>Empresas.</b> Cada uma vale sozinha e cobra ${TEMA.vezesEmpresa} vezes a soma dos dados.</li></ul>
+  <h3>Construir</h3><p>Primeiro, tenha as 3 propriedades da cidade, sem nenhuma hipotecada. Depois, pare numa delas na sua vez: a mesa abre o botão Construir, e você constrói quanto quiser antes de passar a vez. São até 4 casinhas em cada uma, e depois um hotel. As três sobem por igual. Vender devolve metade. Nas lojas Fancar e nas empresas não se constrói.</p>
   <h3>Hipoteca</h3><p>O banco paga metade do preço, e a propriedade para de cobrar. Para resgatar, paga-se essa metade mais 10% dela.</p>
-  <h3>Negociar</h3><p>Troque propriedades, dinheiro e cartas de liberação com qualquer pessoa. Propriedade de cor com obra não entra. A proposta cai se ninguém responder em 3 voltas da mesa.</p>
+  <h3>Negociar</h3><p>Troque propriedades, dinheiro e cartas de liberação com qualquer pessoa. Cidade com obra não entra. A proposta cai se ninguém responder em 3 voltas da mesa.</p>
   <h3>Pátio do Detran</h3><p>Vai para lá quem para na Blitz, tira a carta errada ou três dados iguais seguidos. Para sair: pagar ${rs(TEMA.fianca)} antes de jogar, usar a carta de liberação ou tirar dados iguais. Na terceira tentativa sem dados iguais, paga ${rs(TEMA.fianca)} e anda. De lá, os aluguéis continuam entrando.</p>
   <h3>Sem dinheiro</h3><p>Venda obras, hipoteque ou negocie: quando o saldo alcança, a conta é paga sozinha. Se não der, declare falência. Devendo a uma pessoa, ela fica com tudo. Devendo ao banco, as propriedades voltam a ficar à venda.</p>
   <h3>Regra rápida</h3><p>Cada um começa com 2 propriedades sorteadas. Da rodada ${TEMA.altaDe} em diante é alta temporada: os aluguéis valem uma vez e meia, e sobem mais a cada ${TEMA.altaCada} rodadas.</p>
@@ -1648,6 +1706,7 @@ const TOQUES = {
   comprar(x) { joga({ t: 'comprar', tk: +x }); },
   leiloar(x) { joga({ t: 'leiloar', tk: +x }); },
   ok(x) { joga({ t: 'ok', tk: +x }); },
+  seguir(x) { joga({ t: 'seguir', tk: +x }); },
   falir(x) {
     const q = meuLugar(), d = S.dividas[0];
     if (!d || d.de !== q) return;
@@ -1665,8 +1724,8 @@ const TOQUES = {
   passo(x) { ui.passo = [10, 50, 100].includes(+x) ? +x : 10; desenha(); },
   martelo(x) { if (S.leilao) joga({ t: 'martelo', id: S.leilao.id, lance: +x }); },
 
-  sobe(x) { obra(+x, true, donoDaFolha()); },
-  desce(x) { obra(+x, false, donoDaFolha()); },
+  sobe(x) { obra(+x, true, S.vez); },                              // só constrói quem parou na cidade, na própria vez
+  desce(x) { const q = S.dono[M.GRUPOS[+x][0]]; if (q >= 0) obra(+x, false, q); },
   // Hipotecar vira Resgatar no mesmo lugar: o segundo toque de um toque duplo não pode desfazer o primeiro e custar os 10%.
   hipotecar(x) { if (!(Date.now() - trocouHip[+x] < 500)) joga({ t: 'hipotecar', casa: +x }, S.dono[+x]); },
   resgatar(x) { if (!(Date.now() - trocouHip[+x] < 500)) joga({ t: 'resgatar', casa: +x }, S.dono[+x]); },
@@ -1682,7 +1741,7 @@ const TOQUES = {
   pessoa(x) { ui.quem = +x; abreFolha({ t: 'titulos', q: +x }); },
   'troca-quem'(x) { ui.quem = +x; if (ui.folha && ui.folha.t === 'titulos') ui.folha = { t: 'titulos', q: +x }; desenha(); },
   'titulos-de'(x) { ui.quem = +x; abreFolha({ t: 'titulos', q: +x }); },
-  casa(x) { abreFolha({ t: 'casa', c: +x, de: ui.folha && ui.folha.t !== 'casa' ? ui.folha : null }); },
+  casa(x) { abreFolha({ t: 'casa', c: +x, de: ui.folha ? ui.folha.t !== 'casa' ? ui.folha : ui.folha.de : null }); },
   'volta-folha'() { abreFolha(ui.folha && ui.folha.de || null); },
   'volta-neg'() { abreFolha({ t: 'negociar' }); },
   com(x) { negNovo(euNaFolha(), +x); abreFolha({ t: 'negociar', passo: 'monta' }); },

@@ -405,7 +405,7 @@ raiz.Sala = Sala;
 
 // Três serviços públicos ao mesmo tempo: basta um funcionar. O terceiro usa a porta comum da internet, para o Wi-Fi que fecha as outras.
 const SERVICOS = raiz.DONOS_SERVICOS || ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://mqtt.eclipseprojects.io:443/mqtt'];
-const RAIZ = 'donos-da-rua/v1/';                                // v1 = forma das mensagens: muda se uma página antiga não puder entender a nova
+const RAIZ = 'donos-da-rua/v2/';                                // v1 = forma das mensagens: muda se uma página antiga não puder entender a nova
 const LIMITE = 90000;                                          // tamanho máximo de uma mensagem aceita
 
 // Identidade desta aba na ligação: continua a mesma se a página recarregar.

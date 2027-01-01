@@ -86,19 +86,16 @@ function levanta(S, i, poupa = []) {
 
 /* ---------- na vez ---------- */
 
+// Parou numa cidade toda sua: constrói o que der. A chance demora a voltar, então guarda menos dinheiro do que de costume; a difícil ainda resgata o que trava a obra.
 function constroi(S, i) {
-  const sobra = M.livre(S, i) - reserva(S, i);
-  let m = -1;
-  for (const g of GRUPOS) {
-    if (!g.every(c => S.dono[c] === i) || g.some(c => S.hip[c])) continue;
-    const min = Math.min(...g.map(c => S.obra[c]));
-    if (min >= 5) continue;
-    const c = g.slice().reverse().find(k => S.obra[k] === min);                   // começa pela mais cara
-    if (CASAS[c].casa > sobra) continue;
-    const ganho = (CASAS[c].aluguel[Math.min(5, Math.max(3, min + 1))] - CASAS[c].aluguel[min]) / (CASAS[c].casa * Math.max(1, 3 - min));
-    if (m < 0 || ganho > m.ganho) m = { casa: c, ganho };
-  }
-  return m === -1 ? null : { t: 'construir', casa: m.casa, de: S.obra[m.casa] };
+  const g = M.grupoDe(S.pos[i]), n = nivel(S, i);
+  if (!g || !g.every(c => S.dono[c] === i)) return null;
+  const sobra = M.livre(S, i) - Math.round(reserva(S, i) * [1, .7, .5][n]);
+  const presa = g.find(c => S.hip[c]);
+  if (presa !== undefined) return n && sobra >= M.valorResgate(presa) + CASAS[presa].casa ? { t: 'resgatar', casa: presa } : null;
+  const min = Math.min(...g.map(c => S.obra[c]));
+  const c = g.slice().reverse().find(k => S.obra[k] === min);                     // começa pela mais cara
+  return min < 5 && CASAS[c].casa <= sobra ? { t: 'construir', casa: c, de: S.obra[c] } : null;
 }
 function resgata(S, i) {
   const sobra = M.livre(S, i) - reserva(S, i);
@@ -165,6 +162,7 @@ function pensa(S, i) {
     return levanta(S, i) || { t: 'falir', tk };
   }
   if (S.fase === 'carta') return { t: 'ok', tk };
+  if (S.fase === 'obras') return (!S.eq[i].piloto && constroi(S, i)) || { t: 'seguir', tk };
   if (S.fase === 'comprar') {
     const c = S.pos[i], k = CASAS[c], n = nivel(S, i), l = laco(S, i, c), fecha = l === 'fecha', tenho = M.livre(S, i);
     if (tenho >= k.preco) {
@@ -181,7 +179,7 @@ function pensa(S, i) {
     return { t: 'leiloar', tk };
   }
   if (S.fase === 'rolar') {
-    if (!S.eq[i].piloto) { const a = constroi(S, i) || resgata(S, i) || propoe(S, i); if (a) return a; }
+    if (!S.eq[i].piloto) { const a = resgata(S, i) || propoe(S, i); if (a) return a; }
     if (S.preso[i]) {
       const sobrando = TITULOS.filter(c => S.dono[c] < 0).length / TITULOS.length;
       const quer = sobrando > .25 || perigo(S, i) < 120;          // no começo vale sair logo; no fim, ficar parado é mais seguro
@@ -240,7 +238,7 @@ function proxima(S) {
   const i = M.esperado(S);
   if (!maq(i)) return null;
   const acao = pensa(S, i);
-  return acao ? { quem: i, acao, calma: { rolar: 800, ok: 3600, comprar: 1700, leiloar: 1700, construir: 1100, propor: 1500 }[acao.t] || 1300 } : null;
+  return acao ? { quem: i, acao, calma: { rolar: 800, ok: 3600, comprar: 1700, leiloar: 1700, construir: 1100, seguir: 700, propor: 1500 }[acao.t] || 1300 } : null;
 }
 
 const Robo = { NOMES, proxima, pensa, interessa, vale, laco, saldoDaTroca, perigo, carteira };

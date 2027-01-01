@@ -13,13 +13,14 @@ O nome é só texto, com letra própria. Nada de logotipo, arte, peças, cartas,
 
 ## 2. Regras
 - 2 a 10 participantes, pessoa ou máquina. Saldo inicial R$ 1.500. Quem começa é sorteado; a ordem é a dos lugares.
-- **Vez:** joga dois dados, anda, resolve a casa. Dados iguais: joga de novo. Três iguais seguidas: vai para o Pátio sem andar. Resolvida a casa, a vez passa sozinha: não existe botão de encerrar, porque construir, hipotecar e negociar valem a qualquer hora.
+- **Vez:** joga dois dados, anda, resolve a casa. Dados iguais: joga de novo. Três iguais seguidas: vai para o Pátio sem andar. Resolvida a casa, a vez passa sozinha: não existe botão de encerrar, porque hipotecar, vender obra e negociar valem a qualquer hora. Construir é a exceção: só na parada (ver Obras).
 - **Partida:** R$ 200 ao passar ou parar.
 - **Propriedade sem dono:** comprar pelo preço ou mandar a leilão. Não comprar é sempre leilão.
 - **A máquina recusa de verdade** (pedido dele, 01/01/2027): a chance de comprar sai da tabela `QUER` em robo.js, por nível e por laço (fecha o grupo, junta com as dela, barra o de outro, empresa parecida, ou não combina). Quanto mais difícil, mais ela junta imóvel parecido e menos gasta com o resto; cada máquina tem jeito e preferências próprios, tirados da semente. No leilão, o que não combina só interessa em 40% das vezes; com gente na disputa ela espera calada e disputa se a pessoa abrir. Medir com `node teste/compras.js` e `node teste/niveis.js`.
 - **Leilão:** participa quem está no jogo com pelo menos R$ 10 livres, inclusive quem recusou. Lance mínimo R$ 10, e sobe de R$ 10 para cima. Cada lance diz o valor total. Quem sai não volta naquele leilão. Acaba quando só resta quem deu o maior lance, quando todos saem, ou no martelo. Ninguém deu lance: fica sem dono. Quem está na frente não pode gastar o dinheiro do lance em outra coisa.
 - **Aluguel:** cobrado sozinho, sem ninguém precisar pedir, também de quem é dono e está no Pátio. Terreno sem obra com o grupo inteiro da mesma pessoa vale o dobro. Propriedade hipotecada não cobra.
-- **Obras:** só com o grupo inteiro, sem hipoteca em nenhuma das três. Por igual: só constrói na que tem menos, só vende na que tem mais. Vender devolve metade do custo. Não há limite de peças no banco.
+- **Obras** (pedido dele, 01/01/2027, 18h11: "tem que ter todas as propriedades… depois você tem que parar ali"): só com o grupo inteiro, sem hipoteca em nenhuma das três, **e só quando a pessoa para, na vez dela, em qualquer uma das três**. Aí abre a fase `obras`: ela constrói quantas couberem no bolso, uma por toque, por igual (a obra nova vai sempre na que tem menos), e toca em Pronto (`seguir`) para a vez continuar. Com os três hotéis feitos, a fase se fecha sozinha. Parar por carta também vale. Vender obra vale a qualquer hora, sempre da que tem mais, e devolve metade do custo. Não há limite de peças no banco. A máquina e a sala seguem a mesma regra; o piloto de quem caiu não constrói.
+- **Empresas e lojas Fancar valem sozinhas:** comprar, cobrar aluguel e hipotecar não dependem de ter as outras, e nelas não se constrói. O aluguel da Fancar sobe a cada loja da mesma pessoa; o das empresas é 9 vezes os dados.
 - **Hipoteca:** metade do preço; só sem obra no grupo. Resgate: metade do preço mais 10%, arredondado para cima.
 - **Negociação:** entre dois, com propriedades, dinheiro e cartas de liberação dos dois lados. Propriedade de grupo com obra não entra. Hipotecada passa hipotecada, sem custo extra. Uma proposta aberta por pessoa (a nova troca a antiga); não para o jogo; cai sozinha se deixar de ser possível ou depois de 3 voltas de mesa. Vale a qualquer hora.
 - **Pátio do Detran:** chega por Blitz, carta ou três dados iguais. Para sair: pagar R$ 50 antes de jogar, usar a carta de liberação, ou tirar dados iguais (anda com eles e não joga de novo). Na terceira tentativa sem iguais, paga R$ 50 e anda. Preso recebe aluguel normalmente.
@@ -34,13 +35,13 @@ O nome é só texto, com letra própria. Nada de logotipo, arte, peças, cartas,
 ## 3. Quem pode o quê (o erro mais grave dos jogos anteriores)
 - Toda jogada passa por `Motor.tenta(S, quem, acao, origem, ctx)` e volta `{S, erro}`. Recusou: o MESMO S e um motivo em português. `origem`: 'gente', 'maquina' ou 'mesa'.
 - `quem` tem de ser o lugar certo, e `origem` tem de bater com o tipo do lugar. Ninguém joga pela máquina, nem quem criou a sala.
-- **Jogadas da vez** (`rolar`, `pagar`, `passe`, `comprar`, `leiloar`, `ok`, `falir`) levam `tk`, a ficha da decisão que a pessoa viu. `S.tk` muda a cada decisão nova. Ficha velha é recusada. Mata toque duplo.
-- **Jogadas de qualquer hora** (`construir`, `vender`, `hipotecar`, `resgatar`, `lance`, `sair`, `propor`, `aceitar`, `recusar`, `retirar`, `desistir`) NÃO dependem da vez, da fase nem de `tk`. Cada uma leva o que a pessoa viu: o nível da obra (`de`), o número do leilão e o valor, o número da proposta. O erro do jogo anterior foi uma jogada fora da vez que só existia por 1 segundo: aqui elas estão sempre na tela e sempre valem.
+- **Jogadas da vez** (`rolar`, `pagar`, `passe`, `comprar`, `leiloar`, `ok`, `construir`, `seguir`, `falir`) levam `tk`, a ficha da decisão que a pessoa viu. `S.tk` muda a cada decisão nova. Ficha velha é recusada. Mata toque duplo.
+- **Jogadas de qualquer hora** (`vender`, `hipotecar`, `resgatar`, `lance`, `sair`, `propor`, `aceitar`, `recusar`, `retirar`, `desistir`) NÃO dependem da vez, da fase nem de `tk`. Cada uma leva o que a pessoa viu: o nível da obra (`de`), o número do leilão e o valor, o número da proposta. O erro do jogo anterior foi uma jogada fora da vez que só existia por 1 segundo: aqui elas estão sempre na tela e sempre valem.
 - Jogada recusada sempre aparece para quem jogou, com o motivo. Nunca some calada (menos a repetida do toque duplo).
 
 ## 4. Estado S (JSON puro)
 `{f, v, semente, rnd, op, eq:[{nome,cor,peca,tipo,era?,piloto?}], saldo, pos, preso, passes, vivo, saiu, dono[60], obra[60], hip[60], monte, mi, ini, rod, tn, vez, rep, duplas, tk, fase, dados, soma, carta, dividas, cont, leilao, nl, prop, np, ev, evn, jogado, ag, ultima, fim, est}`
-Fases: `rolar`, `comprar`, `leilao`, `carta`, `divida`, `fim`.
+Fases: `rolar`, `comprar`, `leilao`, `carta`, `obras`, `divida`, `fim`.
 `ev`: últimos acontecimentos numerados, para a tela animar e para o histórico.
 
 ## 5. Modos
@@ -53,8 +54,13 @@ Em todos: regra clássica ou rápida, e até sobrar um ou com tempo.
 - Base: a do Perfil do Lago (dono, guardião, mandato, `Sala.passo`), sem a parte de páginas antigas.
 - **Ligação firme:** para assumir a mesa (4 s) ou voltar a mandar (3 s) conta só o tempo em que a ligação deu prova; cada silêncio vale no máximo 2 s. Página escondida nunca desiste de esperar a mesa nova. Testar com `node teste/mundo/pisca.js`.
 - **Pedido com número:** cada aparelho anuncia um pedido por vez, `a = {n, g, t, ...}`, com `n` sempre maior. O guardião processa cada `n` uma vez só e anota em `P.feito[id] = {n, e}` (`e` = motivo da recusa, ou ''). O aparelho repete o pedido até ver a resposta. Pedido feito sobrevive à troca de guardião, porque `feito` anda junto com a mesa.
+- **Raiz da sala:** `donos-da-rua/v2/`. Mudou a regra, mudou a raiz: uma página velha aberta num celular não entra na mesma sala que a nova.
 - **Martelo:** só quem está com a mesa bate, 15 s depois do último lance (25 s sem lance nenhum).
 - **Quem caiu:** depois de 60 s parado só por causa dele, a máquina joga no lugar (piloto), sem negociar nem construir. Voltou, o lugar é dele.
 
 ## 7. Tela
+**Ritmo** (pedido dele, 18h09 a 18h13: dar tempo de ler): cada acontecimento tem um tempo de leitura (`RITMO` e `leitura` em jogo.js); a máquina espera a cena acabar antes de jogar. Medir com `node teste/ritmo.js`. A duração mostrada na abertura sai da tabela `DURA`.
+**Cartinhas:** cada propriedade é uma cartinha com a cor, o aluguel de agora e a obra (`cartinha`, `leque`, `gTitulos`); tocar abre a carta inteira (`gCasa`), com a tabela de aluguel, o que falta para construir e os botões de construir, vender, hipotecar e resgatar.
+**Negociar:** três passos (com quem, o que você recebe, o que você entrega), com o que falta para você em destaque e o resumo do que muda (`gNegociar`, `gMonta`, `efeitoDaTroca`).
+**Lojas Fancar:** logo da Fancar na cor dela e, embaixo, o nome da montadora numa faixa na cor da marca (`MARCA` em arte.js), com a letra do jogo. Nunca a logo da montadora.
 Tabuleiro limpo, colorido, letra legível, sem cenário, em 3D: tem espessura, sombra, placa e monte de cartas em relevo, peças, casinhas e hotéis. Perto da peça da vez durante a jogada. **Ver o tabuleiro** abre a tela cheia: inteiro, girar e inclinar arrastando, tocar numa casa para chegar perto e de novo para a ficha, dois dedos para aproximar, girar e levar, e os mesmos comandos em botões. Nada da partida tira a pessoa da vista que ela escolheu (na tela normal, a mesa espera 9 s). A conta da vista (`criaVista` em mesa.js) é uma só para o 3D e para o plano. Dinheiro em cartão, com notinhas voando no aluguel. Sem WebGL, cai para o plano sozinho. Toda informação do tabuleiro existe também em texto.
