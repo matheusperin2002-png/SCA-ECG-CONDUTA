@@ -15,7 +15,7 @@ const falha = m => { falhas.push(m); if (falhas.length < 20) console.log('FALHA'
 /* ---------- a tabela da ESPEC ---------- */
 function permitidos(S, t) {
   const o = S.oral;
-  const donosFicha = S.eq.map((_, i) => i).filter(i => S.fichas[i] > 0 && i !== S.vez && i !== S.med);
+  const donosFicha = S.eq.map((_, i) => i).filter(i => S.fichas[i] > 0 && i !== S.med);
   const aberto = S.carta ? S.carta.abertas.length : 0;
   const vez = o ? S.med : S.vez;
   const T = {
@@ -86,7 +86,7 @@ function tenta(S, quem, a, origem, esperaValer, nota, c = ctx) {
 for (const S of mesas) {
   const livre = Array.from({ length: 20 }, (_, i) => i + 1).find(x => !S.carta || !S.carta.abertas.includes(x));
   const outro = (S.vez + 1) % S.eq.length;
-  const ficha = S.eq.map((_, i) => i).find(i => S.fichas[i] > 0 && i !== S.vez && i !== S.med);
+  const ficha = S.eq.map((_, i) => i).find(i => S.fichas[i] > 0 && i !== S.med);
   const boa = t => ({ t, n: livre, texto: 'qualquer coisa', certo: false, alvo: outro, de: ficha });
   for (const t of M.ACOES) {
     const dono = permitidos(S, t);
@@ -110,7 +110,7 @@ for (const S of mesas) {
   ruim('palpite', [{ texto: '' }, { texto: '   ' }, { texto: null }, { texto: 7 }, { texto: 'a'.repeat(61) }, { texto: { a: 1 } }]);
   ruim('julgar', [{ certo: 1 }, { certo: 'true' }, { certo: undefined }]);
   ruim('escolher', [{ alvo: S.vez }, { alvo: -1 }, { alvo: S.eq.length }, { alvo: '1' }, { alvo: undefined }]);
-  if (S.oral) ruim('ficha', [{ de: S.vez }, { de: S.med }, { de: undefined }, { de: 99 }]);
+  if (S.oral) ruim('ficha', [{ de: S.fichas.indexOf(0) }, { de: S.med }, { de: undefined }, { de: 99 }]);
   for (const a of [null, undefined, 'sortear', 5, {}, { t: 5, v: S.v }, { t: 'fim', v: S.v }, { t: '__proto__', v: S.v }, { t: 'constructor', v: S.v }]) for (let q = 0; q < S.eq.length; q++) tenta(S, q, a, S.eq[q].tipo, false, 'ação sem sentido');
   // origem 'mesa' (o piloto de quem saiu): só assumir com mudo e devolver, sem assento nenhum, e só com a rede confirmando
   for (let quem = -1; quem < S.eq.length; quem++) {

@@ -236,8 +236,10 @@ const Sala = {
     let N = P;
     const aVista = P.assentos.map((id, i) => id && (id === o.id || o.pares.some(p => p.id === id && !p.fora)) ? i : -1).filter(i => i >= 0);
     for (const i of aVista) if (N.S.eq[i].era === 'gente') N = Sala.mesa(N, o.id, 'devolver', i, aVista, ctx);
-    if (o.minha) N = Sala.recebe(N, o.id, o.minha, ctx);
-    for (const p of o.pares) if (p.a) N = Sala.recebe(N, p.id, p.a, ctx);
+    const vozes = [[o.id, o.minha], ...o.pares.map(p => [p.id, p.a])].filter(x => x[1]);
+    N = Sala.chama(N, vozes, ctx);                             // ficha e número no mesmo instante: a ficha vem antes
+    for (const [id, a] of vozes) if (a.t !== 'ficha') N = Sala.recebe(N, id, a, ctx);
+    N = Sala.chama(N, vozes, ctx);
     const i = Sala.esperado(N.S);
     if (i >= 0 && N.S.eq[i].tipo === 'gente' && o.sumidos[i] && o.agora - o.sumidos[i] >= TEMPOS.PILOTO && !aVista.includes(i)) N = Sala.mesa(N, o.id, 'assumir', i, [i], ctx);
     return N;
@@ -341,10 +343,27 @@ const Sala = {
     if (quem < 0) return P;
     if (a.quem !== undefined && a.quem !== quem) return P;     // mensagem que diz ser de outro assento
     if (!M.ACOES.includes(a.t)) return P;                      // assumir e devolver nunca chegam por aqui
-    const limpa = { t: a.t, v: a.v };
+    // o pedido da ficha azul fica de pé enquanto a carta é a mesma: a mesa pode ter andado desde que a pessoa tocou
+    const dePe = a.t === 'ficha' && a.c === P.S.sorteadas && Number.isInteger(a.v) && a.v <= P.S.v;
+    const limpa = { t: a.t, v: dePe ? P.S.v : a.v };
     for (const k of ['n', 'alvo', 'texto', 'certo']) if (a[k] !== undefined) limpa[k] = a[k];
     const S = M.aplica(P.S, quem, limpa, 'gente', ctx);
     return S === P.S ? P : { ...P, S };
+  },
+
+  // Ficha azul: chegou a hora (logo antes de um número) e há pedido de pé? Ele entra já, antes que alguém escolha.
+  // vozes = [[aparelho, o que ele quer fazer]]. De vários, vale quem pediu primeiro (d); no empate, quem joga antes.
+  chama(P, vozes, ctx) {
+    if (!P || !P.S || P.S.fase !== 'numero') return P;
+    const n = P.S.eq.length;
+    const desde = a => Number.isInteger(a.d) ? a.d : Infinity;
+    const fila = vozes.filter(([, a]) => a && typeof a === 'object' && a.t === 'ficha').map(([id, a]) => ({ id, a, d: desde(a), longe: (Sala.assento(P, id) - P.S.vez + n) % n }))
+      .sort((x, y) => (x.d === y.d ? 0 : x.d - y.d) || x.longe - y.longe);
+    for (const x of fila) {
+      const N = Sala.recebe(P, x.id, x.a, ctx);
+      if (N !== P) return N;
+    }
+    return P;
   },
 
   // Jogada decidida pelo robô, no aparelho do guardião.

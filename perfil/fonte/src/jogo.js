@@ -180,6 +180,8 @@ let travaIni = 0;
 let travaAte = 0;
 let travaRelogio = 0;
 let toqueEm = 0;                                               // último toque aceito neste aparelho
+let fichaDesde = 0;                                            // desde quando o botão da ficha azul está parado no mesmo lugar, no alto da tela
+let rolouEm = 0;                                               // última vez que a tela voltou sozinha para o alto
 let travaMinha = false;                                        // a tela mudou por um toque daqui, e não por outro aparelho ou pela máquina
 function trava() {
   travaIni = Date.now();
@@ -234,10 +236,43 @@ function joga(a, vista = S && S.v) {
   }
   const antes = S;
   if (modo === 'mesa') pilha = pilha.concat(antes).slice(-40);
-  S = M.aplica(S, quem, acao, 'gente', ctx);
+  S = comFicha(M.aplica(S, quem, acao, 'gente', ctx));
   mudou(antes);
   salva();
   desenha();
+}
+
+/* ---------- a ficha azul, a qualquer hora ---------- */
+// Cada um no seu celular ou contra a máquina: o toque vira um pedido, que fica de pé neste aparelho e vale assim que a mesa chega
+// a um número (Sala.chama, na mão de quem está com ela). Assim ninguém precisa acertar o instante entre um palpite e o número seguinte,
+// e quem está voltando para a sala já pode pedir: o pedido sai quando a mesa chegar.
+
+let pedido = null;                                             // {s, c, n, d, em}: partida, carta, quantas fichas eu tinha, desde qual versão, e a hora do toque
+const assentoDeGente = () => { const eu = meuAssento(); return eu >= 0 && S.eq[eu].tipo === 'gente' ? eu : -1; };
+const possoPedir = () => modo !== 'mesa' && assentoDeGente() >= 0 && M.podePedir(S).includes(meuAssento());
+// O que este aparelho quer fazer agora: a jogada que saiu ou, sem ela, o pedido, sempre com a versão que está na tela
+// (quem está com uma página de antes só o aceita assim).
+const minhaVoz = () => minhaAcao || (pedido && S && P && !voltando() ? { t: 'ficha', v: S.v, g: P.g, m: P.m, c: pedido.c, d: pedido.d } : null);
+const vozes = () => [[meuId, minhaVoz()], ...naMesa().map(p => [p.id, p.a])];
+function pede() {
+  if (!S || tela !== 'jogo' || !abaVale() || pedido || !possoPedir()) return;
+  const antes = S;
+  pedido = { s: S.semente, c: S.sorteadas, n: S.fichas[meuAssento()], d: S.v, em: Date.now() };
+  if (modo === 'solo') { S = comFicha(S); if (S !== antes) { mudou(antes); salva(); } }
+  else if (guardo()) trocaP(Sala.chama(P, vozes(), ctx));
+  if (modo === 'rede') anuncia();
+  desenha();
+}
+// contra a máquina: a mesa chegou a um número com o meu pedido de pé
+function comFicha(N) {
+  return modo === 'solo' && pedido && pedido.s === N.semente && pedido.c === N.sorteadas ? M.aplica(N, 0, { t: 'ficha', v: N.v }, 'gente', ctx) : N;
+}
+// A mesa andou: o pedido segue de pé se ainda é a mesma carta e a ficha continua comigo.
+function revePedido() {
+  const eu = meuAssento();
+  if (!pedido) return;
+  if (eu < 0 || pedido.s !== S.semente || pedido.c !== S.sorteadas || S.fichas[eu] < pedido.n || !M.podePedir(S).includes(eu)) pedido = null;
+  else pedido.n = S.fichas[eu];
 }
 
 /* ---------- jogadas da máquina ---------- */
@@ -261,7 +296,7 @@ function rodaMaquina() {
   paraMaquina();
   if (modo === 'rede') { trocaP(Sala.maquina(P, jogada, ctx)); return; }
   const antes = S;
-  S = M.aplica(S, jogada.quem, jogada.acao, 'maquina', ctx);
+  S = comFicha(M.aplica(S, jogada.quem, jogada.acao, 'maquina', ctx));
   if (S !== antes) { mudou(antes); salva(); }
   desenha();
 }
@@ -279,6 +314,7 @@ function mudou(antes) {
   if (ui.dlg && ui.dlg.t === 'dicas' && !S.carta) ui.dlg = null;
   if (S.fase === 'fim') ui.dlg = null;
   ui.erro = '';
+  revePedido();
   // Só trocou gente por máquina (ou o contrário): o texto do campo fica. A jogada que já saiu só segue valendo se foi uma troca só,
   // e no lugar de outra pessoa; se quem saiu e voltou fui eu, toco de novo.
   const semTipos = E => JSON.stringify({ ...E, v: 0, eq: 0 });
@@ -299,7 +335,7 @@ function mudou(antes) {
   else if (S.fase === 'fimRodada' || S.fase === 'fimBonus') { if (!antes || antes.fase !== S.fase) { som(e && e.t === 'acertou' ? 'acertou' : 'errou'); vibra(60); } }
   else if (modo !== 'mesa' && eu >= 0 && S.vez === eu && S.fase === 'numero' && (!antes || antes.vez !== eu || antes.fase !== 'numero')) { som('vez'); vibra([70, 50, 70]); }
   else if (e && (e.t === 'dica' || e.t === 'instrucao') && antes && usadasDe(antes) !== usadasDe(S)) som('colhe');
-  else if (e && e.t === 'errou') som('errou');
+  else if (e && (e.t === 'errou' || (e.t === 'ficha' && e.antes && e.antes.t === 'errou'))) som('errou');
 }
 const usadasDe = E => E.carta ? E.carta.abertas.length : 0;
 
@@ -440,7 +476,7 @@ function presenca() {
   const E = euNaMesa();
   const R = oQueVejo();
   return { j: cod, id: meuId, nm: nome, h: souDono ? 1 : null, t: entrouEm, x: P ? Sala.chave(P) : null, o: Sala.ouve(E, R), s: voltando() ? 1 : null,
-    fora: eDaVista() ? null : 1, a: minhaAcao, f: Sala.contaSumidos(sumiuEm, R.agora), mx: MAX, ...(Sala.publica(E, R) ? Sala.embrulha(P, pares) : { P: null, G: null, T: null }) };
+    fora: eDaVista() ? null : 1, a: minhaVoz(), f: Sala.contaSumidos(sumiuEm, R.agora), mx: MAX, ...(Sala.publica(E, R) ? Sala.embrulha(P, pares) : { P: null, G: null, T: null }) };
 }
 const resumo = p => JSON.stringify([p.x, p.o, p.s, p.fora, p.a, p.f, !!p.P, !!p.G, !!p.T, p.P && p.P.aviso ? [p.P.m, p.P.assentos] : 0, p.G && p.G.aviso8 ? [p.G.m, p.G.assentos] : 0]);
 const foraDoAr = i => modo === 'rede' && !!P && !!P.assentos && sumiuEm.has(P.assentos[i]);
@@ -456,6 +492,7 @@ const ausentes = () => P && P.assentos ? P.assentos.map((id, i) => foraDoAr(i) &
 
 // Troca a mesa daqui. Só quem está com ela troca, e nunca por uma que não saiu das regras.
 function trocaP(N) {
+  if (N !== P && N.S && guardo()) N = Sala.chama(N, vozes(), ctx);   // chegou a um número com ficha azul pedida: entra na mesma jogada
   if (N === P || !guardo()) { desenha(); return; }
   const antes = S;
   P = Sala.sobe(P, N);
@@ -487,7 +524,7 @@ function adota(N) {
   }
   if (mesma) { if (minhaAcao && minhaAcao.g === P.g && minhaAcao.v === S.v) minhaAcao = { ...minhaAcao, m: P.m }; }      // a jogada em trânsito segue valendo
   else if (S) mudou(antes && antes.semente === S.semente ? antes : null);
-  else { minhaAcao = null; rascunho = null; if (antes) { ui = uiNova(); desfazTabuleiro(); } }      // a mesa voltou para a sala de espera
+  else { minhaAcao = null; pedido = null; rascunho = null; if (antes) { ui = uiNova(); desfazTabuleiro(); } }      // a mesa voltou para a sala de espera
   if (tela === 'sala' || tela === 'jogo') tela = S ? 'jogo' : 'sala';
   if (S && !mesma && ui.palco === 'ver') posicionaTabuleiro();
   salva();
@@ -506,12 +543,12 @@ function processa() {
   if (guardando) {
     // o relógio de quem pega a mesa na espera começa agora: quem estava sumindo ganha o tempo inteiro
     if (!guardava && !P.S && P.gente.some(g => g.fora)) trocaP({ ...P, gente: P.gente.map(g => g.fora ? { ...g, fora: Date.now() } : g) });
-    const o = { id: meuId, nome, t: entrouEm, minha: minhaAcao, pares: P.S ? naMesa() : pares, sumidos: (P.assentos || []).map(id => sumiuEm.get(id) || 0), agora: Date.now(), ligado: P.gente.length < 2 ? ligado : !!ligacao.prova() };
+    const o = { id: meuId, nome, t: entrouEm, minha: minhaVoz(), pares: P.S ? naMesa() : pares, sumidos: (P.assentos || []).map(id => sumiuEm.get(id) || 0), agora: Date.now(), ligado: P.gente.length < 2 ? ligado : !!ligacao.prova() };
     const N = Sala.trabalha(P, o, ctx);
     if (N !== P) { trocaP(N); if (modo !== 'rede') return; }
   }
   if (resumo(presenca()) !== dito) anuncia();
-  const cara = JSON.stringify([P && Sala.chave(P), papel.sinc > 0, guardo(), ligado, minhaAcao, [...sumiuEm.keys()], ausentes(), souDono && pares.map(p => [p.id, p.nm, p.fora]), Date.now() - entrouEm > 9000, Date.now() - entrouEm > 5000]);
+  const cara = JSON.stringify([P && Sala.chave(P), papel.sinc > 0, guardo(), ligado, minhaAcao, !!pedido, [...sumiuEm.keys()], ausentes(), souDono && pares.map(p => [p.id, p.nm, p.fora]), Date.now() - entrouEm > 9000, Date.now() - entrouEm > 5000]);
   if (cara !== desenhado) { desenhado = cara; desenha(); }
 }
 // O que chega da rede só vai para a tela se tiver a forma esperada (números são números, textos são textos).
@@ -543,7 +580,7 @@ function marcaCodigo(c) {
   try { history.replaceState(history.state, '', enderecoBase() + (c ? '#' + c : '')); } catch { /* quadro sem histórico */ }
 }
 function saiDaRede(apaga) {
-  cod = ''; P = null; S = null; souDono = false; idDono = ''; papel = papelNovo(); minhaAcao = null; rascunho = null; pares = [];
+  cod = ''; P = null; S = null; souDono = false; idDono = ''; papel = papelNovo(); minhaAcao = null; pedido = null; rascunho = null; pares = [];
   donosDeId.clear(); sumiuEm.clear(); soAssistem.clear(); clearInterval(relogio); guardando = false; dito = ''; desenhado = '';
   anuncia();
   if (apaga) guarda.poe('rede', null);
@@ -552,7 +589,7 @@ function saiDaRede(apaga) {
 }
 // volta = o que estava guardado neste aparelho, quando ele retoma uma sala: a mesa guardada pode estar velha, e primeiro se escuta
 function entraNaRede(c, dono, volta) {
-  modo = 'rede'; cod = c; souDono = dono; minhaAcao = null; rascunho = null; pares = []; pilha = [];
+  modo = 'rede'; cod = c; souDono = dono; minhaAcao = null; pedido = null; rascunho = null; pares = []; pilha = [];
   tomaAba();
   donosDeId.clear(); sumiuEm.clear();
   entrouEm = Date.now();
@@ -646,6 +683,7 @@ function desenha() {
   if (nova || fundo !== fundoAntes) soltaResposta();
   const telas = { inicio: tInicio, mesa: tMesa, solo: tSolo, rede: tRede, foraDaRede: tForaDaRede, sala: tSala, outraAba: tOutraAba, jogo: tJogo, regras: tRegras };
   pinta($('#topo'), tela === 'jogo' && S && !semCarta() ? topoDoJogo() : '');
+  fichaDesde = $('#topo [data-a=ficha]') ? fichaDesde || Date.now() : 0;
   // aviso que nasce ou some empurra a tela: o dedo que já vinha não pode cair em outro botão
   if (pinta($('#avisos'), avisos())) trava();
   const naSala = tela === 'sala' && P ? P.gente.length + (souDono && !mando() ? 100 : 0) : 0;
@@ -656,7 +694,7 @@ function desenha() {
   desenhaPalco();
   if (nova) {
     cenaAntes = cena;
-    if (fundo !== fundoAntes && !ui.dlg) { try { scrollTo(0, 0); } catch { /* sem rolagem */ } }
+    if (fundo !== fundoAntes && !ui.dlg) { if (window.scrollY > 4) rolouEm = Date.now(); try { scrollTo(0, 0); } catch { /* sem rolagem */ } }
     const foco = ui.dlg ? $('.folha') : ui.palco ? $('#palco-baixo') : $('#tela');
     if (foco && !foco.contains(document.activeElement)) foco.focus({ preventScroll: true });
   }
@@ -789,7 +827,19 @@ function topoDoJogo() {
   const daVez = ['numero', 'escolha', 'perdeu', 'palpite', 'palpiteFicha', 'julga', 'bonusNumero', 'bonusJulga'].includes(S.fase) ? agindo() : -1;
   const n = S.eq.length;
   const cols = n < 5 ? n : n < 7 ? 3 : n < 9 ? 4 : 5;          // de 7 a 10: duas linhas mais baixas, de quatro ou de cinco
-  return barra + `<ul class="placar${n > 6 ? ' muitos' : ''}${n > 8 ? ' dez' : ''}" style="--cols:${cols}" aria-label="Posições no tabuleiro de ${S.casas} casas">${S.eq.map((e, i) => `<li class="${i === daVez ? 'vez' : ''}${souDono && foraDoAr(i) ? ' fora' : ''}${S.fichas[i] ? ' comficha' : ''}">${Arte.peao(i)}<b><em>casa</em> ${S.pos[i]}</b>${S.fichas[i] ? `<i class="azul" aria-label="${S.fichas[i]} ${plural(S.fichas[i], 'ficha azul', 'fichas azuis')}">${S.fichas[i] > 1 ? S.fichas[i] : ''}</i>` : ''}<span${n > 6 && (n > 8 ? /\S{9}/ : /\S{13}/).test(e.nome) ? ' class="fino"' : ''}>${nm(i)}</span>${souDono && foraDoAr(i) ? '<small class="sumiu">fora</small>' : ''}</li>`).join('')}</ul>`;
+  return barra + `<ul class="placar${n > 6 ? ' muitos' : ''}${n > 8 ? ' dez' : ''}" style="--cols:${cols}" aria-label="Posições no tabuleiro de ${S.casas} casas">${S.eq.map((e, i) => `<li class="${i === daVez ? 'vez' : ''}${souDono && foraDoAr(i) ? ' fora' : ''}${S.fichas[i] ? ' comficha' : ''}">${Arte.peao(i)}<b><em>casa</em> ${S.pos[i]}</b>${S.fichas[i] ? `<i class="azul" aria-label="${S.fichas[i]} ${plural(S.fichas[i], 'ficha azul', 'fichas azuis')}">${S.fichas[i] > 1 ? S.fichas[i] : ''}</i>` : ''}<span${n > 6 && (n > 8 ? /\S{9}/ : /\S{13}/).test(e.nome) ? ' class="fino"' : ''}>${nm(i)}</span>${souDono && foraDoAr(i) ? '<small class="sumiu">fora</small>' : ''}</li>`).join('')}</ul>` + faixaDaFicha();
+}
+
+// A ficha azul de quem está com este aparelho, logo abaixo do placar. O lugar não muda durante a rodada inteira, e o botão vale a qualquer hora.
+function faixaDaFicha() {
+  const eu = assentoDeGente();
+  if (modo === 'mesa' || eu < 0 || !(S.fichas[eu] > 0) || S.bonus || !S.carta || ['sorteio', 'fimRodada', 'fimBonus', 'fim'].includes(S.fase)) return '';
+  const nota = t => `<p class="ficha-azul"><i class="azul" aria-hidden="true"></i><span>${t}</span></p>`;
+  if (eu === S.med) return nota('Sua ficha azul fica guardada: quem faz a mediação não palpita.');
+  if (pedido) return `<div class="ficha-azul pedida" role="status"><i class="azul" aria-hidden="true"></i><span><b>Pedido feito.</b> ${usadasDe(S) ? 'Seu palpite entra antes do próximo número.' : 'Seu palpite entra depois da primeira dica.'}</span><button type="button" data-a="ficha-nao">Desistir</button></div>`;
+  if (S.fase === 'palpite' && S.vez === eu) return nota('Este palpite não gasta a sua ficha azul.');
+  if (!possoPedir()) return nota('Sua ficha azul fica guardada para a próxima rodada.');
+  return '<button type="button" class="b azulada ficha-azul" data-a="ficha"><i class="azul" aria-hidden="true"></i><span>Dar um palpite com a ficha azul</span></button>';
 }
 
 function avisos() {
@@ -846,7 +896,7 @@ function cartaoAberto() {
   const texto = {
     perca: S.bonus ? 'O bônus acaba aqui.' : `Sem palpite agora. A vez de ${nm(quem)} termina aqui.`,
     avance: m ? andouTxt(m) : '', volte: m ? andouTxt(m) : '',
-    ficha: `Uma ficha azul para ${nm(quem)}: um palpite extra, logo antes da vez de outra pessoa.`,
+    ficha: `Uma ficha azul para ${nm(quem)}: um palpite extra, quando quiser.`,
     outroAvanca: m ? andouTxt(m) : passou ? '' : `A escolha é de ${nm(quem)}.`, outroVolta: m ? andouTxt(m) : passou ? '' : `A escolha é de ${nm(quem)}.`,
   }[item.i];
   return `<article class="cartao especial">${faixa(c, `<span>Número ${n}</span>`)}<div class="instrucao">${item.i === 'ficha' ? '<i class="azul grande" aria-hidden="true"></i>' : Arte.gomo}<div><h2>${INSTRUCAO[item.i](item.n)}</h2><p>${texto}</p></div></div></article>`;
@@ -861,7 +911,7 @@ function valor() {
   return `<p class="valor"><span>${falta ? `Acertar com ${k} ${plural(k, 'número', 'números')}` : 'Acertar agora'} vale <b>${premio}</b></span><span class="quantos">${n} de ${max} abertos</span></p>`;
 }
 function ultimoLance() {
-  const e = S.evento;
+  const e = S.evento && S.evento.t === 'ficha' ? S.evento.antes : S.evento;
   if (!e) return '';
   let t = '';
   const de = `${e.ficha ? 'Ficha azul' : 'Palpite'} de ${nm(e.quem)}`;
@@ -982,9 +1032,8 @@ function fNumero() {
     const usar = modo === 'mesa' && fichas.length ? `<div class="fichas${fichas.length > 3 ? ' muitos' : ''}"><span>Ficha azul, antes deste número:</span>${fichas.map(i => `<button type="button" class="b azulada" data-a="ficha" data-x="${i}">Palpite de ${nm(i)}</button>`).join('')}</div>` : '';
     return faixa(c) + ultimoLance() + `<div class="chamada"><h1>${titulo}</h1><p>${guia}</p></div>${valor()}${minhaAcao ? enviando : usar + pomar()}${respostaCoberta()}${pe()}`;
   }
-  const comFicha = modo !== 'mesa' && fichas.includes(eu) && posso('ficha');
   return ultimoLance() + cartaoAberto() + valor()
-    + `<div class="acoes">${espera(`Vez de ${nm(S.vez)} escolher um número.`)}${minhaAcao ? enviando : comFicha ? '<button type="button" class="b azulada" data-a="ficha">Usar a ficha azul e dar um palpite agora</button>' : ''}</div>${respostaCoberta()}${ditos()}${anteriores()}`;
+    + `<div class="acoes">${espera(`Vez de ${nm(S.vez)} escolher um número.`)}</div>${respostaCoberta()}${ditos()}${anteriores()}`;
 }
 // dicas abertas antes da que está no cartão grande
 function anteriores() {
@@ -1009,7 +1058,7 @@ function fPalpite() {
   const ficha = S.fase === 'palpiteFicha';
   const quem = ficha ? S.fichaDe : S.vez;
   const c = cartaDe(S.carta.id);
-  const aviso = ficha ? `<p class="lance azul-txt">Ficha azul de ${nm(quem)}.</p>` : '';
+  const aviso = ficha ? ultimoLance() + `<p class="lance azul-txt">Ficha azul de ${nm(quem)}.</p>` : '';
   if (modo === 'mesa') {
     return aviso + cartaoAberto() + `<div class="chamada"><h1>Palpite de ${nm(quem)}</h1></div>${julgarOral()}${valor()}${respostaCoberta()}${pe()}`;
   }
@@ -1103,7 +1152,7 @@ function tRegras() {
   <li><b>Perca a vez.</b> Sem palpite agora.</li>
   <li><b>Avance</b> ou <b>volte</b> de 1 a 5 casas. O palpite continua valendo.</li>
   <li><b>Alguém avança</b> ou <b>alguém volta.</b> Quem abriu escolhe outro participante.</li>
-  <li><b>Palpite a qualquer hora.</b> Ganha uma ficha azul: um palpite extra, logo antes de outra pessoa escolher um número. Usou, certo ou errado, a ficha volta para a caixa. Só existem 5, e quem está na mediação não usa.</li></ul>
+  <li><b>Palpite a qualquer hora.</b> Ganha uma ficha azul: um palpite extra, em qualquer momento da rodada. Peça quando quiser, e o palpite entra antes do próximo número, seu ou de outra pessoa. Usou, certo ou errado, a ficha volta para a caixa. Só existem 5, e quem está na mediação não usa.</li></ul>
   <h2>O que entra em cada categoria</h2><ul>
   <li><b>Pessoa.</b> Gente, personagem, dupla, banda, equipe e profissão.</li>
   <li><b>Lugar.</b> Onde dá para estar ou ir, de verdade ou numa história.</li>
@@ -1350,7 +1399,8 @@ const TOQUES = {
 
   sortear() { joga({ t: 'sortear' }); },
   numero(x) { joga({ t: 'numero', n: +x }); },
-  ficha(x) { joga(modo === 'mesa' ? { t: 'ficha', de: +x } : { t: 'ficha' }); },
+  ficha(x) { if (modo === 'mesa') joga({ t: 'ficha', de: +x }); else pede(); },
+  'ficha-nao'() { if (!pedido || Date.now() - pedido.em < TRAVA) return; pedido = null; if (modo === 'rede') anuncia(); desenha(); },      // o segundo toque de quem bateu duas vezes não desfaz o pedido
   escolher(x) { joga({ t: 'escolher', alvo: +x }); },
   ok() { joga({ t: 'ok' }); },
   passar() { joga({ t: 'passar' }); },
@@ -1393,7 +1443,9 @@ document.addEventListener('click', e => {
   if (!Object.prototype.hasOwnProperty.call(TOQUES, a)) return;
   // menu e tabuleiro não mudam de lugar: se foi outro (ou a máquina) quem mexeu na mesa, eles respondem na hora
   const semTrava = (a === 'menu' || a === 'palco') && !travaMinha;
-  if (!semTrava && travado()) return;
+  // o botão da ficha azul também não: se já estava parado ali, o toque vale mesmo com a mesa andando por baixo
+  const jaEstavaAli = a === 'ficha' && fichaDesde && Date.now() - Math.max(fichaDesde, rolouEm) >= TRAVA;
+  if (!semTrava && !jaEstavaAli && travado()) return;
   toqueEm = Date.now();
   TOQUES[a](b.dataset.x, b);
   if (mexeNaTela.has(a) && !(document.activeElement && document.activeElement.closest('[data-a]'))) {      // a tela foi refeita: devolve o foco ao mesmo botão

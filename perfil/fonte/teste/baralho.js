@@ -46,6 +46,8 @@ async function comeca(pasta, modo, n, guardado = {}) {
 }
 
 /* ---------- a) partida guardada ---------- */
+// o que mudou de propósito entre as páginas: os textos e o botão da ficha azul
+const semFicha = x => x.replace('logo antes da vez de outra pessoa', 'quando quiser').replace(/Usar a ficha azul e dar um palpite agora|Dar um palpite com a ficha azul|Este palpite não gasta a sua ficha azul\.|Sua ficha azul fica guardada: quem faz a mediação não palpita\./g, '').replace(/\s+/g, ' ');
 async function guardadas() {
   const fases = {};
   for (const modo of ['mesa', 'solo']) for (const n of [2, 4, 8]) for (const passos of [1, 2, 3, 4, 7, 12, 23, 41]) {
@@ -53,7 +55,7 @@ async function guardadas() {
     for (let k = 0; k < passos && est(p).fase !== 'fim'; k++) await anda(p, modo);
     const antes = JSON.stringify(est(p)), texto = p.texto(), dica = p.d.querySelector('#tela').textContent, onde = `antiga > nova, ${modo} com ${n}, ${est(p).fase}`; fases[est(p).fase] = 1;
     p = await p.recarrega({ pasta: N }); await p.toca(`[data-a=continua][data-x=${modo}]`);
-    ok(JSON.stringify(est(p)) === antes && p.texto() === texto && p.d.querySelector('#tela').textContent === dica, () => `${onde}: não voltou igual\n  ${texto.slice(0, 200)}\n  ${p.texto().slice(0, 200)}`);
+    ok(JSON.stringify(est(p)) === antes && semFicha(p.texto()) === semFicha(texto) && semFicha(p.d.querySelector('#tela').textContent) === semFicha(dica), () => `${onde}: não voltou igual\n  ${texto.slice(0, 200)}\n  ${p.texto().slice(0, 200)}`);
     ok(igual(est(p).monte, baralho) && !est(p).monte.some(id => novas.has(id)), onde + ': o baralho da partida mudou');
     if (modo === 'mesa' && passos === 7) { const v = est(p); await p.toca('[data-a=menu]'); await p.toca('.folha [data-a=desfaz]'); ok(est(p).v === v.v + 1 && est(p).sorteadas <= v.sorteadas && !AVISO.test(p.texto()), onde + ': o Desfazer não valeu depois da troca'); }
     if (passos === 23) { const vistos = new Set(); for (let k = 0; k < 1500 && est(p).fase !== 'fim'; k++) { await anda(p, modo); if (est(p).carta) vistos.add(est(p).carta.id); } ok(est(p).fase === 'fim' && ![...vistos].some(id => novas.has(id)), onde + ': não foi até o fim com as cartas dela');
@@ -65,7 +67,7 @@ async function guardadas() {
     let p; for (let t = 0; t < 12; t++) { p = await comeca(V, modo, 4); for (let k = 0; k < 220 && est(p).fase !== 'fim' && !(k > 4 && est(p).fase === quer); k++) await anda(p, modo); if (est(p).fase === quer) break; p.fecha(); p = null; }
     if (!p) { console.log('   não achei a fase', quer, 'em', modo); continue; }
     fases[quer] = 1; const antes = JSON.stringify(est(p)), dica = p.d.querySelector('#tela').textContent; p = await p.recarrega({ pasta: N }); await p.toca(`[data-a=continua][data-x=${modo}]`);
-    ok(JSON.stringify(est(p)) === antes && p.d.querySelector('#tela').textContent === dica, `antiga > nova, ${modo} em ${quer}: não voltou igual`); for (let k = 0; k < 8 && est(p).fase !== 'fim'; k++) await anda(p, modo);
+    ok(JSON.stringify(est(p)) === antes && semFicha(p.d.querySelector('#tela').textContent) === semFicha(dica), `antiga > nova, ${modo} em ${quer}: não voltou igual`); for (let k = 0; k < 8 && est(p).fase !== 'fim'; k++) await anda(p, modo);
     ok(JSON.stringify(est(p)) !== antes && !p.erros.length, `antiga > nova, ${modo} em ${quer}: não seguiu ${p.erros}`); p.fecha();
   }
   // o contrário: começada na nova, aberta na antiga (página guardada pelo navegador) e de volta

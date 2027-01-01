@@ -13,7 +13,7 @@ const falha = m => { falhas.push(m); if (falhas.length < 25) console.log('FALHA'
 const conta = { partidas: 0, rodadas: 0, toques: 0, repetidos: 0, recargas: 0, desfazer: 0, digitados: 0, aceitosComErro: 0, bonus: 0, fichas: 0, proibidos: 0 };
 const fasesVistas = {};
 const fasesRecarregadas = {};
-const CONTROLES = '[data-a=numero],[data-a=ficha],[data-a=escolher],[data-a=ok],[data-a=passar],[data-a=desistir],[data-a=julgar],[data-a=seguir],[data-a=sortear],#palpite,form.palpite';
+const CONTROLES = '[data-a=numero],[data-a=escolher],[data-a=ok],[data-a=passar],[data-a=desistir],[data-a=julgar],[data-a=seguir],[data-a=sortear],#palpite,form.palpite';
 
 const limpo = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function confereTela(p, modo, onde) {
@@ -31,6 +31,7 @@ function confereTela(p, modo, onde) {
   fasesVistas[modo + ' ' + S.fase] = (fasesVistas[modo + ' ' + S.fase] || 0) + 1;
   const eu = modo === 'mesa' ? S.med : 0;
   // quem não pode agir não tem controle nenhum na página, nem escondido
+  if (p.tem('#topo [data-a=ficha]') && !M.podePedir(S).includes(eu)) falha(`${onde}: ${S.fase}: botão da ficha azul em quem não pode pedir`);
   if (!M.quemAge(S).includes(eu) && p.d.querySelector(CONTROLES)) falha(`${onde}: ${S.fase}: há controle de jogada na vez de outro: ${p.d.querySelector(CONTROLES).outerHTML.slice(0, 120)}`);
   if (S.fase === 'fim') return;
   const placar = p.acha('.placar b').map(e => +e.textContent.replace(/\D/g, ''));
@@ -254,6 +255,8 @@ async function solo(g, rnd) {
       if (p.d.querySelector('input')) falha(onde + ': há campo de texto na vez da máquina');
       for (const b of [...p.d.querySelectorAll('#tela button')]) if (b.dataset.a !== 'ja' && !['olho', 'dicas'].includes(b.dataset.a) && !(b.dataset.a === 'ficha' && M.donosDeFicha(S).includes(0))) falha(`${onde}: botão ${b.dataset.a} na vez da máquina`);
       conta.proibidos++;
+      let pediu = false;                                       // a ficha azul na vez da máquina, em qualquer fase
+      if (p.tem('#topo [data-a=ficha]') && rnd() < 0.3) { await p.toca('#topo [data-a=ficha]'); conta.fichas++; pediu = true; if (p.estado().v !== v) { if (S.fase !== 'numero' || p.estado().fase !== 'palpiteFicha') falha(`${onde}: pedir a ficha em ${S.fase} mexeu na mesa`); continue; } if (!p.tem('.ficha-azul.pedida')) falha(onde + ': o pedido da ficha não aparece'); }
       if (rnd() < 0.4) { await p.toca('[data-a=ja]'); if (rnd() < 0.3) await batuca(p, rnd, onde + ' apressar'); } else {
         const t0 = p.rel.t;
         while (p.estado().v === v && p.rel.t - t0 < 12000) await p.anda(100);
@@ -262,7 +265,7 @@ async function solo(g, rnd) {
         if (S.fase === 'numero' && M.donosDeFicha(S).includes(0) && p.estado().carta && p.estado().fase !== 'palpiteFicha' && levou < 5000) falha(`${onde}: a máquina não deu tempo de usar a ficha azul (${levou} ms)`);
         if (S.evento && S.evento.t === 'errou' && levou < 1000) falha(`${onde}: o palpite da máquina sumiu depressa (${levou} ms)`);
       }
-      if (p.estado().v !== v + 1) falha(`${onde}: a máquina não jogou em ${S.fase} (v ${v} > ${p.estado().v})`);
+      if (p.estado().v !== v + 1 && !(pediu && p.estado().v === v + 2 && p.estado().fase === 'palpiteFicha')) falha(`${onde}: a máquina não jogou em ${S.fase} (v ${v} > ${p.estado().v})`);
       conta.toques++;
       continue;
     }

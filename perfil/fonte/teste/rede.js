@@ -15,7 +15,7 @@ const F = +process.env.F || 5;                                                  
 const falhas = [];
 const falha = m => { falhas.push(m); if (falhas.length < 25) console.log('FALHA', m); };
 const conta = { partidas: 0, rodadas: 0, jogadas: 0, recargasConvidado: 0, recargasDono: 0, quedas: 0, assumiu: 0, voltou: 0, forjadas: 0, simultaneos: 0, duplos: 0, saidasDono: 0, recusadas: 0, mesas: '' };
-const CONTROLES = '[data-a=numero],[data-a=ficha],[data-a=escolher],[data-a=ok],[data-a=passar],[data-a=desistir],[data-a=julgar],[data-a=seguir],[data-a=sortear],#palpite,form.palpite';
+const CONTROLES = '[data-a=numero],[data-a=escolher],[data-a=ok],[data-a=passar],[data-a=desistir],[data-a=julgar],[data-a=seguir],[data-a=sortear],#palpite,form.palpite';
 const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 async function espera(f, ms, msg) {
@@ -143,6 +143,7 @@ async function espera(f, ms, msg) {
         const p = c[i];
         if (!p || p.morto) continue;
         const E = est(p);
+        if (E && E.v === S.v && p.tem('[data-a=ficha]') && !M.podePedir(S).includes(i)) falha(`${onde}: ${nomes[i]} tem o botão da ficha azul sem poder pedir em ${S.fase}`);
         if (E && E.v === S.v && !agem.includes(i) && p.d.querySelector(CONTROLES)) falha(`${onde}: ${nomes[i]} tem controle na vez de outro: ${p.d.querySelector(CONTROLES).outerHTML.slice(0, 90)}`);
         if (E && E.v === S.v && p.assento !== undefined && p.w.PERFIL.assento() !== i) falha(onde + ': assento trocado');
         if (p.erros.length) falha(`${onde}: erro em ${nomes[i]}: ${p.erros.splice(0).join(' | ').slice(0, 300)}`);
@@ -227,6 +228,9 @@ async function espera(f, ms, msg) {
       // um aviso que nasce ou some (quem criou piscou no ar) trava a tela por mais 600 ms: os botões ficam esmaecidos e a pessoa espera
       await espera(() => !p.d.body.classList.contains('travado'), 3000, onde + ': a tela de quem está na vez não destravou');
       const trav0 = p.d.body.classList.contains('travado');
+      // ficha azul pedida no meio da jogada dos outros: entra assim que a mesa volta a um número, na mesma batida
+      const pedem = A.fase === 'numero' ? [] : M.podePedir(A).filter(k => k < ng && k !== i && A.eq[k].tipo === 'gente' && c[k] && !c[k].morto && c[k].tem('#topo [data-a=ficha]'));
+      if (pedem.length && rnd() < 0.5) { c[pedem[0]].dedo('#topo [data-a=ficha]'); conta.pedidos = (conta.pedidos || 0) + 1; await p.anda(rnd() < 0.5 ? 0 : 400); }
       if (est(c[0]).v !== A.v) continue;                       // a máquina usou a ficha azul antes
       const C = A.carta && p.w.CARTAS.find(k => k.id === A.carta.id);
       const u = A.carta ? A.carta.abertas.length : 0;
@@ -235,8 +239,9 @@ async function espera(f, ms, msg) {
       const dedo = alvo => { p.dedo(alvo); if (rnd() < 0.3) { conta.duplos++; for (const b of p.acha(CONTROLES)) if (b.dataset.a) p.dedo(b); } };
       if (A.fase === 'sorteio') dedo('[data-a=sortear]');
       else if (A.fase === 'numero') {
-        const donos = M.donosDeFicha(A).filter(k => k < ng && A.eq[k].tipo === 'gente' && c[k] && !c[k].morto);
+        const donos = M.donosDeFicha(A).filter(k => k !== A.vez && k < ng && A.eq[k].tipo === 'gente' && c[k] && !c[k].morto);
         const fr = p.acha('.fruta[data-a=numero]');
+        if (!fr.length) { falha(`${onde}: a vez é de ${nomes[i]} e não há laranja para colher: v${A.v}, no celular v${est(p).v} ${est(p).fase} vez ${est(p).vez}; ${p.texto().slice(-300)}`); break; }
         if (donos.length && rnd() < 0.5) {                     // ficha azul e número ao mesmo tempo, em dois celulares
           const q = c[donos[0]];
           if (q.tem('[data-a=ficha]')) { q.dedo('[data-a=ficha]'); if (rnd() < 0.5) dedo(fr[0]); conta.simultaneos++; } else dedo(fr[0]);
@@ -253,13 +258,13 @@ async function espera(f, ms, msg) {
         const sei = rnd() < 0.05 + u * 0.03;
         if (!sei && rnd() < 0.4) dedo(A.fase === 'bonusNumero' ? '[data-a=desistir]' : '[data-a=passar]');
         else { p.escreve('#palpite', sei ? C.r : 'nada a ver ' + passos); p.dedo('form.palpite button[type=submit]'); }
-      } else { falha(onde + ': sem o que tocar: ' + p.texto().slice(0, 200)); fez = false; }
+      } else { falha(onde + ': sem o que tocar: v' + A.v + ' agora v' + est(p).v + ' ' + est(p).fase + ' assento ' + i + ' vez ' + est(p).vez + ' pedem ' + pedem + ': ' + p.texto().slice(-400)); fez = false; }
       if (!fez) break;
       conta.jogadas++;
       if (!await espera(() => est(c[0]).v > A.v, 5000, `${onde}: a jogada de ${nomes[i]} não chegou (travado ${trav0}; avisos: ${p.d.querySelector('#avisos').textContent}; tela: ${p.texto().slice(-160)})`)) break;
       await todos(A.v + 1, 6000, onde + ': depois da jogada');
       const D = est(c[0]);
-      if (D.v > A.v + 1 && !D.eq.some(e => e.tipo === 'maquina')) falha(`${onde}: uma jogada andou ${D.v - A.v} versões`);
+      if (D.v > A.v + 1 && !D.eq.some(e => e.tipo === 'maquina') && !(D.v === A.v + 2 && D.fase === 'palpiteFicha')) falha(`${onde}: uma jogada andou ${D.v - A.v} versões`);
     }
     mau.end(true);
     /* ---------- fim ---------- */

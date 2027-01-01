@@ -152,10 +152,16 @@ const usadas = S => S.carta ? S.carta.abertas.length : 0;
 const valeAgora = S => NUMEROS - usadas(S);
 const premioBonus = abertos => 12 - 2 * abertos;               // 10, 8, 6, 4, 2
 
-// quem pode usar a ficha azul agora: tem ficha, não é a vez dele, não é o mediador, e já há número aberto
+// quem pode usar a ficha azul agora: tem ficha, não é o mediador, e já há número aberto. Vale antes de qualquer número, o dele também.
 function donosDeFicha(S) {
   if (S.fase !== 'numero' || usadas(S) < 1) return [];
-  return S.eq.map((_, i) => i).filter(i => S.fichas[i] > 0 && i !== S.vez && i !== S.med);
+  return S.eq.map((_, i) => i).filter(i => S.fichas[i] > 0 && i !== S.med);
+}
+// quem pode pedir a ficha azul, cada um no seu celular: a qualquer hora da carta, com alguém escolhendo, palpitando ou conferindo.
+// O pedido não muda a mesa. Ele espera de pé (Sala.chama, na rede) e vira palpite assim que a fase volta a ser 'numero'.
+function podePedir(S) {
+  if (S.oral || S.bonus || !S.carta || !['numero', 'escolha', 'perdeu', 'palpite', 'palpiteFicha', 'julga'].includes(S.fase) || usadas(S) >= NUMEROS) return [];
+  return S.eq.map((_, i) => i).filter(i => S.fichas[i] > 0 && i !== S.med && i !== S.fichaDe);
 }
 
 // quem toca em "Próxima rodada": nunca são dois, nunca trava
@@ -299,7 +305,8 @@ function aplica(S, quem, a, origem, ctx) {
       N.fichaDe = S.oral ? a.de : quem;
       N.fichas[N.fichaDe]--;                                   // certo ou errado, ela volta para o estoque
       N.fase = 'palpiteFicha';
-      N.evento = { t: 'ficha', quem: N.fichaDe };
+      // o palpite que acabou de errar continua contado na tela de todos: a ficha pode entrar no mesmo instante
+      N.evento = { t: 'ficha', quem: N.fichaDe, ...(S.evento && ['errou', 'passou', 'perdeu'].includes(S.evento.t) ? { antes: S.evento } : {}) };
       break;
     case 'palpite': {
       const texto = a.texto.trim();
@@ -736,7 +743,7 @@ function confere(texto, carta, ctx) {
 
 const api = {
   TAMANHOS, CATEGORIAS, NUMEROS, DICAS, TOTAL_FICHAS, MIN_PARTICIPANTES, MAX_PARTICIPANTES, MAX_TEXTO, MIN_CARTAS, MAX_BONUS, ACOES,
-  sorteador, embaralha, nova, pode, aplica, desfaz, quemAge, quemSegue, donos, donosDeFicha, depoisDe,
+  sorteador, embaralha, nova, pode, aplica, desfaz, quemAge, quemSegue, donos, donosDeFicha, podePedir, depoisDe,
   usadas, valeAgora, premioBonus, fichasLivres, cartasDoJogo, placar, curiosidades, confere, normaliza,
 };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else raiz.Motor = api;

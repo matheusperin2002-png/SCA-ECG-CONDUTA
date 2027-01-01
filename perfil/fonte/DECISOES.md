@@ -11,7 +11,9 @@ O que a ESPEC deixava em aberto, e como ficou.
 - **Casas com "?"**: uma em cada bloco de 9, em posição sorteada pela semente (5, 8 e 13 casas nos três tamanhos). Nunca na largada nem na chegada.
 - **"Cartas da virada" desligada** tira essas cartas do baralho (quem desliga não quer réveillon fora de época). Ligada, saem 1 a cada 4 enquanto houver.
 - **Empate no placar final**: mesma posição para quem parou na mesma casa; quem venceu vem sempre em primeiro.
-- **Ficha azul com 2 participantes** não é sorteada: um está na vez, o outro na mediação, e nenhum dos dois poderia usar.
+- **Ficha azul com 2 participantes** não é sorteada: só um palpita por rodada, e ele já palpita em toda vez.
+- **Ficha azul a qualquer hora (01/01, depois da primeira partida de verdade).** Antes, o botão só existia na vez de outra pessoa escolher o número, e sumia assim que ela escolhia: 1 a 3 segundos, com 0,6 s de trava de toque no começo. Quem tocava no meio de um palpite não achava botão nenhum, e quem tocava junto com o outro perdia o toque sem aviso. Agora o botão fica parado debaixo do placar a rodada inteira, e o toque vira um pedido que espera a hora (teste/ficha.js). Com 3 participantes, a vez seguinte ao palpite do outro já é a do dono da ficha; por isso ela vale também antes do próprio número.
+- **O pedido da ficha não sobe a versão da mesa.** Se subisse, o palpite que outra pessoa estivesse mandando naquele instante seria recusado como velho.
 - **Desfazer depois de abrir a carta bônus** (num celular só) devolve a mesma carta ao baralho, e ela pode sair como carta normal na rodada seguinte, com outra pessoa na mediação. Fica assim: para trocar a carta seria preciso guardar no estado que ela já foi vista e refazer o baralho de todos os estados da pilha de desfazer, e trocar sempre deixaria sortear outra carta bônus só tocando em Desfazer. Só acontece se o "Acertou" foi engano e ninguém notou na tela de pontos; nesse caso, basta a mesa pular a carta.
 - **Contra a máquina, com a pessoa na mediação**, o palpite errado da máquina passa pela fase `julga`, como manda a tabela da ESPEC.
 

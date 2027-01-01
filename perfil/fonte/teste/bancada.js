@@ -8,18 +8,19 @@ const cartas = require('../cartas/todas.json');
 const ctx = { cartas: Object.fromEntries((Array.isArray(cartas) ? cartas : cartas.cartas).map(c => [c.id, c])) };
 const F = +process.env.F || 8;
 // dist/unico com o tabuleiro falso e sem three.js, para abrir muitos celulares simulados
-const LEVE = (() => {
-  const fs = require('fs'); const dir = path.join(__dirname, 'saida', 'leve' + process.pid); fs.mkdirSync(dir, { recursive: true });
+const leve = (fonte, nome) => {
+  const fs = require('fs'); const dir = path.join(__dirname, 'saida', nome + process.pid); fs.mkdirSync(dir, { recursive: true });
   const falso = fs.readFileSync(path.join(__dirname, 'tabuleiro-falso.js'), 'utf8');
-  const partes = fs.readFileSync(path.join(__dirname, '..', 'dist', 'unico', 'index.html'), 'utf8').split(/(?=<script>)/).map(p => {
+  const partes = fs.readFileSync(fonte, 'utf8').split(/(?=<script>)/).map(p => {
     const resto = p.slice(p.indexOf('</script>') + 9);
     if (p.includes('//# sourceURL=three.min.js')) return resto;
     return p.includes('//# sourceURL=tabuleiro.js') ? `<script>\n${falso}\n//# sourceURL=tabuleiro.js\n</script>${resto}` : p;
   });
   fs.writeFileSync(path.join(dir, 'index.html'), partes.join('')); process.on('exit', () => fs.rmSync(dir, { recursive: true, force: true }));
   return dir;
-})();
-const CONTROLES = '[data-a=numero],[data-a=ficha],[data-a=escolher],[data-a=ok],[data-a=passar],[data-a=desistir],[data-a=julgar],[data-a=seguir],[data-a=sortear],#palpite,form.palpite';
+};
+const LEVE = leve(process.env.PAGINA || path.join(__dirname, '..', 'dist', 'unico', 'index.html'), 'leve');
+const CONTROLES = '[data-a=numero],[data-a=escolher],[data-a=ok],[data-a=passar],[data-a=desistir],[data-a=julgar],[data-a=seguir],[data-a=sortear],#palpite,form.palpite';
 const falhas = []; const conta = {};
 const mais = (k, n = 1) => { conta[k] = (conta[k] || 0) + n; };
 const falha = m => { falhas.push(m); if (falhas.length < 40) console.log('FALHA', m); };
@@ -150,6 +151,7 @@ function olhos(m, onde) {                                      // resposta e con
       if (h.includes(c.id)) falha(`${onde}: id da carta no HTML do assento ${eu}`);
     }
     if (!M.quemAge(S).includes(eu) && p.d.querySelector(CONTROLES)) falha(`${onde}: controle no aparelho do assento ${eu} em ${S.fase}`);
+    if (p.tem('[data-a=ficha]') && !M.podePedir(S).includes(eu)) falha(`${onde}: botão da ficha azul no aparelho do assento ${eu} em ${S.fase}`);
     if (p.erros.length) falha(`${onde}: erro de script ${p.erros.splice(0).join('|').slice(0, 300)}`);
   }
 }
@@ -189,4 +191,4 @@ async function lance(m, onde, op = {}) {
 }
 async function joga(m, n, onde) { for (let k = 0; k < n; k++) { if (est(m.c[0]).fase === 'fim') return true; if (!await lance(m, onde)) return false; olhos(m, onde); } return true; }
 const fechaTudo = m => m.c.forEach(p => { try { p.w.__cl && p.w.__cl.forEach(c => c.end(true)); } catch { /**/ } try { p.fecha(); } catch { /**/ } });
-module.exports = { liga, celular, mesaEm, estadoNa, espera, sincro, iguais, olhos, lance, joga, falha, falhas, conta, mais, dorme, F, M, R, Sala, ctx, est, vivos, semNet, comNet, buraco, corta, rede, caos, soquetes, NOMES, fechaTudo, textoTudo, igual, hexid, CONTROLES, get A() { return A; }, get B() { return B; } };
+module.exports = { leve, liga, celular, mesaEm, estadoNa, espera, sincro, iguais, olhos, lance, joga, falha, falhas, conta, mais, dorme, F, M, R, Sala, ctx, est, vivos, semNet, comNet, buraco, corta, rede, caos, soquetes, NOMES, fechaTudo, textoTudo, igual, hexid, CONTROLES, get A() { return A; }, get B() { return B; } };

@@ -15,9 +15,9 @@ Jogo caseiro, não oficial, em português do Brasil, de adivinhar por dicas, no 
   - `perca`  Perca a vez: não pode palpitar; a vez passa.
   - `avance` N (N de 1 a 5): o peão de quem está na vez avança N; continua com direito a palpite.
   - `volte` N (1 a 5): recua N (nunca abaixo da casa 0); continua com direito a palpite.
-  - `ficha`  Palpite a qualquer hora: ganha uma ficha azul; continua com direito a palpite. Só existem 5 fichas azuis no total; se não houver ficha livre, a instrução não é sorteada. [N] Com 2 participantes ela também não é sorteada: um está sempre na vez e o outro na mediação, então ninguém poderia usar a ficha.
+  - `ficha`  Palpite a qualquer hora: ganha uma ficha azul; continua com direito a palpite. Só existem 5 fichas azuis no total; se não houver ficha livre, a instrução não é sorteada. [N] Com 2 participantes ela também não é sorteada: só um palpita por rodada, e ele já palpita em toda vez.
   - `outroAvanca` N / `outroVolta` N (1 a 5): escolhe outro participante (não pode ser ele mesmo; pode ser o mediador) para avançar/voltar N; depois continua com direito a palpite.
-- Ficha azul: dá direito a UM palpite imediatamente antes de outro participante escolher um número, ou seja, na fase `numero`, quando a vez NÃO é do dono da ficha. O mediador da rodada não pode usar. [N] Só depois de haver ao menos 1 número aberto na rodada. Certo ou errado, a ficha volta para o estoque. Se acertar, pontua como acerto normal (20 - usadas) e o mediador ganha `usadas`. Se errar, a vez continua de quem estava. O dono pode ter mais de uma ficha.
+- Ficha azul: dá direito a UM palpite imediatamente antes de qualquer número, o de outra pessoa ou o do próprio dono, ou seja, na fase `numero`. O mediador da rodada não pode usar. Cada um no seu celular ou contra a máquina, o dono PEDE a ficha em qualquer fase da carta (`podePedir`): o pedido não muda a mesa, fica de pé no aparelho dele e vira palpite assim que a fase volta a ser `numero`, antes que alguém escolha (`Sala.chama`, no aparelho que está com a mesa). De vários pedidos, entra primeiro o mais antigo; empatou, o de quem joga antes. O pedido morre com a rodada, e a ficha fica com o dono. [N] Só depois de haver ao menos 1 número aberto na rodada. Certo ou errado, a ficha volta para o estoque. Se acertar, pontua como acerto normal (20 - usadas) e o mediador ganha `usadas`. Se errar, a vez continua de quem estava. O dono pode ter mais de uma ficha.
 - Casas com "?" [N: cerca de 1 a cada 9]. Quem ACERTOU a carta e, pela pontuação, parou exatamente em uma casa "?" ganha direito a uma CARTA BÔNUS. O mediador nunca ganha bônus por parar em "?". Parar em "?" por instrução ou pelo próprio bônus não dá bônus.
 - Carta bônus: nova carta. Quem tem o bônus abre até 5 números (um de cada vez) e pode dar UM único palpite, depois de qualquer número aberto (pelo menos 1). Certo: avança 10/8/6/4/2 casas se abriu 1/2/3/4/5 números. Errado ou desistência: nada. O mediador não ganha nada. Fichas azuis não valem no bônus. Na carta bônus as 2 instruções são uma `perca` (perde o bônus na hora) e uma `avance` N (anda e segue; conta como número aberto).
 - Vence quem chegar PRIMEIRO à última casa; não precisa de número exato (a posição trava na última). [N] Na pontuação da rodada, quem acertou anda antes do mediador; se os dois chegariam, vence quem acertou. Chegar por instrução também vale: a partida acaba na hora.
@@ -63,7 +63,7 @@ Fases e quem pode agir (oral = o mediador faz tudo, porque o aparelho está com 
 |---|---|---|---|
 | `sorteio` | `{t:'sortear'}` | mediador | mediador |
 | `numero` | `{t:'numero',n}` | vez | mediador |
-| `numero` | `{t:'ficha'}` abre `palpiteFicha` | dono de ficha que não seja a vez nem o mediador | mediador, com `de` = dono |
+| `numero` | `{t:'ficha'}` abre `palpiteFicha` | dono de ficha que não seja o mediador | mediador, com `de` = dono |
 | `palpiteFicha` | `{t:'palpite',texto}` / `{t:'passar'}` (gasta a ficha) ; oral: `{t:'julgar',certo}` | dono da ficha | mediador |
 | `escolha` | `{t:'escolher',alvo}` | vez | mediador |
 | `perdeu` | `{t:'ok'}` | vez | mediador |
