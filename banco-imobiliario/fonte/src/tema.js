@@ -7,13 +7,17 @@ const TEMA = {
   /* Os valores que já mudaram. Cada partida guarda com qual tabela começou (S.op.tab; sem ele, a 1) e termina com ela. A 2 foi um rascunho que nunca valeu.
      cidade = quanto multiplica o aluguel de casas.json, do terreno ao hotel; lojas = aluguel com 1, 2, ... 8 lojas; vezes = quantas vezes os dados, nas empresas;
      casas = o que muda no tabuleiro; vale = quanto a máquina acha que vale uma loja (a primeira, e cada outra que já tem) e uma empresa;
-     quer = a chance de ela querer, por nível, a primeira loja, a primeira empresa e as seguintes (sem isto, vale a de robo.js). */
+     quer = a chance de ela querer, por nível, a primeira loja, a primeira empresa e as seguintes (sem isto, vale a de robo.js);
+     tabuleiro = qual dos tabuleiros (sem isto, o de 60 casas); parada = quantas vezes o dinheiro da passagem para quem para na Partida; pote = o que se paga ao banco em
+     IPVA, IPTU e cartas junta no Feriado, para quem parar lá; fecha = quanto o banco dá à primeira pessoa que completa cada cidade. */
   tabelas: {
     1: { cidade: [1, 1, 1, 1, 1, 1], lojas: [25, 50, 80, 120, 170, 230, 300, 400], vezes: 9, casas: {}, vale: { loja: [1, .22, .12], empresa: 175 } },
     3: { cidade: [1.25, 1.25, 1.15, 1.1, 1.1, 1.1], lojas: [50, 100, 150, 200, 260, 330, 410, 500], vezes: 20, casas: { 34: { t: 'bonus', nome: 'Vaquinha da família', valor: 200, sinal: 'vaquinha' } }, vale: { loja: [1.4, .3, .2], empresa: 260 },
       quer: { loja: [.52, .62, .75], solta: [.5, .6, .72], parecida: [.55, .75, .88] } },
+    4: { cidade: [1.25, 1.25, 1.15, 1.1, 1.1, 1.1], lojas: [50, 100, 150, 200, 260, 330, 410, 500], vezes: 20, casas: {}, tabuleiro: 64, parada: 2, pote: 1, fecha: 200, vale: { loja: [1.4, .3, .2], empresa: 260 },
+      quer: { loja: [.52, .62, .75], solta: [.5, .6, .72], parecida: [.55, .75, .88] } },
   },
-  patio: 15, blitz: 45, altaDe: 15, altaCada: 5,
+  altaDe: 15, altaCada: 5,
   grupos: [{"nome": "Laranjeiras do Sul", "cor": "Laranja", "hex": "#F07C1D", "casa": 50}, {"nome": "Campo Mourão", "cor": "Verde", "hex": "#2A8340", "casa": 60}, {"nome": "Águas do Paraná", "cor": "Azul-claro", "hex": "#56C5EE", "casa": 70}, {"nome": "Ponta Grossa", "cor": "Marrom", "hex": "#8A5A3C", "casa": 80}, {"nome": "Cascavel", "cor": "Amarelo", "hex": "#F6C915", "casa": 100}, {"nome": "Ciudad del Este", "cor": "Verde-limão", "hex": "#A5CF3A", "casa": 110}, {"nome": "Maringá", "cor": "Rosa", "hex": "#F277AE", "casa": 130}, {"nome": "Foz do Iguaçu", "cor": "Azul", "hex": "#2166D1", "casa": 140}, {"nome": "Porto Alegre", "cor": "Vermelho", "hex": "#D3262B", "casa": 160}, {"nome": "Curitiba", "cor": "Roxo", "hex": "#7D43B8", "casa": 180}, {"nome": "Balneário Camboriú", "cor": "Azul-marinho", "hex": "#1B2B5E", "casa": 200}],
   casas: [
     {"t": "partida", "nome": "Partida"},
@@ -114,6 +118,77 @@ const TEMA = {
     ["l1", "passe", 0, "Você conhece um bom despachante."],
     ["l2", "passe", 0, "O guincho errou de carro e pediu desculpas."]
   ],
+  tabuleiros: {
+    64: {
+      grupos: [{"nome": "Laranjeiras do Sul", "cor": "Laranja", "hex": "#F07C1D", "casa": 50}, {"nome": "Campo Mourão", "cor": "Verde", "hex": "#2A8340", "casa": 60}, {"nome": "Águas do Paraná", "cor": "Azul-claro", "hex": "#56C5EE", "casa": 70}, {"nome": "Ponta Grossa", "cor": "Marrom", "hex": "#8A5A3C", "casa": 80}, {"nome": "Cascavel", "cor": "Amarelo", "hex": "#F6C915", "casa": 100}, {"nome": "Ciudad del Este", "cor": "Verde-limão", "hex": "#A5CF3A", "casa": 110}, {"nome": "Maringá", "cor": "Rosa", "hex": "#F277AE", "casa": 130}, {"nome": "Foz do Iguaçu", "cor": "Azul", "hex": "#2166D1", "casa": 140}, {"nome": "Porto Alegre", "cor": "Vermelho", "hex": "#D3262B", "casa": 160}, {"nome": "Gramado", "cor": "Lilás", "hex": "#B9A3E8", "casa": 170}, {"nome": "Curitiba", "cor": "Roxo", "hex": "#7D43B8", "casa": 180}, {"nome": "Balneário Camboriú", "cor": "Azul-marinho", "hex": "#1B2B5E", "casa": 200}],
+      casas: [
+        {"t": "partida", "nome": "Partida", "id": 0, "novo": 1},
+        {"t": "cidade", "g": 0, "cidade": "Laranjeiras do Sul", "nome": "Rua XV de Novembro", "preco": 60, "casa": 50, "aluguel": [4, 10, 40, 100, 160, 230], "id": 1},
+        {"t": "cidade", "g": 0, "cidade": "Laranjeiras do Sul", "nome": "Cristo", "preco": 70, "casa": 50, "aluguel": [4, 20, 40, 120, 190, 270], "id": 2},
+        {"t": "carta", "nome": "Sorte na estrada", "id": 3},
+        {"t": "cidade", "g": 0, "cidade": "Laranjeiras do Sul", "nome": "Lago Municipal", "preco": 90, "casa": 50, "aluguel": [4, 20, 50, 150, 240, 340], "id": 4},
+        {"t": "loja", "nome": "Fancar Fiat", "cidade": "Cianorte", "preco": 200, "id": 5},
+        {"t": "cidade", "g": 1, "cidade": "Campo Mourão", "nome": "Av. Capitão Índio Bandeira", "preco": 100, "casa": 60, "aluguel": [6, 20, 70, 190, 280, 390], "id": 6},
+        {"t": "empresa", "nome": "Coamo", "preco": 150, "id": 7},
+        {"t": "cidade", "g": 1, "cidade": "Campo Mourão", "nome": "Integrado", "preco": 110, "casa": 60, "aluguel": [6, 30, 80, 200, 310, 430], "id": 8},
+        {"t": "cidade", "g": 1, "cidade": "Campo Mourão", "nome": "Santa Casa", "preco": 130, "casa": 60, "aluguel": [8, 30, 90, 240, 370, 510], "id": 9},
+        {"t": "loja", "nome": "Fancar Volkswagen", "cidade": "Campo Mourão", "preco": 200, "id": 10},
+        {"t": "cidade", "g": 2, "cidade": "Águas do Paraná", "nome": "Termas de Jurema", "preco": 130, "casa": 70, "aluguel": [8, 40, 100, 260, 390, 520], "id": 11},
+        {"t": "empresa", "nome": "Usina Salto Caxias", "preco": 150, "id": 12},
+        {"t": "cidade", "g": 2, "cidade": "Águas do Paraná", "nome": "Marinas", "preco": 140, "casa": 70, "aluguel": [8, 40, 110, 280, 420, 560], "id": 13},
+        {"t": "bonus", "nome": "Restituição do imposto", "valor": 100, "id": 43},
+        {"t": "cidade", "g": 2, "cidade": "Águas do Paraná", "nome": "Ilha do Mel", "preco": 160, "casa": 70, "aluguel": [10, 40, 120, 320, 480, 640], "id": 14},
+        {"t": "patio", "nome": "Pátio do Detran", "id": 15},
+        {"t": "cidade", "g": 3, "cidade": "Ponta Grossa", "nome": "Av. Vicente Machado", "preco": 160, "casa": 80, "aluguel": [12, 50, 140, 350, 500, 660], "id": 16},
+        {"t": "loja", "nome": "Fancar Honda", "cidade": "Ponta Grossa", "preco": 200, "id": 17},
+        {"t": "cidade", "g": 3, "cidade": "Ponta Grossa", "nome": "Vila Velha", "preco": 170, "casa": 80, "aluguel": [12, 50, 150, 370, 530, 700], "id": 18},
+        {"t": "cidade", "g": 3, "cidade": "Ponta Grossa", "nome": "Buraco do Padre", "preco": 190, "casa": 80, "aluguel": [14, 60, 170, 410, 590, 780], "id": 19},
+        {"t": "empresa", "nome": "Madero", "preco": 150, "id": 20},
+        {"t": "cidade", "g": 4, "cidade": "Cascavel", "nome": "Av. Brasil", "preco": 190, "casa": 100, "aluguel": [14, 60, 180, 440, 620, 810], "id": 21},
+        {"t": "cidade", "g": 4, "cidade": "Cascavel", "nome": "Catedral de Cascavel", "preco": 200, "casa": 100, "aluguel": [16, 70, 190, 470, 650, 850], "id": 22},
+        {"t": "empresa", "nome": "Muffato", "preco": 150, "id": 23},
+        {"t": "cidade", "g": 4, "cidade": "Cascavel", "nome": "Lago de Cascavel", "preco": 220, "casa": 100, "aluguel": [18, 70, 210, 510, 720, 930], "id": 24},
+        {"t": "loja", "nome": "Fancar Ford", "cidade": "Cascavel", "preco": 200, "id": 25},
+        {"t": "cidade", "g": 5, "cidade": "Ciudad del Este", "nome": "Av. San Blas", "preco": 220, "casa": 110, "aluguel": [18, 80, 230, 550, 750, 960], "id": 26},
+        {"t": "carta", "nome": "Sorte na estrada", "id": 27},
+        {"t": "cidade", "g": 5, "cidade": "Ciudad del Este", "nome": "Shopping Paris", "preco": 230, "casa": 110, "aluguel": [20, 80, 240, 580, 780, 1000], "id": 28},
+        {"t": "empresa", "nome": "Outback", "preco": 150, "id": 63},
+        {"t": "cidade", "g": 5, "cidade": "Ciudad del Este", "nome": "Ponte da Amizade", "preco": 250, "casa": 110, "aluguel": [22, 90, 260, 630, 850, 1090], "id": 29},
+        {"t": "descanso", "nome": "Feriado", "id": 30, "novo": 1},
+        {"t": "cidade", "g": 6, "cidade": "Maringá", "nome": "Av. Colombo", "preco": 250, "casa": 130, "aluguel": [24, 100, 290, 660, 890, 1120], "id": 31},
+        {"t": "loja", "nome": "Fancar Renault", "cidade": "Rondonópolis", "preco": 200, "id": 32},
+        {"t": "cidade", "g": 6, "cidade": "Maringá", "nome": "Parque do Ingá", "preco": 260, "casa": 130, "aluguel": [24, 100, 300, 690, 920, 1160], "id": 33},
+        {"t": "bonus", "nome": "Vaquinha da família", "valor": 200, "sinal": "vaquinha", "id": 34},
+        {"t": "cidade", "g": 6, "cidade": "Maringá", "nome": "Catedral de Maringá", "preco": 280, "casa": 130, "aluguel": [26, 110, 320, 740, 990, 1250], "id": 35},
+        {"t": "empresa", "nome": "Usina Salto Santiago", "preco": 150, "id": 36},
+        {"t": "cidade", "g": 7, "cidade": "Foz do Iguaçu", "nome": "Av. das Cataratas", "preco": 280, "casa": 140, "aluguel": [28, 120, 340, 790, 1030, 1280], "id": 40},
+        {"t": "imposto", "nome": "IPVA", "valor": 150, "id": 37},
+        {"t": "cidade", "g": 7, "cidade": "Foz do Iguaçu", "nome": "Marco das Três Fronteiras", "preco": 290, "casa": 140, "aluguel": [28, 120, 360, 820, 1070, 1330], "id": 42},
+        {"t": "cidade", "g": 7, "cidade": "Foz do Iguaçu", "nome": "Cataratas", "preco": 310, "casa": 140, "aluguel": [30, 130, 380, 870, 1140, 1420], "id": 44},
+        {"t": "empresa", "nome": "Usina de Itaipu", "preco": 150, "id": 38},
+        {"t": "cidade", "g": 8, "cidade": "Porto Alegre", "nome": "Rua dos Andradas", "preco": 310, "casa": 160, "aluguel": [32, 140, 410, 920, 1180, 1450], "id": 46},
+        {"t": "cidade", "g": 8, "cidade": "Porto Alegre", "nome": "Orla do Guaíba", "preco": 320, "casa": 160, "aluguel": [34, 140, 420, 950, 1220, 1500], "id": 47},
+        {"t": "loja", "nome": "Fancar Geely", "cidade": "Sinop", "preco": 200, "id": 39},
+        {"t": "cidade", "g": 8, "cidade": "Porto Alegre", "nome": "Beira-Rio", "preco": 340, "casa": 160, "aluguel": [36, 150, 450, 1010, 1300, 1590], "id": 49},
+        {"t": "blitz", "nome": "Blitz", "id": 45},
+        {"t": "cidade", "cidade": "Gramado", "nome": "Av. Borges de Medeiros", "preco": 330, "casa": 170, "aluguel": [36, 150, 450, 1000, 1270, 1540], "id": 60, "g": 9},
+        {"t": "carta", "nome": "Sorte na estrada", "id": 41},
+        {"t": "cidade", "cidade": "Gramado", "nome": "Rua Coberta", "preco": 340, "casa": 170, "aluguel": [38, 160, 460, 1030, 1310, 1590], "id": 61, "g": 9},
+        {"t": "loja", "nome": "Fancar Mitsubishi", "cidade": "Umuarama", "preco": 200, "id": 48},
+        {"t": "cidade", "cidade": "Gramado", "nome": "Lago Negro", "preco": 350, "casa": 170, "aluguel": [40, 160, 490, 1090, 1390, 1680], "id": 62, "g": 9},
+        {"t": "empresa", "nome": "O Boticário", "preco": 150, "id": 50},
+        {"t": "cidade", "g": 10, "cidade": "Curitiba", "nome": "Rua das Flores", "preco": 340, "casa": 180, "aluguel": [38, 160, 480, 1070, 1350, 1630], "id": 51},
+        {"t": "cidade", "g": 10, "cidade": "Curitiba", "nome": "Hospital Pequeno Príncipe", "preco": 350, "casa": 180, "aluguel": [40, 170, 490, 1100, 1390, 1680], "id": 52},
+        {"t": "empresa", "nome": "Taisho", "preco": 150, "id": 53},
+        {"t": "cidade", "g": 10, "cidade": "Curitiba", "nome": "Jardim Botânico", "preco": 370, "casa": 180, "aluguel": [42, 170, 520, 1160, 1470, 1770], "id": 54},
+        {"t": "imposto", "nome": "IPTU", "valor": 200, "id": 55},
+        {"t": "cidade", "g": 11, "cidade": "Balneário Camboriú", "nome": "Av. Atlântica", "preco": 380, "casa": 200, "aluguel": [46, 190, 570, 1250, 1560, 1860], "id": 56},
+        {"t": "loja", "nome": "Fancar Omoda Jaecoo", "cidade": "Foz do Iguaçu", "preco": 200, "id": 57},
+        {"t": "cidade", "g": 11, "cidade": "Balneário Camboriú", "nome": "Cristo Luz", "preco": 400, "casa": 200, "aluguel": [48, 200, 600, 1320, 1640, 1960], "id": 58},
+        {"t": "cidade", "g": 11, "cidade": "Balneário Camboriú", "nome": "Parque Unipraias", "preco": 430, "casa": 200, "aluguel": [52, 220, 650, 1420, 1760, 2110], "id": 59}
+      ],
+    },
+  },
 };
 if (typeof module !== 'undefined' && module.exports) module.exports = TEMA; else raiz.TEMA = TEMA;
 })(typeof window !== 'undefined' ? window : globalThis);

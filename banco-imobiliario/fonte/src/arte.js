@@ -82,6 +82,10 @@ const SIMBOLOS = {
   estufa: 'M12 2.200a6.300 6.300 0 0 1 6.300 6.300v1.700h4.200V21.500h-21V10.200h4.200V8.500A6.300 6.300 0 0 1 12 2.200zM7.700 9.900h3.500V4.600a4.500 4.500 0 0 0-3.500 4.300zM12.800 9.900h3.500v-1a4.500 4.500 0 0 0-3.500-4.300z' + [3, 7, 11, 15, 19].map(a => ret(a - .1, 12, 2.2, 3.3) + ret(a - .1, 16.7, 2.2, 3.1)).join(''),
   cristoluz: bola(12, 7.2, 1.8) + 'M2 10h20v2.400l-6.900 1.300.8 8.500H8.100l.8-8.500L2 12.400z' + ret(11.2, 1, 1.6, 3) + 'M4.600 4.200l1.200-1.200 2.300 2.300-1.200 1.200zM18.200 3l1.200 1.200-2.300 2.300-1.200-1.200z',
   bondinho: 'M1 5L23 1.800v1.700L1 6.700z' + ret(11.2, 5.9, 1.6, 3.2) + 'M6.200 9.700h11.600a2.200 2.200 0 0 1 2.200 2.200V19a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-7.100a2.200 2.200 0 0 1 2.200-2.200z' + ret(5.9, 12, 3.3, 4.2) + ret(10.35, 12, 3.3, 4.2) + ret(14.8, 12, 3.3, 4.2),
+  chale: 'M12 2L1.500 15.500h3.200V22h14.600v-6.500h3.200zM9.300 11.500h5.400v3.600H9.300zM10.300 17h3.400v5h-3.400zM17.500 3.200h2.200v5.600l-2.200-2.800z',
+  coberta: 'M1.500 9.500C4.500 4.800 8 2.800 12 2.800s7.500 2 10.500 6.700v1.800h-21zM5.200 9.300h2.900l1-4C7.400 6 6.200 7.300 5.200 9.300zM10.300 9.300h3.400l-.7-4.600h-2zM15.900 9.300h2.900c-1-2-2.200-3.300-3.900-4z' + ret(2.6, 12.2, 2, 9.8) + ret(19.4, 12.2, 2, 9.8) + ret(6.5, 17.6, 4.400, 1.5) + ret(7.9, 19.1, 1.600, 2.9) + ret(13.1, 17.6, 4.400, 1.5) + ret(14.5, 19.1, 1.600, 2.9),
+  pedalinho: 'M3.500 13.500c0-3 .300-5.500-.300-7.700-.200-.900-1-.800-1.300 0l-1.100.300C1 3.600 2.500 2.400 4.200 2.700c2.300.400 2.700 2.700 2.500 5-.100 1.300-.200 2.300 0 3.300h3.100V6.800h9.400V11h2.600c.6 2.600-.700 6.300-3.800 6.300H7.300c-2.400 0-3.800-1.500-3.800-3.800zM11.500 8.500V11h6V8.500z' + 'M1 19c2-1.500 3.700-1.500 5.500 0s3.700 1.500 5.500 0 3.700-1.500 5.500 0 3.500 1.500 5.500 0v2c-2 1.500-3.700 1.500-5.500 0s-3.700-1.500-5.500 0-3.700 1.500-5.500 0-3.500-1.500-5.500 0z',
+  prato: bola(12, 12, 6.400) + bola(12, 12, 4.500) + bola(12, 12, 3) + 'M1 2.500h1.100v5h.800v-5h1.100v5h.800v-5h1v6.300c0 1-.600 1.700-1.300 2V21.500H2.300V10.800C1.600 10.500 1 9.800 1 8.800zM20.100 2.500c1.900 1 2.900 3.600 2.900 6.800 0 2-.400 3.300-1.300 3.900v8.300h-1.600z',
   trigo: 'M12 1.200c2 1.700 2 4.600 0 6.800-2-2.200-2-5.100 0-6.800z' + [9.5, 14, 18.5].map(y => `M11.200 ${y}c-4 0-6.300-1.800-6.700-5.200 4 0 6.700 1.800 6.700 5.200zM12.800 ${y}c4 0 6.300-1.800 6.700-5.200-4 0-6.700 1.800-6.700 5.200z`).join('') + ret(11.2, 19.2, 1.6, 3.6),
   usina: ret(3.5, 3.5, 17, 2.6) + 'M4.700 7h14.600l2.200 11H2.500zM7 8.500h2l-.400 9.500h-2.400zM11 8.500h2l.2 9.500h-2.400zM15 8.500h2l.8 9.500h-2.400z' + ret(1.5, 19.4, 21, 2.2),
   turbina: bola(12, 12, 10.5) + bola(12, 12, 8.5) + bola(12, 12, 1.9) + [0, 1, 2, 3, 4].map(i => gira([[2.6, -.6], [6.2, -3.4], [7.4, -.8], [6.6, 1.6], [2.7, .7]], 12, 12, i * 1.2566)).join(''),
@@ -99,17 +103,21 @@ const SIMBOLOS = {
   jipe: carro('M1 17v-5.200c0-.7.5-1.300 1.200-1.300h4.300L7.800 5.300h12V17', 5.800, 16.4, 'M8.400 9.800l.8-3.100h2.700v3.100z' + ret(13.3, 6.7, 4.8, 3.1)) + ret(20.7, 8.6, 2.2, 5.8) + ret(8.2, 3, 11, 1.3),
   cupe: carro('M1 17v-2.300c0-1.200.8-2 2-2.300l4-1c2.400-2.700 4.500-3.900 7-3.900 3.200 0 5.700 1.400 8 4.400.6.500 1 1.200 1 2V17', 6, 18, 'M9 11.300c1.500-1.500 3.100-2.200 5-2.200 1.700 0 3.300.700 4.800 2.200z'),
 };
-const SIMBOLO = { 1: 'rua', 2: 'cristo', 4: 'pato', 6: 'semaforo', 7: 'trigo', 8: 'capelo', 9: 'cruz', 11: 'termas', 12: 'usina', 13: 'veleiro', 14: 'farol', 16: 'lampiao', 18: 'taca', 19: 'gruta', 20: 'hamburguer', 21: 'bandeira', 22: 'igreja', 23: 'carrinho', 24: 'peixe', 26: 'sacola', 28: 'torre', 29: 'ponte', 31: 'caravela', 33: 'arvore', 35: 'cone', 36: 'turbina', 38: 'raio', 40: 'gota', 42: 'marco', 44: 'cataratas', 46: 'livro', 47: 'sol', 49: 'estadio', 50: 'perfume', 51: 'flor', 52: 'coracao', 53: 'sushi', 54: 'estufa', 56: 'guardasol', 58: 'cristoluz', 59: 'bondinho' };
+const SIMBOLO = { 1: 'rua', 2: 'cristo', 4: 'pato', 6: 'semaforo', 7: 'trigo', 8: 'capelo', 9: 'cruz', 11: 'termas', 12: 'usina', 13: 'veleiro', 14: 'farol', 16: 'lampiao', 18: 'taca', 19: 'gruta', 20: 'hamburguer', 21: 'bandeira', 22: 'igreja', 23: 'carrinho', 24: 'peixe', 26: 'sacola', 28: 'torre', 29: 'ponte', 31: 'caravela', 33: 'arvore', 35: 'cone', 36: 'turbina', 38: 'raio', 40: 'gota', 42: 'marco', 44: 'cataratas', 46: 'livro', 47: 'sol', 49: 'estadio', 50: 'perfume', 51: 'flor', 52: 'coracao', 53: 'sushi', 54: 'estufa', 56: 'guardasol', 58: 'cristoluz', 59: 'bondinho',
+  60: 'chale', 61: 'coberta', 62: 'pedalinho', 63: 'prato' };      // a chave é o número da casa em qualquer tabuleiro (numero)
 // A logo do Grupo Fancar, contornada a partir do site do grupo (ferramentas/contorno.py). 100 x 33,6.
 const AZUL_FANCAR = '#005698';
 const LOGO_FANCAR = 'M11.53 0.06L12.52 0L13.85 0.32L32.24 8.15L33.41 8.97L33.88 9.53L34.29 10.29L34.52 11.62L34.41 12.76L33.4 15.22L25.98 31.77L24.84 32.95L24.09 33.37L22.57 33.63L21.07 33.42L16.13 31.33L15.72 30.95L15.71 23.75L16.13 23.59L21.63 23.56L21.86 23.37L22.21 22.61L23.33 19.58L23.31 19.39L22.95 19.22L17.26 19.24L17.07 19.32L16.69 19.81L15.98 21.66L15.94 21.75L15.8 21.66L15.65 20.91L15.67 14.46L15.94 14.15L26.9 14.08L27.25 13.7L28.91 9.53L28.82 9.1L11.39 9.02L10.25 9.29L9.63 9.72L9.18 10.29L8.73 11.15L8.38 13.14L8.38 27.35L8.16 27.78L7.97 27.83L6.46 27.24L2.48 25.56L1.72 25.1L0.89 24.32L0.39 23.51L0.1 22.2L0.12 21.4L0.39 20.28L8.35 2.39L8.73 1.69L9.59 0.81L10.44 0.3ZM39.84 7.64L40.39 7.5L41.33 7.47L42.28 7.65L42.66 7.88L42.85 8.21L42.47 8.62L41.15 8.31L40.39 8.39L40.01 8.56L39.51 9.15L39.38 9.72L39.43 10.67L39.79 11.24L40.39 11.6L40.96 11.65L41.57 11.62L42.09 11.31L42.33 10.67L42.09 10.43L41.15 10.36L40.9 9.91L41 9.72L41.33 9.61L42.66 9.59L43.1 9.72L43.23 9.91L43.25 10.29L43.13 11.24L42.87 11.81L42.47 12.15L41.52 12.45L40.39 12.45L39.44 12.13L38.87 11.62L38.52 10.67L38.54 9.15L38.95 8.21L39.44 7.79ZM44.11 7.64L44.56 7.53L46.64 7.55L47.4 7.74L47.87 8.21L48.03 8.78L47.97 9.67L47.88 9.91L47.14 10.67L47.77 12L47.59 12.35L47.4 12.43L46.98 12.19L46.26 11.03L45.69 10.6L45.32 10.59L44.94 10.76L44.73 12.19L44.37 12.36L44.04 12.19L43.92 11.81L43.92 7.83ZM48.93 7.64L49.11 7.55L49.49 7.61L49.68 7.83L49.77 11.05L50.24 11.52L50.81 11.64L51.57 11.55L52.01 11.24L52.19 10.67L52.22 7.83L52.71 7.55L53.09 7.81L53.08 11.05L52.93 11.62L52.52 12.09L51.57 12.45L50.62 12.49L49.49 12.17L49.09 11.81L48.87 11.43L48.77 10.67L48.78 7.83ZM54.25 7.64L54.6 7.53L56.5 7.55L57.45 7.7L57.99 8.21L58.15 8.97L58.02 9.91L57.77 10.29L57.45 10.53L56.88 10.71L55.17 10.86L54.93 11.05L54.89 12L54.41 12.38L54.19 12.19L54.06 11.81L54.06 7.83ZM59.88 7.64L61.05 7.46L62.19 7.6L62.73 7.83L63.32 8.4L63.61 9.15L63.7 10.29L63.36 11.43L62.75 12.08L61.62 12.46L60.29 12.41L59.37 12L58.86 11.43L58.55 10.29L58.7 8.97L59.05 8.21ZM45.32 8.38L44.88 8.59L44.83 9.34L44.94 9.67L45.32 9.84L46.07 9.84L47.02 9.53L47.14 8.97L46.96 8.59L46.45 8.39ZM55.36 8.37L54.98 8.58L54.92 8.78L54.93 9.53L55.11 9.91L56.5 9.97L57.16 9.53L57.23 8.97L57.08 8.59L56.88 8.45ZM60.67 8.34L60.1 8.55L59.7 8.97L59.45 9.91L59.57 10.67L59.91 11.22L60.29 11.46L60.67 11.62L61.62 11.58L62.19 11.32L62.46 11.05L62.8 10.29L62.75 9.57L62.52 8.97L62.18 8.59L61.43 8.33ZM59.12 14.46L61.62 14.56L62.01 15.03L65.22 20.24L65.41 19.77L65.41 14.84L65.49 14.65L65.6 14.54L66.17 14.46L68.06 14.48L68.37 14.65L68.48 14.84L68.49 24.13L68.32 24.7L68.06 24.81L65.98 24.8L65.53 24.7L62 18.9L61.81 18.78L61.62 18.79L61.53 19.01L61.46 24.51L61.05 24.81L58.96 24.8L58.58 24.62L58.46 24.13L58.46 14.84L58.58 14.62ZM38.87 14.65L39.63 14.47L46.26 14.47L46.64 14.51L46.87 14.84L46.26 16.42L45.88 16.68L41.71 16.71L41.42 16.93L41.36 18.44L41.52 19.07L42.09 18.72L44.18 18.72L44.45 18.82L44.53 19.01L44.19 20.15L43.8 20.66L41.71 20.73L41.38 20.91L41.35 24.32L41.2 24.7L40.96 24.78L38.68 24.8L38.34 24.7L38.21 24.51L38.16 16.36L38.41 15.22ZM48.09 14.65L48.73 14.47L50.62 14.47L56.88 14.48L57.45 14.65L57.53 14.84L57.53 24.13L57.34 24.7L56.88 24.81L54.98 24.8L54.41 24.63L54.3 24.13L54.29 20.91L53.85 20.72L51 20.73L50.53 20.91L50.52 24.13L50.35 24.7L49.86 24.81L47.97 24.81L47.59 24.73L47.4 24.57L47.32 24.13L47.32 15.98L47.59 15.2ZM71.05 14.65L71.85 14.48L73.56 14.47L78.49 14.47L78.74 14.65L78.81 14.84L78.16 16.36L77.73 16.72L73.56 16.74L72.99 17.04L72.53 17.68L72.18 19.2L72.2 20.15L72.54 21.48L73.18 22.29L73.56 22.42L78.49 22.43L78.68 22.54L78.76 22.99L78.18 24.32L77.86 24.7L77.54 24.79L71.85 24.78L70.9 24.4L70.47 23.94L70.1 23.37L69.67 22.23L69.33 19.39L69.7 16.74L70.43 15.22ZM80.27 14.65L80.95 14.47L89.29 14.47L89.56 14.65L89.66 14.84L89.66 24.13L89.49 24.7L89.29 24.8L87.21 24.81L86.65 24.7L86.51 24.13L86.49 20.91L85.88 20.72L83.04 20.72L82.73 20.91L82.71 24.13L82.48 24.7L82.09 24.8L80.19 24.8L79.62 24.65L79.49 24.13L79.51 15.98L79.65 15.41ZM90.75 14.65L91 14.49L91.38 14.47L98.39 14.47L98.96 14.59L99.34 14.92L99.79 15.79L99.94 16.74L99.96 18.06L99.82 19.2L99.34 20.2L98.77 20.64L98.2 20.74L97.96 20.91L99.92 24.13L100 24.7L99.72 24.81L97.63 24.81L97.08 24.51L94.28 19.58L93.99 19.39L93.84 19.1L93.75 19.77L93.76 24.13L93.65 24.66L93.27 24.8L91.19 24.79L90.81 24.68L90.67 24.13L90.67 14.84ZM51 16.73L50.69 16.93L50.51 17.31L50.62 19.26L50.81 19.27L51 18.89L51.19 18.77L54.03 18.72L54.29 18.44L54.31 17.31L54.09 16.74ZM83.23 16.72L83.04 16.74L82.69 17.31L82.68 18.82L82.7 19.01L82.85 19.1L83.04 19.12L83.32 18.82L83.6 18.72L85.88 18.73L86.45 18.55L86.5 17.12L86.45 16.9L86.26 16.77ZM94.22 16.7L93.84 16.89L93.78 17.12L93.84 18.71L95.92 18.73L96.3 18.66L96.49 18.47L96.63 17.68L96.52 17.12L96.3 16.82L95.92 16.7Z';
 const pinta = (x, d, cor, a, b, esc) => { if (!raiz.Path2D) return; x.save(); x.translate(a, b); x.scale(esc, esc); x.fillStyle = cor; x.fill(new raiz.Path2D(d), 'evenodd'); x.restore(); };
-const simbolo = (c, tam = 24) => SIMBOLO[c] ? `<svg class="simbolo" width="${tam}" height="${tam}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${SIMBOLOS[SIMBOLO[c]]}"/></svg>` : '';
+// O número da casa c em qualquer tabuleiro: no de 60 casas é o próprio lugar; no de 64, vem em id. Símbolo, cor da marca e foto são achados por ele.
+const numero = c => { const k = TEMA.casas[c]; return k && k.id !== undefined ? k.id : c; };
+const simboloDe = c => SIMBOLOS[SIMBOLO[numero(c)]];
+const simbolo = (c, tam = 24) => simboloDe(c) ? `<svg class="simbolo" width="${tam}" height="${tam}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${simboloDe(c)}"/></svg>` : '';
 const logoFancar = (larg = 132) => `<svg class="logo-fancar" width="${larg}" height="${Math.round(larg * .3363)}" viewBox="0 0 100 33.630" role="img" aria-label="Grupo Fancar"><path fill="${AZUL_FANCAR}" fill-rule="evenodd" d="${LOGO_FANCAR}"/></svg>`;
 
 /* ---------- as casas do tabuleiro ---------- */
 
-// Medidas em casas: cada lado tem um canto de 2 x 2 e 14 casas de 1 x 2. O tabuleiro tem 18 x 18.
+// Medidas em casas: cada lado tem um canto de 2 x 2 e 14 casas de 1 x 2. O tabuleiro tem 18 x 18. No de 64, são 15 casas no mesmo espaço, um pouco mais estreitas.
 const FUNDO = 2, LADO = 16, TAM = 18;
 const TINTA = '#15202B';
 const GRAFITE = '#20242B', CINZA = '#6C7480';
@@ -123,7 +131,7 @@ function carregaFotos(pronto) {
   const fim = () => { if (!--falta) pronto(); };
   for (const c of v) { const im = new raiz.Image(); im.onload = () => { if (im.width) FOTO[c] = im; fim(); }; im.onerror = fim; im.src = F[c].src; }
 }
-const corDaCasa = c => { const k = TEMA.casas[c]; return k.t === 'cidade' ? TEMA.grupos[k.g].hex : k.t === 'loja' ? MARCA[c] : k.t === 'empresa' ? CINZA : null; };
+const corDaCasa = c => { const k = TEMA.casas[c]; return k.t === 'cidade' ? TEMA.grupos[k.g].hex : k.t === 'loja' ? MARCA[numero(c)] : k.t === 'empresa' ? CINZA : null; };
 
 function quebraLinhas(x, texto, larg) {
   const v = [];
@@ -188,14 +196,14 @@ function desenhaCasa(x, c, u) {
   if (k.t === 'cidade') {
     x.fillStyle = cor; x.fillRect(0, 0, u, .46 * u);
     x.fillStyle = TINTA; x.fillRect(0, .46 * u, u, .025 * u);
-    pinta(x, SIMBOLOS[SIMBOLO[c]], sobre(cor), .32 * u, .05 * u, .36 * u / 24);
+    pinta(x, simboloDe(c), sobre(cor), .32 * u, .05 * u, .36 * u / 24);
     escreve(x, k.nome, .5 * u, .56 * u, .88 * u, .8 * u, 700, .2 * u, .11 * u, TINTA);
     escreve(x, rs(k.preco), .5 * u, 1.62 * u, .9 * u, .28 * u, 600, .19 * u, .12 * u, TINTA);
-  } else if (k.t === 'loja' && FOTO[c]) {                          // logo, nome na cor da marca, foto da loja da marca
+  } else if (k.t === 'loja' && FOTO[numero(c)]) {                          // logo, nome na cor da marca, foto da loja da marca
     pinta(x, LOGO_FANCAR, AZUL_FANCAR, .06 * u, .05 * u, .88 * u / 100);
     x.fillStyle = cor; x.fillRect(0, .395 * u, u, .385 * u);
     escreve(x, k.nome.replace('Fancar ', ''), .5 * u, .405 * u, .93 * u, .365 * u, 800, .3 * u, .1 * u, sobre(cor));
-    x.imageSmoothingQuality = 'high'; x.drawImage(FOTO[c], 0, .78 * u, u, .6024 * u);
+    x.imageSmoothingQuality = 'high'; x.drawImage(FOTO[numero(c)], 0, .78 * u, u, .6024 * u);
     escreve(x, k.cidade, .5 * u, 1.4 * u, .92 * u, .22 * u, 600, .15 * u, .09 * u, TINTA);
     escreve(x, rs(k.preco), .5 * u, 1.65 * u, .9 * u, .28 * u, 600, .19 * u, .12 * u, TINTA);
   } else if (k.t === 'loja') {                                     // a foto ainda não abriu, ou não abre neste aparelho
@@ -208,7 +216,7 @@ function desenhaCasa(x, c, u) {
     x.fillStyle = '#E3E7EB'; x.fillRect(0, 0, u, 1.5 * u);
     x.fillStyle = cor; x.fillRect(0, 0, u, .3 * u);
     escreve(x, 'Empresa', .5 * u, .04 * u, .86 * u, .24 * u, 600, .15 * u, .1 * u, '#FFFFFF');
-    pinta(x, SIMBOLOS[SIMBOLO[c]], TINTA, .27 * u, .36 * u, .46 * u / 24);
+    pinta(x, simboloDe(c), TINTA, .27 * u, .36 * u, .46 * u / 24);
     escreve(x, k.nome, .5 * u, .86 * u, .9 * u, .6 * u, 800, .2 * u, .12 * u, TINTA);
     escreve(x, rs(k.preco), .5 * u, 1.62 * u, .9 * u, .28 * u, 600, .19 * u, .12 * u, TINTA);
   } else {
@@ -225,9 +233,11 @@ function desenhaCanto(x, c, u) {
   const fundo = { partida: '#12805C', patio: '#F0F2F4', descanso: '#55C1EE', blitz: '#C62828' }[k.t];
   x.fillStyle = fundo; x.fillRect(0, 0, G, G);
   if (k.t === 'partida') {
+    if (k.novo) { x.save(); x.translate(0, -.1 * u); }
     escreve(x, 'Partida', G / 2, .2 * u, 1.7 * u, .5 * u, 800, .46 * u, .2 * u, '#fff');
     x.strokeStyle = '#fff'; x.lineWidth = .15 * u; x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath(); x.moveTo(1.6 * u, 1.06 * u); x.lineTo(.42 * u, 1.06 * u); x.moveTo(.72 * u, .78 * u); x.lineTo(.42 * u, 1.06 * u); x.lineTo(.72 * u, 1.34 * u); x.stroke();
-    escreve(x, 'Receba R$ 200', G / 2, 1.5 * u, 1.8 * u, .32 * u, 600, .24 * u, .12 * u, '#fff');
+    if (k.novo) { x.restore(); ['Passou: R$ 200', 'Parou: R$ 400'].forEach((t, i) => escreve(x, t, G / 2, (1.35 + i * .28) * u, 1.8 * u, .28 * u, 600 + 200 * i, .23 * u, .12 * u, '#fff')); }
+    else escreve(x, 'Receba R$ 200', G / 2, 1.5 * u, 1.8 * u, .32 * u, 600, .24 * u, .12 * u, '#fff');
   } else if (k.t === 'patio') {
     x.fillStyle = '#20242B'; x.fillRect(.52 * u, 0, 1.48 * u, 1.48 * u);
     x.save(); x.beginPath(); x.rect(.52 * u, 0, 1.48 * u, .2 * u); x.clip(); x.fillStyle = '#FFC400';
@@ -249,13 +259,15 @@ function desenhaCanto(x, c, u) {
   }
   x.strokeStyle = TINTA; x.lineWidth = .025 * u; x.strokeRect(0, 0, G, G);
 }
-// A faixa de um lado (canto do começo + 14 casas), 16 x 2, de quem olha por fora. O canto fica à direita; as casas seguem para a esquerda.
+// A faixa de um lado (canto do começo + 14 ou 15 casas), 16 x 2, de quem olha por fora. O canto fica à direita; as casas seguem para a esquerda.
+const porLado = () => { const K = TEMA.casas.length / 4; return [K, 14 / (K - 1)]; };      // casas por lado, contando o canto, e a largura de cada uma
 function desenhaLado(x, lado, u) {
-  for (let i = 0; i < 15; i++) {
+  const [K, larg] = porLado();
+  for (let i = 0; i < K; i++) {
     x.save();
-    x.translate((i ? 14 - i : 14) * u, 0);
+    x.translate((i ? 14 - i * larg : 14) * u, 0); if (i) x.scale(larg, 1);
     x.beginPath(); x.rect(0, 0, (i ? 1 : FUNDO) * u, FUNDO * u); x.clip();
-    if (i) desenhaCasa(x, lado * 15 + i, u); else desenhaCanto(x, lado * 15, u);
+    if (i) desenhaCasa(x, lado * K + i, u); else desenhaCanto(x, lado * K, u);
     x.restore();
   }
 }
@@ -363,6 +375,12 @@ function desenhaPlaca(x, a, b, w, h) {
   x.strokeStyle = '#fff'; x.lineWidth = .11 * u; x.beginPath(); cantos(x, a + .2 * u, b + .2 * u, w - .4 * u, h - .4 * u, .32 * u); x.stroke();
   escreve(x, TEMA.nome, a + w / 2, b + .45 * u, w - 1.2 * u, h - .9 * u, 800, 1.55 * u, .5 * u, '#fff');
 }
+// A plaquinha do Feriado, com o que já juntou.
+function desenhaPote(x, w, h, v) {
+  x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, w, h);
+  x.fillStyle = '#FFC400'; x.beginPath(); cantos(x, .09 * h, .09 * h, w - .18 * h, .82 * h, .16 * h); x.fill();
+  escreve(x, v ? 'Pote: R$ ' + String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.') : 'Pote vazio', w / 2, .12 * h, w - .4 * h, .76 * h, 800, .58 * h, .2 * h, TINTA);
+}
 // As costas da carta do monte, com o mesmo sinal da casa de carta.
 function desenhaCarta(x, w, h) {
   x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, w, h);
@@ -371,6 +389,6 @@ function desenhaCarta(x, w, h) {
   escreve(x, 'Sorte na estrada', w / 2, .74 * h, w - .3 * h, .18 * h, 800, .15 * h, .08 * h, TINTA);
 }
 
-const Arte = { PECAS, FONTE, FUNDO, LADO, TAM, TINTA, GRAFITE, CINZA, claro, sobre, ficha, traco, casinha, corDaCasa, desenhaCasa, desenhaCanto, desenhaLado, desenhaMiolo, desenhaBola, BOLA, desenhaPapel, PAPEL, FIGURAS, SIMBOLOS, SIMBOLO, simbolo, logoFancar, FOTO, carregaFotos, desenhaPlaca, desenhaCarta, cantos };
+const Arte = { PECAS, FONTE, FUNDO, LADO, TAM, TINTA, GRAFITE, CINZA, claro, sobre, ficha, traco, casinha, corDaCasa, desenhaCasa, desenhaCanto, desenhaLado, porLado, desenhaMiolo, desenhaBola, BOLA, desenhaPapel, PAPEL, FIGURAS, SIMBOLOS, SIMBOLO, simbolo, numero, logoFancar, FOTO, carregaFotos, desenhaPlaca, desenhaPote, desenhaCarta, cantos };
 if (typeof module !== 'undefined' && module.exports) module.exports = Arte; else raiz.Arte = Arte;
 })(typeof window !== 'undefined' ? window : globalThis);

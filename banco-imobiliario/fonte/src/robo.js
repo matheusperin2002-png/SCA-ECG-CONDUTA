@@ -243,6 +243,8 @@ function proxima(S) {
   return acao ? { quem: i, acao, calma: { rolar: 800, ok: 3600, comprar: 1700, leiloar: 1700, construir: 1100, seguir: 700, propor: 1500 }[acao.t] || 1300 } : null;
 }
 
-const Robo = { NOMES, proxima, pensa, interessa, vale, laco, saldoDaTroca, perigo, carteira };
+// Cada entrada põe em uso o tabuleiro da mesa que recebeu.
+const com = o => Object.fromEntries(Object.entries(o).map(([k, f]) => [k, (S, ...a) => { M.usa(S); return f(S, ...a); }]));
+const Robo = { NOMES, ...com({ proxima, pensa, interessa, vale, laco, saldoDaTroca, perigo, carteira }) };
 if (typeof module !== 'undefined' && module.exports) module.exports = Robo; else raiz.Robo = Robo;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,6 +1,6 @@
 // A mesa: tabuleiro limpo visto de cima, com só as peças, as casinhas e os hotéis em 3D. Não sabe regra nenhuma: mostra o que mandam.
 //   const m = Mesa.cria(elemento, {plano, quieto, aoTocar(casa)})
-//   m.mostra(V)                       põe tudo no lugar, sem animação. V = {eq:[{peca}], pos, preso, vivo, dono, obra, hip, vez}
+//   m.mostra(V)                       põe tudo no lugar, sem animação. V = {eq:[{peca}], pos, preso, vivo, dono, obra, hip, vez, pote?}
 //   m.anda(q, de, para, passos, ms)   -> Promise, casa por casa (passos negativo anda para trás)
 //   m.pula(q, para, ms)               -> Promise, direto (Pátio)
 //   m.brilha(casa)                    destaca uma casa (null tira)
@@ -10,7 +10,9 @@
 'use strict';
 const Arte = raiz.Arte;
 const TEMA = raiz.TEMA;
-const N = 60, H = 9;                                             // 60 casas; meia largura do tabuleiro
+const H = 9;                                                     // meia largura do tabuleiro: o mesmo tamanho, com 60 ou 64 casas
+let N = 60, K = 15, LC = 1;                                      // casas em volta, casas por lado (contando o canto) e a largura de cada uma: as do tabuleiro em uso quando a mesa é criada
+const mede = () => { N = TEMA.casas.length; [K, LC] = Arte.porLado(); };
 const FUNDO_TELA = Arte.PAPEL.fundo;
 
 const mola = t => t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
@@ -19,8 +21,8 @@ const agoraMs = () => raiz.performance && performance.now ? performance.now() : 
 // Ponto do tabuleiro. f = casa (pode ser quebrada, entre duas), d = distância da borda de fora (0 a 2; negativa = fora do tabuleiro).
 function centro(f) {                                             // casa -> [lado, distância do canto]
   f = ((f % N) + N) % N;
-  const lado = Math.floor(f / 15), i = f - lado * 15;
-  return [lado, i < 1 ? 1 + i * 1.5 : i > 14 ? 15.5 + (i - 14) * 1.5 : 1.5 + i];
+  const lado = Math.floor(f / K), i = f - lado * K, z = K - 1, c = 1 + LC / 2;      // c = do meio do canto ao meio da casa vizinha
+  return [lado, i < 1 ? 1 + i * c : i > z ? 17 - c + (i - z) * c : 2 + (i - .5) * LC];
 }
 const gira = (x, z, s) => { for (; s > 0; s--) [x, z] = [-z, x]; return [x, z]; };
 function ponto(f, d = 1) { const [s, a] = centro(f); return gira(H - a, H - d, s); }
@@ -28,16 +30,16 @@ function casaEm(x, z) {                                          // o contrário
   for (let s = 0; s < 4; s++) {
     const [u, v] = gira(x, z, (4 - s) % 4);                      // desfaz o giro: u para a direita, v para baixo
     const a = H - u, d = H - v;
-    if (d >= -.9 && d <= 2 && a >= 0 && a < 16) { if (a < 2) { if (d >= 0) return s * 15; continue; } return s * 15 + Math.floor(a - 2) + 1; }
+    if (d >= -.9 && d <= 2 && a >= 0 && a < 16) { if (a < 2) { if (d >= 0) return s * K; continue; } return s * K + Math.min(K - 1, Math.floor((a - 2) / LC) + 1); }
   }
   return -1;
 }
 // Onde cada peça fica dentro da casa, com n peças nela: [ao longo, distância da borda], e o tamanho.
 function vagas(c, n, preso) {
-  const canto = c % 15 === 0;
-  const larg = canto ? 1.7 : .92, fundo = canto ? 1.7 : 1.3, base = canto ? .15 : .1;
+  const canto = c % K === 0;
+  const larg = canto ? 1.7 : .92 * LC, fundo = canto ? 1.7 : 1.3, base = canto ? .15 : .1;
   if (preso) { const k = n < 3 ? 1 : n < 5 ? .8 : .6, col = n < 5 ? 2 : 4; return { k, v: Array.from({ length: n }, (_, i) => [(i % col - (Math.min(n, col) - 1) / 2) * (n < 5 ? .6 : .34) - .22, 1.35 - Math.floor(i / col) * .5]) }; }
-  if (c === 15) { const k = n < 4 ? .9 : .6; return { k, v: Array.from({ length: n }, (_, i) => i < 5 ? [.78, 1.75 - i * (n < 4 ? .55 : .36)] : [.35 - (i - 5) * .36, .2]) }; }
+  if (c === K) { const k = n < 4 ? .9 : .6; return { k, v: Array.from({ length: n }, (_, i) => i < 5 ? [.78, 1.75 - i * (n < 4 ? .55 : .36)] : [.35 - (i - 5) * .36, .2]) }; }
   const k = n === 1 ? 1.12 : n < 3 ? .92 : n < 5 ? .74 : n < 7 ? .62 : .52;
   const col = canto ? (n < 2 ? 1 : n < 5 ? 2 : n < 7 ? 3 : 4) : n < 3 ? 1 : 2, lin = Math.ceil(n / col);
   return { k, v: Array.from({ length: n }, (_, i) => { const l = Math.floor(i / col), nc = l === lin - 1 ? n - l * col : col; return [(i % col - (nc - 1) / 2) * (larg / col), base + fundo * (l + .5) / lin]; }) };
@@ -88,8 +90,8 @@ function criaVista(o) {
   const E = { x: 0, z: 0, d: 0, az: 0, t: 0, sx: 0, sy: 0 };     // o que falta para chegar: some aos poucos, e nenhuma mudança dá salto
   const meiox = () => (m.e - m.d) / W, meioy = () => (m.b - m.c) / H;
   function acompanha(k) {                                        // perto da casa k, de quem está sentado naquele lado
-    const s = Math.floor(k / 15), i = k - s * 15, [x, z] = ponto(k, o.plana ? 1 : 1.15);
-    return { x, z, d: Math.max(2.85 / (TG * W / H), (o.plana ? 1.7 : 1.9) / TG), az: -(s + (i > 14 ? sobe(i - 14) : 0)) * Q, t: o.plana ? 0 : .74, sx: 0, sy: o.plana ? -.1 : 0 };      // o giro acontece entre a última casa do lado e o canto
+    const s = Math.floor(k / K), i = k - s * K, [x, z] = ponto(k, o.plana ? 1 : 1.15);
+    return { x, z, d: Math.max(2.85 / (TG * W / H), (o.plana ? 1.7 : 1.9) / TG), az: -(s + (i > K - 1 ? sobe(i - K + 1) : 0)) * Q, t: o.plana ? 0 : .74, sx: 0, sy: o.plana ? -.1 : 0 };      // o giro acontece entre a última casa do lado e o canto
   }
   const destino = () => modo === 'segue' ? acompanha(f) : modo === 'inteiro' ? { x: 0, z: 0, az, t, ...enquadra(az + E.az, t + E.t, W, H, m) } : { ...L, sx: meiox(), sy: meioy() };      // inteiro também no meio do giro
   function agora() { const D = destino(); return { x: D.x + E.x, z: D.z + E.z, d: entre(D.d * Math.exp(E.d), 2, 300), az: D.az + E.az, t: o.plana ? 0 : entre(D.t + E.t, 0, 1.12), sx: D.sx + E.sx, sy: D.sy + E.sy }; }
@@ -107,7 +109,7 @@ function criaVista(o) {
   function livra() { const c = agora(); L = { x: c.x, z: c.z, d: c.d, az: c.az, t: c.t }; modo = 'livre'; }
   function livraAlvo() { if (modo === 'livre') return; for (const k in E) E[k] = 0; const D = modo === 'segue' ? acompanha(fa) : destino(); L = { x: D.x, z: D.z, d: D.d, az: D.az, t: D.t }; modo = 'livre'; }      // para os botões: conta a partir de onde a vista ia chegar
   function paraLivre() { if (modo !== 'livre') muda(livra); else { const c = agora(); livra(); acerta(c); } }
-  const ladoDe = k => -Math.floor((((k % N) + N) % N) / 15) * Q;
+  const ladoDe = k => -Math.floor((((k % N) + N) % N) / K) * Q;
   function inteira(giroNovo) { muda(() => { if (modo !== 'inteiro') { az = giroNovo === undefined ? (modo === 'livre' ? L.az : ladoDe(fa)) : giroNovo; if (modo === 'livre') t = L.t > .3 || o.plana ? entre(L.t, 0, DEITA) : 0; modo = 'inteiro'; } }); ima(); }
   function ima() { if (modo !== 'inteiro') return; const k = Math.round(az / Q) * Q; if (az !== k && Math.abs(az - k) < .14) muda(() => { az = k; }); }      // quase reto vira reto
   function casaVista() { if (modo !== 'livre' || porCasa(L.d) < 34) return -1; const [c, d] = casaMaisPerto(L.x, L.z); return d < 2.6 ? c : -1; }
@@ -158,7 +160,7 @@ function criaVista(o) {
       return true;
     }
     solto = Date.now();
-    if (g.tipo === 'corre') fa = (((g.f + dx / porCasa(acompanha(f).d)) % N) + N) % N;
+    if (g.tipo === 'corre') fa = (((g.f + dx / porCasa(acompanha(f).d) / LC) % N) + N) % N;
     else if (g.tipo === 'arrasta') { prende(x, y, g.G); limita(); }
     else {
       const k = 2.7 / Math.min(W, H), a = g.az - dx * k, i = o.plana ? 0 : entre(g.t - dy * k * .62, 0, DEITA), h = Date.now(), ja = modo === 'inteiro' ? az : L.az;
@@ -196,7 +198,7 @@ function criaVista(o) {
   }
 
   /* os botões */
-  function vai(c) { muda(() => { const [x, z] = ponto(c, .95), canto = c % 15 === 0; L = { x, z, d: Math.max((canto ? 2.3 : 1.75) / (TG * W / H), 2.3 / TG), az: ladoDe(c), t: o.plana ? 0 : .72 }; modo = 'livre'; limita(); }); }
+  function vai(c) { muda(() => { const [x, z] = ponto(c, .95), canto = c % K === 0; L = { x, z, d: Math.max((canto ? 2.3 : 1.75) / (TG * W / H), 2.3 / TG), az: ladoDe(c), t: o.plana ? 0 : .72 }; modo = 'livre'; limita(); }); }
   function zoom(k) {
     solto = Date.now();
     if (k > 1 && modo === 'inteiro') return;
@@ -229,7 +231,7 @@ function criaVista(o) {
     largaDedos() { ds.clear(); g = pin = null; },
     passo(dt) {                                                  // um quadro; verdadeiro enquanto algo ainda se mexe
       let mexe = false;
-      const df = ((fa - f + 90) % N + N) % N - 30;
+      const df = ((fa - f + N * 1.5) % N + N) % N - N / 2;
       if (Math.abs(df) > .004) { f = ((f + df * (1 - Math.exp(-dt * 7 / (1 + Math.max(0, Math.abs(df) - 2) * .25)))) % N + N) % N; mexe = true; }      // perto, colada na peça; longe, atravessa o tabuleiro em pouco mais de um segundo else f = fa;
       const k = Math.exp(-dt * 5.5);
       for (const c in E) { if (!E[c]) continue; E[c] *= k; if (Math.abs(E[c]) < .0012) E[c] = 0; else mexe = true; }
@@ -263,6 +265,8 @@ const controles = V => ({
   onde(c) { const [x, z] = ponto(c, .9), [a, b] = V.na(x, 0, z); return { x: a, y: b }; },
   casaNoPonto: (x, y) => V.casaDa(x, y),
 });
+
+const casaDoPote = () => TEMA.casas.findIndex(c => c.t === 'descanso' && c.novo);
 
 /* ---------- peças em 3D ---------- */
 
@@ -464,7 +468,16 @@ function cria3d(el, o) {
     x.fillStyle = 'rgba(70,78,88,.74)'; x.fillRect(0, 0, 128, 256); x.save(); x.translate(64, 150); x.rotate(-Math.PI / 2.6); x.fillStyle = '#fff'; x.beginPath(); Arte.cantos(x, -92, -19, 184, 38, 8); x.fill(); x.fillStyle = '#15202B'; x.font = `800 27px ${Arte.FONTE}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('Hipotecada', 0, 2); x.restore();
   }) });
   const abas = {}, hips = {};
-  function naCasa(c, geo, m, d, y) { const p = new T.Mesh(geo, m), [s] = centro(c), [x, z] = ponto(c, d); p.rotation.set(-Math.PI / 2, 0, -s * Math.PI / 2); p.position.set(x, y, z); return p; }
+  // O pote do Feriado: uma plaquinha do lado de fora do canto, como as de dono. Só é pintada quando o valor muda.
+  let pote = null, poteV = -1;
+  function pintaPote(V) {
+    const c = casaDoPote();
+    if (c < 0 || V.pote === undefined || V.pote === poteV) return;
+    poteV = V.pote;
+    if (!pote) { const t = textura(512, 128, () => {}); pote = new T.Mesh(chapa(1.92, .48, .1, .1), [new T.MeshBasicMaterial({ map: t }), new T.MeshLambertMaterial({ color: '#E3E8EC' })]); const [x, z] = ponto(c, -.5); pote.position.set(x, .09, z); pote.rotation.y = -centro(c)[0] * Math.PI / 2; cena.add(pote); }
+    const t = pote.material[0].map; Arte.desenhaPote(t.image.getContext('2d'), 512, 128, poteV); t.needsUpdate = true;
+  }
+  function naCasa(c, geo, m, d, y) { const p = new T.Mesh(geo, m), [s] = centro(c), [x, z] = ponto(c, d); p.rotation.set(-Math.PI / 2, 0, -s * Math.PI / 2); p.position.set(x, y, z); if (c % K) p.scale.x = LC; return p; }
   const luz = new T.Mesh(gCasa, new T.MeshBasicMaterial({ color: '#FFC400', transparent: true, opacity: .35, depthWrite: false })); luz.visible = false; cena.add(luz);
 
   /* casinhas e hotéis */
@@ -481,10 +494,10 @@ function cria3d(el, o) {
     tri(P(X, h, Z), P(X, h, -Z), P(X, t, 0), A); tri(P(-X, h, -Z), P(-X, h, Z), P(-X, t, 0), A);
     const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(v, 3)); G.setAttribute('normal', new T.Float32BufferAttribute(n, 3)); G.setAttribute('color', new T.Float32BufferAttribute(cs, 3)); return G;
   }
-  const casinhas = new T.InstancedMesh(predio(.18, .17, .22, .13, '#FFFFFF', '#D9622B'), branco, 132), hoteis = new T.InstancedMesh(predio(.6, .42, .26, .1, '#FFE9B8', '#C62828'), branco, 33);
+  const cidades = TEMA.casas.filter(c => c.t === 'cidade').length, casinhas = new T.InstancedMesh(predio(.18, .17, .22, .13, '#FFFFFF', '#D9622B'), branco, 4 * cidades), hoteis = new T.InstancedMesh(predio(.6, .42, .26, .1, '#FFE9B8', '#C62828'), branco, cidades);
   // onde há obra, a faixa fica lisa: o símbolo da casa não aparece picado entre as casinhas
   const lisa = new T.PlaneGeometry(.965, .45); lisa.rotateX(-Math.PI / 2);
-  const tampas = new T.InstancedMesh(lisa, new T.MeshBasicMaterial({ polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), 33), tom = new T.Color();
+  const tampas = new T.InstancedMesh(lisa, new T.MeshBasicMaterial({ polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), cidades), tom = new T.Color();
   for (const m of [casinhas, hoteis, tampas]) { m.frustumCulled = false; m.count = 0; cena.add(m); }
   const mx = new T.Matrix4(), qt = new T.Quaternion(), eixo = new T.Vector3(0, 1, 0), vp = new T.Vector3(), ve = new T.Vector3();
   function obras(V) {
@@ -492,10 +505,10 @@ function cria3d(el, o) {
     for (let c = 0; c < N; c++) {
       const n = V.obra[c]; if (!n) continue;
       const [s] = centro(c); qt.setFromAxisAngle(eixo, -s * Math.PI / 2);
-      { const [x, z] = ponto(c, 1.77); tampas.setColorAt(f, tom.set(Arte.corDaCasa(c))); tampas.setMatrixAt(f++, mx.compose(vp.set(x, .006, z), qt, ve.set(1, 1, 1))); }
+      { const [x, z] = ponto(c, 1.77); tampas.setColorAt(f, tom.set(Arte.corDaCasa(c))); tampas.setMatrixAt(f++, mx.compose(vp.set(x, .006, z), qt, ve.set(LC, 1, 1))); }
       const cresce = nasce && nasce.c === c ? nasce.k : 1;
       if (n === 5) { const [x, z] = ponto(c, 1.77); ve.set(1, cresce, 1); hoteis.setMatrixAt(b++, mx.compose(vp.set(x, 0, z), qt, ve)); continue; }
-      for (let i = 0; i < n; i++) { const [x, z] = ponto(c + (i - (n - 1) / 2) * -.225, 1.77); ve.set(1, i === n - 1 ? cresce : 1, 1); casinhas.setMatrixAt(a++, mx.compose(vp.set(x, 0, z), qt, ve)); }
+      for (let i = 0; i < n; i++) { const [x, z] = ponto(c + (i - (n - 1) / 2) * -.225, 1.77); ve.set(LC, i === n - 1 ? cresce : 1, 1); casinhas.setMatrixAt(a++, mx.compose(vp.set(x, 0, z), qt, ve)); }
     }
     casinhas.count = a; hoteis.count = b; tampas.count = f; casinhas.instanceMatrix.needsUpdate = hoteis.instanceMatrix.needsUpdate = tampas.instanceMatrix.needsUpdate = true; if (tampas.instanceColor) tampas.instanceColor.needsUpdate = true;
   }
@@ -588,6 +601,7 @@ function cria3d(el, o) {
   const m = {
     modo: '3d',
     mostra(W) {
+      if (W.dono.length !== N) return;                           // mesa de outro tabuleiro: quem manda refaz esta antes
       const primeiro = !V;
       const trocou = V && V.eq.some((e, i) => !W.eq[i] || e.peca !== W.eq[i].peca);
       if (trocou || (V && V.eq.length !== W.eq.length)) { pecas.forEach(p => p && cena.remove(p)); pecas.length = 0; }
@@ -597,7 +611,7 @@ function cria3d(el, o) {
         if (d >= 0) { if (!abas[c]) { abas[c] = naCasa(c, gAba, abaDe(V.eq[d].peca), -.5, .09); abas[c].rotation.set(0, -centro(c)[0] * Math.PI / 2, 0); cena.add(abas[c]); } abas[c].material = abaDe(V.eq[d].peca); abas[c].visible = true; } else if (abas[c]) abas[c].visible = false;
         if (V.hip[c]) { if (!hips[c]) { hips[c] = naCasa(c, gCasa, matHip, 1, .006); cena.add(hips[c]); } hips[c].visible = true; } else if (hips[c]) hips[c].visible = false;
       }
-      obras(V); arruma();
+      pintaPote(V); obras(V); arruma();
       if (primeiro) vista.foco(V.pos[V.vez] || 0, true);
       suja();
     },
@@ -628,7 +642,7 @@ function cria3d(el, o) {
       andando.delete(q); if (V === W) V.pos[q] = para; arruma(); suja();
     },
     async cresce(c) { if (!V || morto) return; await anima(600, t => { nasce = t >= 1 ? null : { c, k: Math.max(.05, 1.15 * Math.sin(Math.min(1, t * 1.1) * Math.PI / 1.72)) }; obras(V); }); nasce = null; if (V) obras(V); },
-    brilha(c) { if (c === null || c < 0) { luz.visible = false; suja(); return; } const [s] = centro(c), [x, z] = ponto(c, 1); luz.geometry = c % 15 ? gCasa : gCanto; luz.position.set(x, .008, z); luz.rotation.set(-Math.PI / 2, 0, -s * Math.PI / 2); luz.visible = true; suja(); },
+    brilha(c) { if (c === null || c < 0) { luz.visible = false; suja(); return; } const [s] = centro(c), [x, z] = ponto(c, 1); luz.geometry = c % K ? gCasa : gCanto; luz.scale.x = c % K ? LC : 1; luz.position.set(x, .008, z); luz.rotation.set(-Math.PI / 2, 0, -s * Math.PI / 2); luz.visible = true; suja(); },
     ...controles(vista),
     redesenha() { [0, 1, 2, 3].forEach(s => { const c = faixas[s].image, x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height); Arte.desenhaLado(x, s, grande); faixas[s].needsUpdate = true; }); const x = miolo.image.getContext('2d'); Arte.desenhaMiolo(x, ladoMiolo, true); miolo.needsUpdate = true; for (const [t, f] of [[texPlaca, pintaPlaca], [texCarta, pintaCarta], [texBola, pintaBola]]) { f(t.image.getContext('2d')); t.needsUpdate = true; } suja(); },
     redimensiona,
@@ -679,11 +693,12 @@ function criaPlana(el, o) {
     x.drawImage(base, -9, -9, 18, 18);
     const em = (c, d, f) => { const [l] = centro(c), [a, b] = ponto(c, d); x.save(); x.translate(a, b); x.rotate(l * Math.PI / 2); f(); x.restore(); };
     for (let k = 0; k < N; k++) {
-      if (V.hip[k]) em(k, 1, () => { x.fillStyle = 'rgba(70,78,88,.72)'; x.fillRect(-.5, -1, 1, 2); x.rotate(-1.2); x.fillStyle = '#fff'; x.fillRect(-.72, -.15, 1.44, .3); x.fillStyle = '#15202B'; x.font = `800 .21px ${Arte.FONTE}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('Hipotecada', 0, .01); });
-      if (V.dono[k] >= 0) em(k, -.5, () => { const p = V.eq[V.dono[k]].peca; x.fillStyle = '#fff'; x.fillRect(-.46, -.24, .92, .48); x.fillStyle = Arte.PECAS[p].cor; x.fillRect(-.42, -.2, .84, .4); icone(p, 0, 0, .34); });
-      if (V.obra[k]) em(k, 1.77, () => { const n = V.obra[k]; x.fillStyle = Arte.corDaCasa(k); x.fillRect(-.485, -.226, .97, .45); if (n === 5) { x.fillStyle = '#C62828'; x.fillRect(-.3, -.14, .6, .28); x.strokeStyle = '#fff'; x.lineWidth = .03; x.strokeRect(-.3, -.14, .6, .28); } else for (let i = 0; i < n; i++) { const a = (i - (n - 1) / 2) * .225; x.fillStyle = '#fff'; x.fillRect(a - .1, -.11, .2, .24); x.fillStyle = '#D9622B'; x.fillRect(a - .08, -.09, .16, .2); } });
-      if (luz === k) em(k, 1, () => { x.fillStyle = 'rgba(255,196,0,.35)'; const w = k % 15 ? .5 : 1; x.fillRect(-w, -1, 2 * w, 2); });
+      if (V.hip[k]) em(k, 1, () => { x.scale(LC, 1); x.fillStyle = 'rgba(70,78,88,.72)'; x.fillRect(-.5, -1, 1, 2); x.rotate(-1.2); x.fillStyle = '#fff'; x.fillRect(-.72, -.15, 1.44, .3); x.fillStyle = '#15202B'; x.font = `800 .21px ${Arte.FONTE}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('Hipotecada', 0, .01); });
+      if (V.dono[k] >= 0) em(k, -.5, () => { x.scale(LC, 1); const p = V.eq[V.dono[k]].peca; x.fillStyle = '#fff'; x.fillRect(-.46, -.24, .92, .48); x.fillStyle = Arte.PECAS[p].cor; x.fillRect(-.42, -.2, .84, .4); icone(p, 0, 0, .34); });
+      if (V.obra[k]) em(k, 1.77, () => { x.scale(LC, 1); const n = V.obra[k]; x.fillStyle = Arte.corDaCasa(k); x.fillRect(-.485, -.226, .97, .45); if (n === 5) { x.fillStyle = '#C62828'; x.fillRect(-.3, -.14, .6, .28); x.strokeStyle = '#fff'; x.lineWidth = .03; x.strokeRect(-.3, -.14, .6, .28); } else for (let i = 0; i < n; i++) { const a = (i - (n - 1) / 2) * .225; x.fillStyle = '#fff'; x.fillRect(a - .1, -.11, .2, .24); x.fillStyle = '#D9622B'; x.fillRect(a - .08, -.09, .16, .2); } });
+      if (luz === k) em(k, 1, () => { x.fillStyle = 'rgba(255,196,0,.35)'; const w = k % K ? .5 * LC : 1; x.fillRect(-w, -1, 2 * w, 2); });
     }
+    if (V.pote !== undefined && casaDoPote() >= 0) em(casaDoPote(), -.5, () => { x.translate(-.96, -.24); x.scale(1.92 / 512, .48 / 128); Arte.desenhaPote(x, 512, 128, V.pote); });
     V.eq.forEach((e, q) => {
       if (!V.vivo[q]) return;
       let a, b, t = .3;
@@ -708,7 +723,7 @@ function criaPlana(el, o) {
   ligaDedos(c, vista);
   const m = {
     modo: 'plano',
-    mostra(W) { const p = !V; V = W; if (p) vista.foco(V.pos[V.vez] || 0, true); desenha(); },
+    mostra(W) { if (W.dono.length !== N) return; const p = !V; V = W; if (p) vista.foco(V.pos[V.vez] || 0, true); desenha(); },
     async anda(q, de, para, passos, ms) { if (!V) return; const W = V, vai = vista.podeSeguir(), n = Math.abs(passos), s = passos < 0 ? -1 : 1; if (vai) vista.segue(de); await anima(ms, t => { const e = t * n, i = Math.min(n - 1, Math.floor(e)), f = de + s * (i + mola(t >= 1 ? 1 : e - i)); voo.set(q, ponto(f, .8)); if (vai && vista.modo === 'segue' && !vista.tocando) vista.foco(f); }); voo.delete(q); if (V === W) V.pos[q] = para; desenha(); },
     async pula(q, para, ms) { if (!V) return; const W = V, [a, b] = ponto(V.pos[q], 1), [u, v] = ponto(para, 1); if (vista.podeSeguir()) vista.segue(para); await anima(ms, t => { const e = mola(t); voo.set(q, [a + (u - a) * e, b + (v - b) * e]); }); voo.delete(q); if (V === W) V.pos[q] = para; desenha(); },
     async cresce() { desenha(); },
@@ -725,8 +740,9 @@ function criaPlana(el, o) {
 }
 
 const Mesa = {
-  centro, ponto, casaEm, vagas, modelos,
+  centro, ponto, casaEm, vagas, modelos, mede,
   cria(el, o = {}) {
+    mede();
     if (!o.plano && raiz.THREE) { try { return cria3d(el, o); } catch (e) { el.textContent = ''; if (raiz.console && console.info) console.info('Mesa plana: ' + (e && e.message)); } }
     return criaPlana(el, o);
   },

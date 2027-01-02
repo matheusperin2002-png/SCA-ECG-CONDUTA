@@ -284,10 +284,16 @@ const Sala = {
 
   // Os ajustes do modo criador, guardados por pessoa (a chave é o aparelho; m0, m1... são as máquinas) e, na hora de começar, postos na ordem dos lugares.
   chaves: P => P.gente.map(g => g.id).concat(Array.from({ length: P.maquinas }, (_, i) => 'm' + i)),
+  // aj.tab = de que tabela são os números das casas. Sem ele, foi uma página de antes do tabuleiro de 64 casas: as casas passam para o de agora.
+  ajHoje(aj) {
+    const a = aj || {}, de = a.tab === undefined ? 3 : a.tab;
+    if (de === M.TAB || !a.gente || typeof a.gente !== 'object' || !Object.prototype.hasOwnProperty.call(M.TEMA.tabelas, de)) return { ...a, tab: M.TAB };
+    return { ...a, tab: M.TAB, gente: Object.fromEntries(Object.entries(a.gente).map(([k, g]) => [k, g && typeof g === 'object' ? { ...g, ...(g.alvo ? { alvo: M.passa(g.alvo, de, M.TAB) } : {}), ...(g.casas ? { casas: M.passa(g.casas, de, M.TAB) } : {}) } : g])) };
+  },
   ajustes(aj, chaves) {
-    const casas = v => Array.isArray(v) ? v.filter(c => Number.isInteger(c) && c >= 0 && c < M.CASAS.length) : [];
-    const a = aj || {}, g = k => (a.gente && Object.prototype.hasOwnProperty.call(a.gente, k) && a.gente[k]) || {};
-    return { criador: true, saldo: a.saldo, volta: a.volta, alug: a.alug, ritmo: a.ritmo, mostra: a.mostra, revela: a.revela, sx: chaves.map(k => g(k).sx || 10), alvo: chaves.map(k => casas(g(k).alvo)), larg: chaves.map(k => ({ rs: g(k).rs, casas: casas(g(k).casas) })) };
+    const casas = v => Array.isArray(v) ? v : [];                // o motor confere uma a uma, pelo tabuleiro da partida nova
+    const a = Sala.ajHoje(aj), g = k => (a.gente && Object.prototype.hasOwnProperty.call(a.gente, k) && a.gente[k]) || {};
+    return { criador: true, tab: a.tab, saldo: a.saldo, volta: a.volta, alug: a.alug, ritmo: a.ritmo, mostra: a.mostra, revela: a.revela, sx: chaves.map(k => g(k).sx || 10), alvo: chaves.map(k => casas(g(k).alvo)), larg: chaves.map(k => ({ rs: g(k).rs, casas: casas(g(k).casas) })) };
   },
 
   comeca(P, semente, agora) {

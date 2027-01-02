@@ -857,5 +857,21 @@
     2110
    ]
   }
- ]
+ ],
+ "tabuleiro64": {
+  "cidade": {"nome": "Gramado", "cor": "Lilás", "hex": "#B9A3E8", "casa": 170, "depois": "Porto Alegre"},
+  "casas": [
+   {"t": "cidade", "cidade": "Gramado", "nome": "Av. Borges de Medeiros", "preco": 330, "casa": 170, "aluguel": [36, 150, 450, 1000, 1270, 1540]},
+   {"t": "cidade", "cidade": "Gramado", "nome": "Rua Coberta", "preco": 340, "casa": 170, "aluguel": [38, 160, 460, 1030, 1310, 1590]},
+   {"t": "cidade", "cidade": "Gramado", "nome": "Lago Negro", "preco": 350, "casa": 170, "aluguel": [40, 160, 490, 1090, 1390, 1680]},
+   {"t": "empresa", "nome": "Outback", "preco": 150},
+   {"t": "bonus", "nome": "Vaquinha da família", "valor": 200, "sinal": "vaquinha"}
+  ],
+  "ordem": [
+   "Partida", "Rua XV de Novembro", "Cristo", "Sorte na estrada", "Lago Municipal", "Fancar Fiat", "Av. Capitão Índio Bandeira", "Coamo", "Integrado", "Santa Casa", "Fancar Volkswagen", "Termas de Jurema", "Usina Salto Caxias", "Marinas", "Restituição do imposto", "Ilha do Mel",
+   "Pátio do Detran", "Av. Vicente Machado", "Fancar Honda", "Vila Velha", "Buraco do Padre", "Madero", "Av. Brasil", "Catedral de Cascavel", "Muffato", "Lago de Cascavel", "Fancar Ford", "Av. San Blas", "Sorte na estrada", "Shopping Paris", "Outback", "Ponte da Amizade",
+   "Feriado", "Av. Colombo", "Fancar Renault", "Parque do Ingá", "Vaquinha da família", "Catedral de Maringá", "Usina Salto Santiago", "Av. das Cataratas", "IPVA", "Marco das Três Fronteiras", "Cataratas", "Usina de Itaipu", "Rua dos Andradas", "Orla do Guaíba", "Fancar Geely", "Beira-Rio",
+   "Blitz", "Av. Borges de Medeiros", "Sorte na estrada", "Rua Coberta", "Fancar Mitsubishi", "Lago Negro", "O Boticário", "Rua das Flores", "Hospital Pequeno Príncipe", "Taisho", "Jardim Botânico", "IPTU", "Av. Atlântica", "Fancar Omoda Jaecoo", "Cristo Luz", "Parque Unipraias"
+  ]
+ }
 }
