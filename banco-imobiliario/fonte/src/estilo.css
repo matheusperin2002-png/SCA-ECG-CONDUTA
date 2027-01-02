@@ -224,7 +224,7 @@ p.mando-casa { padding: 5px 8px; background: none; justify-content: center; text
 .da { display: flex; gap: 6px; align-items: center; min-height: 44px; padding: 4px 7px; border-radius: 9px; background: var(--azul); color: #fff; font-size: 15px; font-weight: 700; line-height: 1.05; overflow: hidden; }
 .da:disabled { background: var(--papel); color: var(--tinta2); }
 
-#pe { flex: none; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--papel); border-top: 1px solid var(--linha); padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+#pe { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: var(--papel); border-top: 1px solid var(--linha); padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 #pe button { position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 54px; color: var(--azul); font-size: 14px; font-weight: 700; line-height: 1.1; }
 #pe i { position: absolute; top: 4px; left: calc(50% + 8px); min-width: 21px; height: 21px; padding: 0 5px; border-radius: 11px; background: var(--vermelho); color: #fff; font-size: 14px; line-height: 22px; text-align: center; }
 
@@ -395,6 +395,12 @@ button.t-nome { min-height: 44px; }
 #voo i { position: absolute; left: -23px; top: -12px; width: 46px; height: 24px; border-radius: 3px; background: radial-gradient(circle at 50% 50%, #bfe5cf 0 6px, transparent 6.5px), #2f9e68; box-shadow: inset 0 0 0 2px #2f9e68, inset 0 0 0 3px #d9f2e3, 0 1px 3px rgb(21 32 43 / .4); }
 #torrada { position: fixed; z-index: 40; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 70px); transform: translateX(-50%); width: max-content; max-width: min(440px, calc(100% - 24px)); padding: 12px 17px; border-radius: 11px; background: var(--tinta); color: #fff; font-weight: 600; font-size: 17px; line-height: 1.25; text-align: center; opacity: 0; pointer-events: none; }
 #torrada.vista { opacity: 1; }
+/* o anúncio do modo criador: por cima de tudo, até a pessoa tocar em Entendi */
+#anuncio { position: fixed; z-index: 35; left: 50%; top: calc(max(3px, env(safe-area-inset-top)) + 54px); transform: translateX(-50%); width: min(480px, calc(100% - 20px)); }
+#anuncio:empty { display: none; }
+.cria-aviso { display: grid; gap: 8px; max-height: 56dvh; overflow-y: auto; padding: 12px 14px; border-radius: 12px; background: var(--amarelo); color: var(--tinta); font-size: 17px; font-weight: 600; line-height: 1.25; box-shadow: inset 0 0 0 2px var(--tinta), 0 4px 16px rgb(21 32 43 / .45); }
+.cria-aviso h2 { display: flex; align-items: center; gap: 7px; font-size: 18px; }
+.cria-aviso ul { display: grid; gap: 6px; list-style: none; }
 #pane { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgb(21 32 43 / .75); }
 #pane > div { display: grid; gap: 12px; max-width: 400px; padding: 20px; border-radius: 16px; background: var(--papel); }
 

@@ -80,6 +80,8 @@ function alcance(S, i) {
 const devendo = (S, i) => S.dividas.some(d => d.de === i);
 const devedor = S => S.fase === 'divida' && S.dividas.length ? S.dividas[0].de : -1;
 // O lugar sem o qual a mesa não anda. -1: ninguém em especial (leilão ou fim).
+// Modo criador: só existe na partida que começou com ele ligado. Quem manda é o lugar de quem abriu a partida (a primeira pessoa da lista); -1: desligado.
+const criador = S => S.op.criador ? S.eq.findIndex(e => (e.era || e.tipo) === 'gente') : -1;
 const esperado = S => S.fase === 'fim' || S.fase === 'leilao' ? -1 : S.fase === 'divida' ? S.dividas[0].de : S.vez;
 const restante = S => S.op.fim === 'tempo' ? Math.max(0, S.op.minutos * 60000 - S.jogado) : null;
 
@@ -95,6 +97,7 @@ function nova(o) {
     minutos: o.op && inteiro(o.op.minutos, 5, 600) ? o.op.minutos : 60,
     nivel: o.op && inteiro(o.op.nivel, 0, 2) ? o.op.nivel : 1,
     juntos: !!(o.op && o.op.juntos),
+    ...(o.op && o.op.criador ? { criador: 1 } : {}),               // sem ele, a partida é igual à de sempre, até na forma
   };
   const zeros = () => Array(n).fill(0);
   const S = {
@@ -113,6 +116,7 @@ function nova(o) {
     const m = embaralha(S, TITULOS);
     for (let k = 0; k < 2; k++) for (let i = 0; i < n; i++) { const c = m.pop(); S.dono[c] = i; ev(S, { t: 'ganhou', q: i, c }); }
   }
+  if (op.criador) { S.cria = []; S.cn = 0; ev(S, { t: 'modoCriador', q: criador(S) }); }
   ev(S, { t: 'vez', q: S.vez, rod: 1 });
   return S;
 }
@@ -121,6 +125,9 @@ function nova(o) {
 
 function ev(S, e) { S.ev.push({ ...e, n: ++S.evn }); if (S.ev.length > MAX_EV) S.ev.shift(); }
 function decide(S, fase) { S.fase = fase; S.tk++; }
+// Uma mexida do modo criador: vira acontecimento, como os outros, e fica no registro da partida (S.cria) mesmo depois de sair da lista curta.
+const MAX_CRIA = 60, MAX_DINHEIRO = 10000;
+function mexeu(S, e) { ev(S, e); S.cria = (S.cria || []).concat({ ...e, rod: S.rod, k: S.cn = (S.cn || 0) + 1 }).slice(-MAX_CRIA); }
 function deve(S, de, para, valor, por, c) { S.dividas.push({ id: ++S.nd, de, para, valor, por, ...(c === undefined ? {} : { c }) }); }
 
 // Paga o que der para pagar, de qualquer pessoa: quem tem saldo não fica preso atrás de quem não tem. Sobrando dívida, para em quem deve;
@@ -306,6 +313,24 @@ function tiraProposta(S, p, por) {
 const DA_VEZ = { rolar: 'rolar', pagar: 'rolar', passe: 'rolar', comprar: 'comprar', leiloar: 'comprar', ok: 'carta', seguir: 'obras' };
 const DA_MESA = ['martelo', 'assumir', 'devolver'];
 
+// valor > 0 dá, < 0 tira. No imóvel, de = quem é o dono agora (a tela pode estar atrasada) e para = -1 devolve ao banco.
+function podeCriar(S, quem, a) {
+  if (!S.op.criador) return 'O modo criador está desligado nesta partida.';
+  if (quem !== criador(S)) return 'Só quem abriu a partida usa o modo criador.';
+  if (!inteiro(a.para, a.t === 'daImovel' ? -1 : 0, quantos(S) - 1) || (a.para >= 0 && !S.vivo[a.para])) return 'Essa pessoa não está em jogo.';
+  if (a.t === 'daDinheiro') {
+    if (!inteiro(a.valor, -MAX_DINHEIRO, MAX_DINHEIRO) || !a.valor) return 'Escolha um valor.';
+    const tem0 = livre(S, a.para);
+    if (a.valor < 0 && -a.valor > tem0) return tem0 > 0 ? `${S.eq[a.para].nome} só tem ${rs(tem0)} livres.` : `${S.eq[a.para].nome} não tem dinheiro livre.`;
+    return S.saldo[a.para] + a.valor > 1e7 ? 'Esse saldo já está no limite.' : '';
+  }
+  const c = a.casa;
+  if (!inteiro(c, 0, N - 1) || !CASAS[c].preco) return 'Essa casa não tem dono.';
+  if (a.de !== S.dono[c] || a.para === a.de) return 'Essa propriedade mudou de dono. Confira e toque de novo.';
+  if (S.leilao && S.leilao.casa === c) return `${CASAS[c].nome} está em leilão. Espere o martelo.`;
+  if (S.fase === 'comprar' && S.pos[S.vez] === c) return `${S.eq[S.vez].nome} está decidindo se compra. Espere um instante.`;
+  return '';
+}
 function pode(S, quem, a, origem, ctx = {}) {
   if (!a || typeof a !== 'object' || typeof a.t !== 'string' || !tem(FAZ, a.t)) return 'Essa jogada não existe.';
   const t = a.t;
@@ -322,6 +347,7 @@ function pode(S, quem, a, origem, ctx = {}) {
   if (origem !== 'gente' && origem !== 'maquina') return 'Origem desconhecida.';
   if (!inteiro(quem, 0, quantos(S) - 1)) return 'Esse lugar não existe.';
   if (S.eq[quem].tipo !== origem) return origem === 'gente' ? 'Agora quem joga por esse lugar é a máquina.' : 'Esse lugar é de uma pessoa.';
+  if (t === 'daDinheiro' || t === 'daImovel') return podeCriar(S, quem, a);      // vale também para quem já faliu: continua sendo quem abriu a partida
   if (!S.vivo[quem]) return 'Você já saiu da partida.';
 
   if (tem(DA_VEZ, t)) {
@@ -465,6 +491,22 @@ const FAZ = {
   retirar(S, i, a) { tiraProposta(S, S.prop.find(x => x.id === a.id), 'retirou'); },
   falir(S, i) { quebra(S, i, S.dividas[0].para); },
   desistir(S, i) { const d = S.dividas.find(x => x.de === i); quebra(S, i, d ? d.para : -1, 1); },
+  daDinheiro(S, i, a) {
+    S.saldo[a.para] += a.valor;
+    mexeu(S, { t: 'criaRs', q: i, para: a.para, v: Math.abs(a.valor), tira: a.valor < 0 ? 1 : 0 });
+    if (S.fase === 'divida') segue(S);
+  },
+  // A cidade só tem obra com as três na mesma mão: mudou o dono de uma, as obras das três voltam ao banco pelo preço de venda.
+  daImovel(S, i, a) {
+    const c = a.casa, de = S.dono[c];
+    let v = 0;
+    if (de >= 0) for (const k of grupoDe(c) || []) { v += S.obra[k] * valorVenda(k); S.obra[k] = 0; }
+    if (v) S.saldo[de] += v;
+    S.dono[c] = a.para;
+    if (a.para < 0) S.hip[c] = 0;
+    mexeu(S, { t: 'criaCasa', q: i, c, de, para: a.para, v });
+    if (S.fase === 'divida' || (S.fase === 'obras' && !grupoTodo(S, S.pos[S.vez]))) segue(S);
+  },
   assumir(S, _, a) { const e = S.eq[a.alvo]; e.tipo = 'maquina'; e.era = 'gente'; if (a.mudo) e.piloto = 1; else delete e.piloto; ev(S, { t: 'assume', q: a.alvo, mudo: a.mudo ? 1 : 0 }); },
   devolver(S, _, a) { const e = S.eq[a.alvo]; e.tipo = 'gente'; delete e.era; delete e.piloto; ev(S, { t: 'volta', q: a.alvo }); },
 };
@@ -491,6 +533,7 @@ function tenta(S, quem, a, origem, ctx = {}) {
 function desfaz(S, antigo) {
   const X = JSON.parse(JSON.stringify(antigo));
   X.v = S.v + 1; X.tk = S.tk + 1; X.evn = S.evn; X.nl = Math.max(S.nl, X.nl); X.np = Math.max(S.np, X.np); X.nd = Math.max(S.nd, X.nd); X.ag = S.ag;
+  if (X.cn !== undefined) X.cn = S.cn;
   ev(X, { t: 'desfez' });
   return X;
 }
@@ -506,7 +549,7 @@ const evento = n => e => {
   if (e.t === 'dados' && !(inteiro(e.a, 1, 6) && inteiro(e.b, 1, 6))) return false;
   if (e.t === 'troca' && ![e.da, e.quer].every(l => lado(l) && Array.isArray(l.c) && inteiro(l.r, 0, 1e7) && inteiro(l.p, 0, 99))) return false;
   if (e.t === 'fim' && !(Array.isArray(e.venc) && e.venc.every(x => inteiro(x, 0, n - 1)))) return false;
-  if (['compra', 'arremata', 'vaga', 'leilao', 'semLance', 'semAluguel', 'obras', 'constroi', 'desfaz', 'hipoteca', 'resgata', 'ganhou'].includes(e.t) && e.c === undefined) return false;
+  if (['compra', 'arremata', 'vaga', 'leilao', 'semLance', 'semAluguel', 'obras', 'constroi', 'desfaz', 'hipoteca', 'resgata', 'ganhou', 'criaCasa'].includes(e.t) && e.c === undefined) return false;
   return !(['paga'].includes(e.t) && ['imposto', 'aluguel'].includes(e.por) && e.c === undefined);
 };
 function valido(S) {
@@ -517,6 +560,8 @@ function valido(S) {
     const lugar = i => inteiro(i, 0, n - 1);
     if (!S.eq.every(e => e && typeof e.nome === 'string' && e.nome.length <= 40 && (e.tipo === 'gente' || e.tipo === 'maquina') && inteiro(e.cor, 0, PECAS - 1) && inteiro(e.peca, 0, PECAS - 1))) return false;
     if (!S.op || !['classica', 'rapida'].includes(S.op.regra) || !['ultimo', 'tempo'].includes(S.op.fim) || !inteiro(S.op.minutos, 5, 600) || !inteiro(S.op.nivel, 0, 2)) return false;
+    if (S.op.criador !== undefined && S.op.criador !== 1) return false;
+    if (S.cria !== undefined && !(S.op.criador && Array.isArray(S.cria) && S.cria.length <= MAX_CRIA && inteiro(S.cn, 0, 1e9) && S.cria.every(e => e && ['criaRs', 'criaCasa'].includes(e.t) && lugar(e.q) && inteiro(e.rod, 1, 1e6) && inteiro(e.k, 1, 1e9) && inteiro(e.para, e.t === 'criaRs' ? 0 : -1, n - 1) && inteiro(e.v, 0, 1e9) && evento(n)(e)))) return false;
     if (!lista(S.saldo, n, x => inteiro(x, 0, 1e9)) || !lista(S.pos, n, x => inteiro(x, 0, N - 1)) || !lista(S.preso, n, x => inteiro(x, 0, 3)) || !lista(S.passes, n, x => inteiro(x, 0, 999)) || !lista(S.vivo, n, x => typeof x === 'boolean')) return false;
     if (!lista(S.dono, N, x => inteiro(x, -1, n - 1)) || !lista(S.obra, N, x => inteiro(x, 0, 5)) || !lista(S.hip, N, x => x === 0 || x === 1)) return false;
     if (!CASAS.every((c, i) => (c.preco || S.dono[i] === -1) && (c.t === 'cidade' || !S.obra[i]) && (S.dono[i] < 0 ? !S.hip[i] && !S.obra[i] : S.vivo[S.dono[i]]))) return false;
@@ -552,7 +597,7 @@ function valido(S) {
 const Motor = {
   TEMA: T, CASAS, N, MIN, MAX, PECAS, VELHA, GRUPOS, LOJAS, TITULOS, CARTAS, DA_VEZ, ACOES: Object.keys(FAZ).filter(t => !DA_MESA.includes(t)),
   rs, semente, passo, nova, pode, tenta, desfaz, valido, vivos, grupoDe, grupoTodo, grupoComObra, lojasDe, livre, valorHipoteca, valorResgate, valorVenda,
-  multiplicador, aluguel, patrimonio, alcance, devendo, devedor, esperado, restante, trocaVale, lado, nada, VAZIO, custoObras,
+  multiplicador, aluguel, patrimonio, alcance, devendo, devedor, criador, esperado, restante, trocaVale, lado, nada, VAZIO, custoObras,
 };
 if (typeof module !== 'undefined' && module.exports) module.exports = Motor; else raiz.Motor = Motor;
 })(typeof window !== 'undefined' ? window : globalThis);

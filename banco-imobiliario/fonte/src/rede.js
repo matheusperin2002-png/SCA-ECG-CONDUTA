@@ -370,7 +370,7 @@ const Sala = {
       if (!Array.isArray(X.gente) || !X.gente.length || X.gente.length > MAX || !X.gente.every(g => g && ID.test(g.id) && typeof g.nome === 'string' && g.nome && g.nome.length <= 40 && (g.pc === undefined || int(g.pc, -1, PECAS - 1))) || X.gente[0].id !== X.h) return false;
       if (new Set(X.gente.map(g => g.id)).size !== X.gente.length || !int(X.maquinas, 0, MAX)) return false;
       const op = X.op;
-      if (!op || !['classica', 'rapida'].includes(op.regra) || !['ultimo', 'tempo'].includes(op.fim) || !int(op.minutos, 5, 600) || !int(op.nivel, 0, 2)) return false;
+      if (!op || !['classica', 'rapida'].includes(op.regra) || !['ultimo', 'tempo'].includes(op.fim) || !int(op.minutos, 5, 600) || !int(op.nivel, 0, 2) || ![undefined, true, false].includes(op.criador)) return false;
       const caixa = o => !!o && typeof o === 'object' && !Array.isArray(o);
       if (![X.recusas, X.tentativas, X.tirados, X.feito].every(caixa)) return false;
       if (!Object.values(X.feito).every(f => f && Number.isSafeInteger(f.n) && typeof f.e === 'string')) return false;
