@@ -155,7 +155,11 @@ function cria(o) {
       return m && m.antes ? cena(m) : undefined;
     });
   }
-  const depois = e => seguro(() => { const m = momento(e); return m && !m.antes ? cena(m) : undefined; });
+  const depois = e => seguro(() => {
+    const m = momento(e);                                        // só olha; o recorde muda aqui, uma vez por pagamento
+    if (e.t === 'paga' && e.por === 'aluguel' && e.v > recorde) recorde = e.v;
+    return m && !m.antes ? cena(m) : undefined;
+  });
   // A peça pousou: apaga as luzes e diz do que ela escapou, se foi por uma casa.
   function pousou(e) {
     return seguro(() => {
@@ -185,10 +189,8 @@ function cria(o) {
       if (g.filter(c => V.obra[c] === 5).length !== 1) return null;      // um por cidade: o primeiro
       return { tipo: 'hotel', cor: '#0a4da0', q: [e.q], figura: 'hotel', titulo: 'Hotel inaugurado!', sub: `${o.casa(e.c)}, ${meu(e.q) ? 'seu' : de(e.q)}.`, valor: `Aluguel ${rs(Math.round(M.alugueis(S, e.c)[5] * M.multiplicador(S)))}` };
     }
-    if (e.t === 'paga' && e.por === 'aluguel' && e.v > recorde) {
-      const grande = e.v >= RECORDE && e.v >= recorde * SALTO;
-      recorde = e.v;
-      return grande ? { tipo: 'recorde', cor: '#8a1c14', q: [e.q, e.para], titulo: 'Maior aluguel da partida!', sub: `${meu(e.q) ? 'Você pagou' : `${o.nome(e.q)} pagou`} a ${meu(e.para) ? 'você' : o.nome(e.para)}, ${o.casa(e.c)}.`, valor: rs(e.v) } : null;
+    if (e.t === 'paga' && e.por === 'aluguel' && e.v >= RECORDE && e.v >= recorde * SALTO) {
+      return { tipo: 'recorde', cor: '#8a1c14', q: [e.q, e.para], titulo: 'Maior aluguel da partida!', sub: `${meu(e.q) ? 'Você pagou' : `${o.nome(e.q)} pagou`} a ${meu(e.para) ? 'você' : o.nome(e.para)}, ${o.casa(e.c)}.`, valor: rs(e.v) };
     }
     if (e.t === 'faliu' && !e.quis) return { tipo: 'falencia', cor: '#3b4550', q: [e.q], titulo: meu(e.q) ? 'Você faliu' : `Falência ${de(e.q)}`, sub: e.para >= 0 ? `Tudo fica com ${meu(e.para) ? 'você' : o.nome(e.para)}.` : 'As propriedades voltam à venda.' };
     return null;

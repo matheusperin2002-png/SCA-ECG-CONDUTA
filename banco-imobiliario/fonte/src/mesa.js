@@ -594,7 +594,9 @@ function cria3d(el, o) {
 
   function redimensiona() {
     larg = Math.max(1, el.clientWidth); alt = Math.max(1, el.clientHeight); vista.mede(larg, alt);
-    r.setPixelRatio(Math.min(raiz.devicePixelRatio || 1, 2.5)); r.setSize(larg, alt, false); suja();
+    r.setPixelRatio(Math.min(raiz.devicePixelRatio || 1, 2.5)); r.setSize(larg, alt, false);
+    if (!parado && !morto) { miraCamera(); r.render(cena, cam); }      // mudar o tamanho apaga o desenho: refaz já, senão pisca preto
+    suja();
   }
 
   const tela = r.domElement;

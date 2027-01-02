@@ -674,7 +674,7 @@ button.t-nome { min-height: 44px; }
   });
 })();
 </script>
-<script>window.DONOS_CONFIG = {"rede": true, "versao": 78, "enderecoPublico": ""};</script>
+<script>window.DONOS_CONFIG = {"rede": true, "versao": 79, "enderecoPublico": ""};</script>
 <script>
 /**
  * @license
@@ -3660,7 +3660,9 @@ function cria3d(el, o) {
 
   function redimensiona() {
     larg = Math.max(1, el.clientWidth); alt = Math.max(1, el.clientHeight); vista.mede(larg, alt);
-    r.setPixelRatio(Math.min(raiz.devicePixelRatio || 1, 2.5)); r.setSize(larg, alt, false); suja();
+    r.setPixelRatio(Math.min(raiz.devicePixelRatio || 1, 2.5)); r.setSize(larg, alt, false);
+    if (!parado && !morto) { miraCamera(); r.render(cena, cam); }      // mudar o tamanho apaga o desenho: refaz já, senão pisca preto
+    suja();
   }
 
   const tela = r.domElement;
@@ -4332,7 +4334,11 @@ function cria(o) {
       return m && m.antes ? cena(m) : undefined;
     });
   }
-  const depois = e => seguro(() => { const m = momento(e); return m && !m.antes ? cena(m) : undefined; });
+  const depois = e => seguro(() => {
+    const m = momento(e);                                        // só olha; o recorde muda aqui, uma vez por pagamento
+    if (e.t === 'paga' && e.por === 'aluguel' && e.v > recorde) recorde = e.v;
+    return m && !m.antes ? cena(m) : undefined;
+  });
   // A peça pousou: apaga as luzes e diz do que ela escapou, se foi por uma casa.
   function pousou(e) {
     return seguro(() => {
@@ -4362,10 +4368,8 @@ function cria(o) {
       if (g.filter(c => V.obra[c] === 5).length !== 1) return null;      // um por cidade: o primeiro
       return { tipo: 'hotel', cor: '#0a4da0', q: [e.q], figura: 'hotel', titulo: 'Hotel inaugurado!', sub: `${o.casa(e.c)}, ${meu(e.q) ? 'seu' : de(e.q)}.`, valor: `Aluguel ${rs(Math.round(M.alugueis(S, e.c)[5] * M.multiplicador(S)))}` };
     }
-    if (e.t === 'paga' && e.por === 'aluguel' && e.v > recorde) {
-      const grande = e.v >= RECORDE && e.v >= recorde * SALTO;
-      recorde = e.v;
-      return grande ? { tipo: 'recorde', cor: '#8a1c14', q: [e.q, e.para], titulo: 'Maior aluguel da partida!', sub: `${meu(e.q) ? 'Você pagou' : `${o.nome(e.q)} pagou`} a ${meu(e.para) ? 'você' : o.nome(e.para)}, ${o.casa(e.c)}.`, valor: rs(e.v) } : null;
+    if (e.t === 'paga' && e.por === 'aluguel' && e.v >= RECORDE && e.v >= recorde * SALTO) {
+      return { tipo: 'recorde', cor: '#8a1c14', q: [e.q, e.para], titulo: 'Maior aluguel da partida!', sub: `${meu(e.q) ? 'Você pagou' : `${o.nome(e.q)} pagou`} a ${meu(e.para) ? 'você' : o.nome(e.para)}, ${o.casa(e.c)}.`, valor: rs(e.v) };
     }
     if (e.t === 'faliu' && !e.quis) return { tipo: 'falencia', cor: '#3b4550', q: [e.q], titulo: meu(e.q) ? 'Você faliu' : `Falência ${de(e.q)}`, sub: e.para >= 0 ? `Tudo fica com ${meu(e.para) ? 'você' : o.nome(e.para)}.` : 'As propriedades voltam à venda.' };
     return null;
@@ -5159,7 +5163,7 @@ function gAjustes() {
   return { titulo: 'Ajustar a partida', corpo: `<p class="nota">${modo === 'rede' ? 'Só você vê estes ajustes.' : 'Estes ajustes só aparecem aqui.'} Quando a partida começa, tudo trava, até para você.</p>
   <section class="lado"><h3>Cada pessoa</h3><p class="nota">Toque em alguém para mudar o dinheiro, a sorte e os imóveis da largada.</p><div class="com-quem">${v.map(p => { const d = dele(p.k), n = (d.casas || []).length; return `<button type="button" data-a="aj-quem" data-x="${esc(p.k)}">${Arte.ficha(p.peca, 30)}<span><b>${esc(p.nome)}</b><small>${rs(saldoNaLargada(p.k))}, sorte ${num1(d.sx || 10)}, ${n} ${plural(n, 'imóvel', 'imóveis')}</small></span></button>`; }).join('')}</div></section>
   <section class="lado"><h3>Dinheiro de todos na largada</h3>${quatro('aj-saldo', [1000, 1500, 2000, 3000], a.saldo || TEMA.saldo)}</section>
-  <section class="lado"><h3>Dinheiro a cada volta</h3>${quatro('aj-volta-rs', [100, 200, 300, 400], a.volta === undefined ? TEMA.salario : a.volta)}<p class="nota">Vale para quem passa pela Partida. Quem para bem nela recebe o dobro: ${rs(2 * (a.volta === undefined ? TEMA.salario : a.volta))}.</p></section>
+  <section class="lado"><h3>Dinheiro a cada volta</h3>${quatro('aj-volta-rs', [100, 200, 300, 400], a.volta === undefined ? TEMA.salario : a.volta)}<p class="nota">Vale para quem passa pela Partida. Quem para bem nela recebe ${rs((a.parada || TEMA.tabelas[M.TAB].parada || 1) * (a.volta === undefined ? TEMA.salario : a.volta))}.</p></section>
   <section class="lado"><h3>Aluguel</h3><div class="tres">${NOME_ALUG.map((x, i) => op('aj-alug', i, (a.alug || 0) === i, x, ['Como está', 'Uma vez e meia', 'O dobro'][i])).join('')}</div></section>
   ${ajustaCasas(a, quatro)}
   <section class="lado"><h3>Ritmo da mesa</h3><div class="tres">${NOME_RITMO.map((x, i) => op('aj-ritmo', i, (a.ritmo === undefined ? 1 : a.ritmo) === i, x)).join('')}</div></section>
