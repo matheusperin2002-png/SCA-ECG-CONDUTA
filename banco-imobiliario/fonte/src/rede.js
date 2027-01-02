@@ -5,6 +5,7 @@
 //     o próximo da lista que estiver à vista assume, e o mandato (P.m) sobe um. Quem decide isso é Sala.passo, também pura.
 //  2. salaPublica: a ligação entre os celulares, sem conta e sem servidor próprio, por dois serviços públicos ao mesmo tempo
 //     (se um cair, o outro segura). Base: a sala do jogo Perfil do Lago, que aguentou uma festa inteira.
+//     Na página privada do claude.ai, onde esses serviços são bloqueados, a mesma ligação passa por sala-claude.js.
 (function (raiz) {
 'use strict';
 const M = typeof module !== 'undefined' && module.exports ? require('./motor.js') : raiz.Motor;
@@ -540,10 +541,11 @@ function chega(topico, dados, cliente) {
   if (d.sai) { if (gente.delete(quem)) avisa(); return; }
   if (!d.p || typeof d.p !== 'object') return;
   if (!g && gente.size >= 24) return;
-  provou(cliente, false);
+  if (d.db && g && !g.velho) return;                           // a mesa guardada no banco é de quem está aqui: vale o que ele mesmo manda
+  if (!d.db) provou(cliente, false);
   // quem acorda recebe de uma vez o que ficou na fila enquanto a página dormia: a mesa serve, mas não prova que a pessoa está aí (cedo)
-  const atraso = Date.now() - d.n, cedo = !prova && atrasos.has(quem) && atraso - atrasos.get(quem) > 5000;
-  if (prova) atrasos.set(quem, atrasos.has(quem) ? Math.min(atraso, atrasos.get(quem)) : atraso);
+  const atraso = Date.now() - d.n, cedo = !!d.db || (!prova && atrasos.has(quem) && atraso - atrasos.get(quem) > 5000);      // a do banco também: serve a mesa, não a presença
+  if (prova && !d.db) atrasos.set(quem, atrasos.has(quem) ? Math.min(atraso, atrasos.get(quem)) : atraso);
   const mudou = !g || g.velho || !!g.cedo !== cedo || JSON.stringify(g.p) !== JSON.stringify(d.p);
   gente.set(quem, { n: d.n, p: d.p, t: Date.now(), cedo });
   if (!g || g.velho || (d.p.s && !g.p.s)) setTimeout(manda, 40 + Math.random() * 160);         // chegou ou voltou alguém: conto o que tenho
@@ -568,9 +570,10 @@ function entra(c) {
 
 raiz.salaPublica = () => {
   if (ligada) return ligada;
-  if (!raiz.mqtt) return null;
-  for (const endereco of SERVICOS) {
-    const c = raiz.mqtt.connect(endereco, {
+  const daPagina = !raiz.mqtt && raiz.SalaClaude ? raiz.SalaClaude.cliente() : null;
+  if (!raiz.mqtt && !daPagina) return null;
+  for (const endereco of daPagina ? [''] : SERVICOS) {
+    const c = daPagina || raiz.mqtt.connect(endereco, {
       clientId: 'donos_' + eu + '_' + clientes.length + '_' + Math.floor(Math.random() * 1e6).toString(36),
       clean: true, keepalive: 20, reconnectPeriod: 1500, connectTimeout: 8000, resubscribe: false, reconnectOnConnackError: true,
     });

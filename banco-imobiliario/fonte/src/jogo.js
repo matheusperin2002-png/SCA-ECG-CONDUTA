@@ -5,6 +5,8 @@ const M = window.Motor, R = window.Robo, Sala = window.Sala, Arte = window.Arte,
 const NOME = TEMA.nome;
 const CFG = Object.assign({ rede: false, enderecoPublico: '' }, window.DONOS_CONFIG);
 const VERSAO = CFG.versao || 1;
+// Página do claude.ai: lá a sala não usa a internet comum, e só existe se a própria página responder que tem uma. CFG.privada = está sendo usada.
+const Privada = !CFG.rede && window.SalaClaude || null;
 const { CASAS, rs } = M;
 
 const $ = s => document.querySelector(s);
@@ -740,7 +742,7 @@ function frase(e) {
 // O botão Criador e o anúncio de cada mexida são só das partidas começadas na versão 52 (S.op.criador === 1), até elas acabarem.
 
 const AVISO_CRIADOR = 'Modo criador ligado: o administrador pode ter mexido nas regras e na sorte.';
-const VE_AJUSTES = 76;                                           // a primeira versão com as regras de agora (fim por falência ou rodadas, aluguel que sobe, nível por máquina e dinheiro das casas), que página mais velha não entende: a sala espera todos recarregarem, para ninguém jogar com valores antigos
+const VE_AJUSTES = 88;                                           // a primeira versão com as regras de agora (fim por falência ou rodadas, aluguel que sobe, nível por máquina e dinheiro das casas), que página mais velha não entende: a sala espera todos recarregarem, para ninguém jogar com valores antigos
 const NIVEL_SORTE = ['', 'um pouco de sorte', 'boa sorte', 'muita sorte'], num1 = x => (x / 10).toFixed(1).replace('.', ',');      // níveis: só nas partidas começadas antes do número
 const NOME_ALUG = ['Normal', 'Alto', 'Roubado'], NOME_RITMO = ['Lento', 'Normal', 'Rápido'];
 const NOME_PUXA = { lojas: 'Lojas Fancar', empresas: 'Empresas', beira: 'Beira-Rio', dinheiro: 'Casas que dão dinheiro' };
@@ -1120,6 +1122,7 @@ const enderecoBase = () => location.href.split('#')[0];
 let hashMeu = '';
 function marcaCodigo(c) {
   hashMeu = c;
+  if (CFG.privada) { try { if (c) sessionStorage.setItem('donos/sala', c); else sessionStorage.removeItem('donos/sala'); } catch { /* sem armazenamento */ } return; }      // o endereço de dentro do quadro não serve para ninguém
   try { history.replaceState(history.state, '', enderecoBase() + (c ? '#' + c : '')); } catch { /* quadro sem histórico */ }
 }
 function saiDaRede(apaga) {
@@ -1735,7 +1738,21 @@ function tSolo() {
   <section class="bloco" role="group"><h2>Adversários</h2>${passador('robos', 'robos', 0, `${cfg.robos} ${plural(cfg.robos, 'máquina', 'máquinas')}`, cfg.robos <= 1, cfg.robos >= MAX - 1, 'Tirar uma máquina', 'Pôr mais uma máquina')}</section>
   ${escolheNivel(cfg)}${escolheRegras(cfg, cfg.robos + 1)}${blocoVisual()}${conviteSom()}${b('prim', 'comeca-solo', 'Começar a partida')}`;
 }
+// A sala da página privada: a resposta pode demorar, e pode ser não.
+function salaPrivada(e) {
+  if (e === 'tem') {
+    CFG.rede = CFG.privada = true;
+    let c = ''; try { c = sessionStorage.getItem('donos/sala') || ''; } catch { /* sem armazenamento */ }
+    const r = tela === 'inicio' && !modo && !ui.folha && !ui.dlg && c ? redeGuardada() : null;
+    if (r && r.cod === c) { voltaParaRede(r); return; }        // a página recarregou no meio da partida
+    if (tela === 'foraDaRede') { vai('rede'); return; }
+  } else if (modo !== 'rede') { CFG.rede = false; if (tela === 'rede') { vai('foraDaRede'); return; } }
+  desenha();
+}
 function tForaDaRede() {
+  const p = Privada ? Privada.estado() : 'fora', outros = `${b('claro', 'ir', 'Todos num aparelho só', 'juntos')}${b('claro', 'ir', 'Contra a máquina', 'solo')}`;
+  if (p === 'procura') return topoSimples('Cada um no seu celular') + `<div class="bloco solto"><p class="grande" role="status">Abrindo a sala desta página.</p><p>Leva alguns segundos. Se não abrir, dá para jogar com todos num aparelho só.</p>${outros}</div>`;
+  if (p === 'negada') return topoSimples('Cada um no seu celular') + `<div class="bloco solto"><p class="grande">Este celular não pôde entrar na sala.</p><p>Entre com a sua conta do Claude e peça para quem mandou o link convidar você pelo nome ou pelo e-mail, em Compartilhar. Com link aberto a sala não funciona.</p>${b('prim', 'recarrega', 'Tentar de novo')}${outros}</div>`;
   return topoSimples('Cada um no seu celular') + `<div class="bloco solto"><p class="grande">Esta página não deixa um celular conversar com o outro.</p><p>Para jogar cada um no seu, é preciso a versão publicada na internet.</p>
   ${CFG.enderecoPublico ? `<a class="b prim" href="${esc(CFG.enderecoPublico)}" target="_blank" rel="noopener">Abrir a versão da internet</a>` : ''}<p>Aqui dá para jogar com todos num aparelho só ou contra a máquina.</p>${b(CFG.enderecoPublico ? 'claro' : 'prim', 'ir', 'Todos num aparelho só', 'juntos')}${b('claro', 'ir', 'Contra a máquina', 'solo')}</div>`;
 }
@@ -1752,7 +1769,8 @@ function avisoDaRede() {
   const passou = Date.now() - entrouEm;
   if (modo !== 'rede' || ligado || passou < 5000) return '';
   if (navigator.onLine === false) return '<p class="aviso">Sem internet neste celular. Tentando ligar de novo.</p>';
-  return `<p class="aviso">A ligação com a sala ${P && P.S ? 'caiu' : 'ainda não abriu'}.${passou > 15000 ? ' Troque o Wi-Fi pelos dados do celular, ou o contrário.' : ' Tentando de novo.'}</p>`;
+  if (CFG.privada && Privada.estado() === 'negada') return '<p class="aviso">Este celular perdeu o acesso à sala. Abra o jogo de novo pelo convite. Se não voltar, peça para quem convidou conferir o Compartilhar.</p>';
+  return `<p class="aviso">A ligação com a sala ${P && P.S ? 'caiu' : 'ainda não abriu'}.${CFG.privada && !P && passou > 15000 ? ' Confira se você entrou no Claude com a conta que foi convidada.' : passou > 15000 ? ' Troque o Wi-Fi pelos dados do celular, ou o contrário.' : ' Tentando de novo.'}</p>`;
 }
 // iPhone antigo não deixa a página manter a tela acesa: a pessoa precisa saber, ou some da partida sem entender.
 const telaApaga = () => 'wakeLock' in navigator ? '' : '<p class="nota">Este celular apaga a tela sozinho, e quem some por um minuto é trocado pela máquina até voltar. Durante o jogo, deixe o Bloqueio Automático em Nunca, nos ajustes de tela.</p>';
@@ -1771,7 +1789,7 @@ function tSala() {
   const sumiu = g => g.id !== meuId && sumiuEm.has(g.id);
   const tem = g => Sala.donoDaPeca(P, g.pc) === g ? g.pc : -1, faltam = P.gente.filter(g => tem(g) < 0), minha = minhaNaSala();
   const quem = `<ul class="sala-lista">${P.gente.map((g, i) => `<li${sumiu(g) ? ' class="fora"' : ''}>${g.id === meuId ? botaoPeca(tem(g), 'peca', 'eu', tem(g) < 0 ? 'Escolher o seu personagem' : `Seu personagem: ${Arte.PECAS[tem(g)].nome}. Trocar`) : tem(g) < 0 ? '<span class="sem-peca" aria-hidden="true">?</span>' : retrato(tem(g), 40)}<div><b>${esc(g.nome)}</b><span>${[i === 0 ? 'criou a sala' : '', g.id === meuId ? 'este celular' : '', tem(g) < 0 ? 'ainda sem personagem' : Arte.PECAS[tem(g)].nome, sumiu(g) ? 'fora' : ''].filter(Boolean).join(', ')}</span></div>${mando() && i ? `<button type="button" class="mini" data-a="tira" data-x="${esc(g.id)}" aria-label="Tirar ${esc(g.nome)} da sala">Tirar</button>` : ''}</li>`).join('')}${robos.map((x, i) => `<li>${retrato(pcs[P.gente.length + i], 40)}<div><b>${esc(x)}</b><span>máquina ${NIVEIS[nivelDe(P.op, i)].toLowerCase()}</span></div></li>`).join('')}</ul>`;
-  const codigo = `<div class="codigo-grande"><span>Código da sala</span><b>${esc(cod)}</b>${b('prim', 'convida', 'Mandar o convite')}</div>` + conviteSom() + (CAMP ? CAMP.naSala() : '');
+  const codigo = `<div class="codigo-grande"><span>Código da sala</span><b>${esc(cod)}</b>${b('prim', 'convida', 'Mandar o convite')}</div>${CFG.privada && souDono ? '<p class="nota centro">Os outros abrem este mesmo jogo na conta deles do Claude e digitam o código. Cada um precisa ter sido convidado em Compartilhar.</p>' : ''}` + conviteSom() + (CAMP ? CAMP.naSala() : '');
   const titulo = `<h2>Na sala, ${total} de ${MAX}</h2>`;
   const falta = dentro && minha < 0 ? `<section class="bloco chama-escolha"><h2>Falta o seu personagem</h2>${b('prim', 'peca', 'Escolher o personagem', 'eu')}</section>` : '';
   if (!souDono) return barra + falta + codigo + `<section class="bloco">${titulo}${quem}<p class="nota">${regrasTxt(P.op)}</p>${P.op.criador ? avisoDoModo() : ''}${telaApaga()}</section>${blocoVisual()}<p class="espera">${!dentro ? 'Entrando na sala.' : sumiu(P.gente[0]) ? `${quemCriou()} está fora agora. Só quem criou a sala pode começar.` : `Esperando ${quemCriou()} começar.`}</p>`;
@@ -2386,14 +2404,14 @@ const comPlacar = N => CAMP ? CAMP.leva(N, S) : N;               // a partida qu
 function atualizaSala(campos) { if (mando() && P && !P.S) trocaP({ ...P, op: { ...P.op, ...campos } }); }
 function mudaCfg(campos) { Object.assign(cfg, campos); salvaCfg(); atualizaSala(campos); desenha(); }
 function convida(bt) {
-  const url = enderecoBase() + '#' + cod;
-  const texto = `Vem jogar ${NOME}! Código da sala: ${cod}`;
+  const url = CFG.privada ? CFG.enderecoSala || '' : enderecoBase() + '#' + cod;
+  const texto = CFG.privada ? `Vem jogar ${NOME}! Abra o ${url ? 'link' : 'jogo'} com a sua conta do Claude, toque em Cada um no seu celular e digite o código ${cod}.` : `Vem jogar ${NOME}! Código da sala: ${cod}`;
   const copia = () => {
     const feito = () => { bt.textContent = 'Convite copiado'; };
     const falhou = () => { bt.textContent = `Diga o código ${cod}`; };
-    try { navigator.clipboard.writeText(texto + ' ' + url).then(feito, falhou); } catch { falhou(); }
+    try { navigator.clipboard.writeText(url ? texto + ' ' + url : texto).then(feito, falhou); } catch { falhou(); }
   };
-  if (navigator.share) navigator.share({ title: NOME, text: texto, url }).catch(e => { if (!e || e.name !== 'AbortError') copia(); });
+  if (navigator.share) navigator.share({ title: NOME, text: texto, ...(url ? { url } : {}) }).catch(e => { if (!e || e.name !== 'AbortError') copia(); });
   else copia();
 }
 function novaCom(m, faz) {
@@ -2815,6 +2833,8 @@ window.DONOS = { estado: () => S && JSON.parse(JSON.stringify(S)), sala: () => P
   }
   desenha();
 })();
+
+if (Privada) Privada.procura(salaPrivada);
 
 // Página publicada de novo com o jogo aberto: o quadro recarrega e devolve o estado.
 try {

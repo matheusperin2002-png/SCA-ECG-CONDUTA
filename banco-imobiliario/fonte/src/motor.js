@@ -23,7 +23,7 @@ const tem = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 
 /* ---------- o tabuleiro desta partida ---------- */
 // S.op.tab diz com que tabela de valores a partida começou, e a tabela diz qual é o tabuleiro. Sem ele, é partida de antes da primeira mudança: segue com os valores antigos até acabar.
-const TAB = 5;                                                   // a tabela das partidas novas
+const TAB = 6;                                                   // a tabela das partidas novas
 const tabela = S => T.tabelas[S.op.tab || 1];
 const BASE = { casas: T.casas.slice(), grupos: T.grupos.slice() }, feitos = {};
 const onde = (casas, f) => casas.map((c, i) => f(c) ? i : -1).filter(i => i >= 0);

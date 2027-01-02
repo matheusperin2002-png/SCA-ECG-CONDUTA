@@ -874,5 +874,6 @@
    "Blitz", "Av. Borges de Medeiros", "Sorte na estrada", "Rua Coberta", "Fancar Mitsubishi", "Lago Negro", "O Boticário", "Rua das Flores", "Hospital Pequeno Príncipe", "Taisho", "Jardim Botânico", "IPTU", "Av. Atlântica", "Fancar Omoda Jaecoo", "Cristo Luz", "Parque Unipraias"
   ]
  },
- "tabela5": {"obras": {"Laranjeiras do Sul": 30, "Campo Mourão": 50, "Curitiba": 160, "Balneário Camboriú": 180}, "troca": {"Outback": {"nome": "Havan", "id": 64}, "Taisho": {"nome": "Apple", "id": 65}}, "casas": {"Rua XV de Novembro": {"aluguel": [4, 16, 40, 100, 160, 230]}, "Lago Municipal": {"aluguel": [5.6, 24, 50, 150, 240, 340]}, "Av. Capitão Índio Bandeira": {"aluguel": [6, 28, 70, 190, 280, 390]}, "Av. Atlântica": {"preco": 430, "aluguel": [52, 220, 650, 1420, 1760, 2110]}, "Parque Unipraias": {"preco": 380, "aluguel": [46, 190, 570, 1250, 1560, 1860]}}}
+ "tabela5": {"obras": {"Laranjeiras do Sul": 30, "Campo Mourão": 50, "Curitiba": 160, "Balneário Camboriú": 180}, "troca": {"Outback": {"nome": "Havan", "id": 64}, "Taisho": {"nome": "Apple", "id": 65}}, "casas": {"Rua XV de Novembro": {"aluguel": [4, 16, 40, 100, 160, 230]}, "Lago Municipal": {"aluguel": [5.6, 24, 50, 150, 240, 340]}, "Av. Capitão Índio Bandeira": {"aluguel": [6, 28, 70, 190, 280, 390]}, "Av. Atlântica": {"preco": 430, "aluguel": [52, 220, 650, 1420, 1760, 2110]}, "Parque Unipraias": {"preco": 380, "aluguel": [46, 190, 570, 1250, 1560, 1860]}}},
+ "tabela6": {"lojas": 300}
 }

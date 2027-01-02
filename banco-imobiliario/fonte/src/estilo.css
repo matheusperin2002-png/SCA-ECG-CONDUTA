@@ -91,6 +91,7 @@ body[data-tela="inicio"] { background: #04163a; }
 html:has(body[data-tela="inicio"]) { background: #04163a; }
 .capa-topo { position: relative; flex: 1 0 auto; display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(330px, 54vh, 560px); min-height: clamp(330px, 54svh, 560px); overflow: hidden; }
 #capa-3d, .capa-cena { position: absolute; inset: 0; }
+@media (min-width: 481px) { #capa-3d { -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); } }      /* em tela mais larga que a coluna, a cena se desmancha nas beiradas */
 .capa-cena { background: #0b3b80 center / cover no-repeat; }
 .capa-cena canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .3s; }
 .capa-cena.viva canvas { opacity: 1; }
