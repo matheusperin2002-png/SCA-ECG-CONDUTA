@@ -205,7 +205,17 @@ p.mando-casa { padding: 5px 8px; background: none; justify-content: center; text
 .acao { display: grid; gap: 8px; }
 .acao .b { min-height: 52px; }
 .acao .b.liso { min-height: 44px; }
-.grande-b { font-size: 21px; min-height: 60px !important; }
+/* a bolinha do Claude: joga os dados */
+.com-bolinha { display: flex; align-items: center; justify-content: center; gap: 20px; padding: 10px 12px; }
+.com-bolinha .recado { text-align: left; flex: 0 1 250px; }
+.com-bolinha .recado b { font-size: 20px; }
+.com-bolinha .recado span { font-size: 16px; }
+.bolinha { position: relative; flex: none; display: flex; align-items: center; justify-content: center; padding: 0; width: 88px; height: 88px; border-radius: 50%; background: radial-gradient(ellipse 30px 11px at 34% 20%, rgb(255 255 255 / .5) 60%, transparent 64%), radial-gradient(circle at 31% 27%, #ffb23e 4%, #f7861c 55%, #d9630a 100%); box-shadow: 0 0 0 4px #fff, 0 0 0 10px var(--amarelo), 0 4px 12px 8px rgb(21 32 43 / .22); color: #fff; animation: bate 1.3s ease-in-out infinite; touch-action: manipulation; }
+.bolinha span { font-size: 23px; font-weight: 800; letter-spacing: -.01em; text-shadow: 0 1px 2px rgb(110 45 0 / .75); }
+.bolinha:active { animation: none; transform: scale(.9); filter: brightness(.94); }
+#tab-mando .bolinha { width: 66px; height: 66px; margin: 4px; }
+#tab-mando .bolinha span { font-size: 18px; }
+@keyframes bate { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
 .recado { display: grid; gap: 2px; text-align: center; padding: 2px 4px; line-height: 1.22; }
 .recado b { font-size: 18px; }
 .recado span { font-size: 15px; color: var(--tinta2); }
@@ -451,7 +461,9 @@ button.t-nome { min-height: 44px; }
 @media (max-height: 620px) and (orientation: portrait) {
   #painel { min-height: 138px; gap: 6px; }
   .cartao { min-height: 42px; }
-  .grande-b { min-height: 52px !important; }
+  .bolinha { width: 70px; height: 70px; }
+  .bolinha span { font-size: 19px; }
+  .com-bolinha { padding: 9px 10px 8px; gap: 18px; }
   #pe button { min-height: 48px; }
   #tab { min-height: 120px; }
 }
@@ -539,7 +551,7 @@ button.t-nome { min-height: 44px; }
   });
 })();
 </script>
-<script>window.DONOS_CONFIG = {"rede": true, "versao": 66, "enderecoPublico": ""};</script>
+<script>window.DONOS_CONFIG = {"rede": true, "versao": 69, "enderecoPublico": ""};</script>
 <script>
 /**
  * @license
@@ -2973,10 +2985,13 @@ function criaVista(o) {
     if (!q) return;
     if (q.andou) { solto = Date.now(); if (q.tipo === 'gira' && modo === 'inteiro') { if (!o.quieto && Date.now() - q.h < 70 && Math.abs(q.v) > .25) giro = entre(q.v, -5, 5); else ima(); } avisa(); o.suja(); return; }
     if (!valeu || Date.now() < surdo) return;                    // o segundo toque de um toque duplo no botão não escolhe casa
+    if (o.tocaBola && naBola(x, y) && o.tocaBola()) { solto = Date.now(); return; }      // a bolinha do meio joga os dados, na vez de quem está com o aparelho
     const c = casaDa(x, y);
     if (c < 0) return;
     if (modo === 'inteiro' || porCasa(agora().d) < 34) { solto = Date.now(); vai(c); } else if (o.toca) o.toca(c);
   }
+  const R_BOLA = 1.85;                                            // o aro da bolinha, em casas; de longe, o toque aceita um pouco em volta
+  function naBola(x, y) { const P = agora(), G = chaoEm(P, W, H, x, y); return !!G && Math.hypot(G[0], G[1]) <= Math.max(R_BOLA + .25, 30 / porCasa(P.d)); }
   function casaDa(x, y) { const G = chaoEm(agora(), W, H, x, y); return G ? casaEm(G[0], G[1]) : -1; }
   function roda(x, y, k) {                                       // a rodinha do mouse e a pinça do teclado de toque do computador
     if (ds.size) return;
@@ -3334,8 +3349,8 @@ function cria3d(el, o) {
 
   let V = null, nasce = null;
   const andando = new Set();
-  let parado = false, morto = false, quadro = 0, larg = 1, alt = 1, maior = 1, girou = 0;
-  const vista = criaVista({ quieto: o.quieto, suja: () => suja(), aoMudar: o.aoMudar, toca: c => { if (o.aoTocar) o.aoTocar(c); } });
+  let parado = false, morto = false, quadro = 0, larg = 1, alt = 1, maior = 1, girou = 0, pulsando = false;
+  const vista = criaVista({ quieto: o.quieto, suja: () => suja(), aoMudar: o.aoMudar, toca: c => { if (o.aoTocar) o.aoTocar(c); }, tocaBola: () => !!o.aoTocarBola && o.aoTocarBola() === true });
   function miraCamera() {
     const P = vista.agora(), E = eixos(P);
     cam.up.set(...E.a);
@@ -3371,6 +3386,7 @@ function cria3d(el, o) {
     for (const a of [...filas]) { const k = (t - a.t0) / a.ms; if (k >= 1) a.fim(); else a.f(k); }
     let mexe = vista.passo(dt);
     miraCamera();
+    if (pulsando) { const k = o.quieto ? 1 : 1 + .09 * Math.sin(t / 210); bola.scale.set(k, .42 * k, k); aro.scale.set(k, 1, k); if (!o.quieto) mexe = true; }
     if (luz.visible) { luz.material.opacity = .28 + .16 * Math.sin(t / 260); mexe = true; }
     r.render(cena, cam);
     if (mexe || filas.size) suja();
@@ -3434,6 +3450,7 @@ function cria3d(el, o) {
     },
     async cresce(c) { if (!V || morto) return; await anima(600, t => { nasce = t >= 1 ? null : { c, k: Math.max(.05, 1.15 * Math.sin(Math.min(1, t * 1.1) * Math.PI / 1.72)) }; obras(V); }); nasce = null; if (V) obras(V); },
     brilha(c) { if (c === null || c < 0) { luz.visible = false; suja(); return; } const [s] = centro(c), [x, z] = ponto(c, 1); luz.geometry = c % K ? gCasa : gCanto; luz.scale.x = c % K ? LC : 1; luz.position.set(x, .008, z); luz.rotation.set(-Math.PI / 2, 0, -s * Math.PI / 2); luz.visible = true; suja(); },
+    pulsa(b) { if (pulsando === !!b) return; pulsando = !!b; if (!b) { bola.scale.set(1, .42, 1); aro.scale.set(1, 1, 1); } suja(); },      // a bolinha bate quando é a hora de jogar os dados
     ...controles(vista),
     redesenha() { [0, 1, 2, 3].forEach(s => { const c = faixas[s].image, x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height); Arte.desenhaLado(x, s, grande); faixas[s].needsUpdate = true; }); const x = miolo.image.getContext('2d'); Arte.desenhaMiolo(x, ladoMiolo, true); miolo.needsUpdate = true; for (const [t, f] of [[texPlaca, pintaPlaca], [texCarta, pintaCarta], [texBola, pintaBola]]) { f(t.image.getContext('2d')); t.needsUpdate = true; } suja(); },
     redimensiona,
@@ -3453,9 +3470,9 @@ function cria3d(el, o) {
 function criaPlana(el, o) {
   const c = document.createElement('canvas'); c.style.cssText = 'display:block;width:100%;height:100%;touch-action:none'; el.appendChild(c);
   const x = c.getContext('2d');
-  let V = null, morto = false, larg = 1, alt = 1, luz = -1, parado = false, quadro = 0, antes = 0;
-  const vista = criaVista({ plana: true, quieto: o.quieto, suja: () => suja(), aoMudar: o.aoMudar, toca: k => { if (o.aoTocar) o.aoTocar(k); } });
-  function suja() { if (!quadro && !parado && !morto) quadro = requestAnimationFrame(() => { quadro = 0; const t = agoraMs(), mexe = vista.passo(Math.min(.1, Math.max(.001, (t - antes) / 1000))); antes = t; desenha(); if (mexe) suja(); }); }
+  let V = null, morto = false, larg = 1, alt = 1, luz = -1, parado = false, quadro = 0, antes = 0, pulsando = false;
+  const vista = criaVista({ plana: true, quieto: o.quieto, suja: () => suja(), aoMudar: o.aoMudar, toca: k => { if (o.aoTocar) o.aoTocar(k); }, tocaBola: () => !!o.aoTocarBola && o.aoTocarBola() === true });
+  function suja() { if (!quadro && !parado && !morto) quadro = requestAnimationFrame(() => { quadro = 0; const t = agoraMs(), mexe = vista.passo(Math.min(.1, Math.max(.001, (t - antes) / 1000))); antes = t; desenha(); if (mexe || (pulsando && !o.quieto)) suja(); }); }
   let base = null;
   const U = 110;
   function pinta() {                                             // o tabuleiro inteiro desenhado uma vez, 18 x 18
@@ -3482,6 +3499,7 @@ function criaPlana(el, o) {
     pintaPapel();
     x.fillStyle = '#0A4DA0'; x.beginPath(); Arte.cantos(x, -10.2, -10.2, 20.4, 20.4, .9); x.fill();
     x.drawImage(base, -9, -9, 18, 18);
+    if (pulsando) { const k = o.quieto ? .5 : .5 + .5 * Math.sin(agoraMs() / 210); x.strokeStyle = `rgba(21,32,43,${.9 - .5 * k})`; x.lineWidth = .16; x.beginPath(); x.arc(0, 0, 2.05 + .45 * k, 0, 7); x.stroke(); }
     const em = (c, d, f) => { const [l] = centro(c), [a, b] = ponto(c, d); x.save(); x.translate(a, b); x.rotate(l * Math.PI / 2); f(); x.restore(); };
     for (let k = 0; k < N; k++) {
       if (V.hip[k]) em(k, 1, () => { x.scale(LC, 1); x.fillStyle = 'rgba(70,78,88,.72)'; x.fillRect(-.5, -1, 1, 2); x.rotate(-1.2); x.fillStyle = '#fff'; x.fillRect(-.72, -.15, 1.44, .3); x.fillStyle = '#15202B'; x.font = `800 .21px ${Arte.FONTE}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('Hipotecada', 0, .01); });
@@ -3519,6 +3537,7 @@ function criaPlana(el, o) {
     async pula(q, para, ms) { if (!V) return; const W = V, [a, b] = ponto(V.pos[q], 1), [u, v] = ponto(para, 1); if (vista.podeSeguir()) vista.segue(para); await anima(ms, t => { const e = mola(t); voo.set(q, [a + (u - a) * e, b + (v - b) * e]); }); voo.delete(q); if (V === W) V.pos[q] = para; desenha(); },
     async cresce() { desenha(); },
     brilha(k) { luz = k === null ? -1 : k; desenha(); },
+    pulsa(b) { if (pulsando === !!b) return; pulsando = !!b; desenha(); suja(); },
     ...controles(vista),
     redesenha() { base = null; desenha(); },
     redimensiona() { larg = Math.max(1, el.clientWidth); alt = Math.max(1, el.clientHeight); vista.mede(larg, alt); const r = Math.min(raiz.devicePixelRatio || 1, 2.5); c.width = Math.round(larg * r); c.height = Math.round(alt * r); desenha(); },
@@ -4679,7 +4698,7 @@ function desenha() {
     faltaTrava = novo && !!dedo && $('#painel').contains(dedo.el);
     pinta($('#painel'), painel());
     pinta($('#pe'), pe());
-    if (T) semQuebrar(() => { T.pausa(false); if (!tocando) { T.brilha(casaEmFoco()); } });
+    if (T) semQuebrar(() => { T.pausa(false); if (!tocando) { T.brilha(casaEmFoco()); } if (T.pulsa) T.pulsa(podeRolar()); });
   } else {
     ui.geral = false;
     if (T) { arrumaMesa(); semQuebrar(() => T.pausa(true)); }
@@ -4752,7 +4771,7 @@ window.DONOS_MESA_FALHOU = caiuMesa;
 function montaMesa() {
   if (T || semMesa || !window.Mesa) return;
   let t = null;
-  const op = plano => ({ plano, quieto: quieto(), aoMudar: () => { clearTimeout(olhou); olhou = setTimeout(pintaMando, 30); }, aoTocar: c => { if (!ui.dlg && !ui.folha) TOQUES.casa(c); }, aoFalhar: window.DONOS_MESA_FALHOU });
+  const op = plano => ({ plano, quieto: quieto(), aoMudar: () => { clearTimeout(olhou); olhou = setTimeout(pintaMando, 30); }, aoTocar: c => { if (!ui.dlg && !ui.folha) TOQUES.casa(c); }, aoTocarBola: () => { if (!podeRolar()) return false; TOQUES.rolar(S.tk); return true; }, aoFalhar: window.DONOS_MESA_FALHOU });
   try { t = window.Mesa.cria($('#tab-mesa'), op(cfg.plano || falhou3d)); }
   catch { $('#tab-mesa').replaceChildren(); try { t = window.Mesa.cria($('#tab-mesa'), op(true)); } catch { return; } }
   T = t;
@@ -4921,9 +4940,10 @@ function mandoDaMesa() {
   const bt = (a, x, icone, txt, nome, off) => `<button type="button" data-a="${a}"${x === undefined ? '' : ` data-x="${x}"`} aria-label="${nome}"${off ? ' disabled' : ''}>${Arte.traco(icone)}<span>${txt}</span></button>`;
   const sub = c < 0 ? '' : k.preco ? `${tipoTxt(c)}, ${v.dono[c] >= 0 ? 'de ' + S.eq[v.dono[c]].nome : 'à venda'}` : '';
   const chama = esperaAqui();
-  return (c >= 0
+  const rola = podeRolar() ? `<div class="com-bolinha">${bolinha('Jogar os dados')}<p class="recado"><b>${modo === 'juntos' ? `Vez de ${nm(M.esperado(S))}` : 'Sua vez'}</b><span>Toque na bolinha, aqui ou no meio do tabuleiro.</span></p></div>` : '';
+  return rola + (c >= 0
     ? `<button type="button" class="mando-casa" data-a="casa" data-x="${c}" style="--c:${k.preco ? corFundo(c) : 'var(--azul)'}"><span><b>${esc(casa0(c))}</b>${sub ? `<i>${esc(sub)}</i>` : ''}</span><em>Ver a ficha</em></button>`
-    : `<p class="mando-casa">${o.modo === 'inteiro' ? 'Toque numa casa para chegar perto. Arraste para girar.' : 'Arraste para passear. Com dois dedos, aproxime e gire.'}</p>`) +
+    : podeRolar() ? '' : `<p class="mando-casa">${o.modo === 'inteiro' ? 'Toque numa casa para chegar perto. Arraste para girar.' : 'Arraste para passear. Com dois dedos, aproxime e gire.'}</p>`) +
     `<div class="mando-bts">${bt('zoom', -1, 'menos', 'Afastar', 'Afastar', o.modo === 'inteiro')}${bt('zoom', 1, 'mais', 'Aproximar', 'Aproximar')}${bt('girar', 1, 'girar', 'Girar', 'Girar o tabuleiro')}${plana ? '' : bt('inclinar', undefined, o.deCima ? 'cubo' : 'mapa', o.deCima ? 'Inclinar' : 'De cima', o.deCima ? 'Inclinar o tabuleiro' : 'Ver de cima')}${bt('inteiro', undefined, 'cheia', 'Inteiro', 'Ver o tabuleiro inteiro', o.modo === 'inteiro')}</div>` +
     b(chama ? 'prim' : 'claro', 'geral', `${chama ? chama + ' ' : ''}Voltar ao jogo`);
 }
@@ -5022,6 +5042,10 @@ function painel() {
   return cab + `<div class="acao">${acao()}</div>` + mao;
 }
 const dito2 = (t, sub = '') => `<p class="recado"><b>${t}</b>${sub ? `<span>${sub}</span>` : ''}</p>`;
+// É a hora de alguém deste aparelho jogar os dados? A bolinha do meio do tabuleiro e a do painel fazem a mesma coisa, e só nesta hora.
+const podeRolar = () => !!S && tela === 'jogo' && S.fase === 'rolar' && !S.leilao && !ocupado() && !ui.dlg && !ui.folha && possoJogar(M.esperado(S)) && !(pedido && daVezT(pedido.t)) && !vezNaFila();
+const bolinha = nome => `<button type="button" class="bolinha" data-a="rolar" data-x="${S.tk}" aria-label="${nome}"><span>Claude</span></button>`;
+const comBolinha = (t, sub, nome) => `<div class="com-bolinha">${bolinha(nome)}${dito2(t, sub)}</div>`;
 function acao() {
   if (S.fase === 'fim') return b('prim', 'ver-fim', 'Ver o resultado');
   const eu = meuLugar(), e = M.esperado(S);
@@ -5035,11 +5059,10 @@ function acao() {
     if (!meu) return dito2(e === eu ? 'É a sua vez' : `Vez de ${nm(e)}`, voltando() ? 'Esperando a ligação com a mesa.' : eu >= 0 && S.eq[e].tipo === 'gente' ? 'Enquanto isso, dá para ver as cartinhas, hipotecar e negociar.' : '') + esperaMaquina();
     if (S.preso[e]) {
       const podePagar = S.saldo[e] >= TEMA.fianca;
-      return dito2(`${modo === 'juntos' ? nm(e) + ' está' : 'Você está'} no Pátio do Detran`, S.preso[e] === 3 ? `Última tentativa: sem dados iguais, paga ${rs(TEMA.fianca)} e anda.` : `Tentativa ${S.preso[e]} de 3. Dados iguais liberam de graça.`) +
-        b('prim', 'rolar', 'Tentar dados iguais', tk) + `<div class="duas">${b('claro', 'pagar', `Pagar ${rs(TEMA.fianca)}`, tk, podePagar ? '' : ' disabled')}${S.passes[e] ? b('claro', 'passe', 'Usar a carta', tk) : ''}</div>`;
+      return comBolinha(`${modo === 'juntos' ? nm(e) + ' está' : 'Você está'} no Pátio do Detran`, 'Toque na bolinha para tentar dados iguais. ' + (S.preso[e] === 3 ? `Última tentativa: sem dados iguais, paga ${rs(TEMA.fianca)} e anda.` : `Tentativa ${S.preso[e]} de 3, e eles liberam de graça.`), 'Tentar dados iguais') + `<div class="duas">${b('claro', 'pagar', `Pagar ${rs(TEMA.fianca)}`, tk, podePagar ? '' : ' disabled')}${S.passes[e] ? b('claro', 'passe', 'Usar a carta', tk) : ''}</div>`;
     }
     const dupla = S.duplas > 0;
-    return dito2(modo === 'juntos' ? `Vez de ${nm(e)}` : 'Sua vez', dupla ? `Dados iguais: joga de novo.${S.duplas === 2 ? ' Na terceira vez seguida, vai para o Pátio.' : ''}` : '') + b('prim grande-b', 'rolar', 'Jogar os dados', tk);
+    return comBolinha(modo === 'juntos' ? `Vez de ${nm(e)}` : 'Sua vez', `${dupla ? `Dados iguais: joga de novo.${S.duplas === 2 ? ' Na terceira vez seguida, vai para o Pátio.' : ''} ` : ''}Toque na bolinha do Claude para jogar os dados.`, 'Jogar os dados');
   }
   if (S.fase === 'comprar') {
     const c = S.pos[e], preco = CASAS[c].preco;
@@ -5334,7 +5357,7 @@ function gRegras() {
   const L = M.alugueisLojas(daMesa());
   return { titulo: 'Como jogar', corpo: `<article class="regras">
   <h3>A ideia</h3><p>Dê a volta pelo tabuleiro, compre propriedades e cobre aluguel de quem parar nelas. Quem fica sem ter como pagar vai à falência. Jogam de ${MIN} a ${MAX} participantes, pessoas ou máquinas. Cada um começa com ${rs(TEMA.saldo)}.</p>
-  <h3>A sua vez</h3><ul><li>Jogue os dois dados e ande. Passou pela Partida, recebe ${rs(M.volta(daMesa()))}.</li><li>Dados iguais: joga de novo. Três vezes seguidas: vai para o Pátio do Detran.</li><li>Casa sem dono: compre pelo preço ou mande a leilão. Casa com dono: o aluguel é pago sozinho.</li><li>Resolvida a casa, a vez passa sozinha.</li></ul>
+  <h3>A sua vez</h3><ul><li>Toque na bolinha do Claude para jogar os dois dados, e ande. Ela fica no meio do tabuleiro e aparece também embaixo, na sua vez. Passou pela Partida, recebe ${rs(M.volta(daMesa()))}.</li><li>Dados iguais: joga de novo. Três vezes seguidas: vai para o Pátio do Detran.</li><li>Casa sem dono: compre pelo preço ou mande a leilão. Casa com dono: o aluguel é pago sozinho.</li><li>Resolvida a casa, a vez passa sozinha.</li></ul>
   <h3>Casas que dão dinheiro</h3><ul>${CASAS.filter(c => c.t === 'bonus').map(c => `<li><b>${esc(c.nome)}.</b> Quem parar nela recebe ${rs(c.valor)}.</li>`).join('')}<li><b>Partida.</b> ${M.parada(daMesa()) === M.volta(daMesa()) ? `Quem passa ou para nela recebe ${rs(M.volta(daMesa()))}.` : `Quem passa por ela recebe ${rs(M.volta(daMesa()))}. Quem para bem nela recebe ${rs(M.parada(daMesa()))}.`}</li>${M.tabela(daMesa()).pote ? `<li><b>Feriado.</b> O que todos pagam ao banco em IPVA, IPTU e cartas junta num pote. Quem parar no Feriado leva tudo.</li>` : ''}${M.tabela(daMesa()).fecha ? `<li><b>Cidade completa.</b> Quem junta as 3 propriedades de uma cidade recebe ${rs(M.tabela(daMesa()).fecha)} do banco, uma vez por cidade em cada partida.</li>` : ''}</ul>
   <h3>Suas cartinhas</h3><p>O botão Cartinhas mostra tudo o que você tem. Toque numa para ver os aluguéis, hipotecar ou resgatar.</p>
   <h3>A qualquer hora</h3><p>Negociar, hipotecar, resgatar e vender obra valem sempre, mesmo na vez dos outros. Construir é só na sua vez, parando na cidade.</p>

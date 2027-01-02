@@ -1134,7 +1134,7 @@ function desenha() {
     faltaTrava = novo && !!dedo && $('#painel').contains(dedo.el);
     pinta($('#painel'), painel());
     pinta($('#pe'), pe());
-    if (T) semQuebrar(() => { T.pausa(false); if (!tocando) { T.brilha(casaEmFoco()); } });
+    if (T) semQuebrar(() => { T.pausa(false); if (!tocando) { T.brilha(casaEmFoco()); } if (T.pulsa) T.pulsa(podeRolar()); });
   } else {
     ui.geral = false;
     if (T) { arrumaMesa(); semQuebrar(() => T.pausa(true)); }
@@ -1207,7 +1207,7 @@ window.DONOS_MESA_FALHOU = caiuMesa;
 function montaMesa() {
   if (T || semMesa || !window.Mesa) return;
   let t = null;
-  const op = plano => ({ plano, quieto: quieto(), aoMudar: () => { clearTimeout(olhou); olhou = setTimeout(pintaMando, 30); }, aoTocar: c => { if (!ui.dlg && !ui.folha) TOQUES.casa(c); }, aoFalhar: window.DONOS_MESA_FALHOU });
+  const op = plano => ({ plano, quieto: quieto(), aoMudar: () => { clearTimeout(olhou); olhou = setTimeout(pintaMando, 30); }, aoTocar: c => { if (!ui.dlg && !ui.folha) TOQUES.casa(c); }, aoTocarBola: () => { if (!podeRolar()) return false; TOQUES.rolar(S.tk); return true; }, aoFalhar: window.DONOS_MESA_FALHOU });
   try { t = window.Mesa.cria($('#tab-mesa'), op(cfg.plano || falhou3d)); }
   catch { $('#tab-mesa').replaceChildren(); try { t = window.Mesa.cria($('#tab-mesa'), op(true)); } catch { return; } }
   T = t;
@@ -1376,9 +1376,10 @@ function mandoDaMesa() {
   const bt = (a, x, icone, txt, nome, off) => `<button type="button" data-a="${a}"${x === undefined ? '' : ` data-x="${x}"`} aria-label="${nome}"${off ? ' disabled' : ''}>${Arte.traco(icone)}<span>${txt}</span></button>`;
   const sub = c < 0 ? '' : k.preco ? `${tipoTxt(c)}, ${v.dono[c] >= 0 ? 'de ' + S.eq[v.dono[c]].nome : 'à venda'}` : '';
   const chama = esperaAqui();
-  return (c >= 0
+  const rola = podeRolar() ? `<div class="com-bolinha">${bolinha('Jogar os dados')}<p class="recado"><b>${modo === 'juntos' ? `Vez de ${nm(M.esperado(S))}` : 'Sua vez'}</b><span>Toque na bolinha, aqui ou no meio do tabuleiro.</span></p></div>` : '';
+  return rola + (c >= 0
     ? `<button type="button" class="mando-casa" data-a="casa" data-x="${c}" style="--c:${k.preco ? corFundo(c) : 'var(--azul)'}"><span><b>${esc(casa0(c))}</b>${sub ? `<i>${esc(sub)}</i>` : ''}</span><em>Ver a ficha</em></button>`
-    : `<p class="mando-casa">${o.modo === 'inteiro' ? 'Toque numa casa para chegar perto. Arraste para girar.' : 'Arraste para passear. Com dois dedos, aproxime e gire.'}</p>`) +
+    : podeRolar() ? '' : `<p class="mando-casa">${o.modo === 'inteiro' ? 'Toque numa casa para chegar perto. Arraste para girar.' : 'Arraste para passear. Com dois dedos, aproxime e gire.'}</p>`) +
     `<div class="mando-bts">${bt('zoom', -1, 'menos', 'Afastar', 'Afastar', o.modo === 'inteiro')}${bt('zoom', 1, 'mais', 'Aproximar', 'Aproximar')}${bt('girar', 1, 'girar', 'Girar', 'Girar o tabuleiro')}${plana ? '' : bt('inclinar', undefined, o.deCima ? 'cubo' : 'mapa', o.deCima ? 'Inclinar' : 'De cima', o.deCima ? 'Inclinar o tabuleiro' : 'Ver de cima')}${bt('inteiro', undefined, 'cheia', 'Inteiro', 'Ver o tabuleiro inteiro', o.modo === 'inteiro')}</div>` +
     b(chama ? 'prim' : 'claro', 'geral', `${chama ? chama + ' ' : ''}Voltar ao jogo`);
 }
@@ -1477,6 +1478,10 @@ function painel() {
   return cab + `<div class="acao">${acao()}</div>` + mao;
 }
 const dito2 = (t, sub = '') => `<p class="recado"><b>${t}</b>${sub ? `<span>${sub}</span>` : ''}</p>`;
+// É a hora de alguém deste aparelho jogar os dados? A bolinha do meio do tabuleiro e a do painel fazem a mesma coisa, e só nesta hora.
+const podeRolar = () => !!S && tela === 'jogo' && S.fase === 'rolar' && !S.leilao && !ocupado() && !ui.dlg && !ui.folha && possoJogar(M.esperado(S)) && !(pedido && daVezT(pedido.t)) && !vezNaFila();
+const bolinha = nome => `<button type="button" class="bolinha" data-a="rolar" data-x="${S.tk}" aria-label="${nome}"><span>Claude</span></button>`;
+const comBolinha = (t, sub, nome) => `<div class="com-bolinha">${bolinha(nome)}${dito2(t, sub)}</div>`;
 function acao() {
   if (S.fase === 'fim') return b('prim', 'ver-fim', 'Ver o resultado');
   const eu = meuLugar(), e = M.esperado(S);
@@ -1490,11 +1495,10 @@ function acao() {
     if (!meu) return dito2(e === eu ? 'É a sua vez' : `Vez de ${nm(e)}`, voltando() ? 'Esperando a ligação com a mesa.' : eu >= 0 && S.eq[e].tipo === 'gente' ? 'Enquanto isso, dá para ver as cartinhas, hipotecar e negociar.' : '') + esperaMaquina();
     if (S.preso[e]) {
       const podePagar = S.saldo[e] >= TEMA.fianca;
-      return dito2(`${modo === 'juntos' ? nm(e) + ' está' : 'Você está'} no Pátio do Detran`, S.preso[e] === 3 ? `Última tentativa: sem dados iguais, paga ${rs(TEMA.fianca)} e anda.` : `Tentativa ${S.preso[e]} de 3. Dados iguais liberam de graça.`) +
-        b('prim', 'rolar', 'Tentar dados iguais', tk) + `<div class="duas">${b('claro', 'pagar', `Pagar ${rs(TEMA.fianca)}`, tk, podePagar ? '' : ' disabled')}${S.passes[e] ? b('claro', 'passe', 'Usar a carta', tk) : ''}</div>`;
+      return comBolinha(`${modo === 'juntos' ? nm(e) + ' está' : 'Você está'} no Pátio do Detran`, 'Toque na bolinha para tentar dados iguais. ' + (S.preso[e] === 3 ? `Última tentativa: sem dados iguais, paga ${rs(TEMA.fianca)} e anda.` : `Tentativa ${S.preso[e]} de 3, e eles liberam de graça.`), 'Tentar dados iguais') + `<div class="duas">${b('claro', 'pagar', `Pagar ${rs(TEMA.fianca)}`, tk, podePagar ? '' : ' disabled')}${S.passes[e] ? b('claro', 'passe', 'Usar a carta', tk) : ''}</div>`;
     }
     const dupla = S.duplas > 0;
-    return dito2(modo === 'juntos' ? `Vez de ${nm(e)}` : 'Sua vez', dupla ? `Dados iguais: joga de novo.${S.duplas === 2 ? ' Na terceira vez seguida, vai para o Pátio.' : ''}` : '') + b('prim grande-b', 'rolar', 'Jogar os dados', tk);
+    return comBolinha(modo === 'juntos' ? `Vez de ${nm(e)}` : 'Sua vez', `${dupla ? `Dados iguais: joga de novo.${S.duplas === 2 ? ' Na terceira vez seguida, vai para o Pátio.' : ''} ` : ''}Toque na bolinha do Claude para jogar os dados.`, 'Jogar os dados');
   }
   if (S.fase === 'comprar') {
     const c = S.pos[e], preco = CASAS[c].preco;
@@ -1789,7 +1793,7 @@ function gRegras() {
   const L = M.alugueisLojas(daMesa());
   return { titulo: 'Como jogar', corpo: `<article class="regras">
   <h3>A ideia</h3><p>Dê a volta pelo tabuleiro, compre propriedades e cobre aluguel de quem parar nelas. Quem fica sem ter como pagar vai à falência. Jogam de ${MIN} a ${MAX} participantes, pessoas ou máquinas. Cada um começa com ${rs(TEMA.saldo)}.</p>
-  <h3>A sua vez</h3><ul><li>Jogue os dois dados e ande. Passou pela Partida, recebe ${rs(M.volta(daMesa()))}.</li><li>Dados iguais: joga de novo. Três vezes seguidas: vai para o Pátio do Detran.</li><li>Casa sem dono: compre pelo preço ou mande a leilão. Casa com dono: o aluguel é pago sozinho.</li><li>Resolvida a casa, a vez passa sozinha.</li></ul>
+  <h3>A sua vez</h3><ul><li>Toque na bolinha do Claude para jogar os dois dados, e ande. Ela fica no meio do tabuleiro e aparece também embaixo, na sua vez. Passou pela Partida, recebe ${rs(M.volta(daMesa()))}.</li><li>Dados iguais: joga de novo. Três vezes seguidas: vai para o Pátio do Detran.</li><li>Casa sem dono: compre pelo preço ou mande a leilão. Casa com dono: o aluguel é pago sozinho.</li><li>Resolvida a casa, a vez passa sozinha.</li></ul>
   <h3>Casas que dão dinheiro</h3><ul>${CASAS.filter(c => c.t === 'bonus').map(c => `<li><b>${esc(c.nome)}.</b> Quem parar nela recebe ${rs(c.valor)}.</li>`).join('')}<li><b>Partida.</b> ${M.parada(daMesa()) === M.volta(daMesa()) ? `Quem passa ou para nela recebe ${rs(M.volta(daMesa()))}.` : `Quem passa por ela recebe ${rs(M.volta(daMesa()))}. Quem para bem nela recebe ${rs(M.parada(daMesa()))}.`}</li>${M.tabela(daMesa()).pote ? `<li><b>Feriado.</b> O que todos pagam ao banco em IPVA, IPTU e cartas junta num pote. Quem parar no Feriado leva tudo.</li>` : ''}${M.tabela(daMesa()).fecha ? `<li><b>Cidade completa.</b> Quem junta as 3 propriedades de uma cidade recebe ${rs(M.tabela(daMesa()).fecha)} do banco, uma vez por cidade em cada partida.</li>` : ''}</ul>
   <h3>Suas cartinhas</h3><p>O botão Cartinhas mostra tudo o que você tem. Toque numa para ver os aluguéis, hipotecar ou resgatar.</p>
   <h3>A qualquer hora</h3><p>Negociar, hipotecar, resgatar e vender obra valem sempre, mesmo na vez dos outros. Construir é só na sua vez, parando na cidade.</p>

@@ -189,7 +189,17 @@ p.mando-casa { padding: 5px 8px; background: none; justify-content: center; text
 .acao { display: grid; gap: 8px; }
 .acao .b { min-height: 52px; }
 .acao .b.liso { min-height: 44px; }
-.grande-b { font-size: 21px; min-height: 60px !important; }
+/* a bolinha do Claude: joga os dados */
+.com-bolinha { display: flex; align-items: center; justify-content: center; gap: 20px; padding: 10px 12px; }
+.com-bolinha .recado { text-align: left; flex: 0 1 250px; }
+.com-bolinha .recado b { font-size: 20px; }
+.com-bolinha .recado span { font-size: 16px; }
+.bolinha { position: relative; flex: none; display: flex; align-items: center; justify-content: center; padding: 0; width: 88px; height: 88px; border-radius: 50%; background: radial-gradient(ellipse 30px 11px at 34% 20%, rgb(255 255 255 / .5) 60%, transparent 64%), radial-gradient(circle at 31% 27%, #ffb23e 4%, #f7861c 55%, #d9630a 100%); box-shadow: 0 0 0 4px #fff, 0 0 0 10px var(--amarelo), 0 4px 12px 8px rgb(21 32 43 / .22); color: #fff; animation: bate 1.3s ease-in-out infinite; touch-action: manipulation; }
+.bolinha span { font-size: 23px; font-weight: 800; letter-spacing: -.01em; text-shadow: 0 1px 2px rgb(110 45 0 / .75); }
+.bolinha:active { animation: none; transform: scale(.9); filter: brightness(.94); }
+#tab-mando .bolinha { width: 66px; height: 66px; margin: 4px; }
+#tab-mando .bolinha span { font-size: 18px; }
+@keyframes bate { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
 .recado { display: grid; gap: 2px; text-align: center; padding: 2px 4px; line-height: 1.22; }
 .recado b { font-size: 18px; }
 .recado span { font-size: 15px; color: var(--tinta2); }
@@ -435,7 +445,9 @@ button.t-nome { min-height: 44px; }
 @media (max-height: 620px) and (orientation: portrait) {
   #painel { min-height: 138px; gap: 6px; }
   .cartao { min-height: 42px; }
-  .grande-b { min-height: 52px !important; }
+  .bolinha { width: 70px; height: 70px; }
+  .bolinha span { font-size: 19px; }
+  .com-bolinha { padding: 9px 10px 8px; gap: 18px; }
   #pe button { min-height: 48px; }
   #tab { min-height: 120px; }
 }

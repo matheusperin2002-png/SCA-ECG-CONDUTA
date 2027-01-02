@@ -182,10 +182,13 @@ function criaVista(o) {
     if (!q) return;
     if (q.andou) { solto = Date.now(); if (q.tipo === 'gira' && modo === 'inteiro') { if (!o.quieto && Date.now() - q.h < 70 && Math.abs(q.v) > .25) giro = entre(q.v, -5, 5); else ima(); } avisa(); o.suja(); return; }
     if (!valeu || Date.now() < surdo) return;                    // o segundo toque de um toque duplo no botão não escolhe casa
+    if (o.tocaBola && naBola(x, y) && o.tocaBola()) { solto = Date.now(); return; }      // a bolinha do meio joga os dados, na vez de quem está com o aparelho
     const c = casaDa(x, y);
     if (c < 0) return;
     if (modo === 'inteiro' || porCasa(agora().d) < 34) { solto = Date.now(); vai(c); } else if (o.toca) o.toca(c);
   }
+  const R_BOLA = 1.85;                                            // o aro da bolinha, em casas; de longe, o toque aceita um pouco em volta
+  function naBola(x, y) { const P = agora(), G = chaoEm(P, W, H, x, y); return !!G && Math.hypot(G[0], G[1]) <= Math.max(R_BOLA + .25, 30 / porCasa(P.d)); }
   function casaDa(x, y) { const G = chaoEm(agora(), W, H, x, y); return G ? casaEm(G[0], G[1]) : -1; }
   function roda(x, y, k) {                                       // a rodinha do mouse e a pinça do teclado de toque do computador
     if (ds.size) return;
@@ -543,8 +546,8 @@ function cria3d(el, o) {
 
   let V = null, nasce = null;
   const andando = new Set();
-  let parado = false, morto = false, quadro = 0, larg = 1, alt = 1, maior = 1, girou = 0;
-  const vista = criaVista({ quieto: o.quieto, suja: () => suja(), aoMudar: o.aoMudar, toca: c => { if (o.aoTocar) o.aoTocar(c); } });
+  let parado = false, morto = false, quadro = 0, larg = 1, alt = 1, maior = 1, girou = 0, pulsando = false;
+  const vista = criaVista({ quieto: o.quieto, suja: () => suja(), aoMudar: o.aoMudar, toca: c => { if (o.aoTocar) o.aoTocar(c); }, tocaBola: () => !!o.aoTocarBola && o.aoTocarBola() === true });
   function miraCamera() {
     const P = vista.agora(), E = eixos(P);
     cam.up.set(...E.a);
@@ -580,6 +583,7 @@ function cria3d(el, o) {
     for (const a of [...filas]) { const k = (t - a.t0) / a.ms; if (k >= 1) a.fim(); else a.f(k); }
     let mexe = vista.passo(dt);
     miraCamera();
+    if (pulsando) { const k = o.quieto ? 1 : 1 + .09 * Math.sin(t / 210); bola.scale.set(k, .42 * k, k); aro.scale.set(k, 1, k); if (!o.quieto) mexe = true; }
     if (luz.visible) { luz.material.opacity = .28 + .16 * Math.sin(t / 260); mexe = true; }
     r.render(cena, cam);
     if (mexe || filas.size) suja();
@@ -643,6 +647,7 @@ function cria3d(el, o) {
     },
     async cresce(c) { if (!V || morto) return; await anima(600, t => { nasce = t >= 1 ? null : { c, k: Math.max(.05, 1.15 * Math.sin(Math.min(1, t * 1.1) * Math.PI / 1.72)) }; obras(V); }); nasce = null; if (V) obras(V); },
     brilha(c) { if (c === null || c < 0) { luz.visible = false; suja(); return; } const [s] = centro(c), [x, z] = ponto(c, 1); luz.geometry = c % K ? gCasa : gCanto; luz.scale.x = c % K ? LC : 1; luz.position.set(x, .008, z); luz.rotation.set(-Math.PI / 2, 0, -s * Math.PI / 2); luz.visible = true; suja(); },
+    pulsa(b) { if (pulsando === !!b) return; pulsando = !!b; if (!b) { bola.scale.set(1, .42, 1); aro.scale.set(1, 1, 1); } suja(); },      // a bolinha bate quando é a hora de jogar os dados
     ...controles(vista),
     redesenha() { [0, 1, 2, 3].forEach(s => { const c = faixas[s].image, x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height); Arte.desenhaLado(x, s, grande); faixas[s].needsUpdate = true; }); const x = miolo.image.getContext('2d'); Arte.desenhaMiolo(x, ladoMiolo, true); miolo.needsUpdate = true; for (const [t, f] of [[texPlaca, pintaPlaca], [texCarta, pintaCarta], [texBola, pintaBola]]) { f(t.image.getContext('2d')); t.needsUpdate = true; } suja(); },
     redimensiona,
@@ -662,9 +667,9 @@ function cria3d(el, o) {
 function criaPlana(el, o) {
   const c = document.createElement('canvas'); c.style.cssText = 'display:block;width:100%;height:100%;touch-action:none'; el.appendChild(c);
   const x = c.getContext('2d');
-  let V = null, morto = false, larg = 1, alt = 1, luz = -1, parado = false, quadro = 0, antes = 0;
-  const vista = criaVista({ plana: true, quieto: o.quieto, suja: () => suja(), aoMudar: o.aoMudar, toca: k => { if (o.aoTocar) o.aoTocar(k); } });
-  function suja() { if (!quadro && !parado && !morto) quadro = requestAnimationFrame(() => { quadro = 0; const t = agoraMs(), mexe = vista.passo(Math.min(.1, Math.max(.001, (t - antes) / 1000))); antes = t; desenha(); if (mexe) suja(); }); }
+  let V = null, morto = false, larg = 1, alt = 1, luz = -1, parado = false, quadro = 0, antes = 0, pulsando = false;
+  const vista = criaVista({ plana: true, quieto: o.quieto, suja: () => suja(), aoMudar: o.aoMudar, toca: k => { if (o.aoTocar) o.aoTocar(k); }, tocaBola: () => !!o.aoTocarBola && o.aoTocarBola() === true });
+  function suja() { if (!quadro && !parado && !morto) quadro = requestAnimationFrame(() => { quadro = 0; const t = agoraMs(), mexe = vista.passo(Math.min(.1, Math.max(.001, (t - antes) / 1000))); antes = t; desenha(); if (mexe || (pulsando && !o.quieto)) suja(); }); }
   let base = null;
   const U = 110;
   function pinta() {                                             // o tabuleiro inteiro desenhado uma vez, 18 x 18
@@ -691,6 +696,7 @@ function criaPlana(el, o) {
     pintaPapel();
     x.fillStyle = '#0A4DA0'; x.beginPath(); Arte.cantos(x, -10.2, -10.2, 20.4, 20.4, .9); x.fill();
     x.drawImage(base, -9, -9, 18, 18);
+    if (pulsando) { const k = o.quieto ? .5 : .5 + .5 * Math.sin(agoraMs() / 210); x.strokeStyle = `rgba(21,32,43,${.9 - .5 * k})`; x.lineWidth = .16; x.beginPath(); x.arc(0, 0, 2.05 + .45 * k, 0, 7); x.stroke(); }
     const em = (c, d, f) => { const [l] = centro(c), [a, b] = ponto(c, d); x.save(); x.translate(a, b); x.rotate(l * Math.PI / 2); f(); x.restore(); };
     for (let k = 0; k < N; k++) {
       if (V.hip[k]) em(k, 1, () => { x.scale(LC, 1); x.fillStyle = 'rgba(70,78,88,.72)'; x.fillRect(-.5, -1, 1, 2); x.rotate(-1.2); x.fillStyle = '#fff'; x.fillRect(-.72, -.15, 1.44, .3); x.fillStyle = '#15202B'; x.font = `800 .21px ${Arte.FONTE}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('Hipotecada', 0, .01); });
@@ -728,6 +734,7 @@ function criaPlana(el, o) {
     async pula(q, para, ms) { if (!V) return; const W = V, [a, b] = ponto(V.pos[q], 1), [u, v] = ponto(para, 1); if (vista.podeSeguir()) vista.segue(para); await anima(ms, t => { const e = mola(t); voo.set(q, [a + (u - a) * e, b + (v - b) * e]); }); voo.delete(q); if (V === W) V.pos[q] = para; desenha(); },
     async cresce() { desenha(); },
     brilha(k) { luz = k === null ? -1 : k; desenha(); },
+    pulsa(b) { if (pulsando === !!b) return; pulsando = !!b; desenha(); suja(); },
     ...controles(vista),
     redesenha() { base = null; desenha(); },
     redimensiona() { larg = Math.max(1, el.clientWidth); alt = Math.max(1, el.clientHeight); vista.mede(larg, alt); const r = Math.min(raiz.devicePixelRatio || 1, 2.5); c.width = Math.round(larg * r); c.height = Math.round(alt * r); desenha(); },
