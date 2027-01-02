@@ -242,7 +242,7 @@ const caladoJa = () => { clearTimeout(dizRel); const el = $('#torrada'); el.clas
 const Bc = window.Banco({
   M, Arte, esc, rs, junta, get S() { return S; }, get vis() { return vis; }, get modo() { return modo; }, get eu() { return meuLugar(); }, get pedido() { return pedido; },
   b: (...a) => b(...a), nm: i => nm(i), nm0: i => nm0(i), com: (p, c) => com(p, c), dito2: (...a) => dito2(...a), motivo: e => motivo(e), maiuscula: t => maiuscula(t), comObra: c => comObra(c), noPote: e => noPote(e),
-  possoJogar: i => possoJogar(i), esperaMaquina: () => esperaMaquina(), cartinha: (...a) => cartinha(...a), botaoHipoteca: (...a) => botaoHipoteca(...a), tresObras: g => tresObras(g), grupo: g => TEMA.grupos[g].nome,
+  possoJogar: i => possoJogar(i), fora: i => ausentes().includes(i), esperaMaquina: () => esperaMaquina(), cartinha: (...a) => cartinha(...a), botaoHipoteca: (...a) => botaoHipoteca(...a), tresObras: g => tresObras(g), grupo: g => TEMA.grupos[g].nome,
 });
 // A tela de quem tem um aluguel para pagar, e saldo para isso, fica trancada: a única jogada é o botão Pagar.
 const trancada = () => !!S && tela === 'jogo' && S.fase === 'cobranca' && !ocupado() && Bc.contasDaqui().length > 0;
@@ -310,14 +310,14 @@ function mudou(antes) {
   const trocou = M.veste(S); acertaPartida(!trocou);
   if (trocou) desmontaMesa();                                // o tabuleiro desta partida tem casas diferentes das da anterior: desenha de novo
   const nova = !antes || antes.semente !== S.semente;
-  if (nova) { livreEm = 0; ui = uiNova(); fila = []; visto = S.evn; sincroniza(); falaDe(S.ev); return; }
+  if (nova) { tiraPagos(); contaDesde = 0; livreEm = 0; ui = uiNova(); fila = []; visto = S.evn; sincroniza(); falaDe(S.ev); return; }
   // Se a mesa voltou e seguiu por outro caminho (quem a guardava perdeu a ligação), os números se repetem com acontecimentos diferentes: conta do ponto em que mudou.
   const virou = antes.evn === S.evn && antes.ev === S.ev ? 0 : ondeMudou(antes.ev, S.ev, antes.evn, S.evn);
   if (virou) visto = Math.min(visto, virou - 1);
   const novos = S.ev.filter(e => e.n > visto);
   const pulou = !!virou || S.evn - visto > novos.length || novos.some(e => e.t === 'desfez');
   visto = S.evn;
-  if (!vis || pulou || document.hidden || cenas.length + novos.length > 22) { novos.forEach(e => avisaMeu(e)); falaDe(novos); livreEm = Math.min(Date.now() + 9000, Math.max(livreEm, Date.now()) + novos.reduce((n, e) => n + duracao(e), 0)); sincroniza(); return; }
+  if (!vis || pulou || document.hidden || cenas.length + novos.length > 22) { novos.forEach(e => avisaMeu(e)); falaDe(novos); tiraPagos(); livreEm = Math.min(Date.now() + 9000, Math.max(livreEm, Date.now()) + novos.reduce((n, e) => n + duracao(e), 0)); sincroniza(); return; }
   if (!novos.length) { if (!tocando) sincroniza(); return; }
   cenas.push(...novos);
   if (!tocando) toca();
@@ -363,6 +363,8 @@ async function toca() {
       const e = cenas.shift();
       cenaAgora = e.t;
       if (ocupado()) pinta($('#painel'), painel()); else desenha();      // só restou cena leve: os botões de quem decide aparecem já
+      if (SEGUIU.has(e.t)) await tiraAvisos(e, g);
+      if (g !== geracao) break;
       const f = frase(e), anda = e.t === 'anda';
       let mais = '', disse = false;                              // onde a peça parou só se diz quando ela para
       const dizCena = () => { disse = true; if (anda && EMO) mais = EMO.pousou(e) || ''; if (f || mais) { fala = (f + mais).trim(); pinta($('#fala'), esc(fala)); } };
@@ -541,6 +543,10 @@ function motivo(e) {
   }
 }
 const sinalRs = v => `${v < 0 ? '−' : '+'} ${rs(Math.abs(v))}`;
+// O "Enquanto você não via" fica até a pessoa tocar em Entendi ou até a partida andar, o que vier antes, e nunca menos que o tempo de ler. contaDesde: desde quando está à vista.
+let contaDesde = 0;
+const contaLe = () => Math.min(8000, 2500 + 1300 * Math.min(8, contas ? contas.itens.length : 0));
+const contaLida = () => { contaDesde = 0; if (contas && S) { contas.itens = []; contas.falta = 0; contas.r = saldoAnotado(contas.eu); gravaContas(); } };
 function anuncioDinheiro() {
   if (!S || !contas || (!contas.itens.length && !(contas.falta && saldoAnotado(contas.eu) !== contas.r)) || tela !== 'jogo' || modo === 'juntos' || contas.s !== S.semente || (S.fase === 'fim' && !tocando)) return '';
   const eu = meuLugar();
@@ -550,6 +556,7 @@ function anuncioDinheiro() {
     return `<li><b class="${v < 0 ? 'sai' : 'entra'}">${sinalRs(v)}</b><span>${esc(motivo(e))}${outro >= 0 ? `, ${v * (e.desfeito ? -1 : 1) > 0 ? 'de' : 'para'} ${nm(outro)}` : ''}${e.desfeito ? '. Não valeu: a ligação caiu e a mesa voltou' : ''}</span></li>`;
   };
   const v = contas.itens.slice(-8), resto = contas.itens.length - v.length, soma = saldoAnotado(eu) - contas.r, dito = v.reduce((n, e) => n + mexeu(e, eu) * (e.desfeito ? -1 : 1), 0);
+  if (!contaDesde && !document.hidden) contaDesde = Date.now();
   return `<div class="cria-aviso conta"><h2>Enquanto você não via</h2><ul>${v.map(linha).join('')}${soma !== dito ? `<li><b class="${soma - dito < 0 ? 'sai' : 'entra'}">${sinalRs(soma - dito)}</b><span>${resto > 0 ? `Mais ${resto} ${plural(resto, 'movimento', 'movimentos')} antes` : contas.falta ? 'Movimentos mais antigos' : 'Outros movimentos'}</span></li>` : ''}</ul><p>Seu saldo: <b>${rs((vis || S).saldo[eu])}</b></p>${b('claro', 'conta-vi', 'Entendi')}</div>`;
 }
 // O aviso de cada pagamento, feito em banco.js: quem pagou, quem recebeu, quanto, por quê, e o saldo contando. Sobe do painel até embaixo da frase da mesa.
@@ -561,6 +568,7 @@ function mostraPago(e) {
   const el = document.createElement('div');
   el.className = a.classe;
   el.desde = Date.now();                                        // Emocao.livre lê daqui há quanto tempo ele está na tela
+  el.le = a.meu && !/curto/.test(a.classe) ? 3000 : 1500;       // o tempo de ler, que tiraAvisos respeita
   el.innerHTML = a.html;
   const r = lugarDosPagos();
   if (r) { V.style.top = r[0] + 'px'; V.style.left = r[1] + 'px'; V.style.width = r[2] + 'px'; const p = $('#painel').getBoundingClientRect(); V.style.setProperty('--sobe', Math.round(Math.max(40, Math.min(320, p.top - r[0] - 60))) + 'px'); }
@@ -568,6 +576,21 @@ function mostraPago(e) {
   V.appendChild(el);
   Bc.Conta.escreve(el);
   setTimeout(() => el.remove(), (a.meu ? 5200 : 2600) * ritmoDaMesa());
+}
+const tiraPagos = () => { const V = $('#pagos'); if (V && V.replaceChildren) V.replaceChildren(); };
+/* Nenhum aviso fica na tela depois que a partida anda. Antes da próxima jogada saem o aviso do dinheiro, o "Enquanto você não via" e o cartão grande. Quem ainda não teve tempo
+   de ler tem: as cenas deste aparelho esperam o que falta, e a mesa não. Quem tocou para jogar já leu, e não espera. */
+const SEGUIU = new Set(['vez', 'dados', 'leilao', 'cobranca', 'divida', 'propoe', 'fim']);
+async function tiraAvisos(e, g) {
+  const eu = modo === 'juntos' ? -1 : meuLugar(), V = $('#pagos'), temConta = !!anuncioDinheiro();
+  if (e.t === 'propoe' && e.para !== eu) return;
+  if (ui.dlg && ui.dlg.t === 'cartao' && !['cobranca', 'divida'].includes(e.t)) { ui.dlg = null; desenha(); }      // com conta a pagar, quem fecha o cartão é a tranca da tela
+  if (e.t === 'propoe') return;
+  const falta = () => Math.max(0, ...[...(V && V.children || [])].map(x => tempo(x.le || 0) - (Date.now() - x.desde)), temConta ? contaLe() - (Date.now() - contaDesde) : 0);
+  if (!(e.t === 'dados' && fezAqui(e)) && falta() > 0) await dorme(Math.min(9000, falta()));
+  if (g !== geracao || document.hidden) return;
+  tiraPagos();
+  if (temConta && anuncioDinheiro() && (e.t !== 'cobranca' || Date.now() - contaDesde >= contaLe())) { contaLida(); desenha(); }
 }
 // Embaixo da frase da mesa; com uma folha aberta, no alto da tela, por cima dela.
 function lugarDosPagos() {
@@ -1806,12 +1829,23 @@ function avisos() {
       const novo = !outro && chegouDepois();
       if (outro) h += `<div class="aviso"><p>Outro celular entrou com o nome ${esc(Sala.limpaNome(outro.nm))}. É a mesma pessoa?</p>${b('prim', 'outro-aparelho', `Devolver o lugar de ${esc(Sala.limpaNome(outro.nm))}`, esc(outro.id))}</div>`;
       else if (novo) h += `<div class="aviso"><p>${esc(novo.nome)} chegou com a partida andando.</p>${b('prim', 'da-lugar', `Dar o lugar de ${nm(novo.i)}${S.eq[novo.i].tipo === 'maquina' && !S.eq[novo.i].era ? ' (máquina)' : ''}`, esc(novo.id))}${b('liso', 'so-assiste', 'Deixar só assistindo', esc(novo.id))}</div>`;
-      else if (fora.length) h += `<div class="aviso"><p>${nm(fora[0])} está fora.</p>${b('claro', 'assume', `A máquina joga por ${nm(fora[0])}`, fora[0])}</div>`;
+      else if (fora.length) h += avisoDeFora(fora);
+    } else if (podeSeguirSem() && S.fase !== 'fim') {            // quem criou a sala saiu, e a mesa espera por alguém que não está
+      const fora = ausentes().filter(i => S.vivo[i] && (S.eq[i].tipo === 'gente' || S.eq[i].piloto) && (M.esperado(S) === i || devePara(i)));
+      if (fora.length) h += avisoDeFora(fora);
     }
   }
   const p = propostasParaMim()[0];
   if (p && !(ui.folha && ui.folha.t === 'negociar')) h += `<button type="button" class="aviso proposta" data-a="abre" data-x="negociar">${Arte.ficha(S.eq[p.de].peca, 26)}<span><b>${nm(p.de)}</b> fez uma proposta${modo === 'juntos' ? ` a <b>${nm(p.para)}</b>` : ''}.</span><em>Ver</em></button>`;
   return h;
+}
+// Quem está fora, e o botão para a mesa seguir sem a pessoa. É do criador da sala; se foi o criador que saiu, de quem guarda a mesa no lugar.
+const devePara = i => S.op.pix === 1 && S.dividas.some(d => d.de === i);
+const podeSeguirSem = () => modo === 'rede' && !!P && !!P.S && guardo() && (souDono || ausentes().includes(P.assentos.indexOf(P.h)));
+function avisoDeFora(fora) {
+  const d = fora.find(devePara), i = d === undefined ? fora[0] : d;
+  return d === undefined ? `<div class="aviso"><p>${nm(i)} está fora.</p>${b('claro', 'assume', `A máquina joga por ${nm(i)}`, i)}</div>`
+    : `<div class="aviso"><p>A partida espera ${nm(i)} voltar para pagar.</p>${b('claro', 'assume', `Seguir sem ${nm(i)}: a máquina joga e paga`, i)}</div>`;
 }
 // Este aparelho voltou, e quem ficou jogando ainda não apareceu: só a pessoa decide seguir da mesa que está aqui.
 function avisoDeEspera() {
@@ -2081,7 +2115,7 @@ function gCasa() {
   const temObra = meu && k.t === 'cidade' && M.grupoComObra(S, c), jaPode = meu && k.t === 'cidade' && S.fase === 'obras' && !passosDaObra(k.g, d).some(x => !x[0]);
   const prox = jaPode ? proximaObra(k.g, d, true) : null, custa = prox && !M.pode(S, d, prox, 'gente');
   const acoes = !meu || S.fase === 'fim' ? '' : (custa ? b('prim', 'sobe', `Construir ${esc(com('n', prox.casa))} por ${rs(CASAS[prox.casa].casa)}`, k.g) : '') + (temObra ? b('claro', 'desce', `Vender uma obra +${rs(M.valorVenda(c))}`, k.g) : '') + botaoHipoteca(c, d, 'b claro');
-  return { titulo: esc(casa0(c)), volta, corpo: `${passa}<article class="escritura${k.t === 'loja' ? ' loja' : k.t === 'empresa' ? ' loja emp' : ''}" style="--c:${cor};--t:${Arte.sobre(cor)}"><header>${k.t === 'loja' ? `<div class="loja-topo">${Arte.logoFancar(104)}<i>${esc(k.cidade)}</i></div>` : k.t === 'empresa' ? `<div class="loja-topo">${Arte.simbolo(c, 34)}<i>Empresa</i></div>` : `${Arte.simbolo(c, 34)}<i>${esc(tipoTxt(c))}</i>`}<h3>${esc(nomeCurto(c))}</h3>${foto(c)}</header><p class="de-quem"><b>${dono}</b>${S.hip[c] ? '<em>Hipotecada, não cobra</em>' : S.obra[c] ? `<span class="obras" role="img" aria-label="${obraTxt(S.obra[c])}">${Arte.casinha(S.obra[c], 17)}</span>` : ''}</p><table class="alugueis"><caption>Aluguel${M.multiplicador(S) > 1 ? ', já com o aumento da rodada' : ''}</caption><tbody>${tabela.map(([a, v, on]) => `<tr${on ? ' class="on"' : ''}><th scope="row">${a}${on ? '<span class="so-leitor">, vale agora</span>' : ''}</th><td>${v}</td></tr>`).join('')}</tbody></table><dl class="dados-casa">${extra.map(([a, v]) => `<div><dt>${a}</dt><dd>${v}</dd></div>`).join('')}</dl>${fotoDe(c) ? `<p class="credito">${esc(fotoDe(c).loja)}. Foto: ${esc(fotoDe(c).autor)}, ${licenca(fotoDe(c).lic)[0]}.</p>` : ''}</article>${obras}`,
+  return { titulo: esc(casa0(c)), volta, corpo: `${passa}<article class="escritura${k.t === 'loja' ? ' loja' : k.t === 'empresa' ? ' loja emp' : ''}" style="--c:${cor};--t:${Arte.sobre(cor)}"><header>${k.t === 'loja' ? `<div class="loja-topo">${Arte.logoFancar(104)}<i>${esc(k.cidade)}</i></div>` : k.t === 'empresa' ? `<div class="loja-topo">${Arte.simbolo(c, 34)}<i>Empresa</i></div>` : `${Arte.simbolo(c, 34)}<i>${esc(tipoTxt(c))}</i>`}<h3>${esc(nomeCurto(c))}</h3>${foto(c)}</header><p class="de-quem"><b>${dono}</b>${S.hip[c] ? '<em>Hipotecada, não cobra</em>' : S.obra[c] ? `<span class="obras" role="img" aria-label="${obraTxt(S.obra[c])}">${Arte.casinha(S.obra[c], 17)}</span>` : ''}</p><table class="alugueis"><caption>Aluguel${M.multiplicador(S) > 1 ? ', já com o aumento da rodada' : ''}</caption><tbody>${tabela.map(([a, v, on]) => `<tr${on ? ' class="on"' : ''}><th scope="row">${a}${on ? '<span class="so-leitor">, vale agora</span>' : ''}</th><td>${v}</td></tr>`).join('')}</tbody></table><dl class="dados-casa">${extra.map(([a, v]) => `<div><dt>${a}</dt><dd>${v}</dd></div>`).join('')}</dl>${fotoDe(c) ? `<p class="credito">${esc(fotoDe(c).loja)}. ${fotoDe(c).credito ? esc(maiuscula(fotoDe(c).credito)) : `Foto: ${esc(fotoDe(c).autor)}, ${licenca(fotoDe(c).lic)[0]}`}.</p>` : ''}</article>${obras}`,
     pe: acoes || (quero ? b('prim', 'quero', `Fazer uma proposta a ${nm(d)}`, c) : '') };
 }
 
@@ -2192,8 +2226,8 @@ function gRegras() {
   <h3>Modo criador</h3><p>É opcional, e fica junto das regras. Quem abre a partida é o administrador: antes de começar, toca em Ajustar a partida e escolhe o dinheiro e os imóveis de cada pessoa na largada, a sorte de cada uma, de 0,5 a 5,0, o aluguel, o dinheiro por volta, o dinheiro das casas e o ritmo. Só essa pessoa vê os ajustes, e quando a partida começa tudo trava. Em todos os celulares aparece que o modo está ligado.</p>
   <h3>Campeonato</h3><p>Quem vence leva a coroa e entra com ela na partida seguinte. Conta a partida entre duas pessoas ou mais, sem modo criador. No fim aparecem o placar de hoje e os recordes da família, e o botão Revanche começa outra com a mesma mesa. A coroa não dá dinheiro nem vantagem, e quem falta não perde nada.</p>
   <h3>Ver o tabuleiro</h3><p>O botão Ver o tabuleiro abre a mesa inteira em tela cheia. Arraste para girar, toque numa casa para chegar perto e toque de novo para abrir a ficha dela. Com dois dedos, aproxime, afaste e gire. Os botões de baixo fazem o mesmo.</p>
-  <h3>Cada um no seu celular</h3><p>Uma pessoa cria a sala e manda o código. Se alguém sair por mais de um minuto, a máquina joga no lugar até a pessoa voltar. A partida não para nem se quem criou a sala sair.</p>
-  ${Object.keys(FOTOS).length ? `<h3>Fotos das lojas, das empresas e dos lugares</h3><p>Cada loja da Fancar mostra uma loja da marca, com o letreiro. As empresas mostram uma loja, um restaurante ou a própria usina. As cidades mostram a rua ou o lugar de verdade. As fotos vêm do Wikimedia Commons, com licença livre. Obrigado a quem fotografou.</p><ul>${Object.values(FOTOS).map(f => `<li>${linkFora(`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.pag)}`, esc(f.loja))}, de ${esc(f.autor)}, licença ${linkFora(`https://creativecommons.org/${licenca(f.lic)[1]}/`, licenca(f.lic)[0])}</li>`).join('')}</ul><p>Foram recortadas e reduzidas, e em algumas as placas dos carros ou um trecho foram borrados. As versões recortadas seguem com a mesma licença. Os nomes e os letreiros são das marcas, que não têm ligação com o jogo.</p>` : ''}
+  <h3>Cada um no seu celular</h3><p>Uma pessoa cria a sala e manda o código. Se alguém sair por mais de um minuto, a máquina joga no lugar até a pessoa voltar. Só não paga aluguel a ninguém: essa conta espera a pessoa voltar e tocar em Pagar. A partida não para nem se quem criou a sala sair.</p>
+  ${Object.keys(FOTOS).length ? `<h3>Fotos das lojas, das empresas e dos lugares</h3><p>Cada loja da Fancar mostra uma loja da marca, com o letreiro. As empresas mostram uma loja, um restaurante ou a própria usina. As cidades mostram a rua ou o lugar de verdade. As fotos vêm do Wikimedia Commons, com licença livre, e três imagens a própria família mandou. Obrigado a quem fotografou.</p><ul>${Object.values(FOTOS).map(f => f.credito ? `<li>${esc(f.loja)}, ${esc(f.credito)}</li>` : `<li>${linkFora(`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.pag)}`, esc(f.loja))}, de ${esc(f.autor)}, licença ${linkFora(`https://creativecommons.org/${licenca(f.lic)[1]}/`, licenca(f.lic)[0])}</li>`).join('')}</ul><p>Foram recortadas e reduzidas, e em algumas as placas dos carros ou um trecho foram borrados. As versões recortadas das fotos do Commons seguem com a mesma licença. Os nomes e os letreiros são das marcas, que não têm ligação com o jogo.</p>` : ''}
   <p class="miudo">${SEM_LIGACAO} Tabuleiro, cartas, peças e valores foram feitos para a família. Os nomes de lugares e empresas aparecem só como referência, sem ligação com eles. Preços e aluguéis são inventados.</p></article>` };
 }
 
@@ -2441,7 +2475,7 @@ const TOQUES = {
   'so-assiste'(x) { soAssistem.add(x); desenha(); },
   'segue-daqui'() { if (voltando() && papel.espera.length) { papel.segue = 1; processa(); } },
   'usa-aqui'() { nome = Sala.limpaNome(guarda.le('nome')) || nome; const r = redeGuardada(); if (r) voltaParaRede(r); else vai('inicio'); },
-  assume(x) { if (mando()) trocaP(Sala.troca(P, meuId, +x, ausentes(), { agora: horaDaMesa() })); },
+  assume(x) { if (podeSeguirSem()) trocaP(Sala.troca(P, meuId, +x, ausentes(), { agora: horaDaMesa() })); },
   'outro-aparelho'(x) {
     const p = mando() && pares.find(q => q.id === x);
     if (!p) return;
@@ -2508,7 +2542,7 @@ const TOQUES = {
     ui.neg.r += +x; desenha();
     const el = $('#folha .din-txt'); if (el && ui.neg) el.textContent = dinTxt();      // com o dedo apertado a gaveta não é refeita: só o número anda
   },
-  'conta-vi'() { if (contas && S) { contas.itens = []; contas.falta = 0; contas.r = saldoAnotado(contas.eu); gravaContas(); } desenha(); },
+  'conta-vi'() { contaLida(); desenha(); },
   'cria-vi'() { if (S) { criaVisto = { s: S.semente, k: S.cn || 0 }; guarda.poe('cria', criaVisto); } desenha(); },
   'cria-quem'(x) { if (ui.cria) ui.cria.para = +x; desenha(); },
   'cria-din'(x) {
@@ -2629,6 +2663,7 @@ function some() {
 }
 document.addEventListener('visibilitychange', () => {
   pausaPalco(document.hidden);
+  tiraPagos(); contaDesde = 0;                                   // aviso de antes não espera a volta; e com a tela apagada ninguém leu nada
   if (document.hidden) { some(); if (T) semQuebrar(() => T.pausa(true)); return; }
   aVista = true;
   if (S && tela === 'jogo') { sincroniza(); if (modo !== 'rede') chegouEm = Date.now(); }        // o que passou na animação já passou: mostra a mesa como está

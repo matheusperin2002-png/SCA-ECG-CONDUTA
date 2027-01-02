@@ -143,6 +143,9 @@ const devedor = S => S.fase === 'divida' && S.dividas.length ? S.dividas[0].de :
 const criador = S => S.op.criador === 1 ? S.eq.findIndex(e => (e.era || e.tipo) === 'gente') : -1;
 // Nas partidas com S.op.pix, a pessoa só paga a outra quando toca em Pagar: a mesa espera na fase 'cobranca'. Máquina paga sozinha, e a conta com o banco continua automática.
 const naMao = (S, d) => S.op.pix === 1 && d.para >= 0 && S.eq[d.de].tipo === 'gente';
+// A conta de quem está fora espera a pessoa: o piloto, que só guarda o lugar de quem apagou a tela, não paga ninguém nem declara falência. Só faz isso a máquina que alguém
+// da mesa pôs de propósito no lugar (assumir sem mudo).
+const esperaPessoa = (S, i) => S.op.pix === 1 && S.dividas.some(d => d.de === i && (d.para >= 0 || alcance(S, i) < d.valor));
 const cabe = (S, d) => S.saldo[d.de] >= d.valor;
 const cobrada = S => S.dividas.find(d => naMao(S, d) && cabe(S, d));
 // O que a pessoa i paga com um toque só: todas as contas dela com os outros que o saldo cobre, na ordem. Vazio, se não há o que pagar agora.
@@ -336,6 +339,7 @@ function acerta(S, d) {
 // Paga o que der para pagar, de qualquer pessoa: quem tem saldo não fica preso atrás de quem não tem. O que a pessoa paga com a mão espera o toque dela.
 // Sobrando só dívida sem saldo, para em quem deve; sem dívida, a partida segue.
 function segue(S) {
+  for (const d of S.dividas) if (S.eq[d.de].piloto && esperaPessoa(S, d.de)) devolve(S.eq[d.de]);      // o piloto devolve o lugar, e a mesa espera a pessoa
   while (S.dividas.length) {
     if (S.fase === 'fim') return;
     const sozinha = S.dividas.find(x => cabe(S, x) && !naMao(S, x));
@@ -354,6 +358,7 @@ function segue(S) {
   proxima(S);
 }
 
+const devolve = e => { e.tipo = 'gente'; delete e.era; delete e.piloto; };
 // A rodada em curso passa a ser a última: todos jogam o mesmo número de vezes, e vence o maior patrimônio.
 function ultimaRodada(S) { if (!S.ultima) { S.ultima = true; ev(S, { t: 'ultima' }); } }
 function proxima(S) {
@@ -555,7 +560,7 @@ function pode(S, quem, a, origem, ctx = {}) {
     if (t === 'martelo') return !S.leilao || a.id !== S.leilao.id || a.lance !== S.leilao.lance ? VELHA : '';
     if (!inteiro(a.alvo, 0, quantos(S) - 1) || !S.vivo[a.alvo]) return 'Esse lugar não está em jogo.';
     const e = S.eq[a.alvo];
-    if (t === 'assumir') return e.tipo !== 'gente' && !(e.piloto && !a.mudo) ? 'Esse lugar já é da máquina.' : !(ctx.ausentes || []).includes(a.alvo) ? 'Essa pessoa está presente.' : '';
+    if (t === 'assumir') return e.tipo !== 'gente' && !(e.piloto && !a.mudo) ? 'Esse lugar já é da máquina.' : !(ctx.ausentes || []).includes(a.alvo) ? 'Essa pessoa está presente.' : a.mudo && esperaPessoa(S, a.alvo) ? 'Essa conta espera a pessoa.' : '';
     return e.era !== 'gente' ? 'Esse lugar não é de uma pessoa.' : !(ctx.presentes || []).includes(a.alvo) ? 'Essa pessoa não voltou.' : '';
   }
   if (origem !== 'gente' && origem !== 'maquina') return 'Origem desconhecida.';
@@ -725,8 +730,8 @@ const FAZ = {
     completa(S);
     if (comConta(S) || (S.fase === 'obras' && !grupoTodo(S, S.pos[S.vez]))) segue(S);
   },
-  assumir(S, _, a) { const e = S.eq[a.alvo]; e.tipo = 'maquina'; e.era = 'gente'; if (a.mudo) e.piloto = 1; else delete e.piloto; ev(S, { t: 'assume', q: a.alvo, mudo: a.mudo ? 1 : 0 }); if (S.fase === 'cobranca') segue(S); },      // a máquina paga sozinha o que a pessoa deixou por pagar
-  devolver(S, _, a) { const e = S.eq[a.alvo]; e.tipo = 'gente'; delete e.era; delete e.piloto; ev(S, { t: 'volta', q: a.alvo }); },
+  assumir(S, _, a) { const e = S.eq[a.alvo]; e.tipo = 'maquina'; e.era = 'gente'; if (a.mudo) e.piloto = 1; else delete e.piloto; ev(S, { t: 'assume', q: a.alvo, mudo: a.mudo ? 1 : 0 }); if (S.fase === 'cobranca') segue(S); },      // alguém tocou em seguir sem a pessoa: a máquina joga e paga no lugar dela
+  devolver(S, _, a) { devolve(S.eq[a.alvo]); ev(S, { t: 'volta', q: a.alvo }); },
 };
 const custoObras = (S, i, k) => TITULOS.reduce((v, c) => S.dono[c] !== i || !S.obra[c] ? v : v + (S.obra[c] === 5 ? k.v[1] : S.obra[c] * k.v[0]), 0);
 function proximaDe(pos, tipo) { for (let d = 1; d <= N; d++) if (CASAS[(pos + d) % N].t === tipo) return (pos + d) % N; return pos; }

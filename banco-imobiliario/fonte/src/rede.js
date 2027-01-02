@@ -385,9 +385,9 @@ const Sala = {
     return S === P.S ? P : { ...P, S };
   },
 
-  // O botão de quem criou a sala: a máquina assume o lugar de quem está fora.
+  // O botão de quem criou a sala: a máquina assume o lugar de quem está fora. Se quem criou também está fora, o botão é de quem guarda a mesa (Sala.mesa confere).
   troca(P, id, alvo, ausentes, ctx) {
-    if (!P || !P.S || id !== P.h) return P;
+    if (!P || !P.S || (id !== P.h && !ausentes.includes(P.assentos.indexOf(P.h)))) return P;
     return Sala.mesa(P, id, { t: 'assumir', alvo }, { ...ctx, ausentes });
   },
 

@@ -137,7 +137,8 @@ window.Banco = J => {
   function esperando() {
     const S = J.S, devem = S.eq.map((_, i) => i).filter(i => S.vivo[i] && M.aPagar(S, i).length), d = M.aPagar(S, devem[0])[0];
     const sub = devem.length > 1 ? 'Cada um paga no próprio celular.' : `${rs(total(M.aPagar(S, devem[0])))} ${M.aPagar(S, devem[0]).length > 1 ? 'no total' : d.para === J.eu && J.modo !== 'juntos' ? 'para você' : `para ${nm(d.para)}`}. ${esc(motivoDa(d))}.`;
-    return J.dito2(`Esperando ${junta(devem.map(nm))} pagar`, sub);
+    const fora = devem.filter(i => J.fora(i));
+    return J.dito2(`Esperando ${junta(devem.map(nm))} pagar`, sub + (fora.length ? ` ${junta(fora.map(nm))} ${fora.length > 1 ? 'estão' : 'está'} com o jogo fechado ou a tela apagada.` : ''));
   }
   // Quanto dá para juntar: com as obras, e com as hipotecas depois delas.
   function daParaJuntar(i) {
@@ -163,7 +164,7 @@ window.Banco = J => {
     if (J.modo !== 'juntos' && !J.possoJogar(J.eu) && S.dividas.some(x => x.de === J.eu)) return J.dito2('Falta o seu pagamento', 'Esperando a ligação com a mesa.');
     if (S.fase === 'cobranca') return esperando() + J.esperaMaquina();
     const x = S.dividas[0];
-    return J.dito2(`${nm(x.de)} precisa juntar ${rs(x.valor)}`, `Para pagar ${x.para >= 0 ? nm(x.para) : 'o banco'}.`) + J.esperaMaquina();
+    return J.dito2(`${nm(x.de)} precisa juntar ${rs(x.valor)}`, `Para pagar ${x.para >= 0 ? nm(x.para) : 'o banco'}.${J.fora(x.de) ? ` ${nm(x.de)} está com o jogo fechado ou a tela apagada.` : ''}`) + J.esperaMaquina();
   }
 
   // A gaveta de juntar dinheiro: o que dá para vender e hipotecar, com quanto entra em cada toque, e o botão Pagar assim que der.
