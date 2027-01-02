@@ -3,7 +3,7 @@
 'use strict';
 const TEMA = {
   nome: 'Banco Imobiliário Claude',
-  saldo: 1500, salario: 200, fianca: 50, minimoLeilao: 10, passoLeilao: 10,
+  saldo: 2000, salario: 200, fianca: 50, minimoLeilao: 10, passoLeilao: 10,
   /* Os valores que já mudaram. Cada partida guarda com qual tabela começou (S.op.tab; sem ele, a 1) e termina com ela. A 2 foi um rascunho que nunca valeu.
      cidade = quanto multiplica o aluguel de casas.json, do terreno ao hotel; lojas = aluguel com 1, 2, ... 8 lojas; vezes = quantas vezes os dados, nas empresas;
      casas = o que muda no tabuleiro; vale = quanto a máquina acha que vale uma loja (a primeira, e cada outra que já tem) e uma empresa;

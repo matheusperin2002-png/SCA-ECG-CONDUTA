@@ -13,7 +13,7 @@ O nome é só texto, com letra própria. Nada de logotipo, arte, peças, cartas,
 
 ## 2. Regras
 - **Tabela de valores** (`tabelas` em tema.js): cada partida guarda a sua em `S.op.tab` e termina com ela. Sem `tab`, vale a 1, a das partidas começadas até a versão 55: cidades de casas.json, Fancar 25 a 400, empresas 9 vezes, 4 casas de carta. A 3 é a de agora: aluguel de casas.json vezes 1,25 (terreno e 1 casinha), 1,15 (2) e 1,1 (de 3 ao hotel), arredondado para inteiro até 20, de 5 em 5 até 100 e de 10 em 10 acima; e a casa 34, que era de carta, é a **Vaquinha da família**: quem para nela recebe R$ 200. Lista inteira em VALORES.md.
-- 2 a 10 participantes, pessoa ou máquina. Saldo inicial R$ 1.500. Quem começa é sorteado; a ordem é a dos lugares.
+- 2 a 10 participantes, pessoa ou máquina. Saldo inicial R$ 2.000 (era 1.500 até a versão 62; ele pediu 2.000 por causa dos aluguéis maiores). Quem começa é sorteado; a ordem é a dos lugares.
 - **Vez:** joga dois dados, anda, resolve a casa. Dados iguais: joga de novo. Três iguais seguidas: vai para o Pátio sem andar. Resolvida a casa, a vez passa sozinha: não existe botão de encerrar, porque hipotecar, vender obra e negociar valem a qualquer hora. Construir é a exceção: só na parada (ver Obras).
 - **Partida:** R$ 200 ao passar ou parar.
 - **Propriedade sem dono:** comprar pelo preço ou mandar a leilão. Não comprar é sempre leilão.
