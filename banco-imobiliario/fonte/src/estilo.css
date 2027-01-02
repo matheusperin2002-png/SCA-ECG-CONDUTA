@@ -422,9 +422,9 @@ button.t-nome { min-height: 44px; }
 .pago-rs b { font-size: 31px; font-weight: 800; white-space: nowrap; }
 .pago-rs span { font-size: 16px; font-weight: 600; }
 .pago.entra { background: #e3f6ea; box-shadow: 0 2px 10px rgb(21 32 43 / .38), inset 0 0 0 3px #1f8a55; }
-.pago.entra b { color: #14683e; }
+.pago.entra:not(.pix) b { color: #14683e; }
 .pago.sai { background: #fdeceb; box-shadow: 0 2px 10px rgb(21 32 43 / .38), inset 0 0 0 3px #c0392b; }
-.pago.sai b { color: #a02a1e; }
+.pago.sai:not(.pix) b { color: #a02a1e; }
 .pago.falta { background: var(--amarelo); box-shadow: 0 2px 10px rgb(21 32 43 / .38), inset 0 0 0 2px var(--tinta); }
 @keyframes pago { from { transform: translateY(-10px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .pago { animation: none; } }

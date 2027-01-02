@@ -1,0 +1,58 @@
+
+/* ---------- o dinheiro na tela (banco.js) ---------- */
+/* o saldo contando: verde subindo, vermelho descendo */
+[data-saldo] { font-variant-numeric: tabular-nums; }
+.cartinha b.subindo { color: #0b6b3f; }
+.cartinha b.descendo { color: #a3211a; }
+.cartinha.vez b.descendo { color: #8f130d; }
+
+/* o aviso de Pix: sobe do painel, fica o tempo de ler */
+.pago { transform-origin: 50% 100%; }
+.pix { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 12px; padding: 11px 15px 10px 12px; border-radius: 16px; color: #fff; animation: pix-sobe .42s cubic-bezier(.16, .84, .32, 1.06); }
+.pago.pix.entra { background: #0c7044; box-shadow: 0 6px 22px rgb(4 50 29 / .5), inset 0 0 0 1.5px rgb(255 255 255 / .28); }
+.pago.pix.sai { background: #ad2018; box-shadow: 0 6px 22px rgb(70 10 6 / .5), inset 0 0 0 1.5px rgb(255 255 255 / .28); }
+.pix-ic { grid-row: 1; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; }
+.pix.entra .pix-ic { color: #0c7044; }
+.pix.sai .pix-ic { color: #ad2018; }
+.pix-v { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 12px; line-height: 1.1; }
+.pix-v span { font-size: 19px; font-weight: 700; }
+.pago.pix .pix-v b { color: #fff; font-size: 33px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pix-de { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; margin-top: 5px; font-size: 16px; line-height: 1.22; }
+.pix-de b { display: block; font-size: 17px; }
+.pix-de .peca { border-radius: 50%; box-shadow: 0 0 0 2px #fff; }
+.pix-saldo { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 18px; margin-top: 6px; padding-top: 6px; border-top: 1px solid rgb(255 255 255 / .34); font-size: 16px; }
+.pix-saldo b { font-size: 21px; font-weight: 800; }
+/* dois seguidos: o de cima fica só com o essencial */
+.pix:not(:last-child) .pix-saldo { display: none; }
+.pix:not(:last-child) { padding-block: 7px; }
+.pix:not(:last-child) .pix-ic { width: 34px; height: 34px; }
+.pix:not(:last-child) .pix-ic svg { width: 21px; height: 21px; }
+.pago.pix:not(:last-child) .pix-v b { font-size: 24px; }
+@keyframes pix-sobe { from { transform: translateY(var(--sobe, 160px)) scale(.9); opacity: 0; } 40% { opacity: 1; } }
+
+/* a hora de pagar: a tela escurece em volta e só o botão Pagar responde */
+.cobra { display: grid; justify-items: center; gap: 1px; padding: 9px 14px 10px; border-radius: 12px; background: var(--papel); text-align: center; line-height: 1.2; }
+.cobra > span { font-size: 16px; color: var(--tinta2); font-weight: 600; }
+.cobra > b { font-size: 33px; font-weight: 800; line-height: 1.12; font-variant-numeric: tabular-nums; }
+.cobra > em { display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 17px; font-weight: 700; }
+.cobra.sem { box-shadow: inset 0 0 0 2px var(--vermelho); }
+.cobra.sem > b { font-size: 26px; color: var(--vermelho); }
+.cobra .junta { display: block; width: 100%; height: 10px; margin-top: 6px; border-radius: 5px; background: #e6ddb4; overflow: hidden; }
+.cobra .junta i { display: block; height: 100%; border-radius: 5px; background: var(--verde); transition: width .5s ease-out; }
+.b.pagar { min-height: 60px; background: #0c7044; color: #fff; font-size: 20px; font-weight: 800; box-shadow: inset 0 0 0 2px #0c7044, inset 0 0 0 4px #fff; }
+.b.pagar.chama { animation: chama .42s ease-in-out; }
+.tranca-txt { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 15px; color: var(--tinta2); }
+@keyframes chama { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+#jogo.tranca #pe button { opacity: .36; }
+#jogo.tranca #tab::after { content: ""; position: absolute; inset: 0; background: rgb(21 32 43 / .3); pointer-events: none; }
+
+/* sem dinheiro: as três saídas, com quanto cada uma dá */
+.saidas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.saida { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 78px; padding: 7px 5px; border-radius: 10px; background: var(--papel); color: var(--azul); text-align: center; line-height: 1.12; box-shadow: inset 0 0 0 2px var(--azul); }
+.saida b { font-size: 15.5px; font-weight: 800; }
+.saida span { font-size: 14px; color: var(--tinta2); }
+.saida svg { display: inline-block; }
+.saida:disabled { opacity: .45; }
+.saida:active:not(:disabled) { filter: brightness(.9); }
+.vende { display: grid; gap: 6px; padding: 9px 12px 11px; }
+.vende + .vende { border-top: 1px solid var(--linha); }

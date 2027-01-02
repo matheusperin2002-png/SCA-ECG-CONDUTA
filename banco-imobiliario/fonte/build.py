@@ -15,7 +15,7 @@ import base64, hashlib, json, os, re, shutil, subprocess, sys
 D = os.path.dirname(os.path.abspath(__file__))
 SAIDA = os.path.join(D, 'dist')
 NM = os.path.join(D, 'node_modules')
-PROPRIOS = ['tema.js', 'motor.js', 'robo.js', 'rede.js', 'fotos.js', 'arte.js', 'mesa.js', 'jogo.js']
+PROPRIOS = ['tema.js', 'motor.js', 'robo.js', 'rede.js', 'fotos.js', 'arte.js', 'mesa.js', 'banco.js', 'jogo.js']
 
 def le(*p):
     with open(os.path.join(*p), encoding='utf-8') as f:
@@ -31,7 +31,7 @@ for n in PROPRIOS:
         sys.exit(f'PAROU: {n} com erro\n{r.stderr}')
 
 fontes = {n: le(D, 'src', n) for n in PROPRIOS}
-pagina, estilo = le(D, 'src', 'index.html'), le(D, 'src', 'estilo.css')
+pagina, estilo = le(D, 'src', 'index.html'), le(D, 'src', 'estilo.css') + le(D, 'src', 'banco.css')
 marca = hashlib.sha256((json.dumps(fontes, sort_keys=True) + pagina + estilo).encode()).hexdigest()[:12]
 arq_v = os.path.join(D, 'versao.txt')
 versao, antes = (le(arq_v).split() + ['', ''])[:2] if os.path.exists(arq_v) else ('0', '')

@@ -438,9 +438,9 @@ button.t-nome { min-height: 44px; }
 .pago-rs b { font-size: 31px; font-weight: 800; white-space: nowrap; }
 .pago-rs span { font-size: 16px; font-weight: 600; }
 .pago.entra { background: #e3f6ea; box-shadow: 0 2px 10px rgb(21 32 43 / .38), inset 0 0 0 3px #1f8a55; }
-.pago.entra b { color: #14683e; }
+.pago.entra:not(.pix) b { color: #14683e; }
 .pago.sai { background: #fdeceb; box-shadow: 0 2px 10px rgb(21 32 43 / .38), inset 0 0 0 3px #c0392b; }
-.pago.sai b { color: #a02a1e; }
+.pago.sai:not(.pix) b { color: #a02a1e; }
 .pago.falta { background: var(--amarelo); box-shadow: 0 2px 10px rgb(21 32 43 / .38), inset 0 0 0 2px var(--tinta); }
 @keyframes pago { from { transform: translateY(-10px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .pago { animation: none; } }
@@ -487,6 +487,64 @@ button.t-nome { min-height: 44px; }
   .gaveta { border-radius: 16px; margin-bottom: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ---------- o dinheiro na tela (banco.js) ---------- */
+/* o saldo contando: verde subindo, vermelho descendo */
+[data-saldo] { font-variant-numeric: tabular-nums; }
+.cartinha b.subindo { color: #0b6b3f; }
+.cartinha b.descendo { color: #a3211a; }
+.cartinha.vez b.descendo { color: #8f130d; }
+
+/* o aviso de Pix: sobe do painel, fica o tempo de ler */
+.pago { transform-origin: 50% 100%; }
+.pix { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 12px; padding: 11px 15px 10px 12px; border-radius: 16px; color: #fff; animation: pix-sobe .42s cubic-bezier(.16, .84, .32, 1.06); }
+.pago.pix.entra { background: #0c7044; box-shadow: 0 6px 22px rgb(4 50 29 / .5), inset 0 0 0 1.5px rgb(255 255 255 / .28); }
+.pago.pix.sai { background: #ad2018; box-shadow: 0 6px 22px rgb(70 10 6 / .5), inset 0 0 0 1.5px rgb(255 255 255 / .28); }
+.pix-ic { grid-row: 1; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; }
+.pix.entra .pix-ic { color: #0c7044; }
+.pix.sai .pix-ic { color: #ad2018; }
+.pix-v { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 12px; line-height: 1.1; }
+.pix-v span { font-size: 19px; font-weight: 700; }
+.pago.pix .pix-v b { color: #fff; font-size: 33px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pix-de { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; margin-top: 5px; font-size: 16px; line-height: 1.22; }
+.pix-de b { display: block; font-size: 17px; }
+.pix-de .peca { border-radius: 50%; box-shadow: 0 0 0 2px #fff; }
+.pix-saldo { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 18px; margin-top: 6px; padding-top: 6px; border-top: 1px solid rgb(255 255 255 / .34); font-size: 16px; }
+.pix-saldo b { font-size: 21px; font-weight: 800; }
+/* dois seguidos: o de cima fica só com o essencial */
+.pix:not(:last-child) .pix-saldo { display: none; }
+.pix:not(:last-child) { padding-block: 7px; }
+.pix:not(:last-child) .pix-ic { width: 34px; height: 34px; }
+.pix:not(:last-child) .pix-ic svg { width: 21px; height: 21px; }
+.pago.pix:not(:last-child) .pix-v b { font-size: 24px; }
+@keyframes pix-sobe { from { transform: translateY(var(--sobe, 160px)) scale(.9); opacity: 0; } 40% { opacity: 1; } }
+
+/* a hora de pagar: a tela escurece em volta e só o botão Pagar responde */
+.cobra { display: grid; justify-items: center; gap: 1px; padding: 9px 14px 10px; border-radius: 12px; background: var(--papel); text-align: center; line-height: 1.2; }
+.cobra > span { font-size: 16px; color: var(--tinta2); font-weight: 600; }
+.cobra > b { font-size: 33px; font-weight: 800; line-height: 1.12; font-variant-numeric: tabular-nums; }
+.cobra > em { display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 17px; font-weight: 700; }
+.cobra.sem { box-shadow: inset 0 0 0 2px var(--vermelho); }
+.cobra.sem > b { font-size: 26px; color: var(--vermelho); }
+.cobra .junta { display: block; width: 100%; height: 10px; margin-top: 6px; border-radius: 5px; background: #e6ddb4; overflow: hidden; }
+.cobra .junta i { display: block; height: 100%; border-radius: 5px; background: var(--verde); transition: width .5s ease-out; }
+.b.pagar { min-height: 60px; background: #0c7044; color: #fff; font-size: 20px; font-weight: 800; box-shadow: inset 0 0 0 2px #0c7044, inset 0 0 0 4px #fff; }
+.b.pagar.chama { animation: chama .42s ease-in-out; }
+.tranca-txt { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 15px; color: var(--tinta2); }
+@keyframes chama { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+#jogo.tranca #pe button { opacity: .36; }
+#jogo.tranca #tab::after { content: ""; position: absolute; inset: 0; background: rgb(21 32 43 / .3); pointer-events: none; }
+
+/* sem dinheiro: as três saídas, com quanto cada uma dá */
+.saidas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.saida { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 78px; padding: 7px 5px; border-radius: 10px; background: var(--papel); color: var(--azul); text-align: center; line-height: 1.12; box-shadow: inset 0 0 0 2px var(--azul); }
+.saida b { font-size: 15.5px; font-weight: 800; }
+.saida span { font-size: 14px; color: var(--tinta2); }
+.saida svg { display: inline-block; }
+.saida:disabled { opacity: .45; }
+.saida:active:not(:disabled) { filter: brightness(.9); }
+.vende { display: grid; gap: 6px; padding: 9px 12px 11px; }
+.vende + .vende { border-top: 1px solid var(--linha); }
 </style>
 </head>
 <body data-tela="abrindo">
@@ -514,7 +572,7 @@ button.t-nome { min-height: 44px; }
   var deFora = /_AutofillCallbackHandler|webkit\.messageHandlers|__gCrWeb|gCrWeb|instantSearchSDK|zaloJSV2|ceCurrentVideo|_pcmBridge|fbNavigation|WeixinJSBridge/;
   function doJogo(e, onde) {
     if (deFora.test(e.message || '')) return false;
-    if (/(jogo|motor|robo|rede|arte|tema|mqtt(\.min)?)\.js/.test(onde)) return true;
+    if (/(jogo|banco|motor|robo|rede|arte|tema|mqtt(\.min)?)\.js/.test(onde)) return true;
     return !!e.filename && e.filename.split(/[?#]/)[0] === location.href.split(/[?#]/)[0] && (e.lineno || 0) > 20;
   }
   function mostra() {
@@ -550,11 +608,11 @@ button.t-nome { min-height: 44px; }
     var r = e.reason, onde = String(r && r.stack || '');
     if (!(r instanceof Error) || deFora.test(onde + r.message)) return;
     if (/mesa\.js|three(\.min)?\.js/.test(onde)) { if (window.DONOS_MESA_FALHOU) window.DONOS_MESA_FALHOU(); return; }
-    if (/(jogo|motor|robo|rede|arte|tema)\.js/.test(onde)) mostra();
+    if (/(jogo|banco|motor|robo|rede|arte|tema)\.js/.test(onde)) mostra();
   });
 })();
 </script>
-<script>window.DONOS_CONFIG = {"rede": true, "versao": 72, "enderecoPublico": ""};</script>
+<script>window.DONOS_CONFIG = {"rede": true, "versao": 75, "enderecoPublico": ""};</script>
 <script>
 /**
  * @license
@@ -921,7 +979,14 @@ const devedor = S => S.fase === 'divida' && S.dividas.length ? S.dividas[0].de :
    1 = partida começada na versão 52, em que essa pessoa ainda podia dar e tirar durante o jogo, à vista de todos: segue assim até o fim dela.
    Só para essas, criador(S) diz de quem é o botão (a primeira pessoa da lista); -1: ninguém mexe. */
 const criador = S => S.op.criador === 1 ? S.eq.findIndex(e => (e.era || e.tipo) === 'gente') : -1;
-const esperado = S => S.fase === 'fim' || S.fase === 'leilao' ? -1 : S.fase === 'divida' ? S.dividas[0].de : S.vez;
+// Nas partidas com S.op.pix, a pessoa só paga a outra quando toca em Pagar: a mesa espera na fase 'cobranca'. Máquina paga sozinha, e a conta com o banco continua automática.
+const naMao = (S, d) => S.op.pix === 1 && d.para >= 0 && S.eq[d.de].tipo === 'gente';
+const cabe = (S, d) => S.saldo[d.de] >= d.valor;
+const cobrada = S => S.dividas.find(d => naMao(S, d) && cabe(S, d));
+// O que a pessoa i paga com um toque só: todas as contas dela com os outros que o saldo cobre, na ordem. Vazio, se não há o que pagar agora.
+function aPagar(S, i) { let r = S.saldo[i]; return S.fase !== 'cobranca' ? [] : S.dividas.filter(d => d.de === i && d.para >= 0 && r >= d.valor && (r -= d.valor, true)); }
+const comConta = S => S.fase === 'divida' || S.fase === 'cobranca';
+const esperado = S => S.fase === 'fim' || S.fase === 'leilao' ? -1 : S.fase === 'divida' ? S.dividas[0].de : S.fase === 'cobranca' ? cobrada(S).de : S.vez;
 const restante = S => S.op.fim === 'tempo' ? Math.max(0, S.op.minutos * 60000 - S.jogado) : null;
 
 /* ---------- partida nova ---------- */
@@ -1031,7 +1096,7 @@ function nova(o) {
     fim: o.op && o.op.fim === 'tempo' ? 'tempo' : 'ultimo',
     minutos: o.op && inteiro(o.op.minutos, 5, 600) ? o.op.minutos : 60,
     nivel: o.op && inteiro(o.op.nivel, 0, 2) ? o.op.nivel : 1,
-    juntos: !!(o.op && o.op.juntos), ...(tab > 1 ? { tab } : {}),
+    juntos: !!(o.op && o.op.juntos), ...(tab > 1 ? { tab } : {}), ...(tab > 3 ? { pix: 1 } : {}),      // pix: quem deve a outra pessoa toca em Pagar
     ...(antes.criador ? ajustes(veio === tab ? antes : muda(antes, veio, tab), n) : {}),             // sem ele, a partida é igual à de sempre, até na forma
   };
   const zeros = () => Array(n).fill(0);
@@ -1070,29 +1135,31 @@ const MAX_CRIA = 60, MAX_DINHEIRO = 10000;
 function mexeu(S, e) { ev(S, e); S.cria = (S.cria || []).concat({ ...e, rod: S.rod, k: S.cn = (S.cn || 0) + 1 }).slice(-MAX_CRIA); }
 function deve(S, de, para, valor, por, c) { S.dividas.push({ id: ++S.nd, de, para, valor, por, ...(c === undefined ? {} : { c }) }); }
 
-// Paga o que der para pagar, de qualquer pessoa: quem tem saldo não fica preso atrás de quem não tem. Sobrando dívida, para em quem deve;
-// sem dívida, a partida segue.
+function acerta(S, d) {
+  S.dividas.splice(S.dividas.indexOf(d), 1);
+  S.saldo[d.de] -= d.valor;
+  if (d.para >= 0) S.saldo[d.para] += d.valor;
+  else if (S.pote !== undefined && (d.por === 'imposto' || d.por === 'carta')) S.pote += d.valor;      // espera quem parar no Feriado
+  if (d.por === 'aluguel') {
+    S.est.pag[d.de] += d.valor; S.est.rec[d.para] += d.valor;
+    if (!S.est.maior || d.valor > S.est.maior.v) S.est.maior = { v: d.valor, de: d.de, para: d.para, c: d.c };
+  }
+  ev(S, { t: 'paga', q: d.de, para: d.para, v: d.valor, por: d.por, ...(d.c === undefined ? {} : { c: d.c }) });
+}
+// Paga o que der para pagar, de qualquer pessoa: quem tem saldo não fica preso atrás de quem não tem. O que a pessoa paga com a mão espera o toque dela.
+// Sobrando só dívida sem saldo, para em quem deve; sem dívida, a partida segue.
 function segue(S) {
   while (S.dividas.length) {
     if (S.fase === 'fim') return;
-    const k = S.dividas.findIndex(x => S.saldo[x.de] >= x.valor), d = S.dividas[Math.max(0, k)];
-    if (k < 0) {
-      if (S.dv !== d.id || S.fase !== 'divida') {
-        S.dv = d.id;
-        decide(S, 'divida');
-        ev(S, { t: 'divida', q: d.de, para: d.para, v: d.valor });
-      }
-      return;
+    const sozinha = S.dividas.find(x => cabe(S, x) && !naMao(S, x));
+    if (sozinha) { acerta(S, sozinha); continue; }
+    const toque = cobrada(S), d = toque || S.dividas[0], fase = toque ? 'cobranca' : 'divida';
+    if (S.dv !== d.id || S.fase !== fase) {
+      S.dv = d.id;
+      decide(S, fase);
+      ev(S, { t: fase, q: d.de, para: d.para, v: d.valor, ...(toque ? { por: d.por, ...(d.c === undefined ? {} : { c: d.c }) } : {}) });
     }
-    S.dividas.splice(k, 1);
-    S.saldo[d.de] -= d.valor;
-    if (d.para >= 0) S.saldo[d.para] += d.valor;
-    else if (S.pote !== undefined && (d.por === 'imposto' || d.por === 'carta')) S.pote += d.valor;      // espera quem parar no Feriado
-    if (d.por === 'aluguel') {
-      S.est.pag[d.de] += d.valor; S.est.rec[d.para] += d.valor;
-      if (!S.est.maior || d.valor > S.est.maior.v) S.est.maior = { v: d.valor, de: d.de, para: d.para, c: d.c };
-    }
-    ev(S, { t: 'paga', q: d.de, para: d.para, v: d.valor, por: d.por, ...(d.c === undefined ? {} : { c: d.c }) });
+    return;
   }
   if (S.fase === 'fim') return;
   if (S.cont) { const n = S.cont.n; S.cont = null; if (S.vivo[S.vez]) return anda(S, n); }
@@ -1230,7 +1297,7 @@ function quebra(S, i, para, porque = 0) {
   if (!S.eq.some((e, k) => S.vivo[k] && (e.tipo === 'gente' || e.era === 'gente'))) return acaba(S, 'maquinas');
   completa(S);                                                   // só se a partida continua: no fim, o prêmio não muda nada e atrasaria o resultado
   if (l) return confereLeilao(S);
-  if (S.fase === 'divida' || i === S.vez) segue(S);
+  if (comConta(S) || i === S.vez) segue(S);
 }
 
 /* ---------- negociação ---------- */
@@ -1244,8 +1311,8 @@ function lado(x) {                                               // só deixa pa
   return { c: c.slice().sort((a, b) => a - b), r, p };
 }
 const nada = l => !l.c.length && !l.r && !l.p;
-// '' se a troca ainda é possível; senão, o motivo.
-function trocaVale(S, p) {
+// '' se a troca ainda é possível; senão, o motivo. paraFicar: a proposta de quem ainda vai tocar em Pagar não cai por isso; só não pode ser aceita antes.
+function trocaVale(S, p, paraFicar) {
   if (!S.vivo[p.de] || !S.vivo[p.para]) return 'Uma das pessoas já saiu da partida.';
   for (const [l, i, j] of [[p.da, p.de, p.para], [p.quer, p.para, p.de]]) {
     const outro = l === p.da ? p.quer : p.da;
@@ -1255,7 +1322,7 @@ function trocaVale(S, p) {
     }
     if (l.p > S.passes[i]) return 'Falta a carta de liberação.';
     if (l.r > livre(S, i)) return `${S.eq[i].nome} não tem ${rs(l.r)} livres.`;
-    if (devendo(S, i) && l.r > outro.r) return `${S.eq[i].nome} precisa acertar uma dívida antes.`;
+    if (devendo(S, i) && l.r > outro.r && !(paraFicar && S.fase === 'cobranca')) return `${S.eq[i].nome} precisa acertar uma dívida antes.`;
   }
   return '';
 }
@@ -1315,6 +1382,7 @@ function pode(S, quem, a, origem, ctx = {}) {
     return '';
   }
   if (t === 'falir') return S.fase !== 'divida' || S.dividas[0].de !== quem || a.tk !== S.tk ? VELHA : '';
+  if (t === 'quitar') return !aPagar(S, quem).some(d => d.id === a.id) ? VELHA : '';      // o número da conta, que não se repete: o segundo toque não acha mais o que pagar
   if (t === 'desistir') return '';
 
   if (t === 'construir' || t === 'vender' || t === 'hipotecar' || t === 'resgatar') {
@@ -1419,8 +1487,8 @@ const FAZ = {
   },
   construir(S, i, a) { S.saldo[i] -= CASAS[a.casa].casa; S.obra[a.casa]++; ev(S, { t: 'constroi', q: i, c: a.casa, nv: S.obra[a.casa], v: CASAS[a.casa].casa }); if (grupoDe(a.casa).every(c => S.obra[c] === 5)) segue(S); },
   seguir(S) { segue(S); },
-  vender(S, i, a) { S.obra[a.casa]--; S.saldo[i] += valorVenda(a.casa); ev(S, { t: 'desfaz', q: i, c: a.casa, nv: S.obra[a.casa], v: valorVenda(a.casa) }); if (S.fase === 'divida') segue(S); },
-  hipotecar(S, i, a) { S.hip[a.casa] = 1; S.saldo[i] += valorHipoteca(a.casa); ev(S, { t: 'hipoteca', q: i, c: a.casa, v: valorHipoteca(a.casa) }); if (S.fase === 'divida') segue(S); },
+  vender(S, i, a) { S.obra[a.casa]--; S.saldo[i] += valorVenda(a.casa); ev(S, { t: 'desfaz', q: i, c: a.casa, nv: S.obra[a.casa], v: valorVenda(a.casa) }); if (comConta(S)) segue(S); },
+  hipotecar(S, i, a) { S.hip[a.casa] = 1; S.saldo[i] += valorHipoteca(a.casa); ev(S, { t: 'hipoteca', q: i, c: a.casa, v: valorHipoteca(a.casa) }); if (comConta(S)) segue(S); },
   resgatar(S, i, a) { S.hip[a.casa] = 0; S.saldo[i] -= valorResgate(a.casa); ev(S, { t: 'resgata', q: i, c: a.casa, v: valorResgate(a.casa) }); },
   lance(S, i, a) { S.leilao.lance = a.valor; S.leilao.de = i; ev(S, { t: 'lance', q: i, v: a.valor, c: S.leilao.casa }); confereLeilao(S); },
   sair(S, i) { S.leilao.dentro = S.leilao.dentro.filter(x => x !== i); ev(S, { t: 'saiLeilao', q: i }); confereLeilao(S); },
@@ -1442,16 +1510,17 @@ const FAZ = {
     S.prop = S.prop.filter(x => x !== p);
     ev(S, { t: 'troca', de: p.de, para: p.para, da: p.da, quer: p.quer });
     completa(S);
-    if (S.fase === 'divida') segue(S);
+    if (comConta(S)) segue(S);
   },
   recusar(S, i, a) { tiraProposta(S, S.prop.find(x => x.id === a.id), 'recusou'); },
   retirar(S, i, a) { tiraProposta(S, S.prop.find(x => x.id === a.id), 'retirou'); },
+  quitar(S, i) { for (const d of aPagar(S, i)) acerta(S, d); segue(S); },
   falir(S, i) { quebra(S, i, S.dividas[0].para); },
   desistir(S, i) { const d = S.dividas.find(x => x.de === i); quebra(S, i, d ? d.para : -1, 1); },
   daDinheiro(S, i, a) {
     S.saldo[a.para] += a.valor;
     mexeu(S, { t: 'criaRs', q: i, para: a.para, v: Math.abs(a.valor), tira: a.valor < 0 ? 1 : 0 });
-    if (S.fase === 'divida') segue(S);
+    if (comConta(S)) segue(S);
   },
   // A cidade só tem obra com as três na mesma mão: mudou o dono de uma, as obras das três voltam ao banco pelo preço de venda.
   daImovel(S, i, a) {
@@ -1463,9 +1532,9 @@ const FAZ = {
     if (a.para < 0) S.hip[c] = 0;
     mexeu(S, { t: 'criaCasa', q: i, c, de, para: a.para, v });
     completa(S);
-    if (S.fase === 'divida' || (S.fase === 'obras' && !grupoTodo(S, S.pos[S.vez]))) segue(S);
+    if (comConta(S) || (S.fase === 'obras' && !grupoTodo(S, S.pos[S.vez]))) segue(S);
   },
-  assumir(S, _, a) { const e = S.eq[a.alvo]; e.tipo = 'maquina'; e.era = 'gente'; if (a.mudo) e.piloto = 1; else delete e.piloto; ev(S, { t: 'assume', q: a.alvo, mudo: a.mudo ? 1 : 0 }); },
+  assumir(S, _, a) { const e = S.eq[a.alvo]; e.tipo = 'maquina'; e.era = 'gente'; if (a.mudo) e.piloto = 1; else delete e.piloto; ev(S, { t: 'assume', q: a.alvo, mudo: a.mudo ? 1 : 0 }); if (S.fase === 'cobranca') segue(S); },      // a máquina paga sozinha o que a pessoa deixou por pagar
   devolver(S, _, a) { const e = S.eq[a.alvo]; e.tipo = 'gente'; delete e.era; delete e.piloto; ev(S, { t: 'volta', q: a.alvo }); },
 };
 const custoObras = (S, i, k) => TITULOS.reduce((v, c) => S.dono[c] !== i || !S.obra[c] ? v : v + (S.obra[c] === 5 ? k.v[1] : S.obra[c] * k.v[0]), 0);
@@ -1484,7 +1553,7 @@ function tenta(S, quem, a, origem, ctx = {}) {
     if (X.op.fim === 'tempo' && !X.ultima && X.jogado >= X.op.minutos * 60000) { X.ultima = true; ev(X, { t: 'ultima' }); }
   }
   FAZ[a.t](X, quem, a, ctx);
-  if (X.fase !== 'fim') for (const p of X.prop.slice()) if (trocaVale(X, p)) tiraProposta(X, p, 'caiu');
+  if (X.fase !== 'fim') for (const p of X.prop.slice()) if (trocaVale(X, p, true)) tiraProposta(X, p, 'caiu');
   return { S: X, erro: '' };
 }
 
@@ -1512,7 +1581,7 @@ const evento = n => e => {
   if (['compra', 'arremata', 'vaga', 'leilao', 'semLance', 'semAluguel', 'obras', 'constroi', 'desfaz', 'hipoteca', 'resgata', 'ganhou', 'criaCasa'].includes(e.t) && e.c === undefined) return false;
   if (e.em !== undefined && !(e.t === 'salario' && e.em === 1)) return false;
   if (e.t === 'ganha' && (e.por === 'cidade' ? !inteiro(e.g, 0, GRUPOS.length - 1) || !inteiro(e.q, 0, n - 1) : e.g !== undefined)) return false;
-  return !(['paga'].includes(e.t) && ['imposto', 'aluguel'].includes(e.por) && e.c === undefined);
+  return !(['paga', 'cobranca'].includes(e.t) && ['imposto', 'aluguel'].includes(e.por) && e.c === undefined);
 };
 // Confere com o tabuleiro da própria mesa, e deixa em uso o que estava: uma mesa que chega pela rede não mexe na que está na tela.
 function valido(S) {
@@ -1527,7 +1596,7 @@ function formaCerta(S) {
     const lugar = i => inteiro(i, 0, n - 1);
     if (!S.eq.every(e => e && typeof e.nome === 'string' && e.nome.length <= 40 && (e.tipo === 'gente' || e.tipo === 'maquina') && inteiro(e.cor, 0, PECAS - 1) && inteiro(e.peca, 0, PECAS - 1))) return false;
     if (!S.op || !['classica', 'rapida'].includes(S.op.regra) || !['ultimo', 'tempo'].includes(S.op.fim) || !inteiro(S.op.minutos, 5, 600) || !inteiro(S.op.nivel, 0, 2)) return false;
-    if (![undefined, 1, 2].includes(S.op.criador) || !tabelaCerta(S.op.tab) || !ajustesCertos(S.op, n)) return false;
+    if (![undefined, 1].includes(S.op.pix) || ![undefined, 1, 2].includes(S.op.criador) || !tabelaCerta(S.op.tab) || !ajustesCertos(S.op, n)) return false;
     if (S.cria !== undefined && !(S.op.criador === 1 && Array.isArray(S.cria) && S.cria.length <= MAX_CRIA && inteiro(S.cn, 0, 1e9) && S.cria.every(e => e && ['criaRs', 'criaCasa'].includes(e.t) && lugar(e.q) && inteiro(e.rod, 1, 1e6) && inteiro(e.k, 1, 1e9) && inteiro(e.para, e.t === 'criaRs' ? 0 : -1, n - 1) && inteiro(e.v, 0, 1e9) && evento(n)(e)))) return false;
     if (!lista(S.saldo, n, x => inteiro(x, 0, 1e9)) || !lista(S.pos, n, x => inteiro(x, 0, N - 1)) || !lista(S.preso, n, x => inteiro(x, 0, 3)) || !lista(S.passes, n, x => inteiro(x, 0, 999)) || !lista(S.vivo, n, x => typeof x === 'boolean')) return false;
     if (!lista(S.dono, N, x => inteiro(x, -1, n - 1)) || !lista(S.obra, N, x => inteiro(x, 0, 5)) || !lista(S.hip, N, x => x === 0 || x === 1)) return false;
@@ -1538,17 +1607,18 @@ function formaCerta(S) {
     if (!S.preso.every((x, i) => !x || (S.vivo[i] && S.pos[i] === T.patio))) return false;
     if (tabela(S).visita ? !lista(S.foi, n, x => x === 0 || x === 1) || S.preso.some((x, i) => x && !S.foi[i]) : S.foi !== undefined) return false;
     if (![S.nl, S.np, S.nd, S.dv].every(x => inteiro(x, 0, 1e9)) || ![0, 1, 2].includes(S.duplas) || typeof S.rep !== 'boolean' || typeof S.ultima !== 'boolean' || !inteiro(S.soma, 0, 12)) return false;
-    if (S.fase !== 'fim' && (vivos(S) < 2 || (!S.vivo[S.vez] && !['leilao', 'divida'].includes(S.fase)))) return false;      // no leilão e na dívida dos outros, quem está na vez pode ter saído
+    if (S.fase !== 'fim' && (vivos(S) < 2 || (!S.vivo[S.vez] && !['leilao', 'divida', 'cobranca'].includes(S.fase)))) return false;      // no leilão e na dívida dos outros, quem está na vez pode ter saído
     if (S.fase === 'obras' && CASAS[S.pos[S.vez]].t !== 'cidade') return false;
     if (S.fase === 'comprar' && (!CASAS[S.pos[S.vez]].preco || S.dono[S.pos[S.vez]] !== -1)) return false;
     if (!Array.isArray(S.saiu) || !S.saiu.every(lugar) || !Array.isArray(S.monte) || !S.monte.every(x => tem(CARTAS, x)) || !S.monte.length || !inteiro(S.mi, 0, S.monte.length)) return false;
     if (!lugar(S.ini) || !lugar(S.vez) || !inteiro(S.rod, 1, 1e6) || !inteiro(S.tn, 1, 1e8) || !inteiro(S.tk, 1, 1e9) || !inteiro(S.rnd, 0, 4294967295)) return false;
-    if (!['rolar', 'comprar', 'leilao', 'carta', 'obras', 'divida', 'fim'].includes(S.fase)) return false;
+    if (!['rolar', 'comprar', 'leilao', 'carta', 'obras', 'divida', 'cobranca', 'fim'].includes(S.fase)) return false;
     if (S.carta !== null && !tem(CARTAS, S.carta)) return false;
     if (S.fase === 'carta' && !S.carta) return false;
     if (S.dados !== null && !lista(S.dados, 2, x => inteiro(x, 1, 6))) return false;
     if (!Array.isArray(S.dividas) || !S.dividas.every(d => d && lugar(d.de) && inteiro(d.para, -1, n - 1) && inteiro(d.valor, 0, 1e9))) return false;
     if (S.fase === 'divida' && !S.dividas.length) return false;
+    if (S.fase === 'cobranca' && !cobrada(S)) return false;
     if (S.cont !== null && !(S.cont && inteiro(S.cont.n, 2, 12))) return false;
     if ((S.fase === 'leilao') !== !!S.leilao) return false;
     if (S.leilao && !(inteiro(S.leilao.casa, 0, N - 1) && CASAS[S.leilao.casa].preco && S.dono[S.leilao.casa] === -1 && inteiro(S.leilao.lance, 0, 1e9) && inteiro(S.leilao.de, -1, n - 1) && inteiro(S.leilao.id, 1, 1e9) && Array.isArray(S.leilao.dentro) && S.leilao.dentro.every(lugar) && (S.leilao.de < 0 || (S.leilao.dentro.includes(S.leilao.de) && S.leilao.lance <= S.saldo[S.leilao.de])))) return false;
@@ -1569,7 +1639,7 @@ const com = o => Object.fromEntries(Object.entries(o).map(([k, f]) => [k, (S, ..
 const Motor = {
   TEMA: T, CASAS, get N() { return N; }, MIN, MAX, PECAS, VELHA, GRUPOS, LOJAS, TITULOS, CARTAS, DA_VEZ, ACOES: Object.keys(FAZ).filter(t => !DA_MESA.includes(t)),
   rs, semente, passo, nova, tenta, desfaz, valido, grupoDe, valorHipoteca, valorResgate, valorVenda, tabela, usa, veste, passa, numero: c => numero(CASAS[c], c), PUXA, TAB, lado, nada, VAZIO,
-  ...com({ pode, vivos, grupoTodo, grupoComObra, lojasDe, livre, multiplicador, aluguel, patrimonio, alcance, devendo, devedor, criador, esperado, alugueis, alugueisLojas, vezesEmpresa, volta, parada, jogaDados, tiraCarta, restante, trocaVale, custoObras }),
+  ...com({ pode, vivos, grupoTodo, grupoComObra, lojasDe, livre, multiplicador, aluguel, patrimonio, alcance, devendo, devedor, aPagar, criador, esperado, alugueis, alugueisLojas, vezesEmpresa, volta, parada, jogaDados, tiraCarta, restante, trocaVale, custoObras }),
 };
 poe(1);
 if (typeof module !== 'undefined' && module.exports) module.exports = Motor; else raiz.Motor = Motor;
@@ -1742,6 +1812,7 @@ function pensa(S, i) {
     if (M.alcance(S, i) < d.valor) return { t: 'falir', tk };
     return levanta(S, i) || { t: 'falir', tk };
   }
+  if (S.fase === 'cobranca') { const d = M.aPagar(S, i)[0]; return d ? { t: 'quitar', id: d.id } : null; }      // a máquina paga sozinha dentro do motor; isto é para quem pensa por uma pessoa
   if (S.fase === 'carta') return { t: 'ok', tk };
   if (S.fase === 'obras') return (!S.eq[i].piloto && constroi(S, i)) || { t: 'seguir', tk };
   if (S.fase === 'comprar') {
@@ -1816,7 +1887,7 @@ function proxima(S) {
     for (const i of ordem) { const a = noLeilao(S, i); if (a) return { quem: i, acao: a, calma: 1800 + Math.floor(1400 * acaso(S, 'pausa', l.id, l.lance)) }; }
     return null;
   }
-  const i = M.esperado(S);
+  const i = S.fase === 'cobranca' ? S.eq.findIndex((_, k) => maq(k) && M.aPagar(S, k).length) : M.esperado(S);
   if (!maq(i)) return null;
   const acao = pensa(S, i);
   return acao ? { quem: i, acao, calma: { rolar: 800, ok: 3600, comprar: 1700, leiloar: 1700, construir: 1100, seguir: 700, propor: 1500 }[acao.t] || 1300 } : null;
@@ -3649,6 +3720,175 @@ raiz.Mesa = Mesa;
 //# sourceURL=mesa.js
 </script>
 <script>
+// O banco do jogo na tela: o saldo que conta número a número, o aviso de Pix, a hora de tocar em Pagar e as saídas de quem está sem dinheiro.
+// Não decide regra e não guarda nada: recebe de jogo.js o que precisa (J) e devolve HTML. As jogadas continuam saindo só por joga(), em jogo.js.
+(function () {
+'use strict';
+
+/* ---------- o saldo que conta ---------- */
+
+// O HTML da tela leva o saldo certo da mesa que se vê. Em todo elemento com data-saldo (data-curto: sem o R$), isto escreve por cima o número do momento. Um pagamento que chega no meio continua do número que está na tela. Parou, ou a tela apagou: fica o certo.
+const Conta = (() => {
+  const UM_A_UM = 100;                                           // até aqui, passa por todos os números, um por quadro
+  const CADA = 15, MENOR = 650, MAIOR = 1500;                    // em ms: o tempo de cada número, e o menor e o maior tempo de uma contagem
+  let c = [], quadro = 0;                                        // c[i] = { na: o que está na tela, de, ate: o certo, ini, ms, n: passos dados }
+  const hora = () => performance.now();
+  const rs = v => window.Motor.rs(v);
+  const anda = x => x.na !== x.ate;
+  function passo(x, t) {
+    const d = x.ate - x.de, m = Math.abs(d), foi = t - x.ini;
+    if (m > UM_A_UM) { const p = Math.min(1, Math.max(0, foi / x.ms)); x.na = p >= 1 ? x.ate : x.de + Math.round(d * (1 - (1 - p) * (1 - p))); return; }
+    x.n = foi > x.ms * 2.4 ? m : Math.min(m, x.n + 1, Math.max(x.n, Math.floor(foi / CADA)));      // celular lento não pula número; lento demais, chega de uma vez
+    x.na = x.de + Math.sign(d) * x.n;
+  }
+  function escreve(raiz) {
+    if (!raiz || !raiz.querySelectorAll) return;
+    for (const el of raiz.querySelectorAll('[data-saldo]')) {
+      const x = c[+el.dataset.saldo];
+      if (!x) continue;
+      const t = el.dataset.curto ? rs(x.na).slice(3) : rs(x.na);
+      if (el.textContent !== t) el.textContent = t;
+      el.classList.toggle('subindo', anda(x) && x.ate > x.de); el.classList.toggle('descendo', anda(x) && x.ate < x.de);
+    }
+  }
+  function roda() {
+    quadro = 0;
+    const t = hora();
+    for (const x of c) if (anda(x)) passo(x, t);
+    escreve(document);
+    if (c.some(anda) && !quadro) quadro = requestAnimationFrame(roda);
+  }
+  return {
+    // v = o saldo certo de cada um. anima: conta até lá; senão, só termina a contagem que já ia para esse número. vezes: 0,5 conta em metade do tempo.
+    poe(v, anima, vezes = 1) {
+      if (c.length !== v.length) c = v.map(x => ({ na: x, ate: x, de: x, ini: 0, ms: 0, n: 0 }));
+      v.forEach((ate, i) => {
+        const x = c[i];
+        if (x.ate === ate) return;
+        x.ate = ate; x.de = x.na; x.n = 0; x.ini = hora();
+        x.ms = Math.max(MENOR, Math.min(MAIOR, Math.abs(ate - x.na) * CADA)) * Math.max(.3, vezes);
+        if (!anima || document.hidden) x.na = ate;
+      });
+      if (document.hidden) c.forEach(x => { x.na = x.ate; });
+      escreve(document);
+      if (c.some(anda) && !quadro) quadro = requestAnimationFrame(roda);
+    },
+    para() { c.forEach(x => { x.na = x.ate; }); escreve(document); },
+    escreve, na: i => c[i] ? c[i].na : undefined, anda: () => c.some(anda),
+  };
+})();
+document.addEventListener('visibilitychange', () => Conta.para());   // voltou de tela apagada: o saldo já está certo, sem contagem atrasada
+
+/* ---------- o que aparece ---------- */
+
+const SETA = {                                                   // o sinal do aviso é do jogo: a marca do Pix não entra
+  entra: 'M12 5v12M6.500 11.500 12 17l5.500-5.500', sai: 'M12 19V7M6.500 12.500 12 7l5.500 5.500', cadeado: 'M6.500 11h11v8.500h-11zM8.500 11V8a3.500 3.500 0 0 1 7 0v3',
+};
+const desenho = (k, tam) => `<svg class="traco" width="${tam}" height="${tam}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${SETA[k]}"/></svg>`;
+
+window.Banco = J => {
+  const { M, Arte, esc, rs, b, nm, nm0, junta, motivo, maiuscula } = J;
+  const ficha = (i, tam) => Arte.ficha(J.S.eq[i].peca, tam);
+  const saldo = (i, curto) => { const v = (J.vis || J.S).saldo[i]; return `<b data-saldo="${i}"${curto ? ' data-curto="1"' : ''}>${curto ? rs(v).slice(3) : rs(v)}</b>`; };
+  const motivoDa = d => motivo({ ...d, t: 'paga' }) + (d.por === 'aluguel' ? J.comObra(d.c) : '');
+
+  /* O aviso de cada pagamento. Verde: entrou para quem está com o celular. Vermelho: saiu. Branco: entre os outros. Amarelo: não entrou, e por quê.
+     Devolve { classe, html, meu } ou null. */
+  function aviso(e) {
+    const S = J.S, juntos = J.modo === 'juntos', eu = juntos ? -1 : J.eu, quem = i => i === eu ? 'você' : nm0(i), Quem = i => maiuscula(quem(i));
+    let pag = -1, rec = -1, v = e.v, por = '', proprio = false;
+    switch (e.t) {
+      case 'paga': pag = e.q; rec = e.para; por = motivoDa(e) + (J.noPote(e) ? ', vai para o pote do Feriado' : ''); break;
+      case 'salario': case 'ganha': rec = e.q; por = motivo(e); break;
+      case 'troca': if (e.da.r === e.quer.r) return null; [pag, rec] = e.da.r > e.quer.r ? [e.de, e.para] : [e.para, e.de]; v = Math.abs(e.da.r - e.quer.r); por = motivo(e); break;
+      case 'faliu': if (!(e.para >= 0 && e.v)) return null; pag = e.q; rec = e.para; por = motivo(e); break;
+      case 'compra': case 'arremata': case 'constroi': case 'resgata': pag = e.q; por = motivo(e); proprio = true; break;
+      case 'hipoteca': case 'desfaz': rec = e.q; por = motivo(e); proprio = true; break;
+      case 'divida': return falta([e.q, e.para], `${Quem(e.q)} ainda não pagou ${e.para >= 0 ? `a ${quem(e.para)}` : 'ao banco'}`, rs(e.v), e.q === eu ? 'Falta dinheiro: venda, hipoteque ou negocie' : `Falta dinheiro: entra quando ${nm0(e.q)} vender, hipotecar ou negociar`, e.para === eu);
+      case 'semAluguel': return falta([e.q], `${Quem(e.q)} não paga aluguel${e.para >= 0 ? ` a ${quem(e.para)}` : ''}`, '', `${maiuscula(J.com('', e.c).trim())} está com hipoteca${e.para === eu ? ': resgate para voltar a receber' : ''}`, e.para === eu);
+      default: return null;
+    }
+    const meu = juntos ? (rec >= 0 ? 1 : -1) : eu >= 0 && rec === eu ? 1 : eu >= 0 && pag === eu ? -1 : 0;
+    if (!meu) return proprio ? null : { classe: 'pago', meu: 0, html: `<div class="pago-quem">${[pag, rec].filter(i => i >= 0).map(i => ficha(i, 30)).join('')}<span>${esc(pag < 0 ? `${Quem(rec)} recebeu do banco` : `${Quem(pag)} pagou ${rec >= 0 ? `a ${quem(rec)}` : 'ao banco'}`)}</span></div><div class="pago-rs"><b>${rs(v)}</b><span>${esc(por)}</span></div>` };
+    const entra = meu > 0, outro = entra ? pag : rec;
+    const titulo = juntos ? (rec >= 0 ? `Pix para ${nm0(rec)}` : 'Pix para o banco') : entra ? 'Pix recebido' : 'Pix enviado';
+    const deQuem = juntos ? (pag >= 0 ? `De ${nm0(pag)}` : 'Do banco') : entra ? (outro >= 0 ? `De ${nm0(outro)}` : 'Do banco') : outro >= 0 ? `Para ${nm0(outro)}` : 'Para o banco';
+    const contam = (juntos ? [rec, pag] : [eu]).filter(i => i >= 0 && S.vivo[i]);
+    return { classe: `pago pix ${entra ? 'entra' : 'sai'}${proprio ? ' curto' : ''}`, meu, html:
+      `<span class="pix-ic">${desenho(entra ? 'entra' : 'sai', 30)}</span><div class="pix-v"><span>${esc(titulo)}</span><b>${rs(v)}</b></div>` +
+      `<p class="pix-de">${(juntos ? pag : outro) >= 0 ? ficha(juntos ? pag : outro, 26) : ''}<span><b>${esc(deQuem)}</b>${esc(por)}</span></p>` +
+      `<p class="pix-saldo">${contam.map(i => `<span>${juntos ? `Saldo de ${nm(i)}` : 'Seu saldo'} ${saldo(i)}</span>`).join('')}</p>` };
+  }
+  const falta = (fs, titulo, v, por, meu) => ({ classe: 'pago falta', meu: meu ? 1 : 0, html: `<div class="pago-quem">${fs.filter(i => i >= 0).map(i => ficha(i, 30)).join('')}<span>${esc(titulo)}</span></div><div class="pago-rs">${v ? `<b>${v}</b>` : ''}<span>${esc(por)}</span></div>` });
+
+  /* ---------- a hora de pagar ---------- */
+
+  // De quem, neste aparelho, é a conta que espera: num aparelho só, de quem a mesa espera; no celular de cada um, a da própria pessoa.
+  const daqui = () => { const q = J.modo === 'juntos' ? M.esperado(J.S) : J.eu; return q >= 0 && J.possoJogar(q) ? q : -1; };
+  const contasDaqui = () => { const q = J.S.fase === 'cobranca' ? daqui() : -1; return q < 0 ? [] : M.aPagar(J.S, q); };
+  // A conta que a pessoa daqui ainda não tem como pagar, ou null.
+  const semSaldo = () => { const S = J.S, q = ['divida', 'cobranca'].includes(S.fase) ? daqui() : -1; return q < 0 || contasDaqui().length ? null : S.dividas.find(d => d.de === q) || null; };
+  const aQuem = d => d.para >= 0 ? `a ${nm(d.para)}` : 'ao banco';
+  const total = v => v.reduce((t, d) => t + d.valor, 0);
+  const textoPagar = v => v.length === 1 ? `Pagar ${rs(v[0].valor)} ${aQuem(v[0])}` : `Pagar ${rs(total(v))} a ${v.length} participantes`;
+  const botaoPagar = v => `<button type="button" class="b pagar" data-a="quitar" data-x="${v[0].id}"${J.pedido ? ' disabled' : ''}>${textoPagar(v)}</button>`;
+
+  function painelPagar(v) {
+    const d = v[0], q = d.de;
+    return `<div class="cobra"><span>${esc(v.length === 1 ? motivoDa(d) : `${motivoDa(d)}: ${rs(d.valor)} para cada um`)}</span><b>${rs(total(v))}</b><em>${v.length === 1 ? `${ficha(d.para, 26)}Para ${nm(d.para)}` : `Para ${junta(v.map(x => nm(x.para)))}`}</em></div>${botaoPagar(v)}<p class="tranca-txt">${desenho('cadeado', 18)}${J.modo === 'juntos' ? `${nm(q)}, a` : 'A'} partida segue depois do pagamento.</p>`;
+  }
+  function esperando() {
+    const S = J.S, devem = S.eq.map((_, i) => i).filter(i => S.vivo[i] && M.aPagar(S, i).length), d = M.aPagar(S, devem[0])[0];
+    const sub = devem.length > 1 ? 'Cada um paga no próprio celular.' : `${rs(total(M.aPagar(S, devem[0])))} ${M.aPagar(S, devem[0]).length > 1 ? 'no total' : d.para === J.eu && J.modo !== 'juntos' ? 'para você' : `para ${nm(d.para)}`}. ${esc(motivoDa(d))}.`;
+    return J.dito2(`Esperando ${junta(devem.map(nm))} pagar`, sub);
+  }
+  // Quanto dá para juntar: com as obras, e com as hipotecas depois delas.
+  function daParaJuntar(i) {
+    const S = J.S, obras = M.TITULOS.reduce((t, c) => t + (S.dono[c] === i && S.obra[c] ? S.obra[c] * M.valorVenda(c) : 0), 0);
+    return { obras, hipotecas: M.alcance(S, i) - M.livre(S, i) - obras };
+  }
+  const barra = d => { const tem = Math.min(d.valor, J.S.saldo[d.de]); return `<span class="junta" role="img" aria-label="Tem ${rs(tem)} de ${rs(d.valor)}"><i style="width:${Math.round(100 * tem / d.valor)}%"></i></span>`; };
+  function painelSemSaldo(d) {
+    const S = J.S, q = d.de, juntos = J.modo === 'juntos', falta = d.valor - S.saldo[q], r = daParaJuntar(q), da = M.alcance(S, q) >= d.valor;
+    const saida = (x, icone, t, sub, off) => `<button type="button" class="saida" data-a="${x === 'negociar' ? 'abre' : 'juntar'}" data-x="${x}"${off ? ' disabled' : ''}>${icone}<b>${t}</b><span>${sub}</span></button>`;
+    return `<div class="cobra sem"><span>${esc(motivoDa(d))}, ${rs(d.valor)} ${aQuem(d)}</span><b>${falta === 1 ? 'Falta' : 'Faltam'} ${rs(falta)}</b>${barra(d)}</div>` +
+      `<div class="saidas">${saida('vender', Arte.casinha(3, 15), 'Vender construção', r.obras ? `Até ${rs(r.obras)}` : 'Nenhuma', !r.obras)}${saida('hipotecar', Arte.traco('titulos', 24), 'Hipotecar', r.hipotecas ? `Até ${rs(r.hipotecas)}` : 'Nada livre', !r.hipotecas)}${saida('negociar', Arte.traco('troca', 24), 'Negociar', 'Com os outros')}</div>` +
+      (da ? '' : `<p class="nota centro">Vendendo e hipotecando tudo, ainda falta. Só uma negociação resolve${juntos ? '' : ' a sua conta'}.</p>`) +
+      (S.fase === 'divida' && S.dividas[0].de === q ? b('liso perigo', 'falir', 'Declarar falência', S.tk) : '');
+  }
+  // O painel das duas fases de conta. Devolve '' se a mesa está em outra coisa.
+  function painel() {
+    const S = J.S;
+    if (S.fase !== 'cobranca' && S.fase !== 'divida') return '';
+    const v = contasDaqui(), d = v.length ? null : semSaldo();
+    if (v.length) return painelPagar(v);
+    if (d) return painelSemSaldo(d);
+    if (J.modo !== 'juntos' && !J.possoJogar(J.eu) && S.dividas.some(x => x.de === J.eu)) return J.dito2('Falta o seu pagamento', 'Esperando a ligação com a mesa.');
+    if (S.fase === 'cobranca') return esperando() + J.esperaMaquina();
+    const x = S.dividas[0];
+    return J.dito2(`${nm(x.de)} precisa juntar ${rs(x.valor)}`, `Para pagar ${x.para >= 0 ? nm(x.para) : 'o banco'}.`) + J.esperaMaquina();
+  }
+
+  // A gaveta de juntar dinheiro: o que dá para vender e hipotecar, com quanto entra em cada toque, e o botão Pagar assim que der.
+  const juntarVale = () => !!semSaldo() || contasDaqui().length > 0;
+  function gJuntar(parte) {
+    const S = J.S, v = contasDaqui(), d = v[0] || semSaldo(), q = d.de, falta = Math.max(0, d.valor - S.saldo[q]), espera = J.pedido && J.pedido.casa !== undefined;
+    const comObra = M.GRUPOS.map((g, k) => ({ g, k })).filter(({ g }) => S.dono[g[0]] === q && g.some(c => S.obra[c]));
+    const vender = comObra.length ? `<section class="grupo" style="--c:var(--tinta);--t:#fff"><h3>Vender construção<span>Volta metade</span></h3>${comObra.map(({ g, k }) => `<div class="vende"><b>${esc(J.grupo(k))}</b>${J.tresObras(k)}<button type="button" class="mini" data-a="desce" data-x="${k}">Vender uma obra +${rs(M.valorVenda(g[0]))}</button></div>`).join('')}</section>` : '';
+    const livres = M.TITULOS.filter(c => S.dono[c] === q && !S.hip[c] && !M.grupoComObra(S, c)), presas = M.TITULOS.some(c => S.dono[c] === q && M.grupoComObra(S, c));
+    const hipotecar = livres.length ? `<section class="grupo" style="--c:var(--tinta);--t:#fff"><h3>Hipotecar<span>Para de cobrar aluguel</span></h3><div class="tits">${livres.map(c => `<div class="vaga-t">${J.cartinha(c)}${J.botaoHipoteca(c, q)}</div>`).join('')}</div>${presas ? '<p class="nota">Cidade com construção só entra aqui depois de vender as obras dela.</p>' : ''}</section>` : '';
+    return { titulo: v.length ? 'Já dá para pagar' : 'Juntar dinheiro',
+      corpo: `<div class="cobra sem"><span>${esc(motivoDa(d))}, ${rs(d.valor)} ${aQuem(d)}</span><b>${v.length ? `Saldo ${rs(S.saldo[q])}` : `${falta === 1 ? 'Falta' : 'Faltam'} ${rs(falta)}`}</b>${barra(d)}</div>${espera ? '<p class="nota centro" role="status">Mandando a jogada.</p>' : ''}${parte === 'vender' ? vender + hipotecar : hipotecar + vender}${vender || hipotecar ? '' : '<p class="vazio">Não há o que vender nem hipotecar.</p>'}`,
+      pe: v.length ? botaoPagar(v) : b('claro', 'abre', 'Negociar com os outros', 'negociar') };
+  }
+
+  return { Conta, aviso, saldo, painel, contasDaqui, semSaldo, textoPagar, gJuntar, juntarVale, total };
+};
+window.Banco.Conta = Conta;
+})();
+//# sourceURL=banco.js
+</script>
+<script>
 // Telas, toques e a cola com a rede. Não decide regra: toda jogada passa por Motor.tenta.
 (function () {
 'use strict';
@@ -3851,7 +4091,7 @@ function joga(a, quem = meuLugar()) {
 }
 // Várias obras seguidas: cada toque entra na fila, e a próxima só sai quando a anterior foi respondida.
 let fila = [];
-const daVezT = t => !!M.DA_VEZ[t] || t === 'falir';
+const daVezT = t => !!M.DA_VEZ[t] || t === 'falir' || t === 'quitar';
 const soJogadas = () => fila.filter(f => f.a);                    // uma recusa para a série de obras, e mais nada: as outras jogadas da fila ainda vão dar o seu resultado
 const vezNaFila = () => fila.some(f => f.a && daVezT(f.a.t));
 const proximaObra = (g, i, sobe) => {
@@ -3875,6 +4115,22 @@ function diz(t) {
 }
 
 const caladoJa = () => { clearTimeout(dizRel); const el = $('#torrada'); el.className = ''; el.textContent = ''; };
+
+/* ---------- o banco na tela (banco.js) ---------- */
+
+const Bc = window.Banco({
+  M, Arte, esc, rs, junta, get S() { return S; }, get vis() { return vis; }, get modo() { return modo; }, get eu() { return meuLugar(); }, get pedido() { return pedido; },
+  b: (...a) => b(...a), nm: i => nm(i), nm0: i => nm0(i), com: (p, c) => com(p, c), dito2: (...a) => dito2(...a), motivo: e => motivo(e), maiuscula: t => maiuscula(t), comObra: c => comObra(c), noPote: e => noPote(e),
+  possoJogar: i => possoJogar(i), esperaMaquina: () => esperaMaquina(), cartinha: (...a) => cartinha(...a), botaoHipoteca: (...a) => botaoHipoteca(...a), tresObras: g => tresObras(g), grupo: g => TEMA.grupos[g].nome,
+});
+// A tela de quem tem um aluguel para pagar, e saldo para isso, fica trancada: a única jogada é o botão Pagar.
+const trancada = () => !!S && tela === 'jogo' && S.fase === 'cobranca' && !ocupado() && Bc.contasDaqui().length > 0;
+const TRANCA = ['abre', 'pessoa', 'titulos-de'];
+function chamaPagar() {
+  diz('Primeiro o pagamento: toque em Pagar.');
+  const el = document.querySelector('#painel .pagar');
+  if (el) { el.classList.remove('chama'); void el.offsetWidth; el.classList.add('chama'); }
+}
 
 /* ---------- jogadas da máquina ---------- */
 
@@ -3957,6 +4213,7 @@ function sincroniza() {
   if (!S) { vis = null; mostrando = null; return; }
   anotaNaoVisto();
   vis = copiaVis();
+  Bc.Conta.poe(vis.saldo, false);
   paraDados();
   if (T) semQuebrar(() => { T.pausa(true); T.pausa(false); T.mostra(vis); T.brilha(casaEmFoco()); T.foca(focoDaMesa()); });
 }
@@ -3996,6 +4253,8 @@ function avisaMeu(e) {
   const eu = modo === 'juntos' ? -1 : meuLugar();
   if (e.t === 'vez' && e.q === eu && S.fase !== 'fim') { som('vez'); vibra([70, 50, 70]); }
   if (e.t === 'propoe' && e.para === eu) { som('vez'); vibra(60); }
+  if (e.t === 'cobranca' && eu >= 0 && Bc.contasDaqui().length) { som('vez'); vibra(60); }
+  if (e.t === 'paga' && eu >= 0 && e.para === eu) vibra(45);
   if (e.t === 'propFim' && e.de === eu && ['recusou', 'caiu', 'venceu'].includes(e.por)) diz({ recusou: `${nm0(e.para)} não aceitou a proposta.`, caiu: 'Sua proposta caiu: alguma coisa dela mudou.', venceu: `${nm0(e.para)} não respondeu, e a proposta caiu.` }[e.por]);
   const fechou = eu < 0 ? [] : (e.t === 'troca' && (e.de === eu || e.para === eu) ? (e.de === eu ? e.quer : e.da).c : ['compra', 'arremata'].includes(e.t) && e.q === eu ? [e.c] : []).filter(c => CASAS[c].t === 'cidade' && S.dono[c] === eu && M.grupoTodo(S, c));
   if (fechou.length) diz(`${TEMA.grupos[CASAS[fechou[0]].g].nome} é toda sua! Quando parar lá, dá para construir.`);
@@ -4011,7 +4270,7 @@ function avisaMeu(e) {
 const RITMO = {
   vez: 1100, minhaVez: 700, dados: 1700, giro: 800, casa: 300, anda: 450, pulo: 1500, preso: 900, visita: 1600, solto: 900, segue: 1100, obras: 700, salario: 1000, ganha: 1200, paga: 1600,
   compra: 1400, arremata: 1400, vaga: 500, leilao: 900, lance: 350, saiLeilao: 250, semLance: 1300, semAluguel: 1200, semObra: 1200, passe: 1200, constroi: 400, desfaz: 500,
-  hipoteca: 600, resgata: 600, troca: 1800, propoe: 700, propFim: 900, faliu: 2200, carta: 500, alta: 2200, ultima: 2200, divida: 1000, voo: 1100, criaRs: 1600, criaCasa: 1600,
+  hipoteca: 600, resgata: 600, troca: 1800, propoe: 700, propFim: 900, faliu: 2200, carta: 500, alta: 2200, ultima: 2200, divida: 1000, voo: 1100, criaRs: 1600, criaCasa: 1600, cobranca: 500,
 };
 const DEPRESSA = .5;                                             // Acelerar a máquina
 const andaMs = k => Math.max(900, Math.min(4200, Math.abs(k) * RITMO.casa));
@@ -4028,7 +4287,7 @@ const pausa = ms => dorme(tempo(ms));                            // o que se lê
 // g = a geração desta animação: se a mesa mudou no meio (desfazer, recarregar), a cena velha não escreve mais nada.
 const noPote = e => e.t === 'paga' && e.para < 0 && ['imposto', 'carta'].includes(e.por) && !!vis && vis.pote !== undefined;
 async function cena(e, g) {
-  const mexe = f => { f(); if (T) semQuebrar(() => T.mostra(vis)); pintaFila(); pintaCartao(); };
+  const mexe = f => { f(); if (T) semQuebrar(() => T.mostra(vis)); Bc.Conta.poe(vis.saldo, !quieto(), tempo(1)); pintaFila(); };
   const din = (i, v) => { if (i >= 0) vis.saldo[i] += v; };
   switch (e.t) {
     case 'vez': vis.vez = e.q; vis.rod = e.rod; mexe(() => {}); if (T) semQuebrar(() => { T.brilha(null); T.foca(vis.pos[e.q]); }); pinta($('#jogo-topo'), topo()); return pausa(modo !== 'juntos' && e.q === meuLugar() ? RITMO.minhaVez : RITMO.vez);
@@ -4154,27 +4413,21 @@ function anuncioDinheiro() {
   const v = contas.itens.slice(-8), resto = contas.itens.length - v.length, soma = saldoAnotado(eu) - contas.r, dito = v.reduce((n, e) => n + mexeu(e, eu) * (e.desfeito ? -1 : 1), 0);
   return `<div class="cria-aviso conta"><h2>Enquanto você não via</h2><ul>${v.map(linha).join('')}${soma !== dito ? `<li><b class="${soma - dito < 0 ? 'sai' : 'entra'}">${sinalRs(soma - dito)}</b><span>${resto > 0 ? `Mais ${resto} ${plural(resto, 'movimento', 'movimentos')} antes` : contas.falta ? 'Movimentos mais antigos' : 'Outros movimentos'}</span></li>` : ''}</ul><p>Seu saldo: <b>${rs((vis || S).saldo[eu])}</b></p>${b('claro', 'conta-vi', 'Entendi')}</div>`;
 }
-// O aviso grande de cada pagamento: quem pagou, quem recebeu, quanto e por quê. Não segura a mesa: fica o tempo de ler enquanto ela anda.
+// O aviso de cada pagamento, feito em banco.js: quem pagou, quem recebeu, quanto, por quê, e o saldo contando. Sobe do painel até embaixo da frase da mesa.
+// Não segura a mesa: fica o tempo de ler enquanto ela anda.
 function mostraPago(e) {
   if (document.hidden || tela !== 'jogo') return;
-  const V = $('#pagos'), eu = modo === 'juntos' ? -1 : meuLugar(), quem = i => i === eu ? 'você' : nm0(i), Quem = i => maiuscula(quem(i));
-  let t = '', v = 0, por = '', fs = [], meu = mexeu(e, eu);
-  if (e.t === 'paga') { t = `${Quem(e.q)} pagou ${e.para >= 0 ? `a ${quem(e.para)}` : 'ao banco'}`; v = e.v; por = motivo(e) + (e.por === 'aluguel' ? comObra(e.c) : noPote(e) ? ', vai para o pote do Feriado' : ''); fs = [e.q, e.para]; }
-  else if (e.t === 'salario' || e.t === 'ganha') { t = `${Quem(e.q)} recebeu do banco`; v = e.v; por = motivo(e); fs = [e.q]; }
-  else if (e.t === 'troca' && e.da.r !== e.quer.r) { const [a, d] = e.da.r > e.quer.r ? [e.de, e.para] : [e.para, e.de]; t = `${Quem(a)} pagou a ${quem(d)}`; v = Math.abs(e.da.r - e.quer.r); por = 'Negociação'; fs = [a, d]; }
-  else if (e.t === 'faliu' && e.para >= 0 && e.v) { t = `${Quem(e.para)} recebeu de ${quem(e.q)}`; v = e.v; por = motivo(e); fs = [e.q, e.para]; }
-  else if (e.t === 'divida') { t = `${Quem(e.q)} ainda não pagou ${e.para >= 0 ? `a ${quem(e.para)}` : 'ao banco'}`; v = e.v; por = e.q === eu ? 'Falta dinheiro: venda, hipoteque ou negocie' : `Falta dinheiro: entra quando ${nm0(e.q)} vender, hipotecar ou negociar`; fs = [e.q, e.para]; meu = e.para === eu ? 1 : 0; }
-  else if (e.t === 'semAluguel') { t = `${Quem(e.q)} não paga aluguel${e.para >= 0 ? ` a ${quem(e.para)}` : ''}`; por = `${maiuscula(com('', e.c).trim())} está com hipoteca${e.para === eu ? ': resgate para voltar a receber' : ''}`; fs = [e.q]; meu = e.para === eu ? 1 : 0; }
-  else return;
+  const a = Bc.aviso(e), V = $('#pagos');
+  if (!a || !V || !V.appendChild) return;
   const el = document.createElement('div');
-  el.className = `pago${e.t === 'divida' || e.t === 'semAluguel' ? ' falta' : meu > 0 ? ' entra' : meu < 0 ? ' sai' : ''}`;
-  el.innerHTML = `<div class="pago-quem">${fs.filter(i => i >= 0).map(i => Arte.ficha(S.eq[i].peca, 30)).join('')}<span>${esc(t)}</span></div><div class="pago-rs">${v ? `<b>${rs(v)}</b>` : ''}<span>${esc(por)}</span></div>`;
-  if (!V || !V.appendChild) return;
+  el.className = a.classe;
+  el.innerHTML = a.html;
   const r = lugarDosPagos();
-  if (r) { V.style.top = r[0] + 'px'; V.style.left = r[1] + 'px'; V.style.width = r[2] + 'px'; }
+  if (r) { V.style.top = r[0] + 'px'; V.style.left = r[1] + 'px'; V.style.width = r[2] + 'px'; const p = $('#painel').getBoundingClientRect(); V.style.setProperty('--sobe', Math.round(Math.max(40, Math.min(320, p.top - r[0] - 60))) + 'px'); }
   while (V.children && V.children.length > 1) V.children[0].remove();      // dois por vez: o terceiro tira o mais antigo
   V.appendChild(el);
-  setTimeout(() => el.remove(), (meu ? 4200 : 2600) * ritmoDaMesa());
+  Bc.Conta.escreve(el);
+  setTimeout(() => el.remove(), (a.meu ? 5200 : 2600) * ritmoDaMesa());
 }
 // Embaixo da frase da mesa; com uma folha aberta, no alto da tela, por cima dela.
 function lugarDosPagos() {
@@ -4273,6 +4526,7 @@ function frase(e) {
     case 'propoe': return `${nm0(e.de)} fez uma proposta a ${nm0(e.para)}.`;
     case 'propFim': return e.por === 'recusou' ? `${nm0(e.para)} não aceitou a proposta de ${nm0(e.de)}.` : e.por === 'retirou' ? `${nm0(e.de)} retirou a proposta.` : `A proposta de ${nm0(e.de)} a ${nm0(e.para)} caiu.`;
     case 'troca': return `${nm0(e.de)} deu ${junta(listaCasas(e.da))}, e ${nm0(e.para)} deu ${junta(listaCasas(e.quer))}.`;
+    case 'cobranca': return `${q} deve ${rs(e.v)} a ${nm0(e.para)}: ${motivo({ ...e, t: 'paga' }).toLowerCase() === 'carta' ? 'carta' : `aluguel ${com('d', e.c)}`}.`;
     case 'divida': return `${q} precisa de ${rs(e.v)} para pagar ${e.para >= 0 ? nm0(e.para) : 'o banco'}.`;
     case 'faliu': return `${e.quis ? `${q} saiu da partida.` : `Falência de ${q}.`} ${e.para >= 0 ? `Tudo fica com ${nm0(e.para)}.` : 'As propriedades voltam a ficar à venda.'}`;
     case 'alta': return `Alta temporada: os aluguéis agora valem ${String(e.m).replace('.', ',')} vezes.`;
@@ -4293,7 +4547,7 @@ function frase(e) {
 // O botão Criador e o anúncio de cada mexida são só das partidas começadas na versão 52 (S.op.criador === 1), até elas acabarem.
 
 const AVISO_CRIADOR = 'Modo criador ligado: o administrador pode ter mexido nas regras e na sorte.';
-const VE_AJUSTES = 70;                                           // a primeira versão com as regras e os valores de agora (tabela 5): a sala espera todos recarregarem, para ninguém jogar com valores antigos
+const VE_AJUSTES = 73;                                           // a primeira versão com as regras e os valores de agora (tabela 5) e com o botão Pagar (S.op.pix), que página mais velha não entende: a sala espera todos recarregarem, para ninguém jogar com valores antigos
 const NIVEL_SORTE = ['', 'um pouco de sorte', 'boa sorte', 'muita sorte'], num1 = x => (x / 10).toFixed(1).replace('.', ',');      // níveis: só nas partidas começadas antes do número
 const NOME_ALUG = ['Normal', 'Alto', 'Roubado'], NOME_RITMO = ['Lento', 'Normal', 'Rápido'];
 const NOME_PUXA = { lojas: 'Lojas Fancar', empresas: 'Empresas', beira: 'Beira-Rio', dinheiro: 'Casas que dão dinheiro' };
@@ -4776,6 +5030,7 @@ function pinta(el, html) {
   const rola = [...el.querySelectorAll('[data-rola]')].map(x => [x.dataset.rola, x.scrollTop]);
   el.innerHTML = html;
   el.__html = html;
+  Bc.Conta.escreve(el);                                          // um saldo no meio da contagem continua do número em que estava
   for (const [k, y] of rola) { const x = el.querySelector(`[data-rola="${k}"]`); if (x) x.scrollTop = y; }
   if (onde) { const x = el.querySelector(onde); if (x) { x.focus({ preventScroll: true }); if (sel) { try { x.setSelectionRange(sel[0], sel[1]); } catch { /* campo sem seleção */ } } } }
   return true;
@@ -4810,6 +5065,7 @@ function desenha() {
     faltaTrava = novo && !!dedo && $('#painel').contains(dedo.el);
     pinta($('#painel'), painel());
     pinta($('#pe'), pe());
+    $('#jogo').classList.toggle('tranca', trancada());
     if (T) semQuebrar(() => { T.pausa(false); if (!tocando) { T.brilha(casaEmFoco()); } if (T.pulsa) T.pulsa(podeRolar()); });
   } else {
     ui.geral = false;
@@ -5027,8 +5283,9 @@ function tSala() {
 /* ---------- a tela da partida ---------- */
 
 // Enquanto a mesa mostra o que acabou de acontecer, os botões da vez esperam. Lance, proposta e obra dos outros não seguram nada.
-const LEVES = new Set(['leilao', 'lance', 'saiLeilao', 'propoe', 'propFim', 'assume', 'volta', 'hipoteca', 'resgata', 'constroi', 'desfaz', 'troca', 'desfez', 'criaRs', 'criaCasa', 'modoCriador']);
-const ocupado = () => tocando && (!LEVES.has(cenaAgora) || cenas.some(e => !LEVES.has(e.t)));
+const LEVES = new Set(['leilao', 'lance', 'saiLeilao', 'propoe', 'propFim', 'assume', 'volta', 'hipoteca', 'resgata', 'constroi', 'desfaz', 'troca', 'desfez', 'criaRs', 'criaCasa', 'modoCriador', 'cobranca']);
+const leve = t => LEVES.has(t) || (t === 'paga' && S.fase === 'cobranca');      // o pagamento de um não tira da tela o botão de quem ainda vai pagar
+const ocupado = () => tocando && (!leve(cenaAgora) || cenas.some(e => !leve(e.t)));
 const minutosQueFaltam = () => { const r = M.restante(S); return r === null ? null : Math.max(0, r - Math.min(120000, Date.now() - chegouEm)); };
 function relogioTxt() {
   if (S.op.fim !== 'tempo' || S.fase === 'fim') return '';
@@ -5051,6 +5308,7 @@ function esperaAqui() {                                          // o que a part
   if (!S || S.fase === 'fim' || ocupado()) return '';
   if (S.leilao) return S.leilao.dentro.some(i => i !== S.leilao.de && possoJogar(i)) ? 'Tem leilão aberto.' : '';
   const e = M.esperado(S);
+  if (Bc.contasDaqui().length) return modo === 'juntos' ? `Falta ${nm(e)} pagar.` : 'Falta o seu pagamento.';
   return !possoJogar(e) ? '' : modo === 'juntos' ? `Vez de ${nm(e)}.` : 'É a sua vez.';
 }
 function mandoDaMesa() {
@@ -5139,27 +5397,21 @@ function pintaFila() {
   const cheia = cols > 4;                                        // 5 por linha: a cor da borda já diz de quem é, e o saldo fica com a largura toda
   pinta(el, S.eq.map((e, i) => {
     const estado = !v.vivo[i] ? 'fora do jogo' : foraDoAr(i) ? 'sem sinal' : v.preso[i] ? 'no Pátio' : '';
-    return `<button type="button" class="cartinha${cheia ? ' cheia' : ''}${i === v.vez && v.vivo[i] && S.fase !== 'fim' ? ' vez' : ''}${v.vivo[i] ? '' : ' caiu'}" data-a="pessoa" data-x="${i}" data-q="${i}" style="--c:${Arte.PECAS[e.peca].cor}" aria-label="${nm(i)}, ${rs(v.saldo[i])}${estado ? ', ' + estado : ''}${i === v.vez ? ', está na vez' : ''}"><span${e.nome.length > (cheia ? 8 : cols > 3 ? 10 : 99) ? ' class="fino"' : ''}>${nm(i)}</span>${cheia ? '' : Arte.ficha(e.peca, 18)}<b>${v.vivo[i] ? rs(v.saldo[i]).slice(3) : e.saiu ? 'Saiu' : 'Faliu'}</b>${estado && v.vivo[i] ? `<em>${Arte.traco(foraDoAr(i) ? 'semSinal' : 'grade', 15)}</em>` : ''}</button>`;
+    return `<button type="button" class="cartinha${cheia ? ' cheia' : ''}${i === v.vez && v.vivo[i] && S.fase !== 'fim' ? ' vez' : ''}${v.vivo[i] ? '' : ' caiu'}" data-a="pessoa" data-x="${i}" data-q="${i}" style="--c:${Arte.PECAS[e.peca].cor}" aria-label="${nm(i)}, ${rs(v.saldo[i])}${estado ? ', ' + estado : ''}${i === v.vez ? ', está na vez' : ''}"><span${e.nome.length > (cheia ? 8 : cols > 3 ? 10 : 99) ? ' class="fino"' : ''}>${nm(i)}</span>${cheia ? '' : Arte.ficha(e.peca, 18)}${v.vivo[i] ? Bc.saldo(i, true) : `<b>${e.saiu ? 'Saiu' : 'Faliu'}</b>`}${estado && v.vivo[i] ? `<em>${Arte.traco(foraDoAr(i) ? 'semSinal' : 'grade', 15)}</em>` : ''}</button>`;
   }).join(''));
 }
 function cartaoHTML(i) {
   const v = vis || copiaVis(), e = S.eq[i], cor = Arte.PECAS[e.peca].cor;
   const preso = S.leilao && S.leilao.de === i ? `${rs(S.leilao.lance)} no lance` : S.passes[i] ? `${S.passes[i]} ${plural(S.passes[i], 'carta', 'cartas')} de liberação` : v.preso[i] ? 'No Pátio do Detran' : '';
-  return `<div class="cartao" data-dono="${i}" style="--c:${cor};--t:${Arte.sobre(cor)}">${Arte.ficha(e.peca, 34)}<div><span>${nm(i)}</span>${preso ? `<em>${preso}</em>` : ''}</div><b>${rs(v.saldo[i])}</b></div>`;
-}
-function pintaCartao() {                                         // só o saldo do cartão, no meio de uma animação
-  const el = $('#painel .cartao'), v = vis;
-  if (!el || !v) return;
-  const q = +el.dataset.dono, x = el.querySelector('b');
-  if (x && v.saldo[q] !== undefined) x.textContent = rs(v.saldo[q]);
-  $('#painel').__html = null;
+  return `<div class="cartao" data-dono="${i}" style="--c:${cor};--t:${Arte.sobre(cor)}">${Arte.ficha(e.peca, 34)}<div><span>${nm(i)}</span>${preso ? `<em>${preso}</em>` : ''}</div>${Bc.saldo(i)}</div>`;
 }
 const quemMostra = () => {                                       // de quem é o cartão do painel
   if (modo !== 'juntos') return meuLugar();
   const e = M.esperado(S);
   return gente(e) ? e : -1;
 };
-const chaveDoPainel = () => S.leilao ? ['leilao', S.leilao.id, S.leilao.lance, S.leilao.de, ocupado()].join('|') : [S.fase, S.tk, S.vez, ocupado(), meuLugar(), !!pedido && daVezT(pedido.t), vezNaFila(), S.fase === 'rolar' ? S.preso[S.vez] : S.fase === 'obras' ? M.grupoDe(S.pos[S.vez]).reduce((n, c) => n + S.obra[c], 0) : 0].join('|');
+const chaveDoPainel = () => S.fase === 'cobranca' ? ['cobranca', meuLugar(), Bc.contasDaqui().map(d => d.id).join() || S.dividas.length, ocupado(), !!pedido && daVezT(pedido.t), vezNaFila()].join('|') : S.leilao ?      // o pagamento de outra pessoa não mexe no botão de quem ainda vai pagar
+  ['leilao', S.leilao.id, S.leilao.lance, S.leilao.de, ocupado()].join('|') : [S.fase, S.tk, S.vez, ocupado(), meuLugar(), !!pedido && daVezT(pedido.t), vezNaFila(), S.fase === 'rolar' ? S.preso[S.vez] : S.fase === 'divida' ? Math.max(0, S.dividas.findIndex(d => d.de === meuLugar())) : S.fase === 'obras' ? M.grupoDe(S.pos[S.vez]).reduce((n, c) => n + S.obra[c], 0) : 0].join('|');
 
 function painel() {
   const q = quemMostra(), cab = q >= 0 && S.eq[q] ? cartaoHTML(q) : '', n = cab && ['rolar', 'comprar', 'carta'].includes(S.fase) && S.vivo[q] ? quantasCartas(q) : 0;      // no leilão, na dívida e na obra, o espaço é dos botões da hora
@@ -5178,8 +5430,8 @@ function acao() {
   if (ocupado()) return dito2(S.leilao ? `Leilão ${esc(com('d', S.leilao.casa))}` : vis && vis.vivo[vis.vez] ? `Vez de ${nm(vis.vez)}` : 'Um instante', '');
   if (S.leilao) return painelLeilao();
   const meu = possoJogar(e), tk = S.tk;
-  const quem = modo === 'juntos' ? nm(e) : 'Você';
-  if ((pedido && daVezT(pedido.t)) || vezNaFila()) return dito2('Um instante', '');
+  if ((pedido && daVezT(pedido.t)) || vezNaFila()) return pedido && pedido.t === 'quitar' ? dito2('Mandando o Pix', 'Um instante.') : dito2('Um instante', '');
+  if (S.fase === 'cobranca' || S.fase === 'divida') return Bc.painel();
   if (S.fase === 'rolar') {
     if (!meu) return dito2(e === eu ? 'É a sua vez' : `Vez de ${nm(e)}`, voltando() ? porQueEspera() : eu >= 0 && S.eq[e].tipo === 'gente' ? 'Enquanto isso, dá para ver as cartinhas, hipotecar e negociar.' : '') + esperaMaquina();
     if (S.preso[e]) {
@@ -5201,13 +5453,6 @@ function acao() {
   if (S.fase === 'carta') {
     const k = M.CARTAS[S.carta];
     return `<div class="sorte"><b>${esc(k.texto)}</b><span>${efeito(k, e)}</span></div>` + (meu ? b('prim', 'ok', 'Certo', tk) : dito2(`Carta de ${nm(e)}`) + esperaMaquina());
-  }
-  if (S.fase === 'divida') {
-    const d = S.dividas[0], para = d.para >= 0 ? nm(d.para) : 'o banco', falta = d.valor - S.saldo[e];
-    if (!meu) return dito2(`${nm(e)} precisa juntar ${rs(d.valor)}`, `Para pagar ${para}.`) + esperaMaquina();
-    const da = M.alcance(S, e) >= d.valor;
-    return dito2(`${quem} deve ${rs(d.valor)} a${d.para >= 0 ? ' ' : 'o '}${d.para >= 0 ? para : 'banco'}. Faltam ${rs(falta)}.`, da ? 'Venda obras, hipoteque ou negocie. Quando o saldo alcançar, a conta é paga sozinha.' : 'Vendendo e hipotecando tudo, ainda falta. Só uma negociação resolve.') +
-      `<div class="duas">${b('prim', 'abre', 'Levantar dinheiro', 'titulos')}${b('claro', 'abre', 'Negociar', 'negociar')}</div>${b('liso perigo', 'falir', 'Declarar falência', tk)}`;
   }
   return '';
 }
@@ -5293,19 +5538,21 @@ function folhaVale() {
   if (f.t === 'ajustes') return ajustando();
   if (!S || tela !== 'jogo') return false;
   if (f.t === 'criador' && !podeMexer()) return false;
+  if (f.t === 'juntar' && !Bc.juntarVale()) return false;        // juntou e pagou, ou a conta não existe mais
   return S.fase !== 'fim' || tocando || ui.verFim;
 }
 function folha() {
   const f = ui.folha;
   if (!f) return '';
-  const g = { titulos: gTitulos, casa: gCasa, negociar: gNegociar, mesa: gMesa, historico: gHistorico, regras: gRegras, criador: gCriador, ajustes: gAjustes }[f.t]();
+  const g = { titulos: gTitulos, casa: gCasa, negociar: gNegociar, mesa: gMesa, historico: gHistorico, juntar: () => Bc.gJuntar(f.x), regras: gRegras, criador: gCriador, ajustes: gAjustes }[f.t]();
   return `<div class="veu" data-a="fecha-fora"><section class="gaveta" role="dialog" aria-modal="true" aria-labelledby="gaveta-t" tabindex="-1"><header>${g.volta ? `<button type="button" class="ic" data-a="${g.volta[0]}"${g.volta[1] === undefined ? '' : ` data-x="${g.volta[1]}"`} aria-label="Voltar">${Arte.traco('volta')}</button>` : ''}<h2 id="gaveta-t">${g.titulo}</h2><button type="button" class="ic" data-a="fecha" aria-label="Fechar">${Arte.traco('fecha')}</button></header>${chamado()}<div class="rola" data-rola="${f.t}${f.k === undefined ? '' : ' ' + esc(f.k)}">${g.corpo}</div>${g.pe ? `<footer>${g.pe}</footer>` : ''}</section></div>`;
 }
 // Com a gaveta aberta, a pessoa não vê o painel: se a mesa espera por ela, a gaveta avisa.
 function chamado() {
   if (!S || S.fase === 'fim' || tela !== 'jogo' || modo === 'juntos' || ocupado()) return '';
   const eu = meuLugar(), l = S.leilao;
-  const t = l ? (l.dentro.includes(eu) && l.de !== eu ? `Leilão ${esc(com('d', l.casa))}: ${l.de < 0 ? 'sem lance' : rs(l.lance)}` : '') : M.esperado(S) !== eu || !possoJogar(eu) ? '' : S.fase === 'obras' ? `Você pode construir em ${esc(TEMA.grupos[CASAS[S.pos[eu]].g].nome)}` : S.fase !== 'divida' ? 'É a sua vez' : ui.folha.t === 'titulos' ? '' : `Você precisa juntar ${rs(S.dividas[0].valor)}`;
+  const contas = Bc.contasDaqui(), semRs = Bc.semSaldo();
+  const t = contas.length ? (ui.folha.t === 'juntar' ? '' : Bc.textoPagar(contas)) : semRs ? (['titulos', 'juntar'].includes(ui.folha.t) ? '' : `Faltam ${rs(semRs.valor - S.saldo[eu])} para pagar ${semRs.para >= 0 ? nm(semRs.para) : 'o banco'}`) : l ? (l.dentro.includes(eu) && l.de !== eu ? `Leilão ${esc(com('d', l.casa))}: ${l.de < 0 ? 'sem lance' : rs(l.lance)}` : '') : M.esperado(S) !== eu || !possoJogar(eu) ? '' : S.fase === 'obras' ? `Você pode construir em ${esc(TEMA.grupos[CASAS[S.pos[eu]].g].nome)}` : 'É a sua vez';
   return t ? `<button type="button" class="chamado" data-a="fecha-tudo"><span>${t}</span><em>Ir para a mesa</em></button>` : '';
 }
 // Num aparelho só, a gaveta pergunta de quem se trata.
@@ -5333,7 +5580,7 @@ function gTitulos() {
   const meu = possoJogar(q);
   const meus = M.TITULOS.filter(c => S.dono[c] === q);
   const esperando = pedido && pedido.casa !== undefined || fila.length;
-  const aperto = meu && S.fase === 'divida' && S.dividas[0].de === q;      // precisando de dinheiro: hipotecar e vender ficam logo embaixo de cada cartinha
+  const conta = meu ? Bc.semSaldo() : null, aperto = !!conta && conta.de === q;      // precisando de dinheiro: hipotecar e vender ficam logo embaixo de cada cartinha
   const lugarDa = (c, op) => `<div class="vaga-t">${cartinha(c, op)}${aperto && !(op && op.falta) ? botaoHipoteca(c, q) : ''}</div>`;
   const blocos = [];
   TEMA.grupos.forEach((gr, g) => {
@@ -5347,7 +5594,7 @@ function gTitulos() {
   if (lojas.length) blocos.push(`<section class="grupo" style="--c:#20242B;--t:#fff"><h3>Lojas Fancar<span>${lojas.length} de ${M.LOJAS.length}</span></h3><div class="tits">${lojas.map(c => lugarDa(c)).join('')}</div><p class="nota">Cada loja vale sozinha: compra, cobra e hipoteca sem depender das outras. Com ${lojas.length}, cada uma cobra ${L[lojas.length - 1]}.${lojas.length < 8 ? ` Com ${lojas.length + 1}, ${L[lojas.length]}.` : ''}</p></section>`);
   const emp = meus.filter(c => CASAS[c].t === 'empresa');
   if (emp.length) blocos.push(`<section class="grupo" style="--c:#6C7480;--t:#fff"><h3>Empresas<span>${emp.length} de ${CASAS.filter(c => c.t === 'empresa').length}</span></h3><div class="tits">${emp.map(c => lugarDa(c)).join('')}</div><p class="nota">Cada empresa vale sozinha e cobra ${aluguelTxt(emp[0])} de quem parar nela.</p></section>`);
-  const d = S.fase === 'divida' && S.dividas[0].de === q ? S.dividas[0] : null;
+  const d = aperto ? conta : null;
   const livre = M.livre(S, q);
   const resumo = `<div class="resumo"><span>Saldo<b>${rs(S.saldo[q])}</b></span>${livre !== S.saldo[q] ? `<span>Livre<b>${rs(livre)}</b></span>` : ''}<span>Patrimônio<b>${rs(M.patrimonio(S, q))}</b></span>${S.passes[q] ? `<span>Liberação<b>${S.passes[q]}</b></span>` : ''}</div>`;
   const podeDesistir = meu && S.fase !== 'fim';
@@ -5482,7 +5729,7 @@ function gRegras() {
   const L = M.alugueisLojas(daMesa());
   return { titulo: 'Como jogar', corpo: `<article class="regras">
   <h3>A ideia</h3><p>Dê a volta pelo tabuleiro, compre propriedades e cobre aluguel de quem parar nelas. Quem fica sem ter como pagar vai à falência. Jogam de ${MIN} a ${MAX} participantes, pessoas ou máquinas. Cada um começa com ${rs(TEMA.saldo)}.</p>
-  <h3>A sua vez</h3><ul><li>Toque na bolinha do Claude para jogar os dois dados, e ande. Ela fica no meio do tabuleiro e aparece também embaixo, na sua vez. Passou pela Partida, recebe ${rs(M.volta(daMesa()))}.</li><li>${M.tabela(daMesa()).uma ? 'Dados iguais: mais uma jogada. Se saírem iguais outra vez, a vez passa.' : 'Dados iguais: joga de novo. Três vezes seguidas: vai para o Pátio do Detran.'}</li><li>Casa sem dono: compre pelo preço ou mande a leilão. Casa com dono: o aluguel é pago sozinho.</li><li>Resolvida a casa, a vez passa sozinha.</li></ul>
+  <h3>A sua vez</h3><ul><li>Toque na bolinha do Claude para jogar os dois dados, e ande. Ela fica no meio do tabuleiro e aparece também embaixo, na sua vez. Passou pela Partida, recebe ${rs(M.volta(daMesa()))}.</li><li>${M.tabela(daMesa()).uma ? 'Dados iguais: mais uma jogada. Se saírem iguais outra vez, a vez passa.' : 'Dados iguais: joga de novo. Três vezes seguidas: vai para o Pátio do Detran.'}</li><li>Casa sem dono: compre pelo preço ou mande a leilão. Casa com dono: ${S && !S.op.pix ? 'o aluguel sai sozinho do seu saldo.' : 'toque em Pagar, e o aluguel vai para a pessoa. A mesa espera. O que é do banco sai sozinho.'}</li><li>Resolvida a casa, a vez passa sozinha.</li></ul>
   <h3>Casas que dão dinheiro</h3><ul>${CASAS.filter(c => c.t === 'bonus').map(c => `<li><b>${esc(c.nome)}.</b> Quem parar nela recebe ${rs(c.valor)}.</li>`).join('')}<li><b>Partida.</b> ${M.parada(daMesa()) === M.volta(daMesa()) ? `Quem passa ou para nela recebe ${rs(M.volta(daMesa()))}.` : `Quem passa por ela recebe ${rs(M.volta(daMesa()))}. Quem para bem nela recebe ${rs(M.parada(daMesa()))}.`}</li>${M.tabela(daMesa()).pote ? `<li><b>Feriado.</b> O que todos pagam ao banco em IPVA, IPTU e cartas junta num pote. Quem parar no Feriado leva tudo.</li>` : ''}${M.tabela(daMesa()).fecha ? `<li><b>Cidade completa.</b> Quem junta as 3 propriedades de uma cidade recebe ${rs(M.tabela(daMesa()).fecha)} do banco, uma vez por cidade em cada partida.</li>` : ''}</ul>
   <h3>Suas cartinhas</h3><p>O botão Cartinhas mostra tudo o que você tem. Toque numa para ver os aluguéis, hipotecar ou resgatar.</p>
   <h3>A qualquer hora</h3><p>Negociar, hipotecar, resgatar e vender obra valem sempre, mesmo na vez dos outros. Construir é só na sua vez, parando na cidade.</p>
@@ -5492,7 +5739,7 @@ function gRegras() {
   <h3>Hipoteca</h3><p>O banco paga metade do preço, e a propriedade para de cobrar. Para resgatar, paga-se essa metade mais 10% dela.</p>
   <h3>Negociar</h3><p>Troque propriedades, dinheiro e cartas de liberação com qualquer pessoa. Cidade com obra não entra. A proposta cai se ninguém responder em 3 voltas da mesa.</p>
   <h3>Pátio do Detran</h3><p>${M.tabela(daMesa()).visita ? 'Vai para lá quem para na Blitz ou tira a carta errada. A primeira vez de cada pessoa é só um aviso: ela vai de visita e joga normalmente na vez seguinte. Da segunda em diante, fica presa.' : 'Vai para lá quem para na Blitz, tira a carta errada ou três dados iguais seguidos.'} Para sair: pagar ${rs(TEMA.fianca)} antes de jogar, usar a carta de liberação ou tirar dados iguais. Na terceira tentativa sem dados iguais, paga ${rs(TEMA.fianca)} e anda. De lá, os aluguéis continuam entrando.</p>
-  <h3>Sem dinheiro</h3><p>Venda obras, hipoteque ou negocie: quando o saldo alcança, a conta é paga sozinha. Se não der, declare falência. Devendo a uma pessoa, ela fica com tudo. Devendo ao banco, as propriedades voltam a ficar à venda.</p>
+  <h3>Sem dinheiro</h3><p>Venda obras, hipoteque ou negocie: a tela mostra quanto falta e o que dá para fazer. Juntou, toque em Pagar. Se não der, declare falência. Devendo a uma pessoa, ela fica com tudo. Devendo ao banco, as propriedades voltam a ficar à venda.</p>
   <h3>Regra rápida</h3><p>Cada um começa com 2 propriedades sorteadas. Da rodada ${TEMA.altaDe} em diante é alta temporada: os aluguéis valem uma vez e meia, e sobem mais a cada ${TEMA.altaCada} rodadas.</p>
   <h3>Com tempo</h3><p>Quando o tempo acaba, a rodada termina e vence o maior patrimônio: saldo, mais o preço das propriedades (metade, se hipotecada), mais o que foi gasto em obras.</p>
   <h3>Modo criador</h3><p>É opcional, e fica junto das regras. Quem abre a partida é o administrador: antes de começar, toca em Ajustar a partida e escolhe o dinheiro e os imóveis de cada pessoa na largada, a sorte de cada uma, de 0,5 a 5,0, o aluguel, o dinheiro por volta e o ritmo. Só essa pessoa vê os ajustes, e quando a partida começa tudo trava. Em todos os celulares aparece que o modo está ligado.</p>
@@ -5736,6 +5983,8 @@ const TOQUES = {
 
   rolar(x) { if (joga({ t: 'rolar', tk: +x }) && pedido && !quieto()) rolaDados(); },        // em rede, os dados giram até a resposta chegar
   pagar(x) { joga({ t: 'pagar', tk: +x }); },
+  quitar(x) { if (joga({ t: 'quitar', id: +x }) && ui.folha && ui.folha.t === 'juntar') { ui.folha = null; desenha(); } },
+  juntar(x) { abreFolha({ t: 'juntar', x }); },
   passe(x) { joga({ t: 'passe', tk: +x }); },
   comprar(x) { joga({ t: 'comprar', tk: +x }); },
   leiloar(x) { joga({ t: 'leiloar', tk: +x }); },
@@ -5856,6 +6105,7 @@ function toque(e, bt, a) {
     return;
   }
   if (repetiu) { repetiu = false; return; }                      // o dedo ficou apertado: já valeu
+  if (TRANCA.includes(a) && !ui.folha && trancada()) { chamaPagar(); return; }
   TOQUES[a](bt.dataset.x, bt);
 }
 // Os botões de dinheiro repetem enquanto o dedo fica apertado.

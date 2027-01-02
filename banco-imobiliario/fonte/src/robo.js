@@ -163,6 +163,7 @@ function pensa(S, i) {
     if (M.alcance(S, i) < d.valor) return { t: 'falir', tk };
     return levanta(S, i) || { t: 'falir', tk };
   }
+  if (S.fase === 'cobranca') { const d = M.aPagar(S, i)[0]; return d ? { t: 'quitar', id: d.id } : null; }      // a máquina paga sozinha dentro do motor; isto é para quem pensa por uma pessoa
   if (S.fase === 'carta') return { t: 'ok', tk };
   if (S.fase === 'obras') return (!S.eq[i].piloto && constroi(S, i)) || { t: 'seguir', tk };
   if (S.fase === 'comprar') {
@@ -237,7 +238,7 @@ function proxima(S) {
     for (const i of ordem) { const a = noLeilao(S, i); if (a) return { quem: i, acao: a, calma: 1800 + Math.floor(1400 * acaso(S, 'pausa', l.id, l.lance)) }; }
     return null;
   }
-  const i = M.esperado(S);
+  const i = S.fase === 'cobranca' ? S.eq.findIndex((_, k) => maq(k) && M.aPagar(S, k).length) : M.esperado(S);
   if (!maq(i)) return null;
   const acao = pensa(S, i);
   return acao ? { quem: i, acao, calma: { rolar: 800, ok: 3600, comprar: 1700, leiloar: 1700, construir: 1100, seguir: 700, propor: 1500 }[acao.t] || 1300 } : null;

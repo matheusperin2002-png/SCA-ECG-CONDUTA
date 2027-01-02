@@ -37,7 +37,7 @@
   var deFora = /_AutofillCallbackHandler|webkit\.messageHandlers|__gCrWeb|gCrWeb|instantSearchSDK|zaloJSV2|ceCurrentVideo|_pcmBridge|fbNavigation|WeixinJSBridge/;
   function doJogo(e, onde) {
     if (deFora.test(e.message || '')) return false;
-    if (/(jogo|motor|robo|rede|arte|tema|mqtt(\.min)?)\.js/.test(onde)) return true;
+    if (/(jogo|banco|motor|robo|rede|arte|tema|mqtt(\.min)?)\.js/.test(onde)) return true;
     return !!e.filename && e.filename.split(/[?#]/)[0] === location.href.split(/[?#]/)[0] && (e.lineno || 0) > 20;
   }
   function mostra() {
@@ -73,7 +73,7 @@
     var r = e.reason, onde = String(r && r.stack || '');
     if (!(r instanceof Error) || deFora.test(onde + r.message)) return;
     if (/mesa\.js|three(\.min)?\.js/.test(onde)) { if (window.DONOS_MESA_FALHOU) window.DONOS_MESA_FALHOU(); return; }
-    if (/(jogo|motor|robo|rede|arte|tema)\.js/.test(onde)) mostra();
+    if (/(jogo|banco|motor|robo|rede|arte|tema)\.js/.test(onde)) mostra();
   });
 })();
 </script>

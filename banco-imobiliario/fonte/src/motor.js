@@ -131,7 +131,14 @@ const devedor = S => S.fase === 'divida' && S.dividas.length ? S.dividas[0].de :
    1 = partida começada na versão 52, em que essa pessoa ainda podia dar e tirar durante o jogo, à vista de todos: segue assim até o fim dela.
    Só para essas, criador(S) diz de quem é o botão (a primeira pessoa da lista); -1: ninguém mexe. */
 const criador = S => S.op.criador === 1 ? S.eq.findIndex(e => (e.era || e.tipo) === 'gente') : -1;
-const esperado = S => S.fase === 'fim' || S.fase === 'leilao' ? -1 : S.fase === 'divida' ? S.dividas[0].de : S.vez;
+// Nas partidas com S.op.pix, a pessoa só paga a outra quando toca em Pagar: a mesa espera na fase 'cobranca'. Máquina paga sozinha, e a conta com o banco continua automática.
+const naMao = (S, d) => S.op.pix === 1 && d.para >= 0 && S.eq[d.de].tipo === 'gente';
+const cabe = (S, d) => S.saldo[d.de] >= d.valor;
+const cobrada = S => S.dividas.find(d => naMao(S, d) && cabe(S, d));
+// O que a pessoa i paga com um toque só: todas as contas dela com os outros que o saldo cobre, na ordem. Vazio, se não há o que pagar agora.
+function aPagar(S, i) { let r = S.saldo[i]; return S.fase !== 'cobranca' ? [] : S.dividas.filter(d => d.de === i && d.para >= 0 && r >= d.valor && (r -= d.valor, true)); }
+const comConta = S => S.fase === 'divida' || S.fase === 'cobranca';
+const esperado = S => S.fase === 'fim' || S.fase === 'leilao' ? -1 : S.fase === 'divida' ? S.dividas[0].de : S.fase === 'cobranca' ? cobrada(S).de : S.vez;
 const restante = S => S.op.fim === 'tempo' ? Math.max(0, S.op.minutos * 60000 - S.jogado) : null;
 
 /* ---------- partida nova ---------- */
@@ -241,7 +248,7 @@ function nova(o) {
     fim: o.op && o.op.fim === 'tempo' ? 'tempo' : 'ultimo',
     minutos: o.op && inteiro(o.op.minutos, 5, 600) ? o.op.minutos : 60,
     nivel: o.op && inteiro(o.op.nivel, 0, 2) ? o.op.nivel : 1,
-    juntos: !!(o.op && o.op.juntos), ...(tab > 1 ? { tab } : {}),
+    juntos: !!(o.op && o.op.juntos), ...(tab > 1 ? { tab } : {}), ...(tab > 3 ? { pix: 1 } : {}),      // pix: quem deve a outra pessoa toca em Pagar
     ...(antes.criador ? ajustes(veio === tab ? antes : muda(antes, veio, tab), n) : {}),             // sem ele, a partida é igual à de sempre, até na forma
   };
   const zeros = () => Array(n).fill(0);
@@ -280,29 +287,31 @@ const MAX_CRIA = 60, MAX_DINHEIRO = 10000;
 function mexeu(S, e) { ev(S, e); S.cria = (S.cria || []).concat({ ...e, rod: S.rod, k: S.cn = (S.cn || 0) + 1 }).slice(-MAX_CRIA); }
 function deve(S, de, para, valor, por, c) { S.dividas.push({ id: ++S.nd, de, para, valor, por, ...(c === undefined ? {} : { c }) }); }
 
-// Paga o que der para pagar, de qualquer pessoa: quem tem saldo não fica preso atrás de quem não tem. Sobrando dívida, para em quem deve;
-// sem dívida, a partida segue.
+function acerta(S, d) {
+  S.dividas.splice(S.dividas.indexOf(d), 1);
+  S.saldo[d.de] -= d.valor;
+  if (d.para >= 0) S.saldo[d.para] += d.valor;
+  else if (S.pote !== undefined && (d.por === 'imposto' || d.por === 'carta')) S.pote += d.valor;      // espera quem parar no Feriado
+  if (d.por === 'aluguel') {
+    S.est.pag[d.de] += d.valor; S.est.rec[d.para] += d.valor;
+    if (!S.est.maior || d.valor > S.est.maior.v) S.est.maior = { v: d.valor, de: d.de, para: d.para, c: d.c };
+  }
+  ev(S, { t: 'paga', q: d.de, para: d.para, v: d.valor, por: d.por, ...(d.c === undefined ? {} : { c: d.c }) });
+}
+// Paga o que der para pagar, de qualquer pessoa: quem tem saldo não fica preso atrás de quem não tem. O que a pessoa paga com a mão espera o toque dela.
+// Sobrando só dívida sem saldo, para em quem deve; sem dívida, a partida segue.
 function segue(S) {
   while (S.dividas.length) {
     if (S.fase === 'fim') return;
-    const k = S.dividas.findIndex(x => S.saldo[x.de] >= x.valor), d = S.dividas[Math.max(0, k)];
-    if (k < 0) {
-      if (S.dv !== d.id || S.fase !== 'divida') {
-        S.dv = d.id;
-        decide(S, 'divida');
-        ev(S, { t: 'divida', q: d.de, para: d.para, v: d.valor });
-      }
-      return;
+    const sozinha = S.dividas.find(x => cabe(S, x) && !naMao(S, x));
+    if (sozinha) { acerta(S, sozinha); continue; }
+    const toque = cobrada(S), d = toque || S.dividas[0], fase = toque ? 'cobranca' : 'divida';
+    if (S.dv !== d.id || S.fase !== fase) {
+      S.dv = d.id;
+      decide(S, fase);
+      ev(S, { t: fase, q: d.de, para: d.para, v: d.valor, ...(toque ? { por: d.por, ...(d.c === undefined ? {} : { c: d.c }) } : {}) });
     }
-    S.dividas.splice(k, 1);
-    S.saldo[d.de] -= d.valor;
-    if (d.para >= 0) S.saldo[d.para] += d.valor;
-    else if (S.pote !== undefined && (d.por === 'imposto' || d.por === 'carta')) S.pote += d.valor;      // espera quem parar no Feriado
-    if (d.por === 'aluguel') {
-      S.est.pag[d.de] += d.valor; S.est.rec[d.para] += d.valor;
-      if (!S.est.maior || d.valor > S.est.maior.v) S.est.maior = { v: d.valor, de: d.de, para: d.para, c: d.c };
-    }
-    ev(S, { t: 'paga', q: d.de, para: d.para, v: d.valor, por: d.por, ...(d.c === undefined ? {} : { c: d.c }) });
+    return;
   }
   if (S.fase === 'fim') return;
   if (S.cont) { const n = S.cont.n; S.cont = null; if (S.vivo[S.vez]) return anda(S, n); }
@@ -440,7 +449,7 @@ function quebra(S, i, para, porque = 0) {
   if (!S.eq.some((e, k) => S.vivo[k] && (e.tipo === 'gente' || e.era === 'gente'))) return acaba(S, 'maquinas');
   completa(S);                                                   // só se a partida continua: no fim, o prêmio não muda nada e atrasaria o resultado
   if (l) return confereLeilao(S);
-  if (S.fase === 'divida' || i === S.vez) segue(S);
+  if (comConta(S) || i === S.vez) segue(S);
 }
 
 /* ---------- negociação ---------- */
@@ -454,8 +463,8 @@ function lado(x) {                                               // só deixa pa
   return { c: c.slice().sort((a, b) => a - b), r, p };
 }
 const nada = l => !l.c.length && !l.r && !l.p;
-// '' se a troca ainda é possível; senão, o motivo.
-function trocaVale(S, p) {
+// '' se a troca ainda é possível; senão, o motivo. paraFicar: a proposta de quem ainda vai tocar em Pagar não cai por isso; só não pode ser aceita antes.
+function trocaVale(S, p, paraFicar) {
   if (!S.vivo[p.de] || !S.vivo[p.para]) return 'Uma das pessoas já saiu da partida.';
   for (const [l, i, j] of [[p.da, p.de, p.para], [p.quer, p.para, p.de]]) {
     const outro = l === p.da ? p.quer : p.da;
@@ -465,7 +474,7 @@ function trocaVale(S, p) {
     }
     if (l.p > S.passes[i]) return 'Falta a carta de liberação.';
     if (l.r > livre(S, i)) return `${S.eq[i].nome} não tem ${rs(l.r)} livres.`;
-    if (devendo(S, i) && l.r > outro.r) return `${S.eq[i].nome} precisa acertar uma dívida antes.`;
+    if (devendo(S, i) && l.r > outro.r && !(paraFicar && S.fase === 'cobranca')) return `${S.eq[i].nome} precisa acertar uma dívida antes.`;
   }
   return '';
 }
@@ -525,6 +534,7 @@ function pode(S, quem, a, origem, ctx = {}) {
     return '';
   }
   if (t === 'falir') return S.fase !== 'divida' || S.dividas[0].de !== quem || a.tk !== S.tk ? VELHA : '';
+  if (t === 'quitar') return !aPagar(S, quem).some(d => d.id === a.id) ? VELHA : '';      // o número da conta, que não se repete: o segundo toque não acha mais o que pagar
   if (t === 'desistir') return '';
 
   if (t === 'construir' || t === 'vender' || t === 'hipotecar' || t === 'resgatar') {
@@ -629,8 +639,8 @@ const FAZ = {
   },
   construir(S, i, a) { S.saldo[i] -= CASAS[a.casa].casa; S.obra[a.casa]++; ev(S, { t: 'constroi', q: i, c: a.casa, nv: S.obra[a.casa], v: CASAS[a.casa].casa }); if (grupoDe(a.casa).every(c => S.obra[c] === 5)) segue(S); },
   seguir(S) { segue(S); },
-  vender(S, i, a) { S.obra[a.casa]--; S.saldo[i] += valorVenda(a.casa); ev(S, { t: 'desfaz', q: i, c: a.casa, nv: S.obra[a.casa], v: valorVenda(a.casa) }); if (S.fase === 'divida') segue(S); },
-  hipotecar(S, i, a) { S.hip[a.casa] = 1; S.saldo[i] += valorHipoteca(a.casa); ev(S, { t: 'hipoteca', q: i, c: a.casa, v: valorHipoteca(a.casa) }); if (S.fase === 'divida') segue(S); },
+  vender(S, i, a) { S.obra[a.casa]--; S.saldo[i] += valorVenda(a.casa); ev(S, { t: 'desfaz', q: i, c: a.casa, nv: S.obra[a.casa], v: valorVenda(a.casa) }); if (comConta(S)) segue(S); },
+  hipotecar(S, i, a) { S.hip[a.casa] = 1; S.saldo[i] += valorHipoteca(a.casa); ev(S, { t: 'hipoteca', q: i, c: a.casa, v: valorHipoteca(a.casa) }); if (comConta(S)) segue(S); },
   resgatar(S, i, a) { S.hip[a.casa] = 0; S.saldo[i] -= valorResgate(a.casa); ev(S, { t: 'resgata', q: i, c: a.casa, v: valorResgate(a.casa) }); },
   lance(S, i, a) { S.leilao.lance = a.valor; S.leilao.de = i; ev(S, { t: 'lance', q: i, v: a.valor, c: S.leilao.casa }); confereLeilao(S); },
   sair(S, i) { S.leilao.dentro = S.leilao.dentro.filter(x => x !== i); ev(S, { t: 'saiLeilao', q: i }); confereLeilao(S); },
@@ -652,16 +662,17 @@ const FAZ = {
     S.prop = S.prop.filter(x => x !== p);
     ev(S, { t: 'troca', de: p.de, para: p.para, da: p.da, quer: p.quer });
     completa(S);
-    if (S.fase === 'divida') segue(S);
+    if (comConta(S)) segue(S);
   },
   recusar(S, i, a) { tiraProposta(S, S.prop.find(x => x.id === a.id), 'recusou'); },
   retirar(S, i, a) { tiraProposta(S, S.prop.find(x => x.id === a.id), 'retirou'); },
+  quitar(S, i) { for (const d of aPagar(S, i)) acerta(S, d); segue(S); },
   falir(S, i) { quebra(S, i, S.dividas[0].para); },
   desistir(S, i) { const d = S.dividas.find(x => x.de === i); quebra(S, i, d ? d.para : -1, 1); },
   daDinheiro(S, i, a) {
     S.saldo[a.para] += a.valor;
     mexeu(S, { t: 'criaRs', q: i, para: a.para, v: Math.abs(a.valor), tira: a.valor < 0 ? 1 : 0 });
-    if (S.fase === 'divida') segue(S);
+    if (comConta(S)) segue(S);
   },
   // A cidade só tem obra com as três na mesma mão: mudou o dono de uma, as obras das três voltam ao banco pelo preço de venda.
   daImovel(S, i, a) {
@@ -673,9 +684,9 @@ const FAZ = {
     if (a.para < 0) S.hip[c] = 0;
     mexeu(S, { t: 'criaCasa', q: i, c, de, para: a.para, v });
     completa(S);
-    if (S.fase === 'divida' || (S.fase === 'obras' && !grupoTodo(S, S.pos[S.vez]))) segue(S);
+    if (comConta(S) || (S.fase === 'obras' && !grupoTodo(S, S.pos[S.vez]))) segue(S);
   },
-  assumir(S, _, a) { const e = S.eq[a.alvo]; e.tipo = 'maquina'; e.era = 'gente'; if (a.mudo) e.piloto = 1; else delete e.piloto; ev(S, { t: 'assume', q: a.alvo, mudo: a.mudo ? 1 : 0 }); },
+  assumir(S, _, a) { const e = S.eq[a.alvo]; e.tipo = 'maquina'; e.era = 'gente'; if (a.mudo) e.piloto = 1; else delete e.piloto; ev(S, { t: 'assume', q: a.alvo, mudo: a.mudo ? 1 : 0 }); if (S.fase === 'cobranca') segue(S); },      // a máquina paga sozinha o que a pessoa deixou por pagar
   devolver(S, _, a) { const e = S.eq[a.alvo]; e.tipo = 'gente'; delete e.era; delete e.piloto; ev(S, { t: 'volta', q: a.alvo }); },
 };
 const custoObras = (S, i, k) => TITULOS.reduce((v, c) => S.dono[c] !== i || !S.obra[c] ? v : v + (S.obra[c] === 5 ? k.v[1] : S.obra[c] * k.v[0]), 0);
@@ -694,7 +705,7 @@ function tenta(S, quem, a, origem, ctx = {}) {
     if (X.op.fim === 'tempo' && !X.ultima && X.jogado >= X.op.minutos * 60000) { X.ultima = true; ev(X, { t: 'ultima' }); }
   }
   FAZ[a.t](X, quem, a, ctx);
-  if (X.fase !== 'fim') for (const p of X.prop.slice()) if (trocaVale(X, p)) tiraProposta(X, p, 'caiu');
+  if (X.fase !== 'fim') for (const p of X.prop.slice()) if (trocaVale(X, p, true)) tiraProposta(X, p, 'caiu');
   return { S: X, erro: '' };
 }
 
@@ -722,7 +733,7 @@ const evento = n => e => {
   if (['compra', 'arremata', 'vaga', 'leilao', 'semLance', 'semAluguel', 'obras', 'constroi', 'desfaz', 'hipoteca', 'resgata', 'ganhou', 'criaCasa'].includes(e.t) && e.c === undefined) return false;
   if (e.em !== undefined && !(e.t === 'salario' && e.em === 1)) return false;
   if (e.t === 'ganha' && (e.por === 'cidade' ? !inteiro(e.g, 0, GRUPOS.length - 1) || !inteiro(e.q, 0, n - 1) : e.g !== undefined)) return false;
-  return !(['paga'].includes(e.t) && ['imposto', 'aluguel'].includes(e.por) && e.c === undefined);
+  return !(['paga', 'cobranca'].includes(e.t) && ['imposto', 'aluguel'].includes(e.por) && e.c === undefined);
 };
 // Confere com o tabuleiro da própria mesa, e deixa em uso o que estava: uma mesa que chega pela rede não mexe na que está na tela.
 function valido(S) {
@@ -737,7 +748,7 @@ function formaCerta(S) {
     const lugar = i => inteiro(i, 0, n - 1);
     if (!S.eq.every(e => e && typeof e.nome === 'string' && e.nome.length <= 40 && (e.tipo === 'gente' || e.tipo === 'maquina') && inteiro(e.cor, 0, PECAS - 1) && inteiro(e.peca, 0, PECAS - 1))) return false;
     if (!S.op || !['classica', 'rapida'].includes(S.op.regra) || !['ultimo', 'tempo'].includes(S.op.fim) || !inteiro(S.op.minutos, 5, 600) || !inteiro(S.op.nivel, 0, 2)) return false;
-    if (![undefined, 1, 2].includes(S.op.criador) || !tabelaCerta(S.op.tab) || !ajustesCertos(S.op, n)) return false;
+    if (![undefined, 1].includes(S.op.pix) || ![undefined, 1, 2].includes(S.op.criador) || !tabelaCerta(S.op.tab) || !ajustesCertos(S.op, n)) return false;
     if (S.cria !== undefined && !(S.op.criador === 1 && Array.isArray(S.cria) && S.cria.length <= MAX_CRIA && inteiro(S.cn, 0, 1e9) && S.cria.every(e => e && ['criaRs', 'criaCasa'].includes(e.t) && lugar(e.q) && inteiro(e.rod, 1, 1e6) && inteiro(e.k, 1, 1e9) && inteiro(e.para, e.t === 'criaRs' ? 0 : -1, n - 1) && inteiro(e.v, 0, 1e9) && evento(n)(e)))) return false;
     if (!lista(S.saldo, n, x => inteiro(x, 0, 1e9)) || !lista(S.pos, n, x => inteiro(x, 0, N - 1)) || !lista(S.preso, n, x => inteiro(x, 0, 3)) || !lista(S.passes, n, x => inteiro(x, 0, 999)) || !lista(S.vivo, n, x => typeof x === 'boolean')) return false;
     if (!lista(S.dono, N, x => inteiro(x, -1, n - 1)) || !lista(S.obra, N, x => inteiro(x, 0, 5)) || !lista(S.hip, N, x => x === 0 || x === 1)) return false;
@@ -748,17 +759,18 @@ function formaCerta(S) {
     if (!S.preso.every((x, i) => !x || (S.vivo[i] && S.pos[i] === T.patio))) return false;
     if (tabela(S).visita ? !lista(S.foi, n, x => x === 0 || x === 1) || S.preso.some((x, i) => x && !S.foi[i]) : S.foi !== undefined) return false;
     if (![S.nl, S.np, S.nd, S.dv].every(x => inteiro(x, 0, 1e9)) || ![0, 1, 2].includes(S.duplas) || typeof S.rep !== 'boolean' || typeof S.ultima !== 'boolean' || !inteiro(S.soma, 0, 12)) return false;
-    if (S.fase !== 'fim' && (vivos(S) < 2 || (!S.vivo[S.vez] && !['leilao', 'divida'].includes(S.fase)))) return false;      // no leilão e na dívida dos outros, quem está na vez pode ter saído
+    if (S.fase !== 'fim' && (vivos(S) < 2 || (!S.vivo[S.vez] && !['leilao', 'divida', 'cobranca'].includes(S.fase)))) return false;      // no leilão e na dívida dos outros, quem está na vez pode ter saído
     if (S.fase === 'obras' && CASAS[S.pos[S.vez]].t !== 'cidade') return false;
     if (S.fase === 'comprar' && (!CASAS[S.pos[S.vez]].preco || S.dono[S.pos[S.vez]] !== -1)) return false;
     if (!Array.isArray(S.saiu) || !S.saiu.every(lugar) || !Array.isArray(S.monte) || !S.monte.every(x => tem(CARTAS, x)) || !S.monte.length || !inteiro(S.mi, 0, S.monte.length)) return false;
     if (!lugar(S.ini) || !lugar(S.vez) || !inteiro(S.rod, 1, 1e6) || !inteiro(S.tn, 1, 1e8) || !inteiro(S.tk, 1, 1e9) || !inteiro(S.rnd, 0, 4294967295)) return false;
-    if (!['rolar', 'comprar', 'leilao', 'carta', 'obras', 'divida', 'fim'].includes(S.fase)) return false;
+    if (!['rolar', 'comprar', 'leilao', 'carta', 'obras', 'divida', 'cobranca', 'fim'].includes(S.fase)) return false;
     if (S.carta !== null && !tem(CARTAS, S.carta)) return false;
     if (S.fase === 'carta' && !S.carta) return false;
     if (S.dados !== null && !lista(S.dados, 2, x => inteiro(x, 1, 6))) return false;
     if (!Array.isArray(S.dividas) || !S.dividas.every(d => d && lugar(d.de) && inteiro(d.para, -1, n - 1) && inteiro(d.valor, 0, 1e9))) return false;
     if (S.fase === 'divida' && !S.dividas.length) return false;
+    if (S.fase === 'cobranca' && !cobrada(S)) return false;
     if (S.cont !== null && !(S.cont && inteiro(S.cont.n, 2, 12))) return false;
     if ((S.fase === 'leilao') !== !!S.leilao) return false;
     if (S.leilao && !(inteiro(S.leilao.casa, 0, N - 1) && CASAS[S.leilao.casa].preco && S.dono[S.leilao.casa] === -1 && inteiro(S.leilao.lance, 0, 1e9) && inteiro(S.leilao.de, -1, n - 1) && inteiro(S.leilao.id, 1, 1e9) && Array.isArray(S.leilao.dentro) && S.leilao.dentro.every(lugar) && (S.leilao.de < 0 || (S.leilao.dentro.includes(S.leilao.de) && S.leilao.lance <= S.saldo[S.leilao.de])))) return false;
@@ -779,7 +791,7 @@ const com = o => Object.fromEntries(Object.entries(o).map(([k, f]) => [k, (S, ..
 const Motor = {
   TEMA: T, CASAS, get N() { return N; }, MIN, MAX, PECAS, VELHA, GRUPOS, LOJAS, TITULOS, CARTAS, DA_VEZ, ACOES: Object.keys(FAZ).filter(t => !DA_MESA.includes(t)),
   rs, semente, passo, nova, tenta, desfaz, valido, grupoDe, valorHipoteca, valorResgate, valorVenda, tabela, usa, veste, passa, numero: c => numero(CASAS[c], c), PUXA, TAB, lado, nada, VAZIO,
-  ...com({ pode, vivos, grupoTodo, grupoComObra, lojasDe, livre, multiplicador, aluguel, patrimonio, alcance, devendo, devedor, criador, esperado, alugueis, alugueisLojas, vezesEmpresa, volta, parada, jogaDados, tiraCarta, restante, trocaVale, custoObras }),
+  ...com({ pode, vivos, grupoTodo, grupoComObra, lojasDe, livre, multiplicador, aluguel, patrimonio, alcance, devendo, devedor, aPagar, criador, esperado, alugueis, alugueisLojas, vezesEmpresa, volta, parada, jogaDados, tiraCarta, restante, trocaVale, custoObras }),
 };
 poe(1);
 if (typeof module !== 'undefined' && module.exports) module.exports = Motor; else raiz.Motor = Motor;
