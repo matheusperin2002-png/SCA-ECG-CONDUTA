@@ -155,6 +155,18 @@ const SINAIS = {
     x.fillStyle = TINTA; x.beginPath(); x.moveTo(-.075 * u, -.12 * u); x.lineTo(.02 * u, -.25 * u); x.lineTo(.115 * u, -.12 * u); x.fill();
     x.restore();
   },
+  // cofrinho com uma moeda entrando: a casa que dá dinheiro
+  vaquinha(x, u) {
+    x.save(); x.translate(.5 * u, .8 * u); x.lineWidth = .035 * u; x.strokeStyle = TINTA; x.lineJoin = 'round';
+    x.fillStyle = '#FFC400'; x.beginPath(); x.arc(.02 * u, -.27 * u, .1 * u, 0, 7); x.fill(); x.stroke();
+    x.fillStyle = '#F277AE';
+    for (const a of [-.14, .09]) { x.beginPath(); x.rect(a * u, .12 * u, .08 * u, .13 * u); x.fill(); x.stroke(); }
+    x.beginPath(); x.moveTo(.16 * u, -.13 * u); x.lineTo(.25 * u, -.2 * u); x.lineTo(.25 * u, -.05 * u); x.closePath(); x.fill(); x.stroke();
+    x.beginPath(); x.ellipse(0, .02 * u, .27 * u, .17 * u, 0, 0, 7); x.fill(); x.stroke();
+    x.beginPath(); cantos(x, .22 * u, -.04 * u, .11 * u, .12 * u, .03 * u); x.fill(); x.stroke();
+    x.fillStyle = TINTA; x.beginPath(); x.arc(.16 * u, -.02 * u, .022 * u, 0, 7); x.fill();
+    x.lineWidth = .045 * u; x.beginPath(); x.moveTo(-.07 * u, -.1 * u); x.lineTo(.09 * u, -.1 * u); x.stroke(); x.restore();
+  },
   imposto(x, u) {
     x.save(); x.translate(.5 * u, .76 * u); x.fillStyle = '#fff'; x.strokeStyle = TINTA; x.lineWidth = .035 * u;
     x.beginPath(); x.moveTo(-.2 * u, -.3 * u); x.lineTo(.2 * u, -.3 * u); x.lineTo(.2 * u, .28 * u);
@@ -201,7 +213,7 @@ function desenhaCasa(x, c, u) {
     escreve(x, rs(k.preco), .5 * u, 1.62 * u, .9 * u, .28 * u, 600, .19 * u, .12 * u, TINTA);
   } else {
     x.fillStyle = { carta: '#FFF6D6', imposto: '#F6E3E1', bonus: '#DFF1EA' }[k.t]; x.fillRect(0, 0, u, FUNDO * u);
-    SINAIS[k.t](x, u);
+    SINAIS[k.sinal || k.t](x, u);
     escreve(x, k.nome, .5 * u, 1.16 * u, .9 * u, .46 * u, 700, .17 * u, .09 * u, TINTA);
     if (k.valor) escreve(x, (k.t === 'bonus' ? 'Receba ' : 'Pague ') + rs(k.valor), .5 * u, 1.66 * u, .92 * u, .24 * u, 600, .15 * u, .1 * u, TINTA);
   }

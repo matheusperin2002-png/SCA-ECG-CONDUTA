@@ -62,8 +62,8 @@ function multiplicador(S, rod = S.rod) {
 }
 /* ---------- os valores desta partida ---------- */
 // S.op.tab diz com que tabela de valores a partida começou. Sem ele, é partida de antes da mudança: segue com os valores antigos até acabar.
-const TAB = 1, ALUG = [1, 1.5, 2];                 // ALUG: aluguel normal, alto e roubado, à escolha de quem liga o modo criador
-const tabela = S => T.tabelas[(S.op.tab || 1) - 1];
+const TAB = 3, ALUG = [1, 1.5, 2];                 // ALUG: aluguel normal, alto e roubado, à escolha de quem liga o modo criador
+const tabela = S => T.tabelas[S.op.tab || 1];
 const redondo = v => v < 20 ? Math.round(v) : v < 100 ? 5 * Math.round(v / 5) : 10 * Math.round(v / 10);
 const alugueis = (S, c) => S.op.tab || S.op.alug ? CASAS[c].aluguel.map((v, k) => redondo(v * tabela(S).cidade[k] * ALUG[S.op.alug || 0])) : CASAS[c].aluguel;
 const alugueisLojas = S => S.op.alug ? tabela(S).lojas.map(v => redondo(v * ALUG[S.op.alug])) : tabela(S).lojas;
@@ -71,7 +71,7 @@ const vezesEmpresa = S => tabela(S).vezes * ALUG[S.op.alug || 0];
 const volta = S => S.op.volta === undefined ? T.salario : S.op.volta;
 // O tabuleiro desta partida: as casas que mudaram de uma tabela para outra são trocadas no lugar.
 const PRIMEIRO = CASAS.slice();
-function veste(S) { let mudou = false; for (const t of T.tabelas) for (const c of Object.keys(t.casas)) { const k = tabela(S).casas[c] || PRIMEIRO[c]; if (CASAS[c] !== k) { CASAS[c] = k; mudou = true; } } return mudou; }
+function veste(S) { let mudou = false; for (const t of Object.values(T.tabelas)) for (const c of Object.keys(t.casas)) { const k = tabela(S).casas[c] || PRIMEIRO[c]; if (CASAS[c] !== k) { CASAS[c] = k; mudou = true; } } return mudou; }
 
 // Aluguel da casa c hoje. soma = dados que trouxeram a pessoa (só conta nas empresas).
 function aluguel(S, c, soma = S.soma || 0) {
@@ -103,10 +103,11 @@ const restante = S => S.op.fim === 'tempo' ? Math.max(0, S.op.minutos * 60000 - 
 
 /* ---------- partida nova ---------- */
 
-// O que o modo criador deixa ajustar antes da partida. sorte = um nível por lugar; puxa = para que casas ela puxa; mostra = a mesa vê os ajustes; revela = a sorte aparece no fim.
+// O que o modo criador deixa ajustar antes da partida. sx = a sorte de cada lugar, em décimos; alvo = as casas marcadas para cada lugar; puxa = as casas de quem não tem nenhuma marcada; mostra = a mesa vê os ajustes; revela = a sorte aparece no fim.
 const PUXA = ['lojas', 'empresas', 'beira', 'dinheiro'];
 const ajustes = (op, n) => {
-  const s = Array.from({ length: n }, (_, i) => Array.isArray(op.sorte) && inteiro(op.sorte[i], 0, 3) ? op.sorte[i] : 0);
+  const s = Array.from({ length: n }, (_, i) => Array.isArray(op.sx) ? (inteiro(op.sx[i], ...SX) ? op.sx[i] : 10) : Array.isArray(op.sorte) ? NIVEL_SX[op.sorte[i]] || 10 : 10);
+  const a = Array.from({ length: n }, (_, i) => Array.isArray(op.alvo) && Array.isArray(op.alvo[i]) && s[i] !== 10 ? [...new Set(op.alvo[i])].filter(c => inteiro(c, 0, N - 1)).sort((x, y) => x - y) : []).map(v => v.length ? v : null);
   // larg = com quanto e com quais imóveis cada lugar começa. Um imóvel vai para uma pessoa só: a primeira da lista que o tiver.
   const dados = new Set(), larg = Array.from({ length: n }, (_, i) => {
     const l = Array.isArray(op.larg) && op.larg[i] && typeof op.larg[i] === 'object' ? op.larg[i] : {};
@@ -117,20 +118,71 @@ const ajustes = (op, n) => {
     criador: 2, saldo: inteiro(op.saldo, 100, 20000) ? op.saldo : T.saldo, volta: inteiro(op.volta, 0, 2000) ? op.volta : T.salario,
     alug: inteiro(op.alug, 0, 2) ? op.alug : 0, ritmo: inteiro(op.ritmo, 0, 2) ? op.ritmo : 1,
     ...(larg.some(Boolean) ? { larg } : {}),
-    ...(s.some(Boolean) ? { sorte: s, puxa: Array.isArray(op.puxa) && op.puxa.some(x => PUXA.includes(x)) ? PUXA.filter(x => op.puxa.includes(x)) : PUXA.slice(0, 3) } : {}),
+    ...(s.some(x => x !== 10) ? { sx: s, ...(a.some(Boolean) ? { alvo: a } : {}), puxa: Array.isArray(op.puxa) && op.puxa.some(x => PUXA.includes(x)) ? PUXA.filter(x => op.puxa.includes(x)) : PUXA.slice(0, 3) } : {}),
     mostra: op.mostra ? 1 : 0, revela: op.revela === undefined || op.revela ? 1 : 0,
   };
 };
-const ajustesCertos = (o, n) => !o.criador ? ['saldo', 'volta', 'alug', 'ritmo', 'larg', 'sorte', 'puxa', 'mostra', 'revela'].every(k => o[k] === undefined)
+const ajustesCertos = (o, n) => !o.criador ? ['saldo', 'volta', 'alug', 'ritmo', 'larg', 'sorte', 'sx', 'alvo', 'puxa', 'mostra', 'revela'].every(k => o[k] === undefined)
   : (o.saldo === undefined || inteiro(o.saldo, 100, 20000)) && (o.volta === undefined || inteiro(o.volta, 0, 2000)) && [o.alug, o.ritmo].every(x => x === undefined || inteiro(x, 0, 2)) && [o.mostra, o.revela].every(x => x === undefined || x === 0 || x === 1)
     && (o.larg === undefined || lista(o.larg, n, l => l === null || !!l && (l.rs === undefined || inteiro(l.rs, 0, 20000)) && Array.isArray(l.casas) && l.casas.every(c => TITULOS.includes(c))))
-    && (o.sorte === undefined ? o.puxa === undefined : lista(o.sorte, n, x => inteiro(x, 0, 3)) && Array.isArray(o.puxa) && o.puxa.length > 0 && o.puxa.every(x => PUXA.includes(x)));
-/* A sorte (modo criador): às vezes a pessoa joga os dados duas vezes por baixo, e fica com a jogada que a leva a uma das casas escolhidas ainda sem dono, ou que a livra de uma que já é de outro.
-   Os dados são sempre dois dados de verdade, e quem está no nível 0 joga uma vez só, como sempre. */
-const SORTE = [0, 30, 60, 100];                                 // em quantas de cada 100 jogadas ela vale, por nível. Em mesa de 4, quem tem muita vence perto da metade das partidas, em vez de uma em cada quatro
+    && !(o.sorte && o.sx) && (o.alvo === undefined || !!o.sx && lista(o.alvo, n, v => v === null || Array.isArray(v) && v.length > 0 && v.length <= N && v.every((c, k) => inteiro(c, 0, N - 1) && (!k || c > v[k - 1])))) && (o.sorte === undefined && o.sx === undefined ? o.puxa === undefined : (o.sx === undefined || lista(o.sx, n, x => inteiro(x, ...SX))) && (o.sorte === undefined || lista(o.sorte, n, x => inteiro(x, 0, 3))) && Array.isArray(o.puxa) && o.puxa.length > 0 && o.puxa.every(x => PUXA.includes(x)));
+/* A sorte (modo criador), um número por lugar: 1,0 é a de sempre. S.op.sx guarda em décimos, de 5 a 50. Em todo sorteio, uma coisa boa pesa o número da sorte, uma ruim pesa 1 dividido por ele,
+   e o resto pesa 1. Abaixo de 1,0, então, é o contrário. As contas são em inteiros, para dar igual em todos os aparelhos: 1, s e 1/s viram 10s, s² e 100.
+   Onde a pessoa para. Boa: casa marcada para ela (alvo), enquanto não é de outra; cidade completa dela em que ainda dá para construir; a que falta, sem dono, numa cidade que ela já começou; e casa que dá dinheiro.
+   Ruim: casa marcada que já é de outra pessoa, IPVA, IPTU e blitz. Para quem não tem nenhuma marcada, valem as de puxa, e a que já é dela não conta.
+   Dados iguais, que dão outra jogada, pesam a média entre 1 e o número; o terceiro igual, que manda ao Pátio, é ruim. A soma dos dados só desempata: a maior pesa mais (com sorte abaixo de 1,0, a menor), no máximo
+   o bastante para nunca passar à frente de uma casa melhor. Preso no Pátio, os dados são os de sempre.
+   Cartas: boa a que dá dinheiro ou leva a uma casa boa; ruim a que cobra, prende ou leva a uma casa ruim. Na largada: a chance de começar é proporcional ao número, e na regra rápida os imóveis sorteados tendem aos marcados e aos mais caros. */
+const SX = [5, 50];
+const sx = (S, i) => S.op.sx ? S.op.sx[i] : 10;
+const pesa = (s, b) => b > 0 ? s * s : b < 0 ? 100 : 10 * s;
+function sorteiaPeso(S, peso) { let r = sorteia(S, peso.reduce((v, p) => v + p, 0)), k = 0; while (r >= peso[k]) r -= peso[k++]; return k; }
 const BEIRA = CASAS.findIndex(c => c.nome === 'Beira-Rio');
 const puxada = (S, c) => { const k = CASAS[c], p = S.op.puxa; return k.t === 'loja' ? p.includes('lojas') : k.t === 'empresa' ? p.includes('empresas') : c === BEIRA ? p.includes('beira') : k.t === 'bonus' && p.includes('dinheiro'); };
+const marcada = (S, i, c) => S.op.alvo && S.op.alvo[i] ? S.op.alvo[i].includes(c) : puxada(S, c);
+function casaBoa(S, i, c) {
+  const g = grupoDe(c), d = S.dono[c], t = CASAS[c].t;
+  if (g && (d === i ? grupoTodo(S, c) && !g.some(k => S.hip[k]) && g.some(k => S.obra[k] < 5) : d < 0 && g.some(k => S.dono[k] === i))) return 1;
+  if (marcada(S, i, c)) return !CASAS[c].preco || d < 0 ? 1 : d === i ? (S.op.alvo && S.op.alvo[i] ? 1 : 0) : S.hip[c] ? 0 : -1;
+  return t === 'bonus' ? 1 : t === 'imposto' || t === 'blitz' ? -1 : 0;
+}
 function jogaDados(S, i) {
+  const s = sx(S, i);
+  if (S.preso[i] || (s === 10 && !S.op.sorte)) return [1 + sorteia(S, 6), 1 + sorteia(S, 6)];
+  if (S.op.sorte) return dadosPorNivel(S, i);
+  const peso = [], par = s > 10 ? [s + 10, 20] : [2 * s, s + 10];
+  for (let x = 1; x <= 6; x++) for (let y = 1; y <= 6; y++) {
+    const tres = x === y && S.duplas === 2, b = tres ? -1 : casaBoa(S, i, (S.pos[i] + x + y) % N);
+    peso.push(pesa(s, b) * (5 * (s + 10) + (x + y - 7) * (s - 10)) * (x === y && !tres ? par[0] : par[1]));
+  }
+  const k = sorteiaPeso(S, peso);
+  return [1 + Math.floor(k / 6), 1 + k % 6];
+}
+// A próxima carta do monte. Com sorte, ela é escolhida por peso entre as que ainda não saíram e troca de lugar com a de cima: o monte continua com as mesmas cartas.
+function cartaBoa(S, i, id) {
+  const [, t, v] = T.cartas.find(c => c[0] === id), p = S.pos[i];
+  if (t === 'ganha' || t === 'cada' || (t === 'vai' && v === 0)) return 1;
+  if (t === 'paga' || t === 'paraCada' || t === 'patio' || (t === 'obras' && TITULOS.some(c => S.dono[c] === i && S.obra[c]))) return -1;
+  if (t === 'vai') return casaBoa(S, i, v);
+  if (t === 'volta') return casaBoa(S, i, (p - v + N) % N);
+  if (t === 'proxima') { let c = p; do c = (c + 1) % N; while (CASAS[c].t !== v); return casaBoa(S, i, c); }
+  return 0;
+}
+function tiraCarta(S, i) {
+  const s = sx(S, i);
+  if (s !== 10) { const k = S.mi + sorteiaPeso(S, S.monte.slice(S.mi).map(id => pesa(s, cartaBoa(S, i, id)))); [S.monte[S.mi], S.monte[k]] = [S.monte[k], S.monte[S.mi]]; }
+  return S.monte[S.mi++];
+}
+// O imóvel sorteado da largada rápida. livres = os que sobraram, já embaralhados.
+const PRECOS = [Math.min(...TITULOS.map(c => CASAS[c].preco)), Math.max(...TITULOS.map(c => CASAS[c].preco))];
+function tiraImovel(S, i, livres) {
+  const s = sx(S, i), [a, z] = PRECOS;
+  if (s === 10) return livres.pop();
+  return livres.splice(sorteiaPeso(S, livres.map(c => pesa(s, marcada(S, i, c) ? 1 : 0) * ((z - a) * (s + 10) + (2 * CASAS[c].preco - a - z) * (s - 10)))), 1)[0];
+}
+// As partidas começadas com a sorte em níveis (S.op.sorte, de 0 a 3) seguem como eram: às vezes a pessoa joga duas vezes por baixo e fica com a melhor.
+const SORTE = [0, 30, 60, 100], NIVEL_SX = [10, 12, 13, 15];     // e quanto cada nível vale em número, se a mesma mesa jogar de novo
+function dadosPorNivel(S, i) {
   const joga = () => [1 + sorteia(S, 6), 1 + sorteia(S, 6)];
   const gosto = ([x, y]) => {
     if (x === y && S.duplas === 2) return -1;
@@ -138,7 +190,7 @@ function jogaDados(S, i) {
     return !puxada(S, c) ? 0 : !CASAS[c].preco ? 2 : S.dono[c] < 0 ? 2 : S.dono[c] === i ? 0 : S.hip[c] ? 0 : -2;
   };
   let d = joga();
-  const chance = S.op.sorte && !S.preso[i] ? SORTE[S.op.sorte[i] || 0] : 0;
+  const chance = SORTE[S.op.sorte[i] || 0];
   if (chance && sorteia(S, 100) < chance) { const o = joga(); if (gosto(o) > gosto(d)) d = o; }
   return d;
 }
@@ -168,11 +220,12 @@ function nova(o) {
     est: { rec: zeros(), pag: zeros(), vol: zeros(), maior: null },
   };
   S.monte = embaralha(S, T.cartas.map(c => c[0]));
-  S.ini = S.vez = sorteia(S, n);
+  S.ini = S.vez = op.sx ? sorteiaPeso(S, op.sx) : sorteia(S, n);
   if (op.larg) op.larg.forEach((l, i) => { if (!l) return; if (l.rs !== undefined) S.saldo[i] = l.rs; l.casas.forEach(c => { S.dono[c] = i; }); });
   if (op.regra === 'rapida') {
     const m = embaralha(S, TITULOS).filter(c => S.dono[c] < 0);
-    for (let k = 0; k < 2; k++) for (let i = 0; i < n && m.length; i++) { const c = m.pop(); S.dono[c] = i; ev(S, { t: 'ganhou', q: i, c }); }
+    // os que o modo criador já deu contam nos 2
+    for (let k = 0; k < 2; k++) for (let i = 0; i < n && m.length; i++) { if (op.larg && op.larg[i] && op.larg[i].casas.length > k) continue; const c = tiraImovel(S, i, m); S.dono[c] = i; ev(S, { t: 'ganhou', q: i, c }); }
   }
   if (op.criador) ev(S, { t: 'modoCriador' });
   ev(S, { t: 'vez', q: S.vez, rod: 1 });
@@ -280,7 +333,7 @@ function chega(S) {
   }
   if (k.t === 'carta') {
     if (S.mi >= S.monte.length) { S.monte = embaralha(S, S.monte); S.mi = 0; }
-    S.carta = S.monte[S.mi++];
+    S.carta = tiraCarta(S, i);
     ev(S, { t: 'carta', q: i, id: S.carta });
     return decide(S, 'carta');
   }
@@ -618,7 +671,7 @@ function valido(S) {
     const lugar = i => inteiro(i, 0, n - 1);
     if (!S.eq.every(e => e && typeof e.nome === 'string' && e.nome.length <= 40 && (e.tipo === 'gente' || e.tipo === 'maquina') && inteiro(e.cor, 0, PECAS - 1) && inteiro(e.peca, 0, PECAS - 1))) return false;
     if (!S.op || !['classica', 'rapida'].includes(S.op.regra) || !['ultimo', 'tempo'].includes(S.op.fim) || !inteiro(S.op.minutos, 5, 600) || !inteiro(S.op.nivel, 0, 2)) return false;
-    if (![undefined, 1, 2].includes(S.op.criador) || S.op.tab !== undefined && !inteiro(S.op.tab, 2, T.tabelas.length) || !ajustesCertos(S.op, n)) return false;
+    if (![undefined, 1, 2].includes(S.op.criador) || S.op.tab !== undefined && !(Number.isInteger(S.op.tab) && S.op.tab > 1 && tem(T.tabelas, S.op.tab)) || !ajustesCertos(S.op, n)) return false;
     if (S.cria !== undefined && !(S.op.criador === 1 && Array.isArray(S.cria) && S.cria.length <= MAX_CRIA && inteiro(S.cn, 0, 1e9) && S.cria.every(e => e && ['criaRs', 'criaCasa'].includes(e.t) && lugar(e.q) && inteiro(e.rod, 1, 1e6) && inteiro(e.k, 1, 1e9) && inteiro(e.para, e.t === 'criaRs' ? 0 : -1, n - 1) && inteiro(e.v, 0, 1e9) && evento(n)(e)))) return false;
     if (!lista(S.saldo, n, x => inteiro(x, 0, 1e9)) || !lista(S.pos, n, x => inteiro(x, 0, N - 1)) || !lista(S.preso, n, x => inteiro(x, 0, 3)) || !lista(S.passes, n, x => inteiro(x, 0, 999)) || !lista(S.vivo, n, x => typeof x === 'boolean')) return false;
     if (!lista(S.dono, N, x => inteiro(x, -1, n - 1)) || !lista(S.obra, N, x => inteiro(x, 0, 5)) || !lista(S.hip, N, x => x === 0 || x === 1)) return false;
@@ -655,7 +708,7 @@ function valido(S) {
 const Motor = {
   TEMA: T, CASAS, N, MIN, MAX, PECAS, VELHA, GRUPOS, LOJAS, TITULOS, CARTAS, DA_VEZ, ACOES: Object.keys(FAZ).filter(t => !DA_MESA.includes(t)),
   rs, semente, passo, nova, pode, tenta, desfaz, valido, vivos, grupoDe, grupoTodo, grupoComObra, lojasDe, livre, valorHipoteca, valorResgate, valorVenda,
-  multiplicador, aluguel, patrimonio, alcance, devendo, devedor, criador, esperado, alugueis, alugueisLojas, vezesEmpresa, volta, tabela, veste, PUXA, TAB, restante, trocaVale, lado, nada, VAZIO, custoObras,
+  multiplicador, aluguel, patrimonio, alcance, devendo, devedor, criador, esperado, alugueis, alugueisLojas, vezesEmpresa, volta, tabela, veste, jogaDados, tiraCarta, PUXA, TAB, restante, trocaVale, lado, nada, VAZIO, custoObras,
 };
 if (typeof module !== 'undefined' && module.exports) module.exports = Motor; else raiz.Motor = Motor;
 })(typeof window !== 'undefined' ? window : globalThis);

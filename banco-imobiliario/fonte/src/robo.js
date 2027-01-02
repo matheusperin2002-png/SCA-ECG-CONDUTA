@@ -63,7 +63,8 @@ const QUER = { fecha: [.72, .97, 1], junta: [.6, .88, .98], barra: [.35, .6, .85
 const FORTE = { fecha: 1, junta: 1, barra: 1, parecida: 1 };
 function vontade(S, i, c) {
   const n = nivel(S, i), l = laco(S, i, c);
-  let p = QUER[l][n];
+  const q = M.tabela(S).quer || {};
+  let p = (q[CASAS[c].t === 'loja' && l === 'novo' ? 'loja' : l] || QUER[l])[n];
   if (n < 2 || !FORTE[l]) p += (acaso(S, 'jeito', i) - .5) * .24 + (acaso(S, 'gosto', i, c) - .5) * [.4, .24, .16][n];      // cada máquina tem o seu jeito e as suas preferências
   if (!FORTE[l] && S.rod > 6 && M.livre(S, i) > 1200) p += .12;                       // dinheiro sobrando
   return p;

@@ -4,13 +4,15 @@
 const TEMA = {
   nome: 'Banco Imobiliário Claude',
   saldo: 1500, salario: 200, fianca: 50, minimoLeilao: 10, passoLeilao: 10,
-  /* Os valores que já mudaram. Cada partida guarda com qual tabela começou (S.op.tab) e termina com ela.
+  /* Os valores que já mudaram. Cada partida guarda com qual tabela começou (S.op.tab; sem ele, a 1) e termina com ela. A 2 foi um rascunho que nunca valeu.
      cidade = quanto multiplica o aluguel de casas.json, do terreno ao hotel; lojas = aluguel com 1, 2, ... 8 lojas; vezes = quantas vezes os dados, nas empresas;
-     casas = o que muda no tabuleiro; vale = quanto a máquina acha que vale uma loja (a primeira, e cada outra que já tem) e uma empresa. */
-  tabelas: [
-    { cidade: [1, 1, 1, 1, 1, 1], lojas: [25, 50, 80, 120, 170, 230, 300, 400], vezes: 9, casas: {}, vale: { loja: [1, .22, .12], empresa: 175 } },
-    { cidade: [1.5, 1.5, 1.3, 1.2, 1.2, 1.2], lojas: [50, 100, 160, 240, 340, 460, 600, 800], vezes: 20, casas: { 34: { t: 'bonus', nome: 'Vaquinha da família', valor: 200, sinal: 'vaquinha' } }, vale: { loja: [1.4, .3, .2], empresa: 260 } },
-  ],
+     casas = o que muda no tabuleiro; vale = quanto a máquina acha que vale uma loja (a primeira, e cada outra que já tem) e uma empresa;
+     quer = a chance de ela querer, por nível, a primeira loja, a primeira empresa e as seguintes (sem isto, vale a de robo.js). */
+  tabelas: {
+    1: { cidade: [1, 1, 1, 1, 1, 1], lojas: [25, 50, 80, 120, 170, 230, 300, 400], vezes: 9, casas: {}, vale: { loja: [1, .22, .12], empresa: 175 } },
+    3: { cidade: [1.25, 1.25, 1.15, 1.1, 1.1, 1.1], lojas: [50, 100, 150, 200, 260, 330, 410, 500], vezes: 20, casas: { 34: { t: 'bonus', nome: 'Vaquinha da família', valor: 200, sinal: 'vaquinha' } }, vale: { loja: [1.4, .3, .2], empresa: 260 },
+      quer: { loja: [.52, .62, .75], solta: [.5, .6, .72], parecida: [.55, .75, .88] } },
+  },
   patio: 15, blitz: 45, altaDe: 15, altaCada: 5,
   grupos: [{"nome": "Laranjeiras do Sul", "cor": "Laranja", "hex": "#F07C1D", "casa": 50}, {"nome": "Campo Mourão", "cor": "Verde", "hex": "#2A8340", "casa": 60}, {"nome": "Águas do Paraná", "cor": "Azul-claro", "hex": "#56C5EE", "casa": 70}, {"nome": "Ponta Grossa", "cor": "Marrom", "hex": "#8A5A3C", "casa": 80}, {"nome": "Cascavel", "cor": "Amarelo", "hex": "#F6C915", "casa": 100}, {"nome": "Ciudad del Este", "cor": "Verde-limão", "hex": "#A5CF3A", "casa": 110}, {"nome": "Maringá", "cor": "Rosa", "hex": "#F277AE", "casa": 130}, {"nome": "Foz do Iguaçu", "cor": "Azul", "hex": "#2166D1", "casa": 140}, {"nome": "Porto Alegre", "cor": "Vermelho", "hex": "#D3262B", "casa": 160}, {"nome": "Curitiba", "cor": "Roxo", "hex": "#7D43B8", "casa": 180}, {"nome": "Balneário Camboriú", "cor": "Azul-marinho", "hex": "#1B2B5E", "casa": 200}],
   casas: [

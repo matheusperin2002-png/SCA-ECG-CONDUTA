@@ -285,8 +285,9 @@ const Sala = {
   // Os ajustes do modo criador, guardados por pessoa (a chave é o aparelho; m0, m1... são as máquinas) e, na hora de começar, postos na ordem dos lugares.
   chaves: P => P.gente.map(g => g.id).concat(Array.from({ length: P.maquinas }, (_, i) => 'm' + i)),
   ajustes(aj, chaves) {
+    const casas = v => Array.isArray(v) ? v.filter(c => Number.isInteger(c) && c >= 0 && c < M.CASAS.length) : [];
     const a = aj || {}, g = k => (a.gente && Object.prototype.hasOwnProperty.call(a.gente, k) && a.gente[k]) || {};
-    return { criador: true, saldo: a.saldo, volta: a.volta, alug: a.alug, ritmo: a.ritmo, puxa: a.puxa, mostra: a.mostra, revela: a.revela, sorte: chaves.map(k => g(k).sorte || 0), larg: chaves.map(k => ({ rs: g(k).rs, casas: g(k).casas || [] })) };
+    return { criador: true, saldo: a.saldo, volta: a.volta, alug: a.alug, ritmo: a.ritmo, mostra: a.mostra, revela: a.revela, sx: chaves.map(k => g(k).sx || 10), alvo: chaves.map(k => casas(g(k).alvo)), larg: chaves.map(k => ({ rs: g(k).rs, casas: casas(g(k).casas) })) };
   },
 
   comeca(P, semente, agora) {
