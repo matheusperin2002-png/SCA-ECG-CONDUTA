@@ -196,11 +196,6 @@ p.mando-casa { padding: 5px 8px; background: none; justify-content: center; text
 .cartinha.caiu { opacity: .5; }
 
 #painel { flex: 0 1 auto; display: flex; flex-direction: column; justify-content: flex-start; gap: 8px; min-height: 158px; max-height: 50dvh; padding: 7px max(8px, env(safe-area-inset-right)) 8px max(8px, env(safe-area-inset-left)); overflow-y: auto; }
-.cartao { flex: none; display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 10px; min-height: 50px; padding: 5px 14px 5px 9px; border-radius: 10px; background: var(--c); color: var(--t); line-height: 1.12; }
-.cartao .peca { border-radius: 50%; box-shadow: 0 0 0 2px var(--t); }
-.cartao span { display: block; font-size: 16px; font-weight: 600; }
-.cartao em { display: block; font-size: 14px; }
-.cartao b { white-space: nowrap; font-size: 27px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.015em; }
 #painel > * { flex-shrink: 0; }                                   /* nada encolhe: se não couber, o painel rola */
 .acao { display: grid; gap: 8px; }
 .acao .b { min-height: 52px; }
@@ -463,7 +458,6 @@ button.t-nome { min-height: 44px; }
 /* ---------- telas baixas, deitadas e grandes ---------- */
 @media (max-height: 620px) and (orientation: portrait) {
   #painel { min-height: 138px; gap: 6px; }
-  .cartao { min-height: 42px; }
   .bolinha { width: 70px; height: 70px; }
   .bolinha span { font-size: 19px; }
   .com-bolinha { padding: 9px 10px 8px; gap: 18px; }
@@ -545,6 +539,74 @@ button.t-nome { min-height: 44px; }
 .saida:active:not(:disabled) { filter: brightness(.9); }
 .vende { display: grid; gap: 6px; padding: 9px 12px 11px; }
 .vende + .vende { border-top: 1px solid var(--linha); }
+
+/* ---------- o cartão de cada pessoa (cartao.js) ---------- */
+/* na faixa do painel: o cartão pequeno, a pessoa e o saldo */
+.cartao { flex: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 11px; width: 100%; min-height: 50px; padding: 5px 13px 5px 6px; border-radius: 10px; background: var(--papel); color: var(--tinta); text-align: left; line-height: 1.12; }
+.cartao > b { white-space: nowrap; font-size: 27px; font-weight: 800; letter-spacing: -.015em; }
+.cart-quem { display: block; min-width: 0; }
+.cart-quem span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; font-weight: 700; }
+.cart-quem .fino { font-size: 15px; letter-spacing: -.01em; }
+.cart-quem em { display: block; font-size: 14px; color: var(--tinta2); }
+.cart-mini { position: relative; display: block; flex: none; width: 62px; aspect-ratio: 856 / 540; border-radius: 4px; overflow: hidden; box-shadow: 0 1px 3px rgb(21 32 43 / .5); }
+.cart-mini svg, .cart-lado svg { display: block; width: 100%; height: 100%; }
+.cart-abre { flex: none; align-self: center; display: grid; place-items: center; min-height: 48px; }
+.cart-abre .cart-mini { width: 76px; border-radius: 5px; }
+.cartao:active .cart-mini, .cart-abre:active .cart-mini { transform: rotate(-4deg); }
+/* dinheiro entrando: uma luz atravessa o cartão */
+.cart-mini::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 32%, rgb(255 255 255 / .85) 50%, transparent 68%); transform: translateX(-110%); }
+.recebe .cart-mini { box-shadow: 0 0 0 2px #fff, 0 0 0 4.5px #0c7044; }
+.recebe .cart-mini::after { animation: cart-luz .75s ease-in-out infinite; }
+@keyframes cart-luz { to { transform: translateX(110%); } }
+.cartao b.subindo, .cart-abre b.subindo { color: #0b6b3f; }
+.cartao b.descendo { color: #a3211a; }
+/* no aviso de Pix, o dinheiro cai neste cartão */
+.pix-saldo > span { display: flex; align-items: center; gap: 9px; }
+.pix-saldo .cart-mini { width: 50px; }
+.pix .recebe .cart-mini { box-shadow: 0 0 0 2px #fff; }
+
+/* o cartão grande, em 3D */
+#camada .cart-veu { background: radial-gradient(ellipse at 50% 42%, rgb(52 74 94 / .93), rgb(13 20 28 / .96) 75%); }
+.caixa.cart-caixa { position: relative; gap: 8px; max-width: 470px; overflow: visible; padding: 0; background: none; color: #fff; }
+.cart-caixa h2 { text-align: center; }
+.cart-cena { --luz-f: 0; --luz-v: 0; --tomba: 0; --escuro: 0; --chao: 1; position: relative; width: min(100%, 440px, calc((100dvh - 196px) * 1.42)); margin: 0 auto; padding: 7% 4% 10%; perspective: 1150px; touch-action: none; cursor: grab; }
+.cart-cena:active { cursor: grabbing; }
+.cart-cena:focus { outline: none; }
+.cart-cena:focus-visible { outline: 3px solid #fff; outline-offset: -4px; border-radius: 18px; }
+.cart-corpo { position: relative; width: 100%; aspect-ratio: 856 / 540; -webkit-transform-style: preserve-3d; transform-style: preserve-3d; will-change: transform; }
+.cart-lado, .cart-borda { position: absolute; inset: 0; border-radius: 3.970% / 6.290%; }
+.cart-lado { overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.cart-borda { background: linear-gradient(115deg, var(--borda-luz), var(--borda) 30% 70%, var(--borda-luz)); }
+.cart-quina { position: absolute; left: -2.500px; top: 6.300%; bottom: 6.300%; width: 5px; background: linear-gradient(var(--borda-luz), var(--borda)); transform: rotateY(90deg); }
+.cart-quina.dir { left: auto; right: -2.500px; }
+.cart-frente { transform: translateZ(2.600px); }
+.cart-verso { transform: rotateY(180deg) translateZ(2.600px); }
+.cart-brilho { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(108deg, transparent 36%, rgb(255 255 255 / .07) 42%, rgb(255 255 255 / .36) 50%, rgb(255 255 255 / .07) 58%, transparent 64%) calc(50% + var(--luz-f) * 1.300% + var(--tomba) * .500%) 0 / 300% 100% no-repeat, linear-gradient(rgb(6 12 20 / var(--escuro)), rgb(6 12 20 / var(--escuro))); }
+.cart-verso .cart-brilho { background-position: calc(50% + var(--luz-v) * 1.300% + var(--tomba) * .500%) 0, 0 0; }
+/* a luz do selo: as cores andam conforme o cartão vira, e o personagem fica por cima, sempre nítido */
+.cart-lado .cart-simb { position: absolute; left: 70.560%; top: 23.330%; width: 23.360%; height: 37.040%; }
+.cart-holo { position: absolute; left: 70.560%; top: 23.330%; width: 23.360%; height: 37.040%; border-radius: 17%; opacity: .42; background: linear-gradient(118deg, #ff5d8f, #ffd23f, #37d67a, #2fb8ff, #a065ff, #ff5d8f, #ffd23f) calc(50% + var(--luz-f) * 1.700% + var(--tomba) * 1.700%) 0 / 340% 100%; }
+.cart-dica { text-align: center; font-size: 15px; color: rgb(255 255 255 / .78); }
+.caixa .cart-dica { margin: 0; }
+.cart-chao { position: absolute; left: 12%; right: 12%; bottom: 0; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgb(0 0 0 / .6), transparent); transform: scaleX(var(--chao)); }
+.cart-saldo { position: relative; display: flex; align-items: baseline; justify-content: center; gap: 10px; font-size: 17px; }
+.caixa .cart-saldo { margin: 0 0 6px; }
+.cart-saldo b { font-size: 34px; font-weight: 800; line-height: 1.1; letter-spacing: -.01em; }
+.cart-saldo b.subindo { color: #7ff0b0; }
+.cart-saldo b.descendo { color: #ffb0a8; }
+/* o valor que entrou, subindo do saldo para o cartão */
+.cart-mais { position: absolute; left: 50%; bottom: 100%; padding: 4px 14px 3px; border-radius: 20px; background: #0c7044; color: #fff; font-size: 22px; font-weight: 800; white-space: nowrap; opacity: 0; transform: translate(-50%, 18px); transition: opacity .5s .7s, transform .5s .7s; pointer-events: none; }
+.envia .cart-mais { background: #ad2018; }
+.recebe .cart-mais, .envia .cart-mais { opacity: 1; transform: translate(-50%, -10px); transition: opacity .16s, transform .4s cubic-bezier(.16, .84, .32, 1.1); }
+.cart-caixa .b.claro { box-shadow: none; }
+
+@media (max-height: 620px) and (orientation: portrait) {
+  .cartao { min-height: 42px; padding-block: 3px; }
+  .cartao .cart-mini { width: 54px; }
+}
+@media (orientation: landscape) and (max-height: 620px) {
+  .cart-cena { padding: 3% 4% 6%; width: min(100%, 440px, calc((100dvh - 158px) * 1.48)); }
+}
 </style>
 </head>
 <body data-tela="abrindo">
@@ -572,7 +634,7 @@ button.t-nome { min-height: 44px; }
   var deFora = /_AutofillCallbackHandler|webkit\.messageHandlers|__gCrWeb|gCrWeb|instantSearchSDK|zaloJSV2|ceCurrentVideo|_pcmBridge|fbNavigation|WeixinJSBridge/;
   function doJogo(e, onde) {
     if (deFora.test(e.message || '')) return false;
-    if (/(jogo|banco|motor|robo|rede|arte|tema|mqtt(\.min)?)\.js/.test(onde)) return true;
+    if (/(jogo|banco|cartao|motor|robo|rede|arte|tema|mqtt(\.min)?)\.js/.test(onde)) return true;
     return !!e.filename && e.filename.split(/[?#]/)[0] === location.href.split(/[?#]/)[0] && (e.lineno || 0) > 20;
   }
   function mostra() {
@@ -608,11 +670,11 @@ button.t-nome { min-height: 44px; }
     var r = e.reason, onde = String(r && r.stack || '');
     if (!(r instanceof Error) || deFora.test(onde + r.message)) return;
     if (/mesa\.js|three(\.min)?\.js/.test(onde)) { if (window.DONOS_MESA_FALHOU) window.DONOS_MESA_FALHOU(); return; }
-    if (/(jogo|banco|motor|robo|rede|arte|tema)\.js/.test(onde)) mostra();
+    if (/(jogo|banco|cartao|motor|robo|rede|arte|tema)\.js/.test(onde)) mostra();
   });
 })();
 </script>
-<script>window.DONOS_CONFIG = {"rede": true, "versao": 77, "enderecoPublico": ""};</script>
+<script>window.DONOS_CONFIG = {"rede": true, "versao": 78, "enderecoPublico": ""};</script>
 <script>
 /**
  * @license
@@ -3774,10 +3836,162 @@ raiz.Mesa = Mesa;
 //# sourceURL=mesa.js
 </script>
 <script>
+// O cartão de banco de cada pessoa: o desenho da frente, do verso e do pequeno, e a cena em 3D que gira com o dedo. Tudo desenhado aqui, sem foto.
+// O banco, a bandeira e os números são do jogo: nada imita banco, bandeira ou cartão de verdade, e nenhum dado real entra.
+(function (raiz) {
+'use strict';
+const Arte = typeof module !== 'undefined' && module.exports ? require('./arte.js') : raiz.Arte;
+const BANCO = 'Banco do Tabuleiro', BANDEIRA = 'rodada';
+const LETRA = 'Overpass Variable, Overpass, Helvetica Neue, Arial, sans-serif', MAO = 'Snell Roundhand, Segoe Script, Brush Script MT, Apple Chancery, cursive';
+const L = 856, A = 540, CANTO = 34;                              // a proporção de um cartão de verdade: 85,6 por 54 mm
+const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+
+// O símbolo do personagem, numa caixa de 24 por 24. PARA TROCAR pelos símbolos novos: basta a peça ter `simbolo` (o miolo de um SVG de 24 x 24) em arte.js.
+// Sem ele, vale o desenho de uma cor que a peça já tem.
+const simbolo = (peca, cor) => { const p = Arte.PECAS[peca]; return p.simbolo || `<path fill="${cor}" fill-rule="evenodd" d="${p.d}"/>`; };
+
+const mistura = (h, com, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * (1 - k) + parseInt(com.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
+const brilho = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((t, v, i) => t + v * [.2126, .7152, .0722][i], 0);
+// As cores do plástico: a cor da peça, com a luz vindo de cima, à esquerda. Cartão claro leva letra escura; no meio-tom a letra é branca, porque embaixo o cartão escurece.
+function cores(peca) {
+  const c = Arte.PECAS[peca].cor, lum = brilho(c), claro = lum > .3;
+  return { c, claro, luz: mistura(c, '#ffffff', claro ? .3 : lum > .2 ? .06 : .2), sombra: mistura(c, '#000000', claro ? .2 : .42), borda: mistura(c, '#000000', claro ? .3 : .5), letra: claro ? '#15202B' : '#FFFFFF' };
+}
+// Números claramente de mentira: começam com zero, que nenhum cartão usa, e são os quatro cantos do tabuleiro, as 64 casas e o lugar da pessoa.
+const numero = i => `0016 3248 0064 ${String(i + 1).padStart(4, '0')}`;
+
+// A bandeira: o tabuleiro visto de cima, uma volta com os quatro cantos cheios.
+const bandeira = (x, y, t, cor) => `<g transform="translate(${x} ${y}) scale(${t / 64})"><g fill="none" stroke="${cor}" stroke-width="7"><path d="M17 8h30M56 17v30M47 56H17M8 47V17"/></g><g fill="${cor}"><rect x="1" y="1" width="15" height="15" rx="3.500"/><rect x="48" y="1" width="15" height="15" rx="3.500"/><rect x="48" y="48" width="15" height="15" rx="3.500"/><rect x="1" y="48" width="15" height="15" rx="3.500"/></g></g>`;
+const chip = (x, y, t, k) => `<g transform="translate(${x} ${y}) scale(${t})"><rect x="0" y="0" width="112" height="86" rx="15" fill="url(#ouro${k})"/><rect x="1.500" y="1.500" width="109" height="83" rx="13.500" fill="none" stroke="#fff6cf" stroke-opacity=".75" stroke-width="2"/><path d="M0 29h34M0 57h34M78 29h34M78 57h34M34 1v84M78 1v84M34 22h44M34 64h44" fill="none" stroke="#7a5a18" stroke-opacity=".8" stroke-width="2.600"/><rect x="40" y="28" width="32" height="30" rx="8" fill="#f4da8b" stroke="#7a5a18" stroke-opacity=".7" stroke-width="2"/></g>`;
+// Letra em relevo: a sombra embaixo, a luz em cima e a face.
+const relevo = (x, y, t, texto, c, extra = '') => { const a = `x="${x}" y="${y}" font-size="${t}" font-weight="700" ${extra}`; return `<g font-family="${LETRA}"><text ${a} transform="translate(1.700 2.300)" fill="#000" fill-opacity="${c.claro ? .2 : .48}">${esc(texto)}</text><text ${a} transform="translate(-1.100 -1.300)" fill="#fff" fill-opacity="${c.claro ? .7 : .34}">${esc(texto)}</text><text ${a} fill="url(#metal${c.k})">${esc(texto)}</text></g>`; };
+// O plástico: o degradê da cor e a estrada que atravessa o cartão, no tom dele.
+const estrada = 'M-60 500C170 470 250 330 400 300S720 250 930 40';
+const plastico = (c, k) => (c.k = k, `<defs><linearGradient id="cor${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.luz}"/><stop offset=".46" stop-color="${c.c}"/><stop offset="1" stop-color="${c.sombra}"/></linearGradient><linearGradient id="ouro${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe9ae"/><stop offset=".45" stop-color="#d9b152"/><stop offset=".62" stop-color="#f3d98c"/><stop offset="1" stop-color="#a87c26"/></linearGradient><linearGradient id="folha${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".22" stop-color="#cfe6f2"/><stop offset=".45" stop-color="#f3d9ec"/><stop offset=".66" stop-color="#d4f0dc"/><stop offset=".84" stop-color="#fbeec4"/><stop offset="1" stop-color="#c9d3de"/></linearGradient><linearGradient id="metal${k}" x1="0" y1="0" x2="0" y2="1"><stop offset=".15" stop-color="${c.claro ? '#3a4653' : '#ffffff'}"/><stop offset=".85" stop-color="${c.claro ? '#15202b' : '#c9d0d8'}"/></linearGradient><linearGradient id="some${k}" gradientUnits="userSpaceOnUse" x1="300" y1="0" x2="470" y2="0"><stop offset="0" stop-color="${c.letra}" stop-opacity="0"/><stop offset="1" stop-color="${c.letra}" stop-opacity=".3"/></linearGradient><clipPath id="corte${k}"><rect width="${L}" height="${A}" rx="${CANTO}"/></clipPath><clipPath id="corteselo${k}"><rect width="200" height="200" rx="34"/></clipPath></defs>`);
+const fundo = (c, k) => `<rect width="${L}" height="${A}" rx="${CANTO}" fill="url(#cor${k})"/><g clip-path="url(#corte${k})" fill="none"><path d="${estrada}" stroke="${c.claro ? '#000' : '#fff'}" stroke-opacity=".09" stroke-width="150"/><path d="${estrada}" stroke="url(#some${k})" stroke-width="7" stroke-dasharray="46 30"/></g>`;
+const svg = (miolo, extra = '') => `<svg class="cart-svg" viewBox="0 0 ${L} ${A}" ${extra}>${miolo}</svg>`;
+// O selo brilhante, no lugar do holograma: é onde mora o personagem. A luz que passeia nele é do CSS (.cart-holo), que fica por cima, na mesma posição.
+const HOLO = { x: 604, y: 126, t: 200 };
+const noSelo = peca => `<g transform="translate(19 19) scale(6.750)"><g transform="translate(-.18 -.22)">${simbolo(peca, '#ffffff')}</g><g transform="translate(.3 .4)" opacity=".4">${simbolo(peca, '#0d1b2a')}</g>${simbolo(peca, '#22354a')}</g>`;
+const selo = (peca, k, { x, y, t } = HOLO) => `<g transform="translate(${x} ${y}) scale(${t / 200})"><rect width="200" height="200" rx="34" fill="url(#folha${k})"/><g clip-path="url(#corteselo${k})" fill="none" stroke="#5b7088" stroke-opacity=".26" stroke-width="1.600">${[0, 1, 2, 3, 4, 5, 6].map(i => `<circle cx="100" cy="100" r="${18 + i * 19}"/>`).join('')}</g><rect x="5" y="5" width="190" height="190" rx="29" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="3"/>${noSelo(peca)}</g>`;
+
+function frente(peca, nome, i, k = 'f') {
+  const c = cores(peca), n = String(nome).toUpperCase(), tn = n.length > 16 ? 30 : n.length > 12 ? 34 : 38;
+  return svg(plastico(c, k) + fundo(c, k) +
+    `<text x="52" y="86" font-family="${LETRA}" font-size="38" font-weight="800" fill="${c.letra}">${BANCO}</text>` +
+    chip(56, 162, 1.08, k) + selo(peca, k) +
+    relevo(52, 384, 56, numero(i), c, 'letter-spacing="2.500"') +
+    `<text x="54" y="426" font-family="${LETRA}" font-size="21" font-weight="600" fill="${c.letra}" fill-opacity=".86">Válido até o fim da partida</text>` +
+    relevo(52, 484, tn, n, c, 'letter-spacing="1.500"') +
+    bandeira(738, 404, 66, c.letra) + `<text x="804" y="500" text-anchor="end" font-family="${LETRA}" font-size="28" font-weight="800" fill="${c.letra}">${BANDEIRA}</text>` +
+    `<rect x="1.500" y="1.500" width="${L - 3}" height="${A - 3}" rx="${CANTO - 1}" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3"/>`, 'aria-hidden="true"');
+}
+function verso(peca, nome, i, k = 'v') {
+  const c = cores(peca), t = (y, x, tam = 21, peso = 500) => `<text x="52" y="${y}" font-family="${LETRA}" font-size="${tam}" font-weight="${peso}" fill="${c.letra}">${x}</text>`;
+  return svg(plastico(c, k) + fundo(c, k) +
+    `<g transform="translate(652 176) scale(7.400)" opacity=".16">${simbolo(peca, c.letra)}</g>` +
+    `<rect x="0" y="48" width="${L}" height="106" fill="#14171b"/><rect x="0" y="82" width="${L}" height="26" fill="#fff" fill-opacity=".05"/><rect x="0" y="48" width="${L}" height="3" fill="#fff" fill-opacity=".16"/>` +
+    `<rect x="52" y="194" width="480" height="78" rx="5" fill="#f7f5ee"/><g stroke="${c.c}" stroke-opacity=".26" stroke-width="1.400">${Array.from({ length: 46 }, (_, x) => `<path d="M${55 + x * 10} 272l14-78"/>`).join('')}</g>` +
+    `<text x="78" y="246" font-family="${MAO}" font-size="42" font-style="italic" fill="#1d3a78">${esc(nome)}</text>` +
+    `<rect x="548" y="206" width="92" height="54" rx="5" fill="#f7f5ee"/><text x="594" y="243" text-anchor="middle" font-family="${LETRA}" font-size="30" font-weight="700" fill="#15202B">064</text>` +
+    t(322, 'Cartão de brinquedo do Banco Imobiliário Claude.', 23, 700) + t(354, 'Não é dinheiro e não compra nada fora do tabuleiro.') +
+    t(398, 'Achou este cartão debaixo do sofá?') + t(426, `Devolva para ${esc(nome)}.`) +
+    t(496, BANCO, 30, 800) + bandeira(738, 404, 66, c.letra) + `<text x="804" y="500" text-anchor="end" font-family="${LETRA}" font-size="28" font-weight="800" fill="${c.letra}">${BANDEIRA}</text>` +
+    `<rect x="1.500" y="1.500" width="${L - 3}" height="${A - 3}" rx="${CANTO - 1}" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3"/>`, 'aria-hidden="true"');
+}
+// O cartão pequeno: só o que se lê de longe, a cor, o chip e o personagem. k: um nome por lugar da tela, para um não usar o degradê de outro que esteja escondido.
+const mini = (peca, k = 'm') => { const c = cores(peca); return svg(plastico(c, k) + fundo(c, k) + chip(62, 196, 1.75, k) + selo(peca, k, { x: 440, y: 92, t: 356 }) + `<rect x="5" y="5" width="${L - 10}" height="${A - 10}" rx="${CANTO - 3}" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="10"/>`, 'aria-hidden="true"'); };
+
+/* ---------- a cena em 3D ---------- */
+
+const ESPESSURA = 5;                                             // camadas que fazem a borda, uma por pixel
+const posto = { x: -8, y: -22 }, vira = { x: 0, y: 0, vx: 0, vy: 0, em: 0 };
+let quadro = 0, dedo = null, girouEm = 0, cena = null;
+const calmo = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } };
+
+// O HTML da cena. A rotação não entra aqui: se o saldo mudar com o cartão aberto, a cena é refeita e continua virada como estava.
+function html(peca, nome, i) {
+  const c = cores(peca);
+  return `<div class="cart-cena" data-cartao="${i}" role="img" tabindex="0" aria-label="Cartão de ${esc(nome)}, do ${BANCO}. Arraste para girar."><div class="cart-chao"></div><div class="cart-corpo" style="--borda:${c.borda};--borda-luz:${mistura(c.c, '#ffffff', .35)}">` +
+    `${Array.from({ length: ESPESSURA }, (_, z) => `<i class="cart-borda" style="transform:translateZ(${z - (ESPESSURA - 1) / 2}px)"></i>`).join('')}<i class="cart-quina"></i><i class="cart-quina dir"></i>` +
+    `<div class="cart-lado cart-frente">${frente(peca, nome, i)}<div class="cart-holo"></div><svg class="cart-simb" viewBox="0 0 200 200" aria-hidden="true">${noSelo(peca)}</svg><div class="cart-brilho"></div></div><div class="cart-lado cart-verso">${verso(peca, nome, i)}<div class="cart-brilho"></div></div></div></div>`;
+}
+function pinta() {
+  if (!cena || !cena.isConnected) return;
+  const corpo = cena.querySelector('.cart-corpo');
+  corpo.style.transform = `rotateX(${vira.x.toFixed(2)}deg) rotateY(${vira.y.toFixed(2)}deg)`;
+  // A luz fica parada na sala: o reflexo e o arco-íris do selo andam quando o cartão gira, e a face escurece quando vira de lado.
+  const volta = y => ((y % 360) + 540) % 360 - 180, poe = (k, v) => cena.style.setProperty(k, v);
+  poe('--luz-f', volta(vira.y).toFixed(1)); poe('--luz-v', volta(vira.y + 180).toFixed(1)); poe('--tomba', vira.x.toFixed(1));
+  const c = Math.abs(Math.cos(vira.y * Math.PI / 180)); poe('--escuro', ((1 - c) * .42).toFixed(3)); poe('--chao', (.12 + .88 * c).toFixed(3));
+}
+const alvoDe = y => Math.round((y - posto.y) / 180) * 180 + posto.y;      // a face mais perto, um pouco de lado, para mostrar a borda
+function roda() {
+  quadro = 0;
+  if (!cena || !cena.isConnected) return;
+  if (!dedo) {
+    const correndo = Math.abs(vira.vy) > 1.1;
+    if (correndo) { vira.vy *= .955; vira.vx *= .9; }             // solto com força: gira no embalo
+    else { const a = vira.alvo === undefined ? alvoDe(vira.y) : vira.alvo; vira.vy = (vira.vy + (a - vira.y) * .045) * .8; vira.vx = (vira.vx + (posto.x - vira.x) * .045) * .8; if (Math.abs(a - vira.y) < .05 && Math.abs(vira.vy) < .03 && Math.abs(posto.x - vira.x) < .05) { vira.y = a; vira.x = posto.x; vira.vy = vira.vx = 0; vira.alvo = undefined; pinta(); return; } }
+    vira.y += vira.vy; vira.x = Math.max(-62, Math.min(62, vira.x + vira.vx));
+  }
+  pinta();
+  quadro = requestAnimationFrame(roda);
+}
+const anda = () => { if (!quadro) quadro = requestAnimationFrame(roda); };
+// Vira para a outra face.
+function viraFace() {
+  const a = (vira.alvo === undefined ? alvoDe(vira.y) : vira.alvo) + 180;
+  if (calmo()) { vira.y = a; vira.x = posto.x; vira.vx = vira.vy = 0; vira.alvo = undefined; pinta(); return; }
+  vira.alvo = a; vira.vy = 0; anda();
+}
+// Chamada depois de cada desenho da tela: acha a cena, se houver, e liga o dedo nela.
+function liga(el) {
+  const nova = el && el.querySelector ? el.querySelector('.cart-cena') : null;
+  if (!nova || nova === cena) return;
+  const outro = !cena || !cena.isConnected || cena.dataset.cartao !== nova.dataset.cartao || Date.now() - vira.em > 400;
+  cena = nova; dedo = null;
+  if (outro) { vira.x = posto.x; vira.vx = vira.vy = 0; vira.alvo = undefined; vira.y = calmo() ? posto.y : posto.y - 180; if (!calmo()) vira.alvo = posto.y; }      // abre de costas e vira para a frente, uma vez
+  vira.em = Date.now();
+  nova.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    dedo = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: Date.now(), longe: 0 };
+    vira.alvo = undefined; vira.vx = vira.vy = 0;
+    try { nova.setPointerCapture(e.pointerId); } catch { /* navegador sem captura: segue pelo movimento */ }
+  });
+  nova.addEventListener('pointermove', e => {
+    if (!dedo || e.pointerId !== dedo.id) return;
+    const dx = e.clientX - dedo.x, dy = e.clientY - dedo.y, k = 180 / Math.max(240, nova.clientWidth || 320), frente = Math.cos(vira.x * Math.PI / 180) >= 0 ? 1 : -1;
+    dedo.x = e.clientX; dedo.y = e.clientY; dedo.longe = Math.max(dedo.longe, Math.hypot(e.clientX - dedo.x0, e.clientY - dedo.y0));
+    vira.vy = dx * k * frente; vira.vx = -dy * k; vira.y += vira.vy; vira.x = Math.max(-62, Math.min(62, vira.x + vira.vx));
+    pinta();
+  });
+  const solta = e => {
+    if (!dedo || e.pointerId !== dedo.id) return;
+    const d = dedo; dedo = null; girouEm = Date.now();
+    if (e.type === 'pointerup' && d.longe < 7 && Date.now() - d.t < 500) { viraFace(); return; }      // um toque, sem arrastar, vira o cartão
+    if (calmo()) { vira.y = alvoDe(vira.y); vira.x = posto.x; vira.vx = vira.vy = 0; pinta(); } else anda();
+  };
+  for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) nova.addEventListener(t, solta);
+  nova.addEventListener('keydown', e => {
+    const d = { ArrowLeft: [-30, 0], ArrowRight: [30, 0], ArrowUp: [0, 14], ArrowDown: [0, -14] }[e.key];
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); viraFace(); }
+    else if (d) { e.preventDefault(); vira.alvo = undefined; vira.y += d[0]; vira.x = Math.max(-62, Math.min(62, vira.x + d[1])); pinta(); anda(); }
+  });
+  pinta(); anda();
+}
+
+const Cartao = { BANCO, cores, frente, verso, mini, html, liga, viraFace, numero, simbolo, acabouDeGirar: () => Date.now() - girouEm < 350, angulo: () => ({ x: vira.x, y: vira.y }) };
+if (typeof module !== 'undefined' && module.exports) module.exports = Cartao; else raiz.Cartao = Cartao;
+})(typeof window !== 'undefined' ? window : globalThis);
+//# sourceURL=cartao.js
+</script>
+<script>
 // O banco do jogo na tela: o saldo que conta número a número, o aviso de Pix, a hora de tocar em Pagar e as saídas de quem está sem dinheiro.
 // Não decide regra e não guarda nada: recebe de jogo.js o que precisa (J) e devolve HTML. As jogadas continuam saindo só por joga(), em jogo.js.
 (function () {
 'use strict';
+const Cartao = window.Cartao;
 
 /* ---------- o saldo que conta ---------- */
 
@@ -3788,7 +4002,7 @@ const Conta = (() => {
   let c = [], quadro = 0;                                        // c[i] = { na: o que está na tela, de, ate: o certo, ini, ms, n: passos dados }
   const hora = () => performance.now();
   const rs = v => window.Motor.rs(v);
-  const anda = x => x.na !== x.ate;
+  const anda = x => x.na !== x.ate, sobe = x => anda(x) && x.ate > x.de, desce = x => anda(x) && x.ate < x.de;
   function passo(x, t) {
     const d = x.ate - x.de, m = Math.abs(d), foi = t - x.ini;
     if (m > UM_A_UM) { const p = Math.min(1, Math.max(0, foi / x.ms)); x.na = p >= 1 ? x.ate : x.de + Math.round(d * (1 - (1 - p) * (1 - p))); return; }
@@ -3802,7 +4016,14 @@ const Conta = (() => {
       if (!x) continue;
       const t = el.dataset.curto ? rs(x.na).slice(3) : rs(x.na);
       if (el.textContent !== t) el.textContent = t;
-      el.classList.toggle('subindo', anda(x) && x.ate > x.de); el.classList.toggle('descendo', anda(x) && x.ate < x.de);
+      el.classList.toggle('subindo', sobe(x)); el.classList.toggle('descendo', desce(x));
+    }
+    for (const el of raiz.querySelectorAll('[data-conta]')) {      // o cartão de quem recebe brilha enquanto o dinheiro entra, e diz quanto
+      const x = c[+el.dataset.conta];
+      if (!x) continue;
+      el.classList.toggle('recebe', sobe(x)); el.classList.toggle('envia', desce(x));
+      const q = anda(x) && el.querySelector('.cart-mais');
+      if (q) q.textContent = `${sobe(x) ? '+' : '−'} ${rs(Math.abs(x.ate - x.de))}`;
     }
   }
   function roda() {
@@ -3844,6 +4065,8 @@ window.Banco = J => {
   const { M, Arte, esc, rs, b, nm, nm0, junta, motivo, maiuscula } = J;
   const ficha = (i, tam) => Arte.ficha(J.S.eq[i].peca, tam);
   const saldo = (i, curto) => { const v = (J.vis || J.S).saldo[i]; return `<b data-saldo="${i}"${curto ? ' data-curto="1"' : ''}>${curto ? rs(v).slice(3) : rs(v)}</b>`; };
+  const mini = (i, k) => `<i class="cart-mini">${Cartao.mini(J.S.eq[i].peca, k)}</i>`;
+  let avisos = 0;
   const motivoDa = d => motivo({ ...d, t: 'paga' }) + (d.por === 'aluguel' ? J.comObra(d.c) : '');
 
   /* O aviso de cada pagamento. Verde: entrou para quem está com o celular. Vermelho: saiu. Branco: entre os outros. Amarelo: não entrou, e por quê.
@@ -3871,9 +4094,18 @@ window.Banco = J => {
     return { classe: `pago pix ${entra ? 'entra' : 'sai'}${proprio ? ' curto' : ''}`, meu, html:
       `<span class="pix-ic">${desenho(entra ? 'entra' : 'sai', 30)}</span><div class="pix-v"><span>${esc(titulo)}</span><b>${rs(v)}</b></div>` +
       `<p class="pix-de">${(juntos ? pag : outro) >= 0 ? ficha(juntos ? pag : outro, 26) : ''}<span><b>${esc(deQuem)}</b>${esc(por)}</span></p>` +
-      `<p class="pix-saldo">${contam.map(i => `<span>${juntos ? `Saldo de ${nm(i)}` : 'Seu saldo'} ${saldo(i)}</span>`).join('')}</p>` };
+      `<p class="pix-saldo">${contam.map(i => `<span data-conta="${i}">${mini(i, 'x' + ++avisos)}<span>${juntos ? `Saldo de ${nm(i)}` : 'Seu saldo'} ${saldo(i)}</span></span>`).join('')}</p>` };
   }
   const falta = (fs, titulo, v, por, meu) => ({ classe: 'pago falta', meu: meu ? 1 : 0, html: `<div class="pago-quem">${fs.filter(i => i >= 0).map(i => ficha(i, 30)).join('')}<span>${esc(titulo)}</span></div><div class="pago-rs">${v ? `<b>${v}</b>` : ''}<span>${esc(por)}</span></div>` });
+
+  /* ---------- o cartão de cada pessoa (o desenho e o 3D estão em cartao.js) ---------- */
+
+  // A faixa do painel: o cartão pequeno, o nome, a situação e o saldo. Um toque abre o cartão em 3D.
+  const faixa = (i, situacao) => `<button type="button" class="cartao" data-a="cartao" data-x="${i}" data-dono="${i}" data-conta="${i}" aria-label="${nm(i)}, ${situacao ? situacao + ', ' : ''}saldo ${rs((J.vis || J.S).saldo[i])}. Ver o cartão">${mini(i, 'p' + i)}<span class="cart-quem"><span${J.S.eq[i].nome.length > 10 ? ' class="fino"' : ''}>${nm(i)}</span><em>${situacao || 'Ver o cartão'}</em></span>${saldo(i)}</button>`;
+  // O cartão pequeno que abre o grande, na gaveta das cartinhas.
+  const abreCartao = i => `<button type="button" class="cart-abre" data-a="cartao" data-x="${i}" aria-label="Ver o cartão de ${nm(i)}">${mini(i, 't' + i)}</button>`;
+  // O cartão grande, por cima de tudo. O saldo fica vazio aqui e quem escreve é a Conta: assim um pagamento que chega não refaz o cartão debaixo do dedo.
+  const cartao = i => `<div class="veu cart-veu" data-a="fecha-fora"><div class="caixa cart-caixa" role="dialog" aria-modal="true" aria-labelledby="caixa-t" tabindex="-1" data-conta="${i}"><h2 id="caixa-t">Cartão de ${nm(i)}</h2>${Cartao.html(J.S.eq[i].peca, J.S.eq[i].nome, i)}<p class="cart-dica">Arraste para girar</p><p class="cart-saldo"><span>Saldo</span><b data-saldo="${i}"></b><em class="cart-mais"></em></p><div class="duas">${b('claro', 'vira-cartao', 'Virar')}${b('claro', 'fecha', 'Fechar')}</div></div></div>`;
 
   /* ---------- a hora de pagar ---------- */
 
@@ -3936,7 +4168,7 @@ window.Banco = J => {
       pe: v.length ? botaoPagar(v) : b('claro', 'abre', 'Negociar com os outros', 'negociar') };
   }
 
-  return { Conta, aviso, saldo, painel, contasDaqui, semSaldo, textoPagar, gJuntar, juntarVale, total };
+  return { Conta, aviso, saldo, faixa, abreCartao, cartao, painel, contasDaqui, semSaldo, textoPagar, gJuntar, juntarVale, total };
 };
 window.Banco.Conta = Conta;
 })();
@@ -4177,7 +4409,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Emocao; el
 // Telas, toques e a cola com a rede. Não decide regra: toda jogada passa por Motor.tenta.
 (function () {
 'use strict';
-const M = window.Motor, R = window.Robo, Sala = window.Sala, Arte = window.Arte, TEMA = window.TEMA;
+const M = window.Motor, R = window.Robo, Sala = window.Sala, Arte = window.Arte, Cartao = window.Cartao, TEMA = window.TEMA;
 const NOME = TEMA.nome;
 const CFG = Object.assign({ rede: false, enderecoPublico: '' }, window.DONOS_CONFIG);
 const VERSAO = CFG.versao || 1;
@@ -4420,7 +4652,7 @@ const Bc = window.Banco({
 });
 // A tela de quem tem um aluguel para pagar, e saldo para isso, fica trancada: a única jogada é o botão Pagar.
 const trancada = () => !!S && tela === 'jogo' && S.fase === 'cobranca' && !ocupado() && Bc.contasDaqui().length > 0;
-const TRANCA = ['abre', 'pessoa', 'titulos-de'];
+const TRANCA = ['abre', 'pessoa', 'titulos-de', 'cartao'];
 function chamaPagar() {
   diz('Primeiro o pagamento: toque em Pagar.');
   const el = document.querySelector('#painel .pagar');
@@ -5395,10 +5627,11 @@ function desenha() {
   const f = ui.folha ? [ui.folha.t, ui.folha.c, ui.folha.q, ui.folha.passo, ui.folha.k, ui.folha.t === 'negociar' && !ui.folha.passo ? S.prop.map(p => p.id) : '', modo === 'juntos' && S && ui.folha.t !== 'regras' ? euNaFolha() : ''].join('|') : '';
   if (f !== antes.folha) trava('folha', 420);
   pinta($('#folha'), folha());
+  if (ui.dlg && ui.dlg.t === 'cartao' && (!S || tela !== 'jogo' || !S.eq[ui.dlg.q] || trancada())) ui.dlg = null;      // chegou uma conta: o cartão dá lugar ao botão Pagar
   const d = ui.dlg ? ui.dlg.t + '|' + (ui.dlg.titulo || '') : '';
   if (d !== antes.camada) trava('camada');
   if ((antes.folha && !f) || (antes.camada && !d)) { trava('tela', 260); trava('painel', 260); trava('topo', 260); }      // fechou: o segundo toque não vale no que estava atrás
-  pinta($('#camada'), dialogo());
+  if (pinta($('#camada'), dialogo())) Cartao.liga($('#camada'));
   const an = anuncio();
   if (an && an !== $('#anuncio').__html) trava('anuncio', 600);      // acabou de aparecer: o toque que vinha para o tabuleiro não fecha o anúncio
   pinta($('#anuncio'), an);
@@ -5780,9 +6013,8 @@ function pintaFila() {
   }).join(''));
 }
 function cartaoHTML(i) {
-  const v = vis || copiaVis(), e = S.eq[i], cor = Arte.PECAS[e.peca].cor;
-  const preso = S.leilao && S.leilao.de === i ? `${rs(S.leilao.lance)} no lance` : S.passes[i] ? `${S.passes[i]} ${plural(S.passes[i], 'carta', 'cartas')} de liberação` : v.preso[i] ? 'No Pátio do Detran' : '';
-  return `<div class="cartao" data-dono="${i}" style="--c:${cor};--t:${Arte.sobre(cor)}">${Arte.ficha(e.peca, 34)}<div><span>${nm(i)}</span>${preso ? `<em>${preso}</em>` : ''}</div>${Bc.saldo(i)}</div>`;
+  const v = vis || copiaVis();
+  return Bc.faixa(i, S.leilao && S.leilao.de === i ? `${rs(S.leilao.lance)} no lance` : S.passes[i] ? `${S.passes[i]} ${plural(S.passes[i], 'carta', 'cartas')} de liberação` : v.preso[i] ? 'No Pátio do Detran' : '');
 }
 const quemMostra = () => {                                       // de quem é o cartão do painel
   if (modo !== 'juntos') return meuLugar();
@@ -5976,7 +6208,7 @@ function gTitulos() {
   if (emp.length) blocos.push(`<section class="grupo" style="--c:#6C7480;--t:#fff"><h3>Empresas<span>${emp.length} de ${CASAS.filter(c => c.t === 'empresa').length}</span></h3><div class="tits">${emp.map(c => lugarDa(c)).join('')}</div><p class="nota">Cada empresa vale sozinha e cobra ${aluguelTxt(emp[0])} de quem parar nela.</p></section>`);
   const d = aperto ? conta : null;
   const livre = M.livre(S, q);
-  const resumo = `<div class="resumo"><span>Saldo<b>${rs(S.saldo[q])}</b></span>${livre !== S.saldo[q] ? `<span>Livre<b>${rs(livre)}</b></span>` : ''}<span>Patrimônio<b>${rs(M.patrimonio(S, q))}</b></span>${S.passes[q] ? `<span>Liberação<b>${S.passes[q]}</b></span>` : ''}</div>`;
+  const resumo = `<div class="resumo">${Bc.abreCartao(q)}<span>Saldo<b>${rs(S.saldo[q])}</b></span>${livre !== S.saldo[q] ? `<span>Livre<b>${rs(livre)}</b></span>` : ''}<span>Patrimônio<b>${rs(M.patrimonio(S, q))}</b></span>${S.passes[q] ? `<span>Liberação<b>${S.passes[q]}</b></span>` : ''}</div>`;
   const podeDesistir = meu && S.fase !== 'fim';
   return { titulo: meu && modo !== 'juntos' ? 'Suas cartinhas' : `Cartinhas de ${nm(q)}`, corpo: `${modo === 'juntos' ? escolhePessoa(q, 'troca-quem', S.eq.map((_, i) => i).filter(i => S.vivo[i])) : ''}${resumo}${d ? `<p class="aviso fixo">Faltam ${rs(Math.max(0, d.valor - S.saldo[q]))} para pagar ${d.para >= 0 ? nm(d.para) : 'o banco'}.</p>` : ''}${esperando ? '<p class="nota centro" role="status">Mandando a jogada.</p>' : ''}${blocos.length ? `<p class="nota">${aperto ? 'Hipoteque ou venda obras até juntar o que falta.' : 'Toque numa cartinha para ver todos os aluguéis' + (meu ? ', hipotecar ou resgatar.' : '.')}</p>${blocos.join('')}` : `<p class="vazio">${meu ? 'Nenhuma cartinha por enquanto. Pare numa casa sem dono para comprar.' : 'Nenhuma cartinha por enquanto.'}</p>`}${podeDesistir ? b('liso perigo', 'desistir', modo === 'juntos' ? `${nm(q)} sai da partida` : 'Desistir da partida', q) : ''}` };
 }
@@ -6155,6 +6387,7 @@ function dialogo() {
   const d = ui.dlg;
   if (!d) return '';
   const caixa = (titulo, corpo) => `<div class="veu" data-a="fecha-fora"><div class="caixa" role="dialog" aria-modal="true" aria-labelledby="caixa-t" tabindex="-1"><h2 id="caixa-t">${titulo}</h2>${corpo}</div></div>`;
+  if (d.t === 'cartao') return Bc.cartao(d.q);
   if (d.t === 'menu') {
     return caixa('Menu', `${modo === 'rede' && cod ? `<p class="nota">Sala ${esc(cod)}. ${S ? regrasTxt(S.op) : ''}</p>` : S ? `<p class="nota">${regrasTxt(S.op)}</p>` : ''}${b('prim', 'fecha', 'Voltar ao jogo')}
     ${modo === 'juntos' && pilha.length ? b('claro', 'desfaz', 'Desfazer a última jogada') : ''}${b('claro', 'regras', 'Como jogar')}${botaoSom('b claro')}
@@ -6419,6 +6652,8 @@ const TOQUES = {
   resgatar(x) { if (!(Date.now() - trocouHip[+x] < 500)) joga({ t: 'resgatar', casa: +x }, S.dono[+x]); },
 
   menu() { ui.dlg = { t: 'menu' }; desenha(); },
+  cartao(x) { if (trancada()) chamaPagar(); else if (S && S.eq[+x]) { ui.dlg = { t: 'cartao', q: +x }; desenha(); } },
+  'vira-cartao'() { Cartao.viraFace(); },
   geral() { ui.geral = !ui.geral && !!T; for (const p of ui.geral ? ['mando'] : ['painel', 'pe']) trava(p, 420); desenha(); const e = $(ui.geral ? '#tab-mando' : '#painel'); if (e.focus) e.focus({ preventScroll: true }); },
   'de-perto'() { if (T) semQuebrar(() => T.acompanha()); pintaMando(); },
   zoom(x) { if (T) semQuebrar(() => T.zoom(+x > 0 ? .6 : 1.7)); },
@@ -6503,7 +6738,7 @@ document.addEventListener('click', e => {
   try { toque(e, bt, a); } finally { if (adiou) { adiou = false; desenha(); } }
 });
 function toque(e, bt, a) {
-  if (a === 'fecha-fora') { if (e.target === bt && !travado(bt)) TOQUES.fecha(); return; }
+  if (a === 'fecha-fora') { if (e.target === bt && !travado(bt) && !Cartao.acabouDeGirar()) TOQUES.fecha(); return; }      // soltar o cartão fora dele não fecha
   if (!Object.prototype.hasOwnProperty.call(TOQUES, a)) return;
   if (!(a === 'sair-leilao' && travas.painel && travas.painel.leve) && travado(bt)) {                                                  // o número mudou sob o dedo: avisa, nunca cala
     if (['lance', 'lance-de', 'sair-leilao'].includes(a)) diz(S && S.leilao ? 'O lance acabou de subir. Confira o valor e toque de novo.' : 'Esse leilão já acabou.');

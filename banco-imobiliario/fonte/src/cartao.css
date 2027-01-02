@@ -1,0 +1,68 @@
+
+/* ---------- o cartão de cada pessoa (cartao.js) ---------- */
+/* na faixa do painel: o cartão pequeno, a pessoa e o saldo */
+.cartao { flex: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 11px; width: 100%; min-height: 50px; padding: 5px 13px 5px 6px; border-radius: 10px; background: var(--papel); color: var(--tinta); text-align: left; line-height: 1.12; }
+.cartao > b { white-space: nowrap; font-size: 27px; font-weight: 800; letter-spacing: -.015em; }
+.cart-quem { display: block; min-width: 0; }
+.cart-quem span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; font-weight: 700; }
+.cart-quem .fino { font-size: 15px; letter-spacing: -.01em; }
+.cart-quem em { display: block; font-size: 14px; color: var(--tinta2); }
+.cart-mini { position: relative; display: block; flex: none; width: 62px; aspect-ratio: 856 / 540; border-radius: 4px; overflow: hidden; box-shadow: 0 1px 3px rgb(21 32 43 / .5); }
+.cart-mini svg, .cart-lado svg { display: block; width: 100%; height: 100%; }
+.cart-abre { flex: none; align-self: center; display: grid; place-items: center; min-height: 48px; }
+.cart-abre .cart-mini { width: 76px; border-radius: 5px; }
+.cartao:active .cart-mini, .cart-abre:active .cart-mini { transform: rotate(-4deg); }
+/* dinheiro entrando: uma luz atravessa o cartão */
+.cart-mini::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 32%, rgb(255 255 255 / .85) 50%, transparent 68%); transform: translateX(-110%); }
+.recebe .cart-mini { box-shadow: 0 0 0 2px #fff, 0 0 0 4.5px #0c7044; }
+.recebe .cart-mini::after { animation: cart-luz .75s ease-in-out infinite; }
+@keyframes cart-luz { to { transform: translateX(110%); } }
+.cartao b.subindo, .cart-abre b.subindo { color: #0b6b3f; }
+.cartao b.descendo { color: #a3211a; }
+/* no aviso de Pix, o dinheiro cai neste cartão */
+.pix-saldo > span { display: flex; align-items: center; gap: 9px; }
+.pix-saldo .cart-mini { width: 50px; }
+.pix .recebe .cart-mini { box-shadow: 0 0 0 2px #fff; }
+
+/* o cartão grande, em 3D */
+#camada .cart-veu { background: radial-gradient(ellipse at 50% 42%, rgb(52 74 94 / .93), rgb(13 20 28 / .96) 75%); }
+.caixa.cart-caixa { position: relative; gap: 8px; max-width: 470px; overflow: visible; padding: 0; background: none; color: #fff; }
+.cart-caixa h2 { text-align: center; }
+.cart-cena { --luz-f: 0; --luz-v: 0; --tomba: 0; --escuro: 0; --chao: 1; position: relative; width: min(100%, 440px, calc((100dvh - 196px) * 1.42)); margin: 0 auto; padding: 7% 4% 10%; perspective: 1150px; touch-action: none; cursor: grab; }
+.cart-cena:active { cursor: grabbing; }
+.cart-cena:focus { outline: none; }
+.cart-cena:focus-visible { outline: 3px solid #fff; outline-offset: -4px; border-radius: 18px; }
+.cart-corpo { position: relative; width: 100%; aspect-ratio: 856 / 540; -webkit-transform-style: preserve-3d; transform-style: preserve-3d; will-change: transform; }
+.cart-lado, .cart-borda { position: absolute; inset: 0; border-radius: 3.970% / 6.290%; }
+.cart-lado { overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.cart-borda { background: linear-gradient(115deg, var(--borda-luz), var(--borda) 30% 70%, var(--borda-luz)); }
+.cart-quina { position: absolute; left: -2.500px; top: 6.300%; bottom: 6.300%; width: 5px; background: linear-gradient(var(--borda-luz), var(--borda)); transform: rotateY(90deg); }
+.cart-quina.dir { left: auto; right: -2.500px; }
+.cart-frente { transform: translateZ(2.600px); }
+.cart-verso { transform: rotateY(180deg) translateZ(2.600px); }
+.cart-brilho { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(108deg, transparent 36%, rgb(255 255 255 / .07) 42%, rgb(255 255 255 / .36) 50%, rgb(255 255 255 / .07) 58%, transparent 64%) calc(50% + var(--luz-f) * 1.300% + var(--tomba) * .500%) 0 / 300% 100% no-repeat, linear-gradient(rgb(6 12 20 / var(--escuro)), rgb(6 12 20 / var(--escuro))); }
+.cart-verso .cart-brilho { background-position: calc(50% + var(--luz-v) * 1.300% + var(--tomba) * .500%) 0, 0 0; }
+/* a luz do selo: as cores andam conforme o cartão vira, e o personagem fica por cima, sempre nítido */
+.cart-lado .cart-simb { position: absolute; left: 70.560%; top: 23.330%; width: 23.360%; height: 37.040%; }
+.cart-holo { position: absolute; left: 70.560%; top: 23.330%; width: 23.360%; height: 37.040%; border-radius: 17%; opacity: .42; background: linear-gradient(118deg, #ff5d8f, #ffd23f, #37d67a, #2fb8ff, #a065ff, #ff5d8f, #ffd23f) calc(50% + var(--luz-f) * 1.700% + var(--tomba) * 1.700%) 0 / 340% 100%; }
+.cart-dica { text-align: center; font-size: 15px; color: rgb(255 255 255 / .78); }
+.caixa .cart-dica { margin: 0; }
+.cart-chao { position: absolute; left: 12%; right: 12%; bottom: 0; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgb(0 0 0 / .6), transparent); transform: scaleX(var(--chao)); }
+.cart-saldo { position: relative; display: flex; align-items: baseline; justify-content: center; gap: 10px; font-size: 17px; }
+.caixa .cart-saldo { margin: 0 0 6px; }
+.cart-saldo b { font-size: 34px; font-weight: 800; line-height: 1.1; letter-spacing: -.01em; }
+.cart-saldo b.subindo { color: #7ff0b0; }
+.cart-saldo b.descendo { color: #ffb0a8; }
+/* o valor que entrou, subindo do saldo para o cartão */
+.cart-mais { position: absolute; left: 50%; bottom: 100%; padding: 4px 14px 3px; border-radius: 20px; background: #0c7044; color: #fff; font-size: 22px; font-weight: 800; white-space: nowrap; opacity: 0; transform: translate(-50%, 18px); transition: opacity .5s .7s, transform .5s .7s; pointer-events: none; }
+.envia .cart-mais { background: #ad2018; }
+.recebe .cart-mais, .envia .cart-mais { opacity: 1; transform: translate(-50%, -10px); transition: opacity .16s, transform .4s cubic-bezier(.16, .84, .32, 1.1); }
+.cart-caixa .b.claro { box-shadow: none; }
+
+@media (max-height: 620px) and (orientation: portrait) {
+  .cartao { min-height: 42px; padding-block: 3px; }
+  .cartao .cart-mini { width: 54px; }
+}
+@media (orientation: landscape) and (max-height: 620px) {
+  .cart-cena { padding: 3% 4% 6%; width: min(100%, 440px, calc((100dvh - 158px) * 1.48)); }
+}

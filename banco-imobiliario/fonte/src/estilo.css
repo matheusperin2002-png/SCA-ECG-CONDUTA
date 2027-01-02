@@ -180,11 +180,6 @@ p.mando-casa { padding: 5px 8px; background: none; justify-content: center; text
 .cartinha.caiu { opacity: .5; }
 
 #painel { flex: 0 1 auto; display: flex; flex-direction: column; justify-content: flex-start; gap: 8px; min-height: 158px; max-height: 50dvh; padding: 7px max(8px, env(safe-area-inset-right)) 8px max(8px, env(safe-area-inset-left)); overflow-y: auto; }
-.cartao { flex: none; display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 10px; min-height: 50px; padding: 5px 14px 5px 9px; border-radius: 10px; background: var(--c); color: var(--t); line-height: 1.12; }
-.cartao .peca { border-radius: 50%; box-shadow: 0 0 0 2px var(--t); }
-.cartao span { display: block; font-size: 16px; font-weight: 600; }
-.cartao em { display: block; font-size: 14px; }
-.cartao b { white-space: nowrap; font-size: 27px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.015em; }
 #painel > * { flex-shrink: 0; }                                   /* nada encolhe: se não couber, o painel rola */
 .acao { display: grid; gap: 8px; }
 .acao .b { min-height: 52px; }
@@ -447,7 +442,6 @@ button.t-nome { min-height: 44px; }
 /* ---------- telas baixas, deitadas e grandes ---------- */
 @media (max-height: 620px) and (orientation: portrait) {
   #painel { min-height: 138px; gap: 6px; }
-  .cartao { min-height: 42px; }
   .bolinha { width: 70px; height: 70px; }
   .bolinha span { font-size: 19px; }
   .com-bolinha { padding: 9px 10px 8px; gap: 18px; }

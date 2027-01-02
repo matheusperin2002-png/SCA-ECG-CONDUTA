@@ -1,7 +1,7 @@
 // Telas, toques e a cola com a rede. Não decide regra: toda jogada passa por Motor.tenta.
 (function () {
 'use strict';
-const M = window.Motor, R = window.Robo, Sala = window.Sala, Arte = window.Arte, TEMA = window.TEMA;
+const M = window.Motor, R = window.Robo, Sala = window.Sala, Arte = window.Arte, Cartao = window.Cartao, TEMA = window.TEMA;
 const NOME = TEMA.nome;
 const CFG = Object.assign({ rede: false, enderecoPublico: '' }, window.DONOS_CONFIG);
 const VERSAO = CFG.versao || 1;
@@ -244,7 +244,7 @@ const Bc = window.Banco({
 });
 // A tela de quem tem um aluguel para pagar, e saldo para isso, fica trancada: a única jogada é o botão Pagar.
 const trancada = () => !!S && tela === 'jogo' && S.fase === 'cobranca' && !ocupado() && Bc.contasDaqui().length > 0;
-const TRANCA = ['abre', 'pessoa', 'titulos-de'];
+const TRANCA = ['abre', 'pessoa', 'titulos-de', 'cartao'];
 function chamaPagar() {
   diz('Primeiro o pagamento: toque em Pagar.');
   const el = document.querySelector('#painel .pagar');
@@ -1219,10 +1219,11 @@ function desenha() {
   const f = ui.folha ? [ui.folha.t, ui.folha.c, ui.folha.q, ui.folha.passo, ui.folha.k, ui.folha.t === 'negociar' && !ui.folha.passo ? S.prop.map(p => p.id) : '', modo === 'juntos' && S && ui.folha.t !== 'regras' ? euNaFolha() : ''].join('|') : '';
   if (f !== antes.folha) trava('folha', 420);
   pinta($('#folha'), folha());
+  if (ui.dlg && ui.dlg.t === 'cartao' && (!S || tela !== 'jogo' || !S.eq[ui.dlg.q] || trancada())) ui.dlg = null;      // chegou uma conta: o cartão dá lugar ao botão Pagar
   const d = ui.dlg ? ui.dlg.t + '|' + (ui.dlg.titulo || '') : '';
   if (d !== antes.camada) trava('camada');
   if ((antes.folha && !f) || (antes.camada && !d)) { trava('tela', 260); trava('painel', 260); trava('topo', 260); }      // fechou: o segundo toque não vale no que estava atrás
-  pinta($('#camada'), dialogo());
+  if (pinta($('#camada'), dialogo())) Cartao.liga($('#camada'));
   const an = anuncio();
   if (an && an !== $('#anuncio').__html) trava('anuncio', 600);      // acabou de aparecer: o toque que vinha para o tabuleiro não fecha o anúncio
   pinta($('#anuncio'), an);
@@ -1604,9 +1605,8 @@ function pintaFila() {
   }).join(''));
 }
 function cartaoHTML(i) {
-  const v = vis || copiaVis(), e = S.eq[i], cor = Arte.PECAS[e.peca].cor;
-  const preso = S.leilao && S.leilao.de === i ? `${rs(S.leilao.lance)} no lance` : S.passes[i] ? `${S.passes[i]} ${plural(S.passes[i], 'carta', 'cartas')} de liberação` : v.preso[i] ? 'No Pátio do Detran' : '';
-  return `<div class="cartao" data-dono="${i}" style="--c:${cor};--t:${Arte.sobre(cor)}">${Arte.ficha(e.peca, 34)}<div><span>${nm(i)}</span>${preso ? `<em>${preso}</em>` : ''}</div>${Bc.saldo(i)}</div>`;
+  const v = vis || copiaVis();
+  return Bc.faixa(i, S.leilao && S.leilao.de === i ? `${rs(S.leilao.lance)} no lance` : S.passes[i] ? `${S.passes[i]} ${plural(S.passes[i], 'carta', 'cartas')} de liberação` : v.preso[i] ? 'No Pátio do Detran' : '');
 }
 const quemMostra = () => {                                       // de quem é o cartão do painel
   if (modo !== 'juntos') return meuLugar();
@@ -1800,7 +1800,7 @@ function gTitulos() {
   if (emp.length) blocos.push(`<section class="grupo" style="--c:#6C7480;--t:#fff"><h3>Empresas<span>${emp.length} de ${CASAS.filter(c => c.t === 'empresa').length}</span></h3><div class="tits">${emp.map(c => lugarDa(c)).join('')}</div><p class="nota">Cada empresa vale sozinha e cobra ${aluguelTxt(emp[0])} de quem parar nela.</p></section>`);
   const d = aperto ? conta : null;
   const livre = M.livre(S, q);
-  const resumo = `<div class="resumo"><span>Saldo<b>${rs(S.saldo[q])}</b></span>${livre !== S.saldo[q] ? `<span>Livre<b>${rs(livre)}</b></span>` : ''}<span>Patrimônio<b>${rs(M.patrimonio(S, q))}</b></span>${S.passes[q] ? `<span>Liberação<b>${S.passes[q]}</b></span>` : ''}</div>`;
+  const resumo = `<div class="resumo">${Bc.abreCartao(q)}<span>Saldo<b>${rs(S.saldo[q])}</b></span>${livre !== S.saldo[q] ? `<span>Livre<b>${rs(livre)}</b></span>` : ''}<span>Patrimônio<b>${rs(M.patrimonio(S, q))}</b></span>${S.passes[q] ? `<span>Liberação<b>${S.passes[q]}</b></span>` : ''}</div>`;
   const podeDesistir = meu && S.fase !== 'fim';
   return { titulo: meu && modo !== 'juntos' ? 'Suas cartinhas' : `Cartinhas de ${nm(q)}`, corpo: `${modo === 'juntos' ? escolhePessoa(q, 'troca-quem', S.eq.map((_, i) => i).filter(i => S.vivo[i])) : ''}${resumo}${d ? `<p class="aviso fixo">Faltam ${rs(Math.max(0, d.valor - S.saldo[q]))} para pagar ${d.para >= 0 ? nm(d.para) : 'o banco'}.</p>` : ''}${esperando ? '<p class="nota centro" role="status">Mandando a jogada.</p>' : ''}${blocos.length ? `<p class="nota">${aperto ? 'Hipoteque ou venda obras até juntar o que falta.' : 'Toque numa cartinha para ver todos os aluguéis' + (meu ? ', hipotecar ou resgatar.' : '.')}</p>${blocos.join('')}` : `<p class="vazio">${meu ? 'Nenhuma cartinha por enquanto. Pare numa casa sem dono para comprar.' : 'Nenhuma cartinha por enquanto.'}</p>`}${podeDesistir ? b('liso perigo', 'desistir', modo === 'juntos' ? `${nm(q)} sai da partida` : 'Desistir da partida', q) : ''}` };
 }
@@ -1979,6 +1979,7 @@ function dialogo() {
   const d = ui.dlg;
   if (!d) return '';
   const caixa = (titulo, corpo) => `<div class="veu" data-a="fecha-fora"><div class="caixa" role="dialog" aria-modal="true" aria-labelledby="caixa-t" tabindex="-1"><h2 id="caixa-t">${titulo}</h2>${corpo}</div></div>`;
+  if (d.t === 'cartao') return Bc.cartao(d.q);
   if (d.t === 'menu') {
     return caixa('Menu', `${modo === 'rede' && cod ? `<p class="nota">Sala ${esc(cod)}. ${S ? regrasTxt(S.op) : ''}</p>` : S ? `<p class="nota">${regrasTxt(S.op)}</p>` : ''}${b('prim', 'fecha', 'Voltar ao jogo')}
     ${modo === 'juntos' && pilha.length ? b('claro', 'desfaz', 'Desfazer a última jogada') : ''}${b('claro', 'regras', 'Como jogar')}${botaoSom('b claro')}
@@ -2243,6 +2244,8 @@ const TOQUES = {
   resgatar(x) { if (!(Date.now() - trocouHip[+x] < 500)) joga({ t: 'resgatar', casa: +x }, S.dono[+x]); },
 
   menu() { ui.dlg = { t: 'menu' }; desenha(); },
+  cartao(x) { if (trancada()) chamaPagar(); else if (S && S.eq[+x]) { ui.dlg = { t: 'cartao', q: +x }; desenha(); } },
+  'vira-cartao'() { Cartao.viraFace(); },
   geral() { ui.geral = !ui.geral && !!T; for (const p of ui.geral ? ['mando'] : ['painel', 'pe']) trava(p, 420); desenha(); const e = $(ui.geral ? '#tab-mando' : '#painel'); if (e.focus) e.focus({ preventScroll: true }); },
   'de-perto'() { if (T) semQuebrar(() => T.acompanha()); pintaMando(); },
   zoom(x) { if (T) semQuebrar(() => T.zoom(+x > 0 ? .6 : 1.7)); },
@@ -2327,7 +2330,7 @@ document.addEventListener('click', e => {
   try { toque(e, bt, a); } finally { if (adiou) { adiou = false; desenha(); } }
 });
 function toque(e, bt, a) {
-  if (a === 'fecha-fora') { if (e.target === bt && !travado(bt)) TOQUES.fecha(); return; }
+  if (a === 'fecha-fora') { if (e.target === bt && !travado(bt) && !Cartao.acabouDeGirar()) TOQUES.fecha(); return; }      // soltar o cartão fora dele não fecha
   if (!Object.prototype.hasOwnProperty.call(TOQUES, a)) return;
   if (!(a === 'sair-leilao' && travas.painel && travas.painel.leve) && travado(bt)) {                                                  // o número mudou sob o dedo: avisa, nunca cala
     if (['lance', 'lance-de', 'sair-leilao'].includes(a)) diz(S && S.leilao ? 'O lance acabou de subir. Confira o valor e toque de novo.' : 'Esse leilão já acabou.');

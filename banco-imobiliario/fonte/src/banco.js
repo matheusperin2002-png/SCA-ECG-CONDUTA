@@ -2,6 +2,7 @@
 // Não decide regra e não guarda nada: recebe de jogo.js o que precisa (J) e devolve HTML. As jogadas continuam saindo só por joga(), em jogo.js.
 (function () {
 'use strict';
+const Cartao = window.Cartao;
 
 /* ---------- o saldo que conta ---------- */
 
@@ -12,7 +13,7 @@ const Conta = (() => {
   let c = [], quadro = 0;                                        // c[i] = { na: o que está na tela, de, ate: o certo, ini, ms, n: passos dados }
   const hora = () => performance.now();
   const rs = v => window.Motor.rs(v);
-  const anda = x => x.na !== x.ate;
+  const anda = x => x.na !== x.ate, sobe = x => anda(x) && x.ate > x.de, desce = x => anda(x) && x.ate < x.de;
   function passo(x, t) {
     const d = x.ate - x.de, m = Math.abs(d), foi = t - x.ini;
     if (m > UM_A_UM) { const p = Math.min(1, Math.max(0, foi / x.ms)); x.na = p >= 1 ? x.ate : x.de + Math.round(d * (1 - (1 - p) * (1 - p))); return; }
@@ -26,7 +27,14 @@ const Conta = (() => {
       if (!x) continue;
       const t = el.dataset.curto ? rs(x.na).slice(3) : rs(x.na);
       if (el.textContent !== t) el.textContent = t;
-      el.classList.toggle('subindo', anda(x) && x.ate > x.de); el.classList.toggle('descendo', anda(x) && x.ate < x.de);
+      el.classList.toggle('subindo', sobe(x)); el.classList.toggle('descendo', desce(x));
+    }
+    for (const el of raiz.querySelectorAll('[data-conta]')) {      // o cartão de quem recebe brilha enquanto o dinheiro entra, e diz quanto
+      const x = c[+el.dataset.conta];
+      if (!x) continue;
+      el.classList.toggle('recebe', sobe(x)); el.classList.toggle('envia', desce(x));
+      const q = anda(x) && el.querySelector('.cart-mais');
+      if (q) q.textContent = `${sobe(x) ? '+' : '−'} ${rs(Math.abs(x.ate - x.de))}`;
     }
   }
   function roda() {
@@ -68,6 +76,8 @@ window.Banco = J => {
   const { M, Arte, esc, rs, b, nm, nm0, junta, motivo, maiuscula } = J;
   const ficha = (i, tam) => Arte.ficha(J.S.eq[i].peca, tam);
   const saldo = (i, curto) => { const v = (J.vis || J.S).saldo[i]; return `<b data-saldo="${i}"${curto ? ' data-curto="1"' : ''}>${curto ? rs(v).slice(3) : rs(v)}</b>`; };
+  const mini = (i, k) => `<i class="cart-mini">${Cartao.mini(J.S.eq[i].peca, k)}</i>`;
+  let avisos = 0;
   const motivoDa = d => motivo({ ...d, t: 'paga' }) + (d.por === 'aluguel' ? J.comObra(d.c) : '');
 
   /* O aviso de cada pagamento. Verde: entrou para quem está com o celular. Vermelho: saiu. Branco: entre os outros. Amarelo: não entrou, e por quê.
@@ -95,9 +105,18 @@ window.Banco = J => {
     return { classe: `pago pix ${entra ? 'entra' : 'sai'}${proprio ? ' curto' : ''}`, meu, html:
       `<span class="pix-ic">${desenho(entra ? 'entra' : 'sai', 30)}</span><div class="pix-v"><span>${esc(titulo)}</span><b>${rs(v)}</b></div>` +
       `<p class="pix-de">${(juntos ? pag : outro) >= 0 ? ficha(juntos ? pag : outro, 26) : ''}<span><b>${esc(deQuem)}</b>${esc(por)}</span></p>` +
-      `<p class="pix-saldo">${contam.map(i => `<span>${juntos ? `Saldo de ${nm(i)}` : 'Seu saldo'} ${saldo(i)}</span>`).join('')}</p>` };
+      `<p class="pix-saldo">${contam.map(i => `<span data-conta="${i}">${mini(i, 'x' + ++avisos)}<span>${juntos ? `Saldo de ${nm(i)}` : 'Seu saldo'} ${saldo(i)}</span></span>`).join('')}</p>` };
   }
   const falta = (fs, titulo, v, por, meu) => ({ classe: 'pago falta', meu: meu ? 1 : 0, html: `<div class="pago-quem">${fs.filter(i => i >= 0).map(i => ficha(i, 30)).join('')}<span>${esc(titulo)}</span></div><div class="pago-rs">${v ? `<b>${v}</b>` : ''}<span>${esc(por)}</span></div>` });
+
+  /* ---------- o cartão de cada pessoa (o desenho e o 3D estão em cartao.js) ---------- */
+
+  // A faixa do painel: o cartão pequeno, o nome, a situação e o saldo. Um toque abre o cartão em 3D.
+  const faixa = (i, situacao) => `<button type="button" class="cartao" data-a="cartao" data-x="${i}" data-dono="${i}" data-conta="${i}" aria-label="${nm(i)}, ${situacao ? situacao + ', ' : ''}saldo ${rs((J.vis || J.S).saldo[i])}. Ver o cartão">${mini(i, 'p' + i)}<span class="cart-quem"><span${J.S.eq[i].nome.length > 10 ? ' class="fino"' : ''}>${nm(i)}</span><em>${situacao || 'Ver o cartão'}</em></span>${saldo(i)}</button>`;
+  // O cartão pequeno que abre o grande, na gaveta das cartinhas.
+  const abreCartao = i => `<button type="button" class="cart-abre" data-a="cartao" data-x="${i}" aria-label="Ver o cartão de ${nm(i)}">${mini(i, 't' + i)}</button>`;
+  // O cartão grande, por cima de tudo. O saldo fica vazio aqui e quem escreve é a Conta: assim um pagamento que chega não refaz o cartão debaixo do dedo.
+  const cartao = i => `<div class="veu cart-veu" data-a="fecha-fora"><div class="caixa cart-caixa" role="dialog" aria-modal="true" aria-labelledby="caixa-t" tabindex="-1" data-conta="${i}"><h2 id="caixa-t">Cartão de ${nm(i)}</h2>${Cartao.html(J.S.eq[i].peca, J.S.eq[i].nome, i)}<p class="cart-dica">Arraste para girar</p><p class="cart-saldo"><span>Saldo</span><b data-saldo="${i}"></b><em class="cart-mais"></em></p><div class="duas">${b('claro', 'vira-cartao', 'Virar')}${b('claro', 'fecha', 'Fechar')}</div></div></div>`;
 
   /* ---------- a hora de pagar ---------- */
 
@@ -160,7 +179,7 @@ window.Banco = J => {
       pe: v.length ? botaoPagar(v) : b('claro', 'abre', 'Negociar com os outros', 'negociar') };
   }
 
-  return { Conta, aviso, saldo, painel, contasDaqui, semSaldo, textoPagar, gJuntar, juntarVale, total };
+  return { Conta, aviso, saldo, faixa, abreCartao, cartao, painel, contasDaqui, semSaldo, textoPagar, gJuntar, juntarVale, total };
 };
 window.Banco.Conta = Conta;
 })();
