@@ -9,12 +9,16 @@ const TEMA = {
      casas = o que muda no tabuleiro; vale = quanto a máquina acha que vale uma loja (a primeira, e cada outra que já tem) e uma empresa;
      quer = a chance de ela querer, por nível, a primeira loja, a primeira empresa e as seguintes (sem isto, vale a de robo.js);
      tabuleiro = qual dos tabuleiros (sem isto, o de 60 casas); parada = quantas vezes o dinheiro da passagem para quem para na Partida; pote = o que se paga ao banco em
-     IPVA, IPTU e cartas junta no Feriado, para quem parar lá; fecha = quanto o banco dá à primeira pessoa que completa cada cidade. */
+     IPVA, IPTU e cartas junta no Feriado, para quem parar lá; fecha = quanto o banco dá à primeira pessoa que completa cada cidade;
+     obras = o preço de cada obra, por cidade (sem isto, o de casas.json); uma = dados iguais dão só uma jogada extra; visita = a primeira ida ao Pátio é só visita. */
   tabelas: {
     1: { cidade: [1, 1, 1, 1, 1, 1], lojas: [25, 50, 80, 120, 170, 230, 300, 400], vezes: 9, casas: {}, vale: { loja: [1, .22, .12], empresa: 175 } },
     3: { cidade: [1.25, 1.25, 1.15, 1.1, 1.1, 1.1], lojas: [50, 100, 150, 200, 260, 330, 410, 500], vezes: 20, casas: { 34: { t: 'bonus', nome: 'Vaquinha da família', valor: 200, sinal: 'vaquinha' } }, vale: { loja: [1.4, .3, .2], empresa: 260 },
       quer: { loja: [.52, .62, .75], solta: [.5, .6, .72], parecida: [.55, .75, .88] } },
     4: { cidade: [1.25, 1.25, 1.15, 1.1, 1.1, 1.1], lojas: [50, 100, 150, 200, 260, 330, 410, 500], vezes: 20, casas: {}, tabuleiro: 64, parada: 2, pote: 1, fecha: 200, vale: { loja: [1.4, .3, .2], empresa: 260 },
+      quer: { loja: [.52, .62, .75], solta: [.5, .6, .72], parecida: [.55, .75, .88] } },
+    5: { cidade: [1.25, 1.25, 1.15, 1.1, 1.1, 1.1], lojas: [50, 100, 150, 200, 260, 330, 410, 500], vezes: 20, casas: {"1": {"t": "cidade", "g": 0, "cidade": "Laranjeiras do Sul", "nome": "Rua XV de Novembro", "preco": 60, "casa": 50, "aluguel": [4, 16, 40, 100, 160, 230], "id": 1}, "4": {"t": "cidade", "g": 0, "cidade": "Laranjeiras do Sul", "nome": "Lago Municipal", "preco": 90, "casa": 50, "aluguel": [5.6, 24, 50, 150, 240, 340], "id": 4}, "6": {"t": "cidade", "g": 1, "cidade": "Campo Mourão", "nome": "Av. Capitão Índio Bandeira", "preco": 100, "casa": 60, "aluguel": [6, 28, 70, 190, 280, 390], "id": 6}, "30": {"t": "empresa", "nome": "Havan", "preco": 150, "id": 64}, "57": {"t": "empresa", "nome": "Apple", "preco": 150, "id": 65}, "60": {"t": "cidade", "g": 11, "cidade": "Balneário Camboriú", "nome": "Av. Atlântica", "preco": 430, "casa": 200, "aluguel": [52, 220, 650, 1420, 1760, 2110], "id": 56}, "63": {"t": "cidade", "g": 11, "cidade": "Balneário Camboriú", "nome": "Parque Unipraias", "preco": 380, "casa": 200, "aluguel": [46, 190, 570, 1250, 1560, 1860], "id": 59}},
+      obras: [30, 50, 70, 80, 100, 110, 130, 140, 160, 170, 160, 180], tabuleiro: 64, parada: 2, pote: 1, fecha: 200, uma: 1, visita: 1, vale: { loja: [1.4, .3, .2], empresa: 260 },
       quer: { loja: [.52, .62, .75], solta: [.5, .6, .72], parecida: [.55, .75, .88] } },
   },
   altaDe: 15, altaCada: 5,

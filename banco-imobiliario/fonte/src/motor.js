@@ -23,16 +23,16 @@ const tem = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 
 /* ---------- o tabuleiro desta partida ---------- */
 // S.op.tab diz com que tabela de valores a partida começou, e a tabela diz qual é o tabuleiro. Sem ele, é partida de antes da primeira mudança: segue com os valores antigos até acabar.
-const TAB = 4;                                                   // a tabela das partidas novas
+const TAB = 5;                                                   // a tabela das partidas novas
 const tabela = S => T.tabelas[S.op.tab || 1];
 const BASE = { casas: T.casas.slice(), grupos: T.grupos.slice() }, feitos = {};
 const onde = (casas, f) => casas.map((c, i) => f(c) ? i : -1).filter(i => i >= 0);
 const numero = (c, i) => c.id === undefined ? i : c.id;          // o número que a casa tem em qualquer tabuleiro
 function tabuleiro(k) {
   if (feitos[k]) return feitos[k];
-  const t = T.tabelas[k], b = t.tabuleiro ? T.tabuleiros[t.tabuleiro] : BASE, casas = b.casas.map((c, i) => t.casas[i] || c), titulos = onde(casas, c => c.preco), precos = titulos.map(c => casas[c].preco);
+  const t = T.tabelas[k], b = t.tabuleiro ? T.tabuleiros[t.tabuleiro] : BASE, grupos = t.obras ? b.grupos.map((g, i) => ({ ...g, casa: t.obras[i] })) : b.grupos, casas = b.casas.map((c, i) => t.casas[i] || c).map(c => t.obras && c.t === 'cidade' ? { ...c, casa: t.obras[c.g] } : c), titulos = onde(casas, c => c.preco), precos = titulos.map(c => casas[c].preco);
   return feitos[k] = {
-    casas, grupos: b.grupos, titulos, lojas: onde(casas, c => c.t === 'loja'), porCidade: b.grupos.map((_, g) => onde(casas, c => c.g === g)),
+    casas, grupos, titulos, lojas: onde(casas, c => c.t === 'loja'), porCidade: grupos.map((_, g) => onde(casas, c => c.g === g)),
     patio: casas.findIndex(c => c.t === 'patio'), beira: casas.findIndex(c => c.nome === 'Beira-Rio'), precos: [Math.min(...precos), Math.max(...precos)],
     vai: T.cartas.filter(c => c[1] === 'vai').map(([id, , v]) => [id, casas.findIndex((c, i) => numero(c, i) === v)]),      // em T.cartas, a casa é a do tabuleiro de 60
   };
@@ -178,7 +178,7 @@ function casaBoa(S, i, c) {
   const g = grupoDe(c), d = S.dono[c], t = CASAS[c].t;
   if (g && (d === i ? grupoTodo(S, c) && !g.some(k => S.hip[k]) && g.some(k => S.obra[k] < 5) : d < 0 && g.some(k => S.dono[k] === i))) return 1;
   if (marcada(S, i, c)) return !CASAS[c].preco || d < 0 ? 1 : d === i ? (S.op.alvo && S.op.alvo[i] ? 1 : 0) : S.hip[c] ? 0 : -1;
-  return t === 'bonus' || (t === 'descanso' && S.pote > 0) || (t === 'partida' && tabela(S).parada) ? 1 : t === 'imposto' || t === 'blitz' ? -1 : 0;
+  return t === 'bonus' || (t === 'descanso' && S.pote > 0) || (t === 'partida' && tabela(S).parada) ? 1 : t === 'imposto' || (t === 'blitz' && !soVisita(S, i)) ? -1 : 0;
 }
 function jogaDados(S, i) {
   const s = sx(S, i);
@@ -186,8 +186,8 @@ function jogaDados(S, i) {
   if (S.op.sorte) return dadosPorNivel(S, i);
   const peso = [], par = s > 10 ? [s + 10, 20] : [2 * s, s + 10];
   for (let x = 1; x <= 6; x++) for (let y = 1; y <= 6; y++) {
-    const tres = x === y && S.duplas === 2, b = tres ? -1 : casaBoa(S, i, (S.pos[i] + x + y) % N);
-    peso.push(pesa(s, b) * (5 * (s + 10) + (x + y - 7) * (s - 10)) * (x === y && !tres ? par[0] : par[1]));
+    const tres = x === y && S.duplas === 2, b = tres ? -1 : casaBoa(S, i, (S.pos[i] + x + y) % N), extra = x === y && !tres && !(tabela(S).uma && S.duplas);
+    peso.push(pesa(s, b) * (5 * (s + 10) + (x + y - 7) * (s - 10)) * (extra ? par[0] : par[1]));
   }
   const k = sorteiaPeso(S, peso);
   return [1 + Math.floor(k / 6), 1 + k % 6];
@@ -196,7 +196,7 @@ function jogaDados(S, i) {
 function cartaBoa(S, i, id) {
   const { t, v } = CARTAS[id], p = S.pos[i];
   if (t === 'ganha' || t === 'cada' || (t === 'vai' && v === 0)) return 1;
-  if (t === 'paga' || t === 'paraCada' || t === 'patio' || (t === 'obras' && TITULOS.some(c => S.dono[c] === i && S.obra[c]))) return -1;
+  if (t === 'paga' || t === 'paraCada' || (t === 'patio' && !soVisita(S, i)) || (t === 'obras' && TITULOS.some(c => S.dono[c] === i && S.obra[c]))) return -1;
   if (t === 'vai') return casaBoa(S, i, v);
   if (t === 'volta') return casaBoa(S, i, (p - v + N) % N);
   if (t === 'proxima') { let c = p; do c = (c + 1) % N; while (CASAS[c].t !== v); return casaBoa(S, i, c); }
@@ -264,6 +264,7 @@ function nova(o) {
     for (let k = 0; k < 2; k++) for (let i = 0; i < n && m.length; i++) { if (op.larg && op.larg[i] && op.larg[i].casas.length > k) continue; const c = tiraImovel(S, i, m); S.dono[c] = i; ev(S, { t: 'ganhou', q: i, c }); }
   }
   if (tabela(S).pote) S.pote = 0;
+  if (tabela(S).visita) S.foi = zeros();                         // quem já foi mandado ao Pátio nesta partida
   if (tabela(S).fecha) S.feitas = GRUPOS.map(g => cidadeToda(S, g) ? 1 : 0);      // a que já larga completa não paga
   if (op.criador) ev(S, { t: 'modoCriador' });
   ev(S, { t: 'vez', q: S.vez, rod: 1 });
@@ -364,9 +365,11 @@ function salta(S, para) {                                        // a carta mand
   if (para <= de) salario(S, i, para === 0);
   chega(S);
 }
+const soVisita = (S, i) => !!tabela(S).visita && !S.foi[i];      // a primeira vez que mandam a pessoa ao Pátio é só um aviso: ela não fica presa
 function prende(S, i) {
-  const de = S.pos[i];
-  S.pos[i] = T.patio; S.preso[i] = 1; S.rep = false; S.duplas = 0;
+  const de = S.pos[i], visita = soVisita(S, i);
+  S.pos[i] = T.patio; S.preso[i] = visita ? 0 : 1; S.rep = false; S.duplas = 0;
+  if (visita) { S.foi[i] = 1; ev(S, { t: 'visita', q: i, de, para: T.patio }); return; }
   ev(S, { t: 'preso', q: i, de, para: T.patio });
 }
 
@@ -600,7 +603,7 @@ const FAZ = {
     }
     if (x === y) {
       if (++S.duplas === 3) { prende(S, i); return segue(S); }
-      S.rep = true;
+      S.rep = !tabela(S).uma || S.duplas === 1;                  // nas partidas de agora, dados iguais dão uma jogada extra só
     } else S.rep = false;
     anda(S, S.soma);
   },
@@ -707,10 +710,11 @@ function desfaz(S, antigo) {
 /* ---------- conferência de um estado que veio de fora (rede ou aparelho) ---------- */
 
 // Um acontecimento só entra se os campos que a tela usa tiverem a forma certa: lugares, casas, valores e os dois lados da troca.
+const andou = e => e.t === 'anda' || e.t === 'preso' || e.t === 'visita';      // nestes, de e para são casas, e não pessoas
 const evento = n => e => {
   const q = x => x === undefined || inteiro(x, -1, n - 1), c = x => x === undefined || inteiro(x, 0, N - 1), v = x => x === undefined || inteiro(x, 0, 1e9);
-  if (!q(e.q) || !q(e.para) && e.t !== 'anda' && e.t !== 'preso' || !q(e.de) && e.t !== 'anda' && e.t !== 'preso' || !c(e.c) || !v(e.v)) return false;
-  if ((e.t === 'anda' || e.t === 'preso') && !(inteiro(e.de, 0, N - 1) && inteiro(e.para, 0, N - 1) && inteiro(e.q, 0, n - 1))) return false;
+  if (!q(e.q) || !q(e.para) && !andou(e) || !q(e.de) && !andou(e) || !c(e.c) || !v(e.v)) return false;
+  if (andou(e) && !(inteiro(e.de, 0, N - 1) && inteiro(e.para, 0, N - 1) && inteiro(e.q, 0, n - 1))) return false;
   if (e.t === 'anda' && !inteiro(e.k, -N, N)) return false;
   if (e.t === 'dados' && !(inteiro(e.a, 1, 6) && inteiro(e.b, 1, 6))) return false;
   if (e.t === 'troca' && ![e.da, e.quer].every(l => lado(l) && Array.isArray(l.c) && inteiro(l.r, 0, 1e7) && inteiro(l.p, 0, 99))) return false;
@@ -742,6 +746,7 @@ function formaCerta(S) {
     if (tabela(S).pote ? !inteiro(S.pote, 0, 1e9) : S.pote !== undefined) return false;
     if (tabela(S).fecha ? !lista(S.feitas, GRUPOS.length, x => x === 0 || x === 1) || (S.fase !== 'fim' && GRUPOS.some((g, k) => !S.feitas[k] && cidadeToda(S, g))) : S.feitas !== undefined) return false;      // cidade completa já foi paga
     if (!S.preso.every((x, i) => !x || (S.vivo[i] && S.pos[i] === T.patio))) return false;
+    if (tabela(S).visita ? !lista(S.foi, n, x => x === 0 || x === 1) || S.preso.some((x, i) => x && !S.foi[i]) : S.foi !== undefined) return false;
     if (![S.nl, S.np, S.nd, S.dv].every(x => inteiro(x, 0, 1e9)) || ![0, 1, 2].includes(S.duplas) || typeof S.rep !== 'boolean' || typeof S.ultima !== 'boolean' || !inteiro(S.soma, 0, 12)) return false;
     if (S.fase !== 'fim' && (vivos(S) < 2 || (!S.vivo[S.vez] && !['leilao', 'divida'].includes(S.fase)))) return false;      // no leilão e na dívida dos outros, quem está na vez pode ter saído
     if (S.fase === 'obras' && CASAS[S.pos[S.vez]].t !== 'cidade') return false;

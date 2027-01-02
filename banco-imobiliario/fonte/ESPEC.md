@@ -2,10 +2,10 @@
 O nome do jogo mora só em `ferramentas/nome.txt` (rode `python3 ferramentas/gera_tema.py` e `python3 build.py` depois de trocar).
 
 Jogo caseiro, não oficial, em português do Brasil, no estilo dos jogos de comprar, alugar e negociar. Para jogar em família (12 a 80 anos), quase sempre em iPhone.
-O nome é só texto, com letra própria. Nada de logotipo, arte, peças, cartas, textos ou mascote do Banco Imobiliário ou do Monopoly, nem do logotipo do Claude. Marcas de empresas só como texto. A abertura avisa: jogo caseiro, sem fins comerciais, sem ligação com a Estrela nem com a Anthropic.
+O nome é só texto, com letra própria. Nada de logotipo, arte, peças, cartas, textos ou mascote do Banco Imobiliário ou do Monopoly, nem do logotipo do Claude. Marcas de empresas só como texto, na letra do jogo, com a cor aproximada da marca e, quando existe foto livre, a fachada de verdade, com crédito. Emblema sozinho, nunca. A abertura avisa: jogo caseiro, sem fins comerciais, sem ligação com a Estrela nem com a Anthropic.
 
 ## 1. Tabuleiro
-64 casas em volta, 16 por lado. Cantos: 0 Partida, 16 Pátio do Detran, 32 Feriado, 48 Blitz. A ordem está em `tabuleiro64` de casas.json e em VALORES.md.
+64 casas em volta, 16 por lado. Cantos: 0 Partida, 16 Pátio do Detran, 32 Feriado, 48 Blitz. A ordem está em `tabuleiro64` de casas.json e em VALORES.md. Desde a versão 72 (tabela 5), a casa 30 é a Havan (era o Outback) e a 57 é a loja da Apple (era o Taisho); na partida começada antes, as duas antigas continuam.
 - 36 propriedades de cidade (`t:'cidade'`), 12 grupos de 3, três cidades por lado, da mais barata à mais cara. `aluguel[0..5]` (0 = terreno, 1 a 4 casinhas, 5 hotel), `casa` = custo de cada obra.
 - 8 lojas Fancar (`t:'loja'`, R$ 200), duas por lado. Aluguel pelo número de lojas da mesma pessoa: 50, 100, 150, 200, 260, 330, 410, 500. Loja hipotecada conta no número, mas ela mesma não cobra.
 - 9 empresas (`t:'empresa'`, R$ 150). Aluguel: 20 vezes a soma dos dados (a última jogada, mesmo chegando por carta).
@@ -15,7 +15,7 @@ O nome é só texto, com letra própria. Nada de logotipo, arte, peças, cartas,
 ## 2. Regras
 - **Tabela de valores** (`tabelas` em tema.js): cada partida guarda a sua em `S.op.tab` e termina com ela. Sem `tab`, vale a 1, a das partidas começadas até a versão 55: cidades de casas.json, Fancar 25 a 400, empresas 9 vezes, 4 casas de carta. A 3 (versões 56 a 63) tem aluguel de casas.json vezes 1,25 (terreno e 1 casinha), 1,15 (2) e 1,1 (de 3 ao hotel), arredondado para inteiro até 20, de 5 em 5 até 100 e de 10 em 10 acima; e a casa 34, que era de carta, é a **Vaquinha da família**: quem para nela recebe R$ 200. A 4 é a de agora: os valores da 3 no tabuleiro de 64 casas, mais as três entradas de dinheiro abaixo. Lista inteira em VALORES.md.
 - 2 a 10 participantes, pessoa ou máquina. Saldo inicial R$ 2.000 (era 1.500 até a versão 62; ele pediu 2.000 por causa dos aluguéis maiores). Quem começa é sorteado; a ordem é a dos lugares.
-- **Vez:** joga dois dados, anda, resolve a casa. Dados iguais: joga de novo. Três iguais seguidas: vai para o Pátio sem andar. Resolvida a casa, a vez passa sozinha: não existe botão de encerrar, porque hipotecar, vender obra e negociar valem a qualquer hora. Construir é a exceção: só na parada (ver Obras).
+- **Vez:** joga dois dados, anda, resolve a casa. Dados iguais: joga de novo, **uma vez só**; iguais outra vez, a vez passa (pedido dele, 02/01/2027; tabela 5). Nas tabelas 1 a 4, continua valendo jogar de novo sempre, e três iguais seguidas levam ao Pátio sem andar. Resolvida a casa, a vez passa sozinha: não existe botão de encerrar, porque hipotecar, vender obra e negociar valem a qualquer hora. Construir é a exceção: só na parada (ver Obras).
 - **Partida:** R$ 200 ao passar, e R$ 400 para quem para bem nela (o dobro do que o administrador puser, no modo criador). Ir até ela por carta é parar. Evento `salario`, com `em: 1` se parou.
 - **Feriado:** o que é pago ao banco em IPVA, IPTU e cartas (`paga` e `obras`) junta em `S.pote`; quem para no Feriado leva tudo. Fiança, compra, obra e resgate não entram, nem a dívida de quem faliu. Pote vazio: nada acontece. O valor aparece numa plaquinha ao lado do canto e na ficha da casa.
 - **Cidade completa:** quem junta as 3 propriedades de uma cidade recebe R$ 200 do banco, por compra, leilão, troca ou falência de outro, uma vez por cidade em toda a partida (`S.feitas`, uma marca por grupo). A que já larga completa não paga, e a falência que encerra a partida também não.
@@ -27,7 +27,7 @@ O nome é só texto, com letra própria. Nada de logotipo, arte, peças, cartas,
 - **Empresas e lojas Fancar valem sozinhas:** comprar, cobrar aluguel e hipotecar não dependem de ter as outras, e nelas não se constrói. O aluguel da Fancar sobe a cada loja da mesma pessoa; o das empresas é 20 vezes os dados.
 - **Hipoteca:** metade do preço; só sem obra no grupo. Resgate: metade do preço mais 10%, arredondado para cima.
 - **Negociação:** entre dois, com propriedades, dinheiro e cartas de liberação dos dois lados. Propriedade de grupo com obra não entra. Hipotecada passa hipotecada, sem custo extra. Uma proposta aberta por pessoa (a nova troca a antiga); não para o jogo; cai sozinha se deixar de ser possível ou depois de 3 voltas de mesa. Vale a qualquer hora.
-- **Pátio do Detran:** chega por Blitz, carta ou três dados iguais. Para sair: pagar R$ 50 antes de jogar, usar a carta de liberação, ou tirar dados iguais (anda com eles e não joga de novo). Na terceira tentativa sem iguais, paga R$ 50 e anda. Preso recebe aluguel normalmente.
+- **Pátio do Detran:** chega por Blitz ou carta. **A primeira vez de cada pessoa é visita** (pedido dele, 02/01/2027; tabela 5): vai até lá, aparece o aviso, e na vez seguinte joga normal, sem pagar nem gastar a carta. Da segunda em diante, fica presa (`S.foi`, uma marca por pessoa, e o evento `visita`). Para sair: pagar R$ 50 antes de jogar, usar a carta de liberação, ou tirar dados iguais (anda com eles e não joga de novo). Na terceira tentativa sem iguais, paga R$ 50 e anda. Preso recebe aluguel normalmente.
 - **Dívida:** quem não tem saldo para pagar precisa vender obra, hipotecar ou negociar. Quando o saldo alcança, paga sozinho. Se várias pessoas devem ao mesmo tempo (carta que cobra de cada um), quem tem saldo paga na hora, sem esperar quem não tem. Pode declarar falência a qualquer momento da dívida.
 - **Falência:** obras voltam ao banco por metade. Devendo a outra pessoa, ela fica com o dinheiro, as propriedades (hipotecadas seguem hipotecadas) e as cartas. Devendo ao banco, as propriedades ficam sem dono e sem hipoteca.
 - **Desistir:** vale como falência com o banco (ou com o credor, se houver dívida em aberto com alguém).
@@ -46,8 +46,8 @@ O nome é só texto, com letra própria. Nada de logotipo, arte, peças, cartas,
 - Jogada recusada sempre aparece para quem jogou, com o motivo. Nunca some calada (menos a repetida do toque duplo).
 
 ## 4. Estado S (JSON puro)
-`{f, v, semente, rnd, op, eq:[{nome,cor,peca,tipo,era?,piloto?}], saldo, pos, preso, passes, vivo, saiu, dono[64], obra[64], hip[64], monte, mi, ini, rod, tn, vez, rep, duplas, tk, fase, dados, soma, carta, dividas, cont, leilao, nl, prop, np, ev, evn, jogado, ag, ultima, fim, est, pote, feitas}`
-Nas partidas das tabelas 1 e 3, as listas de casas têm 60, e não existem `pote` nem `feitas`.
+`{f, v, semente, rnd, op, eq:[{nome,cor,peca,tipo,era?,piloto?}], saldo, pos, preso, passes, vivo, saiu, dono[64], obra[64], hip[64], monte, mi, ini, rod, tn, vez, rep, duplas, tk, fase, dados, soma, carta, dividas, cont, leilao, nl, prop, np, ev, evn, jogado, ag, ultima, fim, est, pote, feitas, foi}`
+Nas partidas das tabelas 1 e 3, as listas de casas têm 60, e não existem `pote` nem `feitas`. `foi` só existe na tabela 5.
 Fases: `rolar`, `comprar`, `leilao`, `carta`, `obras`, `divida`, `fim`.
 `ev`: últimos acontecimentos numerados, para a tela animar e para o histórico.
 

@@ -94,6 +94,8 @@ const SIMBOLOS = {
   carrinho: 'M1 3h4.300l1 3.700h16.500l-2.700 9.800H7L3.800 5H1zM8.600 9l.5 2h3V9zM14 9v2h3.400l.5-2zM9.600 12.700l.4 1.700h2.100v-1.700zM14 12.700v1.700h2.600l.4-1.700z' + bola(9, 19.8, 2) + bola(17.8, 19.8, 2),
   perfume: 'M7 9.700h10a2.700 2.700 0 0 1 2.700 2.700v7a2.700 2.700 0 0 1-2.700 2.700H7a2.700 2.700 0 0 1-2.700-2.700v-7A2.700 2.700 0 0 1 7 9.700z' + ret(7.5, 13, 9, 5.5) + ret(10, 6.7, 4, 2.2) + ret(8.7, 1.8, 6.6, 4.1),
   sushi: bola(10, 14.5, 8) + bola(10, 14.5, 6) + 'M8 11.800h4.200l1 2.700-2.300 2.900H8.300l-1.600-2.700z' + 'M12.600 5.200L21.700 .600l.8 1.400-8.100 4.200zM15.900 7.300L23 5.600l.4 1.600-6.100 1.600z',
+  sacola: 'M4 7.500h16l1.300 14.500H2.700zM8 11.200h1.800V9.300H8zM14.200 11.200H16V9.300h-1.800zM7.700 7.500C7.700 4.300 9.400 2 12 2s4.300 2.300 4.300 5.500h-2c0-2.100-.9-3.600-2.300-3.600S9.700 5.400 9.700 7.500z',
+  celular: 'M7.700 1.500h8.600a2.200 2.200 0 0 1 2.200 2.200v16.600a2.200 2.200 0 0 1-2.200 2.200H7.700a2.200 2.200 0 0 1-2.200-2.200V3.700a2.200 2.200 0 0 1 2.200-2.200zM7.400 4.700v12.600h9.200V4.700zM10.300 18.900h3.400v1.500h-3.400z',
   hatch: carro('M1.500 17v-3.800c0-1.200.8-2 2-2.300l2.800-.7L9 6.700c.4-.600 1-.9 1.700-.9h5.800c.9 0 1.700.5 2.100 1.300l1.800 3.300 1 .6c.7.400 1.100 1.100 1.100 1.900V17', 6.3, 17.7, 'M8.200 10.300l2.200-2.800h2.300v2.800zM14 7.500h2.600l1.400 2.800h-4z'),
   suv: carro('M1.500 17v-5.300c0-1 .6-1.700 1.500-1.800l3.300-.6 2.100-3.700c.4-.7 1-1 1.800-1h8.700c1 0 1.700.6 1.900 1.500l1.200 4.400V17', 6.3, 17.7, 'M8.300 9.400l1.800-3.100h2.700v3.100zM14.200 6.300H19l.7 3.100h-5.500z'),
   seda: carro('M1 17v-2.700c0-1.100.7-1.900 1.800-2.100l3.700-.7 3-3.400c.5-.5 1-.8 1.700-.8h4c.7 0 1.300.2 1.800.7l3 3.200 1.700.4c.8.2 1.300.9 1.300 1.700V17', 6, 17.9, 'M8.600 11.300l2.400-2.500h1.600v2.500zM13.800 8.800h1.700l2.400 2.500h-4.100z'),
@@ -104,7 +106,7 @@ const SIMBOLOS = {
   cupe: carro('M1 17v-2.300c0-1.200.8-2 2-2.300l4-1c2.400-2.700 4.500-3.900 7-3.900 3.200 0 5.700 1.400 8 4.400.6.500 1 1.200 1 2V17', 6, 18, 'M9 11.300c1.500-1.500 3.100-2.200 5-2.200 1.700 0 3.300.700 4.800 2.200z'),
 };
 const SIMBOLO = { 1: 'rua', 2: 'cristo', 4: 'pato', 6: 'semaforo', 7: 'trigo', 8: 'capelo', 9: 'cruz', 11: 'termas', 12: 'usina', 13: 'veleiro', 14: 'farol', 16: 'lampiao', 18: 'taca', 19: 'gruta', 20: 'hamburguer', 21: 'bandeira', 22: 'igreja', 23: 'carrinho', 24: 'peixe', 26: 'sacola', 28: 'torre', 29: 'ponte', 31: 'caravela', 33: 'arvore', 35: 'cone', 36: 'turbina', 38: 'raio', 40: 'gota', 42: 'marco', 44: 'cataratas', 46: 'livro', 47: 'sol', 49: 'estadio', 50: 'perfume', 51: 'flor', 52: 'coracao', 53: 'sushi', 54: 'estufa', 56: 'guardasol', 58: 'cristoluz', 59: 'bondinho',
-  60: 'chale', 61: 'coberta', 62: 'pedalinho', 63: 'prato' };      // a chave é o número da casa em qualquer tabuleiro (numero)
+  60: 'chale', 61: 'coberta', 62: 'pedalinho', 63: 'prato', 64: 'sacola', 65: 'celular' };      // a chave é o número da casa em qualquer tabuleiro (numero)
 // A logo do Grupo Fancar, contornada a partir do site do grupo (ferramentas/contorno.py). 100 x 33,6.
 const AZUL_FANCAR = '#005698';
 const LOGO_FANCAR = 'M11.53 0.06L12.52 0L13.85 0.32L32.24 8.15L33.41 8.97L33.88 9.53L34.29 10.29L34.52 11.62L34.41 12.76L33.4 15.22L25.98 31.77L24.84 32.95L24.09 33.37L22.57 33.63L21.07 33.42L16.13 31.33L15.72 30.95L15.71 23.75L16.13 23.59L21.63 23.56L21.86 23.37L22.21 22.61L23.33 19.58L23.31 19.39L22.95 19.22L17.26 19.24L17.07 19.32L16.69 19.81L15.98 21.66L15.94 21.75L15.8 21.66L15.65 20.91L15.67 14.46L15.94 14.15L26.9 14.08L27.25 13.7L28.91 9.53L28.82 9.1L11.39 9.02L10.25 9.29L9.63 9.72L9.18 10.29L8.73 11.15L8.38 13.14L8.38 27.35L8.16 27.78L7.97 27.83L6.46 27.24L2.48 25.56L1.72 25.1L0.89 24.32L0.39 23.51L0.1 22.2L0.12 21.4L0.39 20.28L8.35 2.39L8.73 1.69L9.59 0.81L10.44 0.3ZM39.84 7.64L40.39 7.5L41.33 7.47L42.28 7.65L42.66 7.88L42.85 8.21L42.47 8.62L41.15 8.31L40.39 8.39L40.01 8.56L39.51 9.15L39.38 9.72L39.43 10.67L39.79 11.24L40.39 11.6L40.96 11.65L41.57 11.62L42.09 11.31L42.33 10.67L42.09 10.43L41.15 10.36L40.9 9.91L41 9.72L41.33 9.61L42.66 9.59L43.1 9.72L43.23 9.91L43.25 10.29L43.13 11.24L42.87 11.81L42.47 12.15L41.52 12.45L40.39 12.45L39.44 12.13L38.87 11.62L38.52 10.67L38.54 9.15L38.95 8.21L39.44 7.79ZM44.11 7.64L44.56 7.53L46.64 7.55L47.4 7.74L47.87 8.21L48.03 8.78L47.97 9.67L47.88 9.91L47.14 10.67L47.77 12L47.59 12.35L47.4 12.43L46.98 12.19L46.26 11.03L45.69 10.6L45.32 10.59L44.94 10.76L44.73 12.19L44.37 12.36L44.04 12.19L43.92 11.81L43.92 7.83ZM48.93 7.64L49.11 7.55L49.49 7.61L49.68 7.83L49.77 11.05L50.24 11.52L50.81 11.64L51.57 11.55L52.01 11.24L52.19 10.67L52.22 7.83L52.71 7.55L53.09 7.81L53.08 11.05L52.93 11.62L52.52 12.09L51.57 12.45L50.62 12.49L49.49 12.17L49.09 11.81L48.87 11.43L48.77 10.67L48.78 7.83ZM54.25 7.64L54.6 7.53L56.5 7.55L57.45 7.7L57.99 8.21L58.15 8.97L58.02 9.91L57.77 10.29L57.45 10.53L56.88 10.71L55.17 10.86L54.93 11.05L54.89 12L54.41 12.38L54.19 12.19L54.06 11.81L54.06 7.83ZM59.88 7.64L61.05 7.46L62.19 7.6L62.73 7.83L63.32 8.4L63.61 9.15L63.7 10.29L63.36 11.43L62.75 12.08L61.62 12.46L60.29 12.41L59.37 12L58.86 11.43L58.55 10.29L58.7 8.97L59.05 8.21ZM45.32 8.38L44.88 8.59L44.83 9.34L44.94 9.67L45.32 9.84L46.07 9.84L47.02 9.53L47.14 8.97L46.96 8.59L46.45 8.39ZM55.36 8.37L54.98 8.58L54.92 8.78L54.93 9.53L55.11 9.91L56.5 9.97L57.16 9.53L57.23 8.97L57.08 8.59L56.88 8.45ZM60.67 8.34L60.1 8.55L59.7 8.97L59.45 9.91L59.57 10.67L59.91 11.22L60.29 11.46L60.67 11.62L61.62 11.58L62.19 11.32L62.46 11.05L62.8 10.29L62.75 9.57L62.52 8.97L62.18 8.59L61.43 8.33ZM59.12 14.46L61.62 14.56L62.01 15.03L65.22 20.24L65.41 19.77L65.41 14.84L65.49 14.65L65.6 14.54L66.17 14.46L68.06 14.48L68.37 14.65L68.48 14.84L68.49 24.13L68.32 24.7L68.06 24.81L65.98 24.8L65.53 24.7L62 18.9L61.81 18.78L61.62 18.79L61.53 19.01L61.46 24.51L61.05 24.81L58.96 24.8L58.58 24.62L58.46 24.13L58.46 14.84L58.58 14.62ZM38.87 14.65L39.63 14.47L46.26 14.47L46.64 14.51L46.87 14.84L46.26 16.42L45.88 16.68L41.71 16.71L41.42 16.93L41.36 18.44L41.52 19.07L42.09 18.72L44.18 18.72L44.45 18.82L44.53 19.01L44.19 20.15L43.8 20.66L41.71 20.73L41.38 20.91L41.35 24.32L41.2 24.7L40.96 24.78L38.68 24.8L38.34 24.7L38.21 24.51L38.16 16.36L38.41 15.22ZM48.09 14.65L48.73 14.47L50.62 14.47L56.88 14.48L57.45 14.65L57.53 14.84L57.53 24.13L57.34 24.7L56.88 24.81L54.98 24.8L54.41 24.63L54.3 24.13L54.29 20.91L53.85 20.72L51 20.73L50.53 20.91L50.52 24.13L50.35 24.7L49.86 24.81L47.97 24.81L47.59 24.73L47.4 24.57L47.32 24.13L47.32 15.98L47.59 15.2ZM71.05 14.65L71.85 14.48L73.56 14.47L78.49 14.47L78.74 14.65L78.81 14.84L78.16 16.36L77.73 16.72L73.56 16.74L72.99 17.04L72.53 17.68L72.18 19.2L72.2 20.15L72.54 21.48L73.18 22.29L73.56 22.42L78.49 22.43L78.68 22.54L78.76 22.99L78.18 24.32L77.86 24.7L77.54 24.79L71.85 24.78L70.9 24.4L70.47 23.94L70.1 23.37L69.67 22.23L69.33 19.39L69.7 16.74L70.43 15.22ZM80.27 14.65L80.95 14.47L89.29 14.47L89.56 14.65L89.66 14.84L89.66 24.13L89.49 24.7L89.29 24.8L87.21 24.81L86.65 24.7L86.51 24.13L86.49 20.91L85.88 20.72L83.04 20.72L82.73 20.91L82.71 24.13L82.48 24.7L82.09 24.8L80.19 24.8L79.62 24.65L79.49 24.13L79.51 15.98L79.65 15.41ZM90.75 14.65L91 14.49L91.38 14.47L98.39 14.47L98.96 14.59L99.34 14.92L99.79 15.79L99.94 16.74L99.96 18.06L99.82 19.2L99.34 20.2L98.77 20.64L98.2 20.74L97.96 20.91L99.92 24.13L100 24.7L99.72 24.81L97.63 24.81L97.08 24.51L94.28 19.58L93.99 19.39L93.84 19.1L93.75 19.77L93.76 24.13L93.65 24.66L93.27 24.8L91.19 24.79L90.81 24.68L90.67 24.13L90.67 14.84ZM51 16.73L50.69 16.93L50.51 17.31L50.62 19.26L50.81 19.27L51 18.89L51.19 18.77L54.03 18.72L54.29 18.44L54.31 17.31L54.09 16.74ZM83.23 16.72L83.04 16.74L82.69 17.31L82.68 18.82L82.7 19.01L82.85 19.1L83.04 19.12L83.32 18.82L83.6 18.72L85.88 18.73L86.45 18.55L86.5 17.12L86.45 16.9L86.26 16.77ZM94.22 16.7L93.84 16.89L93.78 17.12L93.84 18.71L95.92 18.73L96.3 18.66L96.49 18.47L96.63 17.68L96.52 17.12L96.3 16.82L95.92 16.7Z';
@@ -122,7 +124,8 @@ const FUNDO = 2, LADO = 16, TAM = 18;
 const TINTA = '#15202B';
 const GRAFITE = '#20242B', CINZA = '#6C7480';
 // A cor de cada marca de carro das lojas, conferida em fonte (DECISOES.md). É só cor: nenhum emblema e nenhuma letra de marca.
-const MARCA = { 5: '#A70230', 10: '#001E50', 17: '#CC0000', 25: '#003478', 32: '#EFDF00', 39: '#084DCE', 48: '#E60012', 57: '#000000' };
+const MARCA = { 5: '#A70230', 10: '#001E50', 17: '#CC0000', 25: '#003478', 32: '#EFDF00', 39: '#084DCE', 48: '#E60012', 57: '#000000',
+  7: '#00693E', 12: '#E8641B', 20: '#2F7F73', 23: '#D71920', 36: '#0087CC', 38: '#00529C', 50: '#00583F', 53: '#B3131B', 63: '#8C1D18', 64: '#123C8C', 65: '#1D1D1F' };      // e a das empresas, aproximada
 // As fotos das lojas de cada marca (fotos.js). No tabuleiro entram quando o aparelho acaba de abrir todas; sem elas, a casa fica com logo, nome e cor.
 const FOTO = {};
 function carregaFotos(pronto) {
@@ -131,7 +134,7 @@ function carregaFotos(pronto) {
   const fim = () => { if (!--falta) pronto(); };
   for (const c of v) { const im = new raiz.Image(); im.onload = () => { if (im.width) FOTO[c] = im; fim(); }; im.onerror = fim; im.src = F[c].src; }
 }
-const corDaCasa = c => { const k = TEMA.casas[c]; return k.t === 'cidade' ? TEMA.grupos[k.g].hex : k.t === 'loja' ? MARCA[numero(c)] : k.t === 'empresa' ? CINZA : null; };
+const corDaCasa = c => { const k = TEMA.casas[c]; return k.t === 'cidade' ? TEMA.grupos[k.g].hex : k.t === 'loja' ? MARCA[numero(c)] : k.t === 'empresa' ? MARCA[numero(c)] || CINZA : null; };
 
 function quebraLinhas(x, texto, larg) {
   const v = [];
@@ -196,8 +199,10 @@ function desenhaCasa(x, c, u) {
   if (k.t === 'cidade') {
     x.fillStyle = cor; x.fillRect(0, 0, u, .46 * u);
     x.fillStyle = TINTA; x.fillRect(0, .46 * u, u, .025 * u);
-    pinta(x, simboloDe(c), sobre(cor), .32 * u, .05 * u, .36 * u / 24);
-    escreve(x, k.nome, .5 * u, .56 * u, .88 * u, .8 * u, 700, .2 * u, .11 * u, TINTA);
+    const f = FOTO[numero(c)];                                     // a foto do lugar, com o símbolo na faixa da cidade; sem foto, o símbolo ocupa o lugar dela
+    if (f) { pinta(x, simboloDe(c), sobre(cor), .32 * u, .05 * u, .36 * u / 24); x.imageSmoothingQuality = 'high'; x.drawImage(f, 0, .485 * u, u, .6024 * u); }
+    else { x.globalAlpha = .2; x.fillStyle = cor; x.fillRect(0, .485 * u, u, .6024 * u); x.globalAlpha = 1; pinta(x, simboloDe(c), TINTA, .26 * u, .545 * u, .48 * u / 24); }
+    escreve(x, k.nome, .5 * u, 1.12 * u, .92 * u, .48 * u, 700, .18 * u, .1 * u, TINTA);
     escreve(x, rs(k.preco), .5 * u, 1.62 * u, .9 * u, .28 * u, 600, .19 * u, .12 * u, TINTA);
   } else if (k.t === 'loja' && FOTO[numero(c)]) {                          // logo, nome na cor da marca, foto da loja da marca
     pinta(x, LOGO_FANCAR, AZUL_FANCAR, .06 * u, .05 * u, .88 * u / 100);
@@ -213,11 +218,12 @@ function desenhaCasa(x, c, u) {
     escreve(x, k.cidade, .5 * u, 1.27 * u, .92 * u, .24 * u, 600, .15 * u, .09 * u, TINTA);
     escreve(x, rs(k.preco), .5 * u, 1.62 * u, .9 * u, .28 * u, 600, .19 * u, .12 * u, TINTA);
   } else if (k.t === 'empresa') {
-    x.fillStyle = '#E3E7EB'; x.fillRect(0, 0, u, 1.5 * u);
-    x.fillStyle = cor; x.fillRect(0, 0, u, .3 * u);
-    escreve(x, 'Empresa', .5 * u, .04 * u, .86 * u, .24 * u, 600, .15 * u, .1 * u, '#FFFFFF');
-    pinta(x, simboloDe(c), TINTA, .27 * u, .36 * u, .46 * u / 24);
-    escreve(x, k.nome, .5 * u, .86 * u, .9 * u, .6 * u, 800, .2 * u, .12 * u, TINTA);
+    const f = FOTO[numero(c)];                                     // o nome numa faixa com a cor da marca, e a foto da fachada ou da usina; sem foto, o símbolo
+    x.fillStyle = cor; x.fillRect(0, 0, u, .72 * u);
+    escreve(x, k.nome, .5 * u, .05 * u, .9 * u, .62 * u, 800, .27 * u, .1 * u, sobre(cor));
+    if (f) { x.imageSmoothingQuality = 'high'; x.drawImage(f, 0, .72 * u, u, .6024 * u); }
+    else { x.fillStyle = '#E9EDF0'; x.fillRect(0, .72 * u, u, .6024 * u); pinta(x, simboloDe(c), cor, .25 * u, .77 * u, .5 * u / 24); }
+    escreve(x, /^Usina/.test(k.nome) ? 'Usina' : 'Empresa', .5 * u, 1.37 * u, .92 * u, .22 * u, 600, .15 * u, .09 * u, TINTA);
     escreve(x, rs(k.preco), .5 * u, 1.62 * u, .9 * u, .28 * u, 600, .19 * u, .12 * u, TINTA);
   } else {
     x.fillStyle = { carta: '#FFF6D6', imposto: '#F6E3E1', bonus: '#DFF1EA' }[k.t]; x.fillRect(0, 0, u, FUNDO * u);
@@ -227,6 +233,7 @@ function desenhaCasa(x, c, u) {
   }
   x.strokeStyle = TINTA; x.lineWidth = .025 * u; x.strokeRect(0, 0, u, FUNDO * u);
 }
+const PARTIDA = [200, 400];                                     // quanto ganha quem passa e quem para na Partida: o jogo troca, porque o administrador pode ter mudado
 // Um canto, 2 x 2, lido de quem olha o lado que começa nele.
 function desenhaCanto(x, c, u) {
   const k = TEMA.casas[c], G = FUNDO * u;
@@ -236,8 +243,8 @@ function desenhaCanto(x, c, u) {
     if (k.novo) { x.save(); x.translate(0, -.1 * u); }
     escreve(x, 'Partida', G / 2, .2 * u, 1.7 * u, .5 * u, 800, .46 * u, .2 * u, '#fff');
     x.strokeStyle = '#fff'; x.lineWidth = .15 * u; x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath(); x.moveTo(1.6 * u, 1.06 * u); x.lineTo(.42 * u, 1.06 * u); x.moveTo(.72 * u, .78 * u); x.lineTo(.42 * u, 1.06 * u); x.lineTo(.72 * u, 1.34 * u); x.stroke();
-    if (k.novo) { x.restore(); ['Passou: R$ 200', 'Parou: R$ 400'].forEach((t, i) => escreve(x, t, G / 2, (1.35 + i * .28) * u, 1.8 * u, .28 * u, 600 + 200 * i, .23 * u, .12 * u, '#fff')); }
-    else escreve(x, 'Receba R$ 200', G / 2, 1.5 * u, 1.8 * u, .32 * u, 600, .24 * u, .12 * u, '#fff');
+    if (k.novo) { x.restore(); [`Passou: R$ ${PARTIDA[0]}`, `Parou: R$ ${PARTIDA[1]}`].forEach((t, i) => escreve(x, t, G / 2, (1.35 + i * .28) * u, 1.8 * u, .28 * u, 600 + 200 * i, .23 * u, .12 * u, '#fff')); }
+    else escreve(x, `Receba R$ ${PARTIDA[0]}`, G / 2, 1.5 * u, 1.8 * u, .32 * u, 600, .24 * u, .12 * u, '#fff');
   } else if (k.t === 'patio') {
     x.fillStyle = '#20242B'; x.fillRect(.52 * u, 0, 1.48 * u, 1.48 * u);
     x.save(); x.beginPath(); x.rect(.52 * u, 0, 1.48 * u, .2 * u); x.clip(); x.fillStyle = '#FFC400';
@@ -389,6 +396,6 @@ function desenhaCarta(x, w, h) {
   escreve(x, 'Sorte na estrada', w / 2, .74 * h, w - .3 * h, .18 * h, 800, .15 * h, .08 * h, TINTA);
 }
 
-const Arte = { PECAS, FONTE, FUNDO, LADO, TAM, TINTA, GRAFITE, CINZA, claro, sobre, ficha, traco, casinha, corDaCasa, desenhaCasa, desenhaCanto, desenhaLado, porLado, desenhaMiolo, desenhaBola, BOLA, desenhaPapel, PAPEL, FIGURAS, SIMBOLOS, SIMBOLO, simbolo, numero, logoFancar, FOTO, carregaFotos, desenhaPlaca, desenhaPote, desenhaCarta, cantos };
+const Arte = { PECAS, FONTE, FUNDO, LADO, TAM, TINTA, GRAFITE, CINZA, claro, sobre, ficha, traco, casinha, corDaCasa, desenhaCasa, desenhaCanto, desenhaLado, porLado, desenhaMiolo, desenhaBola, BOLA, desenhaPapel, PAPEL, FIGURAS, SIMBOLOS, SIMBOLO, simbolo, numero, logoFancar, FOTO, PARTIDA, carregaFotos, desenhaPlaca, desenhaPote, desenhaCarta, cantos };
 if (typeof module !== 'undefined' && module.exports) module.exports = Arte; else raiz.Arte = Arte;
 })(typeof window !== 'undefined' ? window : globalThis);
