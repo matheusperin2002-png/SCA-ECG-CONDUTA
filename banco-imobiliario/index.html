@@ -674,7 +674,7 @@ button.t-nome { min-height: 44px; }
   });
 })();
 </script>
-<script>window.DONOS_CONFIG = {"rede": true, "versao": 79, "enderecoPublico": ""};</script>
+<script>window.DONOS_CONFIG = {"rede": true, "versao": 80, "enderecoPublico": ""};</script>
 <script>
 /**
  * @license
@@ -4254,6 +4254,7 @@ const SONS = {
   hotel: n => [0, .3].forEach(q => { n(1568, q, .9, 'sine', .055); n(3136, q, .3, 'sine', .014); n(2350, q, .12, 'triangle', .02); }),      // a campainha do balcão
   pote: n => { [2093, 2637, 2349, 2794, 2489, 3136, 2637].forEach((f, i) => n(f, i * .07, .09, 'triangle', .03)); n(523, .5, .5, 'triangle', .05); n(784, .58, .6, 'triangle', .05); },
   recorde: n => { n(1200, 0, .05, 'square', .025, 700); n(2093, .11, .6, 'sine', .05); n(2637, .13, .7, 'sine', .04); },      // a gaveta da caixa registradora
+  coroa: n => [523, 659, 784, 1046].forEach((f, i) => n(f, i * .13, i === 3 ? .8 : .2, 'triangle', .06)),
   falencia: n => { n(233, 0, .4, 'sine', .08, 220); n(196, .38, .42, 'sine', .08, 185); n(147, .8, .9, 'sine', .09, 110); },
 };
 
@@ -4330,8 +4331,8 @@ function cria(o) {
   function antes(e) {
     return seguro(() => {
       if (!['dados', 'solto', 'anda', 'salario', 'assume', 'volta', 'propoe', 'propFim'].includes(e.t) && lista.length) apaga();
-      const m = momento(e);
-      return m && m.antes ? cena(m) : undefined;
+      const m = momento(e), antes = naFrente;
+      return m && m.antes ? (antes || Promise.resolve()).then(() => cena(m)) : antes || undefined;
     });
   }
   const depois = e => seguro(() => {
@@ -4374,16 +4375,19 @@ function cria(o) {
     if (e.t === 'faliu' && !e.quis) return { tipo: 'falencia', cor: '#3b4550', q: [e.q], titulo: meu(e.q) ? 'Você faliu' : `Falência ${de(e.q)}`, sub: e.para >= 0 ? `Tudo fica com ${meu(e.para) ? 'você' : o.nome(e.para)}.` : 'As propriedades voltam à venda.' };
     return null;
   }
-  // Um de cada vez, e nunca por cima do aviso do dinheiro: espera ele sair. Quem mudar esse aviso troca só Emocao.livre.
-  async function cena(m) {
+  // Um de cada vez, e nunca por cima do aviso do dinheiro: espera ele sair, e se não sair a cena não vem. Quem mudar esse aviso troca só Emocao.livre.
+  let naFrente = null;                                           // o momento que está na tela: o próximo acontecimento espera por ele
+  function cena(m) { const p = passa(m).catch(() => {}).then(() => { if (naFrente === p) naFrente = null; }); naFrente = p; return p; }
+  async function passa(m) {
     if (!o.naTela() || o.corrida()) return;
-    for (let i = 0; i < 30 && !seguro(() => Emocao.livre(), true); i++) await dorme(100);
+    const t0 = Date.now();
+    while (!seguro(() => Emocao.livre(o.tempo(1)), true)) { if (Date.now() - t0 > 9000) return; await dorme(100); }
     if (!o.naTela()) return;
     const S = o.mesa(), el = d.createElement('div');
     d.querySelectorAll('#emo-momento').forEach(x => x.remove());
     el.id = 'emo-momento'; el.setAttribute('aria-hidden', 'true');      // a frase da mesa já diz o mesmo em texto
     const figura = m.figura === 'hotel' ? Arte.casinha(5, 40) : m.figura === 'obra' ? Arte.casinha(1, 34) : '';
-    el.innerHTML = `<div class="emo-placa emo-${m.tipo}" style="--c:${m.cor};--t:${Arte.sobre(m.cor)}"><div class="emo-figura">${m.q.filter(i => i >= 0).map(i => Arte.ficha(S.eq[i].peca, 48)).join('')}${figura}</div><h2>${esc(m.titulo)}</h2><p>${esc(m.sub)}</p>${m.valor ? `<strong>${esc(m.valor)}</strong>` : ''}</div>`;
+    el.innerHTML = `<div class="emo-placa emo-${m.tipo}" style="--c:${m.cor};--t:${Arte.sobre(m.cor)}"><div class="emo-figura">${m.q.filter(i => i >= 0).map(i => Arte.ficha(S.eq[i].peca, 48)).join('')}${figura}${m.figuras || ''}</div><h2>${esc(m.titulo)}</h2><p>${esc(m.sub)}</p>${m.valor ? `<strong>${esc(m.valor)}</strong>` : ''}</div>`;
     d.body.appendChild(el);
     o.som(m.tipo); o.vibra(m.tipo === 'falencia' ? [120] : [40, 60, 40]);
     await dorme(Math.max(1500, o.tempo(CENA)) - 220);
@@ -4401,13 +4405,333 @@ function cria(o) {
     'som-sim'() { respondeu(); if (!o.temSom()) o.ligaSom(); if (/iPhone|iPad/.test(raiz.navigator.userAgent)) o.diz('Som ligado. Se não ouvir, tire o iPhone do silencioso.'); },
     'som-nao'() { respondeu(); o.diz('Sem som. Dá para ligar no menu, a qualquer hora.'); o.desenha(); },
   };
-  return { vista, antes, depois, pousou, passos, dura, convite, toques, som: (tipo, nota) => { if (SONS[tipo]) SONS[tipo](nota); } };
+  return { mostra: m => { seguro(() => cena(m)); }, vista, antes, depois, pousou, passos, dura, convite, toques, som: (tipo, nota) => { if (SONS[tipo]) SONS[tipo](nota); } };
 }
-Emocao.livre = () => !raiz.document.querySelector('#pagos .pago');
+// O aviso do dinheiro já foi lido? Ele fica o tempo dele; se vem um momento grande, sai um pouco antes: a própria compra, que a pessoa acabou de tocar, em 2,2 s, e o resto em 3,4 s.
+// vezes: o ritmo da mesa. el.desde é posto por mostraPago, em jogo.js; aviso sem ele só sai sozinho.
+Emocao.livre = (vezes = 1) => {
+  const v = [...raiz.document.querySelectorAll('#pagos .pago')], ja = Date.now();
+  if (v.some(x => !(ja - x.desde >= (x.classList.contains('curto') ? 2200 : 3400) * vezes))) return false;
+  v.forEach(x => x.remove());
+  return true;
+};
 
 if (typeof module !== 'undefined' && module.exports) module.exports = Emocao; else raiz.Emocao = Emocao;
 })(typeof window !== 'undefined' ? window : globalThis);
 //# sourceURL=emocao.js
+</script>
+<script>
+// O campeonato da família: quem venceu cada partida, a coroa que passa de mão em mão, os recordes e a revanche.
+// Não muda regra, dinheiro, sorte nem dados: só lembra o que aconteceu. Cada aparelho guarda a sua lista; na sala, a parte que interessa anda junto com a mesa (P.sr).
+// Uma linha da lista (r) é uma partida que acabou:
+//   { id: a semente da partida, em: quando acabou, n: nomes, q: peças, m: '01..' (1 = máquina), l: em que lugar cada um ficou, rd: rodadas, pat: patrimônio de quem venceu,
+//     mx: { v, d, p, c } o maior aluguel, quem pagou, quem recebeu e onde (ou null), cr: 1 = modo criador ligado, ab: 1 = os outros foram embora }
+// Conta no campeonato a partida entre pelo menos duas pessoas, sem modo criador, em que alguém além de uma ficou até o fim. Ninguém perde nada por faltar.
+// Tudo o que vem da rede ou do que ficou guardado passa por limpa(), campo por campo.
+(function (raiz) {
+'use strict';
+
+const NA_SALA = 12, GUARDA = 300;                                // quantas partidas andam com a mesa, e quantas cada aparelho lembra
+const PAUSA = 8 * 3600000;                                       // mais que isto sem acabar uma partida, e o placar de hoje recomeça
+const FUTURO = 600000;                                           // relógio adiantado de outro celular: até aqui passa
+const ANTES = Date.UTC(2026, 0, 1);
+
+/* ---------- contas, sem tela ---------- */
+
+const chave = nome => { const s = String(nome).replace(/\s+/g, ' ').trim(); return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '') || s.toLowerCase(); };
+const int = (v, a, b) => Number.isInteger(v) && v >= a && v <= b;
+const nomeCerto = (x, max) => typeof x === 'string' && x.length <= max && !!x.trim() && !/[\u0000-\u001f\u007f]/.test(x);
+// De uma linha de fora, só o que eu conheço e só se tiver a forma certa. null = não entra.
+function linhaCerta(x, agora) {
+  try {
+    if (!x || typeof x !== 'object' || typeof x.id !== 'string' || !/^[\w-]{1,24}$/.test(x.id) || !int(x.em, ANTES, agora + FUTURO)) return null;
+    const k = Array.isArray(x.n) ? x.n.length : 0;
+    if (!int(k, 2, 10) || !x.n.every(s => nomeCerto(s, 40)) || new Set(x.n.map(chave)).size !== k) return null;
+    if (!Array.isArray(x.q) || x.q.length !== k || !x.q.every(v => int(v, 0, 99)) || typeof x.m !== 'string' || x.m.length !== k || !/^[01]+$/.test(x.m)) return null;
+    if (!Array.isArray(x.l) || x.l.length !== k || !x.l.every(v => int(v, 1, k)) || !x.l.includes(1) || !int(x.rd, 1, 1e5) || !int(x.pat, 0, 1e9)) return null;
+    const a = x.mx, mx = a && typeof a === 'object' && int(a.v, 1, 1e9) && int(a.d, 0, k - 1) && int(a.p, 0, k - 1) && a.d !== a.p && nomeCerto(a.c, 40) ? { v: a.v, d: a.d, p: a.p, c: a.c } : null;
+    return { id: x.id, em: x.em, n: x.n.slice(), q: x.q.slice(), m: x.m, l: x.l.slice(), rd: x.rd, pat: x.pat, mx, ...(x.cr ? { cr: 1 } : {}), ...(x.ab ? { ab: 1 } : {}) };
+  } catch { return null; }
+}
+const emOrdem = (a, b) => a.em - b.em || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+function limpa(v, max = NA_SALA, agora = Date.now()) {
+  if (!Array.isArray(v)) return [];
+  const m = new Map();
+  for (const x of v.slice(-GUARDA * 2)) { const r = linhaCerta(x, agora); if (r && !m.has(r.id)) m.set(r.id, r); }
+  return [...m.values()].sort(emOrdem).slice(-max);
+}
+// O que eu já tinha vale mais que o que chega com o mesmo número.
+function junta(minha, outra, max) {
+  const tem = new Set(minha.map(r => r.id)), novas = outra.filter(r => !tem.has(r.id));
+  return novas.length ? minha.concat(novas).sort(emOrdem).slice(-max) : minha;
+}
+const gente = (r, i) => r.m[i] === '0';
+const pessoas = r => r.n.filter((_, i) => gente(r, i));
+const vale = r => !r.cr && !r.ab && pessoas(r).length >= 2;
+
+// A linha da partida que acabou de acabar. S.ag é a hora da última jogada: a mesma em todos os celulares.
+function linha(M, S) {
+  if (!S || S.fase !== 'fim' || !S.fim) return null;
+  const k = S.eq.length, l = Array(k).fill(k), tipo = S.eq.map(e => e.era || e.tipo), e = S.est && S.est.maior;
+  S.fim.placar.forEach(x => { l[x.q] = x.lugar; });
+  M.usa(S);
+  const ficaram = S.eq.filter((x, i) => tipo[i] === 'gente' && !x.saiu).length, v = S.fim.placar.find(x => x.lugar === 1);
+  return linhaCerta({ id: S.semente, em: Math.round(S.ag), n: S.eq.map(x => x.nome), q: S.eq.map(x => x.peca), m: tipo.map(t => t === 'maquina' ? '1' : '0').join(''), l, rd: S.rod, pat: v ? v.pat : 0,
+    mx: e ? { v: e.v, d: e.de, p: e.para, c: M.CASAS[e.c].nome } : null, cr: S.op.criador ? 1 : 0, ab: ficaram < 2 ? 1 : 0 }, Infinity);
+}
+// Acabou: entra, ou troca a linha que já havia. Voltou a andar (desfizeram a última jogada): sai.
+function anota(M, lista, S, max) {
+  if (!S) return lista;
+  const ja = lista.find(r => r.id === S.semente), r = linha(M, S);
+  if (!r) return ja ? lista.filter(x => x !== ja) : lista;
+  if (ja && JSON.stringify(ja) === JSON.stringify(r)) return lista;
+  return lista.filter(x => x !== ja).concat(r).sort(emOrdem).slice(-max);
+}
+// As partidas de hoje: da última para trás, até uma pausa comprida.
+function deHoje(lista, agora = Date.now()) {
+  const v = [];
+  let t = agora;
+  for (const r of lista.slice().reverse()) { if (t - r.em > PAUSA) break; v.unshift(r); t = r.em; }
+  return v;
+}
+// Vitórias de cada um, de quem mais venceu para quem menos. Empatou na partida, cada um leva a sua.
+function placar(lista) {
+  const m = new Map();
+  for (const r of lista) if (vale(r)) r.n.forEach((nome, i) => {
+    const k = (gente(r, i) ? '' : '*') + chave(nome), x = m.get(k) || { k, v: 0, j: 0, ult: 0 };
+    x.nome = nome; x.peca = r.q[i]; x.maq = !gente(r, i); x.j++;
+    if (r.l[i] === 1) { x.v++; x.ult = r.em; }
+    m.set(k, x);
+  });
+  return [...m.values()].filter(x => !x.maq || x.v).sort((a, b) => b.v - a.v || b.ult - a.ult || a.j - b.j || (a.k < b.k ? -1 : 1));
+}
+const vencedores = r => r.n.map((nome, i) => r.l[i] === 1 ? (gente(r, i) ? '' : '*') + chave(nome) : '').filter(Boolean);
+// Quem está com a coroa: quem venceu a última partida que valeu. seguidas = quantas de uma vez.
+function coroa(lista) {
+  const v = lista.filter(vale), r = v[v.length - 1];
+  if (!r) return null;
+  const ks = vencedores(r);
+  let seguidas = 0;
+  for (let i = v.length - 1; i >= 0 && ks.some(k => vencedores(v[i]).includes(k)); i--) seguidas++;
+  return { ks, nomes: r.n.filter((_, i) => r.l[i] === 1), seguidas, r };
+}
+const chaveDoLugar = e => ((e.era || e.tipo) === 'maquina' ? '*' : '') + chave(e.nome);
+// Os lugares desta mesa que entram de coroa. A partida em andamento, ou que acabou de acabar, não conta para ela mesma.
+function coroados(lista, S) {
+  if (!S || S.op.criador) return [];
+  const c = coroa(lista.filter(r => r.id !== S.semente && (S.fase === 'fim' || r.em <= S.ag + FUTURO)));
+  return c ? S.eq.map((e, i) => c.ks.includes(chaveDoLugar(e)) ? i : -1).filter(i => i >= 0) : [];
+}
+// Os recordes da família, só das partidas que valeram. freguesia: o par que mais jogou, e quantas vezes um terminou na frente do outro.
+function recordes(lista) {
+  const v = lista.filter(vale), melhor = (f, maior = true) => v.reduce((a, r) => { const x = f(r); return x === null || (a && (maior ? x <= a.x : x >= a.x)) ? a : { x, r }; }, null);
+  let seq = null;
+  const atual = new Map();
+  for (const r of v) {
+    const ks = vencedores(r);
+    for (const k of [...atual.keys()]) if (!ks.includes(k)) atual.delete(k);
+    ks.forEach(k => { const x = (atual.get(k) || 0) + 1; atual.set(k, x); if (!seq || x > seq.x) seq = { x, nome: r.n.find((n, i) => (gente(r, i) ? '' : '*') + chave(n) === k), r }; });
+  }
+  const pares = new Map();
+  for (const r of v) for (let a = 0; a < r.n.length; a++) for (let b = a + 1; b < r.n.length; b++) if (gente(r, a) && gente(r, b) && r.l[a] !== r.l[b]) {
+    const [i, j] = chave(r.n[a]) < chave(r.n[b]) ? [a, b] : [b, a], k = chave(r.n[i]) + '|' + chave(r.n[j]), x = pares.get(k) || { a: 0, b: 0 };
+    x.na = r.n[i]; x.nb = r.n[j]; x[r.l[i] < r.l[j] ? 'a' : 'b']++; pares.set(k, x);
+  }
+  const par = [...pares.values()].sort((x, y) => y.a + y.b - x.a - x.b || Math.abs(y.a - y.b) - Math.abs(x.a - x.b))[0] || null;
+  return { partidas: v.length, aluguel: melhor(r => r.mx ? r.mx.v : null), patrimonio: melhor(r => r.pat), curta: melhor(r => r.rd, false), seguidas: seq && seq.x > 1 ? seq : null, par: par && par.a + par.b > 1 ? par : null };
+}
+// O que esta partida bateu. Só conta contra três partidas ou mais: antes disso, tudo seria recorde.
+function bateu(lista, r) {
+  const antes = lista.filter(x => x.id !== r.id && vale(x));
+  if (!vale(r) || antes.length < 3) return [];
+  const a = recordes(antes), v = [];
+  if (r.mx && a.aluguel && r.mx.v > a.aluguel.x) v.push({ t: 'aluguel', de: a.aluguel.x, x: r.mx.v });
+  if (r.pat > a.patrimonio.x) v.push({ t: 'patrimonio', de: a.patrimonio.x, x: r.pat });
+  return v;
+}
+// As partidas que interessam a quem está nesta sala: duas pessoas dela, pelo menos. Nome de quem não está com ninguém daqui não sai do aparelho.
+function daSala(lista, nomes) { const aqui = new Set(nomes.map(chave)); return lista.filter(r => pessoas(r).filter(n => aqui.has(chave(n))).length >= 2); }
+
+const Campeao = { NA_SALA, GUARDA, chave, limpa, junta, linha, anota, vale, deHoje, placar, coroa, coroados, recordes, bateu, daSala, cria };
+
+/* ---------- na tela ---------- */
+
+const OURO = 'M3.200 19.500 1.800 8.200 7.600 12.100 12 4.500l4.400 7.600 5.800-3.900-1.400 11.300z';
+const ESTILO = `
+.coroa { flex: none; display: inline-block; vertical-align: -.12em; }
+.coroado { position: relative; display: inline-grid; flex: none; }
+.coroado .coroa { position: absolute; left: 50%; top: 0; transform: translate(-50%, -68%); filter: drop-shadow(0 1px 1px rgb(21 32 43 / .4)); }
+.cartinha .coroa { margin-right: 2px; }
+.cartinha.vez .coroa path { fill: #fff; }
+.vitoria .pecas { padding-top: 20px; }
+.emo-coroa .emo-figura { padding-top: 16px; }
+.camp-frase { font-weight: 700; }
+.camp-placar { display: grid; gap: 5px; }
+.camp-placar li { display: flex; align-items: center; gap: 10px; min-height: 36px; font-size: 17px; }
+.camp-placar li > span:not(.coroado) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.camp-placar li b { font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.camp-placar .coroado { margin-block: 4px 0; }
+.camp-selo { display: inline-block; padding: 2px 8px 1px; border-radius: 6px; background: var(--tinta); color: #fff; font-size: 13.5px; font-weight: 700; }
+.camp-lista { display: grid; gap: 7px; }
+.camp-lista li { display: grid; gap: 1px; padding-bottom: 7px; border-bottom: 1px solid rgb(21 32 43 / .14); line-height: 1.25; }
+.camp-lista li:last-child { border: 0; padding-bottom: 0; }
+.camp-lista span { font-size: 14.5px; color: var(--tinta2); }
+.camp-lista .camp-selo { justify-self: start; color: #fff; font-size: 13.5px; }
+`;
+
+// o = { M, Arte, rs, esc, b, junta(lista), plural, guarda, mesa(), sala(), modo(), tela(), T(), pares(), nome(i), com(p, nome), momento(m), diz(t), desenha(), semQuebrar(f), abre(x), pergunta(...), titulo }
+function cria(o) {
+  const { M, Arte, rs, esc, b, plural } = o, d = o.doc || raiz.document;
+  const seguro = (f, senao) => { try { return f(); } catch { return senao; } };      // o campeonato nunca para o jogo
+  let lista = null, visto = null, vistaSr = null, mostrou = '', naPeca = '', pedi = -1;
+  seguro(() => { const e = d.createElement('style'); e.textContent = ESTILO; d.head.appendChild(e); });
+  const minha = () => { if (!lista) { const g = o.guarda.le('campeonato'); lista = limpa(g && g.l, GUARDA); } return lista; };
+  function poe(l) { if (l === lista) return; lista = l; o.guarda.poe('campeonato', { v: 1, l }); }
+  const naRede = () => o.modo() === 'rede' && !!o.sala();
+  let srDe = null, srLimpa = [];                                 // a mesa chega igual muitas vezes: confere uma vez só
+  const daMesa = () => { const sr = o.sala().sr; if (sr !== srDe) { srDe = sr; srLimpa = limpa(sr); } return srLimpa; };
+  // A lista que vale agora: na sala, a que anda com a mesa, igual para todos; fora dela, a deste aparelho. A partida que acabou já entra.
+  const atual = () => { const S = o.mesa(), base = naRede() ? daMesa() : minha(); return S && o.modo() !== 'solo' ? anota(M, base, S, GUARDA) : base; };
+
+  // Chamada a cada desenho. Anota a partida que acabou, guarda o que a mesa trouxe e põe a coroa na peça.
+  function olha() {
+    seguro(() => {
+      const S = o.mesa(), P = naRede() ? o.sala() : null;
+      if (P && P.sr !== vistaSr) { vistaSr = P.sr; poe(junta(minha(), daSala(daMesa(), P.gente.map(g => g.nome)), GUARDA)); }
+      if (S !== visto) {
+        visto = S;
+        if (S && o.modo() && o.modo() !== 'solo') { const l = minha(); if (S.fase === 'fim' || l.some(r => r.id === S.semente)) poe(anota(M, l, S, GUARDA)); }
+      }
+      if (!S || o.tela() !== 'jogo') return;
+      const v = coroaNaMesa(), T = o.T(), k = S.semente + '|' + v;
+      if (T && T.coroa && (naPeca !== k || T.__coroa !== k)) { naPeca = T.__coroa = k; o.semQuebrar(() => T.coroa(v)); }
+      if (mostrou !== S.semente && S.tn === 1 && S.fase === 'rolar') {
+        mostrou = S.semente;
+        if (v.length) quandoPronta(S.semente, () => o.momento({ tipo: 'coroa', cor: '#6b4a00', q: [], figuras: v.map(i => ficha(S.eq[i].peca, 52, true)).join(''), titulo: `${o.junta(v.map(o.nome))} ${v.length > 1 ? 'defendem' : 'defende'} a coroa`, sub: resumoDeHoje() || 'Venceu a última partida.' }));
+      }
+    });
+  }
+  // A largada espera o tabuleiro aparecer e o aparelho desafogar (o relógio voltou a bater na hora): antes disso, ninguém veria a coroa chegar.
+  function quandoPronta(semente, f, vez = 0) {
+    const t0 = Date.now();
+    setTimeout(() => seguro(() => { const S = o.mesa(); if (!S || S.semente !== semente || S.tn > 1 || vez > 30) return; if (o.T() && vez && Date.now() - t0 < 450) f(); else quandoPronta(semente, f, vez + 1); }), 300);
+  }
+  let coroaDe = [null, null, []];
+  const coroaNaMesa = () => seguro(() => { const S = o.mesa(); if (!S || o.modo() === 'solo') return []; const l = naRede() ? daMesa() : minha(); if (coroaDe[0] !== S || coroaDe[1] !== l) coroaDe = [S, l, coroados(l, S)]; return coroaDe[2]; }, []);
+  const svg = tam => `<svg class="coroa" width="${tam}" height="${tam}" viewBox="0 0 24 24" aria-hidden="true"><path d="${OURO}" fill="#ffc400" stroke="#5b3a00" stroke-width="1.700" stroke-linejoin="round"/></svg>`;
+  const ficha = (peca, tam, com) => com ? `<span class="coroado">${Arte.ficha(peca, tam)}${svg(Math.round(tam * .62))}</span>` : Arte.ficha(peca, tam);
+  const tem = i => coroaNaMesa().includes(i);
+  const marca = (i, tam) => tem(i) ? svg(tam) : '';              // ao lado do nome
+
+  function resumoDeHoje() {
+    const v = placar(deHoje(atual())).filter(x => x.v);
+    return v.length ? `Placar de hoje: ${v.slice(0, 3).map(x => `${x.nome} ${x.v}`).join(', ')}.` : '';
+  }
+  function placarHTML(v, c) { return `<ol class="camp-placar">${v.slice(0, 10).map(x => `<li>${ficha(x.peca % Arte.PECAS.length, 30, c && c.ks.includes(x.k))}<span>${esc(x.nome)}</span><b>${x.v}</b></li>`).join('')}</ol>`; }
+
+  // Na sala de espera: o placar de hoje e quem entra de coroa.
+  function naSala() {
+    return seguro(() => {
+      const l = atual(), c = coroa(l), hoje = placar(deHoje(l)), P = o.sala();
+      if (!c) return '';
+      const aqui = new Set((P ? P.gente : []).map(g => chave(g.nome))), veio = c.ks.some(k => aqui.has(k) || k[0] === '*');
+      const quem = esc(o.junta(c.nomes)), um = c.nomes.length < 2;
+      return `<section class="bloco"><h2>Campeonato</h2><p class="camp-frase">${svg(20)} ${quem} ${um ? 'está' : 'estão'} com a coroa${c.seguidas > 1 ? `, ${c.seguidas} seguidas` : ''}.${veio ? '' : ' Hoje ela fica com quem vencer.'}</p>${hoje.some(x => x.v) ? placarHTML(hoje, c) : ''}${b('liso', 'campeonato', 'Ver recordes e partidas')}</section>`;
+    }, '');
+  }
+  // No fim: o que aconteceu com a coroa, o placar e os recordes batidos.
+  function fraseDaCoroa(r, antes) {
+    const c = coroa(antes), ks = vencedores(r), nomes = o.junta(r.n.filter((_, i) => r.l[i] === 1)), varios = ks.length > 1;
+    if (!c) return `${nomes} ${varios ? 'levam' : 'leva'} a primeira coroa.`;
+    const fica = c.ks.some(k => ks.includes(k)), tinha = r.n.some((n, i) => c.ks.includes((gente(r, i) ? '' : '*') + chave(n)));
+    if (fica) { const n = coroa(antes.concat(r)).seguidas; return `${nomes} ${varios ? 'seguem' : 'segue'} com a coroa: ${n} seguidas.`; }
+    return tinha ? `${nomes} ${varios ? 'tiraram' : 'tirou'} a coroa de ${o.junta(c.nomes)}.` : `${nomes} ${varios ? 'levam' : 'leva'} a coroa.`;
+  }
+  const RECORDE = { aluguel: x => `Novo recorde da família, maior aluguel: <b>${rs(x.x)}</b>. Era ${rs(x.de)}.`, patrimonio: x => `Novo recorde da família, maior patrimônio de quem venceu: <b>${rs(x.x)}</b>. Era ${rs(x.de)}.` };
+  function noFim() {
+    return seguro(() => {
+      const S = o.mesa();
+      if (!S || S.fase !== 'fim' || o.modo() === 'solo') return '';
+      const r = linha(M, S), l = atual(), antes = l.filter(x => x.id !== r.id);
+      if (r.cr) return `<section class="bloco"><h2>Campeonato</h2><p><span class="camp-selo">Modo criador</span></p><p>Esta partida teve ajustes do administrador e não conta no campeonato. A coroa fica onde estava.</p></section>`;
+      if (!vale(r)) return '';
+      const novos = bateu(junta(minha(), antes, GUARDA), r);
+      return `<section class="bloco"><h2>Campeonato</h2><p class="camp-frase">${svg(20)} ${esc(fraseDaCoroa(r, antes))}</p>${placarHTML(placar(deHoje(l, r.em)), coroa(l))}${novos.map(x => `<p>${RECORDE[x.t](x)}</p>`).join('')}<div class="duas">${b('claro', 'campeonato', 'Recordes')}${b('claro', 'camp-manda', 'Mandar placar')}</div></section>`;
+    }, '');
+  }
+  // Os botões do fim. Quem está com a mesa começa; os outros pedem, e o pedido aparece para quem começa.
+  function revanche(manda, quemCriou, volta) {
+    const P = naRede() ? o.sala() : null, querem = P ? o.pares().filter(p => p.rv === P.g && !p.fora).map(p => { const i = P.assentos ? P.assentos.indexOf(p.id) : -1; return i >= 0 ? P.S.eq[i].nome : ''; }).filter(Boolean) : [];
+    if (manda) return `${querem.length ? `<p class="espera"><b>${esc(o.junta(querem))}</b> ${querem.length > 1 ? 'querem' : 'quer'} revanche.</p>` : ''}${b('prim', 'denovo', 'Revanche<small>Mesma mesa, mesmas regras</small>')}`;
+    if (!P || volta) return `<p class="espera">${volta ? 'Voltando para a partida.' : `Esperando ${quemCriou} começar outra partida.`}</p>`;
+    return pedi === P.g ? `<p class="espera">Você pediu revanche. Esperando ${quemCriou} começar.</p>` : b('prim', 'camp-revanche', 'Quero revanche');
+  }
+  const quando = t => seguro(() => new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }), '');
+  const linhaDoPlacar = () => { const v = placar(deHoje(atual())).filter(x => x.v), c = coroa(atual()); return { v, c }; };
+  function texto() {
+    const { v, c } = linhaDoPlacar(), R = recordes(minha());
+    return [`${o.titulo}, campeonato.`, v.length ? `Placar de hoje: ${v.map(x => `${x.nome} ${x.v}`).join(', ')}.` : '', c ? `A coroa está com ${o.junta(c.nomes)}${c.seguidas > 1 ? `, ${c.seguidas} seguidas` : ''}.` : '',
+      R.aluguel ? `Maior aluguel até hoje: ${rs(R.aluguel.x)}, de ${R.aluguel.r.n[R.aluguel.r.mx.d]} para ${R.aluguel.r.n[R.aluguel.r.mx.p]}.` : ''].filter(Boolean).join(' ');
+  }
+  // A folha do campeonato.
+  function folha() {
+    const l = o.mesa() || naRede() ? junta(minha(), atual(), GUARDA) : minha(), hoje = placar(deHoje(l)), sempre = placar(l), c = coroa(l), R = recordes(l), ult = l.slice(-12).reverse();
+    const itens = [];
+    if (R.aluguel) { const r = R.aluguel.r; itens.push(`Maior aluguel: <b>${rs(R.aluguel.x)}</b>, de ${esc(r.n[r.mx.d])} para ${esc(r.n[r.mx.p])}, ${esc(r.mx.c)}, em ${quando(r.em)}.`); }
+    if (R.patrimonio && R.patrimonio.x) itens.push(`Maior patrimônio de quem venceu: <b>${rs(R.patrimonio.x)}</b>, ${esc(o.junta(R.patrimonio.r.n.filter((_, i) => R.patrimonio.r.l[i] === 1)))}, em ${quando(R.patrimonio.r.em)}.`);
+    if (R.seguidas) itens.push(`Mais vitórias seguidas: <b>${esc(R.seguidas.nome)}</b>, ${R.seguidas.x}.`);
+    if (R.curta && R.partidas > 1) itens.push(`Partida mais curta: <b>${R.curta.x} ${plural(R.curta.x, 'rodada', 'rodadas')}</b>, em ${quando(R.curta.r.em)}.`);
+    if (R.par) { const [x, y, a, z] = R.par.a >= R.par.b ? [R.par.na, R.par.nb, R.par.a, R.par.b] : [R.par.nb, R.par.na, R.par.b, R.par.a]; itens.push(a === z ? `${esc(x)} e ${esc(y)} estão empatados: cada um terminou ${a} ${plural(a, 'vez', 'vezes')} na frente do outro.` : `<b>${esc(x)}</b> terminou na frente de ${esc(y)} em ${a} de ${a + z} partidas.`); }
+    const bloco = (t, h) => `<section class="bloco"><h2>${t}</h2>${h}</section>`;
+    return { titulo: 'Campeonato', corpo: !l.length ? '<p class="vazio">As partidas que vocês terminarem aparecem aqui, com a coroa e os recordes.</p>' :
+      `${c ? `<p class="camp-frase">${svg(20)} ${esc(o.junta(c.nomes))} ${c.nomes.length > 1 ? 'estão' : 'está'} com a coroa.</p>` : ''}${hoje.some(x => x.v) ? bloco('Vitórias de hoje', placarHTML(hoje, c)) : ''}${sempre.length && R.partidas > deHoje(l).filter(vale).length ? bloco('Vitórias até hoje', placarHTML(sempre, c)) : ''}${itens.length ? bloco('Recordes da família', `<ul class="numeros">${itens.map(t => `<li>${t}</li>`).join('')}</ul>`) : ''}
+      ${bloco('Últimas partidas', `<ol class="camp-lista">${ult.map(r => `<li><b>${quando(r.em)}, ${r.l.filter(x => x === 1).length > 1 ? 'empate de' : 'vitória de'} ${esc(o.junta(r.n.filter((_, i) => r.l[i] === 1)))}</b><span>${esc(r.n.join(', '))}. ${r.rd} ${plural(r.rd, 'rodada', 'rodadas')}.</span>${r.cr ? '<span class="camp-selo">Modo criador, não conta</span>' : !vale(r) ? '<span>Não conta: faltou gente até o fim.</span>' : ''}</li>`).join('')}</ol>`)}
+      <p class="nota">Conta a partida entre duas pessoas ou mais, sem modo criador. Fica guardado neste aparelho, e quem entra na sala recebe as partidas de quem está nela.</p>${b('liso perigo', 'camp-apaga', 'Apagar deste aparelho')}`,
+      pe: sempre.length ? b('prim', 'camp-manda', 'Mandar o placar') : '' };
+  }
+  const temHistoria = () => seguro(() => minha().length > 0, false);
+
+  /* na sala, a lista que anda com a mesa */
+  const nomesDa = P => P.gente.map(g => g.nome);
+  // Quem está com a mesa, na sala de espera: junta a sua lista e as que os outros mandaram. Devolve o mesmo P se nada mudou.
+  function recolhe(P, pares) {
+    return seguro(() => {
+      if (!P || P.S) return P;
+      const nomes = nomesDa(P), tinha = limpa(P.sr);
+      let l = tinha;
+      for (const v of [minha(), ...pares.filter(p => p.sr && P.gente.some(g => g.id === p.id)).map(p => limpa(p.sr))]) l = junta(l, daSala(v, nomes).slice(-NA_SALA), NA_SALA);
+      return l === tinha ? P : { ...P, sr: l };
+    }, P);
+  }
+  // Os outros: o que tenho de quem está aqui e a mesa ainda não tem. null = nada a mandar.
+  function paraMandar() {
+    return seguro(() => {
+      const P = naRede() ? o.sala() : null;
+      if (!P || P.S) return null;
+      const tem = new Set(daMesa().map(r => r.id)), cheia = tem.size >= NA_SALA ? daMesa()[0].em : 0, v = daSala(minha(), nomesDa(P)).slice(-NA_SALA).filter(r => !tem.has(r.id) && r.em > cheia);
+      return v.length ? v : null;
+    }, null);
+  }
+  // A partida acabou e vai começar outra, ou a mesa volta para a sala: a linha dela passa a andar com a mesa.
+  const leva = (N, S) => seguro(() => S && S.fase === 'fim' ? { ...N, sr: anota(M, limpa(N.sr), S, NA_SALA) } : N, N);
+
+  const toques = {
+    campeonato() { o.abre('campeonato'); },
+    'camp-revanche'() { const P = naRede() ? o.sala() : null; if (P) { pedi = P.g; o.avisaSala(); } o.desenha(); },
+    'camp-manda'(x, bt) {
+      const t = texto(), copia = () => { const diz = s => { bt.textContent = s; }; try { raiz.navigator.clipboard.writeText(t).then(() => diz('Placar copiado'), () => diz('Não deu para copiar')); } catch { diz('Não deu para copiar'); } };
+      if (raiz.navigator.share) raiz.navigator.share({ title: o.titulo, text: t }).catch(e => { if (!e || e.name !== 'AbortError') copia(); }); else copia();
+    },
+    'camp-apaga'() { o.pergunta('Apagar o campeonato?', 'Somem deste aparelho as vitórias, a coroa e os recordes. Nos outros celulares, nada muda.', 'Deixar como está', 'Apagar', () => { poe([]); o.desenha(); }); },
+  };
+  // Quem venceu leva a coroa? (a tela do fim)
+  const levou = () => seguro(() => { const S = o.mesa(), r = S && o.modo() !== 'solo' ? linha(M, S) : null; return !!r && vale(r); }, false);
+  return { olha, marca, ficha, tem, levou, naSala, noFim, revanche, folha, temHistoria, recolhe, paraMandar, leva, toques, pediu: () => { const P = naRede() ? o.sala() : null; return P && pedi === P.g ? P.g : null; } };
+}
+
+if (typeof module !== 'undefined' && module.exports) module.exports = Campeao; else raiz.Campeao = Campeao;
+})(typeof window !== 'undefined' ? window : globalThis);
+//# sourceURL=campeao.js
 </script>
 <script>
 // Telas, toques e a cola com a rede. Não decide regra: toda jogada passa por Motor.tenta.
@@ -4757,6 +5081,11 @@ const EMO = window.Emocao ? window.Emocao.cria({
   M, Arte, rs, esc, guarda, quieto, diz, som, vibra, desenha: () => desenha(), mesa: () => S, vis: () => vis, T: () => T, eu: () => modo === 'juntos' ? -1 : meuLugar(), nome: i => nm0(i), casa: c => casa0(c), com: (p, c) => com(p, c),
   tempo: ms => tempo(ms), tocando: () => tocando, corrida: () => cenas.length > 6, naTela: () => tela === 'jogo' && !document.hidden, temSom: () => comSom, ligaSom: () => TOQUES.som(),
 }) : null;
+// O campeonato (campeao.js): quem venceu cada partida, a coroa, os recordes e a revanche. Só lembra; sem o arquivo, o jogo anda igual.
+const CAMP = window.Campeao ? window.Campeao.cria({
+  M, Arte, rs, esc, plural, guarda, diz, junta, titulo: NOME, b: (...x) => b(...x), mesa: () => S, sala: () => P, modo: () => modo, tela: () => tela, T: () => T, pares: () => pares, nome: i => nm0(i), momento: m => { if (EMO) EMO.mostra(m); },
+  desenha: () => desenha(), semQuebrar: f => semQuebrar(f), abre: x => { ui.dlg = null; abreFolha({ t: x }); }, avisaSala: () => processa(), pergunta: (...x) => pergunta(...x),
+}) : null;
 
 async function toca() {
   const g = geracao;
@@ -4965,6 +5294,7 @@ function mostraPago(e) {
   if (!a || !V || !V.appendChild) return;
   const el = document.createElement('div');
   el.className = a.classe;
+  el.desde = Date.now();                                        // Emocao.livre lê daqui há quanto tempo ele está na tela
   el.innerHTML = a.html;
   const r = lugarDosPagos();
   if (r) { V.style.top = r[0] + 'px'; V.style.left = r[1] + 'px'; V.style.width = r[2] + 'px'; const p = $('#painel').getBoundingClientRect(); V.style.setProperty('--sobe', Math.round(Math.max(40, Math.min(320, p.top - r[0] - 60))) + 'px'); }
@@ -5355,14 +5685,15 @@ function anuncia() {
 }
 // t = a qual entrada na sala esta mensagem pertence; x = a mesa mais nova que este aparelho já viu; o = o guardião que ele ouve à vista;
 // s = está voltando; w = quem estava à vista quando este aparelho saiu, e pode ter jogado sem ele; fora = saiu da tela; a = a jogada que quer fazer; f = quem ele dá por fora, e há quanto tempo;
+// rv = pediu revanche desta partida; sr = partidas do campeonato que a mesa ainda não tem;
 // P = a mesa inteira, só de quem deve mandá-la; pc = a peça que quer; ve = versão desta página
 function presenca() {
   const E = euNaMesa();
   const V = oQueVejo();
   return { j: cod, id: meuId, nm: nome, pc: cfg.peca, h: souDono ? 1 : null, ve: VERSAO, t: entrouEm, x: P ? Sala.chave(P) : null, o: Sala.ouve(E, V), s: voltando() ? 1 : null, w: voltando() && P.S ? junto : null,
-    fora: eDaVista() ? null : 1, a: pedido, f: Sala.contaSumidos(sumiuEm, V.agora), P: Sala.publica(E, V) ? P : null };
+    fora: eDaVista() ? null : 1, a: pedido, f: Sala.contaSumidos(sumiuEm, V.agora), P: Sala.publica(E, V) ? P : null, ...(CAMP ? { rv: CAMP.pediu(), sr: CAMP.paraMandar() } : {}) };
 }
-const resumo = p => JSON.stringify([p.x, p.o, p.s, p.w, p.fora, p.a, p.f, p.pc, p.nm, !!p.P]);
+const resumo = p => JSON.stringify([p.x, p.o, p.s, p.w, p.fora, p.a, p.f, p.pc, p.nm, !!p.P, p.rv, p.sr && p.sr.map(r => r.id)]);
 const foraDoAr = i => modo === 'rede' && !!P && !!P.assentos && sumiuEm.has(P.assentos[i]);
 function anotaAusencias() {
   const prova = ligacao ? ligacao.prova() : 0;
@@ -5455,9 +5786,11 @@ function processa() {
     const o = { id: meuId, nome, pc: cfg.peca, t: entrouEm, minha: pedido, pares, sumidos: (P.assentos || []).map(id => sumiuEm.get(id) || 0), agora: Date.now(), hora: S ? horaDaMesa() : 0, ligado: P.gente.length < 2 ? ligado : !!ligacao.prova(), leilaoDesde: tocando ? 0 : leilaoDesde };
     const N = Sala.trabalha(P, o);
     if (N !== P) { trocaP(N); if (modo !== 'rede') return; }
+    const C = CAMP ? CAMP.recolhe(P, pares) : P;
+    if (C !== P) { trocaP(C); if (modo !== 'rede') return; }
   }
   if (resumo(presenca()) !== dito) anuncia();
-  const cara = JSON.stringify([P && Sala.chave(P), papel.sinc > 0, papel.espera, guardo(), ligado, pedido && pedido.n, [...sumiuEm.keys()], ausentes(), ausentes(SOLTA_LUGAR), pares.map(p => [p.id, souDono && p.nm, p.fora, p.ve > VERSAO, p.ve >= VE_CRIADOR, p.ve >= VE_AJUSTES]), Date.now() - entrouEm > 9000, Date.now() - entrouEm > 5000, Date.now() - entrouEm > 15000]);
+  const cara = JSON.stringify([P && Sala.chave(P), papel.sinc > 0, papel.espera, guardo(), ligado, pedido && pedido.n, [...sumiuEm.keys()], ausentes(), ausentes(SOLTA_LUGAR), pares.map(p => [p.id, souDono && p.nm, p.fora, p.ve > VERSAO, p.ve >= VE_CRIADOR, p.ve >= VE_AJUSTES, p.rv]), Date.now() - entrouEm > 9000, Date.now() - entrouEm > 5000, Date.now() - entrouEm > 15000]);
   if (cara !== desenhado) { desenhado = cara; desenha(); }
   segueFila();
 }
@@ -5590,6 +5923,7 @@ const acabou = () => !!S && S.fase === 'fim' && !tocando;
 function desenha() {
   const outra = M.veste(daMesa()); acertaPartida(!outra);
   if (outra) desmontaMesa();                          // outra partida lida do aparelho pode ter trocado as casas
+  if (CAMP) CAMP.olha();
   const noJogo = tela === 'jogo' && !!S && !(acabou() && !ui.verFim);
   const nomeTela = noJogo ? 'jogo' : tela === 'jogo' ? 'fim' : tela;
   document.body.dataset.tela = nomeTela;
@@ -5835,7 +6169,7 @@ function tInicio() {
   <div class="pecas" aria-hidden="true">${Arte.PECAS.map((_, i) => Arte.ficha(i, 30)).join('')}</div></div>
   <div class="capa-acoes">${abertas.map((s, i) => botao(s, i ? 'claro' : 'prim')).join('')}
   ${b(abertas.length ? 'claro' : 'prim', 'ir', 'Cada um no seu celular', CFG.rede ? 'rede' : 'foraDaRede')}${b('claro', 'ir', 'Todos num aparelho só', 'juntos')}${b('claro', 'ir', 'Contra a máquina', 'solo')}
-  ${saves.filter(s => s.acabou).map(s => botao(s, 'liso')).join('')}<div class="duas">${b('liso', 'regras', 'Como jogar')}${botaoSom('b liso')}</div><p class="aviso-casa">${SEM_LIGACAO}</p></div></section>`;
+  ${saves.filter(s => s.acabou).map(s => botao(s, 'liso')).join('')}${CAMP && CAMP.temHistoria() ? b('liso', 'campeonato', 'Campeonato') : ''}<div class="duas">${b('liso', 'regras', 'Como jogar')}${botaoSom('b liso')}</div><p class="aviso-casa">${SEM_LIGACAO}</p></div></section>`;
 }
 const conviteSom = () => EMO ? EMO.convite() : '';               // a pergunta do som, uma vez por aparelho
 function tJuntos() {
@@ -5886,7 +6220,7 @@ function tSala() {
   const robos = Sala.nomesDeMaquina(P.gente.map(g => g.nome), P.maquinas);
   const sumiu = g => g.id !== meuId && sumiuEm.has(g.id);
   const quem = `<ul class="sala-lista">${P.gente.map((g, i) => `<li${sumiu(g) ? ' class="fora"' : ''}>${g.id === meuId ? botaoPeca(pcs[i], 'peca', 'eu', `Sua peça: ${Arte.PECAS[pcs[i]].nome}. Trocar`) : Arte.ficha(pcs[i], 40)}<div><b>${esc(g.nome)}</b><span>${[i === 0 ? 'criou a sala' : '', g.id === meuId ? 'este celular' : '', sumiu(g) ? 'fora' : ''].filter(Boolean).join(', ')}</span></div>${mando() && i ? `<button type="button" class="mini" data-a="tira" data-x="${esc(g.id)}" aria-label="Tirar ${esc(g.nome)} da sala">Tirar</button>` : ''}</li>`).join('')}${robos.map((x, i) => `<li>${Arte.ficha(pcs[P.gente.length + i], 40)}<div><b>${esc(x)}</b><span>máquina ${NIVEIS[nivelDe(P.op, i)].toLowerCase()}</span></div></li>`).join('')}</ul>`;
-  const codigo = `<div class="codigo-grande"><span>Código da sala</span><b>${esc(cod)}</b>${b('prim', 'convida', 'Mandar o convite')}</div>` + conviteSom();
+  const codigo = `<div class="codigo-grande"><span>Código da sala</span><b>${esc(cod)}</b>${b('prim', 'convida', 'Mandar o convite')}</div>` + conviteSom() + (CAMP ? CAMP.naSala() : '');
   const titulo = `<h2>Na sala, ${total} de ${MAX}</h2>`;
   if (!souDono) return barra + codigo + `<section class="bloco">${titulo}${quem}<p class="nota">${regrasTxt(P.op)}</p>${P.op.criador ? avisoDoModo() : ''}${telaApaga()}</section><p class="espera">${!dentro ? 'Entrando na sala.' : sumiu(P.gente[0]) ? `${quemCriou()} está fora agora. Só quem criou a sala pode começar.` : `Esperando ${quemCriou()} começar.`}</p>`;
   if (!mando()) return barra + codigo + `<section class="bloco">${titulo}${quem}</section><p class="espera">Voltando para a sala.</p>`;
@@ -6013,7 +6347,7 @@ function pintaFila() {
   const cheia = cols > 4;                                        // 5 por linha: a cor da borda já diz de quem é, e o saldo fica com a largura toda
   pinta(el, S.eq.map((e, i) => {
     const estado = !v.vivo[i] ? 'fora do jogo' : foraDoAr(i) ? 'sem sinal' : v.preso[i] ? 'no Pátio' : '';
-    return `<button type="button" class="cartinha${cheia ? ' cheia' : ''}${i === v.vez && v.vivo[i] && S.fase !== 'fim' ? ' vez' : ''}${v.vivo[i] ? '' : ' caiu'}" data-a="pessoa" data-x="${i}" data-q="${i}" style="--c:${Arte.PECAS[e.peca].cor}" aria-label="${nm(i)}, ${rs(v.saldo[i])}${estado ? ', ' + estado : ''}${i === v.vez ? ', está na vez' : ''}"><span${e.nome.length > (cheia ? 8 : cols > 3 ? 10 : 99) ? ' class="fino"' : ''}>${nm(i)}</span>${cheia ? '' : Arte.ficha(e.peca, 18)}${v.vivo[i] ? Bc.saldo(i, true) : `<b>${e.saiu ? 'Saiu' : 'Faliu'}</b>`}${estado && v.vivo[i] ? `<em>${Arte.traco(foraDoAr(i) ? 'semSinal' : 'grade', 15)}</em>` : ''}</button>`;
+    return `<button type="button" class="cartinha${cheia ? ' cheia' : ''}${i === v.vez && v.vivo[i] && S.fase !== 'fim' ? ' vez' : ''}${v.vivo[i] ? '' : ' caiu'}" data-a="pessoa" data-x="${i}" data-q="${i}" style="--c:${Arte.PECAS[e.peca].cor}" aria-label="${nm(i)}, ${rs(v.saldo[i])}${estado ? ', ' + estado : ''}${i === v.vez ? ', está na vez' : ''}"><span${e.nome.length > (cheia ? 8 : cols > 3 ? 10 : 99) ? ' class="fino"' : ''}>${CAMP ? CAMP.marca(i, 14) : ''}${nm(i)}</span>${cheia ? '' : Arte.ficha(e.peca, 18)}${v.vivo[i] ? Bc.saldo(i, true) : `<b>${e.saiu ? 'Saiu' : 'Faliu'}</b>`}${estado && v.vivo[i] ? `<em>${Arte.traco(foraDoAr(i) ? 'semSinal' : 'grade', 15)}</em>` : ''}</button>`;
   }).join(''));
 }
 function cartaoHTML(i) {
@@ -6149,7 +6483,7 @@ function pe() {
 
 function folhaVale() {
   const f = ui.folha;
-  if (f.t === 'regras') return true;
+  if (f.t === 'regras' || f.t === 'campeonato') return true;
   if (f.t === 'ajustes') return ajustando();
   if (f.t === 'guardar') return mexendoNaMesa();
   if (!S || tela !== 'jogo') return false;
@@ -6160,7 +6494,7 @@ function folhaVale() {
 function folha() {
   const f = ui.folha;
   if (!f) return '';
-  const g = { titulos: gTitulos, casa: gCasa, negociar: gNegociar, mesa: gMesa, historico: gHistorico, juntar: () => Bc.gJuntar(f.x), regras: gRegras, criador: gCriador, ajustes: gAjustes, guardar: gGuardar }[f.t]();
+  const g = { titulos: gTitulos, casa: gCasa, negociar: gNegociar, mesa: gMesa, historico: gHistorico, juntar: () => Bc.gJuntar(f.x), regras: gRegras, criador: gCriador, ajustes: gAjustes, guardar: gGuardar, campeonato: () => CAMP.folha() }[f.t]();
   return `<div class="veu" data-a="fecha-fora"><section class="gaveta" role="dialog" aria-modal="true" aria-labelledby="gaveta-t" tabindex="-1"><header>${g.volta ? `<button type="button" class="ic" data-a="${g.volta[0]}"${g.volta[1] === undefined ? '' : ` data-x="${g.volta[1]}"`} aria-label="Voltar">${Arte.traco('volta')}</button>` : ''}<h2 id="gaveta-t">${g.titulo}</h2><button type="button" class="ic" data-a="fecha" aria-label="Fechar">${Arte.traco('fecha')}</button></header>${chamado()}<div class="rola" data-rola="${f.t}${f.k === undefined ? '' : ' ' + esc(f.k)}">${g.corpo}</div>${g.pe ? `<footer>${g.pe}</footer>` : ''}</section></div>`;
 }
 // Com a gaveta aberta, a pessoa não vê o painel: se a mesa espera por ela, a gaveta avisa.
@@ -6333,7 +6667,7 @@ function gMonta() {
 function gMesa() {
   const v = S.eq.map((_, i) => ({ i, p: M.patrimonio(S, i) })).sort((x, y) => S.vivo[y.i] - S.vivo[x.i] || y.p - x.p || x.i - y.i);
   const semDono = M.TITULOS.filter(c => S.dono[c] < 0).length;
-  return { titulo: 'Placar', corpo: `<ol class="ranking">${v.map(({ i, p }) => `<li class="${S.vivo[i] ? '' : 'caiu'}"><button type="button" data-a="pessoa" data-x="${i}">${Arte.ficha(S.eq[i].peca, 34)}<div><b>${nm(i)}</b><span>${[S.eq[i].tipo === 'maquina' ? 'máquina' + (S.eq[i].era ? '' : ' ' + NIVEIS[S.eq[i].nivel === undefined ? S.op.nivel : S.eq[i].nivel].toLowerCase()) : '', !S.vivo[i] ? (S.eq[i].saiu ? 'saiu da partida' : 'faliu') : '', foraDoAr(i) ? 'sem sinal' : '', S.vivo[i] ? [ondeEsta(i), (k => `${k} ${plural(k, 'propriedade', 'propriedades')}`)(M.TITULOS.filter(c => S.dono[c] === i).length)].join(', ') : ''].filter(Boolean).join(', ')}</span></div><div class="val"><b>${rs(p)}</b><span>saldo ${rs(S.saldo[i])}</span></div></button></li>`).join('')}</ol>${['falencia', 'rodadas'].includes(S.op.fim) ? `<p class="nota">${comoAcaba(S.op)}</p>` : ''}<p class="nota">Patrimônio: saldo, mais o preço das propriedades (metade, se hipotecada), mais o que foi gasto nas obras.</p><p class="nota">${semDono ? `${semDono} ${plural(semDono, 'propriedade ainda sem dono', 'propriedades ainda sem dono')}.` : 'Todas as propriedades têm dono.'} ${regrasTxt(S.op)}</p>` };
+  return { titulo: 'Placar', corpo: `<ol class="ranking">${v.map(({ i, p }) => `<li class="${S.vivo[i] ? '' : 'caiu'}"><button type="button" data-a="pessoa" data-x="${i}">${Arte.ficha(S.eq[i].peca, 34)}<div><b>${CAMP ? CAMP.marca(i, 17) : ''} ${nm(i)}</b><span>${[S.eq[i].tipo === 'maquina' ? 'máquina' + (S.eq[i].era ? '' : ' ' + NIVEIS[S.eq[i].nivel === undefined ? S.op.nivel : S.eq[i].nivel].toLowerCase()) : '', !S.vivo[i] ? (S.eq[i].saiu ? 'saiu da partida' : 'faliu') : '', foraDoAr(i) ? 'sem sinal' : '', S.vivo[i] ? [ondeEsta(i), (k => `${k} ${plural(k, 'propriedade', 'propriedades')}`)(M.TITULOS.filter(c => S.dono[c] === i).length)].join(', ') : ''].filter(Boolean).join(', ')}</span></div><div class="val"><b>${rs(p)}</b><span>saldo ${rs(S.saldo[i])}</span></div></button></li>`).join('')}</ol>${['falencia', 'rodadas'].includes(S.op.fim) ? `<p class="nota">${comoAcaba(S.op)}</p>` : ''}<p class="nota">Patrimônio: saldo, mais o preço das propriedades (metade, se hipotecada), mais o que foi gasto nas obras.</p><p class="nota">${semDono ? `${semDono} ${plural(semDono, 'propriedade ainda sem dono', 'propriedades ainda sem dono')}.` : 'Todas as propriedades têm dono.'} ${regrasTxt(S.op)}</p>` };
 }
 function gHistorico() {
   const v = S.ev.filter(e => e.n <= visto || !tocando).map(e => [e, frase(e)]).filter(x => x[1]).reverse();
@@ -6360,6 +6694,7 @@ function gRegras() {
   <h3>Alta temporada</h3><p>Os aluguéis passam a valer uma vez e meia, e sobem mais a cada ${TEMA.altaCada} rodadas. Quem abre a partida escolhe de que rodada em diante, em qualquer regra, ou que não suba.</p>
   <h3>Como acaba</h3><p>A partida vai até sobrar um, ou acaba antes: com tempo, na primeira ou na segunda falência, ou depois de um número certo de rodadas. Quem só sai da partida, sem dever, não conta como falência. Acabando antes, a rodada termina e vence o maior patrimônio: saldo, mais o preço das propriedades (metade, se hipotecada), mais o que foi gasto em obras.</p>
   <h3>Modo criador</h3><p>É opcional, e fica junto das regras. Quem abre a partida é o administrador: antes de começar, toca em Ajustar a partida e escolhe o dinheiro e os imóveis de cada pessoa na largada, a sorte de cada uma, de 0,5 a 5,0, o aluguel, o dinheiro por volta, o dinheiro das casas e o ritmo. Só essa pessoa vê os ajustes, e quando a partida começa tudo trava. Em todos os celulares aparece que o modo está ligado.</p>
+  <h3>Campeonato</h3><p>Quem vence leva a coroa e entra com ela na partida seguinte. Conta a partida entre duas pessoas ou mais, sem modo criador. No fim aparecem o placar de hoje e os recordes da família, e o botão Revanche começa outra com a mesma mesa. A coroa não dá dinheiro nem vantagem, e quem falta não perde nada.</p>
   <h3>Ver o tabuleiro</h3><p>O botão Ver o tabuleiro abre a mesa inteira em tela cheia. Arraste para girar, toque numa casa para chegar perto e toque de novo para abrir a ficha dela. Com dois dedos, aproxime, afaste e gire. Os botões de baixo fazem o mesmo.</p>
   <h3>Cada um no seu celular</h3><p>Uma pessoa cria a sala e manda o código. Se alguém sair por mais de um minuto, a máquina joga no lugar até a pessoa voltar. A partida não para nem se quem criou a sala sair.</p>
   ${Object.keys(FOTOS).length ? `<h3>Fotos das lojas, das empresas e dos lugares</h3><p>Cada loja da Fancar mostra uma loja da marca, com o letreiro. As empresas mostram uma loja, um restaurante ou a própria usina. As cidades mostram a rua ou o lugar de verdade. As fotos vêm do Wikimedia Commons, com licença livre. Obrigado a quem fotografou.</p><ul>${Object.values(FOTOS).map(f => `<li>${linkFora(`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.pag)}`, esc(f.loja))}, de ${esc(f.autor)}, licença ${linkFora(`https://creativecommons.org/${licenca(f.lic)[1]}/`, licenca(f.lic)[0])}</li>`).join('')}</ul><p>Foram recortadas e reduzidas, e em algumas as placas dos carros ou um trecho foram borrados. As versões recortadas seguem com a mesma licença. Os nomes e os letreiros são das marcas, que não têm ligação com o jogo.</p>` : ''}
@@ -6379,10 +6714,10 @@ function tFim() {
   if (g) itens.push(`Mais voltas no tabuleiro: <b>${g[0]}</b>, ${g[1]}.`);
   const porque = { ultimo: S.eq.some(x => x.saiu) ? 'Todos os outros saíram ou foram à falência.' : 'Todos os outros foram à falência.', tempo: 'O tempo acabou, e venceu o maior patrimônio.', falencia: `Veio a ${ordinal(S.op.falidos)} falência, e venceu o maior patrimônio.`, rodadas: 'As rodadas acabaram, e venceu o maior patrimônio.', maquinas: 'Só sobraram máquinas, e venceu o maior patrimônio.' }[f.motivo] || '';
   const manda = modo !== 'rede' || mando();
-  return `${avisoDaRede()}<section class="vitoria"><div class="pecas">${v.map(i => Arte.ficha(S.eq[i].peca, 76)).join('')}</div><h1>${v.length > 1 ? 'Empate de' : 'Vitória de'} ${junta(v.map(nm))}</h1><p>${porque} ${plural(S.rod, 'Foi', 'Foram')} ${S.rod} ${plural(S.rod, 'rodada', 'rodadas')}.</p></section>
+  return `${avisoDaRede()}<section class="vitoria"><div class="pecas">${v.map(i => CAMP ? CAMP.ficha(S.eq[i].peca, 76, CAMP.levou()) : Arte.ficha(S.eq[i].peca, 76)).join('')}</div><h1>${v.length > 1 ? 'Empate de' : 'Vitória de'} ${junta(v.map(nm))}</h1><p>${porque} ${plural(S.rod, 'Foi', 'Foram')} ${S.rod} ${plural(S.rod, 'rodada', 'rodadas')}.</p></section>${CAMP ? `${CAMP.noFim()}<div class="capa-acoes solta">${CAMP.revanche(manda, modo === 'rede' ? quemCriou() : '', souDono)}</div>` : ''}
   <ol class="ranking final">${f.placar.map(x => `<li><i>${x.lugar}</i>${Arte.ficha(S.eq[x.q].peca, 34)}<div><b>${nm(x.q)}</b><span>${S.vivo[x.q] ? `saldo ${rs(S.saldo[x.q])}` : S.eq[x.q].saiu ? 'saiu da partida' : 'faliu'}</span></div><div class="val"><b>${S.vivo[x.q] ? rs(x.pat) : ''}</b></div></li>`).join('')}</ol>
   ${itens.length ? `<section class="bloco"><h2>Números da partida</h2><ul class="numeros">${itens.map(t => `<li>${t}</li>`).join('')}</ul></section>` : ''}
-  ${listaCria()}<div class="capa-acoes solta">${manda ? b('prim', 'denovo', 'Jogar de novo com a mesma mesa') : `<p class="espera">${souDono ? 'Voltando para a partida.' : `Esperando ${quemCriou()} começar outra partida.`}</p>`}${mando() ? b('claro', 'volta-sala', 'Voltar para a sala de espera') : ''}${b('claro', 'ver-mesa', 'Ver o tabuleiro')}${modo === 'juntos' && pilha.length ? b('liso', 'desfaz', 'Foi engano: desfazer a última jogada') : ''}${b('liso', 'fecha-partida', 'Voltar ao início')}</div>`;
+  ${listaCria()}<div class="capa-acoes solta">${CAMP ? '' : manda ? b('prim', 'denovo', 'Jogar de novo com a mesma mesa') : `<p class="espera">${souDono ? 'Voltando para a partida.' : `Esperando ${quemCriou()} começar outra partida.`}</p>`}${mando() ? b('claro', 'volta-sala', 'Voltar para a sala de espera') : ''}${b('claro', 'ver-mesa', 'Ver o tabuleiro')}${modo === 'juntos' && pilha.length ? b('liso', 'desfaz', 'Foi engano: desfazer a última jogada') : ''}${b('liso', 'fecha-partida', 'Voltar ao início')}</div>`;
 }
 
 /* ---------- menu e confirmações ---------- */
@@ -6394,7 +6729,7 @@ function dialogo() {
   if (d.t === 'cartao') return Bc.cartao(d.q);
   if (d.t === 'menu') {
     return caixa('Menu', `${modo === 'rede' && cod ? `<p class="nota">Sala ${esc(cod)}. ${S ? regrasTxt(S.op) : ''}</p>` : S ? `<p class="nota">${regrasTxt(S.op)}</p>` : ''}${b('prim', 'fecha', 'Voltar ao jogo')}
-    ${modo === 'juntos' && pilha.length ? b('claro', 'desfaz', 'Desfazer a última jogada') : ''}${b('claro', 'regras', 'Como jogar')}${botaoSom('b claro')}
+    ${modo === 'juntos' && pilha.length ? b('claro', 'desfaz', 'Desfazer a última jogada') : ''}${b('claro', 'regras', 'Como jogar')}${CAMP && CAMP.temHistoria() ? b('claro', 'campeonato', 'Campeonato') : ''}${botaoSom('b claro')}
     ${b('claro', 'plano', cfg.plano || falhou3d ? 'Tabuleiro plano. Trocar para 3D' : 'Tabuleiro em 3D. Trocar para plano')}
     ${modo !== 'rede' && S && S.eq.some(e => e.tipo === 'maquina') ? b('claro', 'rapido', cfg.rapido ? 'Máquina rápida. Voltar ao normal' : 'Acelerar a máquina') : ''}
     ${mando() && S ? b('claro', 'volta-sala', 'Voltar para a sala de espera') : ''}${b('claro', 'sair', 'Sair da partida')}`);
@@ -6450,6 +6785,7 @@ function desfazer() {
   desenha();
   trava('topo', 700);                                            // o toque duplo não desfaz duas
 }
+const comPlacar = N => CAMP ? CAMP.leva(N, S) : N;               // a partida que acabou entra no campeonato que anda com a mesa
 function atualizaSala(campos) { if (mando() && P && !P.S) trocaP({ ...P, op: { ...P.op, ...campos } }); }
 function mudaCfg(campos) { Object.assign(cfg, campos); salvaCfg(); atualizaSala(campos); desenha(); }
 function convida(bt) {
@@ -6475,7 +6811,7 @@ const TOQUES = {
   ir(x) { vai(x); },
   regras() { ui.dlg = null; abreFolha({ t: 'regras' }); },
   som() { comSom = !comSom; guarda.poe('som', comSom); som('compra'); desenha(); },
-  ...(EMO ? EMO.toques : {}),
+  ...(EMO ? EMO.toques : {}), ...(CAMP ? CAMP.toques : {}),
   plano() { cfg.plano = !(cfg.plano || falhou3d); falhou3d = false; quedas3d = 0; quedasPlano = 0; semMesa = false; salvaCfg(); desmontaMesa(); desenha(); },
   rapido() { cfg.rapido = !cfg.rapido; salvaCfg(); paraMaquina(); desenha(); },
   recarrega() { location.reload(); },
@@ -6591,7 +6927,7 @@ const TOQUES = {
   },
   'volta-sala'() {
     if (!mando() || !S) return;
-    const faz = () => { if (!mando() || !S) { desenha(); return; } desmontaMesa(); ui = uiNova(); tela = 'sala'; trocaP(Sala.voltaParaSala(P)); sincroniza(); processa(); };
+    const faz = () => { if (!mando() || !S) { desenha(); return; } desmontaMesa(); ui = uiNova(); tela = 'sala'; trocaP(comPlacar(Sala.voltaParaSala(P))); sincroniza(); processa(); };
     if (S.fase === 'fim') faz();
     else pergunta('Voltar para a sala de espera?', 'A partida de agora acaba para todo mundo. As pessoas continuam na sala, e quem ficou de fora pode entrar.', 'Continuar jogando', 'Acabar e voltar para a sala', faz);
   },
@@ -6721,7 +7057,7 @@ const TOQUES = {
   'ver-fim'() { ui.verFim = false; ui.folha = null; if (tocando) sincroniza(); desenha(); },
   denovo() {
     if (!S || S.fase !== 'fim') return;
-    if (modo === 'rede') { if (mando() && esperaPagina()) { diz(recarreguem(paginasVelhas(VE_AJUSTES))); return; } if (mando()) { desmontaMesa(); trocaP(Sala.deNovo(P, novaSemente(), Date.now())); } return; }
+    if (modo === 'rede') { if (mando() && esperaPagina()) { diz(recarreguem(paginasVelhas(VE_AJUSTES))); return; } if (mando()) { desmontaMesa(); trocaP(comPlacar(Sala.deNovo(P, novaSemente(), Date.now()))); } return; }
     comeca(modo, S.eq.map(e => ({ nome: e.nome, cor: e.cor, peca: e.peca, tipo: e.era || e.tipo, nivel: e.nivel })), S.op);
   },
 };

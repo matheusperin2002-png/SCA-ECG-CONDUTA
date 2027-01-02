@@ -75,6 +75,7 @@ const SONS = {
   hotel: n => [0, .3].forEach(q => { n(1568, q, .9, 'sine', .055); n(3136, q, .3, 'sine', .014); n(2350, q, .12, 'triangle', .02); }),      // a campainha do balcão
   pote: n => { [2093, 2637, 2349, 2794, 2489, 3136, 2637].forEach((f, i) => n(f, i * .07, .09, 'triangle', .03)); n(523, .5, .5, 'triangle', .05); n(784, .58, .6, 'triangle', .05); },
   recorde: n => { n(1200, 0, .05, 'square', .025, 700); n(2093, .11, .6, 'sine', .05); n(2637, .13, .7, 'sine', .04); },      // a gaveta da caixa registradora
+  coroa: n => [523, 659, 784, 1046].forEach((f, i) => n(f, i * .13, i === 3 ? .8 : .2, 'triangle', .06)),
   falencia: n => { n(233, 0, .4, 'sine', .08, 220); n(196, .38, .42, 'sine', .08, 185); n(147, .8, .9, 'sine', .09, 110); },
 };
 
@@ -151,8 +152,8 @@ function cria(o) {
   function antes(e) {
     return seguro(() => {
       if (!['dados', 'solto', 'anda', 'salario', 'assume', 'volta', 'propoe', 'propFim'].includes(e.t) && lista.length) apaga();
-      const m = momento(e);
-      return m && m.antes ? cena(m) : undefined;
+      const m = momento(e), antes = naFrente;
+      return m && m.antes ? (antes || Promise.resolve()).then(() => cena(m)) : antes || undefined;
     });
   }
   const depois = e => seguro(() => {
@@ -195,16 +196,19 @@ function cria(o) {
     if (e.t === 'faliu' && !e.quis) return { tipo: 'falencia', cor: '#3b4550', q: [e.q], titulo: meu(e.q) ? 'Você faliu' : `Falência ${de(e.q)}`, sub: e.para >= 0 ? `Tudo fica com ${meu(e.para) ? 'você' : o.nome(e.para)}.` : 'As propriedades voltam à venda.' };
     return null;
   }
-  // Um de cada vez, e nunca por cima do aviso do dinheiro: espera ele sair. Quem mudar esse aviso troca só Emocao.livre.
-  async function cena(m) {
+  // Um de cada vez, e nunca por cima do aviso do dinheiro: espera ele sair, e se não sair a cena não vem. Quem mudar esse aviso troca só Emocao.livre.
+  let naFrente = null;                                           // o momento que está na tela: o próximo acontecimento espera por ele
+  function cena(m) { const p = passa(m).catch(() => {}).then(() => { if (naFrente === p) naFrente = null; }); naFrente = p; return p; }
+  async function passa(m) {
     if (!o.naTela() || o.corrida()) return;
-    for (let i = 0; i < 30 && !seguro(() => Emocao.livre(), true); i++) await dorme(100);
+    const t0 = Date.now();
+    while (!seguro(() => Emocao.livre(o.tempo(1)), true)) { if (Date.now() - t0 > 9000) return; await dorme(100); }
     if (!o.naTela()) return;
     const S = o.mesa(), el = d.createElement('div');
     d.querySelectorAll('#emo-momento').forEach(x => x.remove());
     el.id = 'emo-momento'; el.setAttribute('aria-hidden', 'true');      // a frase da mesa já diz o mesmo em texto
     const figura = m.figura === 'hotel' ? Arte.casinha(5, 40) : m.figura === 'obra' ? Arte.casinha(1, 34) : '';
-    el.innerHTML = `<div class="emo-placa emo-${m.tipo}" style="--c:${m.cor};--t:${Arte.sobre(m.cor)}"><div class="emo-figura">${m.q.filter(i => i >= 0).map(i => Arte.ficha(S.eq[i].peca, 48)).join('')}${figura}</div><h2>${esc(m.titulo)}</h2><p>${esc(m.sub)}</p>${m.valor ? `<strong>${esc(m.valor)}</strong>` : ''}</div>`;
+    el.innerHTML = `<div class="emo-placa emo-${m.tipo}" style="--c:${m.cor};--t:${Arte.sobre(m.cor)}"><div class="emo-figura">${m.q.filter(i => i >= 0).map(i => Arte.ficha(S.eq[i].peca, 48)).join('')}${figura}${m.figuras || ''}</div><h2>${esc(m.titulo)}</h2><p>${esc(m.sub)}</p>${m.valor ? `<strong>${esc(m.valor)}</strong>` : ''}</div>`;
     d.body.appendChild(el);
     o.som(m.tipo); o.vibra(m.tipo === 'falencia' ? [120] : [40, 60, 40]);
     await dorme(Math.max(1500, o.tempo(CENA)) - 220);
@@ -222,9 +226,16 @@ function cria(o) {
     'som-sim'() { respondeu(); if (!o.temSom()) o.ligaSom(); if (/iPhone|iPad/.test(raiz.navigator.userAgent)) o.diz('Som ligado. Se não ouvir, tire o iPhone do silencioso.'); },
     'som-nao'() { respondeu(); o.diz('Sem som. Dá para ligar no menu, a qualquer hora.'); o.desenha(); },
   };
-  return { vista, antes, depois, pousou, passos, dura, convite, toques, som: (tipo, nota) => { if (SONS[tipo]) SONS[tipo](nota); } };
+  return { mostra: m => { seguro(() => cena(m)); }, vista, antes, depois, pousou, passos, dura, convite, toques, som: (tipo, nota) => { if (SONS[tipo]) SONS[tipo](nota); } };
 }
-Emocao.livre = () => !raiz.document.querySelector('#pagos .pago');
+// O aviso do dinheiro já foi lido? Ele fica o tempo dele; se vem um momento grande, sai um pouco antes: a própria compra, que a pessoa acabou de tocar, em 2,2 s, e o resto em 3,4 s.
+// vezes: o ritmo da mesa. el.desde é posto por mostraPago, em jogo.js; aviso sem ele só sai sozinho.
+Emocao.livre = (vezes = 1) => {
+  const v = [...raiz.document.querySelectorAll('#pagos .pago')], ja = Date.now();
+  if (v.some(x => !(ja - x.desde >= (x.classList.contains('curto') ? 2200 : 3400) * vezes))) return false;
+  v.forEach(x => x.remove());
+  return true;
+};
 
 if (typeof module !== 'undefined' && module.exports) module.exports = Emocao; else raiz.Emocao = Emocao;
 })(typeof window !== 'undefined' ? window : globalThis);
