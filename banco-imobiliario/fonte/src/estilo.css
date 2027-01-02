@@ -405,8 +405,8 @@ button.t-nome { min-height: 44px; }
 .miudo { font-size: 14px; color: var(--tinta2); margin-top: 10px; }
 
 /* ---------- por cima de tudo ---------- */
-#voo { position: fixed; inset: 0; z-index: 15; pointer-events: none; overflow: hidden; }
-#voo i { position: absolute; left: -23px; top: -12px; width: 46px; height: 24px; border-radius: 3px; background: radial-gradient(circle at 50% 50%, #bfe5cf 0 6px, transparent 6.5px), #2f9e68; box-shadow: inset 0 0 0 2px #2f9e68, inset 0 0 0 3px #d9f2e3, 0 1px 3px rgb(21 32 43 / .4); }
+#voo { position: fixed; inset: 0; z-index: 15; pointer-events: none; overflow: hidden; perspective: 700px; }
+#voo i { position: absolute; left: -29px; top: -14px; width: 58px; height: 28px; border-radius: 2px; background-size: 100% 100%; box-shadow: 0 2px 5px rgb(21 32 43 / .32); will-change: transform; }
 /* o aviso grande de cada pagamento: por cima de tudo, sem pegar o toque */
 #pagos { position: fixed; z-index: 32; left: 8px; top: 96px; width: min(460px, calc(100% - 16px)); display: grid; gap: 6px; pointer-events: none; }
 #pagos:empty { display: none; }
@@ -464,4 +464,82 @@ button.t-nome { min-height: 44px; }
   #painel { max-height: none; }
   .gaveta { border-radius: 16px; margin-bottom: 24px; }
 }
+/* ---------- a escolha do personagem ---------- */
+/* O palco é uma placa de esmalte azul com luz de cima; a moldura dos retratos é de latão, e a cor do personagem marca o cursor. */
+.retrato { display: block; background: center / contain no-repeat; }
+.retrato.redondo { flex: none; border-radius: 50%; background-color: var(--c); background-size: 92%; background-position: 50% 60%; }
+.sem-peca { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--gelo); box-shadow: inset 0 0 0 2px var(--linha); color: var(--tinta2); font-size: 22px; font-weight: 800; }
+.sala-lista li > .sem-peca { width: 40px; height: 40px; font-size: 20px; }
+.peca-b .sem-peca { background: var(--amarelo); color: var(--tinta); font-size: 22px; box-shadow: none; }
+.nome-peca.so-nome { grid-template-columns: 1fr; padding-left: 0; }
+.chama-escolha { background: var(--amarelo); }
+.sub { font-size: 16px; padding-top: 4px; }
+.uma { display: grid; gap: 8px; }
+
+#camada .veu.v-escolha { align-items: stretch; padding: 0; cursor: auto; background: #06295a; }
+.caixa.escolha { position: relative; display: flex; flex-direction: column; gap: 0; max-width: 560px; height: 100%; max-height: none; overflow: hidden; border-radius: 0; color: #fff;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) max(10px, env(safe-area-inset-bottom)) env(safe-area-inset-left);
+  background: radial-gradient(120% 62% at 50% 24%, #2a78d8 0%, #0e55ae 44%, #083a7c 78%, #06295a 100%); }
+.escolha > * { flex: none; }
+.escolha > header { display: flex; align-items: center; gap: 6px; min-height: 50px; padding: 3px 14px 3px 4px; }
+.escolha > header .ic { background: none; color: #fff; }
+.escolha > header h2 { flex: 1; font-size: 20px; line-height: 1.1; overflow-wrap: anywhere; }
+.esc-conta { flex: none; padding: 5px 11px 4px; border-radius: 99px; background: rgb(6 41 90 / .6); font-size: 15px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.esc-palco { position: relative; flex: 1 1 0; min-height: 110px; }
+/* a luz na cor do personagem, e o chão onde ele pisa */
+.esc-palco::before { content: ""; position: absolute; inset: 4% 8% 2%; background: radial-gradient(closest-side, var(--c), rgb(14 85 174 / 0)); opacity: .55; }
+.esc-palco::after { content: ""; position: absolute; left: 50%; bottom: 5%; width: min(64%, 250px); height: 15%; max-height: 46px; margin-left: calc(min(64%, 250px) / -2); border-radius: 50%; background: radial-gradient(closest-side, rgb(4 24 54 / .55), rgb(4 24 54 / 0)); }
+#esc-3d, .esc-tela { position: absolute; inset: 0; z-index: 1; }
+.esc-foto { position: absolute; inset: 3% 0 7%; display: grid; place-items: center; }
+.esc-foto .peca { width: auto; height: min(100%, 230px); filter: drop-shadow(0 8px 10px rgb(4 24 54 / .5)); }
+.escolha.indo .esc-foto { animation: salta .5s ease-out; }
+@keyframes salta { 35% { transform: translateY(-9%) scale(1.06); } 70% { transform: translateY(0) scale(.98); } }
+.esc-aviso { position: absolute; z-index: 2; left: 14px; right: 14px; top: 2px; padding: 8px 14px 7px; border-radius: 10px; background: #fff; color: var(--tinta); font-size: 16px; font-weight: 700; line-height: 1.22; text-align: center; box-shadow: 0 3px 10px rgb(4 24 54 / .4); }
+.esc-aviso.alerta { background: var(--amarelo); }
+.esc-nome { position: relative; z-index: 2; display: grid; justify-items: center; align-content: start; min-height: 124px; padding: 0 18px 8px; text-align: center; line-height: 1.18; }
+/* o nome vai numa placa de rua, como as do jogo */
+.esc-nome h3 { padding: 7px 20px 5px; border: 2px solid #fff; border-radius: 9px; background: #0a4da0; font-size: 30px; line-height: 1; letter-spacing: -.01em; white-space: nowrap; box-shadow: 0 0 0 4px #0a4da0, 0 0 0 5px rgb(4 24 54 / .35), 0 5px 10px 4px rgb(4 24 54 / .4); }
+.esc-nome b { margin-top: 9px; color: var(--amarelo); font-size: 17px; font-weight: 800; }
+.esc-nome p { max-width: 23em; margin: 2px 0 0; font-size: 16px; font-weight: 500; text-wrap: balance; }
+.esc-grade { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; padding: 6px 12px; }
+.esc-p { position: relative; display: grid; place-items: center; height: clamp(60px, 10.6vh, 86px); border-radius: 11px; background: linear-gradient(#f9efc8, #ecd992); box-shadow: 0 0 0 2px #a97b22, inset 0 0 0 2px #fbe7a6, inset 0 -14px 16px -8px var(--c), 0 3px 5px rgb(4 24 54 / .45); overflow: visible; }
+.esc-p .retrato { width: 92%; height: 92%; }
+.esc-p .peca { height: 62%; width: auto; max-width: 84%; }
+.esc-p[aria-checked="true"] { z-index: 1; transform: scale(1.04); box-shadow: 0 0 0 2px #fff, 0 0 0 6px var(--c), 0 0 0 8px #fff, inset 0 -14px 16px -8px var(--c), 0 6px 12px 4px rgb(4 24 54 / .5); }
+.esc-p.tomada { background: #b9c3cd; }
+.esc-p.tomada .retrato, .esc-p.tomada .peca { filter: grayscale(1); opacity: .5; }
+.esc-p i { position: absolute; left: -2px; right: -2px; bottom: -3px; padding: 3px 3px 2px; border-radius: 0 0 11px 11px; background: var(--c); color: var(--t); font-size: 13px; font-weight: 800; line-height: 1.1; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 0 0 1px rgb(255 255 255 / .75); }
+.esc-p:focus-visible { outline: 3px solid #fff; outline-offset: 9px; }
+.escolha > footer { padding: 8px 12px 0; }
+.esc-modo { margin: 0 0 7px; padding: 5px 10px 4px; border-radius: 8px; background: var(--amarelo); color: var(--tinta); font-size: 14px; font-weight: 600; line-height: 1.2; text-align: center; }
+.escolha > footer .b { min-height: 56px; background: var(--amarelo); color: var(--tinta); font-size: 19px; font-weight: 800; box-shadow: 0 3px 0 #a97b22; }
+.escolha > footer .b small { font-size: 14px; font-weight: 600; }
+.escolha > footer .b:disabled { opacity: 1; background: #31639f; color: #fff; box-shadow: none; }
+.escolha.indo > footer .b:disabled { background: #fff; color: var(--tinta); }
+.escolha.travado .b, .travado .escolha .b { opacity: 1; }
+@media (max-width: 364px) { .escolha > header h2 { font-size: 18px; } .esc-conta span { display: none; } .esc-grade { gap: 7px; padding-inline: 10px; } }
+@media (max-height: 620px) and (orientation: portrait) {
+  .escolha > header { min-height: 46px; }
+  .esc-nome { min-height: 98px; padding: 0 10px 4px; }
+  .esc-nome h3 { padding: 5px 16px 3px; font-size: 23px; }
+  .esc-nome b { margin-top: 7px; }
+  .esc-nome b, .esc-nome p { font-size: 15px; }
+  .escolha > footer .b { min-height: 52px; }
+}
+/* deitado: o palco à esquerda, a grade e o botão à direita */
+@media (orientation: landscape) and (max-height: 620px) {
+  .caixa.escolha { display: grid; grid-template: auto 1fr auto auto / minmax(0, 46fr) minmax(0, 54fr); max-width: 980px; background: radial-gradient(60% 90% at 24% 40%, #2a78d8 0%, #0e55ae 44%, #083a7c 78%, #06295a 100%); }
+  .escolha > header { grid-column: 1 / -1; min-height: 46px; }
+  .escolha > .esc-palco { grid-column: 1; grid-row: 2 / 4; min-height: 0; }
+  .escolha > .esc-nome { grid-column: 1; grid-row: 4; min-height: 98px; padding-bottom: 0; }
+  .escolha > .esc-grade { grid-column: 2; grid-row: 2; align-content: center; }
+  .escolha > footer { grid-column: 2; grid-row: 3 / 5; align-self: end; }
+  .esc-aviso { padding: 6px 10px 5px; font-size: 15px; }
+  .esc-p { height: clamp(60px, 21vh, 84px); }
+  .esc-nome h3 { padding: 5px 16px 3px; font-size: 23px; }
+  .esc-nome b { margin-top: 7px; }
+  .esc-nome b, .esc-nome p { font-size: 15px; }
+}
+@media (min-width: 900px) and (min-height: 621px) { .caixa.escolha { margin: auto; max-width: 620px; height: min(100%, 940px); border-radius: 18px; } .esc-p { height: 92px; } }
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

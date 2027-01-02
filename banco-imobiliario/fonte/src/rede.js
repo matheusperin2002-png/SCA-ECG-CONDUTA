@@ -15,6 +15,10 @@ const CODIGO = /^[A-HJ-NP-Z]{4}$/;
 const ID = /^[0-9a-f]{12}$/;
 const MAX = M.MAX, PECAS = M.PECAS;
 const MAX_NOME = 14;
+// ESCOLHA DO PERSONAGEM (1 de 4). Quem dá para escolher, na ordem da tela de escolha (peoes.js manda; a lista daqui vale se ele faltar).
+// As outras peças continuam valendo: partida guardada e página antiga podem trazer qualquer uma das PECAS.
+const ELENCO = [0, 11, 13, 12, 14, 9, 10, 1, 3, 2];
+const elenco = () => raiz.Peoes && Array.isArray(raiz.Peoes.ELENCO) ? raiz.Peoes.ELENCO : ELENCO;
 
 const ESPERA_SALA = 600000;                                    // na sala de espera, quem some guarda o lugar por este tempo
 const EXPIRA = 7500;                                           // sem notícia por esse tempo, o aparelho saiu do ar
@@ -60,15 +64,29 @@ const Sala = {
   nova: (cod, id, nome, pc, op) => ({ cod, h: id, gu: id, m: 0, r: 0, g: 0, gente: [{ id, nome: limpaNome(nome), pc }], maquinas: 0, op, recusas: {}, tentativas: {}, tirados: {}, assentos: null, feito: {}, S: null }),
   total: P => P.assentos ? P.assentos.length : P.gente.length + P.maquinas,
 
-  // A peça (e a cor) de cada um: a que pediu, se estiver livre; senão, a primeira livre. Quem chegou antes escolhe antes.
+  elenco,
+
+  // A peça (e a cor) de cada um: a que pediu, se estiver livre; senão, a primeira livre do elenco. Quem chegou antes escolhe antes.
   pecas(gente, n = gente.length) {
     const usadas = new Set(), v = [];
     for (let i = 0; i < n; i++) {
       let p = gente[i] && Number.isInteger(gente[i].pc) && gente[i].pc >= 0 && gente[i].pc < PECAS && !usadas.has(gente[i].pc) ? gente[i].pc : -1;
-      if (p < 0) { const querem = new Set(gente.slice(i + 1).map(g => g.pc)); const livres = [...Array(PECAS).keys()].filter(x => !usadas.has(x)); p = livres.find(x => !querem.has(x)); if (p === undefined) p = livres[0]; }
+      if (p < 0) { const querem = new Set(gente.slice(i + 1).map(g => g.pc)); const livres = elenco().concat([...Array(PECAS).keys()]).filter(x => !usadas.has(x)); p = livres.find(x => !querem.has(x)); if (p === undefined) p = livres[0]; }
       usadas.add(p); v.push(p);
     }
     return v;
+  },
+
+  // ESCOLHA DO PERSONAGEM (2 de 4). De quem é a peça p na sala de espera: o primeiro da lista que a tem. null = está livre.
+  donoDaPeca: (P, p) => p >= 0 && P.gente.find(g => g.pc === p) || null,
+  // ESCOLHA DO PERSONAGEM (3 de 4). Quem está com a mesa reparte as peças: cada um fica com a que já tinha até conseguir outra, e peça que já é
+  // de alguém não muda de mão. Dois pedidos na mesma volta: vale a ordem da lista. Sem pedido (pc -1), a pessoa fica sem peça e recebe uma
+  // livre quando a partida começa. antes = a lista de antes; gente = a lista nova, com o que cada um pede em pc.
+  reparte(antes, gente) {
+    const pediu = gente.map(g => Number.isInteger(g.pc) ? g.pc : -1), tem = gente.map((g, i) => { const a = antes.find(x => x.id === g.id); return a && Number.isInteger(a.pc) && pediu[i] >= 0 ? a.pc : -1; });
+    tem.forEach((p, i) => { if (p >= 0 && tem.indexOf(p) < i) tem[i] = -1; });      // página antiga pode ter deixado duas pessoas com a mesma
+    for (let volta = 0; volta < 2; volta++) pediu.forEach((p, i) => { if (p >= 0 && p !== tem[i] && !tem.includes(p)) tem[i] = p; });      // duas voltas: a segunda pega o que alguém largou na primeira
+    return gente.map((g, i) => g.pc === tem[i] ? g : { ...g, pc: tem[i] });
   },
 
   // Ordem das mesas de uma sala, do que pesa mais para o que pesa menos: mandato; com o mesmo mandato, o guardião que vem antes
@@ -292,7 +310,7 @@ const Sala = {
       if (agora - fora < ESPERA_SALA) entra({ ...g, fora });
     }
     for (const p of vivos.values()) entra(p);
-    const N = { ...P, gente, recusas, tentativas };
+    const N = { ...P, gente: Sala.reparte(P.gente, gente), recusas, tentativas };      // ESCOLHA DO PERSONAGEM (4 de 4)
     return JSON.stringify(N) === JSON.stringify(P) ? P : N;
   },
   // Quem criou a sala tira alguém da espera. Vale para esta entrada: se foi engano, a pessoa entra de novo com o código.

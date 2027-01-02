@@ -15,7 +15,8 @@ import base64, hashlib, json, os, re, shutil, subprocess, sys
 D = os.path.dirname(os.path.abspath(__file__))
 SAIDA = os.path.join(D, 'dist')
 NM = os.path.join(D, 'node_modules')
-PROPRIOS = ['tema.js', 'motor.js', 'robo.js', 'rede.js', 'fotos.js', 'arte.js', 'mesa.js', 'cartao.js', 'banco.js', 'emocao.js', 'campeao.js', 'jogo.js']
+PROPRIOS = ['tema.js', 'motor.js', 'robo.js', 'rede.js', 'fotos.js', 'arte.js', 'peoes.js', 'visual.js', 'mesa.js', 'cartao.js', 'banco.js', 'emocao.js', 'campeao.js', 'jogo.js']
+PROPRIOS = [n for n in PROPRIOS if n != 'peoes.js' or os.path.exists(os.path.join(D, 'src', n))]      # sem os personagens, as peças antigas
 
 def le(*p):
     with open(os.path.join(*p), encoding='utf-8') as f:

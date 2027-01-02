@@ -65,14 +65,14 @@
   window.addEventListener('error', function (e) {
     var onde = String(e.filename || '') + ' ' + String(e.error && e.error.stack || '');
     if (/ResizeObserver/.test(e.message || '')) return;
-    if (/mesa\.js|three(\.min)?\.js/.test(onde)) { if (window.DONOS_MESA_FALHOU) window.DONOS_MESA_FALHOU(); return; }
+    if (/(mesa|peoes|visual)\.js|three(\.min)?\.js/.test(onde)) { if (window.DONOS_MESA_FALHOU) window.DONOS_MESA_FALHOU(); return; }
     if (doJogo(e, onde)) mostra();
   }, true);
   // O mesmo para um erro dentro de uma espera (a animação da mesa).
   window.addEventListener('unhandledrejection', function (e) {
     var r = e.reason, onde = String(r && r.stack || '');
     if (!(r instanceof Error) || deFora.test(onde + r.message)) return;
-    if (/mesa\.js|three(\.min)?\.js/.test(onde)) { if (window.DONOS_MESA_FALHOU) window.DONOS_MESA_FALHOU(); return; }
+    if (/(mesa|peoes|visual)\.js|three(\.min)?\.js/.test(onde)) { if (window.DONOS_MESA_FALHOU) window.DONOS_MESA_FALHOU(); return; }
     if (/(jogo|banco|cartao|motor|robo|rede|arte|tema)\.js/.test(onde)) mostra();
   });
 })();

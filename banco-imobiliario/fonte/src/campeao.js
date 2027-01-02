@@ -196,7 +196,7 @@ function cria(o) {
   let coroaDe = [null, null, []];
   const coroaNaMesa = () => seguro(() => { const S = o.mesa(); if (!S || o.modo() === 'solo') return []; const l = naRede() ? daMesa() : minha(); if (coroaDe[0] !== S || coroaDe[1] !== l) coroaDe = [S, l, coroados(l, S)]; return coroaDe[2]; }, []);
   const svg = tam => `<svg class="coroa" width="${tam}" height="${tam}" viewBox="0 0 24 24" aria-hidden="true"><path d="${OURO}" fill="#ffc400" stroke="#5b3a00" stroke-width="1.700" stroke-linejoin="round"/></svg>`;
-  const ficha = (peca, tam, com) => com ? `<span class="coroado">${Arte.ficha(peca, tam)}${svg(Math.round(tam * .62))}</span>` : Arte.ficha(peca, tam);
+  const ficha = (peca, tam, com, rosto = Arte.ficha(peca, tam)) => com ? `<span class="coroado">${rosto}${svg(Math.round(tam * .62))}</span>` : rosto;      // rosto: o retrato do personagem, no fim da partida
   const tem = i => coroaNaMesa().includes(i);
   const marca = (i, tam) => tem(i) ? svg(tam) : '';              // ao lado do nome
 
