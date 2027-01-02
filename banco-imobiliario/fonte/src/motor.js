@@ -38,18 +38,20 @@ function tabuleiro(k) {
   };
 }
 const enche = (v, com) => { v.splice(0, v.length, ...com); };
-let emUso = 0, naTela = 0;
-function poe(k) {
-  if (k === emUso) return;
-  const b = tabuleiro(k);
-  enche(CASAS, b.casas); enche(T.grupos, b.grupos); enche(GRUPOS, b.porCidade); enche(LOJAS, b.lojas); enche(TITULOS, b.titulos);
+let emUso = 0, comValor = '', naTela = '';
+// v = os valores que o modo criador mudou nas casas que dão ou tiram dinheiro: "34:300,37:0", o número da casa e quanto ela vale ('': os do tabuleiro).
+const valores = v => new Map(v ? v.split(',').map(x => x.split(':').map(Number)) : []);
+function poe(k, v = '') {
+  if (k === emUso && v === comValor) return;
+  const b = tabuleiro(k), m = valores(v);
+  enche(CASAS, v ? b.casas.map((c, i) => m.has(numero(c, i)) ? { ...c, valor: m.get(numero(c, i)) } : c) : b.casas); enche(T.grupos, b.grupos); enche(GRUPOS, b.porCidade); enche(LOJAS, b.lojas); enche(TITULOS, b.titulos);
   N = CASAS.length; T.patio = b.patio; BEIRA = b.beira; PRECOS = b.precos;
   for (const [id, c] of b.vai) CARTAS[id].v = c;
-  emUso = k;
+  emUso = k; comValor = v;
 }
-const usa = S => poe(S.op.tab || 1);
+const usa = S => poe(S.op.tab || 1, S.op.casas);
 // Para a tela: põe o tabuleiro de S e diz se é outro que o da última vez que a tela pediu (o 3D tem de ser refeito).
-function veste(S) { usa(S); const mudou = naTela !== emUso; naTela = emUso; return mudou; }
+function veste(S) { usa(S); const agora = emUso + ' ' + comValor, mudou = naTela !== agora; naTela = agora; return mudou; }
 // As mesmas casas, de um tabuleiro para outro: a que não existe no outro, ou mudou de tipo, sai da lista.
 function passa(v, de, para) {
   if (!Array.isArray(v)) return [];
@@ -93,9 +95,13 @@ const livre = (S, i) => S.saldo[i] - (S.leilao && S.leilao.de === i ? S.leilao.l
 const valorHipoteca = c => CASAS[c].preco / 2;
 const valorResgate = c => Math.ceil(CASAS[c].preco * 55 / 100);
 const valorVenda = c => CASAS[c].casa / 2;
+// A rodada em que o aluguel começa a subir; 0: nunca. S.op.alta só existe se a mesa mudou o de costume, que é subir na regra rápida e não subir na clássica.
+const altaPadrao = regra => regra === 'rapida' ? T.altaDe : 0;
+const altaDe = S => S.op.alta === undefined ? altaPadrao(S.op.regra) : S.op.alta;
 function multiplicador(S, rod = S.rod) {
-  if (S.op.regra !== 'rapida' || rod < T.altaDe) return 1;
-  return 1 + 0.5 * (1 + Math.floor((rod - T.altaDe) / T.altaCada));
+  const de = altaDe(S);
+  if (!de || rod < de) return 1;
+  return 1 + 0.5 * (1 + Math.floor((rod - de) / T.altaCada));
 }
 /* ---------- os valores desta partida ---------- */
 const ALUG = [1, 1.5, 2];                                        // ALUG: aluguel normal, alto e roubado, à escolha de quem liga o modo criador
@@ -104,7 +110,11 @@ const alugueis = (S, c) => S.op.tab || S.op.alug ? CASAS[c].aluguel.map((v, k) =
 const alugueisLojas = S => S.op.alug ? tabela(S).lojas.map(v => redondo(v * ALUG[S.op.alug])) : tabela(S).lojas;
 const vezesEmpresa = S => tabela(S).vezes * ALUG[S.op.alug || 0];
 const volta = S => S.op.volta === undefined ? T.salario : S.op.volta;
-const parada = S => volta(S) * (tabela(S).parada || 1);          // quem para na Partida, e não só passa
+// O modo criador pode mudar três coisas que vêm da tabela: quantas vezes a passagem vale para quem para na Partida, o pote do Feriado e o prêmio da cidade completa.
+const vezesParada = S => S.op.parada || tabela(S).parada || 1;
+const temPote = S => !!tabela(S).pote && S.op.pote !== 0;
+const premio = S => S.op.fecha === undefined ? tabela(S).fecha || 0 : S.op.fecha;
+const parada = S => volta(S) * vezesParada(S);                   // quem para na Partida, e não só passa
 
 // Aluguel da casa c hoje. soma = dados que trouxeram a pessoa (só conta nas empresas).
 function aluguel(S, c, soma = S.soma || 0) {
@@ -146,7 +156,23 @@ const restante = S => S.op.fim === 'tempo' ? Math.max(0, S.op.minutos * 60000 - 
 const muda = (op, de, para) => ({ ...op, ...(Array.isArray(op.alvo) ? { alvo: op.alvo.map(v => passa(v, de, para)) } : {}), ...(Array.isArray(op.larg) ? { larg: op.larg.map(l => l && typeof l === 'object' ? { ...l, casas: passa(l.casas, de, para) } : null) } : {}) });
 // O que o modo criador deixa ajustar antes da partida. sx = a sorte de cada lugar, em décimos; alvo = as casas marcadas para cada lugar; puxa = as casas de quem não tem nenhuma marcada; mostra = a mesa vê os ajustes; revela = a sorte aparece no fim.
 const PUXA = ['lojas', 'empresas', 'beira', 'dinheiro'];
-const ajustes = (op, n) => {
+const FINS = ['ultimo', 'tempo', 'falencia', 'rodadas'];
+const daDinheiro = c => c.t === 'bonus' || c.t === 'imposto';
+// op.casas, conferida casa a casa: só as que dão ou tiram dinheiro neste tabuleiro, só o que é diferente do valor de sempre, e na ordem.
+function casasCertas(v, tab) {
+  if (typeof v !== 'string' || v.length > 400) return '';
+  const m = new Map(v.split(',').map(x => /^(\d{1,3}):(\d{1,4})$/.exec(x)).filter(Boolean).map(x => [+x[1], +x[2]]));
+  return tabuleiro(tab).casas.map((c, i) => [numero(c, i), c]).filter(([k, c]) => daDinheiro(c) && m.has(k) && m.get(k) <= 2000 && m.get(k) !== c.valor).sort((a, b) => a[0] - b[0]).map(([k]) => k + ':' + m.get(k)).join();
+}
+// O que muda no dinheiro do banco: só entra o que é diferente do de sempre nesta tabela.
+function dinheiros(op, tab) {
+  const t = T.tabelas[tab], casas = casasCertas(op.casas, tab);
+  return {
+    ...(t.parada && inteiro(op.parada, 1, 5) && op.parada !== t.parada ? { parada: op.parada } : {}), ...(t.pote && op.pote === 0 ? { pote: 0 } : {}),
+    ...(t.fecha && inteiro(op.fecha, 0, 2000) && op.fecha !== t.fecha ? { fecha: op.fecha } : {}), ...(casas ? { casas } : {}),
+  };
+}
+const ajustes = (op, n, tab) => {
   const s = Array.from({ length: n }, (_, i) => Array.isArray(op.sx) ? (inteiro(op.sx[i], ...SX) ? op.sx[i] : 10) : Array.isArray(op.sorte) ? NIVEL_SX[op.sorte[i]] || 10 : 10);
   const a = Array.from({ length: n }, (_, i) => Array.isArray(op.alvo) && Array.isArray(op.alvo[i]) && s[i] !== 10 ? [...new Set(op.alvo[i])].filter(c => inteiro(c, 0, N - 1)).sort((x, y) => x - y) : []).map(v => v.length ? v : null);
   // larg = com quanto e com quais imóveis cada lugar começa. Um imóvel vai para uma pessoa só: a primeira da lista que o tiver.
@@ -158,13 +184,18 @@ const ajustes = (op, n) => {
   return {
     criador: 2, saldo: inteiro(op.saldo, 100, 20000) ? op.saldo : T.saldo, volta: inteiro(op.volta, 0, 2000) ? op.volta : T.salario,
     alug: inteiro(op.alug, 0, 2) ? op.alug : 0, ritmo: inteiro(op.ritmo, 0, 2) ? op.ritmo : 1,
+    ...dinheiros(op, tab),
     ...(larg.some(Boolean) ? { larg } : {}),
     ...(s.some(x => x !== 10) ? { sx: s, ...(a.some(Boolean) ? { alvo: a } : {}), puxa: Array.isArray(op.puxa) && op.puxa.some(x => PUXA.includes(x)) ? PUXA.filter(x => op.puxa.includes(x)) : PUXA.slice(0, 3) } : {}),
     mostra: op.mostra ? 1 : 0, revela: op.revela === undefined || op.revela ? 1 : 0,
   };
 };
-const ajustesCertos = (o, n) => !o.criador ? ['saldo', 'volta', 'alug', 'ritmo', 'larg', 'sorte', 'sx', 'alvo', 'puxa', 'mostra', 'revela'].every(k => o[k] === undefined)
-  : (o.saldo === undefined || inteiro(o.saldo, 100, 20000)) && (o.volta === undefined || inteiro(o.volta, 0, 2000)) && [o.alug, o.ritmo].every(x => x === undefined || inteiro(x, 0, 2)) && [o.mostra, o.revela].every(x => x === undefined || x === 0 || x === 1)
+const dinheirosCertos = o => { const d = dinheiros(o, o.tab || 1); return ['parada', 'pote', 'fecha', 'casas'].every(k => o[k] === d[k]); };      // forma única: o que nova() não poria ali, não entra
+// Como acaba e quando o aluguel sobe, à escolha da mesa, com ou sem modo criador.
+const fimCerto = o => FINS.includes(o.fim) && (o.fim === 'falencia' ? inteiro(o.falidos, 1, MAX - 1) : o.falidos === undefined) && (o.fim === 'rodadas' ? inteiro(o.rodadas, 5, 200) : o.rodadas === undefined);
+const altaCerta = o => o.alta === undefined || (o.alta === 0 || inteiro(o.alta, 2, 100)) && o.alta !== altaPadrao(o.regra);
+const ajustesCertos = (o, n) => !o.criador ? ['saldo', 'volta', 'alug', 'ritmo', 'larg', 'sorte', 'sx', 'alvo', 'puxa', 'mostra', 'revela', 'parada', 'pote', 'fecha', 'casas'].every(k => o[k] === undefined)
+  : dinheirosCertos(o) && (o.saldo === undefined || inteiro(o.saldo, 100, 20000)) && (o.volta === undefined || inteiro(o.volta, 0, 2000)) && [o.alug, o.ritmo].every(x => x === undefined || inteiro(x, 0, 2)) && [o.mostra, o.revela].every(x => x === undefined || x === 0 || x === 1)
     && (o.larg === undefined || lista(o.larg, n, l => l === null || !!l && (l.rs === undefined || inteiro(l.rs, 0, 20000)) && Array.isArray(l.casas) && l.casas.every(c => TITULOS.includes(c))))
     && !(o.sorte && o.sx) && (o.alvo === undefined || !!o.sx && lista(o.alvo, n, v => v === null || Array.isArray(v) && v.length > 0 && v.length <= N && v.every((c, k) => inteiro(c, 0, N - 1) && (!k || c > v[k - 1])))) && (o.sorte === undefined && o.sx === undefined ? o.puxa === undefined : (o.sx === undefined || lista(o.sx, n, x => inteiro(x, ...SX))) && (o.sorte === undefined || lista(o.sorte, n, x => inteiro(x, 0, 3))) && Array.isArray(o.puxa) && o.puxa.length > 0 && o.puxa.every(x => PUXA.includes(x)));
 /* A sorte (modo criador), um número por lugar: 1,0 é a de sempre. S.op.sx guarda em décimos, de 5 a 50. Em todo sorteio, uma coisa boa pesa o número da sorte, uma ruim pesa 1 dividido por ele,
@@ -179,13 +210,13 @@ const SX = [5, 50];
 const sx = (S, i) => S.op.sx ? S.op.sx[i] : 10;
 const pesa = (s, b) => b > 0 ? s * s : b < 0 ? 100 : 10 * s;
 function sorteiaPeso(S, peso) { let r = sorteia(S, peso.reduce((v, p) => v + p, 0)), k = 0; while (r >= peso[k]) r -= peso[k++]; return k; }
-const puxada = (S, c) => { const k = CASAS[c], p = S.op.puxa; return k.t === 'loja' ? p.includes('lojas') : k.t === 'empresa' ? p.includes('empresas') : c === BEIRA ? p.includes('beira') : k.t === 'bonus' && p.includes('dinheiro'); };
+const puxada = (S, c) => { const k = CASAS[c], p = S.op.puxa; return k.t === 'loja' ? p.includes('lojas') : k.t === 'empresa' ? p.includes('empresas') : c === BEIRA ? p.includes('beira') : k.t === 'bonus' && k.valor > 0 && p.includes('dinheiro'); };
 const marcada = (S, i, c) => S.op.alvo && S.op.alvo[i] ? S.op.alvo[i].includes(c) : puxada(S, c);
 function casaBoa(S, i, c) {
   const g = grupoDe(c), d = S.dono[c], t = CASAS[c].t;
   if (g && (d === i ? grupoTodo(S, c) && !g.some(k => S.hip[k]) && g.some(k => S.obra[k] < 5) : d < 0 && g.some(k => S.dono[k] === i))) return 1;
   if (marcada(S, i, c)) return !CASAS[c].preco || d < 0 ? 1 : d === i ? (S.op.alvo && S.op.alvo[i] ? 1 : 0) : S.hip[c] ? 0 : -1;
-  return t === 'bonus' || (t === 'descanso' && S.pote > 0) || (t === 'partida' && tabela(S).parada) ? 1 : t === 'imposto' || (t === 'blitz' && !soVisita(S, i)) ? -1 : 0;
+  return (t === 'bonus' && CASAS[c].valor > 0) || (t === 'descanso' && S.pote > 0) || (t === 'partida' && vezesParada(S) > 1) ? 1 : (t === 'imposto' && CASAS[c].valor > 0) || (t === 'blitz' && !soVisita(S, i)) ? -1 : 0;
 }
 function jogaDados(S, i) {
   const s = sx(S, i);
@@ -235,7 +266,7 @@ function dadosPorNivel(S, i) {
   return d;
 }
 
-// o = {eq:[{nome, cor, peca, tipo}], semente, op:{regra, fim, minutos, nivel, juntos}, agora}
+// o = {eq:[{nome, cor, peca, tipo, nivel (só da máquina, se for outro que o da mesa)}], semente, op:{regra, fim, minutos, falidos, rodadas, alta, nivel, juntos}, agora}
 function nova(o) {
   const n = o.eq.length;
   if (!inteiro(n, MIN, MAX)) throw new Error('De 2 a 10 participantes.');
@@ -245,16 +276,19 @@ function nova(o) {
   const veio = antes.tab !== undefined && tem(T.tabelas, antes.tab) ? antes.tab : antes.criador === 1 || antes.criador === 2 ? 1 : tab;
   const op = {
     regra: o.op && o.op.regra === 'rapida' ? 'rapida' : 'classica',
-    fim: o.op && o.op.fim === 'tempo' ? 'tempo' : 'ultimo',
+    fim: FINS.includes(antes.fim) ? antes.fim : 'ultimo',
     minutos: o.op && inteiro(o.op.minutos, 5, 600) ? o.op.minutos : 60,
     nivel: o.op && inteiro(o.op.nivel, 0, 2) ? o.op.nivel : 1,
     juntos: !!(o.op && o.op.juntos), ...(tab > 1 ? { tab } : {}), ...(tab > 3 ? { pix: 1 } : {}),      // pix: quem deve a outra pessoa toca em Pagar
-    ...(antes.criador ? ajustes(veio === tab ? antes : muda(antes, veio, tab), n) : {}),             // sem ele, a partida é igual à de sempre, até na forma
+    ...(antes.fim === 'falencia' ? { falidos: inteiro(antes.falidos, 1, MAX - 1) ? antes.falidos : 1 } : antes.fim === 'rodadas' ? { rodadas: inteiro(antes.rodadas, 5, 200) ? antes.rodadas : 40 } : {}),
+    ...((antes.alta === 0 || inteiro(antes.alta, 2, 100)) && antes.alta !== altaPadrao(antes.regra) ? { alta: antes.alta } : {}),
+    ...(antes.criador ? ajustes(veio === tab ? antes : muda(antes, veio, tab), n, tab) : {}),             // sem ele, a partida é igual à de sempre, até na forma
   };
+  poe(tab, op.casas);
   const zeros = () => Array(n).fill(0);
   const S = {
     f: 1, v: 1, semente: String(o.semente), rnd: semente(o.semente), op,
-    eq: o.eq.map(e => ({ nome: String(e.nome), cor: e.cor, peca: e.peca, tipo: e.tipo === 'maquina' ? 'maquina' : 'gente' })),
+    eq: o.eq.map(e => ({ nome: String(e.nome), cor: e.cor, peca: e.peca, tipo: e.tipo === 'maquina' ? 'maquina' : 'gente', ...(e.tipo === 'maquina' && inteiro(e.nivel, 0, 2) && e.nivel !== op.nivel ? { nivel: e.nivel } : {}) })),
     saldo: Array(n).fill(op.saldo || T.saldo), pos: zeros(), preso: zeros(), passes: zeros(), vivo: Array(n).fill(true), saiu: [],
     dono: Array(N).fill(-1), obra: Array(N).fill(0), hip: Array(N).fill(0),
     monte: [], mi: 0, ini: 0, rod: 1, tn: 1, vez: 0, rep: false, duplas: 0, tk: 1, fase: 'rolar', dados: null, soma: 0,
@@ -270,9 +304,10 @@ function nova(o) {
     // os que o modo criador já deu contam nos 2
     for (let k = 0; k < 2; k++) for (let i = 0; i < n && m.length; i++) { if (op.larg && op.larg[i] && op.larg[i].casas.length > k) continue; const c = tiraImovel(S, i, m); S.dono[c] = i; ev(S, { t: 'ganhou', q: i, c }); }
   }
-  if (tabela(S).pote) S.pote = 0;
+  if (op.fim === 'falencia') S.faliram = 0;
+  if (temPote(S)) S.pote = 0;
   if (tabela(S).visita) S.foi = zeros();                         // quem já foi mandado ao Pátio nesta partida
-  if (tabela(S).fecha) S.feitas = GRUPOS.map(g => cidadeToda(S, g) ? 1 : 0);      // a que já larga completa não paga
+  if (premio(S)) S.feitas = GRUPOS.map(g => cidadeToda(S, g) ? 1 : 0);      // a que já larga completa não paga
   if (op.criador) ev(S, { t: 'modoCriador' });
   ev(S, { t: 'vez', q: S.vez, rod: 1 });
   return S;
@@ -319,15 +354,18 @@ function segue(S) {
   proxima(S);
 }
 
+// A rodada em curso passa a ser a última: todos jogam o mesmo número de vezes, e vence o maior patrimônio.
+function ultimaRodada(S) { if (!S.ultima) { S.ultima = true; ev(S, { t: 'ultima' }); } }
 function proxima(S) {
   let i = S.vez, virou = false;
   const n = quantos(S);
   S.rep = false; S.duplas = 0; S.carta = null;
   do { i = (i + 1) % n; if (i === S.ini) virou = true; } while (!S.vivo[i]);
   if (virou) {
-    if (S.ultima) return acaba(S, 'tempo');
+    if (S.ultima) return acaba(S, S.op.fim);
     const antes = multiplicador(S);
     S.rod++;
+    if (S.op.fim === 'rodadas' && S.rod >= S.op.rodadas) ultimaRodada(S);
     if (multiplicador(S) > antes) ev(S, { t: 'alta', m: multiplicador(S) });
   }
   S.vez = i;
@@ -349,13 +387,13 @@ function acaba(S, motivo) {
 }
 
 // em = 1: parou na Partida, e recebeu por isso mais do que quem só passa.
-function salario(S, i, parou) { const v = parou ? parada(S) : volta(S); S.saldo[i] += v; S.est.vol[i]++; ev(S, { t: 'salario', q: i, v, ...(parou && tabela(S).parada ? { em: 1 } : {}) }); }
+function salario(S, i, parou) { const v = parou ? parada(S) : volta(S); S.saldo[i] += v; S.est.vol[i]++; ev(S, { t: 'salario', q: i, v, ...(parou && vezesParada(S) > 1 ? { em: 1 } : {}) }); }
 // Quem acabou de completar uma cidade recebe do banco, uma vez por cidade em toda a partida. Vem logo depois do acontecimento que trouxe o imóvel, e antes de a mesa seguir: o dinheiro já ajuda numa dívida.
 function completa(S) {
   if (!S.feitas) return;
   GRUPOS.forEach((g, k) => {
     if (S.feitas[k] || !cidadeToda(S, g)) return;
-    const q = S.dono[g[0]], v = tabela(S).fecha;
+    const q = S.dono[g[0]], v = premio(S);
     S.feitas[k] = 1; S.saldo[q] += v; ev(S, { t: 'ganha', q, v, por: 'cidade', g: k });
   });
 }
@@ -398,9 +436,9 @@ function chega(S) {
     ev(S, { t: 'carta', q: i, id: S.carta });
     return decide(S, 'carta');
   }
-  if (k.t === 'imposto') deve(S, i, -1, k.valor, 'imposto', c);
+  if (k.t === 'imposto' && k.valor) deve(S, i, -1, k.valor, 'imposto', c);
   // c diz qual das duas casas que dão dinheiro. Nas partidas do tabuleiro de 60, o acontecimento fica como era
-  if (k.t === 'bonus') { S.saldo[i] += k.valor; ev(S, { t: 'ganha', q: i, v: k.valor, por: 'bonus', ...(tabela(S).tabuleiro ? { c } : {}) }); }
+  if (k.t === 'bonus' && k.valor) { S.saldo[i] += k.valor; ev(S, { t: 'ganha', q: i, v: k.valor, por: 'bonus', ...(tabela(S).tabuleiro ? { c } : {}) }); }
   if (k.t === 'descanso' && S.pote) { const v = S.pote; S.pote = 0; S.saldo[i] += v; ev(S, { t: 'ganha', q: i, v, por: 'feriado' }); }
   if (k.t === 'blitz') prende(S, i);
   segue(S);
@@ -427,7 +465,7 @@ function confereLeilao(S) {
 
 // i sai da partida. para = com quem fica tudo (-1: banco). porque = 1 se a pessoa quis sair.
 function quebra(S, i, para, porque = 0) {
-  const levou = [];
+  const levou = [], faliu = !porque || devendo(S, i);              // quem só quis ir embora, sem dever, não conta como falência
   for (const c of TITULOS) if (S.dono[c] === i) {
     if (S.obra[c]) { S.saldo[i] += S.obra[c] * valorVenda(c); S.obra[c] = 0; }
     if (para >= 0) { S.dono[c] = para; levou.push(c); } else { S.dono[c] = -1; S.hip[c] = 0; }
@@ -447,6 +485,7 @@ function quebra(S, i, para, porque = 0) {
   }
   if (vivos(S) < 2) return acaba(S, 'ultimo');
   if (!S.eq.some((e, k) => S.vivo[k] && (e.tipo === 'gente' || e.era === 'gente'))) return acaba(S, 'maquinas');
+  if (S.op.fim === 'falencia' && faliu && ++S.faliram >= S.op.falidos) ultimaRodada(S);
   completa(S);                                                   // só se a partida continua: no fim, o prêmio não muda nada e atrasaria o resultado
   if (l) return confereLeilao(S);
   if (comConta(S) || i === S.vez) segue(S);
@@ -737,8 +776,8 @@ const evento = n => e => {
 };
 // Confere com o tabuleiro da própria mesa, e deixa em uso o que estava: uma mesa que chega pela rede não mexe na que está na tela.
 function valido(S) {
-  const estava = emUso;
-  try { return !!(S && S.op) && tabelaCerta(S.op.tab) && (usa(S), formaCerta(S)); } catch { return false; } finally { poe(estava); }
+  const estava = [emUso, comValor];
+  try { return !!(S && S.op) && tabelaCerta(S.op.tab) && (S.op.casas === undefined || !!S.op.casas && S.op.casas === casasCertas(S.op.casas, S.op.tab || 1)) && (usa(S), formaCerta(S)); } catch { return false; } finally { poe(...estava); }
 }
 const tabelaCerta = t => t === undefined || (Number.isInteger(t) && t > 1 && tem(T.tabelas, t));
 function formaCerta(S) {
@@ -746,16 +785,17 @@ function formaCerta(S) {
     if (!S || typeof S !== 'object' || S.f !== 1 || !inteiro(S.v, 1, 1e9) || !Array.isArray(S.eq) || !inteiro(S.eq.length, MIN, MAX)) return false;
     const n = S.eq.length;
     const lugar = i => inteiro(i, 0, n - 1);
-    if (!S.eq.every(e => e && typeof e.nome === 'string' && e.nome.length <= 40 && (e.tipo === 'gente' || e.tipo === 'maquina') && inteiro(e.cor, 0, PECAS - 1) && inteiro(e.peca, 0, PECAS - 1))) return false;
-    if (!S.op || !['classica', 'rapida'].includes(S.op.regra) || !['ultimo', 'tempo'].includes(S.op.fim) || !inteiro(S.op.minutos, 5, 600) || !inteiro(S.op.nivel, 0, 2)) return false;
+    if (!S.eq.every(e => e && typeof e.nome === 'string' && e.nome.length <= 40 && (e.tipo === 'gente' || e.tipo === 'maquina') && inteiro(e.cor, 0, PECAS - 1) && inteiro(e.peca, 0, PECAS - 1) && (e.nivel === undefined || inteiro(e.nivel, 0, 2)))) return false;
+    if (!S.op || !['classica', 'rapida'].includes(S.op.regra) || !fimCerto(S.op) || !altaCerta(S.op) || !inteiro(S.op.minutos, 5, 600) || !inteiro(S.op.nivel, 0, 2)) return false;
     if (![undefined, 1].includes(S.op.pix) || ![undefined, 1, 2].includes(S.op.criador) || !tabelaCerta(S.op.tab) || !ajustesCertos(S.op, n)) return false;
     if (S.cria !== undefined && !(S.op.criador === 1 && Array.isArray(S.cria) && S.cria.length <= MAX_CRIA && inteiro(S.cn, 0, 1e9) && S.cria.every(e => e && ['criaRs', 'criaCasa'].includes(e.t) && lugar(e.q) && inteiro(e.rod, 1, 1e6) && inteiro(e.k, 1, 1e9) && inteiro(e.para, e.t === 'criaRs' ? 0 : -1, n - 1) && inteiro(e.v, 0, 1e9) && evento(n)(e)))) return false;
     if (!lista(S.saldo, n, x => inteiro(x, 0, 1e9)) || !lista(S.pos, n, x => inteiro(x, 0, N - 1)) || !lista(S.preso, n, x => inteiro(x, 0, 3)) || !lista(S.passes, n, x => inteiro(x, 0, 999)) || !lista(S.vivo, n, x => typeof x === 'boolean')) return false;
     if (!lista(S.dono, N, x => inteiro(x, -1, n - 1)) || !lista(S.obra, N, x => inteiro(x, 0, 5)) || !lista(S.hip, N, x => x === 0 || x === 1)) return false;
     if (!CASAS.every((c, i) => (c.preco || S.dono[i] === -1) && (c.t === 'cidade' || !S.obra[i]) && (S.dono[i] < 0 ? !S.hip[i] && !S.obra[i] : S.vivo[S.dono[i]]))) return false;
     if (!GRUPOS.every(g => { const o = g.map(c => S.obra[c]), m = Math.max(...o); return !m || (m - Math.min(...o) < 2 && g.every(c => S.dono[c] === S.dono[g[0]] && !S.hip[c])); })) return false;
-    if (tabela(S).pote ? !inteiro(S.pote, 0, 1e9) : S.pote !== undefined) return false;
-    if (tabela(S).fecha ? !lista(S.feitas, GRUPOS.length, x => x === 0 || x === 1) || (S.fase !== 'fim' && GRUPOS.some((g, k) => !S.feitas[k] && cidadeToda(S, g))) : S.feitas !== undefined) return false;      // cidade completa já foi paga
+    if (S.op.fim === 'falencia' ? !inteiro(S.faliram, 0, MAX) : S.faliram !== undefined) return false;
+    if (temPote(S) ? !inteiro(S.pote, 0, 1e9) : S.pote !== undefined) return false;
+    if (premio(S) ? !lista(S.feitas, GRUPOS.length, x => x === 0 || x === 1) || (S.fase !== 'fim' && GRUPOS.some((g, k) => !S.feitas[k] && cidadeToda(S, g))) : S.feitas !== undefined) return false;      // cidade completa já foi paga
     if (!S.preso.every((x, i) => !x || (S.vivo[i] && S.pos[i] === T.patio))) return false;
     if (tabela(S).visita ? !lista(S.foi, n, x => x === 0 || x === 1) || S.preso.some((x, i) => x && !S.foi[i]) : S.foi !== undefined) return false;
     if (![S.nl, S.np, S.nd, S.dv].every(x => inteiro(x, 0, 1e9)) || ![0, 1, 2].includes(S.duplas) || typeof S.rep !== 'boolean' || typeof S.ultima !== 'boolean' || !inteiro(S.soma, 0, 12)) return false;
@@ -791,7 +831,8 @@ const com = o => Object.fromEntries(Object.entries(o).map(([k, f]) => [k, (S, ..
 const Motor = {
   TEMA: T, CASAS, get N() { return N; }, MIN, MAX, PECAS, VELHA, GRUPOS, LOJAS, TITULOS, CARTAS, DA_VEZ, ACOES: Object.keys(FAZ).filter(t => !DA_MESA.includes(t)),
   rs, semente, passo, nova, tenta, desfaz, valido, grupoDe, valorHipoteca, valorResgate, valorVenda, tabela, usa, veste, passa, numero: c => numero(CASAS[c], c), PUXA, TAB, lado, nada, VAZIO,
-  ...com({ pode, vivos, grupoTodo, grupoComObra, lojasDe, livre, multiplicador, aluguel, patrimonio, alcance, devendo, devedor, aPagar, criador, esperado, alugueis, alugueisLojas, vezesEmpresa, volta, parada, jogaDados, tiraCarta, restante, trocaVale, custoObras }),
+  FINS, altaPadrao, casasCertas: v => casasCertas(v, TAB), casasDoBanco: () => tabuleiro(TAB).casas.map((c, i) => ({ k: numero(c, i), t: c.t, nome: c.nome, valor: c.valor })).filter(daDinheiro),      // das partidas novas, com os valores de sempre
+  ...com({ pode, vivos, grupoTodo, grupoComObra, lojasDe, livre, multiplicador, aluguel, patrimonio, alcance, devendo, devedor, aPagar, criador, esperado, alugueis, alugueisLojas, vezesEmpresa, volta, parada, temPote, premio, altaDe, jogaDados, tiraCarta, restante, trocaVale, custoObras }),
 };
 poe(1);
 if (typeof module !== 'undefined' && module.exports) module.exports = Motor; else raiz.Motor = Motor;

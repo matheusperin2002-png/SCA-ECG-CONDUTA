@@ -612,7 +612,7 @@ button.t-nome { min-height: 44px; }
   });
 })();
 </script>
-<script>window.DONOS_CONFIG = {"rede": true, "versao": 75, "enderecoPublico": ""};</script>
+<script>window.DONOS_CONFIG = {"rede": true, "versao": 77, "enderecoPublico": ""};</script>
 <script>
 /**
  * @license
@@ -886,18 +886,20 @@ function tabuleiro(k) {
   };
 }
 const enche = (v, com) => { v.splice(0, v.length, ...com); };
-let emUso = 0, naTela = 0;
-function poe(k) {
-  if (k === emUso) return;
-  const b = tabuleiro(k);
-  enche(CASAS, b.casas); enche(T.grupos, b.grupos); enche(GRUPOS, b.porCidade); enche(LOJAS, b.lojas); enche(TITULOS, b.titulos);
+let emUso = 0, comValor = '', naTela = '';
+// v = os valores que o modo criador mudou nas casas que dão ou tiram dinheiro: "34:300,37:0", o número da casa e quanto ela vale ('': os do tabuleiro).
+const valores = v => new Map(v ? v.split(',').map(x => x.split(':').map(Number)) : []);
+function poe(k, v = '') {
+  if (k === emUso && v === comValor) return;
+  const b = tabuleiro(k), m = valores(v);
+  enche(CASAS, v ? b.casas.map((c, i) => m.has(numero(c, i)) ? { ...c, valor: m.get(numero(c, i)) } : c) : b.casas); enche(T.grupos, b.grupos); enche(GRUPOS, b.porCidade); enche(LOJAS, b.lojas); enche(TITULOS, b.titulos);
   N = CASAS.length; T.patio = b.patio; BEIRA = b.beira; PRECOS = b.precos;
   for (const [id, c] of b.vai) CARTAS[id].v = c;
-  emUso = k;
+  emUso = k; comValor = v;
 }
-const usa = S => poe(S.op.tab || 1);
+const usa = S => poe(S.op.tab || 1, S.op.casas);
 // Para a tela: põe o tabuleiro de S e diz se é outro que o da última vez que a tela pediu (o 3D tem de ser refeito).
-function veste(S) { usa(S); const mudou = naTela !== emUso; naTela = emUso; return mudou; }
+function veste(S) { usa(S); const agora = emUso + ' ' + comValor, mudou = naTela !== agora; naTela = agora; return mudou; }
 // As mesmas casas, de um tabuleiro para outro: a que não existe no outro, ou mudou de tipo, sai da lista.
 function passa(v, de, para) {
   if (!Array.isArray(v)) return [];
@@ -941,9 +943,13 @@ const livre = (S, i) => S.saldo[i] - (S.leilao && S.leilao.de === i ? S.leilao.l
 const valorHipoteca = c => CASAS[c].preco / 2;
 const valorResgate = c => Math.ceil(CASAS[c].preco * 55 / 100);
 const valorVenda = c => CASAS[c].casa / 2;
+// A rodada em que o aluguel começa a subir; 0: nunca. S.op.alta só existe se a mesa mudou o de costume, que é subir na regra rápida e não subir na clássica.
+const altaPadrao = regra => regra === 'rapida' ? T.altaDe : 0;
+const altaDe = S => S.op.alta === undefined ? altaPadrao(S.op.regra) : S.op.alta;
 function multiplicador(S, rod = S.rod) {
-  if (S.op.regra !== 'rapida' || rod < T.altaDe) return 1;
-  return 1 + 0.5 * (1 + Math.floor((rod - T.altaDe) / T.altaCada));
+  const de = altaDe(S);
+  if (!de || rod < de) return 1;
+  return 1 + 0.5 * (1 + Math.floor((rod - de) / T.altaCada));
 }
 /* ---------- os valores desta partida ---------- */
 const ALUG = [1, 1.5, 2];                                        // ALUG: aluguel normal, alto e roubado, à escolha de quem liga o modo criador
@@ -952,7 +958,11 @@ const alugueis = (S, c) => S.op.tab || S.op.alug ? CASAS[c].aluguel.map((v, k) =
 const alugueisLojas = S => S.op.alug ? tabela(S).lojas.map(v => redondo(v * ALUG[S.op.alug])) : tabela(S).lojas;
 const vezesEmpresa = S => tabela(S).vezes * ALUG[S.op.alug || 0];
 const volta = S => S.op.volta === undefined ? T.salario : S.op.volta;
-const parada = S => volta(S) * (tabela(S).parada || 1);          // quem para na Partida, e não só passa
+// O modo criador pode mudar três coisas que vêm da tabela: quantas vezes a passagem vale para quem para na Partida, o pote do Feriado e o prêmio da cidade completa.
+const vezesParada = S => S.op.parada || tabela(S).parada || 1;
+const temPote = S => !!tabela(S).pote && S.op.pote !== 0;
+const premio = S => S.op.fecha === undefined ? tabela(S).fecha || 0 : S.op.fecha;
+const parada = S => volta(S) * vezesParada(S);                   // quem para na Partida, e não só passa
 
 // Aluguel da casa c hoje. soma = dados que trouxeram a pessoa (só conta nas empresas).
 function aluguel(S, c, soma = S.soma || 0) {
@@ -994,7 +1004,23 @@ const restante = S => S.op.fim === 'tempo' ? Math.max(0, S.op.minutos * 60000 - 
 const muda = (op, de, para) => ({ ...op, ...(Array.isArray(op.alvo) ? { alvo: op.alvo.map(v => passa(v, de, para)) } : {}), ...(Array.isArray(op.larg) ? { larg: op.larg.map(l => l && typeof l === 'object' ? { ...l, casas: passa(l.casas, de, para) } : null) } : {}) });
 // O que o modo criador deixa ajustar antes da partida. sx = a sorte de cada lugar, em décimos; alvo = as casas marcadas para cada lugar; puxa = as casas de quem não tem nenhuma marcada; mostra = a mesa vê os ajustes; revela = a sorte aparece no fim.
 const PUXA = ['lojas', 'empresas', 'beira', 'dinheiro'];
-const ajustes = (op, n) => {
+const FINS = ['ultimo', 'tempo', 'falencia', 'rodadas'];
+const daDinheiro = c => c.t === 'bonus' || c.t === 'imposto';
+// op.casas, conferida casa a casa: só as que dão ou tiram dinheiro neste tabuleiro, só o que é diferente do valor de sempre, e na ordem.
+function casasCertas(v, tab) {
+  if (typeof v !== 'string' || v.length > 400) return '';
+  const m = new Map(v.split(',').map(x => /^(\d{1,3}):(\d{1,4})$/.exec(x)).filter(Boolean).map(x => [+x[1], +x[2]]));
+  return tabuleiro(tab).casas.map((c, i) => [numero(c, i), c]).filter(([k, c]) => daDinheiro(c) && m.has(k) && m.get(k) <= 2000 && m.get(k) !== c.valor).sort((a, b) => a[0] - b[0]).map(([k]) => k + ':' + m.get(k)).join();
+}
+// O que muda no dinheiro do banco: só entra o que é diferente do de sempre nesta tabela.
+function dinheiros(op, tab) {
+  const t = T.tabelas[tab], casas = casasCertas(op.casas, tab);
+  return {
+    ...(t.parada && inteiro(op.parada, 1, 5) && op.parada !== t.parada ? { parada: op.parada } : {}), ...(t.pote && op.pote === 0 ? { pote: 0 } : {}),
+    ...(t.fecha && inteiro(op.fecha, 0, 2000) && op.fecha !== t.fecha ? { fecha: op.fecha } : {}), ...(casas ? { casas } : {}),
+  };
+}
+const ajustes = (op, n, tab) => {
   const s = Array.from({ length: n }, (_, i) => Array.isArray(op.sx) ? (inteiro(op.sx[i], ...SX) ? op.sx[i] : 10) : Array.isArray(op.sorte) ? NIVEL_SX[op.sorte[i]] || 10 : 10);
   const a = Array.from({ length: n }, (_, i) => Array.isArray(op.alvo) && Array.isArray(op.alvo[i]) && s[i] !== 10 ? [...new Set(op.alvo[i])].filter(c => inteiro(c, 0, N - 1)).sort((x, y) => x - y) : []).map(v => v.length ? v : null);
   // larg = com quanto e com quais imóveis cada lugar começa. Um imóvel vai para uma pessoa só: a primeira da lista que o tiver.
@@ -1006,13 +1032,18 @@ const ajustes = (op, n) => {
   return {
     criador: 2, saldo: inteiro(op.saldo, 100, 20000) ? op.saldo : T.saldo, volta: inteiro(op.volta, 0, 2000) ? op.volta : T.salario,
     alug: inteiro(op.alug, 0, 2) ? op.alug : 0, ritmo: inteiro(op.ritmo, 0, 2) ? op.ritmo : 1,
+    ...dinheiros(op, tab),
     ...(larg.some(Boolean) ? { larg } : {}),
     ...(s.some(x => x !== 10) ? { sx: s, ...(a.some(Boolean) ? { alvo: a } : {}), puxa: Array.isArray(op.puxa) && op.puxa.some(x => PUXA.includes(x)) ? PUXA.filter(x => op.puxa.includes(x)) : PUXA.slice(0, 3) } : {}),
     mostra: op.mostra ? 1 : 0, revela: op.revela === undefined || op.revela ? 1 : 0,
   };
 };
-const ajustesCertos = (o, n) => !o.criador ? ['saldo', 'volta', 'alug', 'ritmo', 'larg', 'sorte', 'sx', 'alvo', 'puxa', 'mostra', 'revela'].every(k => o[k] === undefined)
-  : (o.saldo === undefined || inteiro(o.saldo, 100, 20000)) && (o.volta === undefined || inteiro(o.volta, 0, 2000)) && [o.alug, o.ritmo].every(x => x === undefined || inteiro(x, 0, 2)) && [o.mostra, o.revela].every(x => x === undefined || x === 0 || x === 1)
+const dinheirosCertos = o => { const d = dinheiros(o, o.tab || 1); return ['parada', 'pote', 'fecha', 'casas'].every(k => o[k] === d[k]); };      // forma única: o que nova() não poria ali, não entra
+// Como acaba e quando o aluguel sobe, à escolha da mesa, com ou sem modo criador.
+const fimCerto = o => FINS.includes(o.fim) && (o.fim === 'falencia' ? inteiro(o.falidos, 1, MAX - 1) : o.falidos === undefined) && (o.fim === 'rodadas' ? inteiro(o.rodadas, 5, 200) : o.rodadas === undefined);
+const altaCerta = o => o.alta === undefined || (o.alta === 0 || inteiro(o.alta, 2, 100)) && o.alta !== altaPadrao(o.regra);
+const ajustesCertos = (o, n) => !o.criador ? ['saldo', 'volta', 'alug', 'ritmo', 'larg', 'sorte', 'sx', 'alvo', 'puxa', 'mostra', 'revela', 'parada', 'pote', 'fecha', 'casas'].every(k => o[k] === undefined)
+  : dinheirosCertos(o) && (o.saldo === undefined || inteiro(o.saldo, 100, 20000)) && (o.volta === undefined || inteiro(o.volta, 0, 2000)) && [o.alug, o.ritmo].every(x => x === undefined || inteiro(x, 0, 2)) && [o.mostra, o.revela].every(x => x === undefined || x === 0 || x === 1)
     && (o.larg === undefined || lista(o.larg, n, l => l === null || !!l && (l.rs === undefined || inteiro(l.rs, 0, 20000)) && Array.isArray(l.casas) && l.casas.every(c => TITULOS.includes(c))))
     && !(o.sorte && o.sx) && (o.alvo === undefined || !!o.sx && lista(o.alvo, n, v => v === null || Array.isArray(v) && v.length > 0 && v.length <= N && v.every((c, k) => inteiro(c, 0, N - 1) && (!k || c > v[k - 1])))) && (o.sorte === undefined && o.sx === undefined ? o.puxa === undefined : (o.sx === undefined || lista(o.sx, n, x => inteiro(x, ...SX))) && (o.sorte === undefined || lista(o.sorte, n, x => inteiro(x, 0, 3))) && Array.isArray(o.puxa) && o.puxa.length > 0 && o.puxa.every(x => PUXA.includes(x)));
 /* A sorte (modo criador), um número por lugar: 1,0 é a de sempre. S.op.sx guarda em décimos, de 5 a 50. Em todo sorteio, uma coisa boa pesa o número da sorte, uma ruim pesa 1 dividido por ele,
@@ -1027,13 +1058,13 @@ const SX = [5, 50];
 const sx = (S, i) => S.op.sx ? S.op.sx[i] : 10;
 const pesa = (s, b) => b > 0 ? s * s : b < 0 ? 100 : 10 * s;
 function sorteiaPeso(S, peso) { let r = sorteia(S, peso.reduce((v, p) => v + p, 0)), k = 0; while (r >= peso[k]) r -= peso[k++]; return k; }
-const puxada = (S, c) => { const k = CASAS[c], p = S.op.puxa; return k.t === 'loja' ? p.includes('lojas') : k.t === 'empresa' ? p.includes('empresas') : c === BEIRA ? p.includes('beira') : k.t === 'bonus' && p.includes('dinheiro'); };
+const puxada = (S, c) => { const k = CASAS[c], p = S.op.puxa; return k.t === 'loja' ? p.includes('lojas') : k.t === 'empresa' ? p.includes('empresas') : c === BEIRA ? p.includes('beira') : k.t === 'bonus' && k.valor > 0 && p.includes('dinheiro'); };
 const marcada = (S, i, c) => S.op.alvo && S.op.alvo[i] ? S.op.alvo[i].includes(c) : puxada(S, c);
 function casaBoa(S, i, c) {
   const g = grupoDe(c), d = S.dono[c], t = CASAS[c].t;
   if (g && (d === i ? grupoTodo(S, c) && !g.some(k => S.hip[k]) && g.some(k => S.obra[k] < 5) : d < 0 && g.some(k => S.dono[k] === i))) return 1;
   if (marcada(S, i, c)) return !CASAS[c].preco || d < 0 ? 1 : d === i ? (S.op.alvo && S.op.alvo[i] ? 1 : 0) : S.hip[c] ? 0 : -1;
-  return t === 'bonus' || (t === 'descanso' && S.pote > 0) || (t === 'partida' && tabela(S).parada) ? 1 : t === 'imposto' || (t === 'blitz' && !soVisita(S, i)) ? -1 : 0;
+  return (t === 'bonus' && CASAS[c].valor > 0) || (t === 'descanso' && S.pote > 0) || (t === 'partida' && vezesParada(S) > 1) ? 1 : (t === 'imposto' && CASAS[c].valor > 0) || (t === 'blitz' && !soVisita(S, i)) ? -1 : 0;
 }
 function jogaDados(S, i) {
   const s = sx(S, i);
@@ -1083,7 +1114,7 @@ function dadosPorNivel(S, i) {
   return d;
 }
 
-// o = {eq:[{nome, cor, peca, tipo}], semente, op:{regra, fim, minutos, nivel, juntos}, agora}
+// o = {eq:[{nome, cor, peca, tipo, nivel (só da máquina, se for outro que o da mesa)}], semente, op:{regra, fim, minutos, falidos, rodadas, alta, nivel, juntos}, agora}
 function nova(o) {
   const n = o.eq.length;
   if (!inteiro(n, MIN, MAX)) throw new Error('De 2 a 10 participantes.');
@@ -1093,16 +1124,19 @@ function nova(o) {
   const veio = antes.tab !== undefined && tem(T.tabelas, antes.tab) ? antes.tab : antes.criador === 1 || antes.criador === 2 ? 1 : tab;
   const op = {
     regra: o.op && o.op.regra === 'rapida' ? 'rapida' : 'classica',
-    fim: o.op && o.op.fim === 'tempo' ? 'tempo' : 'ultimo',
+    fim: FINS.includes(antes.fim) ? antes.fim : 'ultimo',
     minutos: o.op && inteiro(o.op.minutos, 5, 600) ? o.op.minutos : 60,
     nivel: o.op && inteiro(o.op.nivel, 0, 2) ? o.op.nivel : 1,
     juntos: !!(o.op && o.op.juntos), ...(tab > 1 ? { tab } : {}), ...(tab > 3 ? { pix: 1 } : {}),      // pix: quem deve a outra pessoa toca em Pagar
-    ...(antes.criador ? ajustes(veio === tab ? antes : muda(antes, veio, tab), n) : {}),             // sem ele, a partida é igual à de sempre, até na forma
+    ...(antes.fim === 'falencia' ? { falidos: inteiro(antes.falidos, 1, MAX - 1) ? antes.falidos : 1 } : antes.fim === 'rodadas' ? { rodadas: inteiro(antes.rodadas, 5, 200) ? antes.rodadas : 40 } : {}),
+    ...((antes.alta === 0 || inteiro(antes.alta, 2, 100)) && antes.alta !== altaPadrao(antes.regra) ? { alta: antes.alta } : {}),
+    ...(antes.criador ? ajustes(veio === tab ? antes : muda(antes, veio, tab), n, tab) : {}),             // sem ele, a partida é igual à de sempre, até na forma
   };
+  poe(tab, op.casas);
   const zeros = () => Array(n).fill(0);
   const S = {
     f: 1, v: 1, semente: String(o.semente), rnd: semente(o.semente), op,
-    eq: o.eq.map(e => ({ nome: String(e.nome), cor: e.cor, peca: e.peca, tipo: e.tipo === 'maquina' ? 'maquina' : 'gente' })),
+    eq: o.eq.map(e => ({ nome: String(e.nome), cor: e.cor, peca: e.peca, tipo: e.tipo === 'maquina' ? 'maquina' : 'gente', ...(e.tipo === 'maquina' && inteiro(e.nivel, 0, 2) && e.nivel !== op.nivel ? { nivel: e.nivel } : {}) })),
     saldo: Array(n).fill(op.saldo || T.saldo), pos: zeros(), preso: zeros(), passes: zeros(), vivo: Array(n).fill(true), saiu: [],
     dono: Array(N).fill(-1), obra: Array(N).fill(0), hip: Array(N).fill(0),
     monte: [], mi: 0, ini: 0, rod: 1, tn: 1, vez: 0, rep: false, duplas: 0, tk: 1, fase: 'rolar', dados: null, soma: 0,
@@ -1118,9 +1152,10 @@ function nova(o) {
     // os que o modo criador já deu contam nos 2
     for (let k = 0; k < 2; k++) for (let i = 0; i < n && m.length; i++) { if (op.larg && op.larg[i] && op.larg[i].casas.length > k) continue; const c = tiraImovel(S, i, m); S.dono[c] = i; ev(S, { t: 'ganhou', q: i, c }); }
   }
-  if (tabela(S).pote) S.pote = 0;
+  if (op.fim === 'falencia') S.faliram = 0;
+  if (temPote(S)) S.pote = 0;
   if (tabela(S).visita) S.foi = zeros();                         // quem já foi mandado ao Pátio nesta partida
-  if (tabela(S).fecha) S.feitas = GRUPOS.map(g => cidadeToda(S, g) ? 1 : 0);      // a que já larga completa não paga
+  if (premio(S)) S.feitas = GRUPOS.map(g => cidadeToda(S, g) ? 1 : 0);      // a que já larga completa não paga
   if (op.criador) ev(S, { t: 'modoCriador' });
   ev(S, { t: 'vez', q: S.vez, rod: 1 });
   return S;
@@ -1167,15 +1202,18 @@ function segue(S) {
   proxima(S);
 }
 
+// A rodada em curso passa a ser a última: todos jogam o mesmo número de vezes, e vence o maior patrimônio.
+function ultimaRodada(S) { if (!S.ultima) { S.ultima = true; ev(S, { t: 'ultima' }); } }
 function proxima(S) {
   let i = S.vez, virou = false;
   const n = quantos(S);
   S.rep = false; S.duplas = 0; S.carta = null;
   do { i = (i + 1) % n; if (i === S.ini) virou = true; } while (!S.vivo[i]);
   if (virou) {
-    if (S.ultima) return acaba(S, 'tempo');
+    if (S.ultima) return acaba(S, S.op.fim);
     const antes = multiplicador(S);
     S.rod++;
+    if (S.op.fim === 'rodadas' && S.rod >= S.op.rodadas) ultimaRodada(S);
     if (multiplicador(S) > antes) ev(S, { t: 'alta', m: multiplicador(S) });
   }
   S.vez = i;
@@ -1197,13 +1235,13 @@ function acaba(S, motivo) {
 }
 
 // em = 1: parou na Partida, e recebeu por isso mais do que quem só passa.
-function salario(S, i, parou) { const v = parou ? parada(S) : volta(S); S.saldo[i] += v; S.est.vol[i]++; ev(S, { t: 'salario', q: i, v, ...(parou && tabela(S).parada ? { em: 1 } : {}) }); }
+function salario(S, i, parou) { const v = parou ? parada(S) : volta(S); S.saldo[i] += v; S.est.vol[i]++; ev(S, { t: 'salario', q: i, v, ...(parou && vezesParada(S) > 1 ? { em: 1 } : {}) }); }
 // Quem acabou de completar uma cidade recebe do banco, uma vez por cidade em toda a partida. Vem logo depois do acontecimento que trouxe o imóvel, e antes de a mesa seguir: o dinheiro já ajuda numa dívida.
 function completa(S) {
   if (!S.feitas) return;
   GRUPOS.forEach((g, k) => {
     if (S.feitas[k] || !cidadeToda(S, g)) return;
-    const q = S.dono[g[0]], v = tabela(S).fecha;
+    const q = S.dono[g[0]], v = premio(S);
     S.feitas[k] = 1; S.saldo[q] += v; ev(S, { t: 'ganha', q, v, por: 'cidade', g: k });
   });
 }
@@ -1246,9 +1284,9 @@ function chega(S) {
     ev(S, { t: 'carta', q: i, id: S.carta });
     return decide(S, 'carta');
   }
-  if (k.t === 'imposto') deve(S, i, -1, k.valor, 'imposto', c);
+  if (k.t === 'imposto' && k.valor) deve(S, i, -1, k.valor, 'imposto', c);
   // c diz qual das duas casas que dão dinheiro. Nas partidas do tabuleiro de 60, o acontecimento fica como era
-  if (k.t === 'bonus') { S.saldo[i] += k.valor; ev(S, { t: 'ganha', q: i, v: k.valor, por: 'bonus', ...(tabela(S).tabuleiro ? { c } : {}) }); }
+  if (k.t === 'bonus' && k.valor) { S.saldo[i] += k.valor; ev(S, { t: 'ganha', q: i, v: k.valor, por: 'bonus', ...(tabela(S).tabuleiro ? { c } : {}) }); }
   if (k.t === 'descanso' && S.pote) { const v = S.pote; S.pote = 0; S.saldo[i] += v; ev(S, { t: 'ganha', q: i, v, por: 'feriado' }); }
   if (k.t === 'blitz') prende(S, i);
   segue(S);
@@ -1275,7 +1313,7 @@ function confereLeilao(S) {
 
 // i sai da partida. para = com quem fica tudo (-1: banco). porque = 1 se a pessoa quis sair.
 function quebra(S, i, para, porque = 0) {
-  const levou = [];
+  const levou = [], faliu = !porque || devendo(S, i);              // quem só quis ir embora, sem dever, não conta como falência
   for (const c of TITULOS) if (S.dono[c] === i) {
     if (S.obra[c]) { S.saldo[i] += S.obra[c] * valorVenda(c); S.obra[c] = 0; }
     if (para >= 0) { S.dono[c] = para; levou.push(c); } else { S.dono[c] = -1; S.hip[c] = 0; }
@@ -1295,6 +1333,7 @@ function quebra(S, i, para, porque = 0) {
   }
   if (vivos(S) < 2) return acaba(S, 'ultimo');
   if (!S.eq.some((e, k) => S.vivo[k] && (e.tipo === 'gente' || e.era === 'gente'))) return acaba(S, 'maquinas');
+  if (S.op.fim === 'falencia' && faliu && ++S.faliram >= S.op.falidos) ultimaRodada(S);
   completa(S);                                                   // só se a partida continua: no fim, o prêmio não muda nada e atrasaria o resultado
   if (l) return confereLeilao(S);
   if (comConta(S) || i === S.vez) segue(S);
@@ -1585,8 +1624,8 @@ const evento = n => e => {
 };
 // Confere com o tabuleiro da própria mesa, e deixa em uso o que estava: uma mesa que chega pela rede não mexe na que está na tela.
 function valido(S) {
-  const estava = emUso;
-  try { return !!(S && S.op) && tabelaCerta(S.op.tab) && (usa(S), formaCerta(S)); } catch { return false; } finally { poe(estava); }
+  const estava = [emUso, comValor];
+  try { return !!(S && S.op) && tabelaCerta(S.op.tab) && (S.op.casas === undefined || !!S.op.casas && S.op.casas === casasCertas(S.op.casas, S.op.tab || 1)) && (usa(S), formaCerta(S)); } catch { return false; } finally { poe(...estava); }
 }
 const tabelaCerta = t => t === undefined || (Number.isInteger(t) && t > 1 && tem(T.tabelas, t));
 function formaCerta(S) {
@@ -1594,16 +1633,17 @@ function formaCerta(S) {
     if (!S || typeof S !== 'object' || S.f !== 1 || !inteiro(S.v, 1, 1e9) || !Array.isArray(S.eq) || !inteiro(S.eq.length, MIN, MAX)) return false;
     const n = S.eq.length;
     const lugar = i => inteiro(i, 0, n - 1);
-    if (!S.eq.every(e => e && typeof e.nome === 'string' && e.nome.length <= 40 && (e.tipo === 'gente' || e.tipo === 'maquina') && inteiro(e.cor, 0, PECAS - 1) && inteiro(e.peca, 0, PECAS - 1))) return false;
-    if (!S.op || !['classica', 'rapida'].includes(S.op.regra) || !['ultimo', 'tempo'].includes(S.op.fim) || !inteiro(S.op.minutos, 5, 600) || !inteiro(S.op.nivel, 0, 2)) return false;
+    if (!S.eq.every(e => e && typeof e.nome === 'string' && e.nome.length <= 40 && (e.tipo === 'gente' || e.tipo === 'maquina') && inteiro(e.cor, 0, PECAS - 1) && inteiro(e.peca, 0, PECAS - 1) && (e.nivel === undefined || inteiro(e.nivel, 0, 2)))) return false;
+    if (!S.op || !['classica', 'rapida'].includes(S.op.regra) || !fimCerto(S.op) || !altaCerta(S.op) || !inteiro(S.op.minutos, 5, 600) || !inteiro(S.op.nivel, 0, 2)) return false;
     if (![undefined, 1].includes(S.op.pix) || ![undefined, 1, 2].includes(S.op.criador) || !tabelaCerta(S.op.tab) || !ajustesCertos(S.op, n)) return false;
     if (S.cria !== undefined && !(S.op.criador === 1 && Array.isArray(S.cria) && S.cria.length <= MAX_CRIA && inteiro(S.cn, 0, 1e9) && S.cria.every(e => e && ['criaRs', 'criaCasa'].includes(e.t) && lugar(e.q) && inteiro(e.rod, 1, 1e6) && inteiro(e.k, 1, 1e9) && inteiro(e.para, e.t === 'criaRs' ? 0 : -1, n - 1) && inteiro(e.v, 0, 1e9) && evento(n)(e)))) return false;
     if (!lista(S.saldo, n, x => inteiro(x, 0, 1e9)) || !lista(S.pos, n, x => inteiro(x, 0, N - 1)) || !lista(S.preso, n, x => inteiro(x, 0, 3)) || !lista(S.passes, n, x => inteiro(x, 0, 999)) || !lista(S.vivo, n, x => typeof x === 'boolean')) return false;
     if (!lista(S.dono, N, x => inteiro(x, -1, n - 1)) || !lista(S.obra, N, x => inteiro(x, 0, 5)) || !lista(S.hip, N, x => x === 0 || x === 1)) return false;
     if (!CASAS.every((c, i) => (c.preco || S.dono[i] === -1) && (c.t === 'cidade' || !S.obra[i]) && (S.dono[i] < 0 ? !S.hip[i] && !S.obra[i] : S.vivo[S.dono[i]]))) return false;
     if (!GRUPOS.every(g => { const o = g.map(c => S.obra[c]), m = Math.max(...o); return !m || (m - Math.min(...o) < 2 && g.every(c => S.dono[c] === S.dono[g[0]] && !S.hip[c])); })) return false;
-    if (tabela(S).pote ? !inteiro(S.pote, 0, 1e9) : S.pote !== undefined) return false;
-    if (tabela(S).fecha ? !lista(S.feitas, GRUPOS.length, x => x === 0 || x === 1) || (S.fase !== 'fim' && GRUPOS.some((g, k) => !S.feitas[k] && cidadeToda(S, g))) : S.feitas !== undefined) return false;      // cidade completa já foi paga
+    if (S.op.fim === 'falencia' ? !inteiro(S.faliram, 0, MAX) : S.faliram !== undefined) return false;
+    if (temPote(S) ? !inteiro(S.pote, 0, 1e9) : S.pote !== undefined) return false;
+    if (premio(S) ? !lista(S.feitas, GRUPOS.length, x => x === 0 || x === 1) || (S.fase !== 'fim' && GRUPOS.some((g, k) => !S.feitas[k] && cidadeToda(S, g))) : S.feitas !== undefined) return false;      // cidade completa já foi paga
     if (!S.preso.every((x, i) => !x || (S.vivo[i] && S.pos[i] === T.patio))) return false;
     if (tabela(S).visita ? !lista(S.foi, n, x => x === 0 || x === 1) || S.preso.some((x, i) => x && !S.foi[i]) : S.foi !== undefined) return false;
     if (![S.nl, S.np, S.nd, S.dv].every(x => inteiro(x, 0, 1e9)) || ![0, 1, 2].includes(S.duplas) || typeof S.rep !== 'boolean' || typeof S.ultima !== 'boolean' || !inteiro(S.soma, 0, 12)) return false;
@@ -1639,7 +1679,8 @@ const com = o => Object.fromEntries(Object.entries(o).map(([k, f]) => [k, (S, ..
 const Motor = {
   TEMA: T, CASAS, get N() { return N; }, MIN, MAX, PECAS, VELHA, GRUPOS, LOJAS, TITULOS, CARTAS, DA_VEZ, ACOES: Object.keys(FAZ).filter(t => !DA_MESA.includes(t)),
   rs, semente, passo, nova, tenta, desfaz, valido, grupoDe, valorHipoteca, valorResgate, valorVenda, tabela, usa, veste, passa, numero: c => numero(CASAS[c], c), PUXA, TAB, lado, nada, VAZIO,
-  ...com({ pode, vivos, grupoTodo, grupoComObra, lojasDe, livre, multiplicador, aluguel, patrimonio, alcance, devendo, devedor, aPagar, criador, esperado, alugueis, alugueisLojas, vezesEmpresa, volta, parada, jogaDados, tiraCarta, restante, trocaVale, custoObras }),
+  FINS, altaPadrao, casasCertas: v => casasCertas(v, TAB), casasDoBanco: () => tabuleiro(TAB).casas.map((c, i) => ({ k: numero(c, i), t: c.t, nome: c.nome, valor: c.valor })).filter(daDinheiro),      // das partidas novas, com os valores de sempre
+  ...com({ pode, vivos, grupoTodo, grupoComObra, lojasDe, livre, multiplicador, aluguel, patrimonio, alcance, devendo, devedor, aPagar, criador, esperado, alugueis, alugueisLojas, vezesEmpresa, volta, parada, temPote, premio, altaDe, jogaDados, tiraCarta, restante, trocaVale, custoObras }),
 };
 poe(1);
 if (typeof module !== 'undefined' && module.exports) module.exports = Motor; else raiz.Motor = Motor;
@@ -2224,21 +2265,21 @@ const Sala = {
   ajustes(aj, chaves) {
     const casas = v => Array.isArray(v) ? v : [];                // o motor confere uma a uma, pelo tabuleiro da partida nova
     const a = Sala.ajHoje(aj), g = k => (a.gente && Object.prototype.hasOwnProperty.call(a.gente, k) && a.gente[k]) || {};
-    return { criador: true, tab: a.tab, saldo: a.saldo, volta: a.volta, alug: a.alug, ritmo: a.ritmo, mostra: a.mostra, revela: a.revela, sx: chaves.map(k => g(k).sx || 10), alvo: chaves.map(k => casas(g(k).alvo)), larg: chaves.map(k => ({ rs: g(k).rs, casas: casas(g(k).casas) })) };
+    return { criador: true, tab: a.tab, saldo: a.saldo, volta: a.volta, alug: a.alug, ritmo: a.ritmo, parada: a.parada, pote: a.pote, fecha: a.fecha, casas: a.casas, mostra: a.mostra, revela: a.revela, sx: chaves.map(k => g(k).sx || 10), alvo: chaves.map(k => casas(g(k).alvo)), larg: chaves.map(k => ({ rs: g(k).rs, casas: casas(g(k).casas) })) };
   },
 
   comeca(P, semente, agora) {
     const nomes = P.gente.map(g => g.nome);
     const todos = nomes.concat(Sala.nomesDeMaquina(nomes, P.maquinas));
     const pc = Sala.pecas(P.gente, todos.length);
-    const eq = todos.map((nome, i) => ({ nome, cor: pc[i], peca: pc[i], tipo: i < nomes.length ? 'gente' : 'maquina' }));
+    const eq = todos.map((nome, i) => ({ nome, cor: pc[i], peca: pc[i], tipo: i < nomes.length ? 'gente' : 'maquina', ...(i < nomes.length ? {} : { nivel: (P.op.niveis || [])[i - nomes.length] }) }));
     const S = M.nova({ eq, op: { ...P.op, juntos: false, ...(P.op.criador ? Sala.ajustes(P.op.aj, Sala.chaves(P)) : {}) }, semente, agora });
     return { ...P, g: P.g + 1, gente: P.gente.map(g => ({ id: g.id, nome: g.nome, pc: g.pc })), recusas: {}, tentativas: {}, tirados: {}, assentos: P.gente.map(g => g.id).concat(Array(P.maquinas).fill(null)), S };
   },
 
   // Mesmos participantes, partida nova. Quem tinha virado máquina por ter saído volta a ser gente.
   deNovo(P, semente, agora) {
-    const eq = P.S.eq.map(e => ({ nome: e.nome, cor: e.cor, peca: e.peca, tipo: e.era || e.tipo }));
+    const eq = P.S.eq.map(e => ({ nome: e.nome, cor: e.cor, peca: e.peca, tipo: e.era || e.tipo, nivel: e.nivel }));
     const S = M.nova({ eq, op: { ...P.op, ...P.S.op, juntos: false }, semente, agora });      // a mesma mesa, com os mesmos ajustes
     return { ...P, g: P.g + 1, S };
   },
@@ -2315,7 +2356,9 @@ const Sala = {
       if (!Array.isArray(X.gente) || !X.gente.length || X.gente.length > MAX || !X.gente.every(g => g && ID.test(g.id) && typeof g.nome === 'string' && g.nome && g.nome.length <= 40 && (g.pc === undefined || int(g.pc, -1, PECAS - 1))) || X.gente[0].id !== X.h) return false;
       if (new Set(X.gente.map(g => g.id)).size !== X.gente.length || !int(X.maquinas, 0, MAX)) return false;
       const op = X.op;
-      if (!op || !['classica', 'rapida'].includes(op.regra) || !['ultimo', 'tempo'].includes(op.fim) || !int(op.minutos, 5, 600) || !int(op.nivel, 0, 2) || ![undefined, true, false].includes(op.criador)) return false;
+      if (!op || !['classica', 'rapida'].includes(op.regra) || !M.FINS.includes(op.fim) || !int(op.minutos, 5, 600) || !int(op.nivel, 0, 2) || ![undefined, true, false].includes(op.criador)) return false;
+      if (!(op.falidos === undefined || int(op.falidos, 1, MAX - 1)) || !(op.rodadas === undefined || int(op.rodadas, 5, 200)) || !(op.alta === undefined || op.alta === 0 || int(op.alta, 2, 100))) return false;
+      if (!(op.niveis === undefined || Array.isArray(op.niveis) && op.niveis.length <= MAX && op.niveis.every(x => x === null || int(x, 0, 2)))) return false;
       if (op.aj !== undefined && !(op.aj && typeof op.aj === 'object' && JSON.stringify(op.aj).length < 6000)) return false;
       const caixa = o => !!o && typeof o === 'object' && !Array.isArray(o);
       if (![X.recusas, X.tentativas, X.tirados, X.feito].every(caixa)) return false;
@@ -2977,6 +3020,7 @@ const mede = () => { N = TEMA.casas.length; [K, LC] = Arte.porLado(); };
 const FUNDO_TELA = Arte.PAPEL.fundo;
 
 const mola = t => t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
+const andada = (t, n) => { if (raiz.Emocao) return raiz.Emocao.passo(t, n); const i = Math.min(n - 1, Math.floor(t * n)), u = t >= 1 ? 1 : t * n - i; return { i, u: mola(u), h: Math.sin(Math.PI * u) }; };      // com emocao.js, a peça anda com peso
 const agoraMs = () => raiz.performance && performance.now ? performance.now() : Date.now();
 
 // Ponto do tabuleiro. f = casa (pode ser quebrada, entre duas), d = distância da borda de fora (0 a 2; negativa = fora do tabuleiro).
@@ -3462,6 +3506,7 @@ function cria3d(el, o) {
   // onde há obra, a faixa fica lisa: o símbolo da casa não aparece picado entre as casinhas
   const lisa = new T.PlaneGeometry(.965, .45); lisa.rotateX(-Math.PI / 2);
   const tampas = new T.InstancedMesh(lisa, new T.MeshBasicMaterial({ polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), cidades), tom = new T.Color();
+  for (let i = 0; i < cidades; i++) tampas.setColorAt(i, tom);      // a cor de todas já no primeiro desenho: criada depois, o Safari recusa desenhar as tampas
   for (const m of [casinhas, hoteis, tampas]) { m.frustumCulled = false; m.count = 0; cena.add(m); }
   const mx = new T.Matrix4(), qt = new T.Quaternion(), eixo = new T.Vector3(0, 1, 0), vp = new T.Vector3(), ve = new T.Vector3();
   function obras(V) {
@@ -3506,6 +3551,7 @@ function cria3d(el, o) {
   }
 
   let V = null, nasce = null;
+  const acesas = [];
   const andando = new Set();
   let parado = false, morto = false, quadro = 0, larg = 1, alt = 1, maior = 1, girou = 0, pulsando = false;
   const vista = criaVista({ quieto: o.quieto, suja: () => suja(), aoMudar: o.aoMudar, toca: c => { if (o.aoTocar) o.aoTocar(c); }, tocaBola: () => !!o.aoTocarBola && o.aoTocarBola() === true });
@@ -3586,17 +3632,18 @@ function cria3d(el, o) {
       andando.add(q); g.visible = true;
       const k0 = g.scale.x, x0 = g.position.x, z0 = g.position.z;
       const vai = vista.podeSeguir(); if (vai) vista.segue(de);
+      const alto = Math.min(.5, .5 * ms / n / 260);                // andada comprida é rápida: o pulo fica mais baixo
       await anima(ms, t => {
-        const e = t * n, i = Math.min(n - 1, Math.floor(e)), u = t >= 1 ? 1 : e - i;
-        const f = de + sinal * (i + mola(u));
+        const { i, u, h } = andada(t, n), f = de + sinal * (i + u);      // sai com peso, corre no meio e freia nas últimas casas
         let [x, z] = ponto(f, .8);
-        if (i === 0 && u < 1) { x = x0 + (x - x0) * mola(u); z = z0 + (z - z0) * mola(u); }
-        g.position.set(x, Math.sin(Math.PI * u) * .55, z);
+        if (i === 0 && u < 1) { x = x0 + (x - x0) * u; z = z0 + (z - z0) * u; }
+        g.position.set(x, h * alto, z);
         const s = centro(f)[0]; g.rotation.y = -s * Math.PI / 2 + Math.PI - frente;
         g.scale.setScalar(k0 + (1.5 * maior - k0) * Math.min(1, t * 6));
         if (vai && vista.modo === 'segue' && !vista.tocando) vista.foco(f);
       });
       andando.delete(q); if (V === W) V.pos[q] = para; arruma(); suja();      // a mesa pode ter mudado no meio
+      const s0 = g.scale.x; anima(ms ? 170 : 0, t => { if (!andando.has(q)) g.scale.y = s0 * (1 - .07 * Math.sin(Math.PI * t)); });      // assenta no tabuleiro
     },
     async pula(q, para, ms) {
       if (!V || morto) return;
@@ -3608,6 +3655,10 @@ function cria3d(el, o) {
     },
     async cresce(c) { if (!V || morto) return; await anima(600, t => { nasce = t >= 1 ? null : { c, k: Math.max(.05, 1.15 * Math.sin(Math.min(1, t * 1.1) * Math.PI / 1.72)) }; obras(V); }); nasce = null; if (V) obras(V); },
     brilha(c) { if (c === null || c < 0) { luz.visible = false; suja(); return; } const [s] = centro(c), [x, z] = ponto(c, 1); luz.geometry = c % K ? gCasa : gCanto; luz.scale.x = c % K ? LC : 1; luz.position.set(x, .008, z); luz.rotation.set(-Math.PI / 2, 0, -s * Math.PI / 2); luz.visible = true; suja(); },
+    acende(v) {                                                  // [{ c, cor }]: as casas do perigo e da ajuda, até a peça pousar
+      v.forEach((x, i) => { const p = acesas[i] || (acesas[i] = new T.Mesh(gCasa, new T.MeshBasicMaterial({ transparent: true, opacity: .42, depthWrite: false }))), [s] = centro(x.c), [a, b] = ponto(x.c, 1); if (!p.parent) cena.add(p); p.geometry = x.c % K ? gCasa : gCanto; p.scale.x = x.c % K ? LC : 1; p.position.set(a, .007, b); p.rotation.set(-Math.PI / 2, 0, -s * Math.PI / 2); p.material.color.set(x.cor); });
+      acesas.forEach((p, i) => { p.visible = i < v.length; }); suja();
+    },
     pulsa(b) { if (pulsando === !!b) return; pulsando = !!b; if (!b) { bola.scale.set(1, .42, 1); aro.scale.set(1, 1, 1); } suja(); },      // a bolinha bate quando é a hora de jogar os dados
     ...controles(vista),
     redesenha() { [0, 1, 2, 3].forEach(s => { const c = faixas[s].image, x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height); Arte.desenhaLado(x, s, grande); faixas[s].needsUpdate = true; }); const x = miolo.image.getContext('2d'); Arte.desenhaMiolo(x, ladoMiolo, true); miolo.needsUpdate = true; for (const [t, f] of [[texPlaca, pintaPlaca], [texCarta, pintaCarta], [texBola, pintaBola]]) { f(t.image.getContext('2d')); t.needsUpdate = true; } suja(); },
@@ -3647,6 +3698,7 @@ function criaPlana(el, o) {
     x.save(); x.scale(4 / 256, 4 / 256); x.fillStyle = papel; x.fillRect(-5120, -5120, 10240, 10240); x.restore();
   }
   const voo = new Map();
+  let acesas = [];
   function desenha() {
     if (!x || morto || !V || parado) return;
     if (!base) pinta();
@@ -3663,6 +3715,7 @@ function criaPlana(el, o) {
       if (V.hip[k]) em(k, 1, () => { x.scale(LC, 1); x.fillStyle = 'rgba(70,78,88,.72)'; x.fillRect(-.5, -1, 1, 2); x.rotate(-1.2); x.fillStyle = '#fff'; x.fillRect(-.72, -.15, 1.44, .3); x.fillStyle = '#15202B'; x.font = `800 .21px ${Arte.FONTE}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('Hipotecada', 0, .01); });
       if (V.dono[k] >= 0) em(k, -.5, () => { x.scale(LC, 1); const p = V.eq[V.dono[k]].peca; x.fillStyle = '#fff'; x.fillRect(-.46, -.24, .92, .48); x.fillStyle = Arte.PECAS[p].cor; x.fillRect(-.42, -.2, .84, .4); icone(p, 0, 0, .34); });
       if (V.obra[k]) em(k, 1.77, () => { x.scale(LC, 1); const n = V.obra[k]; x.fillStyle = Arte.corDaCasa(k); x.fillRect(-.485, -.226, .97, .45); if (n === 5) { x.fillStyle = '#C62828'; x.fillRect(-.3, -.14, .6, .28); x.strokeStyle = '#fff'; x.lineWidth = .03; x.strokeRect(-.3, -.14, .6, .28); } else for (let i = 0; i < n; i++) { const a = (i - (n - 1) / 2) * .225; x.fillStyle = '#fff'; x.fillRect(a - .1, -.11, .2, .24); x.fillStyle = '#D9622B'; x.fillRect(a - .08, -.09, .16, .2); } });
+      const ac = acesas.find(y => y.c === k); if (ac) em(k, 1, () => { x.globalAlpha = .42; x.fillStyle = ac.cor; const w = k % K ? .5 * LC : 1; x.fillRect(-w, -1, 2 * w, 2); x.globalAlpha = 1; });
       if (luz === k) em(k, 1, () => { x.fillStyle = 'rgba(255,196,0,.35)'; const w = k % K ? .5 * LC : 1; x.fillRect(-w, -1, 2 * w, 2); });
     }
     if (V.pote !== undefined && casaDoPote() >= 0) em(casaDoPote(), -.5, () => { x.translate(-.96, -.24); x.scale(1.92 / 512, .48 / 128); Arte.desenhaPote(x, 512, 128, V.pote); });
@@ -3691,10 +3744,11 @@ function criaPlana(el, o) {
   const m = {
     modo: 'plano',
     mostra(W) { if (W.dono.length !== N) return; const p = !V; V = W; if (p) vista.foco(V.pos[V.vez] || 0, true); desenha(); },
-    async anda(q, de, para, passos, ms) { if (!V) return; const W = V, vai = vista.podeSeguir(), n = Math.abs(passos), s = passos < 0 ? -1 : 1; if (vai) vista.segue(de); await anima(ms, t => { const e = t * n, i = Math.min(n - 1, Math.floor(e)), f = de + s * (i + mola(t >= 1 ? 1 : e - i)); voo.set(q, ponto(f, .8)); if (vai && vista.modo === 'segue' && !vista.tocando) vista.foco(f); }); voo.delete(q); if (V === W) V.pos[q] = para; desenha(); },
+    async anda(q, de, para, passos, ms) { if (!V) return; const W = V, vai = vista.podeSeguir(), n = Math.abs(passos), s = passos < 0 ? -1 : 1; if (vai) vista.segue(de); await anima(ms, t => { const { i, u } = andada(t, n), f = de + s * (i + u); voo.set(q, ponto(f, .8)); if (vai && vista.modo === 'segue' && !vista.tocando) vista.foco(f); }); voo.delete(q); if (V === W) V.pos[q] = para; desenha(); },
     async pula(q, para, ms) { if (!V) return; const W = V, [a, b] = ponto(V.pos[q], 1), [u, v] = ponto(para, 1); if (vista.podeSeguir()) vista.segue(para); await anima(ms, t => { const e = mola(t); voo.set(q, [a + (u - a) * e, b + (v - b) * e]); }); voo.delete(q); if (V === W) V.pos[q] = para; desenha(); },
     async cresce() { desenha(); },
     brilha(k) { luz = k === null ? -1 : k; desenha(); },
+    acende(v) { acesas = v; desenha(); },
     pulsa(b) { if (pulsando === !!b) return; pulsando = !!b; desenha(); suja(); },
     ...controles(vista),
     redesenha() { base = null; desenha(); },
@@ -3889,6 +3943,237 @@ window.Banco.Conta = Conta;
 //# sourceURL=banco.js
 </script>
 <script>
+// A emoção da mesa: o perigo à vista antes dos dados, a peça que anda com peso e os cinco momentos grandes, com som.
+// Só mostra: não sabe jogar, não muda a mesa nem os dados, e não guarda nada da partida. Se algo aqui falhar, o jogo segue sem isto.
+//   Emocao.alcance(M, S)        o que há ao alcance dos dados de quem está na vez
+//   Emocao.quase(e, lista)      o perigo que passou a uma casa de distância, e aconteceu de verdade
+//   Emocao.passo(t, n)          a andada com peso: de 0 a 1 no tempo, devolve em que casa está e em que ponto do pulo
+//   Emocao.cria(o)              liga na tela (jogo.js): vista, antes, pousou, depois, som, dura, convite
+(function (raiz) {
+'use strict';
+
+const SUSTO = 200;                                               // de quanto para cima um aluguel conta como perigo
+const RECORDE = 300, SALTO = 1.25;                               // o recorde da partida só vira cena grande daqui para cima, e se passar o anterior com folga
+const CENA = 2300;                                               // quanto dura um momento grande, em ms
+const entre = (v, a, b) => v < a ? a : v > b ? b : v;
+
+/* ---------- contas, sem tela ---------- */
+
+// [{ soma, c, v, dono, bom, que }], uma linha por soma dos dados que leva a algum lugar que dói ou que ajuda.
+function alcance(M, S, i = S.vez) {
+  const l = [];
+  if (!S.vivo[i]) return l;
+  M.aluguel(S, 0);                                               // põe em uso o tabuleiro desta partida
+  for (let soma = 2; soma <= 12; soma++) {
+    if (S.preso[i] && S.preso[i] < 3 && soma % 2) continue;      // no Pátio, só dados iguais andam
+    const c = (S.pos[i] + soma) % M.N, k = M.CASAS[c], d = S.dono[c];
+    const poe = (v, bom, que, dono = -1) => l.push({ soma, c, v, bom, que, dono });
+    if (k.preco && d >= 0 && d !== i) { const v = M.aluguel(S, c, soma); if (v >= SUSTO) poe(v, false, 'aluguel', d); continue; }
+    if (k.t === 'cidade') {
+      const g = M.grupoDe(c);
+      if (d === i && g.every(x => S.dono[x] === i && !S.hip[x]) && g.some(x => S.obra[x] < 5) && S.saldo[i] >= k.casa) poe(0, true, 'construir');
+      else if (d < 0 && g.every(x => x === c || S.dono[x] === i) && S.saldo[i] >= k.preco) poe(0, true, 'completar');
+    } else if (k.t === 'imposto' && k.valor >= SUSTO) poe(k.valor, false, 'imposto');
+    else if (k.t === 'bonus' && k.valor >= SUSTO) poe(k.valor, true, 'bonus');
+    else if (k.t === 'descanso' && S.pote >= SUSTO) poe(S.pote, true, 'pote');
+    else if (c === 0 && M.parada(S) >= SUSTO) poe(M.parada(S), true, 'partida');
+  }
+  return l;
+}
+const PESO_BOM = { completar: 4, pote: 3, construir: 2, partida: 1, bonus: 1 };
+// As duas linhas que cabem na tela: o maior perigo e a melhor ajuda, ou os dois maiores perigos. Quem está só olhando vê primeiro a casa dele: é por ela que torce.
+function escolhe(l, eu, vez) {
+  const maus = l.filter(x => !x.bom).sort((a, b) => b.v - a.v), olhando = eu >= 0 && eu !== vez;
+  const minhas = olhando ? maus.filter(x => x.dono === eu) : [];
+  const bons = olhando ? [] : l.filter(x => x.bom).sort((a, b) => PESO_BOM[b.que] - PESO_BOM[a.que] || b.v - a.v).slice(0, 1);
+  return minhas.concat(maus.filter(x => !minhas.includes(x))).slice(0, 2 - bons.length).concat(bons);
+}
+// Parou a uma casa de um aluguel alto? Só conta o que aconteceu, com a mesa de antes dos dados. Quem caiu num perigo não "escapou" de outro.
+function quase(e, l) {
+  if (!l || !l.length || e.k < 2 || e.k > 12 || l.some(x => !x.bom && x.soma === e.k)) return null;
+  const p = l.filter(x => x.que === 'aluguel' && Math.abs(x.soma - e.k) === 1).sort((a, b) => b.v - a.v)[0];
+  return p ? { ...p, passou: p.soma < e.k } : null;
+}
+// Quanto dura cada pulo, em relação aos outros: o primeiro sai com esforço, o meio corre e os três últimos freiam.
+function pesos(n) { return Array.from({ length: n }, (_, i) => { const falta = n - 1 - i; return falta === 0 ? 1.75 : falta === 1 ? 1.35 : falta === 2 ? 1.1 : i === 0 ? 1.1 : .85; }); }
+const SOMAS = new Map();
+function marcos(n) {                                             // onde termina cada pulo, de 0 a 1
+  if (!SOMAS.has(n)) { const p = pesos(n), T = p.reduce((a, b) => a + b, 0); let s = 0; SOMAS.set(n, p.map(x => (s += x) / T)); }
+  return SOMAS.get(n);
+}
+const duracao = n => pesos(n).reduce((a, b) => a + b, 0);        // em pulos de tamanho 1
+// A casa em que a peça está (i), quanto já andou dela (u) e a altura do pulo (h, de 0 a 1). A peça toca o chão entre um pulo e outro.
+function passo(t, n) {
+  const m = marcos(n), i = t >= 1 ? n - 1 : Math.max(0, m.findIndex(x => t < x)), a = i ? m[i - 1] : 0;
+  const u = t >= 1 ? 1 : entre((t - a) / (m[i] - a), 0, 1), x = entre((u - .1) / .8, 0, 1);      // parada no chão antes de sair e depois de chegar
+  return { i, u: x * x * (3 - 2 * x), h: 4 * x * (1 - x) };
+}
+const Emocao = { SUSTO, RECORDE, SALTO, CENA, alcance, escolhe, quase, passo, marcos, duracao, cria };
+
+/* ---------- som: as notas são tocadas por jogo.js ---------- */
+
+const SONS = {
+  toque: n => n(430, 0, .035, 'triangle', .022, 250),            // madeira no tabuleiro
+  pousa: n => { n(190, 0, .1, 'sine', .11, 95); n(430, 0, .04, 'triangle', .035, 240); },
+  ufa: n => { n(620, 0, .16, 'sine', .04, 760); n(760, .15, .34, 'sine', .035, 410); },
+  cidade: n => [392, 494, 587, 784].forEach((f, i) => n(f, i * .12, i === 3 ? .7 : .24, 'triangle', .06)),
+  hotel: n => [0, .3].forEach(q => { n(1568, q, .9, 'sine', .055); n(3136, q, .3, 'sine', .014); n(2350, q, .12, 'triangle', .02); }),      // a campainha do balcão
+  pote: n => { [2093, 2637, 2349, 2794, 2489, 3136, 2637].forEach((f, i) => n(f, i * .07, .09, 'triangle', .03)); n(523, .5, .5, 'triangle', .05); n(784, .58, .6, 'triangle', .05); },
+  recorde: n => { n(1200, 0, .05, 'square', .025, 700); n(2093, .11, .6, 'sine', .05); n(2637, .13, .7, 'sine', .04); },      // a gaveta da caixa registradora
+  falencia: n => { n(233, 0, .4, 'sine', .08, 220); n(196, .38, .42, 'sine', .08, 185); n(147, .8, .9, 'sine', .09, 110); },
+};
+
+/* ---------- na tela ---------- */
+
+const ESTILO = `
+#emo-vista { display: grid; gap: 4px; max-width: 100%; }
+#emo-vista:empty { display: none; }
+.emo-l { display: flex; align-items: center; gap: 7px; max-width: 100%; min-height: 30px; padding: 3px 11px 2px 4px; border-radius: 9px; background: var(--papel); color: var(--tinta); font-size: 15px; font-weight: 600; line-height: 1.1; box-shadow: 0 1px 4px rgb(21 32 43 / .32), inset 0 0 0 2px var(--e); }
+.emo-l b { flex: none; display: grid; place-items: center; min-width: 27px; height: 24px; padding: 1px 5px 0; border-radius: 6px; background: var(--e); color: #fff; font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.emo-l span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.emo-l em { flex: none; font-weight: 800; white-space: nowrap; }
+.emo-l svg { flex: none; }
+.emo-mau { --e: #b3261e; } .emo-mau em { color: #a02a1e; }
+.emo-bom { --e: #14683e; } .emo-bom em { color: #14683e; }
+.emo-minha { --e: #14683e; background: #e3f6ea; } .emo-minha em { color: #14683e; }
+.emo-som { display: flex; align-items: center; gap: 8px; }
+.emo-som p { flex: 1; }
+.emo-som .b { width: auto; flex: none; min-width: 64px; }
+#emo-momento { position: fixed; inset: 0; z-index: 18; display: grid; place-items: center; padding: 14px 14px 30dvh; pointer-events: none; background: rgb(21 32 43 / .38); animation: emo-luz .28s ease-out; }
+#emo-momento.sai { opacity: 0; transition: opacity .22s ease-in; }
+.emo-placa { display: grid; justify-items: center; gap: 3px; width: min(360px, 100%); padding: 17px 18px 15px; border-radius: 16px; background: var(--c); color: var(--t); text-align: center; line-height: 1.14; box-shadow: inset 0 0 0 4px var(--c), inset 0 0 0 7px var(--t), 0 10px 26px rgb(21 32 43 / .42); animation: emo-placa .36s cubic-bezier(.2, .75, .3, 1); }
+.emo-placa .emo-figura { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; margin-bottom: 4px; }
+.emo-placa .emo-figura .peca { border-radius: 50%; box-shadow: 0 0 0 3px #fff; }
+.emo-placa h2 { font-size: 27px; }
+.emo-placa p { font-size: 18px; font-weight: 600; }
+.emo-placa strong { margin-top: 5px; font-size: 33px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.emo-falencia .emo-figura .peca { opacity: .6; }
+@keyframes emo-luz { from { background: rgb(21 32 43 / 0); } }
+@keyframes emo-placa { from { transform: translateY(26px); opacity: 0; } }
+@media (max-height: 620px) { #emo-momento { padding-bottom: 14px; } .emo-l { min-height: 26px; font-size: 14px; } }
+`;
+
+// o = { M, Arte, doc, mesa(), vis(), T(), eu(), nome(i), casa(c), rs, esc, tempo(ms), quieto(), som(tipo), tocando(), naTela(), guarda, temSom(), ligaSom(), diz(t) }
+function cria(o) {
+  const { M, Arte, rs, esc } = o, d = o.doc || raiz.document;
+  const seguro = (f, senao) => { try { return f(); } catch { return senao; } };      // nada daqui pode parar o jogo
+  const dorme = ms => new Promise(ok => setTimeout(ok, ms));
+  let lista = [], acesas = '', recorde = 0, deQual = '', perguntou = o.guarda.le('som-perguntou') === true;
+  seguro(() => { const e = d.createElement('style'); e.textContent = ESTILO; d.head.appendChild(e); });
+
+  function lugar() {                                             // as linhas do perigo moram embaixo da frase da mesa
+    let el = d.getElementById('emo-vista');
+    if (!el) { el = d.createElement('div'); el.id = 'emo-vista'; const f = d.getElementById('fala'); if (!f) return null; f.after(el); }
+    return el;
+  }
+  const minha = x => x.dono >= 0 && x.dono === o.eu() && x.dono !== o.mesa().vez;
+  const cor = x => minha(x) || x.bom ? '#1f8a55' : '#d22f27';
+  function linha(x) {
+    const txt = x.que === 'completar' ? `${o.casa(x.c)}: completa a cidade` : x.que === 'construir' ? `${o.casa(x.c)}: dá para construir` : x.que === 'pote' ? 'Pote do Feriado' : o.casa(x.c);
+    return `<div class="emo-l ${minha(x) ? 'emo-minha' : x.bom ? 'emo-bom' : 'emo-mau'}"><b>${x.soma}</b>${x.dono >= 0 ? Arte.ficha(o.mesa().eq[x.dono].peca, 20) : ''}<span>${esc(txt)}</span>${x.v ? `<em>${rs(x.v)}</em>` : ''}</div>`;
+  }
+  function mostra(l) {
+    const S = o.mesa(), v = S ? escolhe(l, o.eu(), S.vez) : [], el = lugar(), T = o.T();
+    const h = v.map(linha).join('');
+    if (el && el.__html !== h) { el.innerHTML = h; el.__html = h; }
+    const luz = l.map(x => ({ c: x.c, cor: cor(x) })), k = JSON.stringify(luz);
+    if (T && T.acende && (k !== acesas || T.__emo !== 1)) { acesas = k; T.__emo = 1; T.acende(luz); }
+  }
+  // A mesa parou e espera os dados: acende o que está ao alcance. Durante as cenas fica como estava, até a peça pousar.
+  function vista() {
+    seguro(() => {
+      const S = o.mesa();
+      if (!S || o.tocando()) return;
+      if (deQual !== S.semente) { deQual = S.semente; }
+      recorde = S.est && S.est.maior ? S.est.maior.v : 0;
+      lista = S.fase === 'rolar' && !S.leilao && o.naTela() ? alcance(M, S) : [];
+      mostra(lista);
+    });
+  }
+  const apaga = () => { lista = []; mostra([]); };
+
+  // Antes de mostrar o acontecimento e: devolve o que esperar, se for um momento que vem antes do dinheiro.
+  function antes(e) {
+    return seguro(() => {
+      if (!['dados', 'solto', 'anda', 'salario', 'assume', 'volta', 'propoe', 'propFim'].includes(e.t) && lista.length) apaga();
+      const m = momento(e);
+      return m && m.antes ? cena(m) : undefined;
+    });
+  }
+  const depois = e => seguro(() => { const m = momento(e); return m && !m.antes ? cena(m) : undefined; });
+  // A peça pousou: apaga as luzes e diz do que ela escapou, se foi por uma casa.
+  function pousou(e) {
+    return seguro(() => {
+      const q = quase(e, lista);
+      apaga();
+      if (!q) return '';
+      o.som('ufa');
+      return q.dono === o.eu() ? ` Por uma casa não parou ${o.com('n', q.c)}: você ia receber ${rs(q.v)}.` : ` ${q.passou ? `Passou raspando ${o.com('pel', q.c)}` : `Parou uma casa antes ${o.com('d', q.c)}`} e escapou de ${rs(q.v)}!`;
+    }, '');
+  }
+  // Uma batidinha a cada casa, no ritmo da andada.
+  function passos(k, ms) {
+    seguro(() => {
+      const n = Math.abs(k);
+      if (o.quieto() || ms / n < 95) return;
+      marcos(n).slice(0, -1).forEach(t => setTimeout(() => o.som('toque'), ms * t));
+    });
+  }
+
+  function momento(e) {
+    const S = o.mesa(), V = o.vis() || S, eu = o.eu();
+    const meu = i => i === eu, de = i => meu(i) ? 'sua' : `de ${o.nome(i)}`;
+    if (e.t === 'ganha' && e.por === 'cidade') { const g = M.TEMA.grupos[e.g]; return { antes: true, tipo: 'cidade', cor: g.hex, q: [e.q], figura: 'obra', titulo: `${g.nome} completa!`, sub: meu(e.q) ? 'A cidade é toda sua. Parando lá, dá para construir.' : `A cidade é toda ${de(e.q)}.` }; }
+    if (e.t === 'ganha' && e.por === 'feriado' && e.v >= SUSTO) return { antes: true, tipo: 'pote', cor: '#0a4da0', q: [e.q], titulo: 'Pote do Feriado!', sub: meu(e.q) ? 'Você levou tudo.' : `${o.nome(e.q)} levou tudo.`, valor: rs(e.v) };
+    if (e.t === 'constroi' && e.nv === 5) {
+      const g = M.grupoDe(e.c);
+      if (g.filter(c => V.obra[c] === 5).length !== 1) return null;      // um por cidade: o primeiro
+      return { tipo: 'hotel', cor: '#0a4da0', q: [e.q], figura: 'hotel', titulo: 'Hotel inaugurado!', sub: `${o.casa(e.c)}, ${meu(e.q) ? 'seu' : de(e.q)}.`, valor: `Aluguel ${rs(Math.round(M.alugueis(S, e.c)[5] * M.multiplicador(S)))}` };
+    }
+    if (e.t === 'paga' && e.por === 'aluguel' && e.v > recorde) {
+      const grande = e.v >= RECORDE && e.v >= recorde * SALTO;
+      recorde = e.v;
+      return grande ? { tipo: 'recorde', cor: '#8a1c14', q: [e.q, e.para], titulo: 'Maior aluguel da partida!', sub: `${meu(e.q) ? 'Você pagou' : `${o.nome(e.q)} pagou`} a ${meu(e.para) ? 'você' : o.nome(e.para)}, ${o.casa(e.c)}.`, valor: rs(e.v) } : null;
+    }
+    if (e.t === 'faliu' && !e.quis) return { tipo: 'falencia', cor: '#3b4550', q: [e.q], titulo: meu(e.q) ? 'Você faliu' : `Falência ${de(e.q)}`, sub: e.para >= 0 ? `Tudo fica com ${meu(e.para) ? 'você' : o.nome(e.para)}.` : 'As propriedades voltam à venda.' };
+    return null;
+  }
+  // Um de cada vez, e nunca por cima do aviso do dinheiro: espera ele sair. Quem mudar esse aviso troca só Emocao.livre.
+  async function cena(m) {
+    if (!o.naTela() || o.corrida()) return;
+    for (let i = 0; i < 30 && !seguro(() => Emocao.livre(), true); i++) await dorme(100);
+    if (!o.naTela()) return;
+    const S = o.mesa(), el = d.createElement('div');
+    d.querySelectorAll('#emo-momento').forEach(x => x.remove());
+    el.id = 'emo-momento'; el.setAttribute('aria-hidden', 'true');      // a frase da mesa já diz o mesmo em texto
+    const figura = m.figura === 'hotel' ? Arte.casinha(5, 40) : m.figura === 'obra' ? Arte.casinha(1, 34) : '';
+    el.innerHTML = `<div class="emo-placa emo-${m.tipo}" style="--c:${m.cor};--t:${Arte.sobre(m.cor)}"><div class="emo-figura">${m.q.filter(i => i >= 0).map(i => Arte.ficha(S.eq[i].peca, 48)).join('')}${figura}</div><h2>${esc(m.titulo)}</h2><p>${esc(m.sub)}</p>${m.valor ? `<strong>${esc(m.valor)}</strong>` : ''}</div>`;
+    d.body.appendChild(el);
+    o.som(m.tipo); o.vibra(m.tipo === 'falencia' ? [120] : [40, 60, 40]);
+    await dorme(Math.max(1500, o.tempo(CENA)) - 220);
+    el.classList.add('sai');
+    await dorme(220);
+    el.remove();
+  }
+  // Quanto as cenas daqui seguram a mesa: quem está com a tela apagada espera o mesmo que os outros levam para ver.
+  const dura = e => (e.t === 'ganha' && (e.por === 'cidade' || (e.por === 'feriado' && e.v >= SUSTO))) || (e.t === 'faliu' && !e.quis) ? CENA : 0;
+
+  /* "Jogar com som?", uma vez por aparelho, sem travar nada */
+  const convite = () => perguntou || o.temSom() || o.guarda.le('som') !== null ? '' : `<div class="aviso emo-som"><p>Jogar com som?</p><button type="button" class="b claro" data-a="som-sim">Sim</button><button type="button" class="b claro" data-a="som-nao">Não</button></div>`;
+  const respondeu = () => { perguntou = true; o.guarda.poe('som-perguntou', true); };
+  const toques = {
+    'som-sim'() { respondeu(); if (!o.temSom()) o.ligaSom(); if (/iPhone|iPad/.test(raiz.navigator.userAgent)) o.diz('Som ligado. Se não ouvir, tire o iPhone do silencioso.'); },
+    'som-nao'() { respondeu(); o.diz('Sem som. Dá para ligar no menu, a qualquer hora.'); o.desenha(); },
+  };
+  return { vista, antes, depois, pousou, passos, dura, convite, toques, som: (tipo, nota) => { if (SONS[tipo]) SONS[tipo](nota); } };
+}
+Emocao.livre = () => !raiz.document.querySelector('#pagos .pago');
+
+if (typeof module !== 'undefined' && module.exports) module.exports = Emocao; else raiz.Emocao = Emocao;
+})(typeof window !== 'undefined' ? window : globalThis);
+//# sourceURL=emocao.js
+</script>
+<script>
 // Telas, toques e a cola com a rede. Não decide regra: toda jogada passa por Motor.tenta.
 (function () {
 'use strict';
@@ -3925,12 +4210,21 @@ let guardou = true;
 window.DONOS_GUARDA = () => guardou;
 const sorteiaHex = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), x => x.toString(16).padStart(2, '0')).join('');
 
-const cfg = Object.assign({ regra: 'classica', fim: 'ultimo', minutos: 60, nivel: 1, robos: 3, lugares: null, peca: 0, plano: false, rapido: false }, guarda.le('cfg'), { rapido: false, criador: false, aj: {} });      // acelerar a máquina vale só para a partida em que foi pedido
+const cfg = Object.assign({ regra: 'classica', fim: 'ultimo', minutos: 60, falidos: 1, rodadas: 40, nivel: 1, niveis: [], robos: 3, lugares: null, peca: 0, plano: false, rapido: false }, guarda.le('cfg'), { rapido: false, criador: false, aj: {} });      // acelerar a máquina vale só para a partida em que foi pedido
+// As regras da mesa, com ou sem modo criador. O que veio do aparelho com outra forma volta ao de sempre. alta só existe se for diferente do costume da regra.
+function arrumaRegras(o) {
+  if (!['classica', 'rapida'].includes(o.regra)) o.regra = 'classica';
+  if (!M.FINS.includes(o.fim)) o.fim = 'ultimo';
+  if (![30, 45, 60, 90, 120].includes(o.minutos)) o.minutos = 60;
+  if (![1, 2].includes(o.falidos)) o.falidos = 1;
+  if (![20, 30, 40, 50, 60].includes(o.rodadas)) o.rodadas = 40;
+  if (![0, 10, 15, 25].includes(o.alta) || o.alta === M.altaPadrao(o.regra)) delete o.alta;
+  if (![0, 1, 2].includes(o.nivel)) o.nivel = 1;
+  return o;
+}
 (function arrumaCfg() {
-  if (!['classica', 'rapida'].includes(cfg.regra)) cfg.regra = 'classica';
-  if (!['ultimo', 'tempo'].includes(cfg.fim)) cfg.fim = 'ultimo';
-  if (![30, 45, 60, 90, 120].includes(cfg.minutos)) cfg.minutos = 60;
-  if (![0, 1, 2].includes(cfg.nivel)) cfg.nivel = 1;
+  arrumaRegras(cfg);
+  cfg.niveis = Array.isArray(cfg.niveis) ? cfg.niveis.slice(0, MAX).map(x => [0, 1, 2].includes(x) ? x : null) : [];
   cfg.robos = Math.max(1, Math.min(MAX - 1, cfg.robos | 0 || 3));
   cfg.peca = Number.isInteger(cfg.peca) && cfg.peca >= 0 && cfg.peca < M.PECAS ? cfg.peca : 0;
   const usadas = new Set();
@@ -3940,7 +4234,7 @@ const cfg = Object.assign({ regra: 'classica', fim: 'ultimo', minutos: 60, nivel
 })();
 function novoLugar(maq = false) { const u = new Set(cfg.lugares.map(x => x.peca)); cfg.lugares.push({ nome: '', peca: [...Array(M.PECAS).keys()].find(k => !u.has(k)), maq, k: 'l' + (1 + Math.max(-1, ...cfg.lugares.map(x => +x.k.slice(1)))) }); }
 const salvaCfg = () => guarda.poe('cfg', cfg);
-const opcoes = chaves => ({ regra: cfg.regra, fim: cfg.fim, minutos: cfg.minutos, nivel: cfg.nivel, ...(cfg.criador ? chaves ? Sala.ajustes(cfg.aj, chaves) : { criador: true } : {}) });
+const opcoes = chaves => ({ regra: cfg.regra, fim: cfg.fim, minutos: cfg.minutos, falidos: cfg.falidos, rodadas: cfg.rodadas, ...(cfg.alta === undefined ? {} : { alta: cfg.alta }), nivel: cfg.nivel, niveis: cfg.niveis, ...(cfg.criador ? chaves ? Sala.ajustes(cfg.aj, chaves) : { criador: true } : {}) });
 
 let nome = Sala.limpaNome(guarda.le('nome'));
 let meuId = guarda.le('id');
@@ -4009,6 +4303,7 @@ function som(tipo) {
     else if (tipo === 'vez') { nota(660, 0, .12, 'triangle'); nota(880, .12, .2, 'triangle'); }
     else if (tipo === 'ruim') nota(260, 0, .28, 'sawtooth', .03, 130);
     else if (tipo === 'fim') [523, 523, 659, 784, 659, 784, 1046].forEach((f, i) => nota(f, i * .13, .3, 'triangle', .07));
+    else if (EMO) EMO.som(tipo, nota);
   } catch { /* sem som neste aparelho */ }
 }
 const vibra = p => { try { if (navigator.vibrate) navigator.vibrate(p); } catch { /* sem vibração */ } };
@@ -4221,6 +4516,12 @@ const casaEmFoco = () => S.leilao ? S.leilao.casa : ['comprar', 'obras'].include
 const focoDaMesa = () => S.leilao ? S.leilao.casa : S.pos[S.fase === 'divida' ? S.dividas[0].de : S.vez];
 function falaDe(evs) { const f = evs.map(frase).filter(Boolean); if (f.length) fala = f[f.length - 1]; }
 
+// A emoção da mesa (emocao.js): perigo à vista, peça com peso e momentos grandes. Só mostra; sem o arquivo, o jogo anda igual.
+const EMO = window.Emocao ? window.Emocao.cria({
+  M, Arte, rs, esc, guarda, quieto, diz, som, vibra, desenha: () => desenha(), mesa: () => S, vis: () => vis, T: () => T, eu: () => modo === 'juntos' ? -1 : meuLugar(), nome: i => nm0(i), casa: c => casa0(c), com: (p, c) => com(p, c),
+  tempo: ms => tempo(ms), tocando: () => tocando, corrida: () => cenas.length > 6, naTela: () => tela === 'jogo' && !document.hidden, temSom: () => comSom, ligaSom: () => TOQUES.som(),
+}) : null;
+
 async function toca() {
   const g = geracao;
   tocando = true;
@@ -4231,16 +4532,23 @@ async function toca() {
       const e = cenas.shift();
       cenaAgora = e.t;
       if (ocupado()) pinta($('#painel'), painel()); else desenha();      // só restou cena leve: os botões de quem decide aparecem já
-      const f = frase(e);
-      if (f) { fala = f; pinta($('#fala'), esc(fala)); }
+      const f = frase(e), anda = e.t === 'anda';
+      let mais = '', disse = false;                              // onde a peça parou só se diz quando ela para
+      const dizCena = () => { disse = true; if (anda && EMO) mais = EMO.pousou(e) || ''; if (f || mais) { fala = (f + mais).trim(); pinta($('#fala'), esc(fala)); } };
+      if (EMO) await EMO.antes(e);
+      if (g !== geracao) break;
+      if (!anda) dizCena();
       avisaMeu(e);
       const t0 = Date.now();
       mostrando = { e, desde: document.hidden ? Infinity : t0 };
       mostraPago(e);
-      try { await Promise.race([cena(e, g), dorme(6500)]); } catch { /* a animação falhou: o jogo segue */ }
+      try { await Promise.race([cena(e, g, dizCena), dorme(Math.max(6500, tempo(duracao(e)) + 2000))]); } catch { /* a animação falhou: o jogo segue */ }
+      if (!disse && g === geracao) dizCena();
+      if (mais && g === geracao) await pausa(RITMO.raspou);
       const falta = tempo(leitura(e, f)) - (Date.now() - t0);
       if (falta > 0 && g === geracao) await dorme(falta);
       if (g === geracao && mostrando && mostrando.desde !== Infinity) viu(e);
+      if (EMO && g === geracao) await EMO.depois(e);
     }
   } catch { /* um erro na animação nunca deixa a mesa sem botões: mostra o estado certo e segue */ }
   if (g !== geracao) return;
@@ -4257,7 +4565,7 @@ function avisaMeu(e) {
   if (e.t === 'paga' && eu >= 0 && e.para === eu) vibra(45);
   if (e.t === 'propFim' && e.de === eu && ['recusou', 'caiu', 'venceu'].includes(e.por)) diz({ recusou: `${nm0(e.para)} não aceitou a proposta.`, caiu: 'Sua proposta caiu: alguma coisa dela mudou.', venceu: `${nm0(e.para)} não respondeu, e a proposta caiu.` }[e.por]);
   const fechou = eu < 0 ? [] : (e.t === 'troca' && (e.de === eu || e.para === eu) ? (e.de === eu ? e.quer : e.da).c : ['compra', 'arremata'].includes(e.t) && e.q === eu ? [e.c] : []).filter(c => CASAS[c].t === 'cidade' && S.dono[c] === eu && M.grupoTodo(S, c));
-  if (fechou.length) diz(`${TEMA.grupos[CASAS[fechou[0]].g].nome} é toda sua! Quando parar lá, dá para construir.`);
+  if (fechou.length && !(EMO && S.ev.some(x => x.t === 'ganha' && x.por === 'cidade' && x.n > e.n))) diz(`${TEMA.grupos[CASAS[fechou[0]].g].nome} é toda sua! Quando parar lá, dá para construir.`);
   else if (e.t === 'troca' && e.de === eu) diz(`${nm0(e.para)} aceitou a sua proposta.`);
   if (e.t === 'criaRs' || e.t === 'criaCasa') {
     if (modo !== 'juntos' && e.q === eu) diz(fraseCria(e));       // quem mexeu já sabe: para ele basta a linha de baixo. Os outros recebem o anúncio
@@ -4270,14 +4578,14 @@ function avisaMeu(e) {
 const RITMO = {
   vez: 1100, minhaVez: 700, dados: 1700, giro: 800, casa: 300, anda: 450, pulo: 1500, preso: 900, visita: 1600, solto: 900, segue: 1100, obras: 700, salario: 1000, ganha: 1200, paga: 1600,
   compra: 1400, arremata: 1400, vaga: 500, leilao: 900, lance: 350, saiLeilao: 250, semLance: 1300, semAluguel: 1200, semObra: 1200, passe: 1200, constroi: 400, desfaz: 500,
-  hipoteca: 600, resgata: 600, troca: 1800, propoe: 700, propFim: 900, faliu: 2200, carta: 500, alta: 2200, ultima: 2200, divida: 1000, voo: 1100, criaRs: 1600, criaCasa: 1600, cobranca: 500,
+  hipoteca: 600, resgata: 600, troca: 1800, propoe: 700, propFim: 900, faliu: 2200, carta: 500, parou: 900, raspou: 900, alta: 2200, ultima: 2200, divida: 1000, voo: 1100, criaRs: 1600, criaCasa: 1600, cobranca: 500,
 };
 const DEPRESSA = .5;                                             // Acelerar a máquina
-const andaMs = k => Math.max(900, Math.min(4200, Math.abs(k) * RITMO.casa));
+const andaMs = k => Math.max(900, Math.min(4200, (EMO ? window.Emocao.duracao(Math.abs(k)) : Math.abs(k)) * RITMO.casa));      // a peça sai com peso e freia no fim
 // O aviso do que outra pessoa ou a máquina fez fica na tela o bastante para ser lido, antes do próximo. Quem fez a jogada aqui não precisa esperar por ela.
 const fezAqui = e => { const q = e.q === undefined ? e.de : e.q; return q >= 0 && gente(q) && (modo === 'juntos' || q === meuLugar()); };
 const leitura = (e, f) => !f || e.t === 'lance' || fezAqui(e) ? 0 : e.t === 'saiLeilao' ? 600 : Math.min(4000, 650 + 30 * f.length);
-const duracao = e => Math.max(leitura(e, frase(e)), (RITMO[e.t] || 0) + (e.t === 'anda' ? andaMs(e.k) : e.t === 'preso' || e.t === 'visita' ? RITMO.pulo : 0));
+const duracao = e => Math.max(leitura(e, frase(e)), (RITMO[e.t] || 0) + (e.t === 'anda' ? andaMs(e.k) : e.t === 'preso' || e.t === 'visita' ? RITMO.pulo : 0)) + (EMO ? EMO.dura(e) : 0);
 // Fila comprida é aparelho atrasado: corre até alcançar a mesa.
 const RITMOS = [1.5, 1, .6];                                     // lento, normal e rápido, à escolha de quem liga o modo criador
 const ritmoDaMesa = () => RITMOS[S && S.op.ritmo !== undefined ? S.op.ritmo : 1];
@@ -4286,18 +4594,18 @@ const passoDe = ms => quieto() ? 0 : tempo(ms);                  // o que se mex
 const pausa = ms => dorme(tempo(ms));                            // o que se lê: o mesmo tempo para todos
 // g = a geração desta animação: se a mesa mudou no meio (desfazer, recarregar), a cena velha não escreve mais nada.
 const noPote = e => e.t === 'paga' && e.para < 0 && ['imposto', 'carta'].includes(e.por) && !!vis && vis.pote !== undefined;
-async function cena(e, g) {
+async function cena(e, g, pousou) {
   const mexe = f => { f(); if (T) semQuebrar(() => T.mostra(vis)); Bc.Conta.poe(vis.saldo, !quieto(), tempo(1)); pintaFila(); };
   const din = (i, v) => { if (i >= 0) vis.saldo[i] += v; };
   switch (e.t) {
     case 'vez': vis.vez = e.q; vis.rod = e.rod; mexe(() => {}); if (T) semQuebrar(() => { T.brilha(null); T.foca(vis.pos[e.q]); }); pinta($('#jogo-topo'), topo()); return pausa(modo !== 'juntos' && e.q === meuLugar() ? RITMO.minhaVez : RITMO.vez);
     case 'dados': som('dados'); mostraDados(e.a, e.b); return pausa(RITMO.dados);
     case 'anda': {
-      if (T) await semQuebrar(() => T.anda(e.q, e.de, e.para, e.k, passoDe(andaMs(e.k))));
+      if (T) { if (EMO) EMO.passos(e.k, passoDe(andaMs(e.k))); await semQuebrar(() => T.anda(e.q, e.de, e.para, e.k, passoDe(andaMs(e.k)))); }
       if (!T || quieto()) await pausa(900);
       if (g !== geracao) return undefined;
-      vis.pos[e.q] = e.para; som('passo'); paraDados();
-      return pausa(RITMO.anda);
+      vis.pos[e.q] = e.para; som(EMO ? 'pousa' : 'passo'); paraDados(); pousou();
+      return pausa(fezAqui(e) ? RITMO.anda : RITMO.parou);
     }
     case 'preso': som('ruim'); if (T) await semQuebrar(() => T.pula(e.q, e.para, passoDe(RITMO.pulo))); if (g !== geracao) return undefined; mexe(() => { vis.pos[e.q] = e.para; vis.preso[e.q] = 1; }); return pausa(RITMO.preso);
     case 'visita': som('ruim'); if (T) await semQuebrar(() => T.pula(e.q, e.para, passoDe(RITMO.pulo))); if (g !== geracao) return undefined; mexe(() => { vis.pos[e.q] = e.para; }); return pausa(RITMO.visita);
@@ -4530,7 +4838,7 @@ function frase(e) {
     case 'divida': return `${q} precisa de ${rs(e.v)} para pagar ${e.para >= 0 ? nm0(e.para) : 'o banco'}.`;
     case 'faliu': return `${e.quis ? `${q} saiu da partida.` : `Falência de ${q}.`} ${e.para >= 0 ? `Tudo fica com ${nm0(e.para)}.` : 'As propriedades voltam a ficar à venda.'}`;
     case 'alta': return `Alta temporada: os aluguéis agora valem ${String(e.m).replace('.', ',')} vezes.`;
-    case 'ultima': return 'O tempo acabou. Esta é a última rodada.';
+    case 'ultima': return S.op.fim === 'falencia' ? `Veio a ${ordinal(S.op.falidos)} falência. Esta é a última rodada.` : S.op.fim === 'rodadas' ? 'Esta é a última rodada.' : 'O tempo acabou. Esta é a última rodada.';
     case 'assume': return e.mudo ? '' : `A máquina assumiu o lugar de ${q}.`;
     case 'volta': return '';
     case 'modoCriador': return S.op.criador === 1 ? `Modo criador ligado: ${q} pode dar e tirar dinheiro e imóveis.` : AVISO_CRIADOR;
@@ -4547,7 +4855,7 @@ function frase(e) {
 // O botão Criador e o anúncio de cada mexida são só das partidas começadas na versão 52 (S.op.criador === 1), até elas acabarem.
 
 const AVISO_CRIADOR = 'Modo criador ligado: o administrador pode ter mexido nas regras e na sorte.';
-const VE_AJUSTES = 73;                                           // a primeira versão com as regras e os valores de agora (tabela 5) e com o botão Pagar (S.op.pix), que página mais velha não entende: a sala espera todos recarregarem, para ninguém jogar com valores antigos
+const VE_AJUSTES = 76;                                           // a primeira versão com as regras de agora (fim por falência ou rodadas, aluguel que sobe, nível por máquina e dinheiro das casas), que página mais velha não entende: a sala espera todos recarregarem, para ninguém jogar com valores antigos
 const NIVEL_SORTE = ['', 'um pouco de sorte', 'boa sorte', 'muita sorte'], num1 = x => (x / 10).toFixed(1).replace('.', ',');      // níveis: só nas partidas começadas antes do número
 const NOME_ALUG = ['Normal', 'Alto', 'Roubado'], NOME_RITMO = ['Lento', 'Normal', 'Rápido'];
 const NOME_PUXA = { lojas: 'Lojas Fancar', empresas: 'Empresas', beira: 'Beira-Rio', dinheiro: 'Casas que dão dinheiro' };
@@ -4584,6 +4892,10 @@ function ajustesEmPalavras(o, nomes) {
   if (o.saldo !== undefined && o.saldo !== TEMA.saldo) v.push(`Cada um começa com ${rs(o.saldo)}.`);
   if (o.volta !== undefined && o.volta !== TEMA.salario) v.push(`Cada volta no tabuleiro dá ${rs(o.volta)}.`);
   if (o.alug) v.push(`Aluguel ${NOME_ALUG[o.alug].toLowerCase()}.`);
+  if (o.parada !== undefined) v.push(o.parada === 1 ? 'Parar na Partida paga o mesmo que passar.' : `Parar na Partida paga ${o.parada} vezes a passagem.`);
+  if (o.pote === 0) v.push('O Feriado não paga nada.');
+  if (o.fecha !== undefined) v.push(o.fecha ? `Completar uma cidade dá ${rs(o.fecha)}.` : 'Completar uma cidade não dá dinheiro.');
+  if (o.casas) { const m = valorDasCasas(o.casas); M.casasDoBanco().filter(c => m.has(c.k)).forEach(c => v.push(`${c.nome}: ${m.get(c.k) ? `${c.t === 'bonus' ? 'recebe' : 'paga'} ${rs(m.get(c.k))}` : 'não vale nada'}.`)); }
   if (o.ritmo !== undefined && o.ritmo !== 1) v.push(`Ritmo ${NOME_RITMO[o.ritmo].toLowerCase()}.`);
   nomes.forEach((n, i) => {
     const l = (o.larg || [])[i] || {}, s = (o.sorte || [])[i] || 0, t = (o.sx || [])[i] || 10, x = [];
@@ -4617,6 +4929,7 @@ function gAjustes() {
   <section class="lado"><h3>Dinheiro de todos na largada</h3>${quatro('aj-saldo', [1000, 1500, 2000, 3000], a.saldo || TEMA.saldo)}</section>
   <section class="lado"><h3>Dinheiro a cada volta</h3>${quatro('aj-volta-rs', [100, 200, 300, 400], a.volta === undefined ? TEMA.salario : a.volta)}<p class="nota">Vale para quem passa pela Partida. Quem para bem nela recebe o dobro: ${rs(2 * (a.volta === undefined ? TEMA.salario : a.volta))}.</p></section>
   <section class="lado"><h3>Aluguel</h3><div class="tres">${NOME_ALUG.map((x, i) => op('aj-alug', i, (a.alug || 0) === i, x, ['Como está', 'Uma vez e meia', 'O dobro'][i])).join('')}</div></section>
+  ${ajustaCasas(a, quatro)}
   <section class="lado"><h3>Ritmo da mesa</h3><div class="tres">${NOME_RITMO.map((x, i) => op('aj-ritmo', i, (a.ritmo === undefined ? 1 : a.ritmo) === i, x)).join('')}</div></section>
   ${modo === 'rede' ? `<section class="lado"><h3>A sala de espera mostra os ajustes?</h3><div class="duas">${op('aj-mostra', 0, !a.mostra, 'Não', 'Só o aviso de que o modo está ligado')}${op('aj-mostra', 1, a.mostra, 'Sim', 'Todos leem o que mudou')}</div></section>` : ''}
   <section class="lado"><h3>No fim da partida</h3><div class="duas">${op('aj-revela', 1, a.revela !== 0, 'Revelar', 'O resultado conta o que mudou')}${op('aj-revela', 0, a.revela === 0, 'Não revelar', 'Fica só o aviso')}</div></section>
@@ -4989,12 +5302,12 @@ function comecaJuntos() {
   }
   const robos = nomesDasMaquinas(pessoas.filter(Boolean), L.length);
   let k = 0;
-  comeca('juntos', L.map((x, i) => ({ nome: x.maq ? robos[k++] : pessoas[i], cor: x.peca, peca: x.peca, tipo: x.maq ? 'maquina' : 'gente' })), opcoes(L.map(x => x.k)));
+  comeca('juntos', L.map((x, i) => ({ cor: x.peca, peca: x.peca, ...(x.maq ? { tipo: 'maquina', nivel: cfg.niveis[k], nome: robos[k++] } : { tipo: 'gente', nome: pessoas[i] }) })), opcoes(L.map(x => x.k)));
 }
 function comecaSolo() {
   const eu = nome || SUGERIDOS[0];
   const pecas = Sala.pecas([{ pc: cfg.peca }], cfg.robos + 1);
-  comeca('solo', [eu, ...nomesDasMaquinas([eu], cfg.robos)].map((x, i) => ({ nome: x, cor: pecas[i], peca: pecas[i], tipo: i ? 'maquina' : 'gente' })), opcoes(pecas.map((_, i) => i ? 'm' + (i - 1) : 'eu')));
+  comeca('solo', [eu, ...nomesDasMaquinas([eu], cfg.robos)].map((x, i) => ({ nome: x, cor: pecas[i], peca: pecas[i], ...(i ? { tipo: 'maquina', nivel: cfg.niveis[i - 1] } : { tipo: 'gente' }) })), opcoes(pecas.map((_, i) => i ? 'm' + (i - 1) : 'eu')));
 }
 function continua(m) {
   const g = guardada(m);
@@ -5066,6 +5379,7 @@ function desenha() {
     pinta($('#painel'), painel());
     pinta($('#pe'), pe());
     $('#jogo').classList.toggle('tranca', trancada());
+    if (EMO) EMO.vista();
     if (T) semQuebrar(() => { T.pausa(false); if (!tocando) { T.brilha(casaEmFoco()); } if (T.pulsa) T.pulsa(podeRolar()); });
   } else {
     ui.geral = false;
@@ -5195,15 +5509,78 @@ const placa = (c, extra = '') => `<div class="placa${fotoDe(c) ? ' com-foto' : '
 const DURA = { classica: [0, 0, 70, 75, 80, 95, 110, 115, 125, 135, 140], rapida: [0, 0, 35, 45, 50, 60, 65, 70, 80, 90, 100] };
 function tempoTxt(min) { const h = Math.floor(min / 60), m = Math.round(min % 60 / 10) * 10; return (m === 60 ? `${h + 1} h` : h ? (m ? `${h} h ${m}` : `${h} h`) : `${m} min`).replace(/ /g, '\u00a0'); }
 function escolheRegras(o, n) {
-  const dura = o.fim === 'tempo' ? `Dura cerca de ${tempoTxt(o.minutos + n * 1.5)}: quando o tempo acaba, a rodada termina.` : `Com ${n} participantes, costuma durar perto de ${tempoTxt(DURA[o.regra][n])}.`;
+  const min = preveDuracao(o, n), dura = o.fim === 'tempo' ? `Dura cerca de ${tempoTxt(o.minutos + n * 1.5)}: quando o tempo acaba, a rodada termina.` : `Com ${n} participantes, costuma durar perto de ${tempoTxt(min)}.`;
   return `<section class="bloco" role="group"><h2>Regra</h2><div class="duas">${op('regra', 'classica', o.regra === 'classica', 'Clássica', 'Todos começam do zero')}${op('regra', 'rapida', o.regra === 'rapida', 'Rápida', 'Largada com 2 propriedades e aluguel que sobe')}</div></section>
-  ${escolheCriador(o)}<section class="bloco" role="group"><h2>Como acaba</h2><div class="duas">${op('fim', 'ultimo', o.fim === 'ultimo', 'Até sobrar um', 'Os outros vão à falência')}${op('fim', 'tempo', o.fim === 'tempo', 'Com tempo', 'Vence quem tiver mais patrimônio')}</div>
-  ${o.fim === 'tempo' ? `<div class="cinco">${[30, 45, 60, 90, 120].map(m => op('minutos', m, o.minutos === m, m < 60 ? m + ' min' : tempoTxt(m))).join('')}</div>` : ''}<p class="nota">${dura}</p></section>`;
+  ${escolheCriador(o)}${escolheAlta(o)}<section class="bloco" role="group"><h2>Como acaba</h2><div class="duas">${op('fim', 'ultimo', o.fim === 'ultimo', 'Até sobrar um', 'Os outros vão à falência')}${op('fim', 'tempo', o.fim === 'tempo', 'Com tempo', 'Vence quem tiver mais patrimônio')}${op('fim', 'falencia', o.fim === 'falencia', 'Na falência', 'Alguém quebrou, a rodada termina')}${op('fim', 'rodadas', o.fim === 'rodadas', 'Por rodadas', 'Um número certo de rodadas')}</div>
+  ${o.fim === 'tempo' ? `<div class="cinco">${[30, 45, 60, 90, 120].map(m => op('minutos', m, o.minutos === m, m < 60 ? m + ' min' : tempoTxt(m))).join('')}</div>` : ''}${o.fim === 'falencia' ? `<div class="duas">${[1, 2].map(k => op('falidos', k, o.falidos === k, k === 1 ? 'Na primeira' : 'Na segunda')).join('')}</div>` : o.fim === 'rodadas' ? `<div class="cinco">${[20, 30, 40, 50, 60].map(k => op('rodadas', k, o.rodadas === k, k)).join('')}</div>` : ''}<p class="nota">${['falencia', 'rodadas'].includes(o.fim) ? comoAcaba(o, n) + ' ' : ''}${dura}</p>${o.fim !== 'tempo' && Math.round(min) < CURTA ? '<p class="aviso fixo">Com essa combinação, a partida fica curta demais. Para durar mais, deixe o aluguel normal, sem subir, ou mude como acaba.</p>' : ''}</section>${escolheModelo()}`;
 }
 const escolheCriador = o => `<section class="bloco" role="group"><h2>Modo criador</h2><div class="duas">${op('criador', 0, !o.criador, 'Desligado', 'Partida normal')}${op('criador', 1, o.criador, 'Ligado', `Você ajusta a partida`)}</div>${o.criador ? `${b('claro', 'ajustes', 'Ajustar a partida')}<p class="nota">Dinheiro, imóveis, sorte e regras, só antes de começar. Depois tudo trava.${modo === 'rede' ? ' A mesa vê apenas que o modo está ligado.' : ''}</p>` : ''}</section>`;
 const NIVEIS = ['Fácil', 'Média', 'Difícil'];
-const escolheNivel = o => `<section class="bloco" role="group"><h2>A máquina joga</h2><div class="tres">${NIVEIS.map((x, i) => op('nivel', i, o.nivel === i, x)).join('')}</div></section>`;
+// Um nível para todas, e um botão por máquina para mudar só o dela. o.niveis = o de cada uma, na ordem dos nomes; vazio, é o da mesa.
+const nivelDe = (o, i) => (o.niveis || [])[i] === undefined || o.niveis[i] === null ? o.nivel : o.niveis[i];
+const asMaquinas = () => participantes().filter(tela === 'juntos' ? (_, i) => cfg.lugares[i].maq : p => /^m\d+$/.test(p.k));
+const escolheNivel = o => { const v = asMaquinas(), um = v.every((_, i) => nivelDe(o, i) === o.nivel); return `<section class="bloco" role="group"><h2>A máquina joga</h2><div class="tres">${NIVEIS.map((x, i) => op('nivel', i, um && o.nivel === i, x)).join('')}</div>${v.length > 1 ? `<p class="nota">Para misturar, toque no nível de cada uma.</p><ul class="sala-lista">${v.map((p, i) => `<li>${Arte.ficha(p.peca, 30)}<div><b>${esc(p.nome)}</b></div><button type="button" class="mini" data-a="nivel-maq" data-x="${i}" aria-label="${esc(p.nome)}: ${NIVEIS[nivelDe(o, i)]}. Trocar o nível">${NIVEIS[nivelDe(o, i)]}</button></li>`).join('')}</ul>` : ''}</section>`; };
 const botaoPeca = (p, a, x, rotulo) => `<button type="button" class="peca-b" data-a="${a}" data-x="${x}" aria-label="${rotulo}">${Arte.ficha(p, 44)}</button>`;
+
+/* ---------- ajustes da mesa: fim, aluguel que sobe, dinheiro das casas, duração e os guardados ---------- */
+
+const ordinal = k => ['', 'primeira', 'segunda'][k] || k + 'ª';
+const comoAcaba = (o, n) => o.fim === 'rodadas' ? `Depois de ${o.rodadas} rodadas, vence o maior patrimônio.` : n && o.falidos >= n - 1 ? `Com ${n} participantes, é o mesmo que até sobrar um.` : `Na ${ordinal(o.falidos)} falência, a rodada termina e vence o maior patrimônio.`;
+const altaDaMesa = o => o.alta === undefined ? M.altaPadrao(o.regra) : o.alta;
+const escolheAlta = o => { const k = altaDaMesa(o); return `<section class="bloco" role="group"><h2>Aluguel que sobe</h2><div class="quatro">${[0, 10, 15, 25].map(x => op('alta', x, x === k, x ? x + 'ª' : 'Nunca', x ? 'rodada' : 'não sobe')).join('')}</div><p class="nota">${k ? `Da rodada ${k} em diante, o aluguel vale uma vez e meia, e sobe mais a cada ${TEMA.altaCada} rodadas.` : 'O aluguel fica igual do começo ao fim.'}</p></section>`; };
+
+// "34:300,37:0", o formato do motor, e um mapa da casa para o valor.
+const valorDasCasas = v => new Map(v ? v.split(',').map(x => x.split(':').map(Number)) : []);
+function ajustaCasas(a, quatro) {
+  const t = TEMA.tabelas[M.TAB], m = valorDasCasas(a.casas), nada = x => x ? rs(x) : 'Nada', lado = (h, c) => `<section class="lado"><h3>${h}</h3>${c}</section>`;
+  return (t.parada ? lado('Parar na Partida', `<div class="tres">${[['1', 'Como passar'], ['2', 'O dobro'], ['3', 'O triplo']].map(([x, y]) => op('aj-parada', x, +x === (a.parada || t.parada), y)).join('')}</div>`) : '')
+    + (t.pote ? lado('Feriado', `<div class="duas">${op('aj-pote', 1, a.pote !== 0, 'Paga o pote', 'O que se pagou de imposto e carta')}${op('aj-pote', 0, a.pote === 0, 'Não paga nada', 'Só descanso')}</div>`) : '')
+    + (t.fecha ? lado('Completar uma cidade', quatro('aj-fecha', [0, 1, 2, 3].map(x => x * t.fecha), a.fecha === undefined ? t.fecha : a.fecha, nada)) : '')
+    + M.casasDoBanco().map(c => lado(`${esc(c.nome)}: ${c.t === 'bonus' ? 'recebe' : 'paga'}`, `<div class="quatro">${[0, .5, 1, 2].map(x => Math.round(c.valor * x)).map(x => op('aj-banco', c.k + ':' + x, x === (m.has(c.k) ? m.get(c.k) : c.valor), nada(x))).join('')}</div>`)).join('');
+}
+
+/* Quanto costuma durar com estes ajustes. MEDIDO: partidas só de máquinas, em minutos a 18 s por vez, por número de participantes, por aluguel (normal, alto, roubado) e por rodada em que ele começa a subir
+   (nunca, 10, 15, 25): a partida inteira, até a primeira e até a segunda falência. DURA já traz o ritmo de gente; daqui sai só a proporção. Refazer com teste/duracao.js se as regras mudarem muito. */
+const MEDIDO = {
+  2: [[[49,49,49], [25,25,25], [26,26,26], [31,31,31]], [[39,39,39], [23,23,23], [23,23,23], [26,26,26]], [[33,33,33], [20,20,20], [23,23,23], [24,24,24]]],
+  3: [[[58,48,58], [37,28,37], [37,31,37], [43,36,43]], [[48,38,48], [29,24,29], [33,26,33], [37,32,37]], [[40,32,40], [27,23,27], [29,24,29], [33,29,33]]],
+  4: [[[77,54,63], [45,34,40], [46,38,42], [53,42,48]], [[59,41,49], [37,29,33], [42,30,36], [45,37,42]], [[49,34,41], [34,25,31], [34,28,31], [43,32,38]]],
+  6: [[[91,58,63], [54,40,45], [58,43,49], [67,52,56]], [[68,45,52], [47,34,40], [50,40,42], [57,45,50]], [[61,38,45], [45,31,36], [46,34,39], [52,38,45]]],
+  8: [[[101,62,68], [66,46,51], [75,50,57], [84,60,65]], [[82,48,54], [60,38,45], [62,45,50], [72,48,54]], [[72,41,47], [54,34,40], [59,38,44], [65,41,47]]],
+  10: [[[109,63,70], [79,54,59], [84,57,60], [92,63,70]], [[90,54,61], [71,45,51], [75,51,56], [84,54,61]], [[84,45,54], [64,39,47], [71,45,50], [77,45,54]]] };
+const CURTA = 35;                                                // em minutos: abaixo disto, a tela avisa
+function preveDuracao(o, n) {
+  const a = o.criador ? aj() : {}, k = [0, 10, 15, 25].indexOf(altaDaMesa(o)), perto = Object.keys(MEDIDO).map(Number), x = perto.filter(y => y <= n).pop(), y = perto.find(z => z >= n);
+  const le = (alug, alta, q) => (MEDIDO[x][alug][alta][q] + MEDIDO[y][alug][alta][q]) / 2;
+  const base = DURA[o.regra][n] / le(0, o.regra === 'rapida' ? 2 : 0, 0), cheia = le(a.alug || 0, Math.max(0, k), 0) * base;
+  return o.fim === 'falencia' ? Math.min(cheia, le(a.alug || 0, Math.max(0, k), o.falidos) * base) : o.fim === 'rodadas' ? Math.min(cheia, o.rodadas * n * .3 * base) : cheia;
+}
+
+// Os ajustes guardados neste aparelho, com nome: só os da mesa. Nada do que é de cada pessoa (dinheiro, imóveis, sorte) entra, porque na outra sala as pessoas são outras.
+const DA_MESA_TODA = ['saldo', 'volta', 'alug', 'ritmo', 'parada', 'pote', 'fecha', 'casas', 'mostra', 'revela'], MAX_MODELOS = 12, MAX_NOME_MODELO = 24;
+const nomeDoModelo = t => Sala.corta(String(t || '').replace(/\s+/g, ' ').trim(), MAX_NOME_MODELO).trim();
+function modeloCerto(m) {
+  if (!m || typeof m !== 'object' || !nomeDoModelo(m.nome)) return null;
+  const { regra, fim, minutos, falidos, rodadas, alta, nivel } = m, novo = { nome: nomeDoModelo(m.nome), ...arrumaRegras({ regra, fim, minutos, falidos, rodadas, alta, nivel }) };
+  if (!m.aj || typeof m.aj !== 'object') return novo;
+  const int = (x, a, z) => Number.isInteger(x) && x >= a && x <= z, j = m.aj, casas = M.casasCertas(j.casas), e01 = x => x === 0 || x === 1;
+  const serve = { saldo: int(j.saldo, 100, 20000), volta: int(j.volta, 0, 2000), alug: int(j.alug, 0, 2), ritmo: int(j.ritmo, 0, 2), parada: int(j.parada, 1, 5), pote: j.pote === 0, fecha: int(j.fecha, 0, 2000), casas: !!casas, mostra: e01(j.mostra), revela: e01(j.revela) };
+  return { ...novo, aj: Object.fromEntries(DA_MESA_TODA.filter(k => serve[k]).map(k => [k, k === 'casas' ? casas : j[k]])) };
+}
+const modelos = () => { const v = guarda.le('modelos'); return (Array.isArray(v) ? v : []).map(modeloCerto).filter(Boolean).slice(0, MAX_MODELOS); };
+const mexendoNaMesa = () => tela === 'sala' ? mando() && !!P && !P.S : tela === 'juntos' || tela === 'solo';
+function escolheModelo() {
+  const v = modelos();
+  return `<section class="bloco" role="group"><h2>Ajustes guardados</h2>${v.length ? `<ul class="sala-lista">${v.map((m, i) => `<li><div><b>${esc(m.nome)}</b><span>${esc(regrasTxt({ ...m, criador: !!m.aj }))}</span></div><button type="button" class="mini" data-a="modelo-usa" data-x="${i}" aria-label="Usar ${esc(m.nome)}">Usar</button><button type="button" class="ic fino" data-a="modelo-apaga" data-x="${i}" aria-label="Apagar ${esc(m.nome)}">${Arte.traco('fecha', 20)}</button></li>`).join('')}</ul>` : '<p class="nota">Guarde as regras desta mesa com um nome, para usar em outra partida sem escolher tudo de novo.</p>'}${b('claro', 'modelo-novo', 'Guardar os ajustes de agora')}</section>`;
+}
+function gGuardar() {
+  return { titulo: 'Guardar os ajustes', corpo: `<section class="lado"><h3>Nome</h3><input class="campo" id="campo-modelo" data-i="modelo" maxlength="${MAX_NOME_MODELO}" placeholder="Noite em família" value="${esc(ui.modelo || '')}" autocomplete="off" autocorrect="off" enterkeyhint="done" aria-label="Nome destes ajustes"${ui.campoErro === 'modelo' && ui.erro ? ' aria-invalid="true" aria-describedby="erro-modelo"' : ''}>${erroHTML('modelo')}<p class="nota">Fica só neste celular. Entram as regras e os ajustes da mesa. O dinheiro, os imóveis e a sorte de cada pessoa não entram.</p></section>`, pe: b('prim', 'modelo-guarda', 'Guardar') };
+}
+function usaModelo(m) {
+  mudaCfg({ regra: m.regra, fim: m.fim, minutos: m.minutos, falidos: m.falidos, rodadas: m.rodadas, alta: m.alta, nivel: m.nivel, niveis: [], criador: !!m.aj });
+  if (m.aj) mudaAj({ ...Object.fromEntries(DA_MESA_TODA.map(k => [k, undefined])), ...m.aj });
+  diz(`Ajustes de ${m.nome} na mesa.`);
+}
 
 /* ---------- telas fora da partida ---------- */
 
@@ -5223,18 +5600,19 @@ function tInicio() {
   ${b(abertas.length ? 'claro' : 'prim', 'ir', 'Cada um no seu celular', CFG.rede ? 'rede' : 'foraDaRede')}${b('claro', 'ir', 'Todos num aparelho só', 'juntos')}${b('claro', 'ir', 'Contra a máquina', 'solo')}
   ${saves.filter(s => s.acabou).map(s => botao(s, 'liso')).join('')}<div class="duas">${b('liso', 'regras', 'Como jogar')}${botaoSom('b liso')}</div><p class="aviso-casa">${SEM_LIGACAO}</p></div></section>`;
 }
+const conviteSom = () => EMO ? EMO.convite() : '';               // a pergunta do som, uma vez por aparelho
 function tJuntos() {
   const L = cfg.lugares, n = L.length, gentes = L.filter(x => !x.maq).length;
   return topoSimples('Todos num aparelho só') + `<section class="bloco" role="group"><h2>Quem joga</h2><ul class="lugares">${L.map((x, i) => `<li>${botaoPeca(x.peca, 'peca', i, `Peça de ${esc(x.maq ? 'uma máquina' : nomeDoLugar(i))}: ${Arte.PECAS[x.peca].nome}. Trocar`)}${x.maq ? '<span class="campo maq">Máquina</span>' : `<input class="campo" id="campo-l${i}" data-i="l${i}" maxlength="14" placeholder="${SUGERIDOS[i]}" value="${esc(x.nome)}" autocomplete="off" autocorrect="off" enterkeyhint="done" aria-label="Nome do participante ${i + 1}"${ui.campoErro === 'l' + i && ui.erro ? ` aria-invalid="true" aria-describedby="erro-l${i}"` : ''}>`}<button type="button" class="ic fino" data-a="tira-lugar" data-x="${i}" aria-label="Tirar ${esc(x.maq ? 'a máquina' : nomeDoLugar(i))}"${n <= MIN || (!x.maq && gentes < 2) ? ' disabled' : ''}>${Arte.traco('fecha', 20)}</button></li>${erroHTML('l' + i)}`).join('')}</ul>
   <div class="duas">${b('claro', 'mais-pessoa', 'Mais uma pessoa', undefined, n >= MAX ? ' disabled' : '')}${b('claro', 'mais-maquina', 'Mais uma máquina', undefined, n >= MAX ? ' disabled' : '')}</div>
   <p class="nota">Escrevam na ordem em que estão sentados. Toque na peça para trocar.</p></section>
-  ${escolheRegras(cfg, n)}${L.some(x => x.maq) ? escolheNivel(cfg) : ''}${b('prim', 'comeca-juntos', `Começar com ${n} participantes`)}`;
+  ${escolheRegras(cfg, n)}${L.some(x => x.maq) ? escolheNivel(cfg) : ''}${conviteSom()}${b('prim', 'comeca-juntos', `Começar com ${n} participantes`)}`;
 }
 const campoNome = () => `<section class="bloco" role="group"><h2>Seu nome e sua peça</h2><div class="nome-peca">${botaoPeca(cfg.peca, 'peca', 'eu', `Sua peça: ${Arte.PECAS[cfg.peca].nome}. Trocar`)}<input class="campo" id="campo-nome" data-i="nome" maxlength="14" placeholder="Como vão te chamar" value="${esc(nome)}" autocomplete="off" autocorrect="off" enterkeyhint="done" aria-label="Seu nome"${ui.campoErro === 'nome' && ui.erro ? ' aria-invalid="true" aria-describedby="erro-nome"' : ''}></div>${erroHTML('nome')}</section>`;
 function tSolo() {
   return topoSimples('Contra a máquina') + `${campoNome()}
   <section class="bloco" role="group"><h2>Adversários</h2>${passador('robos', 'robos', 0, `${cfg.robos} ${plural(cfg.robos, 'máquina', 'máquinas')}`, cfg.robos <= 1, cfg.robos >= MAX - 1, 'Tirar uma máquina', 'Pôr mais uma máquina')}</section>
-  ${escolheNivel(cfg)}${escolheRegras(cfg, cfg.robos + 1)}${b('prim', 'comeca-solo', 'Começar a partida')}`;
+  ${escolheNivel(cfg)}${escolheRegras(cfg, cfg.robos + 1)}${conviteSom()}${b('prim', 'comeca-solo', 'Começar a partida')}`;
 }
 function tForaDaRede() {
   return topoSimples('Cada um no seu celular') + `<div class="bloco solto"><p class="grande">Esta página não deixa um celular conversar com o outro.</p><p>Para jogar cada um no seu, é preciso a versão publicada na internet.</p>
@@ -5257,7 +5635,7 @@ function avisoDaRede() {
 }
 // iPhone antigo não deixa a página manter a tela acesa: a pessoa precisa saber, ou some da partida sem entender.
 const telaApaga = () => 'wakeLock' in navigator ? '' : '<p class="nota">Este celular apaga a tela sozinho, e quem some por um minuto é trocado pela máquina até voltar. Durante o jogo, deixe o Bloqueio Automático em Nunca, nos ajustes de tela.</p>';
-const regrasTxt = o => `Regra ${o.regra === 'rapida' ? 'rápida' : 'clássica'}, ${o.fim === 'tempo' ? `com tempo de ${tempoTxt(o.minutos)}` : 'até sobrar um'}.${o.criador ? ' Modo criador ligado.' : ''}`;
+const regrasTxt = o => `Regra ${o.regra === 'rapida' ? 'rápida' : 'clássica'}, ${o.fim === 'tempo' ? `com tempo de ${tempoTxt(o.minutos)}` : o.fim === 'falencia' ? `até a ${ordinal(o.falidos)} falência` : o.fim === 'rodadas' ? `em ${o.rodadas} rodadas` : 'até sobrar um'}.${o.alta === undefined ? '' : o.alta ? ` O aluguel sobe da rodada ${o.alta} em diante.` : ' O aluguel não sobe.'}${o.criador ? ' Modo criador ligado.' : ''}`;
 const esperaPagina = () => !!P && paginasVelhas(VE_AJUSTES).length > 0;
 function tSala() {
   const barra = `<header class="barra"><button type="button" class="ic" data-a="sair" aria-label="Sair da sala">${Arte.traco('volta')}</button><h1>Sala de espera</h1></header>${avisoDaRede()}`;
@@ -5270,8 +5648,8 @@ function tSala() {
   const dentro = P.gente.some(g => g.id === meuId);
   const robos = Sala.nomesDeMaquina(P.gente.map(g => g.nome), P.maquinas);
   const sumiu = g => g.id !== meuId && sumiuEm.has(g.id);
-  const quem = `<ul class="sala-lista">${P.gente.map((g, i) => `<li${sumiu(g) ? ' class="fora"' : ''}>${g.id === meuId ? botaoPeca(pcs[i], 'peca', 'eu', `Sua peça: ${Arte.PECAS[pcs[i]].nome}. Trocar`) : Arte.ficha(pcs[i], 40)}<div><b>${esc(g.nome)}</b><span>${[i === 0 ? 'criou a sala' : '', g.id === meuId ? 'este celular' : '', sumiu(g) ? 'fora' : ''].filter(Boolean).join(', ')}</span></div>${mando() && i ? `<button type="button" class="mini" data-a="tira" data-x="${esc(g.id)}" aria-label="Tirar ${esc(g.nome)} da sala">Tirar</button>` : ''}</li>`).join('')}${robos.map((x, i) => `<li>${Arte.ficha(pcs[P.gente.length + i], 40)}<div><b>${esc(x)}</b><span>máquina</span></div></li>`).join('')}</ul>`;
-  const codigo = `<div class="codigo-grande"><span>Código da sala</span><b>${esc(cod)}</b>${b('prim', 'convida', 'Mandar o convite')}</div>`;
+  const quem = `<ul class="sala-lista">${P.gente.map((g, i) => `<li${sumiu(g) ? ' class="fora"' : ''}>${g.id === meuId ? botaoPeca(pcs[i], 'peca', 'eu', `Sua peça: ${Arte.PECAS[pcs[i]].nome}. Trocar`) : Arte.ficha(pcs[i], 40)}<div><b>${esc(g.nome)}</b><span>${[i === 0 ? 'criou a sala' : '', g.id === meuId ? 'este celular' : '', sumiu(g) ? 'fora' : ''].filter(Boolean).join(', ')}</span></div>${mando() && i ? `<button type="button" class="mini" data-a="tira" data-x="${esc(g.id)}" aria-label="Tirar ${esc(g.nome)} da sala">Tirar</button>` : ''}</li>`).join('')}${robos.map((x, i) => `<li>${Arte.ficha(pcs[P.gente.length + i], 40)}<div><b>${esc(x)}</b><span>máquina ${NIVEIS[nivelDe(P.op, i)].toLowerCase()}</span></div></li>`).join('')}</ul>`;
+  const codigo = `<div class="codigo-grande"><span>Código da sala</span><b>${esc(cod)}</b>${b('prim', 'convida', 'Mandar o convite')}</div>` + conviteSom();
   const titulo = `<h2>Na sala, ${total} de ${MAX}</h2>`;
   if (!souDono) return barra + codigo + `<section class="bloco">${titulo}${quem}<p class="nota">${regrasTxt(P.op)}</p>${P.op.criador ? avisoDoModo() : ''}${telaApaga()}</section><p class="espera">${!dentro ? 'Entrando na sala.' : sumiu(P.gente[0]) ? `${quemCriou()} está fora agora. Só quem criou a sala pode começar.` : `Esperando ${quemCriou()} começar.`}</p>`;
   if (!mando()) return barra + codigo + `<section class="bloco">${titulo}${quem}</section><p class="espera">Voltando para a sala.</p>`;
@@ -5288,15 +5666,16 @@ const leve = t => LEVES.has(t) || (t === 'paga' && S.fase === 'cobranca');      
 const ocupado = () => tocando && (!leve(cenaAgora) || cenas.some(e => !leve(e.t)));
 const minutosQueFaltam = () => { const r = M.restante(S); return r === null ? null : Math.max(0, r - Math.min(120000, Date.now() - chegouEm)); };
 function relogioTxt() {
-  if (S.op.fim !== 'tempo' || S.fase === 'fim') return '';
+  if (S.fase === 'fim') return '';
   if (S.ultima) return 'Última rodada';
+  if (S.op.fim !== 'tempo') return '';
   const ms = minutosQueFaltam();
   return ms < 60000 ? 'Menos de 1 min' : `${tempoCurto(ms)}`;
 }
 const tempoCurto = ms => { const m = Math.ceil(ms / 60000); return m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ' ' + m % 60 : ''}` : `${m} min`; };
 function topo() {
   const m = M.multiplicador(S), t = relogioTxt();
-  return `<button type="button" class="ic" data-a="menu" aria-label="Menu">${Arte.traco('menu')}</button><div class="topo-meio"><b>${S.fase === 'fim' ? 'Fim da partida' : `Rodada ${vis ? vis.rod : S.rod}`}</b>${m > 1 ? `<span>Aluguéis ${String(m).replace('.', ',')} vezes</span>` : ''}${S.op.criador ? '<span>Modo criador</span>' : ''}</div>${t ? `<span class="topo-tempo">${Arte.traco('relogio', 17)}${t}</span>` : ''}${modo === 'juntos' && pilha.length ? `<button type="button" class="ic" data-a="desfaz" aria-label="Desfazer a última jogada">${Arte.traco('desfaz')}</button>` : ''}`;
+  return `<button type="button" class="ic" data-a="menu" aria-label="Menu">${Arte.traco('menu')}</button><div class="topo-meio"><b>${S.fase === 'fim' ? 'Fim da partida' : `Rodada ${vis ? vis.rod : S.rod}${S.op.fim === 'rodadas' ? ` de ${S.op.rodadas}` : ''}`}</b>${m > 1 ? `<span>Aluguéis ${String(m).replace('.', ',')} vezes</span>` : ''}${S.op.criador ? '<span>Modo criador</span>' : ''}</div>${t ? `<span class="topo-tempo">${Arte.traco('relogio', 17)}${t}</span>` : ''}${modo === 'juntos' && pilha.length ? `<button type="button" class="ic" data-a="desfaz" aria-label="Desfazer a última jogada">${Arte.traco('desfaz')}</button>` : ''}`;
 }
 // O tabuleiro em tela cheia: inteiro, de perto, girado, inclinado. A partida segue por trás, e o botão de baixo avisa quando ela espera alguém daqui.
 const vistaDaMesa = () => { try { return T && T.vista ? T.vista() : { modo: 'segue', casa: -1, deCima: false }; } catch { return { modo: 'segue', casa: -1, deCima: false }; } };
@@ -5536,6 +5915,7 @@ function folhaVale() {
   const f = ui.folha;
   if (f.t === 'regras') return true;
   if (f.t === 'ajustes') return ajustando();
+  if (f.t === 'guardar') return mexendoNaMesa();
   if (!S || tela !== 'jogo') return false;
   if (f.t === 'criador' && !podeMexer()) return false;
   if (f.t === 'juntar' && !Bc.juntarVale()) return false;        // juntou e pagou, ou a conta não existe mais
@@ -5544,7 +5924,7 @@ function folhaVale() {
 function folha() {
   const f = ui.folha;
   if (!f) return '';
-  const g = { titulos: gTitulos, casa: gCasa, negociar: gNegociar, mesa: gMesa, historico: gHistorico, juntar: () => Bc.gJuntar(f.x), regras: gRegras, criador: gCriador, ajustes: gAjustes }[f.t]();
+  const g = { titulos: gTitulos, casa: gCasa, negociar: gNegociar, mesa: gMesa, historico: gHistorico, juntar: () => Bc.gJuntar(f.x), regras: gRegras, criador: gCriador, ajustes: gAjustes, guardar: gGuardar }[f.t]();
   return `<div class="veu" data-a="fecha-fora"><section class="gaveta" role="dialog" aria-modal="true" aria-labelledby="gaveta-t" tabindex="-1"><header>${g.volta ? `<button type="button" class="ic" data-a="${g.volta[0]}"${g.volta[1] === undefined ? '' : ` data-x="${g.volta[1]}"`} aria-label="Voltar">${Arte.traco('volta')}</button>` : ''}<h2 id="gaveta-t">${g.titulo}</h2><button type="button" class="ic" data-a="fecha" aria-label="Fechar">${Arte.traco('fecha')}</button></header>${chamado()}<div class="rola" data-rola="${f.t}${f.k === undefined ? '' : ' ' + esc(f.k)}">${g.corpo}</div>${g.pe ? `<footer>${g.pe}</footer>` : ''}</section></div>`;
 }
 // Com a gaveta aberta, a pessoa não vê o painel: se a mesa espera por ela, a gaveta avisa.
@@ -5605,7 +5985,7 @@ function gCasa() {
   const volta = ui.folha.de ? ['volta-folha'] : null;
   if (!k.preco) {
     const pote = S.pote === undefined ? '' : `Quem parar aqui leva o que está no pote: ${rs(S.pote)}. Ele junta o que todos pagam ao banco em IPVA, IPTU e cartas.`;      // o Feriado e a Partida das partidas de 64 casas
-    const txt = { partida: M.parada(daMesa()) === M.volta(daMesa()) ? `Quem passa ou para aqui recebe ${rs(M.volta(daMesa()))}.` : `Quem passa por aqui recebe ${rs(M.volta(daMesa()))}. Quem para bem aqui recebe ${rs(M.parada(daMesa()))}.`, patio: `Quem só está de visita não paga nada. Quem está preso tem três saídas: pagar ${rs(TEMA.fianca)} antes de jogar, usar a carta de liberação ou tirar dados iguais. Na terceira tentativa sem dados iguais, paga ${rs(TEMA.fianca)} e anda.`, descanso: pote || 'Parou aqui, não acontece nada. Bom descanso.', blitz: 'Parou na blitz, vai direto para o Pátio do Detran, sem receber na Partida.' + (M.tabela(daMesa()).visita ? ' Na primeira vez de cada pessoa, é só visita. Da segunda em diante, a pessoa fica presa.' : ''), carta: 'Parou aqui, tira uma carta de Sorte na estrada.', imposto: `Parou aqui, paga ${rs(k.valor || 0)} ao banco.`, bonus: `Parou aqui, recebe ${rs(k.valor || 0)}.` }[k.t];
+    const txt = { partida: M.parada(daMesa()) === M.volta(daMesa()) ? `Quem passa ou para aqui recebe ${rs(M.volta(daMesa()))}.` : `Quem passa por aqui recebe ${rs(M.volta(daMesa()))}. Quem para bem aqui recebe ${rs(M.parada(daMesa()))}.`, patio: `Quem só está de visita não paga nada. Quem está preso tem três saídas: pagar ${rs(TEMA.fianca)} antes de jogar, usar a carta de liberação ou tirar dados iguais. Na terceira tentativa sem dados iguais, paga ${rs(TEMA.fianca)} e anda.`, descanso: pote || 'Parou aqui, não acontece nada. Bom descanso.', blitz: 'Parou na blitz, vai direto para o Pátio do Detran, sem receber na Partida.' + (M.tabela(daMesa()).visita ? ' Na primeira vez de cada pessoa, é só visita. Da segunda em diante, a pessoa fica presa.' : ''), carta: 'Parou aqui, tira uma carta de Sorte na estrada.', imposto: k.valor ? `Parou aqui, paga ${rs(k.valor)} ao banco.` : 'Nesta partida, quem para aqui não paga nada.', bonus: k.valor ? `Parou aqui, recebe ${rs(k.valor)}.` : 'Nesta partida, quem para aqui não recebe nada.' }[k.t];
     return { titulo: esc(k.nome), volta, corpo: `<p class="grande">${txt}</p>` };
   }
   const d = S.dono[c];
@@ -5717,7 +6097,7 @@ function gMonta() {
 function gMesa() {
   const v = S.eq.map((_, i) => ({ i, p: M.patrimonio(S, i) })).sort((x, y) => S.vivo[y.i] - S.vivo[x.i] || y.p - x.p || x.i - y.i);
   const semDono = M.TITULOS.filter(c => S.dono[c] < 0).length;
-  return { titulo: 'Placar', corpo: `<ol class="ranking">${v.map(({ i, p }) => `<li class="${S.vivo[i] ? '' : 'caiu'}"><button type="button" data-a="pessoa" data-x="${i}">${Arte.ficha(S.eq[i].peca, 34)}<div><b>${nm(i)}</b><span>${[S.eq[i].tipo === 'maquina' ? 'máquina' : '', !S.vivo[i] ? (S.eq[i].saiu ? 'saiu da partida' : 'faliu') : '', foraDoAr(i) ? 'sem sinal' : '', S.vivo[i] ? [ondeEsta(i), (k => `${k} ${plural(k, 'propriedade', 'propriedades')}`)(M.TITULOS.filter(c => S.dono[c] === i).length)].join(', ') : ''].filter(Boolean).join(', ')}</span></div><div class="val"><b>${rs(p)}</b><span>saldo ${rs(S.saldo[i])}</span></div></button></li>`).join('')}</ol><p class="nota">Patrimônio: saldo, mais o preço das propriedades (metade, se hipotecada), mais o que foi gasto nas obras.</p><p class="nota">${semDono ? `${semDono} ${plural(semDono, 'propriedade ainda sem dono', 'propriedades ainda sem dono')}.` : 'Todas as propriedades têm dono.'} ${regrasTxt(S.op)}</p>` };
+  return { titulo: 'Placar', corpo: `<ol class="ranking">${v.map(({ i, p }) => `<li class="${S.vivo[i] ? '' : 'caiu'}"><button type="button" data-a="pessoa" data-x="${i}">${Arte.ficha(S.eq[i].peca, 34)}<div><b>${nm(i)}</b><span>${[S.eq[i].tipo === 'maquina' ? 'máquina' + (S.eq[i].era ? '' : ' ' + NIVEIS[S.eq[i].nivel === undefined ? S.op.nivel : S.eq[i].nivel].toLowerCase()) : '', !S.vivo[i] ? (S.eq[i].saiu ? 'saiu da partida' : 'faliu') : '', foraDoAr(i) ? 'sem sinal' : '', S.vivo[i] ? [ondeEsta(i), (k => `${k} ${plural(k, 'propriedade', 'propriedades')}`)(M.TITULOS.filter(c => S.dono[c] === i).length)].join(', ') : ''].filter(Boolean).join(', ')}</span></div><div class="val"><b>${rs(p)}</b><span>saldo ${rs(S.saldo[i])}</span></div></button></li>`).join('')}</ol>${['falencia', 'rodadas'].includes(S.op.fim) ? `<p class="nota">${comoAcaba(S.op)}</p>` : ''}<p class="nota">Patrimônio: saldo, mais o preço das propriedades (metade, se hipotecada), mais o que foi gasto nas obras.</p><p class="nota">${semDono ? `${semDono} ${plural(semDono, 'propriedade ainda sem dono', 'propriedades ainda sem dono')}.` : 'Todas as propriedades têm dono.'} ${regrasTxt(S.op)}</p>` };
 }
 function gHistorico() {
   const v = S.ev.filter(e => e.n <= visto || !tocando).map(e => [e, frase(e)]).filter(x => x[1]).reverse();
@@ -5730,7 +6110,7 @@ function gRegras() {
   return { titulo: 'Como jogar', corpo: `<article class="regras">
   <h3>A ideia</h3><p>Dê a volta pelo tabuleiro, compre propriedades e cobre aluguel de quem parar nelas. Quem fica sem ter como pagar vai à falência. Jogam de ${MIN} a ${MAX} participantes, pessoas ou máquinas. Cada um começa com ${rs(TEMA.saldo)}.</p>
   <h3>A sua vez</h3><ul><li>Toque na bolinha do Claude para jogar os dois dados, e ande. Ela fica no meio do tabuleiro e aparece também embaixo, na sua vez. Passou pela Partida, recebe ${rs(M.volta(daMesa()))}.</li><li>${M.tabela(daMesa()).uma ? 'Dados iguais: mais uma jogada. Se saírem iguais outra vez, a vez passa.' : 'Dados iguais: joga de novo. Três vezes seguidas: vai para o Pátio do Detran.'}</li><li>Casa sem dono: compre pelo preço ou mande a leilão. Casa com dono: ${S && !S.op.pix ? 'o aluguel sai sozinho do seu saldo.' : 'toque em Pagar, e o aluguel vai para a pessoa. A mesa espera. O que é do banco sai sozinho.'}</li><li>Resolvida a casa, a vez passa sozinha.</li></ul>
-  <h3>Casas que dão dinheiro</h3><ul>${CASAS.filter(c => c.t === 'bonus').map(c => `<li><b>${esc(c.nome)}.</b> Quem parar nela recebe ${rs(c.valor)}.</li>`).join('')}<li><b>Partida.</b> ${M.parada(daMesa()) === M.volta(daMesa()) ? `Quem passa ou para nela recebe ${rs(M.volta(daMesa()))}.` : `Quem passa por ela recebe ${rs(M.volta(daMesa()))}. Quem para bem nela recebe ${rs(M.parada(daMesa()))}.`}</li>${M.tabela(daMesa()).pote ? `<li><b>Feriado.</b> O que todos pagam ao banco em IPVA, IPTU e cartas junta num pote. Quem parar no Feriado leva tudo.</li>` : ''}${M.tabela(daMesa()).fecha ? `<li><b>Cidade completa.</b> Quem junta as 3 propriedades de uma cidade recebe ${rs(M.tabela(daMesa()).fecha)} do banco, uma vez por cidade em cada partida.</li>` : ''}</ul>
+  <h3>Casas que dão dinheiro</h3><ul>${CASAS.filter(c => c.t === 'bonus' && c.valor).map(c => `<li><b>${esc(c.nome)}.</b> Quem parar nela recebe ${rs(c.valor)}.</li>`).join('')}<li><b>Partida.</b> ${M.parada(daMesa()) === M.volta(daMesa()) ? `Quem passa ou para nela recebe ${rs(M.volta(daMesa()))}.` : `Quem passa por ela recebe ${rs(M.volta(daMesa()))}. Quem para bem nela recebe ${rs(M.parada(daMesa()))}.`}</li>${M.temPote(daMesa()) ? `<li><b>Feriado.</b> O que todos pagam ao banco em IPVA, IPTU e cartas junta num pote. Quem parar no Feriado leva tudo.</li>` : ''}${M.premio(daMesa()) ? `<li><b>Cidade completa.</b> Quem junta as 3 propriedades de uma cidade recebe ${rs(M.premio(daMesa()))} do banco, uma vez por cidade em cada partida.</li>` : ''}</ul>
   <h3>Suas cartinhas</h3><p>O botão Cartinhas mostra tudo o que você tem. Toque numa para ver os aluguéis, hipotecar ou resgatar.</p>
   <h3>A qualquer hora</h3><p>Negociar, hipotecar, resgatar e vender obra valem sempre, mesmo na vez dos outros. Construir é só na sua vez, parando na cidade.</p>
   <h3>Leilão</h3><p>Todo mundo que tem dinheiro participa, também quem mandou a leilão. O lance mínimo é ${rs(TEMA.minimoLeilao)}. Ganha o maior lance. Cada um no seu celular, o martelo bate sozinho 15 segundos depois do último lance. Num aparelho só, vocês batem o martelo.</p>
@@ -5740,9 +6120,10 @@ function gRegras() {
   <h3>Negociar</h3><p>Troque propriedades, dinheiro e cartas de liberação com qualquer pessoa. Cidade com obra não entra. A proposta cai se ninguém responder em 3 voltas da mesa.</p>
   <h3>Pátio do Detran</h3><p>${M.tabela(daMesa()).visita ? 'Vai para lá quem para na Blitz ou tira a carta errada. A primeira vez de cada pessoa é só um aviso: ela vai de visita e joga normalmente na vez seguinte. Da segunda em diante, fica presa.' : 'Vai para lá quem para na Blitz, tira a carta errada ou três dados iguais seguidos.'} Para sair: pagar ${rs(TEMA.fianca)} antes de jogar, usar a carta de liberação ou tirar dados iguais. Na terceira tentativa sem dados iguais, paga ${rs(TEMA.fianca)} e anda. De lá, os aluguéis continuam entrando.</p>
   <h3>Sem dinheiro</h3><p>Venda obras, hipoteque ou negocie: a tela mostra quanto falta e o que dá para fazer. Juntou, toque em Pagar. Se não der, declare falência. Devendo a uma pessoa, ela fica com tudo. Devendo ao banco, as propriedades voltam a ficar à venda.</p>
-  <h3>Regra rápida</h3><p>Cada um começa com 2 propriedades sorteadas. Da rodada ${TEMA.altaDe} em diante é alta temporada: os aluguéis valem uma vez e meia, e sobem mais a cada ${TEMA.altaCada} rodadas.</p>
-  <h3>Com tempo</h3><p>Quando o tempo acaba, a rodada termina e vence o maior patrimônio: saldo, mais o preço das propriedades (metade, se hipotecada), mais o que foi gasto em obras.</p>
-  <h3>Modo criador</h3><p>É opcional, e fica junto das regras. Quem abre a partida é o administrador: antes de começar, toca em Ajustar a partida e escolhe o dinheiro e os imóveis de cada pessoa na largada, a sorte de cada uma, de 0,5 a 5,0, o aluguel, o dinheiro por volta e o ritmo. Só essa pessoa vê os ajustes, e quando a partida começa tudo trava. Em todos os celulares aparece que o modo está ligado.</p>
+  <h3>Regra rápida</h3><p>Cada um começa com 2 propriedades sorteadas, e a alta temporada vem da rodada ${TEMA.altaDe} em diante.</p>
+  <h3>Alta temporada</h3><p>Os aluguéis passam a valer uma vez e meia, e sobem mais a cada ${TEMA.altaCada} rodadas. Quem abre a partida escolhe de que rodada em diante, em qualquer regra, ou que não suba.</p>
+  <h3>Como acaba</h3><p>A partida vai até sobrar um, ou acaba antes: com tempo, na primeira ou na segunda falência, ou depois de um número certo de rodadas. Quem só sai da partida, sem dever, não conta como falência. Acabando antes, a rodada termina e vence o maior patrimônio: saldo, mais o preço das propriedades (metade, se hipotecada), mais o que foi gasto em obras.</p>
+  <h3>Modo criador</h3><p>É opcional, e fica junto das regras. Quem abre a partida é o administrador: antes de começar, toca em Ajustar a partida e escolhe o dinheiro e os imóveis de cada pessoa na largada, a sorte de cada uma, de 0,5 a 5,0, o aluguel, o dinheiro por volta, o dinheiro das casas e o ritmo. Só essa pessoa vê os ajustes, e quando a partida começa tudo trava. Em todos os celulares aparece que o modo está ligado.</p>
   <h3>Ver o tabuleiro</h3><p>O botão Ver o tabuleiro abre a mesa inteira em tela cheia. Arraste para girar, toque numa casa para chegar perto e toque de novo para abrir a ficha dela. Com dois dedos, aproxime, afaste e gire. Os botões de baixo fazem o mesmo.</p>
   <h3>Cada um no seu celular</h3><p>Uma pessoa cria a sala e manda o código. Se alguém sair por mais de um minuto, a máquina joga no lugar até a pessoa voltar. A partida não para nem se quem criou a sala sair.</p>
   ${Object.keys(FOTOS).length ? `<h3>Fotos das lojas, das empresas e dos lugares</h3><p>Cada loja da Fancar mostra uma loja da marca, com o letreiro. As empresas mostram uma loja, um restaurante ou a própria usina. As cidades mostram a rua ou o lugar de verdade. As fotos vêm do Wikimedia Commons, com licença livre. Obrigado a quem fotografou.</p><ul>${Object.values(FOTOS).map(f => `<li>${linkFora(`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.pag)}`, esc(f.loja))}, de ${esc(f.autor)}, licença ${linkFora(`https://creativecommons.org/${licenca(f.lic)[1]}/`, licenca(f.lic)[0])}</li>`).join('')}</ul><p>Foram recortadas e reduzidas, e em algumas as placas dos carros ou um trecho foram borrados. As versões recortadas seguem com a mesma licença. Os nomes e os letreiros são das marcas, que não têm ligação com o jogo.</p>` : ''}
@@ -5760,7 +6141,7 @@ function tFim() {
   if (r) itens.push(`Quem mais recebeu aluguel: <b>${r[0]}</b>, ${rs(r[1])}.`);
   if (p) itens.push(`Quem mais pagou aluguel: <b>${p[0]}</b>, ${rs(p[1])}.`);
   if (g) itens.push(`Mais voltas no tabuleiro: <b>${g[0]}</b>, ${g[1]}.`);
-  const porque = { ultimo: S.eq.some(x => x.saiu) ? 'Todos os outros saíram ou foram à falência.' : 'Todos os outros foram à falência.', tempo: 'O tempo acabou, e venceu o maior patrimônio.', maquinas: 'Só sobraram máquinas, e venceu o maior patrimônio.' }[f.motivo] || '';
+  const porque = { ultimo: S.eq.some(x => x.saiu) ? 'Todos os outros saíram ou foram à falência.' : 'Todos os outros foram à falência.', tempo: 'O tempo acabou, e venceu o maior patrimônio.', falencia: `Veio a ${ordinal(S.op.falidos)} falência, e venceu o maior patrimônio.`, rodadas: 'As rodadas acabaram, e venceu o maior patrimônio.', maquinas: 'Só sobraram máquinas, e venceu o maior patrimônio.' }[f.motivo] || '';
   const manda = modo !== 'rede' || mando();
   return `${avisoDaRede()}<section class="vitoria"><div class="pecas">${v.map(i => Arte.ficha(S.eq[i].peca, 76)).join('')}</div><h1>${v.length > 1 ? 'Empate de' : 'Vitória de'} ${junta(v.map(nm))}</h1><p>${porque} ${plural(S.rod, 'Foi', 'Foram')} ${S.rod} ${plural(S.rod, 'rodada', 'rodadas')}.</p></section>
   <ol class="ranking final">${f.placar.map(x => `<li><i>${x.lugar}</i>${Arte.ficha(S.eq[x.q].peca, 34)}<div><b>${nm(x.q)}</b><span>${S.vivo[x.q] ? `saldo ${rs(S.saldo[x.q])}` : S.eq[x.q].saiu ? 'saiu da partida' : 'faliu'}</span></div><div class="val"><b>${S.vivo[x.q] ? rs(x.pat) : ''}</b></div></li>`).join('')}</ol>
@@ -5857,12 +6238,32 @@ const TOQUES = {
   ir(x) { vai(x); },
   regras() { ui.dlg = null; abreFolha({ t: 'regras' }); },
   som() { comSom = !comSom; guarda.poe('som', comSom); som('compra'); desenha(); },
+  ...(EMO ? EMO.toques : {}),
   plano() { cfg.plano = !(cfg.plano || falhou3d); falhou3d = false; quedas3d = 0; quedasPlano = 0; semMesa = false; salvaCfg(); desmontaMesa(); desenha(); },
   rapido() { cfg.rapido = !cfg.rapido; salvaCfg(); paraMaquina(); desenha(); },
   recarrega() { location.reload(); },
 
-  regra(x) { if (['classica', 'rapida'].includes(x)) mudaCfg({ regra: x }); },
-  fim(x) { if (['ultimo', 'tempo'].includes(x)) mudaCfg({ fim: x }); },
+  regra(x) { if (['classica', 'rapida'].includes(x)) mudaCfg({ regra: x, alta: undefined }); },      // cada regra volta com o aluguel de costume dela
+  fim(x) { if (M.FINS.includes(x)) mudaCfg({ fim: x }); },
+  falidos(x) { if ([1, 2].includes(+x)) mudaCfg({ falidos: +x }); },
+  rodadas(x) { if ([20, 30, 40, 50, 60].includes(+x)) mudaCfg({ rodadas: +x }); },
+  alta(x) { const o = tela === 'sala' ? P.op : cfg; if ([0, 10, 15, 25].includes(+x)) mudaCfg({ alta: +x === M.altaPadrao(o.regra) ? undefined : +x }); },
+  'nivel-maq'(x) {
+    const o = tela === 'sala' ? P.op : cfg, i = +x, n = asMaquinas().length, novo = (nivelDe(o, i) + 1) % 3;
+    if (i < n) mudaCfg({ niveis: Array.from({ length: n }, (_, k) => { const v = k === i ? novo : nivelDe(o, k); return v === o.nivel ? null : v; }) });
+  },
+  'modelo-novo'() { if (!mexendoNaMesa()) return; ui.erro = ''; ui.campoErro = ''; ui.modelo = ''; abreFolha({ t: 'guardar' }); },
+  'modelo-guarda'() {
+    if (!mexendoNaMesa()) return;
+    const n = nomeDoModelo(ui.modelo), v = modelos(), o = tela === 'sala' ? P.op : cfg, igual = v.findIndex(m => Sala.mesmoNome(m.nome, n));
+    const erro = !n ? 'Escreva um nome primeiro.' : igual < 0 && v.length >= MAX_MODELOS ? `Já há ${MAX_MODELOS} guardados. Apague um antes.` : '';
+    if (erro) { ui.erro = erro; ui.campoErro = 'modelo'; desenha(); focaErro(); return; }
+    const m = modeloCerto({ ...o, nome: n, aj: o.criador ? aj() : undefined });
+    const faz = () => { guarda.poe('modelos', igual < 0 ? v.concat(m) : v.map((y, k) => k === igual ? m : y)); ui.folha = null; ui.erro = ''; diz(`Guardado: ${m.nome}.`); desenha(); };
+    if (igual < 0) faz(); else pergunta(`Trocar ${v[igual].nome}?`, 'Já existe um com esse nome. O que estava guardado nele será trocado pelos ajustes de agora.', 'Não trocar', 'Trocar', faz);
+  },
+  'modelo-usa'(x) { const m = modelos()[+x]; if (m && mexendoNaMesa()) usaModelo(m); },
+  'modelo-apaga'(x) { const v = modelos(), m = v[+x]; if (m) pergunta(`Apagar ${m.nome}?`, 'Só os ajustes guardados com esse nome saem deste celular.', 'Não apagar', 'Apagar', () => { guarda.poe('modelos', modelos().filter(y => y.nome !== m.nome)); desenha(); }); },
   minutos(x) { if ([30, 45, 60, 90, 120].includes(+x)) mudaCfg({ minutos: +x }); },
   criador(x) { mudaCfg({ criador: x === '1' }); },
   ajustes() { if (ajustando()) abreFolha({ t: 'ajustes' }); },
@@ -5894,11 +6295,15 @@ const TOQUES = {
   'aj-saldo'(x) { mudaAj({ saldo: +x }); },
   'aj-volta-rs'(x) { mudaAj({ volta: +x }); },
   'aj-alug'(x) { mudaAj({ alug: +x }); },
+  'aj-parada'(x) { mudaAj({ parada: +x === TEMA.tabelas[M.TAB].parada ? undefined : +x }); },
+  'aj-pote'(x) { mudaAj({ pote: +x ? undefined : 0 }); },
+  'aj-fecha'(x) { mudaAj({ fecha: +x === TEMA.tabelas[M.TAB].fecha ? undefined : +x }); },
+  'aj-banco'(x) { const [k, v] = x.split(':').map(Number), m = valorDasCasas(aj().casas); m.set(k, v); mudaAj({ casas: M.casasCertas([...m].map(y => y.join(':')).join()) || undefined }); },
   'aj-ritmo'(x) { mudaAj({ ritmo: +x }); },
   'aj-mostra'(x) { mudaAj({ mostra: +x }); },
   'aj-revela'(x) { mudaAj({ revela: +x }); },
   'aj-zera'() { if (tela === 'sala') atualizaSala({ aj: {} }); else cfg.aj = {}; desenha(); },
-  nivel(x) { if ([0, 1, 2].includes(+x)) mudaCfg({ nivel: +x }); },
+  nivel(x) { if ([0, 1, 2].includes(+x)) mudaCfg({ nivel: +x, niveis: [] }); },
   robos(x) { cfg.robos = Math.max(1, Math.min(MAX - 1, cfg.robos + (+x > 0 ? 1 : -1))); salvaCfg(); desenha(); },
   'sala-robo'(x) { if (mando() && P && !P.S) trocaP(Sala.comMaquinas(P, P.maquinas + (+x > 0 ? 1 : -1))); },
   'mais-pessoa'() { if (cfg.lugares.length < MAX) { novoLugar(); ui.erro = ''; salvaCfg(); desenha(); } },
@@ -6078,7 +6483,7 @@ const TOQUES = {
   denovo() {
     if (!S || S.fase !== 'fim') return;
     if (modo === 'rede') { if (mando() && esperaPagina()) { diz(recarreguem(paginasVelhas(VE_AJUSTES))); return; } if (mando()) { desmontaMesa(); trocaP(Sala.deNovo(P, novaSemente(), Date.now())); } return; }
-    comeca(modo, S.eq.map(e => ({ nome: e.nome, cor: e.cor, peca: e.peca, tipo: e.era || e.tipo })), S.op);
+    comeca(modo, S.eq.map(e => ({ nome: e.nome, cor: e.cor, peca: e.peca, tipo: e.era || e.tipo, nivel: e.nivel })), S.op);
   },
 };
 const donoDaFolha = () => ui.folha && ui.folha.q !== undefined ? ui.folha.q : euNaFolha();
@@ -6133,6 +6538,7 @@ document.addEventListener('input', e => {
   const i = e.target.dataset && e.target.dataset.i;
   if (!i) return;
   if (i === 'nome') { nome = Sala.limpaNome(e.target.value); guarda.poe('nome', nome); }
+  else if (i === 'modelo') ui.modelo = Sala.corta(e.target.value, MAX_NOME_MODELO);
   else if (i === 'cod') {
     codDigitado = e.target.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
     if (e.target.value !== codDigitado) e.target.value = codDigitado;

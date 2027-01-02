@@ -15,7 +15,7 @@ import base64, hashlib, json, os, re, shutil, subprocess, sys
 D = os.path.dirname(os.path.abspath(__file__))
 SAIDA = os.path.join(D, 'dist')
 NM = os.path.join(D, 'node_modules')
-PROPRIOS = ['tema.js', 'motor.js', 'robo.js', 'rede.js', 'fotos.js', 'arte.js', 'mesa.js', 'banco.js', 'jogo.js']
+PROPRIOS = ['tema.js', 'motor.js', 'robo.js', 'rede.js', 'fotos.js', 'arte.js', 'mesa.js', 'banco.js', 'emocao.js', 'jogo.js']
 
 def le(*p):
     with open(os.path.join(*p), encoding='utf-8') as f:
