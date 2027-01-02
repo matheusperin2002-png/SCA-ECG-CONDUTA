@@ -1008,7 +1008,7 @@ function criaPlana(el, o) {
 }
 
 const Mesa = {
-  centro, ponto, casaEm, vagas, modelos, mede,
+  centro, ponto, casaEm, vagas, modelos, mede, _formas: { geoMaquete, geoCasa, geoHotel, varre, almofada, bloco },
   cria(el, o = {}) {
     mede(); if (Arte.usaVisual) Arte.usaVisual(o.visual || raiz.DONOS_VISUAL);
     if (!o.plano && raiz.THREE) { try { return cria3d(el, o); } catch (e) { el.textContent = ''; if (raiz.console && console.info) console.info('Mesa plana: ' + (e && e.message)); } }

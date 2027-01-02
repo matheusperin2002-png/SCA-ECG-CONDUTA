@@ -123,7 +123,7 @@ function interessa(S, p, i) {
   const medo = n === 0 ? 0 : eleFecha ? (euFecho ? .25 : .7) : 0;
   const entrega = i === p.de ? p.da : p.quer;
   if (entrega.r && M.livre(S, i) - entrega.r < (euFecho ? 50 : reserva(S, i))) return -Infinity;
-  return meu - medo * Math.max(0, dele) - [-20, 20, 50][n];
+  return meu - medo * Math.max(0, dele) - [0, 20, 50][n];
 }
 function propoe(S, i) {
   if (S.eq[i].piloto || S.prop.some(p => p.de === i)) return null;
@@ -223,13 +223,25 @@ function noLeilao(S, i) {
   return { t: 'lance', id: l.id, valor: Math.min(max, passo) };
 }
 
+// Recusaria por pouco? Responde com a mesma troca e o dinheiro que a convenceria. Só a uma pessoa, uma vez por conversa, e nunca mais do que a pessoa tem.
+function contrapoe(S, p) {
+  const i = p.para, j = p.de;
+  if (p.maq || S.eq[i].piloto || S.eq[j].tipo !== 'gente' || S.prop.some(x => x.de === i && x.para !== j)) return null;      // a oferta dela a outra pessoa continua na mesa
+  const preco = l => l.c.reduce((t, c) => t + CASAS[c].preco, 0), teto = Math.max(100, preco(p.quer), preco(p.da) / 2);
+  for (let x = 10; x <= teto; x += 10) {
+    const r = p.da.r - p.quer.r + x, a = { t: 'propor', id: p.id, para: j, da: { ...p.quer, r: Math.max(0, -r) }, quer: { ...p.da, r: Math.max(0, r) } };
+    if (interessa(S, { de: i, para: j, da: a.da, quer: a.quer }, i) >= 0) return M.pode(S, i, a, 'maquina') ? null : a;
+  }
+  return null;
+}
+
 // A próxima jogada de máquina na mesa: {quem, acao, calma (ms de pausa antes)}, ou null se agora é com as pessoas.
 function proxima(S) {
   if (S.fase === 'fim') return null;
   const maq = i => i >= 0 && S.vivo[i] && S.eq[i].tipo === 'maquina';
   for (const p of S.prop) if (maq(p.para)) {
     const bom = !S.eq[p.para].piloto && !M.trocaVale(S, p) && interessa(S, p, p.para) >= 0;
-    return { quem: p.para, acao: { t: bom ? 'aceitar' : 'recusar', id: p.id }, calma: 2400 };
+    return { quem: p.para, acao: bom ? { t: 'aceitar', id: p.id } : contrapoe(S, p) || { t: 'recusar', id: p.id }, calma: 2400 };
   }
   if (S.fase === 'leilao') {
     const l = S.leilao;

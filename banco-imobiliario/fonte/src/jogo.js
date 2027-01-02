@@ -46,6 +46,7 @@ function arrumaRegras(o) {
   if (![20, 30, 40, 50, 60].includes(o.rodadas)) o.rodadas = 40;
   if (![0, 10, 15, 25].includes(o.alta) || o.alta === M.altaPadrao(o.regra)) delete o.alta;
   if (![0, 1, 2].includes(o.nivel)) o.nivel = 1;
+  if (![0, 2].includes(o.rit)) delete o.rit;                      // ritmo da mesa: 0 lento, 2 rápido; sem ele, normal
   return o;
 }
 (function arrumaCfg() {
@@ -60,7 +61,7 @@ function arrumaRegras(o) {
 })();
 function novoLugar(maq = false) { const u = new Set(cfg.lugares.map(x => x.peca)); cfg.lugares.push({ nome: '', peca: ELENCO.find(k => !u.has(k)), maq, k: 'l' + (1 + Math.max(-1, ...cfg.lugares.map(x => +x.k.slice(1)))) }); }
 const salvaCfg = () => guarda.poe('cfg', cfg);
-const opcoes = chaves => ({ regra: cfg.regra, fim: cfg.fim, minutos: cfg.minutos, falidos: cfg.falidos, rodadas: cfg.rodadas, ...(cfg.alta === undefined ? {} : { alta: cfg.alta }), nivel: cfg.nivel, niveis: cfg.niveis, ...(cfg.criador ? chaves ? Sala.ajustes(cfg.aj, chaves) : { criador: true } : {}) });
+const opcoes = chaves => ({ regra: cfg.regra, fim: cfg.fim, minutos: cfg.minutos, falidos: cfg.falidos, rodadas: cfg.rodadas, ...(cfg.alta === undefined ? {} : { alta: cfg.alta }), ...(cfg.rit === undefined ? {} : { rit: cfg.rit }), nivel: cfg.nivel, niveis: cfg.niveis, ...(cfg.criador ? chaves ? Sala.ajustes(cfg.aj, chaves, cfg.rit) : { criador: true } : {}) });
 
 let nome = Sala.limpaNome(guarda.le('nome'));
 let meuId = guarda.le('id');
@@ -74,7 +75,7 @@ let pilha = [];                                                  // estados ante
 let ui = uiNova();
 // dlg = confirmação ou menu; folha = gaveta aberta; neg = proposta em montagem; passo = quanto sobe o lance num aparelho só;
 // quem = de quem é a gaveta, num aparelho só; ultimo = a última pessoa que jogou nele
-function uiNova() { return { dlg: null, folha: null, neg: null, erro: '', campoErro: '', passo: 10, quem: -1, ultimo: -1, verFim: false, geral: false, cria: null }; }
+function uiNova() { return { dlg: null, folha: null, neg: null, erro: '', campoErro: '', passo: 0, passoEm: -1, quem: -1, ultimo: -1, verFim: false, geral: false, cria: null }; }
 
 function salva() {
   if (modo === 'rede') {
@@ -265,7 +266,7 @@ function agendaMaquina() {
   if (tocando) return;                                           // primeiro todo mundo vê o que aconteceu
   const j = R.proxima(S);
   if (!j) return;
-  const resposta = ['aceitar', 'recusar'].includes(j.acao.t);
+  const resposta = ['aceitar', 'recusar'].includes(j.acao.t) || (j.acao.t === 'propor' && j.acao.id !== undefined);
   if (espera(resposta)) return;
   const ms = (j.calma * ritmoDaMesa() + Math.max(0, livreEm - Date.now())) * (modo !== 'rede' && cfg.rapido ? DEPRESSA : 1);
   robo = { S, calmo: true, resposta, id: setTimeout(() => rodaMaquina(j), ms) };
@@ -304,7 +305,6 @@ function mudou(antes) {
   if (!S) return;
   chegouEm = Date.now();
   const k = S.leilao ? S.leilao.id + '|' + S.leilao.lance : '';
-  if (S.leilao && (!antes || !antes.leilao || antes.leilao.casa !== S.leilao.casa)) ui.passo = 10;      // leilão novo começa do menor passo
   if (antes && antes.hip.length === S.hip.length) S.hip.forEach((h, c) => { if (h !== antes.hip[c]) trocouHip[c] = Date.now(); });
   if (k !== leilaoChave) { leilaoChave = k; leilaoDesde = k ? Date.now() : 0; }
   const trocou = M.veste(S); acertaPartida(!trocou);
@@ -365,7 +365,7 @@ async function toca() {
       if (ocupado()) pinta($('#painel'), painel()); else desenha();      // só restou cena leve: os botões de quem decide aparecem já
       if (SEGUIU.has(e.t)) await tiraAvisos(e, g);
       if (g !== geracao) break;
-      const f = frase(e), anda = e.t === 'anda';
+      const serie = somaCena(e), f = serie || frase(e), anda = e.t === 'anda';
       let mais = '', disse = false;                              // onde a peça parou só se diz quando ela para
       const dizCena = () => { disse = true; if (anda && EMO) mais = EMO.pousou(e) || ''; if (f || mais) { fala = (f + mais).trim(); pinta($('#fala'), esc(fala)); } };
       if (EMO) await EMO.antes(e);
@@ -378,7 +378,8 @@ async function toca() {
       try { await Promise.race([cena(e, g, dizCena), dorme(Math.max(6500, tempo(duracao(e)) + 2000))]); } catch { /* a animação falhou: o jogo segue */ }
       if (!disse && g === geracao) dizCena();
       if (mais && g === geracao) await pausa(RITMO.raspou);
-      const falta = tempo(leitura(e, f)) - (Date.now() - t0);
+      const segue = SOMAM.has(e.t) && cenas.length && cenas[0].t === e.t && cenas[0].q === e.q;      // na sequência só o número muda: a leitura inteira é da primeira, e a última fica um segundo
+      const falta = segue ? 0 : tempo(serie ? Math.min(1100, leitura(e, f)) : leitura(e, f)) - (Date.now() - t0);
       if (falta > 0 && g === geracao) await dorme(falta);
       if (g === geracao && mostrando && mostrando.desde !== Infinity) viu(e);
       if (EMO && g === geracao) await EMO.depois(e);
@@ -393,7 +394,7 @@ async function toca() {
 function avisaMeu(e) {
   const eu = modo === 'juntos' ? -1 : meuLugar();
   if (e.t === 'vez' && e.q === eu && S.fase !== 'fim') { som('vez'); vibra([70, 50, 70]); }
-  if (e.t === 'propoe' && e.para === eu) { som('vez'); vibra(60); }
+  if (e.t === 'propoe' && e.para === eu) { som('vez'); vibra(60); if (e.contra) diz(`${nm0(e.de)} respondeu com outra oferta.`); }
   if (e.t === 'cobranca' && eu >= 0 && Bc.contasDaqui().length) { som('vez'); vibra(60); }
   if (e.t === 'paga' && eu >= 0 && e.para === eu) vibra(45);
   if (e.t === 'propFim' && e.de === eu && ['recusou', 'caiu', 'venceu'].includes(e.por)) diz({ recusou: `${nm0(e.para)} não aceitou a proposta.`, caiu: 'Sua proposta caiu: alguma coisa dela mudou.', venceu: `${nm0(e.para)} não respondeu, e a proposta caiu.` }[e.por]);
@@ -409,7 +410,7 @@ function avisaMeu(e) {
 /* O ritmo da mesa. Quem joga tem de conseguir acompanhar cada jogada, inclusive várias seguidas da máquina: aqui fica, em milésimos de segundo,
    quanto cada acontecimento segura a mesa. A pausa da máquina antes de cada jogada é a `calma` de robo.js. */
 const RITMO = {
-  vez: 1100, minhaVez: 700, dados: 1700, giro: 800, casa: 300, anda: 450, pulo: 1500, preso: 900, visita: 1600, solto: 900, segue: 1100, obras: 700, salario: 1000, ganha: 1200, paga: 1600,
+  vez: 700, minhaVez: 300, dados: 1700, giro: 800, casa: 300, anda: 450, pulo: 1500, preso: 900, visita: 1600, solto: 900, segue: 1100, obras: 700, salario: 1000, ganha: 1200, paga: 1600,
   compra: 1400, arremata: 1400, vaga: 500, leilao: 900, lance: 350, saiLeilao: 250, semLance: 1300, semAluguel: 1200, semObra: 1200, passe: 1200, constroi: 400, desfaz: 500,
   hipoteca: 600, resgata: 600, troca: 1800, propoe: 700, propFim: 900, faliu: 2200, carta: 500, parou: 900, raspou: 900, alta: 2200, ultima: 2200, divida: 1000, voo: 1100, criaRs: 1600, criaCasa: 1600, cobranca: 500,
 };
@@ -417,11 +418,20 @@ const DEPRESSA = .5;                                             // Acelerar a m
 const andaMs = k => Math.max(900, Math.min(4200, (EMO ? window.Emocao.duracao(Math.abs(k)) : Math.abs(k)) * RITMO.casa));      // a peça sai com peso e freia no fim
 // O aviso do que outra pessoa ou a máquina fez fica na tela o bastante para ser lido, antes do próximo. Quem fez a jogada aqui não precisa esperar por ela.
 const fezAqui = e => { const q = e.q === undefined ? e.de : e.q; return q >= 0 && gente(q) && (modo === 'juntos' || q === meuLugar()); };
-const leitura = (e, f) => !f || e.t === 'lance' || fezAqui(e) ? 0 : e.t === 'saiLeilao' ? 600 : Math.min(4000, 650 + 30 * f.length);
+// Quem junta dinheiro hipoteca ou vende várias seguidas: é um aviso só, que vai somando. O histórico continua com uma linha para cada uma.
+const SOMAM = new Set(['hipoteca', 'resgata', 'desfaz']);
+let somando = null;                                                 // {t, q, n, v}: a sequência que está na tela agora
+function somaCena(e) {
+  if (!SOMAM.has(e.t)) { somando = null; return ''; }
+  somando = somando && somando.t === e.t && somando.q === e.q ? { ...somando, n: somando.n + 1, v: somando.v + e.v } : { t: e.t, q: e.q, n: 1, v: e.v };
+  return somando.n < 2 ? '' : `${nm0(e.q)} ${{ hipoteca: `hipotecou ${somando.n} propriedades e levantou`, resgata: `resgatou ${somando.n} propriedades por`, desfaz: `vendeu ${somando.n} obras e levantou` }[e.t]} ${rs(somando.v)}.`;
+}
+const leitura = (e, f) => !f || e.t === 'lance' || e.t === 'vez' || fezAqui(e) ? 0 : e.t === 'saiLeilao' ? 600 : Math.min(4000, 650 + 30 * f.length);
 const duracao = e => Math.max(leitura(e, frase(e)), (RITMO[e.t] || 0) + (e.t === 'anda' ? andaMs(e.k) : e.t === 'preso' || e.t === 'visita' ? RITMO.pulo : 0)) + (EMO ? EMO.dura(e) : 0);
 // Fila comprida é aparelho atrasado: corre até alcançar a mesa.
-const RITMOS = [1.5, 1, .6];                                     // lento, normal e rápido, à escolha de quem liga o modo criador
-const ritmoDaMesa = () => RITMOS[S && S.op.ritmo !== undefined ? S.op.ritmo : 1];
+const RITMOS = [1.5, 1, .6];                                     // lento, normal e rápido: a mesa escolhe nas regras, e o administrador, nos ajustes do modo criador
+const ritmoDe = o => o.ritmo !== undefined ? o.ritmo : o.rit !== undefined ? o.rit : 1;
+const ritmoDaMesa = () => RITMOS[S ? ritmoDe(S.op) : 1];
 const tempo = ms => ms * ritmoDaMesa() * (modo !== 'rede' && cfg.rapido ? DEPRESSA : 1) * (cenas.length > 8 ? .4 : 1);
 const passoDe = ms => quieto() ? 0 : tempo(ms);                  // o que se mexe: nada, para quem pediu menos movimento
 const pausa = ms => dorme(tempo(ms));                            // o que se lê: o mesmo tempo para todos
@@ -706,7 +716,7 @@ function frase(e) {
     case 'desfaz': return `${q} vendeu uma obra ${com('d', e.c)}.`;
     case 'hipoteca': return `${q} hipotecou ${com('', e.c)}.`;
     case 'resgata': return `${q} resgatou ${com('', e.c)}.`;
-    case 'propoe': return `${nm0(e.de)} fez uma proposta a ${nm0(e.para)}.`;
+    case 'propoe': return e.contra ? `${nm0(e.de)} respondeu a ${nm0(e.para)} com outra oferta.` : `${nm0(e.de)} fez uma proposta a ${nm0(e.para)}.`;
     case 'propFim': return e.por === 'recusou' ? `${nm0(e.para)} não aceitou a proposta de ${nm0(e.de)}.` : e.por === 'retirou' ? `${nm0(e.de)} retirou a proposta.` : `A proposta de ${nm0(e.de)} a ${nm0(e.para)} caiu.`;
     case 'troca': return `${nm0(e.de)} deu ${junta(listaCasas(e.da))}, e ${nm0(e.para)} deu ${junta(listaCasas(e.quer))}.`;
     case 'cobranca': return `${q} deve ${rs(e.v)} a ${nm0(e.para)}: ${motivo({ ...e, t: 'paga' }).toLowerCase() === 'carta' ? 'carta' : `aluguel ${com('d', e.c)}`}.`;
@@ -805,7 +815,7 @@ function gAjustes() {
   <section class="lado"><h3>Dinheiro a cada volta</h3>${quatro('aj-volta-rs', [100, 200, 300, 400], a.volta === undefined ? TEMA.salario : a.volta)}<p class="nota">Vale para quem passa pela Partida. Quem para bem nela recebe ${rs((a.parada || TEMA.tabelas[M.TAB].parada || 1) * (a.volta === undefined ? TEMA.salario : a.volta))}.</p></section>
   <section class="lado"><h3>Aluguel</h3><div class="tres">${NOME_ALUG.map((x, i) => op('aj-alug', i, (a.alug || 0) === i, x, ['Como está', 'Uma vez e meia', 'O dobro'][i])).join('')}</div></section>
   ${ajustaCasas(a, quatro)}
-  <section class="lado"><h3>Ritmo da mesa</h3><div class="tres">${NOME_RITMO.map((x, i) => op('aj-ritmo', i, (a.ritmo === undefined ? 1 : a.ritmo) === i, x)).join('')}</div></section>
+  <section class="lado"><h3>Ritmo da mesa</h3><div class="tres">${NOME_RITMO.map((x, i) => op('aj-ritmo', i, (a.ritmo === undefined ? ritmoDe(tela === 'sala' ? P.op : cfg) : a.ritmo) === i, x)).join('')}</div></section>
   ${modo === 'rede' ? `<section class="lado"><h3>A sala de espera mostra os ajustes?</h3><div class="duas">${op('aj-mostra', 0, !a.mostra, 'Não', 'Só o aviso de que o modo está ligado')}${op('aj-mostra', 1, a.mostra, 'Sim', 'Todos leem o que mudou')}</div></section>` : ''}
   <section class="lado"><h3>No fim da partida</h3><div class="duas">${op('aj-revela', 1, a.revela !== 0, 'Revelar', 'O resultado conta o que mudou')}${op('aj-revela', 0, a.revela === 0, 'Não revelar', 'Fica só o aviso')}</div></section>
   ${b('liso', 'aj-zera', 'Voltar tudo ao normal')}`, pe: b('prim', 'fecha', 'Pronto') };
@@ -1281,6 +1291,7 @@ function desenha() {
     antes.sala = gente;
     pinta($('#tela'), (telas[nomeTela] || tInicio)());
   }
+  arrumaCapa(nomeTela);
   if (ui.folha && !folhaVale()) ui.folha = null;
   if (!ui.folha) ui.quem = -1;
   const f = ui.folha ? [ui.folha.t, ui.folha.c, ui.folha.q, ui.folha.passo, ui.folha.k, ui.folha.t === 'negociar' && !ui.folha.passo ? S.prop.map(p => p.id) : '', modo === 'juntos' && S && ui.folha.t !== 'regras' ? euNaFolha() : ''].join('|') : '';
@@ -1399,14 +1410,18 @@ const quantasCartas = q => M.TITULOS.filter(c => S.dono[c] === q).length;
 const placa = (c, extra = '') => `<div class="placa${fotoDe(c) ? ' com-foto' : ''}" style="--c:${corFundo(c)};--t:${Arte.sobre(corFundo(c))}">${Arte.simbolo(c, 28)}${foto(c)}<i>${esc(tipoTxt(c))}</i><b>${esc(nomeCurto(c))}</b>${extra}</div>`;
 
 // Quanto tempo leva, pelas partidas simuladas (em minutos, com gente jogando no ritmo de família).
-const DURA = { classica: [0, 0, 70, 75, 80, 95, 110, 115, 125, 135, 140], rapida: [0, 0, 35, 45, 50, 60, 65, 70, 80, 90, 100] };
+// Medido em 02/01/2027, na versão 85: 20,5 s por vez com cada um no seu celular, contados em partidas inteiras, vezes o número de vezes de uma partida.
+const DURA = { classica: [0, 0, 65, 80, 95, 100, 105, 120, 130, 140, 150], rapida: [0, 0, 40, 50, 60, 70, 80, 90, 100, 110, 120] };
+const VARIA = [.72, 1.28];                                       // oito em cada dez partidas ficam mais ou menos entre um e outro
+const DURA_RITMO = [1.25, 1, .8];                                // quase metade do tempo é aviso na tela, e é ela que o ritmo muda
 function tempoTxt(min) { const h = Math.floor(min / 60), m = Math.round(min % 60 / 10) * 10; return (m === 60 ? `${h + 1} h` : h ? (m ? `${h} h ${m}` : `${h} h`) : `${m} min`).replace(/ /g, '\u00a0'); }
 function escolheRegras(o, n) {
-  const min = preveDuracao(o, n), dura = o.fim === 'tempo' ? `Dura cerca de ${tempoTxt(o.minutos + n * 1.5)}: quando o tempo acaba, a rodada termina.` : `Com ${n} participantes, costuma durar perto de ${tempoTxt(min)}.`;
+  const min = preveDuracao(o, n), dura = o.fim === 'tempo' ? `Dura cerca de ${tempoTxt(o.minutos + n * 1.5)}: quando o tempo acaba, a rodada termina.` : `Com ${n} participantes, costuma durar ${o.fim === 'rodadas' ? `perto de ${tempoTxt(min)}` : `de ${tempoTxt(min * VARIA[0])} a ${tempoTxt(min * VARIA[1])}`}.`;
   return `<section class="bloco" role="group"><h2>Regra</h2><div class="duas">${op('regra', 'classica', o.regra === 'classica', 'Clássica', 'Todos começam do zero')}${op('regra', 'rapida', o.regra === 'rapida', 'Rápida', 'Largada com 2 propriedades e aluguel que sobe')}</div></section>
   ${escolheCriador(o)}${escolheAlta(o)}<section class="bloco" role="group"><h2>Como acaba</h2><div class="duas">${op('fim', 'ultimo', o.fim === 'ultimo', 'Até sobrar um', 'Os outros vão à falência')}${op('fim', 'tempo', o.fim === 'tempo', 'Com tempo', 'Vence quem tiver mais patrimônio')}${op('fim', 'falencia', o.fim === 'falencia', 'Na falência', 'Alguém quebrou, a rodada termina')}${op('fim', 'rodadas', o.fim === 'rodadas', 'Por rodadas', 'Um número certo de rodadas')}</div>
-  ${o.fim === 'tempo' ? `<div class="cinco">${[30, 45, 60, 90, 120].map(m => op('minutos', m, o.minutos === m, m < 60 ? m + ' min' : tempoTxt(m))).join('')}</div>` : ''}${o.fim === 'falencia' ? `<div class="duas">${[1, 2].map(k => op('falidos', k, o.falidos === k, k === 1 ? 'Na primeira' : 'Na segunda')).join('')}</div>` : o.fim === 'rodadas' ? `<div class="cinco">${[20, 30, 40, 50, 60].map(k => op('rodadas', k, o.rodadas === k, k)).join('')}</div>` : ''}<p class="nota">${['falencia', 'rodadas'].includes(o.fim) ? comoAcaba(o, n) + ' ' : ''}${dura}</p>${o.fim !== 'tempo' && Math.round(min) < CURTA ? '<p class="aviso fixo">Com essa combinação, a partida fica curta demais. Para durar mais, deixe o aluguel normal, sem subir, ou mude como acaba.</p>' : ''}</section>${escolheModelo()}`;
+  ${o.fim === 'tempo' ? `<div class="cinco">${[30, 45, 60, 90, 120].map(m => op('minutos', m, o.minutos === m, m < 60 ? m + ' min' : tempoTxt(m))).join('')}</div>` : ''}${o.fim === 'falencia' ? `<div class="duas">${[1, 2].map(k => op('falidos', k, o.falidos === k, k === 1 ? 'Na primeira' : 'Na segunda')).join('')}</div>` : o.fim === 'rodadas' ? `<div class="cinco">${[20, 30, 40, 50, 60].map(k => op('rodadas', k, o.rodadas === k, k)).join('')}</div>` : ''}<p class="nota">${['falencia', 'rodadas'].includes(o.fim) ? comoAcaba(o, n) + ' ' : ''}${dura}</p>${o.fim !== 'tempo' && Math.round(min) < CURTA ? '<p class="aviso fixo">Com essa combinação, a partida fica curta demais. Para durar mais, deixe o aluguel normal, sem subir, ou mude como acaba.</p>' : ''}</section>${o.criador ? '' : escolheRitmo(o)}${escolheModelo()}`;
 }
+const escolheRitmo = o => `<section class="bloco" role="group"><h2>Ritmo da mesa</h2><div class="tres">${NOME_RITMO.map((x, i) => op('rit', i, ritmoDe(o) === i, x)).join('')}</div><p class="nota">${['Cada aviso fica mais tempo na tela.', 'Tempo de ler cada jogada com calma.', 'Os avisos passam mais depressa. Nenhum deixa de aparecer.'][ritmoDe(o)]}</p></section>`;
 const escolheCriador = o => `<section class="bloco" role="group"><h2>Modo criador</h2><div class="duas">${op('criador', 0, !o.criador, 'Desligado', 'Partida normal')}${op('criador', 1, o.criador, 'Ligado', `Você ajusta a partida`)}</div>${o.criador ? `${b('claro', 'ajustes', 'Ajustar a partida')}<p class="nota">Dinheiro, imóveis, sorte e regras, só antes de começar. Depois tudo trava.${modo === 'rede' ? ' A mesa vê apenas que o modo está ligado.' : ''}</p>` : ''}</section>`;
 const NIVEIS = ['Fácil', 'Média', 'Difícil'];
 // Um nível para todas, e um botão por máquina para mudar só o dela. o.niveis = o de cada uma, na ordem dos nomes; vazio, é o da mesa.
@@ -1568,6 +1583,25 @@ function telaEscolha(d) {
   <footer>${(d.como === 'sala' ? P.op.criador : ajustando()) ? `<p class="esc-modo">${AVISO_CRIADOR}</p>` : ''}${b('prim', 'escolhe-peca', txt, p, desliga ? ' disabled' : '')}</footer></div></div>`;
 }
 
+// A abertura: a caixa do jogo em 3D. Aparece primeiro a imagem parada, e a cena entra por cima quando fica pronta; sem 3D, fica a imagem.
+let capa = null, semCapa = !window.Capa;
+function arrumaCapa(t) {
+  const onde = t === 'inicio' && $('#capa-3d');
+  if (!onde) { if (capa) { const c = capa; capa = null; clearTimeout(c.h); if (c.olho) c.olho.disconnect(); try { if (c.v) c.v.destroi(); } catch { /* já caiu */ } } return; }
+  const nasceu = !capa;
+  if (nasceu) { capa = { el: document.createElement('div'), v: null, olho: null, h: 0 }; capa.el.className = 'capa-cena'; if (window.Capa) capa.el.style.backgroundImage = `url(${Capa.FOTO})`; else { const h = $('.capa h1'); if (h) h.classList.remove('so-leitor'); } }
+  if (capa.el.parentNode !== onde) onde.appendChild(capa.el);
+  if (!nasceu) return;
+  const minha = capa, mede = () => { if (window.Capa) Capa.encaixa(minha.el); if (minha.v) minha.v.redimensiona(); }, cai = () => { semCapa = true; try { if (minha.v) minha.v.destroi(); } catch { /* já caiu */ } minha.v = null; minha.el.classList.remove('viva'); };
+  mede();
+  try { if (window.ResizeObserver) { minha.olho = new ResizeObserver(mede); minha.olho.observe(minha.el); } } catch { /* navegador antigo: vale o resize da janela */ }
+  if (semCapa) return;
+  capa.h = setTimeout(() => {                                    // depois do primeiro desenho da tela, para os botões responderem na hora
+    if (capa !== minha) return;
+    try { minha.v = Capa.monta(minha.el, { quieto: quieto(), aoFalhar: () => { if (capa === minha) cai(); } }); } catch { cai(); }
+  }, 260);
+}
+
 // O palco em 3D vive fora do texto da tela: a cada atualização ele volta para o lugar, sem recomeçar.
 let palco = null, semVitrine = false;
 const noPalco = f => { if (!palco || !palco.v) return; try { f(palco.v); } catch { semVitrine = true; try { palco.v.destroi(); } catch { /* já caiu */ } palco.v = null; palco.p = -1; palco.el.textContent = ''; arrumaPalco(); } };
@@ -1640,7 +1674,7 @@ const CURTA = 35;                                                // em minutos: 
 function preveDuracao(o, n) {
   const a = o.criador ? aj() : {}, k = [0, 10, 15, 25].indexOf(altaDaMesa(o)), perto = Object.keys(MEDIDO).map(Number), x = perto.filter(y => y <= n).pop(), y = perto.find(z => z >= n);
   const le = (alug, alta, q) => (MEDIDO[x][alug][alta][q] + MEDIDO[y][alug][alta][q]) / 2;
-  const base = DURA[o.regra][n] / le(0, o.regra === 'rapida' ? 2 : 0, 0), cheia = le(a.alug || 0, Math.max(0, k), 0) * base;
+  const base = DURA[o.regra][n] / le(0, o.regra === 'rapida' ? 2 : 0, 0) * DURA_RITMO[ritmoDe({ ritmo: a.ritmo, rit: o.rit })], cheia = le(a.alug || 0, Math.max(0, k), 0) * base;
   return o.fim === 'falencia' ? Math.min(cheia, le(a.alug || 0, Math.max(0, k), o.falidos) * base) : o.fim === 'rodadas' ? Math.min(cheia, o.rodadas * n * .3 * base) : cheia;
 }
 
@@ -1649,7 +1683,7 @@ const DA_MESA_TODA = ['saldo', 'volta', 'alug', 'ritmo', 'parada', 'pote', 'fech
 const nomeDoModelo = t => Sala.corta(String(t || '').replace(/\s+/g, ' ').trim(), MAX_NOME_MODELO).trim();
 function modeloCerto(m) {
   if (!m || typeof m !== 'object' || !nomeDoModelo(m.nome)) return null;
-  const { regra, fim, minutos, falidos, rodadas, alta, nivel } = m, novo = { nome: nomeDoModelo(m.nome), ...arrumaRegras({ regra, fim, minutos, falidos, rodadas, alta, nivel }) };
+  const { regra, fim, minutos, falidos, rodadas, alta, nivel, rit } = m, novo = { nome: nomeDoModelo(m.nome), ...arrumaRegras({ regra, fim, minutos, falidos, rodadas, alta, nivel, rit }) };
   if (!m.aj || typeof m.aj !== 'object') return novo;
   const int = (x, a, z) => Number.isInteger(x) && x >= a && x <= z, j = m.aj, casas = M.casasCertas(j.casas), e01 = x => x === 0 || x === 1;
   const serve = { saldo: int(j.saldo, 100, 20000), volta: int(j.volta, 0, 2000), alug: int(j.alug, 0, 2), ritmo: int(j.ritmo, 0, 2), parada: int(j.parada, 1, 5), pote: j.pote === 0, fecha: int(j.fecha, 0, 2000), casas: !!casas, mostra: e01(j.mostra), revela: e01(j.revela) };
@@ -1665,7 +1699,7 @@ function gGuardar() {
   return { titulo: 'Guardar os ajustes', corpo: `<section class="lado"><h3>Nome</h3><input class="campo" id="campo-modelo" data-i="modelo" maxlength="${MAX_NOME_MODELO}" placeholder="Noite em família" value="${esc(ui.modelo || '')}" autocomplete="off" autocorrect="off" enterkeyhint="done" aria-label="Nome destes ajustes"${ui.campoErro === 'modelo' && ui.erro ? ' aria-invalid="true" aria-describedby="erro-modelo"' : ''}>${erroHTML('modelo')}<p class="nota">Fica só neste celular. Entram as regras e os ajustes da mesa. O dinheiro, os imóveis e a sorte de cada pessoa não entram.</p></section>`, pe: b('prim', 'modelo-guarda', 'Guardar') };
 }
 function usaModelo(m) {
-  mudaCfg({ regra: m.regra, fim: m.fim, minutos: m.minutos, falidos: m.falidos, rodadas: m.rodadas, alta: m.alta, nivel: m.nivel, niveis: [], criador: !!m.aj });
+  mudaCfg({ regra: m.regra, fim: m.fim, minutos: m.minutos, falidos: m.falidos, rodadas: m.rodadas, alta: m.alta, rit: m.rit, nivel: m.nivel, niveis: [], criador: !!m.aj });
   if (m.aj) mudaAj({ ...Object.fromEntries(DA_MESA_TODA.map(k => [k, undefined])), ...m.aj });
   diz(`Ajustes de ${m.nome} na mesa.`);
 }
@@ -1681,12 +1715,11 @@ function tInicio() {
   saves.sort((x, y) => y.q - x.q);
   const abertas = saves.filter(s => !s.acabou);
   const botao = (s, c) => b(c, s.a, `${s.t}<small>${s.s}</small>`, s.x);
-  return `<section class="capa"><div class="capa-topo"><div class="placa-nome"><h1>${esc(NOME)}</h1></div><p>Compre, construa, cobre aluguel e negocie com a família.</p>
-  <div class="tira" aria-hidden="true">${['Av. Capitão Índio Bandeira', 'Usina de Itaipu', 'Marinas', 'Av. Brasil', 'Hospital Pequeno Príncipe'].map(n => CASAS.findIndex(c => c.nome === n)).map(c => `<span style="--c:${corFundo(c)};--t:${Arte.sobre(corFundo(c))}"><i>${CASAS[c].t === 'cidade' ? Arte.simbolo(c, 20) : 'Empresa'}</i><b>${esc(casa0(c))}</b><em>${rs(CASAS[c].preco)}</em></span>`).join('')}</div>
-  <div class="pecas" aria-hidden="true">${ELENCO.map(i => Arte.ficha(i, 30)).join('')}</div></div>
-  <div class="capa-acoes">${abertas.map((s, i) => botao(s, i ? 'claro' : 'prim')).join('')}
-  ${b(abertas.length ? 'claro' : 'prim', 'ir', 'Cada um no seu celular', CFG.rede ? 'rede' : 'foraDaRede')}${b('claro', 'ir', 'Todos num aparelho só', 'juntos')}${b('claro', 'ir', 'Contra a máquina', 'solo')}
-  ${saves.filter(s => s.acabou).map(s => botao(s, 'liso')).join('')}${CAMP && CAMP.temHistoria() ? b('liso', 'campeonato', 'Campeonato') : ''}<div class="duas">${b('liso', 'regras', 'Como jogar')}${botaoSom('b liso')}</div><p class="aviso-casa">${SEM_LIGACAO}</p></div></section>`;
+  const cartao = (classe, a, x, traco, t) => b(classe, a, `<i>${Arte.traco(traco, 26)}</i><span>${t}</span>`, x);
+  return `<section class="capa${abertas.length ? ' com-partida' : ''}"><div class="capa-topo"><div id="capa-3d" aria-hidden="true"></div><h1 class="so-leitor">${esc(NOME)}</h1><p>Compre, construa, cobre aluguel e negocie com a família.</p></div>
+  <div class="capa-acoes">${abertas.map((s, i) => botao(s, i ? 'jogo' : 'ouro')).join('')}
+  ${cartao(abertas.length ? 'jogo' : 'ouro', 'ir', CFG.rede ? 'rede' : 'foraDaRede', 'celulares', 'Cada um no seu celular')}<div class="duas">${cartao('jogo alto', 'ir', 'juntos', 'roda', 'Todos num aparelho só')}${cartao('jogo alto', 'ir', 'solo', 'maquina', 'Contra a máquina')}</div>
+  ${saves.filter(s => s.acabou).map(s => botao(s, 'vidro')).join('')}<div class="capa-pe">${CAMP && CAMP.temHistoria() ? cartao('vidro', 'campeonato', undefined, 'taca', 'Campeonato') : ''}${cartao('vidro', 'regras', undefined, 'livro', 'Como jogar')}${botaoSom('b vidro')}</div><p class="aviso-casa">${SEM_LIGACAO}</p></div></section>`;
 }
 const conviteSom = () => EMO ? EMO.convite() : '';               // a pergunta do som, uma vez por aparelho
 function tJuntos() {
@@ -1723,7 +1756,7 @@ function avisoDaRede() {
 }
 // iPhone antigo não deixa a página manter a tela acesa: a pessoa precisa saber, ou some da partida sem entender.
 const telaApaga = () => 'wakeLock' in navigator ? '' : '<p class="nota">Este celular apaga a tela sozinho, e quem some por um minuto é trocado pela máquina até voltar. Durante o jogo, deixe o Bloqueio Automático em Nunca, nos ajustes de tela.</p>';
-const regrasTxt = o => `Regra ${o.regra === 'rapida' ? 'rápida' : 'clássica'}, ${o.fim === 'tempo' ? `com tempo de ${tempoTxt(o.minutos)}` : o.fim === 'falencia' ? `até a ${ordinal(o.falidos)} falência` : o.fim === 'rodadas' ? `em ${o.rodadas} rodadas` : 'até sobrar um'}.${o.alta === undefined ? '' : o.alta ? ` O aluguel sobe da rodada ${o.alta} em diante.` : ' O aluguel não sobe.'}${o.criador ? ' Modo criador ligado.' : ''}`;
+const regrasTxt = o => `Regra ${o.regra === 'rapida' ? 'rápida' : 'clássica'}, ${o.fim === 'tempo' ? `com tempo de ${tempoTxt(o.minutos)}` : o.fim === 'falencia' ? `até a ${ordinal(o.falidos)} falência` : o.fim === 'rodadas' ? `em ${o.rodadas} rodadas` : 'até sobrar um'}.${o.alta === undefined ? '' : o.alta ? ` O aluguel sobe da rodada ${o.alta} em diante.` : ' O aluguel não sobe.'}${o.criador || o.rit === undefined ? '' : ` Ritmo ${NOME_RITMO[o.rit].toLowerCase()}.`}${o.criador ? ' Modo criador ligado.' : ''}`;
 const esperaPagina = () => !!P && paginasVelhas(VE_AJUSTES).length > 0;
 function tSala() {
   const barra = `<header class="barra"><button type="button" class="ic" data-a="sair" aria-label="Sair da sala">${Arte.traco('volta')}</button><h1>Sala de espera</h1></header>${avisoDaRede()}`;
@@ -1752,7 +1785,9 @@ function tSala() {
 
 // Enquanto a mesa mostra o que acabou de acontecer, os botões da vez esperam. Lance, proposta e obra dos outros não seguram nada.
 const LEVES = new Set(['leilao', 'lance', 'saiLeilao', 'propoe', 'propFim', 'assume', 'volta', 'hipoteca', 'resgata', 'constroi', 'desfaz', 'troca', 'desfez', 'criaRs', 'criaCasa', 'modoCriador', 'cobranca']);
-const leve = t => LEVES.has(t) || (t === 'paga' && S.fase === 'cobranca');      // o pagamento de um não tira da tela o botão de quem ainda vai pagar
+// O pagamento de um não tira da tela o botão de quem ainda vai pagar, e a bolinha de quem joga acende junto com o aviso de que a vez chegou.
+// Num aparelho só ela espera o aviso: o celular ainda está na mão de quem acabou de jogar.
+const leve = t => LEVES.has(t) || (t === 'paga' && S.fase === 'cobranca') || (t === 'vez' && S.fase === 'rolar' && modo !== 'juntos' && possoJogar(M.esperado(S)));
 const ocupado = () => tocando && (!leve(cenaAgora) || cenas.some(e => !leve(e.t)));
 const minutosQueFaltam = () => { const r = M.restante(S); return r === null ? null : Math.max(0, r - Math.min(120000, Date.now() - chegouEm)); };
 function relogioTxt() {
@@ -1836,7 +1871,7 @@ function avisos() {
     }
   }
   const p = propostasParaMim()[0];
-  if (p && !(ui.folha && ui.folha.t === 'negociar')) h += `<button type="button" class="aviso proposta" data-a="abre" data-x="negociar">${Arte.ficha(S.eq[p.de].peca, 26)}<span><b>${nm(p.de)}</b> fez uma proposta${modo === 'juntos' ? ` a <b>${nm(p.para)}</b>` : ''}.</span><em>Ver</em></button>`;
+  if (p && !(ui.folha && ui.folha.t === 'negociar')) h += `<button type="button" class="aviso proposta" data-a="abre" data-x="negociar">${Arte.ficha(S.eq[p.de].peca, 26)}<span><b>${nm(p.de)}</b> ${p.era ? 'respondeu' : 'fez uma proposta'}${modo === 'juntos' ? ` a <b>${nm(p.para)}</b>` : ''}${p.era ? ' com outra oferta' : ''}.</span><em>Ver</em></button>`;
   return h;
 }
 // Quem está fora, e o botão para a mesa seguir sem a pessoa. É do criador da sala; se foi o criador que saiu, de quem guarda a mesa no lugar.
@@ -1972,15 +2007,28 @@ function efeito(k, i) {
     default: return '';
   }
 }
+// De quanto em quanto o leilão sobe: de 50 em 50, e de 10 em 10 no imóvel barato. O passo que a mesa escolhe fica para os próximos; no barato, só para aquele.
+const BARATO = 100;
+// Se ninguém da disputa alcança esse lance, desce sozinho para o passo que alguém alcança.
+function passoDoLeilao(l) {
+  const caro = CASAS[l.casa].preco > BARATO, quero = ui.passo && (caro || ui.passoEm === l.id) ? ui.passo : caro ? 50 : 10;
+  const alguem = p => l.dentro.some(i => gente(i) && i !== l.de && S.saldo[i] >= (l.de < 0 ? 0 : l.lance) + p);
+  return [100, 50, 10].find(p => p <= quero && alguem(p)) || quero;
+}
+// Os três lances de quem está no próprio celular. Para abrir: o mínimo, um quarto e metade do preço; depois, 10, 50 ou 100 a mais.
+function lancesDe(l, min, saldo) {
+  const p = CASAS[l.casa].preco, dez = x => Math.round(x / 10) * 10;
+  return [...new Set(l.de < 0 && p > BARATO ? [min, dez(p / 4), dez(p / 2)] : [min, min + 40, min + 90])].filter(v => v <= saldo);
+}
 function painelLeilao() {
   const l = S.leilao, eu = meuLugar(), c = l.casa;
   const cab = placa(c, `<em>${l.de < 0 ? 'Sem lance' : rs(l.lance)}</em><u>${l.de < 0 ? `Preço de tabela: ${rs(CASAS[c].preco)}` : `Maior lance: ${nm(l.de)}`}</u>`);
   const min = l.de < 0 ? TEMA.minimoLeilao : l.lance + TEMA.passoLeilao;
   if (modo === 'juntos') {
-    const deu = (l.de < 0 ? 0 : l.lance) + ui.passo, valor = Math.max(min, deu);
+    const passo = passoDoLeilao(l), deu = (l.de < 0 ? 0 : l.lance) + passo, valor = Math.max(min, deu);
     const pessoas = l.dentro.filter(i => gente(i));
     const maquinas = !!R.proxima(S);                             // a máquina que só observa não prende o martelo
-    return cab + `<div class="quanto"><b>Quem dá ${rs(valor)}?</b>${[10, 50, 100].map(x => op('passo', x, ui.passo === x, '+' + x)).join('')}</div>
+    return cab + `<div class="quanto"><b>Quem dá ${rs(valor)}?</b>${[10, 50, 100].map(x => op('passo', x, passo === x, '+' + x)).join('')}</div>
     <div class="quem-da${pessoas.length > 6 ? ' muitos' : ''}">${pessoas.map(i => `<button type="button" class="da" data-a="lance-de" data-x="${i}" data-v="${valor}"${i === l.de || S.saldo[i] < valor ? ' disabled' : ''}>${Arte.ficha(S.eq[i].peca, 22)}<span>${nm(i)}</span></button>`).join('')}</div>
     ${b('claro gruda', 'martelo', maquinas ? 'Esperando os lances da máquina' : l.de < 0 ? 'Ninguém quer' : `Vendido a ${nm(l.de)} por ${rs(l.lance)}`, l.lance, maquinas ? ' disabled' : '')}`;
   }
@@ -1988,9 +2036,9 @@ function painelLeilao() {
   if (eu < 0 || !l.dentro.includes(eu)) return cab + dito2(eu >= 0 && S.vivo[eu] ? 'Você está fora deste leilão' : 'Leilão', `Na disputa: ${junta(l.dentro.map(nm))}.`) + rel;
   if (l.de === eu) return cab + dito2('O maior lance é seu', 'Esperando os outros.') + rel;
   const pode = S.saldo[eu] >= min;
-  const valores = [min, min + 40, min + 90].filter(v => v <= S.saldo[eu]);
-  return cab + (pode ? `<div class="tres lances">${valores.map(v => b('prim', 'lance', rs(v), v, pedido ? ' disabled' : '')).join('')}</div>` : dito2('Seu saldo não cobre o próximo lance')) +
-    `<div class="duas">${b('claro', 'sair-leilao', 'Sair do leilão', l.id, pedido ? ' disabled' : '')}${pode ? '' : b('claro', 'abre', 'Levantar dinheiro', 'titulos')}</div>` + rel;
+  const valores = lancesDe(l, min, S.saldo[eu]), forte = Math.min(CASAS[c].preco > BARATO ? 1 : 0, valores.length - 1);      // o lance do meio é o que chama: é ele que faz o leilão andar
+  return cab + (pode ? `<div class="tres lances">${valores.map((v, i) => b(i === forte ? 'prim' : 'claro', 'lance', rs(v), v, pedido ? ' disabled' : '')).join('')}</div>` : dito2('Seu saldo não cobre o próximo lance')) +
+    `<div class="duas">${b('claro', 'sair-leilao', l.de < 0 ? 'Não quero' : 'Sair do leilão', l.id, pedido ? ' disabled' : '')}${pode ? '' : b('claro', 'abre', 'Levantar dinheiro', 'titulos')}</div>` + rel;
 }
 function marteloTxt() {
   if (!S || !S.leilao || modo !== 'rede') return '';
@@ -2137,12 +2185,32 @@ function efeitoDaTroca(p) {
   if (p.da.c.length || p.quer.c.length) v.push(`No preço de tabela, ${voce(p.de) ? 'você' : nm(p.de)} dá ${rs(vale(p.da))} e recebe ${rs(vale(p.quer))}.`);
   return v.join(' ');
 }
+// Contraproposta: o que mudou em relação à oferta que a pessoa tinha feito (p.era), do ponto de vista dela, que agora é quem responde.
+const pagava = l => l.da.r - l.quer.r;                           // quanto em dinheiro sai de quem fez a oferta; negativo, entra
+function oQueMudou(p) {
+  const eu = modo === 'juntos' ? nm(p.para) : 'Você', v = [], tira = (x, y) => x.filter(c => !y.includes(c));
+  const casas = (l, t) => { if (l.length) v.push(`${eu} ${t} <b>${esc(junta(l.map(casa0)))}</b>.`); };
+  casas(tira(p.da.c, p.era.quer.c), 'também recebe'); casas(tira(p.era.quer.c, p.da.c), 'não recebe mais');
+  casas(tira(p.quer.c, p.era.da.c), 'também dá'); casas(tira(p.era.da.c, p.quer.c), 'não dá mais');
+  const carta = (antes, hoje, t) => { if (antes !== hoje) v.push(`${eu} ${hoje > antes ? 'também ' + t : `não ${t} mais`} ${Math.abs(hoje - antes) > 1 ? 'cartas' : 'a carta'} de liberação.`); };
+  carta(p.era.quer.p, p.da.p, 'recebe'); carta(p.era.da.p, p.quer.p, 'dá');
+  const r0 = pagava(p.era), r1 = p.quer.r - p.da.r, era = r => r > 0 ? `pagava ${rs(r)}` : `recebia ${rs(-r)}`, agora = r => r > 0 ? `paga <b>${rs(r)}</b>` : `recebe <b>${rs(-r)}</b>`;
+  if (r0 !== r1) v.push(!r0 ? `Antes não tinha dinheiro. Agora ${eu === 'Você' ? 'você' : eu} ${agora(r1)}.` : !r1 ? `${eu} ${era(r0)}. Agora não tem dinheiro na troca.` : `${eu} ${era(r0)} e agora ${agora(r1)}.`);
+  return v;
+}
+// A fala da máquina, que só muda o dinheiro.
+function falaDoPreco(p) {
+  if (S.eq[p.de].tipo !== 'maquina') return '';
+  const r0 = pagava(p.era), r1 = p.quer.r - p.da.r, d = r1 - r0;
+  return d <= 0 ? '' : r0 >= 0 ? `Por mais ${rs(d)}, eu fecho.` : r1 <= 0 ? `Por ${rs(d)} a menos, eu fecho.` : `Se você pagar ${rs(r1)}, eu fecho.`;
+}
 function propostaHTML(p) {
   const minha = possoJogar(p.de), paraMim = possoJogar(p.para);
   const e = paraMim ? M.pode(S, p.para, { t: 'aceitar', id: p.id }, 'gente') : '';
   const nomeA = nm(p.de), nomeB = nm(p.para), ef = efeitoDaTroca(p);
-  return `<article class="proposta-c">${paraMim && modo === 'juntos' ? `<p class="nota">Quem responde é ${nomeB}.</p>` : ''}<div class="troca"><div><h3>${Arte.ficha(S.eq[p.de].peca, 22)}${minha && modo !== 'juntos' ? 'Você dá' : nomeA + ' dá'}</h3>${ladoHTML(p.da)}</div><div><h3>${Arte.ficha(S.eq[p.para].peca, 22)}${paraMim && modo !== 'juntos' ? 'Você dá' : nomeB + ' dá'}</h3>${ladoHTML(p.quer)}</div></div>${ef ? `<p class="nota">${ef}</p>` : ''}
-  ${paraMim ? `${e ? `<p class="nota">${esc(e)}</p>` : ''}<div class="duas">${b('prim', 'aceitar', 'Aceitar', p.id, e || pedido ? ' disabled' : '')}${b('claro', 'recusar', 'Não aceitar', p.id, pedido ? ' disabled' : '')}</div>` : ''}${minha ? b('claro', 'retirar', 'Retirar a proposta', p.id, pedido ? ' disabled' : '') : ''}</article>`;
+  const fala = p.era ? falaDoPreco(p) : '', resposta = !p.era ? '' : `<p class="contra-t">${minha && modo !== 'juntos' ? `Você respondeu a ${nomeB} com outra oferta.` : `<b>${nomeA}</b> respondeu${paraMim && modo !== 'juntos' ? '' : ` a <b>${nomeB}</b>`} com outra oferta.`}${fala ? `<q>${fala}</q>` : ''}</p>${paraMim ? `<div class="contra-m"><h4>O que mudou</h4><ul>${oQueMudou(p).map(t => `<li>${t}</li>`).join('')}</ul></div>` : ''}`;
+  return `<article class="proposta-c">${resposta}${paraMim && modo === 'juntos' ? `<p class="nota">Quem responde é ${nomeB}.</p>` : ''}<div class="troca"><div><h3>${Arte.ficha(S.eq[p.de].peca, 22)}${minha && modo !== 'juntos' ? 'Você dá' : nomeA + ' dá'}</h3>${ladoHTML(p.da)}</div><div><h3>${Arte.ficha(S.eq[p.para].peca, 22)}${paraMim && modo !== 'juntos' ? 'Você dá' : nomeB + ' dá'}</h3>${ladoHTML(p.quer)}</div></div>${ef ? `<p class="nota">${ef}</p>` : ''}
+  ${paraMim ? `${e ? `<p class="nota">${esc(e)}</p>` : ''}<div class="duas">${b('prim', 'aceitar', 'Aceitar', p.id, e || pedido ? ' disabled' : '')}${b('claro', 'recusar', 'Não aceitar', p.id, pedido ? ' disabled' : '')}</div>${b('claro', 'contra', 'Quase! Mudar a oferta', p.id, pedido ? ' disabled' : '')}` : ''}${minha ? b('claro', 'retirar', 'Retirar a proposta', p.id, pedido ? ' disabled' : '') : ''}</article>`;
 }
 function gNegociar() {
   const f = ui.folha;
@@ -2152,16 +2220,16 @@ function gNegociar() {
   const outros = S.eq.map((_, i) => i).filter(i => i !== q && S.vivo[i]);
   // o que está com os outros e faz falta para completar uma cidade minha, primeiro as que fecham na hora
   const ideias = !posso ? [] : M.GRUPOS.flatMap((g, k) => { const tenho = g.filter(c => S.dono[c] === q).length; return !tenho || tenho === 3 ? [] : g.filter(c => S.dono[c] >= 0 && S.dono[c] !== q && !M.grupoComObra(S, c)).map(c => ({ c, k, tenho })); }).sort((x, y) => y.tenho - x.tenho || CASAS[x.c].preco - CASAS[y.c].preco).slice(0, 4);
-  const nova = `<section class="nova-p"><h3>Fazer uma proposta</h3><ol class="passos"><li>Escolha com quem.</li><li>Marque as cartinhas que você quer e as que oferece.</li><li>Junte dinheiro, se quiser, e mande.</li></ol>${modo === 'juntos' && S.eq.filter((_, i) => gente(i)).length > 1 ? `<p class="nota">Quem propõe:</p>${escolhePessoa(q, 'troca-quem')}` : ''}
-  <h4>Com quem</h4><div class="com-quem">${outros.map(i => `<button type="button" data-a="com" data-x="${i}">${Arte.ficha(S.eq[i].peca, 30)}<span><b>${nm(i)}</b><small>${rs(S.saldo[i])}, ${(n => `${n} ${plural(n, 'cartinha', 'cartinhas')}`)(quantasCartas(i))}</small></span><span class="leque" aria-hidden="true">${leque(i, 8)}</span></button>`).join('')}</div>
+  const nova = `<section class="nova-p"><h3>Fazer uma proposta</h3>${guarda.le('negociou') ? '' : '<ol class="passos"><li>Escolha com quem, ou a cartinha que falta.</li><li>Marque o que você quer e o que oferece.</li><li>Junte dinheiro, se quiser, e mande.</li></ol>'}${modo === 'juntos' && S.eq.filter((_, i) => gente(i)).length > 1 ? `<p class="nota">Quem propõe:</p>${escolhePessoa(q, 'troca-quem')}` : ''}
   ${ideias.length ? `<h4>Faz falta para ${modo === 'juntos' ? nm(q) : 'você'}</h4><div class="com-quem">${ideias.map(({ c, k, tenho }) => `<button type="button" data-a="quero" data-x="${c}" style="--c:${corFundo(c)}" class="ideia"><span><b>${esc(casa0(c))}</b><small>De ${nm(S.dono[c])}. ${tenho === 2 ? 'Completa' : 'Ajuda a completar'} ${esc(TEMA.grupos[k].nome)}.</small></span><em>${rs(CASAS[c].preco)}</em></button>`).join('')}</div>` : ''}
+  <h4>Com quem</h4><div class="com-quem">${outros.map(i => `<button type="button" data-a="com" data-x="${i}">${Arte.ficha(S.eq[i].peca, 30)}<span><b>${nm(i)}</b><small>${rs(S.saldo[i])}, ${(n => `${n} ${plural(n, 'cartinha', 'cartinhas')}`)(quantasCartas(i))}</small></span><span class="leque" aria-hidden="true">${leque(i, 8)}</span></button>`).join('')}</div>
   <p class="nota">Vale a qualquer hora, mesmo fora da sua vez. A outra pessoa decide se aceita. Cada um tem uma proposta aberta por vez.</p></section>`;
   return { titulo: 'Negociar', corpo: `${ordem.length ? ordem.map(propostaHTML).join('') : ''}${posso && S.fase !== 'fim' ? nova : `<p class="vazio">${S.fase === 'fim' ? 'A partida acabou.' : voltando() ? porQueEspera() : 'Você está só assistindo.'}</p>`}` };
 }
 function negNovo(q, para, quer = [], r = 0) { ui.neg = { q, para, da: [], quer, r, pd: 0, pq: 0 }; }
 function propostaDoRascunho() {
   const n = ui.neg;
-  return { t: 'propor', para: n.para, da: { c: n.da.slice(), r: Math.max(0, n.r), p: n.pd }, quer: { c: n.quer.slice(), r: Math.max(0, -n.r), p: n.pq } };
+  return { t: 'propor', ...(n.id ? { id: n.id } : {}), para: n.para, da: { c: n.da.slice(), r: Math.max(0, n.r), p: n.pd }, quer: { c: n.quer.slice(), r: Math.max(0, -n.r), p: n.pq } };
 }
 function arrumaRascunho() {                                      // a mesa andou com a proposta pela metade: sai o que não dá mais
   const n = ui.neg;
@@ -2169,6 +2237,7 @@ function arrumaRascunho() {                                      // a mesa andou
   n.da = n.da.filter(c => serve(c, n.q)); n.quer = n.quer.filter(c => serve(c, n.para));
   n.r = Math.max(-M.livre(S, n.para), Math.min(M.livre(S, n.q), n.r));
   n.pd = Math.min(n.pd, S.passes[n.q]); n.pq = Math.min(n.pq, S.passes[n.para]);
+  if (n.id && !n.foi && !S.prop.some(p => p.id === n.id)) { n.id = 0; n.so = 1; }      // a oferta que eu estava mudando saiu da mesa: a minha segue como proposta nova
 }
 function dinTxt() { const n = ui.neg, eu = modo === 'juntos' ? nm0(n.q) : 'Você'; return n.r > 0 ? `${eu} paga ${rs(n.r)}` : n.r < 0 ? `${eu} recebe ${rs(-n.r)}` : 'Sem dinheiro'; }
 function gMonta() {
@@ -2187,9 +2256,10 @@ function gMonta() {
   const eu = modo === 'juntos' ? nm(n.q) : 'Você';
   const diz1 = l => [...l.c.map(casa0), ...(l.r ? [rs(l.r)] : []), ...(l.p ? ['carta de liberação'] : [])];
   const recebe = diz1(a.quer), entrega = diz1(a.da), ef = recebe.length || entrega.length ? efeitoDaTroca({ de: n.q, para: n.para, da: a.da, quer: a.quer }) : '';
-  return { titulo: `Troca com ${nm(n.para)}`, volta: ['volta-neg'], corpo: `<section class="lado"><h3><u>1</u>O que ${eu === 'Você' ? 'você' : eu} quer de ${nm(n.para)}</h3>${lista(n.para, n.quer, 'quer')}</section><section class="lado"><h3><u>2</u>O que ${eu === 'Você' ? 'você' : eu} oferece</h3>${lista(n.q, n.da, 'da')}</section>
+  const guia = n.id ? `<p class="nota">A oferta de ${nm(n.para)} já está marcada. Mude o que quiser e mande.</p>` : n.so ? `<p class="nota" role="status">A oferta de ${nm(n.para)} saiu da mesa. A sua vai como proposta nova.</p>` : '';
+  return { titulo: n.id ? `Mudar a oferta de ${nm(n.para)}` : `Troca com ${nm(n.para)}`, volta: ['volta-neg'], corpo: `${guia}<section class="lado"><h3><u>1</u>O que ${eu === 'Você' ? 'você' : eu} quer de ${nm(n.para)}</h3>${lista(n.para, n.quer, 'quer')}</section><section class="lado"><h3><u>2</u>O que ${eu === 'Você' ? 'você' : eu} oferece</h3>${lista(n.q, n.da, 'da')}</section>
   <section class="lado"><h3><u>3</u>Dinheiro, se quiser</h3><p class="din-txt" role="status">${esc(dinTxt())}</p><div class="din-b">${[-100, -10, 10, 100].map(v => `<button type="button" class="op" data-a="din" data-x="${v}" data-repete="1" aria-label="${v > 0 ? 'Pagar' : 'Receber'} mais ${rs(Math.abs(v))}"><b>${v > 0 ? '+' : '−'}${Math.abs(v)}</b></button>`).join('')}</div><p class="nota">Com + ${eu === 'Você' ? 'você' : eu} paga. Com − recebe. ${eu === 'Você' ? 'Seu saldo livre' : 'Saldo livre de ' + eu}: ${rs(M.livre(S, n.q))}. De ${nm(n.para)}: ${rs(M.livre(S, n.para))}.</p></section>`,
-  pe: `<div class="resumo-t"><p><span>${eu} recebe</span><b>${recebe.length ? esc(junta(recebe)) : 'nada ainda'}</b></p><p><span>${eu} entrega</span><b>${entrega.length ? esc(junta(entrega)) : 'nada ainda'}</b></p></div>${ef ? `<p class="nota">${ef}</p>` : ''}<p class="nota" role="status">${esc(e || `${nm0(n.para)} decide se aceita. A proposta vale por 3 voltas da mesa.`)}</p>${b('prim', 'mandar', `Mandar a proposta`, undefined, e || pedido ? ' disabled' : '')}` };
+  pe: `<div class="resumo-t"><p><span>${eu} recebe</span><b>${recebe.length ? esc(junta(recebe)) : 'nada ainda'}</b></p><p><span>${eu} entrega</span><b>${entrega.length ? esc(junta(entrega)) : 'nada ainda'}</b></p></div>${ef ? `<p class="nota">${ef}</p>` : ''}<p class="nota" role="status">${esc(e || `${nm0(n.para)} decide se aceita. ${n.id ? 'Esta entra no lugar da oferta anterior' : 'A proposta vale por 3 voltas da mesa'}.`)}</p>${b('prim', 'mandar', n.id ? 'Mandar a minha oferta' : 'Mandar a proposta', undefined, e || pedido ? ' disabled' : '')}` };
 }
 
 /* ---------- placar, histórico, regras ---------- */
@@ -2213,15 +2283,16 @@ function gRegras() {
   <h3>Casas que dão dinheiro</h3><ul>${CASAS.filter(c => c.t === 'bonus' && c.valor).map(c => `<li><b>${esc(c.nome)}.</b> Quem parar nela recebe ${rs(c.valor)}.</li>`).join('')}<li><b>Partida.</b> ${M.parada(daMesa()) === M.volta(daMesa()) ? `Quem passa ou para nela recebe ${rs(M.volta(daMesa()))}.` : `Quem passa por ela recebe ${rs(M.volta(daMesa()))}. Quem para bem nela recebe ${rs(M.parada(daMesa()))}.`}</li>${M.temPote(daMesa()) ? `<li><b>Feriado.</b> O que todos pagam ao banco em IPVA, IPTU e cartas junta num pote. Quem parar no Feriado leva tudo.</li>` : ''}${M.premio(daMesa()) ? `<li><b>Cidade completa.</b> Quem junta as 3 propriedades de uma cidade recebe ${rs(M.premio(daMesa()))} do banco, uma vez por cidade em cada partida.</li>` : ''}</ul>
   <h3>Suas cartinhas</h3><p>O botão Cartinhas mostra tudo o que você tem. Toque numa para ver os aluguéis, hipotecar ou resgatar.</p>
   <h3>A qualquer hora</h3><p>Negociar, hipotecar, resgatar e vender obra valem sempre, mesmo na vez dos outros. Construir é só na sua vez, parando na cidade.</p>
-  <h3>Leilão</h3><p>Todo mundo que tem dinheiro participa, também quem mandou a leilão. O lance mínimo é ${rs(TEMA.minimoLeilao)}. Ganha o maior lance. Cada um no seu celular, o martelo bate sozinho 15 segundos depois do último lance. Num aparelho só, vocês batem o martelo.</p>
+  <h3>Leilão</h3><p>Todo mundo que tem dinheiro participa, também quem mandou a leilão. O lance mínimo é ${rs(TEMA.minimoLeilao)}. Ganha o maior lance. Cada um no seu celular, o martelo bate sozinho ${Sala.TEMPOS.MARTELO / 1000} segundos depois do último lance. Num aparelho só, vocês batem o martelo.</p>
   <h3>Aluguéis</h3><ul><li><b>Cidades.</b> O valor está em cada casa. Com as 3 da mesma cidade, o terreno sem obra cobra o dobro.</li><li><b>Lojas Fancar.</b> Cada uma vale sozinha. Uma loja cobra ${rs(L[0])}. Com mais lojas da mesma pessoa, ${junta(L.slice(1).map(rs))}.</li><li><b>Empresas.</b> Cada uma vale sozinha e cobra ${M.vezesEmpresa(daMesa())} vezes a soma dos dados.</li></ul>
   <h3>Construir</h3><p>Primeiro, tenha as 3 propriedades da cidade, sem nenhuma hipotecada. Depois, pare numa delas na sua vez: a mesa abre o botão Construir, e você constrói quanto quiser antes de passar a vez. São até 4 casinhas em cada uma, e depois um hotel. As três sobem por igual. Vender devolve metade. Nas lojas Fancar e nas empresas não se constrói.</p>
   <h3>Hipoteca</h3><p>O banco paga metade do preço, e a propriedade para de cobrar. Para resgatar, paga-se essa metade mais 10% dela.</p>
-  <h3>Negociar</h3><p>Troque propriedades, dinheiro e cartas de liberação com qualquer pessoa. Cidade com obra não entra. A proposta cai se ninguém responder em 3 voltas da mesa.</p>
+  <h3>Negociar</h3><p>Troque propriedades, dinheiro e cartas de liberação com qualquer pessoa. Cidade com obra não entra. A proposta cai se ninguém responder em 3 voltas da mesa. Recebeu uma proposta quase boa? Toque em Quase! Mudar a oferta, mude o que quiser e mande de volta. A máquina também responde assim, uma vez, quando falta pouco para ela aceitar.</p>
   <h3>Pátio do Detran</h3><p>${M.tabela(daMesa()).visita ? 'Vai para lá quem para na Blitz ou tira a carta errada. A primeira vez de cada pessoa é só um aviso: ela vai de visita e joga normalmente na vez seguinte. Da segunda em diante, fica presa.' : 'Vai para lá quem para na Blitz, tira a carta errada ou três dados iguais seguidos.'} Para sair: pagar ${rs(TEMA.fianca)} antes de jogar, usar a carta de liberação ou tirar dados iguais. Na terceira tentativa sem dados iguais, paga ${rs(TEMA.fianca)} e anda. De lá, os aluguéis continuam entrando.</p>
   <h3>Sem dinheiro</h3><p>Venda obras, hipoteque ou negocie: a tela mostra quanto falta e o que dá para fazer. Juntou, toque em Pagar. Se não der, declare falência. Devendo a uma pessoa, ela fica com tudo. Devendo ao banco, as propriedades voltam a ficar à venda.</p>
   <h3>Regra rápida</h3><p>Cada um começa com 2 propriedades sorteadas, e a alta temporada vem da rodada ${TEMA.altaDe} em diante.</p>
   <h3>Alta temporada</h3><p>Os aluguéis passam a valer uma vez e meia, e sobem mais a cada ${TEMA.altaCada} rodadas. Quem abre a partida escolhe de que rodada em diante, em qualquer regra, ou que não suba.</p>
+  <h3>Ritmo da mesa</h3><p>Antes de começar, a mesa escolhe: lento, normal ou rápido. Só muda quanto tempo cada aviso fica na tela, e é igual para todos.</p>
   <h3>Como acaba</h3><p>A partida vai até sobrar um, ou acaba antes: com tempo, na primeira ou na segunda falência, ou depois de um número certo de rodadas. Quem só sai da partida, sem dever, não conta como falência. Acabando antes, a rodada termina e vence o maior patrimônio: saldo, mais o preço das propriedades (metade, se hipotecada), mais o que foi gasto em obras.</p>
   <h3>Modo criador</h3><p>É opcional, e fica junto das regras. Quem abre a partida é o administrador: antes de começar, toca em Ajustar a partida e escolhe o dinheiro e os imóveis de cada pessoa na largada, a sorte de cada uma, de 0,5 a 5,0, o aluguel, o dinheiro por volta, o dinheiro das casas e o ritmo. Só essa pessoa vê os ajustes, e quando a partida começa tudo trava. Em todos os celulares aparece que o modo está ligado.</p>
   <h3>Campeonato</h3><p>Quem vence leva a coroa e entra com ela na partida seguinte. Conta a partida entre duas pessoas ou mais, sem modo criador. No fim aparecem o placar de hoje e os recordes da família, e o botão Revanche começa outra com a mesma mesa. A coroa não dá dinheiro nem vantagem, e quem falta não perde nada.</p>
@@ -2344,6 +2415,7 @@ const TOQUES = {
 
   regra(x) { if (['classica', 'rapida'].includes(x)) mudaCfg({ regra: x, alta: undefined }); },      // cada regra volta com o aluguel de costume dela
   fim(x) { if (M.FINS.includes(x)) mudaCfg({ fim: x }); },
+  rit(x) { if ([0, 1, 2].includes(+x)) mudaCfg({ rit: +x === 1 ? undefined : +x }); },
   falidos(x) { if ([1, 2].includes(+x)) mudaCfg({ falidos: +x }); },
   rodadas(x) { if ([20, 30, 40, 50, 60].includes(+x)) mudaCfg({ rodadas: +x }); },
   alta(x) { const o = tela === 'sala' ? P.op : cfg; if ([0, 10, 15, 25].includes(+x)) mudaCfg({ alta: +x === M.altaPadrao(o.regra) ? undefined : +x }); },
@@ -2506,7 +2578,7 @@ const TOQUES = {
   lance(x) { if (S.leilao) joga({ t: 'lance', id: S.leilao.id, valor: +x }); },
   'lance-de'(x, bt) { if (S.leilao) joga({ t: 'lance', id: S.leilao.id, valor: +bt.dataset.v }, +x); },
   'sair-leilao'(x) { joga({ t: 'sair', id: +x }); },
-  passo(x) { ui.passo = [10, 50, 100].includes(+x) ? +x : 10; desenha(); },
+  passo(x) { if (!S || !S.leilao || ![10, 50, 100].includes(+x)) return; ui.passo = +x; ui.passoEm = S.leilao.id; desenha(); },
   martelo(x) { if (S.leilao) joga({ t: 'martelo', id: S.leilao.id, lance: +x }); },
 
   sobe(x) { obra(+x, true, S.vez); },                              // só constrói quem parou na cidade, na própria vez
@@ -2562,13 +2634,20 @@ const TOQUES = {
     const n = ui.neg;
     if (!n || !joga(propostaDoRascunho(), n.q)) return;
     n.foi = 1;
+    guarda.poe('negociou', true);                                // quem já mandou uma proposta não precisa mais dos três passos
     if (modo !== 'rede' || !pedido) ui.neg = null;               // em rede, o rascunho espera a resposta: recusada, a pessoa não refaz tudo
     ui.folha = ui.folha ? { t: 'negociar' } : null;
-    diz('Proposta mandada.');
+    diz(n.id ? 'Oferta mandada.' : 'Proposta mandada.');
     desenha();
   },
   aceitar(x) { const p = S.prop.find(y => y.id === +x); if (p) joga({ t: 'aceitar', id: p.id }, p.para); },
   recusar(x) { const p = S.prop.find(y => y.id === +x); if (p) joga({ t: 'recusar', id: p.id }, p.para); },
+  contra(x) {                                                    // responder com outra oferta: a montagem abre com os dois lados já marcados, do ponto de vista de quem responde
+    const p = S.prop.find(y => y.id === +x);
+    if (!p || !possoJogar(p.para)) return;
+    ui.neg = { q: p.para, para: p.de, da: p.quer.c.slice(), quer: p.da.c.slice(), r: p.quer.r - p.da.r, pd: p.quer.p, pq: p.da.p, id: p.id };
+    ui.quem = p.para; abreFolha({ t: 'negociar', passo: 'monta' });
+  },
   retirar(x) { const p = S.prop.find(y => y.id === +x); if (p) joga({ t: 'retirar', id: p.id }, p.de); },
 
   desfaz() { desfazer(); },

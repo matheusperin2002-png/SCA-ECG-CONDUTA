@@ -33,8 +33,8 @@ const TEMPOS = {
   DEVOLVE: 1500,                                               // tempo mínimo com a mesa antes de passar de volta ao dono
   ATRASADO: 3500,                                              // alguém à vista com mesa velha e sem ouvir o guardião: quem tem a nova repete
   PILOTO: 60000,                                               // a mesa espera só quem está fora: depois disso ela anda sem a pessoa
-  MARTELO: 15000,                                              // leilão parado por este tempo depois de um lance: vendido
-  SEM_LANCE: 25000,                                            // leilão que ninguém abriu
+  MARTELO: 10000,                                              // leilão parado por este tempo depois de um lance: vendido
+  SEM_LANCE: 15000,                                            // leilão que ninguém abriu
 };
 
 // Corta sem partir um emoji ao meio.
@@ -336,10 +336,10 @@ const Sala = {
     if (de === M.TAB || !a.gente || typeof a.gente !== 'object' || !Object.prototype.hasOwnProperty.call(M.TEMA.tabelas, de)) return { ...a, tab: M.TAB };
     return { ...a, tab: M.TAB, gente: Object.fromEntries(Object.entries(a.gente).map(([k, g]) => [k, g && typeof g === 'object' ? { ...g, ...(g.alvo ? { alvo: M.passa(g.alvo, de, M.TAB) } : {}), ...(g.casas ? { casas: M.passa(g.casas, de, M.TAB) } : {}) } : g])) };
   },
-  ajustes(aj, chaves) {
+  ajustes(aj, chaves, rit) {                                     // rit = o ritmo das regras, para quando o administrador não escolheu outro
     const casas = v => Array.isArray(v) ? v : [];                // o motor confere uma a uma, pelo tabuleiro da partida nova
     const a = Sala.ajHoje(aj), g = k => (a.gente && Object.prototype.hasOwnProperty.call(a.gente, k) && a.gente[k]) || {};
-    return { criador: true, tab: a.tab, saldo: a.saldo, volta: a.volta, alug: a.alug, ritmo: a.ritmo, parada: a.parada, pote: a.pote, fecha: a.fecha, casas: a.casas, mostra: a.mostra, revela: a.revela, sx: chaves.map(k => g(k).sx || 10), alvo: chaves.map(k => casas(g(k).alvo)), larg: chaves.map(k => ({ rs: g(k).rs, casas: casas(g(k).casas) })) };
+    return { criador: true, tab: a.tab, saldo: a.saldo, volta: a.volta, alug: a.alug, ritmo: a.ritmo === undefined ? rit : a.ritmo, parada: a.parada, pote: a.pote, fecha: a.fecha, casas: a.casas, mostra: a.mostra, revela: a.revela, sx: chaves.map(k => g(k).sx || 10), alvo: chaves.map(k => casas(g(k).alvo)), larg: chaves.map(k => ({ rs: g(k).rs, casas: casas(g(k).casas) })) };
   },
 
   comeca(P, semente, agora) {
@@ -347,7 +347,7 @@ const Sala = {
     const todos = nomes.concat(Sala.nomesDeMaquina(nomes, P.maquinas));
     const pc = Sala.pecas(P.gente, todos.length);
     const eq = todos.map((nome, i) => ({ nome, cor: pc[i], peca: pc[i], tipo: i < nomes.length ? 'gente' : 'maquina', ...(i < nomes.length ? {} : { nivel: (P.op.niveis || [])[i - nomes.length] }) }));
-    const S = M.nova({ eq, op: { ...P.op, juntos: false, ...(P.op.criador ? Sala.ajustes(P.op.aj, Sala.chaves(P)) : {}) }, semente, agora });
+    const S = M.nova({ eq, op: { ...P.op, juntos: false, ...(P.op.criador ? Sala.ajustes(P.op.aj, Sala.chaves(P), P.op.rit) : {}) }, semente, agora });
     return { ...P, g: P.g + 1, gente: P.gente.map(g => ({ id: g.id, nome: g.nome, pc: g.pc })), recusas: {}, tentativas: {}, tirados: {}, assentos: P.gente.map(g => g.id).concat(Array(P.maquinas).fill(null)), S };
   },
 
