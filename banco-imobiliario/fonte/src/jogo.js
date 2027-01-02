@@ -34,7 +34,7 @@ let guardou = true;
 window.DONOS_GUARDA = () => guardou;
 const sorteiaHex = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), x => x.toString(16).padStart(2, '0')).join('');
 
-const cfg = Object.assign({ regra: 'classica', fim: 'ultimo', minutos: 60, nivel: 1, robos: 3, lugares: null, peca: 0, plano: false, rapido: false }, guarda.le('cfg'), { rapido: false, criador: false });      // acelerar a máquina vale só para a partida em que foi pedido
+const cfg = Object.assign({ regra: 'classica', fim: 'ultimo', minutos: 60, nivel: 1, robos: 3, lugares: null, peca: 0, plano: false, rapido: false }, guarda.le('cfg'), { rapido: false, criador: false, aj: {} });      // acelerar a máquina vale só para a partida em que foi pedido
 (function arrumaCfg() {
   if (!['classica', 'rapida'].includes(cfg.regra)) cfg.regra = 'classica';
   if (!['ultimo', 'tempo'].includes(cfg.fim)) cfg.fim = 'ultimo';
@@ -44,12 +44,12 @@ const cfg = Object.assign({ regra: 'classica', fim: 'ultimo', minutos: 60, nivel
   cfg.peca = Number.isInteger(cfg.peca) && cfg.peca >= 0 && cfg.peca < M.PECAS ? cfg.peca : 0;
   const usadas = new Set();
   const L = Array.isArray(cfg.lugares) ? cfg.lugares.filter(x => x && typeof x === 'object').slice(0, MAX) : [];
-  cfg.lugares = L.map(x => { let p = Number.isInteger(x.peca) && x.peca >= 0 && x.peca < M.PECAS && !usadas.has(x.peca) ? x.peca : [...Array(M.PECAS).keys()].find(k => !usadas.has(k)); usadas.add(p); return { nome: String(x.nome || '').slice(0, 14), peca: p, maq: !!x.maq }; });
+  cfg.lugares = L.map((x, i) => { let p = Number.isInteger(x.peca) && x.peca >= 0 && x.peca < M.PECAS && !usadas.has(x.peca) ? x.peca : [...Array(M.PECAS).keys()].find(k => !usadas.has(k)); usadas.add(p); return { nome: String(x.nome || '').slice(0, 14), peca: p, maq: !!x.maq, k: 'l' + i }; });
   while (cfg.lugares.length < 3) novoLugar();
 })();
-function novoLugar(maq = false) { const u = new Set(cfg.lugares.map(x => x.peca)); cfg.lugares.push({ nome: '', peca: [...Array(M.PECAS).keys()].find(k => !u.has(k)), maq }); }
+function novoLugar(maq = false) { const u = new Set(cfg.lugares.map(x => x.peca)); cfg.lugares.push({ nome: '', peca: [...Array(M.PECAS).keys()].find(k => !u.has(k)), maq, k: 'l' + (1 + Math.max(-1, ...cfg.lugares.map(x => +x.k.slice(1)))) }); }
 const salvaCfg = () => guarda.poe('cfg', cfg);
-const opcoes = () => ({ regra: cfg.regra, fim: cfg.fim, minutos: cfg.minutos, nivel: cfg.nivel, ...(cfg.criador ? { criador: true } : {}) });
+const opcoes = chaves => ({ regra: cfg.regra, fim: cfg.fim, minutos: cfg.minutos, nivel: cfg.nivel, ...(cfg.criador ? chaves ? Sala.ajustes(cfg.aj, chaves) : { criador: true } : {}) });
 
 let nome = Sala.limpaNome(guarda.le('nome'));
 let meuId = guarda.le('id');
@@ -239,7 +239,7 @@ function agendaMaquina() {
   if (!j) return;
   const resposta = ['aceitar', 'recusar'].includes(j.acao.t);
   if (espera(resposta)) return;
-  const ms = (j.calma + Math.max(0, livreEm - Date.now())) * (modo !== 'rede' && cfg.rapido ? DEPRESSA : 1);
+  const ms = (j.calma * ritmoDaMesa() + Math.max(0, livreEm - Date.now())) * (modo !== 'rede' && cfg.rapido ? DEPRESSA : 1);
   robo = { S, calmo: true, resposta, id: setTimeout(() => rodaMaquina(j), ms) };
 }
 // ÚNICA saída das jogadas de máquina.
@@ -353,7 +353,9 @@ const fezAqui = e => { const q = e.q === undefined ? e.de : e.q; return q >= 0 &
 const leitura = (e, f) => !f || e.t === 'lance' || fezAqui(e) ? 0 : e.t === 'saiLeilao' ? 600 : Math.min(4000, 650 + 30 * f.length);
 const duracao = e => Math.max(leitura(e, frase(e)), (RITMO[e.t] || 0) + (e.t === 'anda' ? andaMs(e.k) : e.t === 'preso' ? RITMO.pulo : 0));
 // Fila comprida é aparelho atrasado: corre até alcançar a mesa.
-const tempo = ms => ms * (modo !== 'rede' && cfg.rapido ? DEPRESSA : 1) * (cenas.length > 8 ? .4 : 1);
+const RITMOS = [1.5, 1, .6];                                     // lento, normal e rápido, à escolha de quem liga o modo criador
+const ritmoDaMesa = () => RITMOS[S && S.op.ritmo !== undefined ? S.op.ritmo : 1];
+const tempo = ms => ms * ritmoDaMesa() * (modo !== 'rede' && cfg.rapido ? DEPRESSA : 1) * (cenas.length > 8 ? .4 : 1);
 const passoDe = ms => quieto() ? 0 : tempo(ms);                  // o que se mexe: nada, para quem pediu menos movimento
 const pausa = ms => dorme(tempo(ms));                            // o que se lê: o mesmo tempo para todos
 // g = a geração desta animação: se a mesa mudou no meio (desfazer, recarregar), a cena velha não escreve mais nada.
@@ -436,6 +438,7 @@ function mostraDados(a, b) {
   setTimeout(() => { if (g !== geracao) return; clearInterval(giraDados); const el = $('#dados'); el.classList.remove('girando'); el.innerHTML = faceDado(a) + faceDado(b); }, passoDe(RITMO.giro));
 }
 
+const daMesa = () => S || { op: M.TAB > 1 ? { tab: M.TAB } : {} };      // sem partida na tela, os textos usam os valores de uma partida nova
 const nm0 = i => S && S.eq[i] ? S.eq[i].nome : '';
 const nm = i => esc(nm0(i));
 const casa0 = c => CASAS[c].nome;
@@ -483,7 +486,7 @@ function frase(e) {
     case 'ultima': return 'O tempo acabou. Esta é a última rodada.';
     case 'assume': return e.mudo ? '' : `A máquina assumiu o lugar de ${q}.`;
     case 'volta': return '';
-    case 'modoCriador': return `Modo criador ligado: ${q} pode dar e tirar dinheiro e imóveis.`;
+    case 'modoCriador': return S.op.criador === 1 ? `Modo criador ligado: ${q} pode dar e tirar dinheiro e imóveis.` : AVISO_CRIADOR;
     case 'criaRs': case 'criaCasa': return 'Modo criador: ' + fraseCria(e);
     case 'desfez': return 'A última jogada foi desfeita.';
     case 'fim': return `Fim da partida. Vitória de ${junta(e.venc.map(nm0))}.`;
@@ -492,7 +495,71 @@ function frase(e) {
 }
 
 /* ---------- modo criador ---------- */
-// Ligado antes da partida, e visível para todos. Quem abriu a partida dá e tira dinheiro e imóveis; cada mexida vira anúncio em todos os aparelhos.
+// Quem abre a partida faz os ajustes antes de começar, e só essa pessoa os vê. Quando a partida começa, tudo trava.
+// AVISO_CRIADOR aparece em todos os aparelhos, na espera e na mesa, sempre que o modo está ligado. Não há opção de esconder.
+// O botão Criador e o anúncio de cada mexida são só das partidas começadas na versão 52 (S.op.criador === 1), até elas acabarem.
+
+const AVISO_CRIADOR = 'Modo criador ligado: o administrador pode ter mexido nas regras e na sorte.';
+const VE_AJUSTES = 53;                                           // a primeira versão que entende os ajustes: a sala espera todos recarregarem
+const NIVEL_SORTE = ['Normal', 'Um pouco', 'Boa', 'Muita'], NOME_ALUG = ['Normal', 'Alto', 'Roubado'], NOME_RITMO = ['Lento', 'Normal', 'Rápido'];
+const NOME_PUXA = { lojas: 'Lojas Fancar', empresas: 'Empresas', beira: 'Beira-Rio', dinheiro: 'Casas que dão dinheiro' };
+const ajustando = () => tela === 'sala' ? mando() && !!P && !P.S && !!P.op.criador : (tela === 'juntos' || tela === 'solo') && cfg.criador;
+const aj = () => (tela === 'sala' ? P.op.aj : cfg.aj) || {};
+function mudaAj(campos) { const novo = { ...aj(), ...campos }; if (tela === 'sala') atualizaSala({ aj: novo }); else cfg.aj = novo; desenha(); }
+function mudaPessoa(k, campos) { const g = { ...(aj().gente || {}) }; g[k] = { ...(g[k] || {}), ...campos }; mudaAj({ gente: g }); }
+// Quem está na lista para jogar, na ordem dos lugares. k = a chave dos ajustes dessa pessoa.
+function participantes() {
+  if (tela === 'sala') { const n = P.gente.map(g => g.nome).concat(Sala.nomesDeMaquina(P.gente.map(g => g.nome), P.maquinas)), pc = Sala.pecas(P.gente, n.length); return Sala.chaves(P).map((k, i) => ({ k, nome: n[i], peca: pc[i] })); }
+  if (tela === 'juntos') { let m = 0; const robos = nomesDasMaquinas(cfg.lugares.map((x, i) => x.maq ? '' : nomeDoLugar(i)).filter(Boolean), MAX); return cfg.lugares.map((x, i) => ({ k: x.k, nome: x.maq ? robos[m++] : nomeDoLugar(i), peca: x.peca })); }
+  const pc = Sala.pecas([{ pc: cfg.peca }], cfg.robos + 1), eu = nome || SUGERIDOS[0];
+  return [eu, ...nomesDasMaquinas([eu], cfg.robos)].map((x, i) => ({ k: i ? 'm' + (i - 1) : 'eu', nome: x, peca: pc[i] }));
+}
+const dele = k => (aj().gente || {})[k] || {};
+const donoNaLargada = (c, v = participantes()) => v.find(p => (dele(p.k).casas || []).includes(c));
+const saldoNaLargada = k => dele(k).rs === undefined ? aj().saldo || TEMA.saldo : dele(k).rs;
+// Os ajustes em palavras. o = as opções da partida (em listas, na ordem dos lugares); nomes = os nomes nessa ordem.
+function ajustesEmPalavras(o, nomes) {
+  const v = [];
+  if (o.saldo !== undefined && o.saldo !== TEMA.saldo) v.push(`Cada um começa com ${rs(o.saldo)}.`);
+  if (o.volta !== undefined && o.volta !== TEMA.salario) v.push(`Cada volta no tabuleiro dá ${rs(o.volta)}.`);
+  if (o.alug) v.push(`Aluguel ${NOME_ALUG[o.alug].toLowerCase()}.`);
+  if (o.ritmo !== undefined && o.ritmo !== 1) v.push(`Ritmo ${NOME_RITMO[o.ritmo].toLowerCase()}.`);
+  nomes.forEach((n, i) => {
+    const l = (o.larg || [])[i] || {}, s = (o.sorte || [])[i] || 0, x = [];
+    if (l.rs !== undefined) x.push(`começa com ${rs(l.rs)}`);
+    if (l.casas && l.casas.length) x.push(`larga com ${junta(l.casas.map(casa0))}`);
+    if (s) x.push(s === 1 ? 'tem um pouco de sorte' : `tem ${NIVEL_SORTE[s].toLowerCase()} sorte`);
+    if (x.length) v.push(`${n} ${junta(x)}.`);
+  });
+  if ((o.sorte || []).some(Boolean)) v.push(`A sorte puxa para ${junta((o.puxa || M.PUXA.slice(0, 3)).map(x => NOME_PUXA[x].replace(/^[LEC](?!\S*-)/, y => y.toLowerCase())))}.`);
+  return v;
+}
+const listaDeAjustes = (o, nomes) => { const v = ajustesEmPalavras(o, nomes); return v.length ? `<ul class="numeros">${v.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p class="nota">Nada foi mexido.</p>'; };
+// O que a sala de espera mostra a todos: o aviso, sempre; os ajustes, só se quem criou a sala quiser.
+const avisoDoModo = () => `<div class="aviso fixo"><p>${AVISO_CRIADOR}</p>${(P.op.aj || {}).mostra ? listaDeAjustes(Sala.ajustes(P.op.aj, Sala.chaves(P)), participantes().map(p => p.nome)) : ''}</div>`;
+function gAjustes() {
+  const v = participantes(), a = aj(), f = ui.folha, quatro = (acao, lista, atual, txt = x => rs(x)) => `<div class="quatro">${lista.map(x => op(acao, x, x === atual, txt(x))).join('')}</div>`;
+  const quem = f.k !== undefined && v.find(p => p.k === f.k);
+  if (quem) {
+    const d = dele(quem.k), meus = d.casas || [], r = saldoNaLargada(quem.k);
+    return { titulo: esc(quem.nome), volta: ['aj-volta'], corpo: `
+    <section class="lado"><h3>Dinheiro na largada</h3><p class="din-txt" role="status">${rs(r)}</p><div class="din-b">${[-500, -100, 100, 500].map(x => `<button type="button" class="op" data-a="aj-rs" data-x="${x}" data-repete="1" aria-label="${x > 0 ? 'Aumentar' : 'Diminuir'} ${rs(Math.abs(x))}"><b>${x > 0 ? '+' : '−'}${Math.abs(x)}</b></button>`).join('')}</div></section>
+    <section class="lado"><h3>Sorte nos dados</h3>${quatro('aj-sorte', [0, 1, 2, 3], d.sorte || 0, x => NIVEL_SORTE[x])}</section>
+    <section class="lado"><h3>Imóveis na largada</h3><p class="nota">Toque para dar ou tirar. ${meus.length ? `Com ${meus.length} agora.` : 'Nenhum por enquanto.'}</p><ul class="marca">${M.TITULOS.map(c => { const x = donoNaLargada(c, v), eh = x && x.k === quem.k; return `<li><button type="button" role="checkbox" aria-checked="${!!eh}" data-a="aj-casa" data-x="${c}" style="--c:${corFundo(c)}"><i></i><span><b>${esc(casa0(c))}</b><small>${esc(tipoTxt(c))}${x && !eh ? `. Está com ${esc(x.nome)}` : ''}</small></span><em>${rs(CASAS[c].preco)}</em></button></li>`; }).join('')}</ul></section>` };
+  }
+  const temSorte = v.some(p => dele(p.k).sorte), puxa = a.puxa || M.PUXA.slice(0, 3);
+  return { titulo: 'Ajustar a partida', corpo: `<p class="nota">${modo === 'rede' ? 'Só você vê estes ajustes.' : 'Estes ajustes só aparecem aqui.'} Quando a partida começa, tudo trava, até para você.</p>
+  <section class="lado"><h3>Cada pessoa</h3><p class="nota">Toque em alguém para mudar o dinheiro, a sorte e os imóveis da largada.</p><div class="com-quem">${v.map(p => { const d = dele(p.k), n = (d.casas || []).length; return `<button type="button" data-a="aj-quem" data-x="${esc(p.k)}">${Arte.ficha(p.peca, 30)}<span><b>${esc(p.nome)}</b><small>${rs(saldoNaLargada(p.k))}, sorte ${NIVEL_SORTE[d.sorte || 0].toLowerCase()}, ${n} ${plural(n, 'imóvel', 'imóveis')}</small></span></button>`; }).join('')}</div></section>
+  ${temSorte ? `<section class="lado"><h3>Para onde a sorte puxa</h3><div class="duas">${M.PUXA.map(x => op('aj-puxa', x, puxa.includes(x), NOME_PUXA[x])).join('')}</div><p class="nota">Ela ajuda a parar nessas casas enquanto não têm dono, e a não parar nas que já são de outra pessoa.</p></section>` : ''}
+  <section class="lado"><h3>Dinheiro de todos na largada</h3>${quatro('aj-saldo', [1000, 1500, 2000, 3000], a.saldo || TEMA.saldo)}</section>
+  <section class="lado"><h3>Dinheiro a cada volta</h3>${quatro('aj-volta-rs', [100, 200, 300, 400], a.volta === undefined ? TEMA.salario : a.volta)}</section>
+  <section class="lado"><h3>Aluguel</h3><div class="tres">${NOME_ALUG.map((x, i) => op('aj-alug', i, (a.alug || 0) === i, x, ['Como está', 'Uma vez e meia', 'O dobro'][i])).join('')}</div></section>
+  <section class="lado"><h3>Ritmo da mesa</h3><div class="tres">${NOME_RITMO.map((x, i) => op('aj-ritmo', i, (a.ritmo === undefined ? 1 : a.ritmo) === i, x)).join('')}</div></section>
+  ${modo === 'rede' ? `<section class="lado"><h3>A sala de espera mostra os ajustes?</h3><div class="duas">${op('aj-mostra', 0, !a.mostra, 'Não', 'Só o aviso de que o modo está ligado')}${op('aj-mostra', 1, a.mostra, 'Sim', 'Todos leem o que mudou')}</div></section>` : ''}
+  <section class="lado"><h3>No fim da partida</h3><div class="duas">${op('aj-revela', 1, a.revela !== 0, 'Revelar', 'O resultado conta o que mudou')}${op('aj-revela', 0, a.revela === 0, 'Não revelar', 'Fica só o aviso')}</div></section>
+  ${b('liso', 'aj-zera', 'Voltar tudo ao normal')}`, pe: b('prim', 'fecha', 'Pronto') };
+}
+
 
 const VE_CRIADOR = 52;                                           // páginas mais velhas não sabem mostrar o anúncio: com uma delas na mesa, o modo espera
 function fraseCria(e) {
@@ -502,13 +569,14 @@ function fraseCria(e) {
   return (e.para < 0 ? `${q} tirou ${com('', e.c)} ${d(e.de)} e devolveu ao banco.` : e.de < 0 ? (e.para === e.q ? `${q} pegou ${com('', e.c)} para si.` : `${q} deu ${com('', e.c)} a ${nm0(e.para)}.`) : `${q} tirou ${com('', e.c)} ${d(e.de)} e deu ${a(e.para)}.`) + obras;
 }
 const podeMexer = () => { const i = S ? M.criador(S) : -1; return i >= 0 && S.fase !== 'fim' && S.eq[i].tipo === 'gente' && !voltando() && (modo !== 'rede' || Sala.assento(P, meuId) === i); };
-const paginasVelhas = () => modo !== 'rede' || !P ? [] : pares.filter(p => !p.fora && !(p.ve >= VE_CRIADOR) && P.gente.some(g => g.id === p.id)).map(p => P.gente.find(g => g.id === p.id).nome);
-const recarreguem = v => `${esc(junta(v))} ${v.length > 1 ? 'precisam' : 'precisa'} recarregar a página do jogo. A página antiga não mostra os avisos do modo criador.`;
+const paginasVelhas = (min = VE_CRIADOR) => modo !== 'rede' || !P ? [] : pares.filter(p => !p.fora && !(p.ve >= min) && P.gente.some(g => g.id === p.id)).map(p => P.gente.find(g => g.id === p.id).nome);
+const recarreguem = v => `${esc(junta(v))} ${v.length > 1 ? 'precisam' : 'precisa'} recarregar a página do jogo: a que está aberta é antiga e não conhece o modo criador.`;
 // O anúncio fica na tela até a pessoa tocar em Entendi, e volta se a página for recarregada antes disso.
 let criaVisto = guarda.le('cria') || {};
 function anuncio() {
   if (!S || !S.op.criador || tela !== 'jogo' || S.fase === 'fim') return '';
   if (criaVisto.s !== S.semente) criaVisto = { s: S.semente, k: -1 };
+  if (S.op.criador === 2) return criaVisto.k >= 0 || modo === 'solo' ? '' : `<div class="cria-aviso"><h2>${Arte.traco('coroa', 20)}Modo criador</h2><p>${AVISO_CRIADOR}</p>${b('claro', 'cria-vi', 'Entendi')}</div>`;
   const eu = modo === 'juntos' ? -2 : meuLugar(), i = M.criador(S), liga = criaVisto.k < 0;
   const novas = (S.cria || []).filter(e => e.k > criaVisto.k && e.q !== eu).reverse();
   if (!liga && !novas.length) return '';
@@ -517,6 +585,7 @@ function anuncio() {
 }
 function listaCria() {
   const v = (S.cria || []).slice().reverse();
+  if (S.op.criador === 2) { const abre = S.op.mostra || (S.op.revela && S.fase === 'fim' && !tocando); return `<section class="bloco"><h2>Modo criador</h2>${abre ? `<p class="nota">O que o administrador ajustou antes de começar:</p>${listaDeAjustes(S.op, S.eq.map(e => e.nome))}` : `<p class="nota">${AVISO_CRIADOR}</p>`}</section>`; }
   return !S.op.criador ? '' : `<section class="bloco"><h2>Modo criador</h2>${v.length ? `<ul class="numeros">${v.map(e => `<li>Rodada ${e.rod}: ${esc(fraseCria(e))}</li>`).join('')}</ul>${S.cn > v.length ? `<p class="nota">São as últimas ${v.length} de ${S.cn} mexidas.</p>` : ''}` : '<p class="nota">Ligado nesta partida. Nenhuma mexida até agora.</p>'}</section>`;
 }
 function gCriador() {
@@ -763,7 +832,7 @@ function processa() {
     if (N !== P) { trocaP(N); if (modo !== 'rede') return; }
   }
   if (resumo(presenca()) !== dito) anuncia();
-  const cara = JSON.stringify([P && Sala.chave(P), papel.sinc > 0, guardo(), ligado, pedido && pedido.n, [...sumiuEm.keys()], ausentes(), ausentes(SOLTA_LUGAR), pares.map(p => [p.id, souDono && p.nm, p.fora, p.ve > VERSAO, p.ve >= VE_CRIADOR]), Date.now() - entrouEm > 9000, Date.now() - entrouEm > 5000, Date.now() - entrouEm > 15000]);
+  const cara = JSON.stringify([P && Sala.chave(P), papel.sinc > 0, guardo(), ligado, pedido && pedido.n, [...sumiuEm.keys()], ausentes(), ausentes(SOLTA_LUGAR), pares.map(p => [p.id, souDono && p.nm, p.fora, p.ve > VERSAO, p.ve >= VE_CRIADOR, p.ve >= VE_AJUSTES]), Date.now() - entrouEm > 9000, Date.now() - entrouEm > 5000, Date.now() - entrouEm > 15000]);
   if (cara !== desenhado) { desenhado = cara; desenha(); }
   segueFila();
 }
@@ -827,7 +896,7 @@ const nomeDoLugar = i => Sala.limpaNome(cfg.lugares[i].nome) || SUGERIDOS[i];
 const nomesDasMaquinas = (nomes, n) => R.NOMES.filter(x => !nomes.some(y => Sala.mesmoNome(x, y))).slice(0, n);
 function comeca(m, eq, op) {
   desmontaMesa();
-  modo = m; pilha = []; cfg.rapido = false; cfg.criador = false;      // o modo criador vale para a partida em que foi ligado
+  modo = m; pilha = []; cfg.rapido = false; cfg.criador = false; cfg.aj = {};      // o modo criador vale para a partida em que foi ligado
   S = M.nova({ eq, op: { ...op, juntos: m === 'juntos' }, semente: novaSemente(), agora: Date.now() });
   mudou(null);
   salva();
@@ -841,12 +910,12 @@ function comecaJuntos() {
   }
   const robos = nomesDasMaquinas(pessoas.filter(Boolean), L.length);
   let k = 0;
-  comeca('juntos', L.map((x, i) => ({ nome: x.maq ? robos[k++] : pessoas[i], cor: x.peca, peca: x.peca, tipo: x.maq ? 'maquina' : 'gente' })), opcoes());
+  comeca('juntos', L.map((x, i) => ({ nome: x.maq ? robos[k++] : pessoas[i], cor: x.peca, peca: x.peca, tipo: x.maq ? 'maquina' : 'gente' })), opcoes(L.map(x => x.k)));
 }
 function comecaSolo() {
   const eu = nome || SUGERIDOS[0];
   const pecas = Sala.pecas([{ pc: cfg.peca }], cfg.robos + 1);
-  comeca('solo', [eu, ...nomesDasMaquinas([eu], cfg.robos)].map((x, i) => ({ nome: x, cor: pecas[i], peca: pecas[i], tipo: i ? 'maquina' : 'gente' })), opcoes());
+  comeca('solo', [eu, ...nomesDasMaquinas([eu], cfg.robos)].map((x, i) => ({ nome: x, cor: pecas[i], peca: pecas[i], tipo: i ? 'maquina' : 'gente' })), opcoes(pecas.map((_, i) => i ? 'm' + (i - 1) : 'eu')));
 }
 function continua(m) {
   const g = guardada(m);
@@ -926,7 +995,7 @@ function desenha() {
   }
   if (ui.folha && !folhaVale()) ui.folha = null;
   if (!ui.folha) ui.quem = -1;
-  const f = ui.folha ? [ui.folha.t, ui.folha.c, ui.folha.q, ui.folha.passo, ui.folha.t === 'negociar' && !ui.folha.passo ? S.prop.map(p => p.id) : '', modo === 'juntos' && S && ui.folha.t !== 'regras' ? euNaFolha() : ''].join('|') : '';
+  const f = ui.folha ? [ui.folha.t, ui.folha.c, ui.folha.q, ui.folha.passo, ui.folha.k, ui.folha.t === 'negociar' && !ui.folha.passo ? S.prop.map(p => p.id) : '', modo === 'juntos' && S && ui.folha.t !== 'regras' ? euNaFolha() : ''].join('|') : '';
   if (f !== antes.folha) trava('folha', 420);
   pinta($('#folha'), folha());
   const d = ui.dlg ? ui.dlg.t + '|' + (ui.dlg.titulo || '') : '';
@@ -1036,13 +1105,13 @@ const DURA = { classica: [0, 0, 80, 90, 95, 115, 130, 140, 150, 160, 170], rapid
 function tempoTxt(min) { const h = Math.floor(min / 60), m = Math.round(min % 60 / 10) * 10; return (m === 60 ? `${h + 1} h` : h ? (m ? `${h} h ${m}` : `${h} h`) : `${m} min`).replace(/ /g, '\u00a0'); }
 function escolheRegras(o, n) {
   const dura = o.fim === 'tempo' ? `Dura cerca de ${tempoTxt(o.minutos + n * 1.5)}: quando o tempo acaba, a rodada termina.` : `Com ${n} participantes, costuma durar perto de ${tempoTxt(DURA[o.regra][n])}.`;
-  return `<fieldset class="bloco"><legend>Regra</legend><div class="duas">${op('regra', 'classica', o.regra === 'classica', 'Clássica', 'Todos começam do zero')}${op('regra', 'rapida', o.regra === 'rapida', 'Rápida', 'Largada com 2 propriedades e aluguel que sobe')}</div></fieldset>
-  ${escolheCriador(o)}<fieldset class="bloco"><legend>Como acaba</legend><div class="duas">${op('fim', 'ultimo', o.fim === 'ultimo', 'Até sobrar um', 'Os outros vão à falência')}${op('fim', 'tempo', o.fim === 'tempo', 'Com tempo', 'Vence quem tiver mais patrimônio')}</div>
-  ${o.fim === 'tempo' ? `<div class="cinco">${[30, 45, 60, 90, 120].map(m => op('minutos', m, o.minutos === m, m < 60 ? m + ' min' : tempoTxt(m))).join('')}</div>` : ''}<p class="nota">${dura}</p></fieldset>`;
+  return `<section class="bloco" role="group"><h2>Regra</h2><div class="duas">${op('regra', 'classica', o.regra === 'classica', 'Clássica', 'Todos começam do zero')}${op('regra', 'rapida', o.regra === 'rapida', 'Rápida', 'Largada com 2 propriedades e aluguel que sobe')}</div></section>
+  ${escolheCriador(o)}<section class="bloco" role="group"><h2>Como acaba</h2><div class="duas">${op('fim', 'ultimo', o.fim === 'ultimo', 'Até sobrar um', 'Os outros vão à falência')}${op('fim', 'tempo', o.fim === 'tempo', 'Com tempo', 'Vence quem tiver mais patrimônio')}</div>
+  ${o.fim === 'tempo' ? `<div class="cinco">${[30, 45, 60, 90, 120].map(m => op('minutos', m, o.minutos === m, m < 60 ? m + ' min' : tempoTxt(m))).join('')}</div>` : ''}<p class="nota">${dura}</p></section>`;
 }
-const escolheCriador = o => `<fieldset class="bloco"><legend>Modo criador</legend><div class="duas">${op('criador', 0, !o.criador, 'Desligado', 'Partida normal')}${op('criador', 1, o.criador, 'Ligado', `${{ juntos: 'Quem está em primeiro na lista', solo: 'Você' }[tela] || 'Quem criou a sala'} dá e tira dinheiro e imóveis`)}</div>${o.criador ? '<p class="nota">Vale até o fim da partida, e não dá para ligar depois. Todos veem que está ligado, e cada mexida aparece para todos.</p>' : ''}</fieldset>`;
+const escolheCriador = o => `<section class="bloco" role="group"><h2>Modo criador</h2><div class="duas">${op('criador', 0, !o.criador, 'Desligado', 'Partida normal')}${op('criador', 1, o.criador, 'Ligado', `Você ajusta a partida`)}</div>${o.criador ? `${b('claro', 'ajustes', 'Ajustar a partida')}<p class="nota">Dinheiro, imóveis, sorte e regras, só antes de começar. Depois tudo trava.${modo === 'rede' ? ' A mesa vê apenas que o modo está ligado.' : ''}</p>` : ''}</section>`;
 const NIVEIS = ['Fácil', 'Média', 'Difícil'];
-const escolheNivel = o => `<fieldset class="bloco"><legend>A máquina joga</legend><div class="tres">${NIVEIS.map((x, i) => op('nivel', i, o.nivel === i, x)).join('')}</div></fieldset>`;
+const escolheNivel = o => `<section class="bloco" role="group"><h2>A máquina joga</h2><div class="tres">${NIVEIS.map((x, i) => op('nivel', i, o.nivel === i, x)).join('')}</div></section>`;
 const botaoPeca = (p, a, x, rotulo) => `<button type="button" class="peca-b" data-a="${a}" data-x="${x}" aria-label="${rotulo}">${Arte.ficha(p, 44)}</button>`;
 
 /* ---------- telas fora da partida ---------- */
@@ -1065,15 +1134,15 @@ function tInicio() {
 }
 function tJuntos() {
   const L = cfg.lugares, n = L.length, gentes = L.filter(x => !x.maq).length;
-  return topoSimples('Todos num aparelho só') + `<fieldset class="bloco"><legend>Quem joga</legend><ul class="lugares">${L.map((x, i) => `<li>${botaoPeca(x.peca, 'peca', i, `Peça de ${esc(x.maq ? 'uma máquina' : nomeDoLugar(i))}: ${Arte.PECAS[x.peca].nome}. Trocar`)}${x.maq ? '<span class="campo maq">Máquina</span>' : `<input class="campo" id="campo-l${i}" data-i="l${i}" maxlength="14" placeholder="${SUGERIDOS[i]}" value="${esc(x.nome)}" autocomplete="off" autocorrect="off" enterkeyhint="done" aria-label="Nome do participante ${i + 1}"${ui.campoErro === 'l' + i && ui.erro ? ` aria-invalid="true" aria-describedby="erro-l${i}"` : ''}>`}<button type="button" class="ic fino" data-a="tira-lugar" data-x="${i}" aria-label="Tirar ${esc(x.maq ? 'a máquina' : nomeDoLugar(i))}"${n <= MIN || (!x.maq && gentes < 2) ? ' disabled' : ''}>${Arte.traco('fecha', 20)}</button></li>${erroHTML('l' + i)}`).join('')}</ul>
+  return topoSimples('Todos num aparelho só') + `<section class="bloco" role="group"><h2>Quem joga</h2><ul class="lugares">${L.map((x, i) => `<li>${botaoPeca(x.peca, 'peca', i, `Peça de ${esc(x.maq ? 'uma máquina' : nomeDoLugar(i))}: ${Arte.PECAS[x.peca].nome}. Trocar`)}${x.maq ? '<span class="campo maq">Máquina</span>' : `<input class="campo" id="campo-l${i}" data-i="l${i}" maxlength="14" placeholder="${SUGERIDOS[i]}" value="${esc(x.nome)}" autocomplete="off" autocorrect="off" enterkeyhint="done" aria-label="Nome do participante ${i + 1}"${ui.campoErro === 'l' + i && ui.erro ? ` aria-invalid="true" aria-describedby="erro-l${i}"` : ''}>`}<button type="button" class="ic fino" data-a="tira-lugar" data-x="${i}" aria-label="Tirar ${esc(x.maq ? 'a máquina' : nomeDoLugar(i))}"${n <= MIN || (!x.maq && gentes < 2) ? ' disabled' : ''}>${Arte.traco('fecha', 20)}</button></li>${erroHTML('l' + i)}`).join('')}</ul>
   <div class="duas">${b('claro', 'mais-pessoa', 'Mais uma pessoa', undefined, n >= MAX ? ' disabled' : '')}${b('claro', 'mais-maquina', 'Mais uma máquina', undefined, n >= MAX ? ' disabled' : '')}</div>
-  <p class="nota">Escrevam na ordem em que estão sentados. Toque na peça para trocar.</p></fieldset>
+  <p class="nota">Escrevam na ordem em que estão sentados. Toque na peça para trocar.</p></section>
   ${escolheRegras(cfg, n)}${L.some(x => x.maq) ? escolheNivel(cfg) : ''}${b('prim', 'comeca-juntos', `Começar com ${n} participantes`)}`;
 }
-const campoNome = () => `<fieldset class="bloco"><legend>Seu nome e sua peça</legend><div class="nome-peca">${botaoPeca(cfg.peca, 'peca', 'eu', `Sua peça: ${Arte.PECAS[cfg.peca].nome}. Trocar`)}<input class="campo" id="campo-nome" data-i="nome" maxlength="14" placeholder="Como vão te chamar" value="${esc(nome)}" autocomplete="off" autocorrect="off" enterkeyhint="done" aria-label="Seu nome"${ui.campoErro === 'nome' && ui.erro ? ' aria-invalid="true" aria-describedby="erro-nome"' : ''}></div>${erroHTML('nome')}</fieldset>`;
+const campoNome = () => `<section class="bloco" role="group"><h2>Seu nome e sua peça</h2><div class="nome-peca">${botaoPeca(cfg.peca, 'peca', 'eu', `Sua peça: ${Arte.PECAS[cfg.peca].nome}. Trocar`)}<input class="campo" id="campo-nome" data-i="nome" maxlength="14" placeholder="Como vão te chamar" value="${esc(nome)}" autocomplete="off" autocorrect="off" enterkeyhint="done" aria-label="Seu nome"${ui.campoErro === 'nome' && ui.erro ? ' aria-invalid="true" aria-describedby="erro-nome"' : ''}></div>${erroHTML('nome')}</section>`;
 function tSolo() {
   return topoSimples('Contra a máquina') + `${campoNome()}
-  <fieldset class="bloco"><legend>Adversários</legend>${passador('robos', 'robos', 0, `${cfg.robos} ${plural(cfg.robos, 'máquina', 'máquinas')}`, cfg.robos <= 1, cfg.robos >= MAX - 1, 'Tirar uma máquina', 'Pôr mais uma máquina')}</fieldset>
+  <section class="bloco" role="group"><h2>Adversários</h2>${passador('robos', 'robos', 0, `${cfg.robos} ${plural(cfg.robos, 'máquina', 'máquinas')}`, cfg.robos <= 1, cfg.robos >= MAX - 1, 'Tirar uma máquina', 'Pôr mais uma máquina')}</section>
   ${escolheNivel(cfg)}${escolheRegras(cfg, cfg.robos + 1)}${b('prim', 'comeca-solo', 'Começar a partida')}`;
 }
 function tForaDaRede() {
@@ -1082,8 +1151,8 @@ function tForaDaRede() {
 }
 function tRede() {
   return topoSimples('Cada um no seu celular') + `${ui.erro && !ui.campoErro ? `<p class="erro solto" role="alert">${esc(ui.erro)}</p>` : ''}${campoNome()}
-  <fieldset class="bloco"><legend>Entrar numa sala</legend><input class="campo codigo" id="campo-cod" data-i="cod" maxlength="4" placeholder="ABCD" value="${esc(codDigitado)}" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Código da sala, 4 letras"${ui.campoErro === 'cod' && ui.erro ? ' aria-invalid="true" aria-describedby="erro-cod"' : ''}>${erroHTML('cod')}${b('prim', 'entra', 'Entrar na sala')}</fieldset>
-  <fieldset class="bloco"><legend>Ou criar uma sala</legend><p class="nota">Você escolhe as regras e manda o código para os outros. Se você sair do navegador por um momento, a partida segue nos outros celulares.</p>${b('claro', 'cria', 'Criar uma sala')}</fieldset>`;
+  <section class="bloco" role="group"><h2>Entrar numa sala</h2><input class="campo codigo" id="campo-cod" data-i="cod" maxlength="4" placeholder="ABCD" value="${esc(codDigitado)}" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Código da sala, 4 letras"${ui.campoErro === 'cod' && ui.erro ? ' aria-invalid="true" aria-describedby="erro-cod"' : ''}>${erroHTML('cod')}${b('prim', 'entra', 'Entrar na sala')}</section>
+  <section class="bloco" role="group"><h2>Ou criar uma sala</h2><p class="nota">Você escolhe as regras e manda o código para os outros. Se você sair do navegador por um momento, a partida segue nos outros celulares.</p>${b('claro', 'cria', 'Criar uma sala')}</section>`;
 }
 function tOutraAba() {
   return `<div class="bloco solto"><h1>O jogo está aberto em outra aba</h1><p>Só uma aba por celular joga. Esta parou, para a partida não se misturar.</p>${b('prim', 'usa-aqui', 'Usar nesta aba')}${b('liso', 'ir', 'Voltar ao início', 'inicio')}</div>`;
@@ -1098,7 +1167,7 @@ function avisoDaRede() {
 // iPhone antigo não deixa a página manter a tela acesa: a pessoa precisa saber, ou some da partida sem entender.
 const telaApaga = () => 'wakeLock' in navigator ? '' : '<p class="nota">Este celular apaga a tela sozinho, e quem some por um minuto é trocado pela máquina até voltar. Durante o jogo, deixe o Bloqueio Automático em Nunca, nos ajustes de tela.</p>';
 const regrasTxt = o => `Regra ${o.regra === 'rapida' ? 'rápida' : 'clássica'}, ${o.fim === 'tempo' ? `com tempo de ${tempoTxt(o.minutos)}` : 'até sobrar um'}.${o.criador ? ' Modo criador ligado.' : ''}`;
-const esperaPagina = () => !!P && !!P.op.criador && paginasVelhas().length > 0;
+const esperaPagina = () => !!P && !!P.op.criador && paginasVelhas(VE_AJUSTES).length > 0;
 function tSala() {
   const barra = `<header class="barra"><button type="button" class="ic" data-a="sair" aria-label="Sair da sala">${Arte.traco('volta')}</button><h1>Sala de espera</h1></header>${avisoDaRede()}`;
   if (!P) {
@@ -1113,11 +1182,11 @@ function tSala() {
   const quem = `<ul class="sala-lista">${P.gente.map((g, i) => `<li${sumiu(g) ? ' class="fora"' : ''}>${g.id === meuId ? botaoPeca(pcs[i], 'peca', 'eu', `Sua peça: ${Arte.PECAS[pcs[i]].nome}. Trocar`) : Arte.ficha(pcs[i], 40)}<div><b>${esc(g.nome)}</b><span>${[i === 0 ? 'criou a sala' : '', g.id === meuId ? 'este celular' : '', sumiu(g) ? 'fora' : ''].filter(Boolean).join(', ')}</span></div>${mando() && i ? `<button type="button" class="mini" data-a="tira" data-x="${esc(g.id)}" aria-label="Tirar ${esc(g.nome)} da sala">Tirar</button>` : ''}</li>`).join('')}${robos.map((x, i) => `<li>${Arte.ficha(pcs[P.gente.length + i], 40)}<div><b>${esc(x)}</b><span>máquina</span></div></li>`).join('')}</ul>`;
   const codigo = `<div class="codigo-grande"><span>Código da sala</span><b>${esc(cod)}</b>${b('prim', 'convida', 'Mandar o convite')}</div>`;
   const titulo = `<h2>Na sala, ${total} de ${MAX}</h2>`;
-  if (!souDono) return barra + codigo + `<section class="bloco">${titulo}${quem}<p class="nota">${regrasTxt(P.op)}</p>${P.op.criador ? `<p class="aviso fixo">Modo criador ligado: ${quemCriou()} pode dar e tirar dinheiro e imóveis de qualquer pessoa. Cada mexida aparece para todos.</p>` : ''}${telaApaga()}</section><p class="espera">${!dentro ? 'Entrando na sala.' : sumiu(P.gente[0]) ? `${quemCriou()} está fora agora. Só quem criou a sala pode começar.` : `Esperando ${quemCriou()} começar.`}</p>`;
+  if (!souDono) return barra + codigo + `<section class="bloco">${titulo}${quem}<p class="nota">${regrasTxt(P.op)}</p>${P.op.criador ? avisoDoModo() : ''}${telaApaga()}</section><p class="espera">${!dentro ? 'Entrando na sala.' : sumiu(P.gente[0]) ? `${quemCriou()} está fora agora. Só quem criou a sala pode começar.` : `Esperando ${quemCriou()} começar.`}</p>`;
   if (!mando()) return barra + codigo + `<section class="bloco">${titulo}${quem}</section><p class="espera">Voltando para a sala.</p>`;
   return barra + codigo + `<section class="bloco">${titulo}${quem}${P.gente.some(sumiu) ? '<p class="nota">O lugar de quem está fora fica guardado. Se a partida começar antes, a pessoa entra quando voltar.</p>' : ''}
   ${passador('sala-robo', 'sala-robo', 0, `${P.maquinas} ${plural(P.maquinas, 'máquina', 'máquinas')}`, P.maquinas < 1, total >= MAX, 'Tirar uma máquina', 'Pôr uma máquina')}${telaApaga()}</section>
-  ${escolheRegras(P.op, Math.max(2, total))}${P.maquinas ? escolheNivel(P.op) : ''}${esperaPagina() ? `<p class="aviso fixo">${recarreguem(paginasVelhas())}</p>` : ''}${b('prim', 'comeca-rede', total < 2 ? 'Esperando mais alguém entrar' : `Começar com ${total} participantes`, undefined, total < 2 || esperaPagina() ? ' disabled' : '')}`;
+  ${P.op.criador ? `<p class="aviso fixo">${AVISO_CRIADOR}</p>` : ''}${escolheRegras(P.op, Math.max(2, total))}${P.maquinas ? escolheNivel(P.op) : ''}${esperaPagina() ? `<p class="aviso fixo">${recarreguem(paginasVelhas(VE_AJUSTES))}</p>` : ''}${b('prim', 'comeca-rede', total < 2 ? 'Esperando mais alguém entrar' : `Começar com ${total} participantes`, undefined, total < 2 || esperaPagina() ? ' disabled' : '')}`;
 }
 
 /* ---------- a tela da partida ---------- */
@@ -1315,8 +1384,8 @@ const esperaMaquina = () => modo !== 'rede' && mandaNasMaquinas() && R.proxima(S
 function aluguelCurto(c) {
   const k = CASAS[c];
   const v = x => rs(Math.round(x * M.multiplicador(S)));          // já com a alta temporada
-  if (k.t === 'cidade') return `Aluguel ${v(k.aluguel[0])}, com hotel ${v(k.aluguel[5])}`;
-  return k.t === 'loja' ? `Aluguel de ${v(TEMA.aluguelLojas[0])} a ${v(TEMA.aluguelLojas[7])}, pelo número de lojas` : `Aluguel de ${aluguelTxt(c)}`;
+  if (k.t === 'cidade') return `Aluguel ${v(M.alugueis(S, c)[0])}, com hotel ${v(M.alugueis(S, c)[5])}`;
+  return k.t === 'loja' ? `Aluguel de ${v(M.alugueisLojas(daMesa())[0])} a ${v(M.alugueisLojas(daMesa())[7])}, pelo número de lojas` : `Aluguel de ${aluguelTxt(c)}`;
 }
 function efeito(k, i) {
   const v = typeof k.v === 'number' ? rs(k.v) : '';
@@ -1328,7 +1397,7 @@ function efeito(k, i) {
     case 'paraCada': return `Pague ${v} a cada participante.`;
     case 'passe': return 'Guarde esta carta. Ela libera do Pátio do Detran uma vez.';
     case 'patio': return 'Vá para o Pátio do Detran, sem receber na Partida.';
-    case 'vai': return k.v === 0 ? `Vá até a Partida e receba ${rs(TEMA.salario)}.` : `Vá até ${esc(com('', k.v))}.${k.v <= S.pos[i] ? ` Passa pela Partida e recebe ${rs(TEMA.salario)}.` : ''}`;
+    case 'vai': return k.v === 0 ? `Vá até a Partida e receba ${rs(M.volta(daMesa()))}.` : `Vá até ${esc(com('', k.v))}.${k.v <= S.pos[i] ? ` Passa pela Partida e recebe ${rs(M.volta(daMesa()))}.` : ''}`;
     case 'proxima': return 'Vá até a próxima loja Fancar.';
     case 'volta': return `Volte ${k.v} casas.`;
     default: return '';
@@ -1376,6 +1445,7 @@ function pe() {
 function folhaVale() {
   const f = ui.folha;
   if (f.t === 'regras') return true;
+  if (f.t === 'ajustes') return ajustando();
   if (!S || tela !== 'jogo') return false;
   if (f.t === 'criador' && !podeMexer()) return false;
   return S.fase !== 'fim' || tocando || ui.verFim;
@@ -1383,8 +1453,8 @@ function folhaVale() {
 function folha() {
   const f = ui.folha;
   if (!f) return '';
-  const g = { titulos: gTitulos, casa: gCasa, negociar: gNegociar, mesa: gMesa, historico: gHistorico, regras: gRegras, criador: gCriador }[f.t]();
-  return `<div class="veu" data-a="fecha-fora"><section class="gaveta" role="dialog" aria-modal="true" aria-labelledby="gaveta-t" tabindex="-1"><header>${g.volta ? `<button type="button" class="ic" data-a="${g.volta[0]}"${g.volta[1] === undefined ? '' : ` data-x="${g.volta[1]}"`} aria-label="Voltar">${Arte.traco('volta')}</button>` : ''}<h2 id="gaveta-t">${g.titulo}</h2><button type="button" class="ic" data-a="fecha" aria-label="Fechar">${Arte.traco('fecha')}</button></header>${chamado()}<div class="rola" data-rola="${f.t}">${g.corpo}</div>${g.pe ? `<footer>${g.pe}</footer>` : ''}</section></div>`;
+  const g = { titulos: gTitulos, casa: gCasa, negociar: gNegociar, mesa: gMesa, historico: gHistorico, regras: gRegras, criador: gCriador, ajustes: gAjustes }[f.t]();
+  return `<div class="veu" data-a="fecha-fora"><section class="gaveta" role="dialog" aria-modal="true" aria-labelledby="gaveta-t" tabindex="-1"><header>${g.volta ? `<button type="button" class="ic" data-a="${g.volta[0]}"${g.volta[1] === undefined ? '' : ` data-x="${g.volta[1]}"`} aria-label="Voltar">${Arte.traco('volta')}</button>` : ''}<h2 id="gaveta-t">${g.titulo}</h2><button type="button" class="ic" data-a="fecha" aria-label="Fechar">${Arte.traco('fecha')}</button></header>${chamado()}<div class="rola" data-rola="${f.t}${f.k === undefined ? '' : ' ' + esc(f.k)}">${g.corpo}</div>${g.pe ? `<footer>${g.pe}</footer>` : ''}</section></div>`;
 }
 // Com a gaveta aberta, a pessoa não vê o painel: se a mesa espera por ela, a gaveta avisa.
 function chamado() {
@@ -1398,7 +1468,7 @@ function escolhePessoa(q, a, lista = S.eq.map((_, i) => i).filter(gente)) {
   return lista.length < 2 ? '' : `<div class="quem">${lista.map(i => `<button type="button" class="chip" data-a="${a}" data-x="${i}" aria-pressed="${i === q}">${Arte.ficha(S.eq[i].peca, 22)}${nm(i)}</button>`).join('')}</div>`;
 }
 const obraTxt = n => n === 5 ? 'hotel' : n ? `${n} ${plural(n, 'casinha', 'casinhas')}` : '';
-const aluguelTxt = c => CASAS[c].t === 'empresa' ? `${String(TEMA.vezesEmpresa * M.multiplicador(S)).replace('.', ',')} vezes os dados` : rs(M.aluguel(S, c));
+const aluguelTxt = c => CASAS[c].t === 'empresa' ? `${String(M.vezesEmpresa(daMesa()) * M.multiplicador(S)).replace('.', ',')} vezes os dados` : rs(M.aluguel(S, c));
 // O que falta para construir na cidade g, para quem é dono de alguma coisa nela: [cumprido, texto].
 function passosDaObra(g, q) {
   const v = M.GRUPOS[g], nome = TEMA.grupos[g].nome, faltam = v.filter(c => S.dono[c] !== q), presas = v.filter(c => S.dono[c] === q && S.hip[c]);
@@ -1428,7 +1498,7 @@ function gTitulos() {
     const dica = n === 15 ? 'Hotel nas três: não dá para construir mais.' : tenho.length < 3 ? passos[0][1].replace(/^Ter as 3 de .*?\. /, '') + ' Com as 3, dá para construir.' : !passos[1][0] ? 'Cidade completa, mas com hipoteca: resgate para poder construir.' : S.fase === 'obras' && !falta ? 'Dá para construir agora.' : `Cidade completa! Quando parar numa das 3, dá para construir${n ? ' mais' : ''}.`;
     blocos.push(`<section class="grupo" style="--c:${gr.hex};--t:${Arte.sobre(gr.hex)}"><h3>${esc(gr.nome)}<span>${tenho.length} de 3</span></h3><div class="tits">${todas.map(c => lugarDa(c, { falta: S.dono[c] !== q })).join('')}</div>${aperto && n ? `<div class="obrar"><button type="button" class="mini" data-a="desce" data-x="${g}">Vender uma obra +${rs(M.valorVenda(todas[0]))}</button></div>` : ''}<p class="nota">${esc(dica)}</p></section>`);
   });
-  const lojas = M.LOJAS.filter(c => S.dono[c] === q), L = TEMA.aluguelLojas.map(v => rs(Math.round(v * M.multiplicador(S))));
+  const lojas = M.LOJAS.filter(c => S.dono[c] === q), L = M.alugueisLojas(daMesa()).map(v => rs(Math.round(v * M.multiplicador(S))));
   if (lojas.length) blocos.push(`<section class="grupo" style="--c:#20242B;--t:#fff"><h3>Lojas Fancar<span>${lojas.length} de 8</span></h3><div class="tits">${lojas.map(c => lugarDa(c)).join('')}</div><p class="nota">Cada loja vale sozinha: compra, cobra e hipoteca sem depender das outras. Com ${lojas.length}, cada uma cobra ${L[lojas.length - 1]}.${lojas.length < 8 ? ` Com ${lojas.length + 1}, ${L[lojas.length]}.` : ''}</p></section>`);
   const emp = meus.filter(c => CASAS[c].t === 'empresa');
   if (emp.length) blocos.push(`<section class="grupo" style="--c:#6C7480;--t:#fff"><h3>Empresas<span>${emp.length} de 8</span></h3><div class="tits">${emp.map(c => lugarDa(c)).join('')}</div><p class="nota">Cada empresa vale sozinha e cobra ${aluguelTxt(emp[0])} de quem parar nela.</p></section>`);
@@ -1442,7 +1512,7 @@ function gCasa() {
   const c = ui.folha.c, k = CASAS[c];
   const volta = ui.folha.de ? ['volta-folha'] : null;
   if (!k.preco) {
-    const txt = { partida: `Quem passa ou para aqui recebe ${rs(TEMA.salario)}.`, patio: `Quem só está de visita não paga nada. Quem está preso tem três saídas: pagar ${rs(TEMA.fianca)} antes de jogar, usar a carta de liberação ou tirar dados iguais. Na terceira tentativa sem dados iguais, paga ${rs(TEMA.fianca)} e anda.`, descanso: 'Parou aqui, não acontece nada. Bom descanso.', blitz: 'Parou na blitz, vai direto para o Pátio do Detran, sem receber na Partida.', carta: 'Parou aqui, tira uma carta de Sorte na estrada.', imposto: `Parou aqui, paga ${rs(k.valor || 0)} ao banco.`, bonus: `Parou aqui, recebe ${rs(k.valor || 0)}.` }[k.t];
+    const txt = { partida: `Quem passa ou para aqui recebe ${rs(M.volta(daMesa()))}.`, patio: `Quem só está de visita não paga nada. Quem está preso tem três saídas: pagar ${rs(TEMA.fianca)} antes de jogar, usar a carta de liberação ou tirar dados iguais. Na terceira tentativa sem dados iguais, paga ${rs(TEMA.fianca)} e anda.`, descanso: 'Parou aqui, não acontece nada. Bom descanso.', blitz: 'Parou na blitz, vai direto para o Pátio do Detran, sem receber na Partida.', carta: 'Parou aqui, tira uma carta de Sorte na estrada.', imposto: `Parou aqui, paga ${rs(k.valor || 0)} ao banco.`, bonus: `Parou aqui, recebe ${rs(k.valor || 0)}.` }[k.t];
     return { titulo: esc(k.nome), volta, corpo: `<p class="grande">${txt}</p>` };
   }
   const d = S.dono[c];
@@ -1450,13 +1520,13 @@ function gCasa() {
   const atual = d >= 0 && !S.hip[c];
   let tabela;
   if (k.t === 'cidade') {
-    const mult = M.multiplicador(S), todo = M.grupoTodo(S, c), v = x => rs(Math.round(x * mult));
+    const mult = M.multiplicador(S), todo = M.grupoTodo(S, c), v = x => rs(Math.round(x * mult)), al = M.alugueis(S, c);
     const nivel = !atual ? -1 : S.obra[c] ? S.obra[c] + 1 : todo ? 1 : 0;
-    tabela = [['Só o terreno', v(k.aluguel[0])], ['Com o grupo completo', v(k.aluguel[0] * 2)], ['1 casinha', v(k.aluguel[1])], ['2 casinhas', v(k.aluguel[2])], ['3 casinhas', v(k.aluguel[3])], ['4 casinhas', v(k.aluguel[4])], ['Hotel', v(k.aluguel[5])]].map((x, i) => [...x, i === nivel]);
+    tabela = [['Só o terreno', v(al[0])], ['Com o grupo completo', v(al[0] * 2)], ['1 casinha', v(al[1])], ['2 casinhas', v(al[2])], ['3 casinhas', v(al[3])], ['4 casinhas', v(al[4])], ['Hotel', v(al[5])]].map((x, i) => [...x, i === nivel]);
   } else if (k.t === 'loja') {
     const n = atual ? M.lojasDe(S, d) : 0;
-    tabela = TEMA.aluguelLojas.map((v, i) => [`${i + 1} ${plural(i + 1, 'loja', 'lojas')}`, rs(Math.round(v * M.multiplicador(S))), i + 1 === n]);
-  } else tabela = [['Quem parar paga', aluguelTxt(c), atual], ['Por exemplo, tirou 7', rs(Math.round(7 * TEMA.vezesEmpresa * M.multiplicador(S))), false]];
+    tabela = M.alugueisLojas(daMesa()).map((v, i) => [`${i + 1} ${plural(i + 1, 'loja', 'lojas')}`, rs(Math.round(v * M.multiplicador(S))), i + 1 === n]);
+  } else tabela = [['Quem parar paga', aluguelTxt(c), atual], ['Por exemplo, tirou 7', rs(Math.round(7 * M.vezesEmpresa(daMesa()) * M.multiplicador(S))), false]];
   const meu = possoJogar(d), cor = corFundo(c);
   const dono = d < 0 ? 'Sem dono' : meu && modo !== 'juntos' ? 'É sua' : `De ${nm(d)}`;
   const extra = [['Preço', rs(k.preco)], ['Hipoteca', rs(M.valorHipoteca(c))], ['Resgate', rs(M.valorResgate(c))]].concat(k.casa ? [['Cada casinha', rs(k.casa)], ['Hotel', rs(k.casa)]] : []);
@@ -1562,14 +1632,14 @@ function gHistorico() {
 }
 const linkFora = (u, txt) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${txt}</a>`;
 function gRegras() {
-  const L = TEMA.aluguelLojas;
+  const L = M.alugueisLojas(daMesa());
   return { titulo: 'Como jogar', corpo: `<article class="regras">
   <h3>A ideia</h3><p>Dê a volta pelo tabuleiro, compre propriedades e cobre aluguel de quem parar nelas. Quem fica sem ter como pagar vai à falência. Jogam de ${MIN} a ${MAX} participantes, pessoas ou máquinas. Cada um começa com ${rs(TEMA.saldo)}.</p>
-  <h3>A sua vez</h3><ul><li>Jogue os dois dados e ande. Passou ou parou na Partida, recebe ${rs(TEMA.salario)}.</li><li>Dados iguais: joga de novo. Três vezes seguidas: vai para o Pátio do Detran.</li><li>Casa sem dono: compre pelo preço ou mande a leilão. Casa com dono: o aluguel é pago sozinho.</li><li>Resolvida a casa, a vez passa sozinha.</li></ul>
+  <h3>A sua vez</h3><ul><li>Jogue os dois dados e ande. Passou ou parou na Partida, recebe ${rs(M.volta(daMesa()))}.</li><li>Dados iguais: joga de novo. Três vezes seguidas: vai para o Pátio do Detran.</li><li>Casa sem dono: compre pelo preço ou mande a leilão. Casa com dono: o aluguel é pago sozinho.</li><li>Resolvida a casa, a vez passa sozinha.</li></ul>
   <h3>Suas cartinhas</h3><p>O botão Cartinhas mostra tudo o que você tem. Toque numa para ver os aluguéis, hipotecar ou resgatar.</p>
   <h3>A qualquer hora</h3><p>Negociar, hipotecar, resgatar e vender obra valem sempre, mesmo na vez dos outros. Construir é só na sua vez, parando na cidade.</p>
   <h3>Leilão</h3><p>Todo mundo que tem dinheiro participa, também quem mandou a leilão. O lance mínimo é ${rs(TEMA.minimoLeilao)}. Ganha o maior lance. Cada um no seu celular, o martelo bate sozinho 15 segundos depois do último lance. Num aparelho só, vocês batem o martelo.</p>
-  <h3>Aluguéis</h3><ul><li><b>Cidades.</b> O valor está em cada casa. Com as 3 da mesma cidade, o terreno sem obra cobra o dobro.</li><li><b>Lojas Fancar.</b> Cada uma vale sozinha. Uma loja cobra ${rs(L[0])}. Com mais lojas da mesma pessoa, ${junta(L.slice(1).map(rs))}.</li><li><b>Empresas.</b> Cada uma vale sozinha e cobra ${TEMA.vezesEmpresa} vezes a soma dos dados.</li></ul>
+  <h3>Aluguéis</h3><ul><li><b>Cidades.</b> O valor está em cada casa. Com as 3 da mesma cidade, o terreno sem obra cobra o dobro.</li><li><b>Lojas Fancar.</b> Cada uma vale sozinha. Uma loja cobra ${rs(L[0])}. Com mais lojas da mesma pessoa, ${junta(L.slice(1).map(rs))}.</li><li><b>Empresas.</b> Cada uma vale sozinha e cobra ${M.vezesEmpresa(daMesa())} vezes a soma dos dados.</li></ul>
   <h3>Construir</h3><p>Primeiro, tenha as 3 propriedades da cidade, sem nenhuma hipotecada. Depois, pare numa delas na sua vez: a mesa abre o botão Construir, e você constrói quanto quiser antes de passar a vez. São até 4 casinhas em cada uma, e depois um hotel. As três sobem por igual. Vender devolve metade. Nas lojas Fancar e nas empresas não se constrói.</p>
   <h3>Hipoteca</h3><p>O banco paga metade do preço, e a propriedade para de cobrar. Para resgatar, paga-se essa metade mais 10% dela.</p>
   <h3>Negociar</h3><p>Troque propriedades, dinheiro e cartas de liberação com qualquer pessoa. Cidade com obra não entra. A proposta cai se ninguém responder em 3 voltas da mesa.</p>
@@ -1577,7 +1647,7 @@ function gRegras() {
   <h3>Sem dinheiro</h3><p>Venda obras, hipoteque ou negocie: quando o saldo alcança, a conta é paga sozinha. Se não der, declare falência. Devendo a uma pessoa, ela fica com tudo. Devendo ao banco, as propriedades voltam a ficar à venda.</p>
   <h3>Regra rápida</h3><p>Cada um começa com 2 propriedades sorteadas. Da rodada ${TEMA.altaDe} em diante é alta temporada: os aluguéis valem uma vez e meia, e sobem mais a cada ${TEMA.altaCada} rodadas.</p>
   <h3>Com tempo</h3><p>Quando o tempo acaba, a rodada termina e vence o maior patrimônio: saldo, mais o preço das propriedades (metade, se hipotecada), mais o que foi gasto em obras.</p>
-  <h3>Modo criador</h3><p>É opcional e só dá para ligar antes de começar, em Modo criador, junto das regras. Quem criou a sala ganha o botão Criador: com ele, dá e tira dinheiro e imóveis de qualquer pessoa. Todos veem que o modo está ligado, e cada mexida aparece na tela de todos e fica no Histórico. Contra a máquina, quem usa é você. Num aparelho só, quem está em primeiro na lista.</p>
+  <h3>Modo criador</h3><p>É opcional, e fica junto das regras. Quem abre a partida é o administrador: antes de começar, toca em Ajustar a partida e escolhe o dinheiro, os imóveis e a sorte de cada pessoa na largada, o aluguel, o dinheiro por volta e o ritmo. Só essa pessoa vê os ajustes, e quando a partida começa tudo trava. Em todos os celulares aparece que o modo está ligado.</p>
   <h3>Ver o tabuleiro</h3><p>O botão Ver o tabuleiro abre a mesa inteira em tela cheia. Arraste para girar, toque numa casa para chegar perto e toque de novo para abrir a ficha dela. Com dois dedos, aproxime, afaste e gire. Os botões de baixo fazem o mesmo.</p>
   <h3>Cada um no seu celular</h3><p>Uma pessoa cria a sala e manda o código. Se alguém sair por mais de um minuto, a máquina joga no lugar até a pessoa voltar. A partida não para nem se quem criou a sala sair.</p>
   ${Object.keys(FOTOS).length ? `<h3>Fotos das lojas</h3><p>Cada loja da Fancar mostra uma loja da marca, com o letreiro. As fotos vêm do Wikimedia Commons, com licença livre. Obrigado a quem fotografou.</p><ul>${Object.values(FOTOS).map(f => `<li>${linkFora(`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.pag)}`, esc(f.loja))}, de ${esc(f.autor)}, licença ${linkFora(`https://creativecommons.org/${licenca(f.lic)[1]}/`, licenca(f.lic)[0])}</li>`).join('')}</ul><p>Foram recortadas e reduzidas, com as placas dos carros borradas. As versões recortadas seguem com a mesma licença. Os nomes e os letreiros são das marcas, que não têm ligação com o jogo.</p>` : ''}
@@ -1700,6 +1770,31 @@ const TOQUES = {
   fim(x) { if (['ultimo', 'tempo'].includes(x)) mudaCfg({ fim: x }); },
   minutos(x) { if ([30, 45, 60, 90, 120].includes(+x)) mudaCfg({ minutos: +x }); },
   criador(x) { mudaCfg({ criador: x === '1' }); },
+  ajustes() { if (ajustando()) abreFolha({ t: 'ajustes' }); },
+  'aj-quem'(x) { abreFolha({ t: 'ajustes', k: x }); },
+  'aj-volta'() { abreFolha({ t: 'ajustes' }); },
+  'aj-rs'(x) {
+    const k = ui.folha && ui.folha.k;
+    if (k === undefined || !ajustando()) return;
+    mudaPessoa(k, { rs: Math.max(0, Math.min(20000, saldoNaLargada(k) + +x)) });
+    const el = $('#folha .din-txt'); if (el) el.textContent = rs(saldoNaLargada(k));
+  },
+  'aj-sorte'(x) { if (ui.folha && ajustando()) mudaPessoa(ui.folha.k, { sorte: +x }); },
+  'aj-casa'(x) {
+    if (!ui.folha || !ajustando()) return;
+    const c = +x, k = ui.folha.k, tinha = (dele(k).casas || []).includes(c), g = { ...(aj().gente || {}) };
+    for (const y of Object.keys(g)) if ((g[y].casas || []).includes(c)) g[y] = { ...g[y], casas: g[y].casas.filter(z => z !== c) };      // um imóvel é de uma pessoa só
+    if (!tinha) g[k] = { ...(g[k] || {}), casas: ((g[k] || {}).casas || []).concat(c) };
+    mudaAj({ gente: g });
+  },
+  'aj-puxa'(x) { const v = aj().puxa || M.PUXA.slice(0, 3), n = v.includes(x) ? v.filter(y => y !== x) : v.concat(x); if (n.length) mudaAj({ puxa: n }); },
+  'aj-saldo'(x) { mudaAj({ saldo: +x }); },
+  'aj-volta-rs'(x) { mudaAj({ volta: +x }); },
+  'aj-alug'(x) { mudaAj({ alug: +x }); },
+  'aj-ritmo'(x) { mudaAj({ ritmo: +x }); },
+  'aj-mostra'(x) { mudaAj({ mostra: +x }); },
+  'aj-revela'(x) { mudaAj({ revela: +x }); },
+  'aj-zera'() { if (tela === 'sala') atualizaSala({ aj: {} }); else cfg.aj = {}; desenha(); },
   nivel(x) { if ([0, 1, 2].includes(+x)) mudaCfg({ nivel: +x }); },
   robos(x) { cfg.robos = Math.max(1, Math.min(MAX - 1, cfg.robos + (+x > 0 ? 1 : -1))); salvaCfg(); desenha(); },
   'sala-robo'(x) { if (mando() && P && !P.S) trocaP(Sala.comMaquinas(P, P.maquinas + (+x > 0 ? 1 : -1))); },
@@ -1723,7 +1818,7 @@ const TOQUES = {
 
   cria() {
     if (!pedeNome()) return;
-    const faz = () => { guarda.poe('rede', null); cfg.criador = false; entraNaRede(Array.from(crypto.getRandomValues(new Uint8Array(4)), v => Sala.LETRAS[v % 24]).join(''), true); };
+    const faz = () => { guarda.poe('rede', null); cfg.criador = false; cfg.aj = {}; entraNaRede(Array.from(crypto.getRandomValues(new Uint8Array(4)), v => Sala.LETRAS[v % 24]).join(''), true); };
     const r = redeValendo();
     if (r) pergunta('Criar outra sala?', `A partida da sala ${r.cod} está guardada neste celular. Ela será apagada daqui, e você perde o seu lugar nela.`, 'Não apagar', 'Criar outra', faz);
     else faz();
@@ -1875,7 +1970,7 @@ const TOQUES = {
   'ver-fim'() { ui.verFim = false; ui.folha = null; if (tocando) sincroniza(); desenha(); },
   denovo() {
     if (!S || S.fase !== 'fim') return;
-    if (modo === 'rede') { if (mando()) { desmontaMesa(); trocaP(Sala.deNovo(P, novaSemente(), Date.now())); } return; }
+    if (modo === 'rede') { if (mando() && esperaPagina()) { diz(recarreguem(paginasVelhas(VE_AJUSTES))); return; } if (mando()) { desmontaMesa(); trocaP(Sala.deNovo(P, novaSemente(), Date.now())); } return; }
     comeca(modo, S.eq.map(e => ({ nome: e.nome, cor: e.cor, peca: e.peca, tipo: e.era || e.tipo })), S.op);
   },
 };
@@ -1915,7 +2010,7 @@ document.addEventListener('pointerdown', e => {
   const bt = no && no.dataset.repete ? no : null;
   if (!bt || bt.disabled || travado(bt)) return;
   const { a, x } = bt.dataset;
-  const volta = () => { if (!ui.folha || !(ui.folha.t === 'criador' ? ui.cria : ui.neg)) return; repetiu = true; TOQUES[a](x); repete = setTimeout(volta, 110); };
+  const volta = () => { if (!ui.folha || !(ui.folha.t === 'ajustes' || (ui.folha.t === 'criador' ? ui.cria : ui.neg))) return; repetiu = true; TOQUES[a](x); repete = setTimeout(volta, 110); };
   repete = setTimeout(volta, 450);
 });
 for (const t of ['pointerup', 'pointercancel', 'touchend', 'touchcancel', 'blur', 'pagehide']) window.addEventListener(t, () => {

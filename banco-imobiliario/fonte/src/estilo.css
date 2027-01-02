@@ -25,7 +25,7 @@ em, i, u { font-style: normal; text-decoration: none; }
 
 /* ---------- fora da partida ---------- */
 #app { min-height: 100%; min-height: 100dvh; max-width: 480px; margin: 0 auto; display: flex; flex-direction: column;
-  padding: max(8px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); }
+  padding: max(8px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) calc(max(16px, env(safe-area-inset-bottom)) + 84px) max(14px, env(safe-area-inset-left)); }      /* os 84 px: a barra do navegador de dentro do aplicativo, no iPhone, fica por cima do fim da página */
 #tela { flex: 1 0 auto; display: flex; flex-direction: column; gap: 12px; overflow-wrap: anywhere; }
 #tela > * { flex-shrink: 0; }
 .barra { display: flex; align-items: center; gap: 10px; min-height: 48px; }
@@ -44,6 +44,8 @@ em, i, u { font-style: normal; text-decoration: none; }
 .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .duas > :only-child { grid-column: 1 / -1; }
 .tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.quatro { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.quatro .op b, .tres .op b { font-size: 16px; }
 .cinco { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .op { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 52px; padding: 8px 6px; border-radius: 10px; background: var(--gelo); text-align: center; line-height: 1.15; box-shadow: inset 0 0 0 1px var(--linha); }
 .op b { font-size: 17px; font-weight: 700; }
@@ -52,8 +54,8 @@ em, i, u { font-style: normal; text-decoration: none; }
 .op[aria-pressed="true"] { background: var(--amarelo); box-shadow: inset 0 0 0 2px var(--tinta); }
 .op[aria-pressed="true"] span { color: var(--tinta); }
 .bloco { background: var(--papel); border-radius: 12px; padding: 14px; display: grid; gap: 10px; }
-.bloco legend, .bloco h2 { font-weight: 800; font-size: 19px; line-height: 1.15; float: left; width: 100%; }
-.bloco legend + * { clear: both; }
+.bloco h2 { font-weight: 800; font-size: 19px; line-height: 1.15; float: left; width: 100%; }
+.bloco h2 + * { clear: both; }
 .solto { gap: 12px; }
 .solto h1 { font-size: 24px; }
 .nota { font-size: 15px; line-height: 1.32; color: var(--tinta2); }
@@ -229,7 +231,7 @@ p.mando-casa { padding: 5px 8px; background: none; justify-content: center; text
 #pe i { position: absolute; top: 4px; left: calc(50% + 8px); min-width: 21px; height: 21px; padding: 0 5px; border-radius: 11px; background: var(--vermelho); color: #fff; font-size: 14px; line-height: 22px; text-align: center; }
 
 /* ---------- gavetas e caixas ---------- */
-.veu { position: fixed; inset: 0; z-index: 20; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; background: rgb(21 32 43 / .5); }
+.veu { position: fixed; inset: 0; height: 100dvh; z-index: 20; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; background: rgb(21 32 43 / .5); }
 #camada .veu { z-index: 30; align-items: center; padding: 16px; }
 .gaveta { display: flex; flex-direction: column; width: 100%; max-width: 560px; max-height: calc(100dvh - max(44px, env(safe-area-inset-top) + 12px)); cursor: auto; background: var(--fundo); border-radius: 16px 16px 0 0; overflow: hidden; }
 .gaveta > header { flex: none; display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 16px; background: var(--azul); color: #fff; }

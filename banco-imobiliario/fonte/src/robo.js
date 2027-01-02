@@ -22,15 +22,16 @@ function carteira(S, i, dono = S.dono) {
     v += soma * (meus.length === 3 ? 2.3 : meus.length === 2 ? (alheio.size ? 1.3 : 1.5) : alheio.size ? 1 : 1.15);
   }
   const l = LOJAS.filter(c => dono[c] === i).length;
-  v += l * 200 * (1 + .12 * (l - 1));
-  for (const c of TITULOS) if (dono[c] === i) { if (CASAS[c].t === 'empresa') v += 175; if (S.hip[c]) v -= M.valorResgate(c); }
+  const t = M.tabela(S).vale;
+  v += l * 200 * (t.loja[0] + t.loja[2] * (l - 1));
+  for (const c of TITULOS) if (dono[c] === i) { if (CASAS[c].t === 'empresa') v += t.empresa; if (S.hip[c]) v -= M.valorResgate(c); }
   return v;
 }
 // Quanto a casa c vale para i, se for dele.
 function vale(S, i, c) {
   const k = CASAS[c];
-  if (k.t === 'loja') return 200 * (1 + .22 * LOJAS.filter(x => x !== c && S.dono[x] === i).length);
-  if (k.t === 'empresa') return 175;
+  if (k.t === 'loja') { const t = M.tabela(S).vale.loja; return 200 * (t[0] + t[1] * LOJAS.filter(x => x !== c && S.dono[x] === i).length); }
+  if (k.t === 'empresa') return M.tabela(S).vale.empresa;
   const outros = GRUPOS[k.g].filter(x => x !== c).map(x => S.dono[x]);
   const meus = outros.filter(x => x === i).length;
   let f = meus === 2 ? 2.4 : meus === 1 ? 1.5 : outros.some(x => x >= 0) ? 1 : 1.25;

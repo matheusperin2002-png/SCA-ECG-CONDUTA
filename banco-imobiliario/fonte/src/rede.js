@@ -282,19 +282,26 @@ const Sala = {
   // Nomes das máquinas nunca repetem o de uma pessoa.
   nomesDeMaquina: (nomes, n) => R.NOMES.filter(x => !nomes.some(y => mesmoNome(x, y))).slice(0, n),
 
+  // Os ajustes do modo criador, guardados por pessoa (a chave é o aparelho; m0, m1... são as máquinas) e, na hora de começar, postos na ordem dos lugares.
+  chaves: P => P.gente.map(g => g.id).concat(Array.from({ length: P.maquinas }, (_, i) => 'm' + i)),
+  ajustes(aj, chaves) {
+    const a = aj || {}, g = k => (a.gente && Object.prototype.hasOwnProperty.call(a.gente, k) && a.gente[k]) || {};
+    return { criador: true, saldo: a.saldo, volta: a.volta, alug: a.alug, ritmo: a.ritmo, puxa: a.puxa, mostra: a.mostra, revela: a.revela, sorte: chaves.map(k => g(k).sorte || 0), larg: chaves.map(k => ({ rs: g(k).rs, casas: g(k).casas || [] })) };
+  },
+
   comeca(P, semente, agora) {
     const nomes = P.gente.map(g => g.nome);
     const todos = nomes.concat(Sala.nomesDeMaquina(nomes, P.maquinas));
     const pc = Sala.pecas(P.gente, todos.length);
     const eq = todos.map((nome, i) => ({ nome, cor: pc[i], peca: pc[i], tipo: i < nomes.length ? 'gente' : 'maquina' }));
-    const S = M.nova({ eq, op: { ...P.op, juntos: false }, semente, agora });
+    const S = M.nova({ eq, op: { ...P.op, juntos: false, ...(P.op.criador ? Sala.ajustes(P.op.aj, Sala.chaves(P)) : {}) }, semente, agora });
     return { ...P, g: P.g + 1, gente: P.gente.map(g => ({ id: g.id, nome: g.nome, pc: g.pc })), recusas: {}, tentativas: {}, tirados: {}, assentos: P.gente.map(g => g.id).concat(Array(P.maquinas).fill(null)), S };
   },
 
   // Mesmos participantes, partida nova. Quem tinha virado máquina por ter saído volta a ser gente.
   deNovo(P, semente, agora) {
     const eq = P.S.eq.map(e => ({ nome: e.nome, cor: e.cor, peca: e.peca, tipo: e.era || e.tipo }));
-    const S = M.nova({ eq, op: { ...P.op, juntos: false }, semente, agora });
+    const S = M.nova({ eq, op: { ...P.op, ...P.S.op, juntos: false }, semente, agora });      // a mesma mesa, com os mesmos ajustes
     return { ...P, g: P.g + 1, S };
   },
 
@@ -371,6 +378,7 @@ const Sala = {
       if (new Set(X.gente.map(g => g.id)).size !== X.gente.length || !int(X.maquinas, 0, MAX)) return false;
       const op = X.op;
       if (!op || !['classica', 'rapida'].includes(op.regra) || !['ultimo', 'tempo'].includes(op.fim) || !int(op.minutos, 5, 600) || !int(op.nivel, 0, 2) || ![undefined, true, false].includes(op.criador)) return false;
+      if (op.aj !== undefined && !(op.aj && typeof op.aj === 'object' && JSON.stringify(op.aj).length < 6000)) return false;
       const caixa = o => !!o && typeof o === 'object' && !Array.isArray(o);
       if (![X.recusas, X.tentativas, X.tirados, X.feito].every(caixa)) return false;
       if (!Object.values(X.feito).every(f => f && Number.isSafeInteger(f.n) && typeof f.e === 'string')) return false;
